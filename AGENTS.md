@@ -1,21 +1,26 @@
 # AGENTS.md
 
-CSCI 599 Assignment 3: personal assistant with hybrid LLM routing. Read `docs/assignment/Assignment_3_Description.md` and `SCOPE.md` before changing anything.
+CSCI 599 Assignment 3: personal assistant with hybrid LLM routing. Read `docs/assignment/Assignment_3_Description.md`, `docs/PRODUCT_SPEC.md`, and `SCOPE.md` before changing anything.
 
 ## Structure
 
 ```
 SCOPE.md            rubric line -> deliverable -> evidence -> status
+WORK.md             chunk queue (next 3-5 briefs) and review packets
 README.md           setup, deployment, verification
 PROCESS_LOG.md      Rylan Wade's own reflection; leave as template
+docs/               PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md
 docs/assignment/    spec and deployment reference
 deploy/             Dockerfile, startup, gcloud, Tailscale, .env.example inputs
 workspace/          SOUL.md, USER.md, memory files (synthetic data only)
 skills/             agent skills
-router/             hybrid routing logic
-security/           AUDIT.md, approval gate, attack tests
+pipeline/           poll, briefing, recap jobs, core logic, shared adapters
+plugin/             OpenClaw plugin: agent tools, commands, approval gate
+router/             model clients, routing policy, routing log
+simulator/          test-data simulator, authoring guide, authored email files (laptop only)
+security/           AUDIT.md, attack definitions
 reports/            performance comparison
-evidence/           48h-run, routing, persistence, isolation, demo
+evidence/           48h-run, routing, persistence, isolation, demo, checks
 tests/              tests
 scratch/            gitignored; one-off scripts and output
 ```
@@ -28,3 +33,34 @@ scratch/            gitignored; one-off scripts and output
 - Put one-off scripts and run output in `scratch/`. Keep evidence in its `evidence/` folder, replaced rather than accumulated.
 - Keep secrets out of the repo. Placeholders only in `.env.example`.
 - Claim only what was run and inspected.
+
+## Sources of truth
+
+- Each fact lives in one file. Other files point to it and do not restate it.
+- Assignment text: `docs/assignment/`. Product behavior and decisions: `docs/PRODUCT_SPEC.md`. Simulator: `docs/SIMULATOR_SPEC.md`. Persona: `docs/PERSONA.md`. Plan and status: `SCOPE.md`. Current work: `WORK.md`. Process rules: this file.
+- Platform-fact status (V, P, U) is authoritative in `docs/PRODUCT_SPEC.md` Appendix A. When a status changes, update Appendix A and the inline tag together.
+- A change to behavior goes to the owning spec first. If you find the same fact in two places, report it and remove the copy.
+
+## Changing scope
+
+- The specs and `SCOPE.md` can still grow. They change only when the owner asks, through the `scope-change` skill.
+- Agents do not add scope, decisions, or spec text on their own. Suggestions go to the review packet's Proposed Backlog items.
+
+## Focus
+
+- The work is the grading rubric in `SCOPE.md`. Every change serves a rubric line or a spec ID that the brief names.
+- Do not suggest features, refactors, cleanups, or fixes outside the brief. Do not list things the owner could improve.
+- Report: what the brief asked, whether its checks pass, and problems that block a rubric line. Name the line and the reason.
+- Anything else goes in the review packet under Proposed Backlog items: one line each, at most 3. Otherwise stay quiet.
+- Do not edit files outside the brief's allowed paths, docs included.
+
+## Working with agents
+
+- Work comes from `WORK.md`. Do the first unblocked brief. Stay inside its allowed paths.
+- One chunk per branch, in its own worktree. Never merge, push, or touch main.
+- Do not wait for answers. Pick the spec-consistent default, record it as an assumption in the review packet, and continue.
+- Mark the chunk blocked and move to the next independent brief when: a check fails three times, a new dependency or directory is needed, the spec conflicts with the task, or a U fact in `docs/PRODUCT_SPEC.md` Appendix A turns out false.
+- No external effects: no `gcloud`, no push, no secret reads, no real sends, no calendar or inbox writes. Network only to targets the brief declares.
+- Acceptance is an executable check whose output is saved as evidence. Mark an item done only when its evidence exists.
+- Design changes go to the spec first, with a decision register ID, then to code.
+- End every chunk by filling the review packet in `WORK.md`.

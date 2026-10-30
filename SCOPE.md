@@ -1,17 +1,186 @@
 # Scope
 
+This file holds the plan and its status. Product behavior is in `docs/PRODUCT_SPEC.md`, simulator behavior in `docs/SIMULATOR_SPEC.md`, the persona in `docs/PERSONA.md`, and the assignment text in `docs/assignment/`. Items here point to those files and do not restate them.
+
+## Rules
+
+This file can grow. Changes follow `AGENTS.md` "Changing scope".
+
+- An item enters this file only if it traces to a rubric line or a spec ID.
+- Adding scope requires naming the Cut order entry it replaces.
+- Status is `done` only when the evidence path exists and its check printed PASS. Values: not started, in progress, blocked, done.
+- A phase closes at its gate files.
+
 ## Rubric
+
+Rubric lines and weights: `docs/assignment/Assignment_3_Description.md` section 7. Requirement-to-section mapping: `docs/PRODUCT_SPEC.md` section 2.
 
 | Rubric line | Weight | Deliverable | Evidence | Status |
 | --- | --- | --- | --- | --- |
-| Hybrid LLM routing | 20% | | | |
-| Proactive features | 15% | | | |
-| Security implementation and audit | 15% | | | |
-| Skill integration and agent utility | 15% | | | |
-| Memory, personalization, scheduling | 15% | | | |
-| Code quality, documentation, demo | 10% | | | |
-| Advanced integration | 10% | | | |
+| Hybrid LLM routing | 20% | `router/`, `pipeline/`, `deploy/`, `reports/performance-comparison.md` | `evidence/routing/` | not started |
+| Proactive features | 15% | `pipeline/` | `evidence/48h-run/`, `evidence/demo/` | not started |
+| Security implementation and audit | 15% | `security/AUDIT.md`, `plugin/`, `deploy/`, `tests/` | `evidence/isolation/`, `evidence/checks/` | not started |
+| Skill integration and agent utility | 15% | `skills/`, `plugin/` | `evidence/demo/` | not started |
+| Memory, personalization, scheduling | 15% | `workspace/`, `pipeline/`, `deploy/` | `evidence/persistence/`, `evidence/48h-run/` | not started |
+| Code quality, documentation, demo | 10% | `README.md`, `PROCESS_LOG.md` (owner), `tests/` | `evidence/checks/`, `evidence/demo/` | not started |
+| Advanced integration | 10% | `skills/job-tracker/` | `evidence/demo/` | not started |
+
+## Minimum slice
+
+The smallest build that earns every rubric line. It is defined by exclusion: everything in Cut order is outside it, and the simulator first-pass targets are `docs/SIMULATOR_SPEC.md` 4.2. Classification in the minimum slice uses NIM; the Jev live path (`docs/PRODUCT_SPEC.md` 5.10) is a layer on top of it.
+
+## Phases
+
+Item columns: ID, item, rubric line, spec reference, evidence path, status, attended (needs the owner present). The spec reference is the definition; the item adds nothing to it.
+
+### Phase 0: Spikes
+
+Gate: every `evidence/checks/s0-*.txt` below exists, and the Appendix A rows named by the items are V or false in `docs/PRODUCT_SPEC.md`.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0-1 | Local OpenClaw rig with a recording stub model: tool policy, effective-tool-list mechanism, plugin install path | Security | 8.2, 10.2; F2, F3, F43, F49, F51; A24 | `evidence/checks/s0-1-tool-policy.txt` | not started | no |
+| P0-2 | Skills and workspace files in the prompt with `read` denied; command handler context; native commands for non-owners; workspace path | Security, Skills, Memory | 8.2, 8.4, 9.1; F7, F21, F47, F72, F73 | `evidence/checks/s0-2-prompt-command.txt` | not started | no |
+| P0-3 | Telegram: command sender ID, `allowFrom`, Bot API send while the gateway polls | Security | 8.4, 8.8; F21, F22 | `evidence/checks/s0-3-telegram.txt` | not started | yes |
+| P0-4 | Google: `gog` JSON shapes, Gmail import fields | Skills, Proactive | 8.3; F36, F37, F39, F40 | `evidence/checks/s0-4-google.txt` | not started | yes |
+| P0-5 | Model APIs: NIM IDs and 404 backup, Gemma controls, `ollama ps`, one Tavily call, Jev request and response shape, pricing, billing behavior | Routing, Skills | 5.2, 5.9, 5.10, 10.5; F60, F70, F71 | `evidence/routing/s0-5-models.txt` | not started | yes |
+| P0-6 | ClawHub login and `publish --dry-run` | Advanced | 10.7; F44 | `evidence/checks/s0-6-clawhub.txt` | not started | yes |
+
+### Phase 1: Skeleton
+
+Gate: `evidence/checks/core.txt`, `contracts.txt`, `evidence/isolation/startup-report-local.json`, `startup-report-cloud.json`, `evidence/routing/first-gemma-call.json`, `evidence/persistence/snapshot-restore-local.txt`.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P1-1 | Stack, check runner, enums, clock, JSONL store, file contracts | Docs | 4.5, 4.6, 4.10, 6.9 | `evidence/checks/core.txt`, `contracts.txt` | not started | no |
+| P1-2 | OpenClaw config template and static validator; runtime config loader; `.env.example` | Security | 8.2, 8.3, 8.8, 9.2 | `evidence/checks/config.txt` | not started | no |
+| P1-3 | Plugin skeleton with stub tools and commands | Skills | 10.2, 10.3 | `evidence/checks/plugin-load.txt` | not started | no |
+| P1-4 | Image and boot script | Security | 4.7, 4.9, 4.10 | `evidence/checks/boot-local.txt` | not started | no |
+| P1-5 | Boot self-check and startup isolation report | Security | 8.1, 8.2 | `evidence/isolation/startup-report-local.json` | not started | no |
+| P1-6 | SQLite snapshot and restore; boot-ID log export; SIGTERM flush | Memory, Routing | 4.6, 12.3 | `evidence/persistence/snapshot-restore-local.txt` | not started | no |
+| P1-7 | Telegram sender with a file sink for tests | Proactive | 4.4 | `evidence/checks/telegram-sink.txt` | not started | no |
+| P1-8 | First cloud deploy and the cloud probes | Routing, Security, Memory | 4.7, 4.8, 8.9; F55, F57, F67, F68, F69 | `evidence/isolation/startup-report-cloud.json`, `evidence/routing/first-gemma-call.json`, `evidence/persistence/bucket-config.txt` | not started | yes |
+
+### Phase 2: Pipeline core
+
+Gate: `evidence/checks/poll-fixture.txt`, `evidence/routing/ratelimit-sim.jsonl`, `evidence/checks/canary-scan.txt`.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P2-1 | Transition table, reducer, ghost timer | Memory | 6.1, 6.5 | `evidence/checks/transitions.txt`, `reducer.txt` | not started | no |
+| P2-2 | Regex redaction and source-bound restore | Security | 7.2 | `evidence/checks/redaction.txt` | not started | no |
+| P2-3 | Linking and dedupe | Proactive | 6.6 | `evidence/checks/linking.txt` | not started | no |
+| P2-4 | Router: model clients, routing policy, routing log, flag, canary scan | Routing | 5.1-5.8, 7.4 | `evidence/routing/ratelimit-sim.jsonl`, `evidence/checks/router.txt`, `canary-scan.txt` | not started | no |
+| P2-5 | Model tasks: triage, summary, NIM classification and deadlines, Gemma provisional fallback, extraction with escalation | Routing | 5.3-5.5 | `evidence/checks/model-tasks.txt` | not started | no |
+| P2-6 | Mail and calendar sources: fixture and `gog` adapters | Skills | 4.3, 6.9 | `evidence/checks/sources.txt` | not started | no |
+| P2-7 | `poll`: lock, ledger states, retries, summary, action and KB fold | Proactive, Memory | 4.3, 4.6, 6.8 | `evidence/checks/poll-fixture.txt` | not started | no |
+| P2-8 | Calendar snapshot, invite matching, proposals for email-only invites | Proactive | 3.7, 6.7 | `evidence/checks/calendar-match.txt` | not started | no |
+| P2-9 | Jev live path: client, escalation, calibration check, gate switch, fallback chain (cut candidate) | Routing | 5.10 | `evidence/checks/jev.txt` | not started | no |
+
+### Phase 3: Agent surface
+
+Gate: `evidence/checks/approval-gate.txt`, `security.txt`, `evidence/isolation/selfcheck-negative.txt`, `evidence/demo/local-tool-transcript.md`.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P3-1 | `jobs_list`, `jobs_get`, `jobs_stats` | Skills | 10.3 | `evidence/checks/tools-jobs.txt` | not started | no |
+| P3-2 | `email_list`, `email_get` | Skills, Security | 3.6, 10.3, 10.4 | `evidence/checks/tools-email-read.txt` | not started | no |
+| P3-3 | `email_draft` | Skills, Security | 3.6, 7.2, 8.4 | `evidence/checks/tools-email-draft.txt` | not started | no |
+| P3-4 | `/approve`, `/reject`, `/pending` | Security | 8.4 | `evidence/checks/approval-gate.txt` | not started | no |
+| P3-5 | `calendar_list`, `calendar_propose`, approve-create | Skills | 3.7 | `evidence/checks/tools-calendar.txt` | not started | no |
+| P3-6 | `kb_propose`, `/forget`, `/status` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | not started | no |
+| P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | not started | no |
+| P3-8 | Five SKILL.md files; workspace files | Skills, Memory | 9.1, 10.1 | `evidence/demo/local-tool-transcript.md` | not started | no |
+| P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | not started | no |
+
+### Phase 4: Proactive
+
+Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `evidence/demo/replay-recap.txt`.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P4-1 | Alert evaluator | Proactive | 3.5 | `evidence/checks/alerts.txt` | not started | no |
+| P4-2 | Schedule gaps and conflicts | Proactive | 3.3 | `evidence/checks/gaps.txt` | not started | no |
+| P4-3 | `briefing` job | Proactive | 3.3 | `evidence/demo/replay-briefing.txt` | not started | no |
+| P4-4 | `recap` job | Proactive | 3.4 | `evidence/demo/replay-recap.txt` | not started | no |
+| P4-5 | Cron registration; heartbeat and dreaming verified off | Memory | 4.4, 4.9 | `evidence/checks/cron-boot.txt` | not started | no |
+| P4-6 | Replay-day check | Proactive | 4.5, 11.2 | `evidence/checks/replay-day.txt` | not started | no |
+| P4-7 | Prep notes in `poll` (cut candidate) | Proactive | 10.5 | `evidence/checks/prep.txt` | not started | no |
+| P4-8 | Scheduled follow-up drafts (cut candidate) | Proactive | 3.6 | `evidence/checks/followups.txt` | not started | no |
+| P4-9 | Provisional re-check (cut candidate) | Routing | 5.5 | `evidence/checks/recheck.txt` | not started | no |
+
+### Phase 5: Simulator core and benchmark
+
+Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json`, routing table filled in `reports/performance-comparison.md`.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P5-1 | Planner: world, funnel, minimums, showcase window, noise, hard cases, injection emails, canaries | Proactive, Security | SIMULATOR_SPEC 3, 4, 6-9 | `evidence/checks/simulator.txt` | not started | no |
+| P5-2 | Authoring guide, blocklist, file format, validator | Proactive | SIMULATOR_SPEC 5 | `evidence/checks/sim-validate-tool.txt` | not started | no |
+| P5-3 | Authored live-plan emails and invitation descriptions, in batches | Proactive | SIMULATOR_SPEC 5.4 | `evidence/checks/sim-validate.txt` | not started | yes (50-email review) |
+| P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | not started | no |
+| P5-5 | Delivery: Gmail import, invitations, background events, delivery log, reset guard | Proactive | SIMULATOR_SPEC 10, 13.2 | `evidence/checks/sim-delivery.txt` | not started | yes (first real run) |
+| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | not started | no |
+| P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1, 11.4 | `evidence/routing/benchmark-test.json` | not started | yes (scored runs) |
+| P5-8 | Simulator web UI (cut first) | Docs | SIMULATOR_SPEC 16 | `evidence/checks/sim-ui.txt` | not started | no |
+
+### Phase 6: Run and package
+
+Gate: `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `evidence/routing/failover-record.json`, `evidence/demo/clawhub-install.txt`, `evidence/demo/demo.mp4`, `security/AUDIT.md` and `reports/performance-comparison.md` complete.
+
+| ID | Item | Rubric | Spec | Evidence | Status | Attended |
+| --- | --- | --- | --- | --- | --- | --- |
+| P6-1 | Preflight script | Memory | 12.2 | `evidence/48h-run/preflight.txt` | not started | no |
+| P6-2 | Restart scheduler and coverage summarizer | Memory | 12.3, 12.4 | `evidence/48h-run/coverage.md` | not started | no |
+| P6-3 | Cloud persistence test; local seeding and upload | Memory | 9.5, 12.2 | `evidence/persistence/restart-test.txt` | not started | yes |
+| P6-4 | One-time failover run; agent-turn latency | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | not started | yes |
+| P6-5 | Cloud attack run | Security | 7.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | not started | yes |
+| P6-6 | job-tracker ClawHub package, publish, fresh install | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
+| P6-7 | 48-hour live run and export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
+| P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | not started | no |
+| P6-9 | Demo, PROCESS_LOG (owner), ZIP, grader credentials | Docs | 11.5, 8.9 | `evidence/demo/demo.mp4` | not started | yes |
+
+## Human gates
+
+Agents prepare scripts unattended. The owner runs them in these sessions.
+
+| Session | Phase | Items | Needs |
+| --- | --- | --- | --- |
+| H1 Accounts and probes | 0 | P0-3 to P0-6 | Test Gmail, second test account, test calendar; GCP project and OAuth clients; `gog` auth; Telegram bots and a second Telegram account; NIM, Tavily, and Vercel AI Gateway keys (auto top-up off, spend limit set); Ollama models; Tailscale; OpenAI OAuth on the laptop; ClawHub login |
+| H2 First cloud deploy | 1 | P1-8 | Bucket, secrets, service account, Tailscale key and ACL, deploy, OAuth on the instance, pairing |
+| H3 Simulator and benchmark | 5 | P5-3, P5-5, P5-7 | 50-email review, first real delivery, scored runs, Gemma size decision |
+| H4 Pre-run | 6 | P6-3 to P6-6 | OAuth re-authorization, stand-in in `allowFrom`, seeding, failover run, cloud attacks, ClawHub publish |
+| H5 48-hour run | 6 | P6-1, P6-7 | Preflight, start simulator and restart script |
+| H6 Packaging | 6 | P6-9 | Demo, PROCESS_LOG, ZIP, credentials through Brightspace |
+
+## Cut order
+
+First to go at the top. Required rubric items are never listed.
+
+1. Simulator web UI (P5-8).
+2. Jev live path (P2-9): Jev stays a benchmark column.
+3. Dev/prod bot split: local runs use the Telegram file sink.
+4. Corpus emails beyond the class minimums: reuse live-plan emails.
+5. Scheduled follow-up drafts (P4-8).
+6. Prep notes in `poll` (P4-7).
+7. Provisional re-check (P4-9).
+8. Calendar reschedule and cancel sync.
+9. Outreach ordering by Knowledge Base role family.
+10. The 1 GiB memory measurement: run at 2 GiB and state the reason.
+11. The Jev benchmark column.
 
 ## Non-goals
 
+Defined in `docs/PRODUCT_SPEC.md` 1.3 and `docs/SIMULATOR_SPEC.md` 1.
+
 ## Backlog
+
+- Gemma span-based redaction.
+- Network-capture leak test.
+- Agent-turn routing hook, only if OpenClaw logs lack provider, model, latency, or failover reason.
+- Separate pipeline Cloud Run Instance with its own service account.
+- Narrower `gog` Calendar grant.
+- Manifest `toolMetadata.<tool>.profiles` instead of `alsoAllow` names.
+- News headlines in the briefing.
+- Per-run bucket objects instead of per-day append files, if the append probe fails.
+- Jev injection screen (`docs/PRODUCT_SPEC.md` 5.10).
