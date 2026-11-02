@@ -6,7 +6,7 @@ CSCI 599 Assignment 3: personal assistant with hybrid LLM routing. Read `docs/as
 
 ```
 SCOPE.md            rubric line -> deliverable -> evidence -> status
-WORK.md             chunk queue (next 3-5 briefs) and review packets
+WORK.md             briefs and review packets for the current phase
 README.md           setup, deployment, verification
 PROCESS_LOG.md      Rylan Wade's own reflection; leave as template
 docs/               PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md, PHASE0_FINDINGS.md, ACCOUNTS.md
@@ -57,11 +57,15 @@ scratch/            gitignored; one-off scripts and output
 
 ## Working with agents
 
-- Work comes from `WORK.md`. Do the first unblocked brief. Stay inside its allowed paths.
-- One chunk per branch, in its own worktree. Never merge, push, or touch main.
-- Do not wait for answers. Pick the spec-consistent default, record it as an assumption in the review packet, and continue.
-- Mark the chunk blocked and move to the next independent brief when: a check fails three times, a new dependency or directory is needed, the spec conflicts with the task, or a U fact in `docs/PRODUCT_SPEC.md` Appendix A turns out false.
+- An agent is assigned one phase of `SCOPE.md` and completes it: every item that does not need the owner, in dependency order.
+- Work on one branch, `phase/<n>`, in its own worktree. Commit after each item. Never merge, push, or touch main.
+- At the start, write a brief in `WORK.md` for each item of the phase that has none, from its `SCOPE.md` row and spec references. A brief adds no scope. Stay inside each brief's allowed paths.
+- Do not wait for answers. Pick the spec-consistent default, record it as an assumption in the item's review packet, and continue.
+- Mark an item blocked and continue with the next independent item when: a check fails three times, a new dependency or directory is needed, the spec conflicts with the task, or a U fact in `docs/PRODUCT_SPEC.md` Appendix A turns out false.
+- Items marked attended in `SCOPE.md` need the owner present. Prepare their scripts and list them in the final report. Run them only when the owner asks.
+- Before asking the owner to do a step by hand, dry-run it without them.
 - No external effects: no `gcloud`, no push, no secret reads, no real sends, no calendar or inbox writes. Network only to targets the brief declares.
 - Acceptance is an executable check whose output is saved as evidence. Mark an item done only when its evidence exists.
 - Design changes go to the spec first, with a decision register ID, then to code.
-- End every chunk by filling the review packet in `WORK.md`.
+- Fill the review packet in `WORK.md` as each item finishes.
+- The phase ends when every item is done, blocked, or attended. Then run the phase gate checks and report which gate files exist and print PASS.
