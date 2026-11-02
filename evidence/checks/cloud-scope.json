@@ -1,0 +1,188 @@
+{
+  "project": "csci-599-hw3",
+  "source": "Cloud Audit Logs, project-scoped Admin Activity",
+  "entries": [
+    {
+      "ts": "2026-11-02T06:40:59.934168877Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:40:59.229022Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:40:56.756590Z",
+      "method": "google.longrunning.Operations.GetOperation",
+      "resource": "projects/533271794884/operations/acat.p2-533271794884-9167e309-853f-40f9-be0f-1edd008f9d62"
+    },
+    {
+      "ts": "2026-11-02T06:40:55.635353456Z",
+      "method": "google.api.serviceusage.v1.ServiceUsage.EnableService",
+      "resource": "projects/csci-599-hw3/services/cloudresourcemanager.googleapis.com"
+    },
+    {
+      "ts": "2026-11-02T06:40:53.895425Z",
+      "method": "google.longrunning.Operations.GetOperation",
+      "resource": "projects/533271794884/operations/acat.p2-533271794884-9167e309-853f-40f9-be0f-1edd008f9d62"
+    },
+    {
+      "ts": "2026-11-02T06:40:53.210665Z",
+      "method": "google.api.serviceusage.v1.ServiceUsage.EnableService",
+      "resource": "projects/csci-599-hw3/services/cloudresourcemanager.googleapis.com"
+    },
+    {
+      "ts": "2026-11-02T06:38:41.445491444Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-tailscale-auth/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:35:12.594845566Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-openai-auth/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:29:52.475989079Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-tailscale-auth"
+    },
+    {
+      "ts": "2026-11-02T06:29:47.202007973Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-tailscale-auth"
+    },
+    {
+      "ts": "2026-11-02T06:29:43.887552361Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-openai-auth"
+    },
+    {
+      "ts": "2026-11-02T06:29:38.908984657Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-openai-auth"
+    },
+    {
+      "ts": "2026-11-02T06:29:35.770038601Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-google-pipeline-client"
+    },
+    {
+      "ts": "2026-11-02T06:29:31.234411973Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-google-pipeline-client/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:29:27.179064020Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-google-pipeline-client"
+    },
+    {
+      "ts": "2026-11-02T06:29:22.993907817Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-runtime"
+    },
+    {
+      "ts": "2026-11-02T06:29:18.282130461Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-runtime/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:29:14.108182950Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-runtime"
+    },
+    {
+      "ts": "2026-11-02T06:29:10.106448064Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-gog-keyring-password"
+    },
+    {
+      "ts": "2026-11-02T06:29:05.447294292Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-gog-keyring-password/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:29:01.409007500Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-gog-keyring-password"
+    },
+    {
+      "ts": "2026-11-02T06:28:57.767972093Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-gateway-password"
+    },
+    {
+      "ts": "2026-11-02T06:28:53.007768971Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-gateway-password/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:28:48.403036638Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-gateway-password"
+    },
+    {
+      "ts": "2026-11-02T06:28:44.577733717Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-telegram-bot-token"
+    },
+    {
+      "ts": "2026-11-02T06:28:39.923753797Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-telegram-bot-token/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:28:36.112614655Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-telegram-bot-token"
+    },
+    {
+      "ts": "2026-11-02T06:28:32.482296313Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-ai-gateway-api-key"
+    },
+    {
+      "ts": "2026-11-02T06:28:28.137395448Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-ai-gateway-api-key/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:28:24.283982715Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-ai-gateway-api-key"
+    },
+    {
+      "ts": "2026-11-02T06:28:20.402800656Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-tavily-api-key"
+    },
+    {
+      "ts": "2026-11-02T06:28:15.813472696Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-tavily-api-key/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:28:11.511970459Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-tavily-api-key"
+    },
+    {
+      "ts": "2026-11-02T06:28:07.610227384Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
+      "resource": "projects/533271794884/secrets/a3-nvidia-api-key"
+    },
+    {
+      "ts": "2026-11-02T06:28:02.804387841Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
+      "resource": "projects/533271794884/secrets/a3-nvidia-api-key/versions/1"
+    },
+    {
+      "ts": "2026-11-02T06:27:58.490976184Z",
+      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
+      "resource": "projects/533271794884/secrets/a3-nvidia-api-key"
+    }
+  ],
+  "default_project": "unset",
+  "limitation": "Only this project was queried. Command history establishes the explicit project on all writes; other project resources were not queried or changed."
+}

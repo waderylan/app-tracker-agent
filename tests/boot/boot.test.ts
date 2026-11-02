@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { createConnection } from 'node:net';
-import { createGate, waitForStartup } from '../../deploy/boot.ts';
+import { createGate, waitForStartup, monitorHealth } from '../../deploy/boot.ts';
 
 test('gateway is inaccessible until startup checks finish; health and forwarding track readiness', async () => {
   let healthy = true;
@@ -56,6 +56,21 @@ test('liveness fails within a bounded timeout when the gateway stops responding'
     assert.equal(response.status, 503);
     assert.ok(Date.now() - start < 4500);
   } finally { await gate.close(); backend.closeAllConnections(); await new Promise<void>(r => backend.close(() => r())); }
+});
+
+test('application watchdog resets on recovery and stops an unhealthy gateway once', async () => {
+  const replies = [503, 200, 503, 503, 503];
+  let calls = 0, failures = 0;
+  const backend = createServer((_req, res) => { res.writeHead(replies[Math.min(calls++, replies.length - 1)]); res.end(); });
+  backend.listen(0, '127.0.0.1'); await once(backend, 'listening');
+  let finish: () => void;
+  const failed = new Promise<void>(r => { finish = r; });
+  const stop = monitorHealth(`http://127.0.0.1:${(backend.address() as any).port}/healthz`, () => { failures++; finish(); }, { intervalMs: 10, timeoutMs: 100, failureThreshold: 3 });
+  try {
+    await Promise.race([failed, new Promise((_, reject) => setTimeout(() => reject(new Error('Watchdog did not act')), 2000).unref())]);
+    assert.equal(calls, 5);
+    assert.equal(failures, 1);
+  } finally { stop(); await new Promise<void>(r => backend.close(() => r())); }
 });
 
 test('closing the gate closes established websocket tunnels', { timeout: 5000 }, async () => {

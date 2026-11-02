@@ -406,7 +406,7 @@ Rules:
 - 1 vCPU. Memory 2 GiB unless a measured run fits 1 GiB (A17). The report records the reason.
 - The container's writable filesystem is in-memory and counts against memory (P: container contract, summarized). Log files, SQLite state, and transcripts use RAM; log size is capped by `logging.maxFileBytes`. Bucket files open for streaming writes use about 64 MiB each during upload (V).
 - Region `us-west1` is supported (V).
-- Probes (A36): startup probe on `/startupz`, liveness probe on `/healthz`; both are unauthenticated and externally reachable (V). Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container, limiting repeated restarts (V).
+- Health supervision (A36): the Instance startup probe uses `/startupz`. The Instance API rejects `livenessProbe` (F74, V). After startup, the boot supervisor checks the gateway's `/healthz` every 30 seconds with a 5-second timeout; three consecutive failures terminate the container nonzero. Both HTTP endpoints are unauthenticated and externally reachable. Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container (V).
 - The bucket mount has no file locking, is not fully POSIX, and the last write wins (V). The design relies on one writer per file (section 4.6).
 - Interactive shell access is not available (the blog lists SSH as coming soon), so isolation evidence is the startup report (assignment 2.3).
 
@@ -1239,7 +1239,7 @@ Priority order.
 | F43 | Plugin tool registration (`registerTool`, TypeBox `parameters`, manifest, local install, `plugins.load.paths`); MCP stdio servers expose `<server>__<tool>` under `bundle-mcp` | docs.openclaw.ai/plugins/building-plugins, /gateway/config-extensions | V (behavior under the policy untested) |
 | F44 | ClawHub: `clawhub skill publish`, MIT-0, 50 MB, `SKILL.md` required, security scan, `openclaw skills install @owner/slug [--version]`; no skill hash documented; upload gate and rate limits not documented | docs.openclaw.ai/clawhub/* | V (gate U) |
 | F45 | Control UI chat, sessions, logs; token or password auth; browser pairing approval; shared secret is admin-level; terminal on by default; `/healthz`, `/startupz`, `/readyz` unauthenticated | docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/config-gateway, /gateway/health | V (admin-level P) |
-| F46 | `us-west1` supported; HTTPS URL format; in-memory writable filesystem counts against memory; probes; restart policy; bucket mount without locking | docs.cloud.google.com/run/docs/... | V (filesystem P) |
+| F46 | `us-west1` supported; HTTPS URL format; in-memory writable filesystem counts against memory; startup probe; restart policy; bucket mount without locking | docs.cloud.google.com/run/docs/...; Phase 1 Instance API | V (filesystem P; liveness limitation F74) |
 | F47 | Workspace bootstrap files reach the prompt with `read` denied | not researched | U |
 | F48 | OpenClaw's Ollama provider uses the native API without `/v1`; SOCKS5 proxy use | Deployment Reference | U (not re-read) |
 | F49 | `group:web` = `web_search`, `x_search`, `web_fetch`; not in `minimal`; not used (A31) | docs.openclaw.ai/tools/web, /gateway/config-tools/tool-policy | V |
@@ -1267,3 +1267,4 @@ Priority order.
 | F71 | Vercel AI Gateway: whether usage can bill a card after credits run out, spend limits, the error returned when credits are exhausted | not confirmed | U |
 | F72 | Workspace path configurability and which files OpenClaw writes there | not confirmed | U |
 | F73 | Native chat commands reachable by non-owner senders in `allowFrom` | not confirmed | U |
+| F74 | Cloud Run Instances rejects container `livenessProbe`; use the startup probe and application supervisor | Phase 1 API rejection, `evidence/checks/cloud-platform.txt` | V |

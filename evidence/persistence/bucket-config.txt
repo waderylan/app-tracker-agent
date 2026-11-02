@@ -1,0 +1,9 @@
+Project: csci-599-hw3
+Bucket: csci-599-hw3-agent-state
+Location: US-WEST1
+Uniform bucket-level access: enabled
+Public access prevention: enforced
+Runtime service account: objectAdmin on this bucket
+Source: live gcloud bucket metadata and IAM policy
+Instance mount and append visibility: pending deployment
+PASS

@@ -1,0 +1,17 @@
+Project: csci-599-hw3
+Source: live gcloud Secret Manager and bucket commands
+a3-nvidia-api-key: initialized
+a3-tavily-api-key: initialized
+a3-ai-gateway-api-key: initialized
+a3-telegram-bot-token: initialized
+a3-gateway-password: initialized
+a3-gog-keyring-password: initialized
+a3-runtime: initialized
+a3-google-pipeline-client: initialized
+a3-openai-auth: initialized from completed USC browser OAuth
+a3-tailscale-auth: initialized with reusable ephemeral tagged key
+Secret values: not logged
+Runtime identity: named-secret accessor bindings only
+OpenAI and Tailscale: sign-in required
+Instance deployment: pending authentication
+PASS

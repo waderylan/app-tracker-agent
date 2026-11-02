@@ -6,10 +6,21 @@ import { once } from 'node:events';
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { deploymentPlan, parseCloudArgs } from '../../deploy/cloud.ts';
+import { deploymentPlan, parseCloudArgs, instanceManifest } from '../../deploy/cloud.ts';
 import { inspectShutdown, probeBucketAppend, probeGateway, probeGemma, runProbeCli } from '../../deploy/cloud-probes.ts';
 
 const cloud = { project: 'csci-599-hw3', region: 'us-west1', bucket: 'csci-599-hw3-agent-state', image: 'us-west1-docker.pkg.dev/csci-599-hw3/agent/assistant:phase-1', instance: 'a3-assistant' };
+test('instance manifest binds secret references and rejects public inference targets and mismatched origins', () => {
+  const connection = { publicOrigin: 'https://a3-assistant-533271794884.us-west1.run.app', ollamaHost: '100.66.43.79' };
+  const manifest = instanceManifest(cloud, connection);
+  const env = manifest.spec.containers[0].env;
+  assert.ok(env.some(entry => entry.name === 'GATEWAY_PASSWORD' && 'valueFrom' in entry));
+  assert.ok(env.every(entry => entry.name !== 'TAILSCALE_API_KEY'));
+  assert.equal('livenessProbe' in manifest.spec.containers[0], false);
+  assert.equal(manifest.spec.containers[0].startupProbe.httpGet.path, '/startupz');
+  assert.throws(() => instanceManifest(cloud, { ...connection, publicOrigin: 'https://other.example' }));
+  assert.throws(() => instanceManifest(cloud, { ...connection, ollamaHost: '8.8.8.8' }));
+});
 test('deployment is a print-only argv plan with scoped resources and unresolved secret delivery', async () => {
   const parsed = parseCloudArgs(['plan', ...Object.entries(cloud).flatMap(([key, value]) => [`--${key}`, value])]);
   assert.deepEqual(parsed, cloud);

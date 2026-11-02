@@ -100,7 +100,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 4.7, 4.8, 8.9; F55, F57, F67, F68, F69.
-- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, deploy/local/auth-login.ts, tests/cloud/, deploy/local/phase1.ts (gate only), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, deploy/local/auth-login.ts, docs/PRODUCT_SPEC.md (4.8 and Appendix A platform facts), deploy/boot.ts, tests/boot/, tests/cloud/, evidence/isolation/, evidence/persistence/, evidence/routing/, deploy/local/phase1.ts (gate only), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for cloud; node deploy/local/phase1.ts gate; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
@@ -370,3 +370,13 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b and does not include that separate documentation commit. No merge or cherry-pick was performed.
 
 - Owner authorization: Phase 1 gcloud setup/deployment and continued debugging are authorized. Open the Tailscale and OpenAI sign-in links after independent preparation.
+
+### P1-8 Live deployment progress
+
+- Owner authorizes Phase 1 gcloud setup and deployment. Every write names project csci-599-hw3; default project remains unset. Project-scoped audit records are in evidence/checks/cloud-scope.json.
+- Tested image uploaded to the HW3 Artifact Registry. Runtime secrets and resource-scoped accessor bindings are created. The Tailscale admin API credential remains laptop-only; the cloud receives a separate tagged ephemeral auth key.
+- OpenAI uses the owner's USC identity. Tailscale uses the owner's Gmail identity. Identifiers and current network status live only in the ignored accounts registry.
+- Tailnet begins with one verified laptop. The project policy allows only the cloud tag to its Ollama TCP port; policy validation includes denied owner-identity and SSH checks. Serve forwards tailnet traffic to loopback Ollama.
+- Instance API rejects livenessProbe. A36 uses a process watchdog and F74 records the observed limitation. Startup probing remains managed by the Instance.
+- instanceManifest builds the verified v1 Instance JSON with secret references, bucket mount, startup probe, 60-second termination grace, 1 CPU and 2 GiB. It contains no credential values.
+- Deployment request for job-assistant is accepted; image import and deployed checks are in progress.

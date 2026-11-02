@@ -13,6 +13,7 @@ import { startForwarder } from './forwarder.ts';
 import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolationReport } from './selfcheck.ts';
 import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
 import { createTelegramSink } from '../pipeline/src/adapters/telegram.ts';
+import { probeBucketAppend, probeGemma } from './cloud-probes.ts';
 
 const exec = promisify(execFile);
 
@@ -32,6 +33,23 @@ export async function waitForStartup(origin: string, { timeoutMs = 240000, signa
     await sleep(1000, undefined, { signal });
   }
   throw new Error('Gateway startup inspection/readiness timed out');
+}
+
+export function monitorHealth(url: string, unhealthy: () => void, { intervalMs = 30000, timeoutMs = 5000, failureThreshold = 3 } = {}) {
+  let failures = 0, checking = false;
+  const timer = setInterval(async () => {
+    if (checking) return;
+    checking = true;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+      await response.body?.cancel();
+      failures = response.ok ? 0 : failures + 1;
+    } catch { failures++; }
+    finally { checking = false; }
+    if (failures >= failureThreshold) { clearInterval(timer); unhealthy(); }
+  }, intervalMs);
+  timer.unref();
+  return () => clearInterval(timer);
 }
 
 export async function createGate(port: number, gatewayPort: number) {
@@ -104,6 +122,7 @@ export async function runBoot(env = process.env) {
   let gateway: ChildProcess | undefined, tailscaled: ChildProcess | undefined;
   let forwarder: Awaited<ReturnType<typeof startForwarder>> | undefined;
   let closing: Promise<void> | undefined;
+  let stopMonitoring: (() => void) | undefined;
   let cancelled = false;
   const startup = new AbortController();
   const checkpoint = () => { if (cancelled) throw new Error('Startup cancelled'); };
@@ -125,6 +144,7 @@ export async function runBoot(env = process.env) {
     startup.abort();
     closing = (async () => {
       gate.setReady(false);
+      stopMonitoring?.();
       const graceful = await stop(gateway);
       try { if (save && gateway && graceful) await flush(); else await event('shutdown_without_snapshot', { graceful }); }
       catch { code = 1; await event('flush_failed'); }
@@ -217,6 +237,18 @@ export async function runBoot(env = process.env) {
     await event('healthy', { local_test: local });
     checkpoint();
     gate.setReady(true);
+    stopMonitoring = monitorHealth('http://127.0.0.1:18789/healthz', () => { void event('gateway_unhealthy'); void shutdown(1); });
+    if (!local && env.PHASE1_PROBES === '1') {
+      const dir = join(bucketDir, 'checks', bootId);
+      void (async () => {
+        await mkdir(dir, { recursive: true });
+        const bucket = await probeBucketAppend(bucketDir);
+        await writeFile(join(dir, 'bucket.json'), JSON.stringify({ ...bucket, boot_id: bootId, environment: 'cloud-run-instance' }) + '\n');
+        const gemma = await probeGemma({ baseUrl: 'http://127.0.0.1:11435', model: 'gemma4:e4b' });
+        await writeFile(join(dir, 'gemma.json'), JSON.stringify({ ...gemma, boot_id: bootId, environment: 'cloud-run-instance', instance_origin: env.PUBLIC_ORIGIN }) + '\n');
+        await event('cloud_probes_complete');
+      })().catch(() => event('cloud_probe_failed'));
+    }
     return { bootId, shutdown, gate };
   } catch (error) {
     await event('boot_failed', { error: error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : 'startup_check_failed' });

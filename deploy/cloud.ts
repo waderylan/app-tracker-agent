@@ -3,6 +3,35 @@ import { pathToFileURL } from 'node:url';
 
 export type CloudOptions = { project: string; region: string; bucket: string; image: string; instance: string };
 
+export function instanceManifest(options: CloudOptions, connection: { publicOrigin: string; ollamaHost: string }) {
+  deploymentPlan(options);
+  const origin = new URL(connection.publicOrigin);
+  if (origin.origin !== connection.publicOrigin || origin.protocol !== 'https:' || !origin.hostname.startsWith(options.instance + '-') || !origin.hostname.endsWith(`.${options.region}.run.app`)) throw new Error('Use the instance HTTPS origin');
+  if (!/^100\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.\d{1,3}\.\d{1,3}$/.test(connection.ollamaHost) && !/^[a-z0-9.-]+\.ts\.net$/.test(connection.ollamaHost)) throw new Error('Use the laptop tailnet address');
+  const secretEnv = {
+    GATEWAY_PASSWORD: 'a3-gateway-password', TELEGRAM_BOT_TOKEN: 'a3-telegram-bot-token', TAILSCALE_AUTHKEY: 'a3-tailscale-auth',
+    GOG_KEYRING_PASSWORD: 'a3-gog-keyring-password', NVIDIA_API_KEY: 'a3-nvidia-api-key', TAVILY_API_KEY: 'a3-tavily-api-key', AI_GATEWAY_API_KEY: 'a3-ai-gateway-api-key',
+  };
+  const secretFile = (name: string, secret: string, path: string) => ({ name, secret: { secretName: secret, defaultMode: 292, items: [{ key: 'latest', path }] } });
+  return {
+    apiVersion: 'run.googleapis.com/v1', kind: 'Instance',
+    metadata: { name: options.instance, namespace: options.project, labels: { 'cloud.googleapis.com/location': options.region }, annotations: { 'run.googleapis.com/launch-stage': 'BETA', 'run.googleapis.com/ingress': 'all', 'run.googleapis.com/invoker-iam-disabled': 'true' } },
+    spec: {
+      serviceAccountName: `agent-runtime@${options.project}.iam.gserviceaccount.com`, restartPolicy: 'OnFailure', terminationGracePeriodSeconds: 60,
+      containers: [{
+        name: 'assistant', image: options.image, ports: [{ containerPort: 8080 }], resources: { limits: { cpu: '1', memory: '2Gi' } },
+        env: [
+          ...Object.entries(secretEnv).map(([name, secret]) => ({ name, valueFrom: { secretKeyRef: { name: secret, key: 'latest' } } })),
+          ...Object.entries({ RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', PUBLIC_ORIGIN: connection.publicOrigin, OLLAMA_TAILNET_HOST: connection.ollamaHost, GOG_KEYRING_BACKEND: 'file', NVIDIA_MODEL_ID: 'nvidia/nemotron-3.5-lightning-30b-a3b', NVIDIA_BACKUP_MODEL_ID: 'nvidia/nemotron-3.5-super-vl-120b-a12b', PHASE1_PROBES: '1' }).map(([name, value]) => ({ name, value })),
+        ],
+        volumeMounts: [{ name: 'state', mountPath: '/mnt/agent-state' }, { name: 'runtime', mountPath: '/run/secrets/runtime' }, { name: 'openai', mountPath: '/run/secrets/openai' }],
+        startupProbe: { httpGet: { path: '/startupz', port: 8080 }, timeoutSeconds: 3, periodSeconds: 5, failureThreshold: 48 },
+      }],
+      volumes: [{ name: 'state', csi: { driver: 'gcsfuse.run.googleapis.com', readOnly: false, volumeAttributes: { bucketName: options.bucket, mountOptions: 'uid=1000,gid=1000,file-mode=600,dir-mode=700' } } }, secretFile('runtime', 'a3-runtime', 'config.json'), secretFile('openai', 'a3-openai-auth', 'auth.json')],
+    },
+  };
+}
+
 export function deploymentPlan(options: CloudOptions) {
   const { project, region, bucket, image, instance } = options;
   if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project)) throw new Error('Invalid project ID');

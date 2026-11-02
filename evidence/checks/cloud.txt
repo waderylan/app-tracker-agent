@@ -1,44 +1,56 @@
 Suite: cloud
 Node: v22.23.2
 TAP version 13
-# Subtest: deployment is a print-only argv plan with scoped resources and unresolved secret delivery
-ok 1 - deployment is a print-only argv plan with scoped resources and unresolved secret delivery
+# Subtest: login helper opens only the official OAuth flow with the expected local callback
+ok 1 - login helper opens only the official OAuth flow with the expected local callback
   ---
-  duration_ms: 2.8266
+  duration_ms: 1.101
+  type: 'test'
+  ...
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 2 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 1.9392
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only argv plan with scoped resources and unresolved secret delivery
+ok 3 - deployment is a print-only argv plan with scoped resources and unresolved secret delivery
+  ---
+  duration_ms: 1.252
   type: 'test'
   ...
 # Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
-ok 2 - append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 4 - append probe checks new writer process visibility after each append and removes only its synthetic file
   ---
-  duration_ms: 221.9154
+  duration_ms: 203.1148
   type: 'test'
   ...
 # Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
-ok 3 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 5 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
   ---
-  duration_ms: 47.2992
+  duration_ms: 52.1699
   type: 'test'
   ...
 # Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
-ok 4 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 6 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
   ---
-  duration_ms: 28.2284
+  duration_ms: 23.7859
   type: 'test'
   ...
 # Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
-ok 5 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 7 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
   ---
-  duration_ms: 24.3118
+  duration_ms: 17.052
   type: 'test'
   ...
-1..5
-# tests 5
+1..7
+# tests 7
 # suites 0
-# pass 5
+# pass 7
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 479.4892
+# duration_ms 457.1339
 
 PASS
