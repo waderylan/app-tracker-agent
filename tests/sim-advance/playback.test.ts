@@ -40,7 +40,7 @@ test('seeding suppresses actions and requires a pipeline; no fixture accuracy is
   await engine({ ...base, pipeline }).seed();
   assert.equal(flags.seeding, true);
   for (const key of ['notifications', 'proposals', 'prep', 'search']) assert.equal(flags[key], false);
-  console.log('Replay/seed adapter contract checked with fixture callbacks; Phase 2-4 jobs absent');
+  console.log('Replay/seed contract checked with fixture callbacks; actual Phase 2 wiring is checked in sim-integration');
 });
 
 test('the complete saved scenario delivers once and calendar cancellations and reschedules persist', async () => {

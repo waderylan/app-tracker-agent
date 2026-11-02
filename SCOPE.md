@@ -111,6 +111,8 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 
 ### Phase 5: Simulator core and benchmark
 
+Combined Phase 2/5 integration results and current remaining dependencies are in WORK.md, "Phase 2 / Phase 5 integration review". Full benchmark scoring is deferred by the owner for the integration task.
+
 Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json`, routing table filled in `reports/performance-comparison.md`.
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |

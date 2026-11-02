@@ -38,6 +38,8 @@ Jev stays closed by default. The existing runtime `jev.gatePassed` switch alone 
 
 Phase 5 can consume these entry points without changing shared JSONL contracts:
 
+The combined branch provides `simulator/src/phase2-pipeline.ts` and `simulator/src/phase2-models.ts`. The simulator aliases `--pipeline-adapter phase2` and `--model-adapter phase2` load their factories. File replay runs this poll against decoded simulator RFC822 messages and calendar state; a separate workspace under the run directory owns its journal and ledger. No plan labels are passed to the pipeline or model inputs. See `simulator/README.md` for connected UI and CLI commands.
+
 ```ts
 import { createTasks } from './src/tasks.ts';
 import { createRouter } from '../router/router.ts';

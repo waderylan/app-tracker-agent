@@ -17,6 +17,18 @@ The queue holds briefs for the current phase. Review packets record each milesto
 
 ## Queue
 
+### Phase 2 / Phase 5 integration
+
+- Owner request: push phase/2 and phase/5 first, merge them locally on a new branch, connect the implementations and run integration checks.
+- Branch: integration/phase-2-5; source branches remain unchanged. Push of the source branches is authorized; the integration branch stays local.
+- Goal: connect P5-6/P5-7 to the actual Phase 2 poll and model factories, preserve both phase gates, and exercise the combined data path.
+- Spec IDs: PRODUCT_SPEC 4.3-4.6, 5.1-5.10, 7.0-7.4, 11.1-11.2; SIMULATOR_SPEC 11-15, 18.
+- Allowed paths: pipeline/, router/, simulator/, tests/, evidence/checks/, evidence/routing/, reports/performance-comparison.md, SCOPE.md and WORK.md. Owning spec edits only if an implementation change requires them; no new scope.
+- Acceptance: node pipeline/phase2.ts verify; node pipeline/phase2.ts gate; the eight simulator check suites; node tests/check.ts sim-integration; combined evidence in evidence/checks/phase2-5-integration.txt. Clearly distinguish actual pipeline with local model stubs, live provider checks and scored benchmarks.
+- Network: GitHub for the authorized branch pushes; npm registry for locked dependencies; localhost Ollama/test servers; NVIDIA NIM and Vercel AI Gateway for synthetic model checks.
+- Out of scope: main changes, integration-branch push, deployment, new email sends, unrequested inbox/calendar mutations, fabricated Phase 4 jobs or scores.
+- Dependencies: Phase 2 exists at 7fb6fa5; Phase 4 briefing/recap jobs are still absent. Record that limit without preventing poll-only integration.
+
 Phase 5 work uses `phase/5`, based on main commit `dc771d7`. The owner requested completion from the story and feedback, accepting simulator/authoring/STORY.md as the scenario basis. Owner review and the authorized real delivery probe are recorded in the packets. Other account writes and reset need explicit authorization. No cloud deployment, push or merge is part of Phase 5. Real scoring remains an attended step after the Phase 2 adapter exists. Acceptance commands below are implementation targets until their packets record execution.
 
 ### P5-1 Simulator planner
@@ -758,3 +770,18 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Phase 5 handoff: callable poll, task, source, model, redaction, routing and qualification APIs with examples are in pipeline/README.md. Existing section 6.9 schemas are unchanged. Corpus authoring, delivery, benchmark reports and scored qualification remain Phase 5-owned.
 - Verification limits: fixtures prove recovery/routing/privacy behavior; live synthetic probes prove the configured Gemma/NIM/Jev API shapes; live gog verifies mail reads and empty-calendar listing. No deployed poll, live calendar-event normalization or scored accuracy is claimed. No external mail/calendar writes, deployment, restart, cron registration, push or merge occurred. PROCESS_LOG.md is unchanged.
 - Remaining Phase 2 blockers / owner decisions / proposed backlog: none. Qualifying benchmark evidence is required before enabling Jev primary.
+
+## Phase 2 / Phase 5 integration review
+
+- Branch: integration/phase-2-5, in ../hw3-wt/phase-2-5. Both source branches were clean, pushed first and retained unchanged; evidence/checks/phase2-5-branches.json verifies matching remote commits.
+- Merge: 59a0cc4 combines phase/2 at 7fb6fa5 and phase/5 at 1ff40c6. WORK.md was the sole content conflict; both sets of briefs and review packets were preserved. Main remains dc771d7.
+- Owner scope: integration and a couple of live examples only. Full benchmark declined; no held-out test scoring, model download or Jev qualification was performed.
+- Wired: built-in Phase 2 pipeline/model adapter factories, isolated local journal and ledger, file-source RFC822 decoding, calendar state, actual poll, live model clients, comparison and UI journal discovery. The pipeline and model inputs never receive plan labels.
+- Reset and seed: local reset clears the connected assistant ledger so replay can process the same messages again. Seed drains multiple poll batches and marks completion only after backlog reaches zero; live refuses an incomplete seed.
+- Live findings: the first two-email check exposed a new invite being labeled scheduling_update and a local time being copied as UTC. The existing classification/time instructions now distinguish new bookings from changes and require correct timezone conversion. The same development examples pass after the correction.
+- Live evidence: evidence/checks/phase2-5-live.json records correct company, role, applied date, labels, recruiter-screen stage, UTC event time and one linked application. Gemma e4b, NVIDIA NIM and the Jev decision binding executed. No account writes or Telegram network sends. These are two-example integration checks, not accuracy measurements.
+- Local evidence: actual Phase 2 poll and HTTP clients run against scripted local model responses in sim-integration; checks cover non-job privacy, matching or proposals, duplicate processing, reset/replay and batched seeding suppression. No stub prediction is represented as provider quality.
+- Acceptance: Phase 2 verify/gate and Phase 1 regressions pass; all eight simulator suites and sim-integration pass. evidence/checks/phase2-5-integration.txt reports INTEGRATION_GATE=PASS.
+- Remaining phase work: P5-6 now has real poll integration; briefing/recap require Phase 4. P5-7 adapters are available; full scored evaluation is deferred by the owner. The full Phase 5 gate remains blocked for those reasons.
+- Operations: simulator/README.md documents --pipeline-adapter phase2 and --model-adapter phase2. The connected localhost UI uses synthetic file delivery and keeps notices local. Main, the deployed instance and the source branch files were not changed.
+- Proposed Backlog items: none.

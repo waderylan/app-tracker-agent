@@ -1,0 +1,46 @@
+{
+  "ts": "2026-11-02T19:26:21.055Z",
+  "mode": "live_models_local_file_sources",
+  "emails": 2,
+  "account_writes": 0,
+  "telegram_network_sends": 0,
+  "checks": {
+    "both_processed": true,
+    "labels_correct": true,
+    "stage_correct": true,
+    "event_time_correct": true,
+    "single_record": true,
+    "gemma_executed": true,
+    "nim_executed": true,
+    "zero_outgoing_canary_hits": true,
+    "jev_adapter_correct": true,
+    "company_role_correct": true,
+    "application_date_correct": true
+  },
+  "models": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "gemma4:e4b"
+  ],
+  "jev": {
+    "model": "typesafe-ai/jev-1.14.0",
+    "label_correct": true,
+    "stage_correct": true,
+    "confidence": 0.92
+  },
+  "classification": [
+    {
+      "label": "application_received",
+      "stage": null,
+      "event_start": null
+    },
+    {
+      "label": "invite",
+      "stage": "recruiter_screen",
+      "event_start": "2026-09-17T20:30:00.000Z"
+    }
+  ],
+  "benchmark_qualification": false,
+  "status": "PASS",
+  "integration_attempts": 2,
+  "correction": "Clarified new invitations versus scheduling changes and named-timezone UTC conversion using development scenario messages; held-out corpus untouched."
+}

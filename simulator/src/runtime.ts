@@ -29,9 +29,14 @@ export async function runtime(args: Record<string, any>) {
   const directory = resolve(args.state ?? join(root, 'scratch/phase5/run'));
   const delivery = mode === 'google' ? googleDelivery(targets, { account: args['confirm-account'], calendar: args['confirm-calendar'] }, true) : fixtureDelivery(join(directory, 'sink'), targets);
   let pipeline;
+  let clockFile = args['clock-file'] ? resolve(args['clock-file']) : undefined;
   if (args['pipeline-adapter']) {
-    pipeline = await moduleFrom(args['pipeline-adapter']);
-    if (pipeline.environment !== 'local' || ['poll', 'briefing', 'recap', 'health'].some(name => typeof pipeline[name] !== 'function')) throw new Error('Pipeline adapter must declare environment=local and implement poll, briefing, recap, health');
+    const module = await moduleFrom(args['pipeline-adapter'] === 'phase2' ? join(root, 'simulator/src/phase2-pipeline.ts') : args['pipeline-adapter']);
+    if (module.createPipelineAdapter) {
+      clockFile ??= join(directory, 'clock.txt');
+      pipeline = await module.createPipelineAdapter({ directory, clockFile, mode, targets, config: config.pipeline, envFile: args['env-file'], canaries: plan.events.flatMap(e => e.canaries) });
+    } else pipeline = module;
+    if (pipeline.environment !== 'local' || ['poll', 'health'].some(name => typeof pipeline[name] !== 'function')) throw new Error('Pipeline adapter must declare environment=local and implement poll and health');
   }
   if (args['journal-dir'] && !config.backlogLimit) config.backlogLimit = 100;
   const health = args['journal-dir'] ? async () => {
@@ -41,6 +46,6 @@ export async function runtime(args: Record<string, any>) {
     return { pending_backlog: latest.pending_backlog, gemma_ok: latest.gemma_ok };
   } : undefined;
   if (mode === 'google' && !health && !pipeline) throw new Error('Real delivery requires --journal-dir with poll summaries or a local pipeline adapter');
-  const core = engine({ plan, artifacts, directory, destination: digest(targets), delivery, pipeline, health, offset, backlogLimit: config.backlogLimit ?? 100, clockFile: args['clock-file'] ? resolve(args['clock-file']) : undefined, mode });
-  return { core, plan, artifacts, directory, config, mode, offset };
+  const core = engine({ plan, artifacts, directory, destination: digest(targets), delivery, pipeline, health, offset, backlogLimit: config.backlogLimit ?? 100, clockFile, mode });
+  return { core, plan, artifacts, directory, config, mode, offset, pipeline, journalDir: args['journal-dir'] ?? pipeline?.journalDir };
 }

@@ -5,7 +5,7 @@ import { digest, iso, shifted, type Artifact, type Plan } from './model.ts';
 import { append, locked, readJson, readLines, saveJson } from './storage.ts';
 import type { Delivery } from './delivery.ts';
 
-export type Pipeline = { poll(options: { clock: string; seeding: boolean; notifications: boolean; proposals: boolean; prep: boolean; search: boolean }): Promise<void>; briefing(at: string): Promise<void>; recap(at: string): Promise<void>; health(): Promise<{ pending_backlog: number; gemma_ok?: boolean }> };
+export type Pipeline = { poll(options: { clock: string; seeding: boolean; notifications: boolean; proposals: boolean; prep: boolean; search: boolean }): Promise<any>; briefing?(at: string): Promise<void>; recap?(at: string): Promise<void>; reset?(): Promise<void>; health(): Promise<{ pending_backlog: number; gemma_ok?: boolean }> };
 export type EngineOptions = { plan: Plan; artifacts: Map<string, Artifact>; directory: string; destination?: string; offset?: number; delivery: Delivery; pipeline?: Pipeline; health?: () => Promise<{ pending_backlog: number; gemma_ok?: boolean }>; backlogLimit?: number; clockFile?: string; mode: 'fixture' | 'google' };
 export function engine(options: EngineOptions) {
   const { plan, artifacts, directory, delivery, pipeline } = options;
@@ -17,7 +17,7 @@ export function engine(options: EngineOptions) {
   const identity = digest([plan, offset, options.mode, options.destination]);
   if (plan.events.some(e => e.kind === 'email' && !artifacts.has(e.id))) throw new Error('Missing authored artifacts; delivery refused');
   const time = (v: string) => iso(Date.parse(v) + offset);
-  const defaultState = () => ({ identity, run, cursor: time(plan.start), jobs: [] as string[] });
+  const defaultState = () => ({ identity, run, cursor: time(plan.start), seed_complete: false, jobs: [] as string[] });
   const readState = async () => { const s = await readJson(statePath, defaultState()); if (s.identity !== identity) throw new Error('Run configuration changed; use a separate run directory'); return s; };
   async function step(target: string, seed = false) {
     return locked(lockPath, async () => {
@@ -59,6 +59,10 @@ export function engine(options: EngineOptions) {
           const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles' }).format(new Date(minute));
           const job = parts === '07:30' ? 'briefing' : parts === '18:30' ? 'recap' : null;
           if (job && !state.jobs.includes(`${date}:${job}`)) {
+            if (!pipeline[job]) {
+              await append(join(directory, 'operations.jsonl'), { ts: new Date().toISOString(), simulated_at: clock, type: 'job_unavailable', job });
+              continue;
+            }
             // Replay calls jobs at the step clock, never rewinds after polling.
             await pipeline[job](target); state.jobs.push(`${date}:${job}`);
           }
@@ -75,7 +79,7 @@ export function engine(options: EngineOptions) {
     async show(limit = 20) {
       const s = await readState();
       const complete = new Set((await readLines(journalPath)).filter(r => r.type === 'delivery').map(r => r.event_id));
-      return { run, cursor: s.cursor, mode: options.mode, health: options.health ? await options.health() : pipeline ? await pipeline.health() : null, upcoming: plan.events.filter(e => !complete.has(e.id)).slice(0, limit).map(e => ({ id: e.id, at: time(e.at), label: e.label, company: e.company, kind: e.kind, planted_case: e.planted_case })) };
+      return { run, cursor: s.cursor, mode: options.mode, health: options.health ? await options.health() : pipeline ? await pipeline.health() : null, unavailable_jobs: pipeline ? ['briefing', 'recap'].filter(job => !pipeline[job]) : [], upcoming: plan.events.filter(e => !complete.has(e.id)).slice(0, limit).map(e => ({ id: e.id, at: time(e.at), label: e.label, company: e.company, kind: e.kind, planted_case: e.planted_case })) };
     },
     async advance(to: string, stepMinutes = 10) {
       if (!pipeline || !options.clockFile) throw new Error('Replay needs a local pipeline adapter and clock file');
@@ -98,13 +102,28 @@ export function engine(options: EngineOptions) {
     },
     async seed() {
       if (!pipeline) throw new Error('Seeding needs the real local pipeline adapter; no history is processed by a stub');
-      return step(time(iso(Date.parse(plan.showcase.start) - 1)), true);
+      const target = time(iso(Date.parse(plan.showcase.start) - 1));
+      let result = await step(target, true);
+      let previous = Infinity;
+      for (;;) {
+        const health = await pipeline.health();
+        if (health.pending_backlog === 0) {
+          if (result.cursor !== target) { const next = await step(target, true); result = { ...next, delivered: result.delivered + next.delivered }; continue; }
+          await locked(lockPath, async () => { const state = await readState(); state.seed_complete = true; await saveJson(statePath, state); });
+          return { ...result, seed_complete: true, pending_backlog: 0 };
+        }
+        if (health.pending_backlog >= previous) return { ...result, paused: true, seed_complete: false, pending_backlog: health.pending_backlog };
+        previous = health.pending_backlog;
+        const next = await step(target, true);
+        result = { ...next, delivered: result.delivered + next.delivered };
+      }
     },
     async reset(confirmed: boolean) {
       if (!confirmed) throw new Error('Reset requires explicit confirmation');
       return locked(lockPath, async () => {
         await readState();
         await delivery.reset(await readLines(journalPath));
+        if (pipeline?.reset) await pipeline.reset();
         await writeFile(journalPath, '');
         await saveJson(statePath, defaultState());
       });

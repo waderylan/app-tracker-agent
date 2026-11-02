@@ -50,12 +50,13 @@ export async function main(values = process.argv.slice(2)) {
     const { benchmark, reportMarkdown } = await import('./benchmark.ts');
     if (!args['model-adapter']) throw new Error('Phase 2 model adapter missing; scored benchmark not available');
     if (!args['confirm-scored']) throw new Error('Scored run requires --confirm-scored and owner attendance');
-    const mod = await moduleFrom(args['model-adapter']);
+    const mod = await moduleFrom(args['model-adapter'] === 'phase2' ? join(root, 'simulator/src/phase2-models.ts') : args['model-adapter']);
+    const adapters = mod.createModelAdapters ? await mod.createModelAdapters({ envFile: args['env-file'], models: args.models?.split(',') }) : mod.adapters;
     const events = JSON.parse(await readFile(join(root, 'simulator/data/corpus-plan.json'), 'utf8'));
     const artifacts = await loadValidated(events, join(root, 'simulator/data/corpus'), join(root, 'simulator/authoring/blocklist.txt'));
     if (!['dev', 'test'].includes(args.split) || !args.output) throw new Error('benchmark requires --split dev|test and --output');
     if (args.fixture && args.report && resolve(args.report) === join(root, 'reports/performance-comparison.md')) throw new Error('Fixture output cannot replace the provider comparison report');
-    const report = await benchmark({ events, artifacts, rows: await readLines(join(root, 'simulator/data/corpus-index.jsonl')), adapters: mod.adapters, split: args.split, output: args.output, execute: !!args.execute, fixture: !!args.fixture, threshold: Number(args.threshold ?? .8) });
+    const report = await benchmark({ events, artifacts, rows: await readLines(join(root, 'simulator/data/corpus-index.jsonl')), adapters, split: args.split, output: args.output, execute: !!args.execute, fixture: !!args.fixture, threshold: Number(args.threshold ?? .8) });
     if (args.report) await writeFile(args.report, reportMarkdown(report));
     console.log(JSON.stringify({ status: report.status, fixture: report.fixture, summary: report.summary })); return;
   }
@@ -74,6 +75,7 @@ export async function main(values = process.argv.slice(2)) {
     const end = Date.parse(app.plan.showcase.end) + app.offset;
     if (Date.now() < start) throw new Error('Showcase has not started; use the fixed start time when it is due');
     const existing = await readLines(join(app.directory, 'delivery.jsonl'));
+    if (!(await app.core.state()).seed_complete) throw new Error('Assistant history is not fully processed; complete seed before live delivery');
     const seededIds = new Set(existing.filter(r => r.type === 'delivery').map(r => r.event_id));
     if (app.plan.events.some(e => Date.parse(e.at) + app.offset < start && !seededIds.has(e.id))) throw new Error('History is not seeded in this run directory; refusing a live backfill burst');
     let stop = false;
@@ -89,7 +91,7 @@ export async function main(values = process.argv.slice(2)) {
     await writeFile(args.output, await readFile(join(app.directory, 'delivery.jsonl'))); console.log('PASS delivery log exported'); return;
   }
   if (command === 'compare') {
-    const rows = await journalEntries(args['journal-dir']);
+    const rows = await journalEntries(app.journalDir);
     const report = compare(await readLines(join(app.directory, 'delivery.jsonl')), rows.filter(r => !r.type.startsWith('draft_') && !r.type.startsWith('calendar_') && r.type !== 'send_result'), rows, (await app.core.state()).cursor);
     if (args.output) await saveJson(args.output, report);
     console.log(JSON.stringify(report, null, 2)); return;

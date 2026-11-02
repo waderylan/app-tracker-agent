@@ -4,25 +4,25 @@ TAP version 13
 # Subtest: explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
 ok 1 - explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
   ---
-  duration_ms: 5.9648
+  duration_ms: 4.166
   type: 'test'
   ...
 # Subtest: native Ollama controls, NIM thinking switch, response identity and 404 backup
 ok 2 - native Ollama controls, NIM thinking switch, response identity and 404 backup
   ---
-  duration_ms: 83.7407
+  duration_ms: 59.7642
   type: 'test'
   ...
 # Subtest: schema failure and timeouts produce sanitized failures
 ok 3 - schema failure and timeouts produce sanitized failures
   ---
-  duration_ms: 38.375
+  duration_ms: 29.1988
   type: 'test'
   ...
 # Subtest: flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
 ok 4 - flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
   ---
-  duration_ms: 41.8098
+  duration_ms: 24.1674
   type: 'test'
   ...
 1..4
@@ -33,6 +33,6 @@ ok 4 - flag short-circuits both cloud providers, reverses on removal, and emits 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1731.6731
+# duration_ms 1095.3941
 
 PASS

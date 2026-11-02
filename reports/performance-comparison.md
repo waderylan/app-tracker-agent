@@ -2,7 +2,8 @@
 
 ## Setup
 
-- Pending Phase 2 model clients and attended scoring. No real benchmark metrics have been measured.
+- Phase 2 clients are connected through simulator/src/phase2-models.ts. The owner deferred the full benchmark for this integration task. No full benchmark accuracy, cost or latency comparison is claimed.
+- evidence/checks/phase2-5-live.json records two development-scenario emails processed with actual Gemma/NIM and the Jev decision binding. These checks are integration evidence, not held-out benchmark measurements.
 - Dataset: simulator/data/corpus-index.jsonl; 792 authored synthetic emails, 231 development and 561 held-out test examples. Class minimums and artifacts are checked in evidence/checks/sim-corpus.txt.
 - Runner: simulator/src/benchmark.ts. Scoring behavior, failures, calibration bins and model-input isolation are checked with fixtures in evidence/checks/sim-benchmark.txt. Fixture scores are not provider measurements.
 - Full agent-turn latency, thinking settings and Ollama hardware/model residency need actual attended captures.
