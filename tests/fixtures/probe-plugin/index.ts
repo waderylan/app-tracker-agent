@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs";
 import { Type } from "typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 
@@ -20,9 +21,11 @@ export default definePluginEntry({
     api.registerCommand({
       name: "probe",
       description: "Report the command handler context fields",
-      handler: async (context: Record<string, unknown>) => ({
-        text: `fields: ${Object.entries(context).map(([key, value]) => `${key}:${typeof value}`).sort().join(",")}`,
-      }),
+      handler: async (context: Record<string, unknown>) => {
+        const text = `fields: ${Object.entries(context).map(([key, value]) => `${key}:${typeof value}`).sort().join(",")}|sender=${context.senderId}|channel=${context.channel}|authorized=${context.isAuthorizedSender}|owner=${context.senderIsOwner}`;
+        appendFileSync("/tmp/probe-commands.log", `${text}\n`);
+        return { text };
+      },
     });
   },
 });

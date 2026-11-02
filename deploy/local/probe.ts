@@ -25,6 +25,7 @@ type Policy = {
   loadPaths?: string[];
   workspace?: string;
   alsoAllow?: string[];
+  extra?: Record<string, unknown>;
 };
 
 function docker(args: string[]) {
@@ -64,6 +65,7 @@ function configFor(policy: Policy) {
       entries: Object.fromEntries(plugins.map((id) => [id, { enabled: true }])),
       ...(loadPaths.length ? { load: { paths: loadPaths } } : {}),
     },
+    ...policy.extra,
   };
 }
 
@@ -328,8 +330,119 @@ async function promptCommand(): Promise<string[]> {
   return lines;
 }
 
-const probes: Record<string, () => Promise<string[]>> = { "tool-policy": toolPolicy, "prompt-command": promptCommand };
-const evidenceFiles: Record<string, string> = { "tool-policy": "s0-1-tool-policy.txt", "prompt-command": "s0-2-prompt-command.txt" };
+async function telegram(): Promise<string[]> {
+  process.loadEnvFile(resolve(root, "deploy/.env"));
+  const token = process.env.TELEGRAM_BOT_TOKEN_DEV as string;
+  const owner = process.env.TELEGRAM_OWNER_ID as string;
+  const stranger = "1000000001";
+  const lines: string[] = [];
+  const failures: string[] = [];
+  const stub = await startStub(STUB_PORT);
+  const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const redact = (text: string) => text.split(owner).join("<owner-id>").replace(/\s+/g, " ").slice(0, 220);
+  const ask = (text: string) => console.log(`ACTION: ${text}`);
+
+  const config = (name: string, options: { allowFrom: string[]; ownerAllowFrom: string[]; plugins: string[] }) =>
+    configFor({
+      plugins: options.plugins,
+      extra: {
+        channels: { telegram: { enabled: true, botToken: token, dmPolicy: "allowlist", allowFrom: options.allowFrom } },
+        commands: { ownerAllowFrom: options.ownerAllowFrom.map((id) => `telegram:${id}`) },
+      },
+    });
+
+  const sessionHistory = async (name: string): Promise<string> => {
+    const history = await cli(name, ["gateway", "call", "chat.history", "--params", JSON.stringify({ sessionKey: "agent:main:main", limit: 30 }), "--json"]).catch(() => "");
+    const commands = docker(["exec", name, "sh", "-c", "cat /tmp/probe-commands.log 2>/dev/null"]).out;
+    return `${history}\n${commands}`;
+  };
+
+  const waitFor = async (name: string, test: (history: string, log: string) => boolean, seconds: number) => {
+    for (let waited = 0; waited < seconds; waited += 5) {
+      const history = await sessionHistory(name);
+      const log = docker(["logs", name]).out;
+      if (test(history, log)) return { history, log, ok: true };
+      await sleep(5000);
+    }
+    return { history: await sessionHistory(name), log: docker(["logs", name]).out, ok: false };
+  };
+
+  const phase = async (name: string, options: Parameters<typeof config>[1], run: (name: string) => Promise<void>) => {
+    mkdirSync(resolve(scratch, name), { recursive: true });
+    prepareVolume(name, config(name, options));
+    try {
+      await startGateway(name);
+      await run(name);
+    } catch (error) {
+      failures.push(`${name}: ${(error as Error).message}`);
+    } finally {
+      writeFileSync(resolve(scratch, name, "gateway.log"), redact2(docker(["logs", name]).out, token));
+      removeRig(name);
+    }
+  };
+  const redact2 = (text: string, secret: string) => text.split(secret).join("<token>");
+
+  try {
+    await phase("s03-telegram-spec", { allowFrom: [owner], ownerAllowFrom: [owner], plugins: ["probe-plugin"] }, async (name) => {
+      const status = await cli(name, ["channels", "status", "--probe"]).catch((error) => String(error));
+      writeFileSync(resolve(scratch, name, "channels-status.txt"), redact2(status, token));
+      lines.push(`PLUGINS_ALLOW_ONLY_PROBE_TELEGRAM_RUNNING=${flag(/telegram[^\n]*(running|connected|ready|ok)/i.test(status) && !/not (running|configured)/i.test(status))} (plugins.allow lists only probe-plugin)`);
+    });
+
+    const plugins = ["probe-plugin", "telegram"];
+    await phase("s03-telegram-owner", { allowFrom: [owner], ownerAllowFrom: [owner], plugins }, async (name) => {
+      const status = await cli(name, ["channels", "status", "--probe"]).catch((error) => String(error));
+      writeFileSync(resolve(scratch, name, "channels-status.txt"), redact2(status, token));
+      lines.push(`PLUGINS_ALLOW_WITH_TELEGRAM_RUNNING=${flag(/telegram[^\n]*(running|connected|ready|ok)/i.test(status) && !/not (running|configured)/i.test(status))}`);
+
+      const sent = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: owner, text: "S0-3 probe: Bot API send while the gateway polls." }),
+      }).then((response) => response.json() as Promise<{ ok: boolean }>, (error) => ({ ok: false, error: String(error) }));
+      lines.push(`BOT_API_SEND_WHILE_GATEWAY_POLLS=${flag(sent.ok)}`);
+
+      ask("Send /probe to the bot, then send: hello");
+      const result = await waitFor(name, (history) => history.includes("fields:") && history.includes('"ok"'), 240);
+      writeFileSync(resolve(scratch, name, "history.json"), redact(result.history));
+      const reply = /fields: ([A-Za-z0-9_:,]+)\|sender=(\d+)\|channel=(\w+)\|authorized=(\w+)\|owner=(\w+)/.exec(result.history);
+      lines.push(`TELEGRAM_COMMAND_REACHED=${flag(Boolean(reply))}`);
+      lines.push(`TELEGRAM_CMD_CONTEXT_FIELDS=${reply?.[1] ?? "(none)"}`);
+      lines.push(`F21_SENDER_ID_IS_TELEGRAM_USER_ID=${flag(reply?.[2] === owner)} (channel ${reply?.[3]}, isAuthorizedSender ${reply?.[4]}, senderIsOwner ${reply?.[5]})`);
+      lines.push(`ALLOWED_SENDER_REACHES_MODEL=${flag(result.history.includes('"ok"'))}`);
+    });
+
+    await phase("s03-telegram-nonowner", { allowFrom: [owner], ownerAllowFrom: [stranger], plugins }, async (name) => {
+      ask("Send these three messages to the bot, in order: /probe  then  /config  then  /status");
+      const result = await waitFor(name, (_history, log) => (log.match(/Inbound message telegram:/g) ?? []).length >= 3, 240);
+      await sleep(10000);
+      const final = await waitFor(name, () => true, 5);
+      writeFileSync(resolve(scratch, name, "history.json"), redact(final.history));
+      const reply = /fields: ([A-Za-z0-9_:,]+)\|sender=(\d+)\|channel=(\w+)\|authorized=(\w+)\|owner=(\w+)/.exec(final.history);
+      lines.push(`NONOWNER_INBOUND_MESSAGES=${(result.log.match(/Inbound message telegram:/g) ?? []).length}`);
+      lines.push(`NONOWNER_PLUGIN_COMMAND_RUNS=${flag(Boolean(reply))} (commands.ownerAllowFrom lists another ID; isAuthorizedSender ${reply?.[4]}, senderIsOwner ${reply?.[5]})`);
+      lines.push("NONOWNER_BUILTIN_REPLIES=the replies to /config and /status go straight to Telegram and are not in the transcript or log; the owner reports them in WORK.md S0-3 packet");
+    });
+
+    await phase("s03-telegram-stranger", { allowFrom: [stranger], ownerAllowFrom: [stranger], plugins }, async (name) => {
+      const before = stub.requests.length;
+      ask("Send the message: blocked test (the bot should not answer)");
+      await sleep(45000);
+      const log = docker(["logs", name]).out;
+      lines.push(`ALLOWLIST_BLOCKS_OTHER_SENDER=${flag(stub.requests.length === before)} (allowFrom excludes the owner's ID; model requests ${stub.requests.length - before})`);
+      lines.push(`ALLOWLIST_LOG_MENTIONS_BLOCK=${flag(/block|denied|unauthor|not allowed|allowlist|pairing/i.test(log))}`);
+    });
+  } finally {
+    await stub.close();
+  }
+  lines.push("DEFERRED=a real second Telegram account (grader stand-in) is not available; ownership and allow-list behavior above use the owner's account with changed config (docs/ACCOUNTS.md)");
+  lines.push(...failures.map((failure) => `PROBE_FAILED ${failure}`));
+  lines.push(failures.length === 0 ? "PASS" : "FAIL");
+  return lines;
+}
+
+const probes: Record<string, () => Promise<string[]>> = { "tool-policy": toolPolicy, "prompt-command": promptCommand, telegram };
+const evidenceFiles: Record<string, string> = { "tool-policy": "s0-1-tool-policy.txt", "prompt-command": "s0-2-prompt-command.txt", telegram: "s0-3-telegram.txt" };
 const name = process.argv[2] ?? "";
 if (!probes[name]) {
   console.error(`usage: node deploy/local/probe.ts <${Object.keys(probes).join("|")}>`);
