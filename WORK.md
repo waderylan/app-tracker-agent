@@ -1,5 +1,107 @@
 # WORK
 
+## Phase 3 briefs
+
+### P3-1 Job tools
+
+- Goal/spec: implement SCOPE.md P3-1; PRODUCT_SPEC.md 10.3.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/plugin/, tests/phase3/, evidence/checks/tools-jobs.txt; WORK.md and P3-1 status in SCOPE.md.
+- Dependencies: Phase 2 reducer.
+- Acceptance: `node plugin/phase3.ts tools-jobs`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-2 Email reads
+
+- Goal/spec: implement SCOPE.md P3-2; PRODUCT_SPEC.md 3.6, 7.2, 10.3, 10.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/tools-email-read.txt; WORK.md and P3-2 status in SCOPE.md.
+- Dependencies: P3-1.
+- Acceptance: `node plugin/phase3.ts tools-email-read`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-3 Pending drafts
+
+- Goal/spec: implement SCOPE.md P3-3; PRODUCT_SPEC.md 3.6, 7.2, 8.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/tools-email-draft.txt; WORK.md and P3-3 status in SCOPE.md.
+- Dependencies: P3-2.
+- Acceptance: `node plugin/phase3.ts tools-email-draft`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-4 Approval commands
+
+- Goal/spec: implement SCOPE.md P3-4; PRODUCT_SPEC.md 8.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/approval-gate.txt; WORK.md and P3-4 status in SCOPE.md.
+- Dependencies: P3-3.
+- Acceptance: `node plugin/phase3.ts approval-gate`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-5 Calendar
+
+- Goal/spec: implement SCOPE.md P3-5; PRODUCT_SPEC.md 3.7, 8.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, pipeline/src/adapters/schedule.ts, tests/phase3/, evidence/checks/tools-calendar.txt; WORK.md and P3-5 status in SCOPE.md.
+- Dependencies: P3-4; existing calendar selectors.
+- Acceptance: `node plugin/phase3.ts tools-calendar`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-6 KB and corrections
+
+- Goal/spec: implement SCOPE.md P3-6; PRODUCT_SPEC.md 3.1, 9.3.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/tools-kb.txt; WORK.md and P3-6 status in SCOPE.md.
+- Dependencies: P3-4; poll KB fold.
+- Acceptance: `node plugin/phase3.ts tools-kb`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-7 Weather and search
+
+- Goal/spec: implement SCOPE.md P3-7; PRODUCT_SPEC.md 10.5, 10.6.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, pipeline/src/adapters/weather.ts, pipeline/src/adapters/research.ts, tests/phase3/, evidence/checks/tools-weather.txt, evidence/checks/tools-search.txt; WORK.md and P3-7 status in SCOPE.md.
+- Dependencies: P3-1.
+- Acceptance: `node plugin/phase3.ts tools-weather tools-search`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-8 Skills and workspace
+
+- Goal/spec: implement SCOPE.md P3-8; PRODUCT_SPEC.md 9.1, 10.1.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: skills/, workspace/, plugin/, deploy/Dockerfile, deploy/boot.ts, tests/phase3/, evidence/demo/local-tool-transcript.md; WORK.md and P3-8 status in SCOPE.md.
+- Dependencies: P3-1 through P3-7.
+- Acceptance: `node plugin/phase3.ts demo`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-9 Security and integration
+
+- Goal/spec: implement SCOPE.md P3-9; PRODUCT_SPEC.md 8.7, 11.3.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, tests/plugin/, security/AUDIT.md, evidence/checks/, evidence/isolation/selfcheck-negative.txt, evidence/demo/local-tool-transcript.md, README.md, pipeline/README.md, deploy/local/phase1.ts; WORK.md and P3-9 status in SCOPE.md.
+- Dependencies: P3-1 through P3-8.
+- Acceptance: `node plugin/phase3.ts security`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+
 The queue holds briefs for the current phase. Review packets record each milestone on the phase branch.
 
 ## Brief template
