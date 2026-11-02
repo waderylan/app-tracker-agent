@@ -124,6 +124,8 @@ export async function runBoot(env = process.env) {
   let closing: Promise<void> | undefined;
   let stopMonitoring: (() => void) | undefined;
   let cancelled = false;
+  let stage = 'restore';
+  const step = async (name: string) => { stage = name; await event('startup_step', { stage }); };
   const startup = new AbortController();
   const checkpoint = () => { if (cancelled) throw new Error('Startup cancelled'); };
   const childEnv = { ...env, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: join(stateDir, 'openclaw.json'), OPENCLAW_GATEWAY_PASSWORD: env.GATEWAY_PASSWORD, BOOT_ID: bootId, CLOCK_FILE: runtime.paths.clockFile ?? '', XDG_CONFIG_HOME: join(stateDir, 'config'), GOG_KEYRING_BACKEND: 'file' };
@@ -160,6 +162,7 @@ export async function runBoot(env = process.env) {
     const restored = await restoreLatest({ stateDir, bucketDir });
     checkpoint();
     await event('state_restored', { restored: restored.restored });
+    await step('configuration');
     await mkdir(workspaceDir, { recursive: true });
     const seed = resolve(fileURLToPath(new URL('../workspace-seed', import.meta.url)));
     const source = await readdir(seed).catch(() => []);
@@ -184,15 +187,13 @@ export async function runBoot(env = process.env) {
     if (!local) {
       if (!restored.restored && !env.OPENAI_AUTH_FILE) throw new Error('First boot requires an OpenAI OAuth seed');
       if (!restored.restored) {
-        const seed = join(stateDir, 'agents/main/agent/auth-profiles.json');
-        await mkdir(dirname(seed), { recursive: true, mode: 0o700 });
-        await writeFile(seed, await readFile(env.OPENAI_AUTH_FILE!), { mode: 0o600 });
-        await exec('openclaw', ['doctor', '--fix', '--non-interactive', '--no-workspace-suggestions'], { env: childEnv, timeout: 120000, maxBuffer: 4 * 1024 * 1024 });
-        await rm(seed, { force: true });
+        await step('oauth_seed');
+        await exec(process.execPath, [fileURLToPath(new URL('./auth.ts', import.meta.url)), env.OPENAI_AUTH_FILE!], { env: childEnv, timeout: 60000, maxBuffer: 1024 * 1024 });
         checkpoint();
       }
     }
     if (!local) {
+      await step('tailscale');
       const socket = join(stateDir, 'tailscale/tailscaled.sock');
       await mkdir(dirname(socket), { recursive: true, mode: 0o700 });
       await rm(socket, { force: true });
@@ -213,24 +214,32 @@ export async function runBoot(env = process.env) {
       checkpoint();
     }
     config = JSON.parse(await readFile(childEnv.OPENCLAW_CONFIG_PATH, 'utf8'));
+    await step('config_validation');
     validateOpenClaw(config, runtime);
     await cli(['config', 'validate', '--json']);
     checkpoint();
+    await step('gateway_startup');
     gateway = spawn('openclaw', ['gateway', 'run'], { env: childEnv, stdio: 'inherit' });
     gateway.on('error', () => void shutdown(1, false));
     gateway.once('exit', () => { if (!closing) void shutdown(1, false); });
     await waitForStartup('http://127.0.0.1:18789', { signal: startup.signal });
     checkpoint();
+    await step('background_jobs');
     assertNoBackgroundJobs(await cli(['automations', 'list', '--json']));
+    await step('session_creation');
     await cli(['gateway', 'call', 'sessions.create', '--params', '{"key":"agent:main:main","agentId":"main"}', '--json']);
     checkpoint();
+    await step('effective_tools');
     const effective = await cli(['gateway', 'call', 'tools.effective', '--params', '{"sessionKey":"agent:main:main"}', '--json']);
     assertEffectiveTools(effective);
     if (!local) {
+      await step('oauth_inference');
       const auth = await cli(['gateway', 'call', 'models.probe', '--params', '{"provider":"openai","agentId":"main","timeoutMs":20000}', '--json']);
       assertOpenAIProbe(auth);
     }
+    await step('maintenance_jobs');
     for (const job of ['snapshot', 'logexport']) await cli(['cron', 'add', '--name', job, '--declaration-key', `a3:${job}`, '--every', '1h', '--command-argv', JSON.stringify([process.execPath, '/opt/a3/deploy/boot.ts', job]), '--no-deliver', '--json']);
+    await step('isolation_report');
     const report = await isolationReport({ effective, config, runtime, bootId });
     await mkdir(join(bucketDir, 'isolation'), { recursive: true });
     await writeFile(join(bucketDir, 'isolation', `startup-${bootId}.json`), JSON.stringify(report, null, 2) + '\n');
@@ -251,7 +260,8 @@ export async function runBoot(env = process.env) {
     }
     return { bootId, shutdown, gate };
   } catch (error) {
-    await event('boot_failed', { error: error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : 'startup_check_failed' });
+    const failure = error as any;
+    await event('boot_failed', { stage, error: error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : 'startup_check_failed', exit_code: typeof failure?.code === 'number' ? failure.code : undefined, signal: ['SIGTERM', 'SIGKILL'].includes(failure?.signal) ? failure.signal : undefined, timed_out: failure?.killed === true });
     if (!local && !cancelled && env.TELEGRAM_BOT_TOKEN) await createTelegramSink({ token: env.TELEGRAM_BOT_TOKEN, chatId: runtime.approverIds[0] }).send(`Assistant boot ${bootId} failed its startup checks. Inspect lifecycle logs.`, `boot-failed:${bootId}`).catch(() => {});
     await shutdown(1, false);
     throw new Error('Boot failed; inspect lifecycle events and gateway logs');

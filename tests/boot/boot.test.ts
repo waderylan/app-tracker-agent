@@ -4,6 +4,14 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { createConnection } from 'node:net';
 import { createGate, waitForStartup, monitorHealth } from '../../deploy/boot.ts';
+import { openAIProfiles } from '../../deploy/auth.ts';
+
+test('OAuth seed admits complete OpenAI profiles and excludes unrelated credentials', () => {
+  const profile = { provider: 'openai', type: 'oauth', access: 'synthetic-access', refresh: 'synthetic-refresh', expires: Date.now() + 3600000 };
+  assert.deepEqual(openAIProfiles({ profiles: { 'openai:owner': profile, 'other:owner': { provider: 'other', type: 'oauth' } } }), [['openai:owner', profile]]);
+  assert.throws(() => openAIProfiles({ profiles: { 'openai:owner': { ...profile, refresh: '' } } }));
+  assert.throws(() => openAIProfiles({ profiles: { 'other:owner': { provider: 'other', type: 'oauth' } } }));
+});
 
 test('gateway is inaccessible until startup checks finish; health and forwarding track readiness', async () => {
   let healthy = true;

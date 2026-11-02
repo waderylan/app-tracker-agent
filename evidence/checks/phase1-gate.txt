@@ -4,11 +4,11 @@ PASS evidence/checks/config.txt
 PASS evidence/checks/plugin-load.txt
 PASS evidence/checks/boot-local.txt
 PASS evidence/isolation/startup-report-local.json
-FAIL evidence/persistence/snapshot-restore-local.txt
+PASS evidence/persistence/snapshot-restore-local.txt
 PASS evidence/checks/telegram-sink.txt
 PASS evidence/checks/cloud.txt
 ATTENDED evidence/isolation/startup-report-cloud.json
 ATTENDED evidence/routing/first-gemma-call.json
-ATTENDED evidence/persistence/bucket-config.txt
-LOCAL_GATE=FAIL
-PHASE_GATE=FAIL
+PASS evidence/persistence/bucket-config.txt
+LOCAL_GATE=PASS
+PHASE_GATE=ATTENDED
