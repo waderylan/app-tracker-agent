@@ -17,6 +17,97 @@ The queue holds briefs for the current phase. Review packets record each milesto
 
 ## Queue
 
+Phase 5 work uses `phase/5`, based on main commit `dc771d7`. The owner requested completion from the story and feedback, accepting simulator/authoring/STORY.md as the scenario basis. Account writes and reset still need explicit authorization. No cloud deployment, push or merge is part of Phase 5. The 50-email owner review and scored/model or first-delivery attended checks remain separate acceptance steps. Acceptance commands below are implementation targets until their packets record execution.
+
+### P5-1 Simulator planner
+
+- Goal: generate the fictional world, application lifecycles, noise, hard cases, canaries and showcase window.
+- Spec IDs: SIMULATOR_SPEC 3, 4, 6-9; PERSONA search targets.
+- Allowed paths: simulator/; tests/simulator/; evidence/checks/simulator.txt; WORK.md and the P5-1 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Owner-authorized story edits: docs/SIMULATOR_SPEC.md sections 4, 7 and matching validation; docs/PRODUCT_SPEC.md L48-L49 index. No phase items or dependencies added.
+- Acceptance checks: `node tests/check.ts simulator`; verify deterministic plans, lifecycle consistency, required coverage and showcase events; save PASS or FAIL in evidence/checks/simulator.txt.
+- Out of scope: authored prose before story approval, real account writes, assistant behavior, new dependencies, push or merge.
+- Stop conditions: owner story decision needed or conflict with the owning specification.
+- Depends on: P1-1, complete on the branch base.
+- Needs human: review the detailed story draft before email generation. Network: none.
+
+### P5-2 Authoring contract and validator
+
+- Goal: define the authoring guide, blocklist, artifact format and deterministic validator.
+- Spec IDs: SIMULATOR_SPEC 5.
+- Allowed paths: simulator/; tests/sim-validate-tool/; evidence/checks/sim-validate-tool.txt; WORK.md and the P5-2 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-validate-tool`; exercise missing, extra and stale artifacts, required facts, similarity and forbidden content; save PASS or FAIL in evidence/checks/sim-validate-tool.txt.
+- Out of scope: new product or simulator decisions without the scope-change workflow, real account writes, push or merge.
+- Stop conditions: an unresolved content-format or date-mapping decision prevents a consistent contract.
+- Depends on: P5-1 plan interface.
+- Needs human: approval for any specification change through scope-change. Network: none.
+
+### P5-3 Authored scenario content
+
+- Goal: author and validate scenario emails and invitation descriptions in batches.
+- Spec IDs: SIMULATOR_SPEC 5.1-5.4.
+- Allowed paths: simulator/data/; tests/sim-validate/; evidence/checks/sim-validate.txt; WORK.md and the P5-3 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-validate`; validate the complete artifact set and record the owner's stratified review of at least 50 emails; save PASS or FAIL in evidence/checks/sim-validate.txt.
+- Out of scope: runtime LLM dependency, unapproved story changes, account delivery, push or merge.
+- Stop conditions: story approval or required owner review remains outstanding.
+- Depends on: P5-1, P5-2 and owner story approval.
+- Needs human: review at least 50 emails across labels. Network: none from simulator code.
+
+### P5-4 Benchmark corpus
+
+- Goal: produce the corpus index, additional authored examples and development/test split.
+- Spec IDs: SIMULATOR_SPEC 5, 14.1, 15; PRODUCT_SPEC 5.6.
+- Allowed paths: simulator/; tests/sim-corpus/; evidence/checks/sim-corpus.txt; WORK.md and the P5-4 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-corpus`; verify artifact validity, class minimums, split allocation and truth fields; save PASS or FAIL in evidence/checks/sim-corpus.txt.
+- Out of scope: inserting benchmark-only mail into Gmail, scored model calls, push or merge.
+- Stop conditions: required coverage cannot be met by the current artifacts.
+- Depends on: P5-1, P5-2; reuse P5-3 artifacts where suitable.
+- Needs human: none beyond approved authoring direction. Network: none.
+
+### P5-5 Mail and calendar delivery
+
+- Goal: implement test-account mail import, calendar delivery, delivery logs and guarded reset.
+- Spec IDs: SIMULATOR_SPEC 10, 13.2, 14.1, 17, 18.
+- Allowed paths: simulator/; tests/sim-delivery/; evidence/checks/sim-delivery.txt; WORK.md and the P5-5 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-delivery`; verify fixture delivery and account-target refusal; when explicitly authorized, inspect real test-account threading, dates, read state and calendar results; save PASS or FAIL with the check's actual coverage in evidence/checks/sim-delivery.txt.
+- Out of scope: personal accounts, writes without owner authorization, unconfirmed reset, simulator credentials in cloud storage, push or merge.
+- Stop conditions: unavailable test-account access or pending authorization for the attended check.
+- Depends on: P5-1, P5-2, P5-3.
+- Needs human: first real delivery run; explicit account-write authorization. Network: localhost for fixtures; Google Gmail/Calendar endpoints only for the authorized attended run.
+
+### P5-6 Playback, seeding and comparison
+
+- Goal: implement the specified headless controls, backlog pause, clock-driven local replay and result comparison.
+- Spec IDs: SIMULATOR_SPEC 11-14, 18; PRODUCT_SPEC 4.5, 11.2.
+- Allowed paths: simulator/; tests/sim-advance/; evidence/checks/sim-advance.txt; WORK.md and the P5-6 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-advance`; verify clock steps, due delivery, backlog pause/resume, seed suppression and comparison; identify actual versus fixture integration coverage in evidence/checks/sim-advance.txt.
+- Out of scope: editing Phase 2-4 behavior, cloud replay, unattended account writes, production seeding/upload, the Phase 6 live evidence run, push or merge.
+- Stop conditions: missing pipeline jobs prevent real integration; continue independent fixture checks.
+- Depends on: P5-5; Phases 2-4 job interfaces for actual assistant replay.
+- Needs human: explicit authorization before any real account writes or production seed upload. Network: localhost for fixtures; Google endpoints only within separately authorized delivery.
+
+### P5-7 Model benchmark
+
+- Goal: implement and run T1-T3 evaluation, Jev calibration/gate evaluation and report tables.
+- Spec IDs: PRODUCT_SPEC 5.6, 5.10, 11.1, 11.4; SIMULATOR_SPEC 15.
+- Allowed paths: simulator/; tests/sim-benchmark/; evidence/checks/sim-benchmark.txt; evidence/routing/benchmark-test.json; reports/performance-comparison.md; WORK.md and the P5-7 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-benchmark` verifies scoring and report construction with fixtures; the attended scored run writes evidence/routing/benchmark-test.json and fills the routing table from actual results.
+- Out of scope: tuning on the scored test split, fabricated measurements, live router changes without the owning brief and decision workflow, push or merge.
+- Stop conditions: model clients, access or owner attendance unavailable for scored calls.
+- Depends on: P5-4 and Phase 2 model clients/tasks for actual evaluation.
+- Needs human: scored runs and any required local model-size setup. Network: localhost Ollama, NVIDIA NIM and Vercel AI Gateway for authorized model checks.
+
+### P5-8 Optional localhost UI
+
+- Goal: provide the specified thin local interface over the completed headless simulator.
+- Spec IDs: SIMULATOR_SPEC 16; SCOPE Cut order 1.
+- Allowed paths: simulator/; tests/sim-ui/; evidence/checks/sim-ui.txt; WORK.md and the P5-8 status row in SCOPE.md. Scratch output: scratch/phase5/.
+- Acceptance checks: `node tests/check.ts sim-ui`; verify localhost binding and delegation to core commands; inspect the implemented views and save actual check coverage in evidence/checks/sim-ui.txt.
+- Out of scope: cloud or tailnet exposure, a second implementation of core behavior, new dependencies without the owning decision workflow, push or merge.
+- Stop conditions: core incomplete or the owner defers this first-cut optional item.
+- Depends on: P5-1 through P5-7; build last.
+- Needs human: UI framework decision if one is required. Network: localhost; bucket reads only when separately authorized.
+
 Phase 1 is complete and merged into `main`. Future phase branches use the current `main` as their base. The briefs and review packets below record accepted work; phase status is in SCOPE.md and present deployment operations are in docs/DEPLOYMENT.md. Interactive sign-ins require the owner. P2-1a belongs to Phase 2.
 
 ### Deployment handoff documentation
@@ -131,6 +222,17 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Proposed Backlog items:
 
 ## Review packets
+
+### P5-1 Simulator planner
+
+- Status: done.
+- Acceptance: `node tests/check.ts simulator`; evidence/checks/simulator.txt ends PASS.
+- Changed: seeded world and stable event IDs; applied and sourced records; overlapping hiring timelines; canonical authoring dates; five offers; two eight-round loops; one final cancelled after the role filled; recruiter silence; calendars, deadlines, noise, injection cases and canaries.
+- Evidence proves: reproducibility, story coverage, chronological reply references, application ordering, daytime response bias, all-day application traffic and daylight-saving conversion.
+- Assumptions: the seven-week first-pass configuration is the committed scenario; canonical dates can be shifted for delivery through authored bindings. Existing stage names describe repeated rounds. Small-scenario coverage takes precedence over nominal funnel shares.
+- Dependencies: none for planning. Phase 2-4 jobs are absent from this branch; later real pipeline integration remains separate from fixture checks.
+- Owner review: the request to complete Phase 5 accepts the story basis; authored-email review is still required under P5-3.
+- Proposed Backlog items: none.
 
 ### S0-1 Local OpenClaw rig and tool-policy probe
 

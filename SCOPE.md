@@ -115,7 +115,7 @@ Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-v
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P5-1 | Planner: world, funnel, minimums, showcase window, noise, hard cases, injection emails, canaries | Proactive, Security | SIMULATOR_SPEC 3, 4, 6-9 | `evidence/checks/simulator.txt` | not started | no |
+| P5-1 | Planner: world, funnel, minimums, showcase window, noise, hard cases, injection emails, canaries | Proactive, Security | SIMULATOR_SPEC 3, 4, 6-9 | `evidence/checks/simulator.txt` | done | no |
 | P5-2 | Authoring guide, blocklist, file format, validator | Proactive | SIMULATOR_SPEC 5 | `evidence/checks/sim-validate-tool.txt` | not started | no |
 | P5-3 | Authored live-plan emails and invitation descriptions, in batches | Proactive | SIMULATOR_SPEC 5.4 | `evidence/checks/sim-validate.txt` | not started | yes (50-email review) |
 | P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | not started | no |

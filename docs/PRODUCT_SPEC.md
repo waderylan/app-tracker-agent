@@ -128,6 +128,8 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L45 | Authored email files | SIMULATOR_SPEC 5 |
 | L46 | Jev live path gated by the benchmark | 5.10 |
 | L47 | `/jobstatus` correction command | 3.1 |
+| L48 | Simulator response hours and overlapping timelines | SIMULATOR_SPEC 4.2, 4.5 |
+| L49 | Simulator offer target and hiring-process setbacks | SIMULATOR_SPEC 4.3, 7 |
 
 ## 1. Overview
 

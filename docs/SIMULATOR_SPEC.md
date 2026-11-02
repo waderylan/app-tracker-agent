@@ -2,7 +2,7 @@
 
 Test harness for the job-search assistant. It builds a fictional world for the persona in `PERSONA.md`, delivers its email into the dedicated test Gmail account and its calendar invitations and background events into the test calendar, and records the true label of everything it delivers. Product behavior is in `PRODUCT_SPEC.md`; references like A8 and L35 point to its decision register.
 
-Status as of 2026-10-29: requirements only, no code. Decisions are locked except section 19 and the rows tagged U.
+Status as of 2026-11-02: story requirements updated by the owner; planner and delivery code not built. Decisions are locked except section 19 and the rows tagged U. The authored story draft is in `../simulator/authoring/STORY.md`.
 
 Tags: V verified on an official documentation page, P partly verified, U unverified.
 
@@ -57,8 +57,10 @@ Target role shares (aggregate): applied AI and agent engineer about 38%, general
 ### 4.2 Cadence
 
 - About 6 applications per weekday, fewer on weekends, with jitter, over about 16 weeks. That is roughly 500 applications.
-- Application times cluster in weekday working hours with some evening and night submissions.
-- Confirmation emails arrive minutes to a day after the application.
+- William applies at all times of day (L48).
+- Positive employer responses arrive primarily between 06:00 and 17:00 in William's local timezone, America/Los_Angeles. This is a preference, not a delivery cutoff (L48).
+- Automated confirmation emails arrive minutes to a day after the application, including outside employer response hours.
+- Noise arrives at all times of day.
 - First-pass targets (A51): about 100 applications, about 60 companies, about 7 weeks, noise about 50% in 5 categories (brokerage with canaries, job-alert digests, time-slot noise, newsletters, receipts), no web UI. The numbers scale up through configuration without redesign. Seeding is capped at about 1,000 inbox emails with at least 6 weeks of history so ghost timers exist.
 
 ### 4.3 Funnel (configurable, aggregate only)
@@ -77,18 +79,19 @@ Shares by furthest outcome reached. They are mutually exclusive and sum to about
 - Inbound outreach is about 8% extra on top of applications, as new `sourced` records.
 - Applications that reach an assessment or interview end in rejection, ghosting, an offer, or in flight, by configurable conditional shares.
 - Interpretation of the owner's funnel (A-level assumption): the shares are by furthest stage reached, and later outcomes after an assessment or interview are chosen from the conditional shares.
+- The authored scenario targets about 5 offers (L49). This count takes precedence over the nominal offer percentage at the first-pass volume; the table describes aggregate targets rather than exact quotas for that scenario.
 
 ### 4.4 Minimum guarantees
 
 Regardless of the aggregate shares the plan contains at least: 2 offers, 2 onsites, 2 take-homes, 1 work trial, 6 assessments, and 40 emails containing a deadline. These counts exercise every stage and every deadline field.
 
-### 4.5 Lifecycle and phases
+### 4.5 Overlapping lifecycles (L48)
 
-- Stage durations: screen to technical to onsite to offer take 1 to 2 weeks per stage.
+- Each company's process has its own pacing. Some hiring loops stretch to 8 rounds; rounds can repeat an existing stage without adding a new stage name.
 - Rejections arrive after 1 to 21 days, some within 1 to 2 days.
 - Ghosting is the absence of any reply; the pipeline marks Ghosted at 21 days.
-- Only applications from the first two-thirds of the search may reach an offer. Offers arrive late through lifecycle durations.
-- The search is split into early, middle, and late phases (thirds of the timeline).
+- New applications, screens, assessments, final rounds, rejections and offers overlap throughout the search. There are no week-by-week event gates or a rule limiting offers to applications from a particular third of the timeline.
+- Offers arrive as individual hiring processes finish. Any early, middle and late timeline bands are display labels only.
 
 ### 4.6 Showcase window
 
@@ -104,6 +107,11 @@ The late phase contains a 48-hour showcase window selected by the planner. It co
 - 1 injection email.
 
 Showcase applications may have compressed stage durations. They are flagged in the plan so reports can separate them from organic applications. The 48-hour evidence run uses this window in live mode.
+
+### 4.7 Story authoring brief
+
+- `../simulator/authoring/STORY.md` holds the draft company threads for owner review. Its invented company names, round sequences and individual outcomes are proposals until accepted.
+- The planner implements the approved requirements in this specification. The assistant never reads the story draft or the plan.
 
 ## 5. Email content (L45)
 
@@ -173,6 +181,9 @@ Each is labeled in the plan and appears in both the live inbox and the benchmark
 - job-alert digests that resemble application confirmations,
 - recruiters writing from personal-style addresses,
 - duplicate confirmations,
+- one final-round interview cancelled because the company filled the role (L49),
+- recruiter calls followed by a positive email promising news soon, then no further response (L49),
+- hiring processes spanning 8 rounds, with an outcome that is not guaranteed by earlier positive messages (L49),
 - reschedules and cancellations, including a rescheduled and a cancelled calendar invitation,
 - invite emails with no calendar invitation (email-only), and invite emails whose invitation time differs from the email text,
 - two roles at one company,
@@ -361,7 +372,9 @@ Lowest priority in the spec. The harness is complete without it. It is built aft
 ## 18. Verifying the simulator
 
 - Determinism: two runs with the same seed produce identical plans.
-- Funnel: realized shares are within a tolerance of the configured shares, and the minimum guarantees (section 4.4) hold.
+- Funnel: realized shares are checked against configured targets, with the authored offer-count override in section 4.3 reported separately; the minimum guarantees (section 4.4) hold.
+- Cadence and lifecycle: applications and noise span the day, positive employer responses favor the section 4.2 hours, and event types overlap without week-based gates.
+- Story coverage: the section 7 cancellation, recruiter silence and long-process cases exist in the plan.
 - The validator (section 5.3) passes on the whole artifact set, and a deliberately edited plan makes it report stale files.
 - The simulator runs end to end with the network disabled for LLM endpoints, which shows it has no LLM dependency.
 - Delivery: a sample of delivered messages is checked for thread grouping, dates, and headers in Gmail.
