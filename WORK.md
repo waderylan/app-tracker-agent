@@ -478,3 +478,12 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Reflection requested by rwade: the completion commit records the direction to pause repeated attempts, consolidate facts and hypotheses, review assignment setup hints, and authorize a fresh deployment. PROCESS_LOG.md remains the owner's template.
 - Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b; no merge or cherry-pick is performed.
 - Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source.
+
+### P2-1 Transition table, reducer and ghost timer
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts transitions`; `node tests/check.ts reducer` -> PASS. Evidence: `evidence/checks/transitions.txt`, `evidence/checks/reducer.txt`.
+- Summary: pure transitions, pre-Ghosted history lookup, journal/action projection, stage history and persisted ghost entries. Historical P2-1a is covered.
+- Effects: `create_applied`, `create_sourced`, `create_review`, `record_event`, `stage`, `deadline`, `notice`, `match_event`, `action_needed`.
+- Assumptions: orphan actionable messages start Applied/unknown before their label transition; Ghosted without retained history falls back to Applied. Recruiting-event classification remains an email event with no application record. Caller supplies the clock and persists timer entries.
+- Deviations / blockers / proposed backlog: none. No shared-contract changes.

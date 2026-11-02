@@ -67,7 +67,7 @@ Gate: `evidence/checks/poll-fixture.txt`, `evidence/routing/ratelimit-sim.jsonl`
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P2-1 | Transition table, reducer, ghost timer | Memory | 6.1, 6.5 | `evidence/checks/transitions.txt`, `reducer.txt` | not started | no |
+| P2-1 | Transition table, reducer, ghost timer | Memory | 6.1, 6.5 | `evidence/checks/transitions.txt`, `reducer.txt` | done | no |
 | P2-2 | Regex redaction and source-bound restore | Security | 7.2 | `evidence/checks/redaction.txt` | not started | no |
 | P2-3 | Linking and dedupe | Proactive | 6.6 | `evidence/checks/linking.txt` | not started | no |
 | P2-4 | Router: model clients, routing policy, routing log, flag, canary scan | Routing | 5.1-5.8, 7.4 | `evidence/routing/ratelimit-sim.jsonl`, `evidence/checks/router.txt`, `canary-scan.txt` | not started | no |
