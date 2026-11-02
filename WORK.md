@@ -1025,3 +1025,9 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Fixed Phase 1 heading-only workspace upgrade through bootstrapWorkspace, the helper used by boot. Existing USER Learned entries survive migration and repeat boots; substantive owner-authored files remain untouched.
 - node plugin/phase3.ts workspace-upgrade -> PASS. Built-image node plugin/phase3.ts container -> PASS, including placeholder migration and Learned preservation as UID 1000.
 - Evidence: evidence/checks/workspace-upgrade.txt and phase3-container.json. No deployment performed.
+
+### R3-2 review
+
+- Job tools now pass rehydrated source receipt/thread metadata to the existing reducer. Their last_inbound_at agrees with email_list, and since filters use inbound time. Missing source metadata refuses the read instead of falling back to processing time. Metadata remains in memory.
+- node plugin/phase3.ts tools-jobs tools-email-read demo -> PASS. The October 1 message processed November 2 is excluded by a November 1 since filter and included by an earlier filter. The saved transcript now has consistent job/email inbound times.
+- Evidence: tools-jobs.txt, tools-email-read.txt and local-tool-transcript.md. No shared journal schema or pipeline prompts changed.

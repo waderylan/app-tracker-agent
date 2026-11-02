@@ -2,6 +2,7 @@ import { jsonl } from '../pipeline/src/core/jsonl.ts';
 import { reduceRecords } from '../pipeline/src/core/reducer.ts';
 import { pendingCalendarProposals } from '../pipeline/src/calendar.ts';
 import { emailId } from '../pipeline/src/core/ids.ts';
+import type { MailSource } from '../pipeline/src/adapters/sources.ts';
 
 export function unexpired(action:any,now:Date) {
   const age=now.getTime()-Date.parse(action.ts);
@@ -13,7 +14,7 @@ export function activeDrafts(actions:any[],journal:any[],now:Date) {
   for(const a of actions)if(a.type==='draft_created')latest.set(records.get(a.source_email_id) ?? a.source_email_id,a);
   return [...latest.values()].filter(a=>unexpired(a,now)&&!actions.some(e=>e.action_id===a.action_id&&['draft_approved','draft_rejected','draft_expired','draft_superseded'].includes(e.type)));
 }
-export async function readState(store:ReturnType<typeof jsonl>,now:Date) {
+export async function readState(store:ReturnType<typeof jsonl>,now:Date,mail?:MailSource) {
   const journal=await store.readAll(['journal']),actions=await store.readAll(['actions-gw','actions-poll']);
   // At an identical replay timestamp, the explicit gateway proposal wins the tie.
   actions.sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts)||Number(a.action_id.startsWith('g'))-Number(b.action_id.startsWith('g')));
@@ -22,7 +23,20 @@ export async function readState(store:ReturnType<typeof jsonl>,now:Date) {
     if(created.has(a.action_id))throw new Error('Duplicate action identity');
     created.add(a.action_id);
   }
-  const records=reduceRecords(journal,actions);
+  const metadata=new Map<string,{threadId:string;receivedAt:string}>();
+  if(mail) {
+    const required=new Set<string>(journal.filter(e=>e.type==='email_processed'&&e.triage==='job'&&e.record_id&&!e.duplicate_of).map(e=>e.email_id));
+    if(required.size)for(const ref of await mail.list('1970-01-01T00:00:00.000Z')) {
+      const source=await mail.get(ref),id=emailId(source.messageId);
+      if(required.has(id)) {
+        if(!Number.isFinite(Date.parse(source.receivedAt)))throw new Error('Invalid source receipt time');
+        metadata.set(id,{threadId:source.threadId,receivedAt:source.receivedAt});
+        if(metadata.size===required.size)break;
+      }
+    }
+    if(metadata.size!==required.size)throw new Error('Job source metadata unavailable');
+  }
+  const records=reduceRecords(journal,actions,metadata);
   const pending=[...activeDrafts(actions,journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>unexpired(a,now)&&!actions.some(e=>e.action_id===a.action_id&&e.type==='calendar_approved'))];
   for(const r of records.values())r.pending=pending.filter(a=>a.record_id===r.id||r.message_ids.includes(a.source_email_id)).map(a=>a.action_id);
   return {journal,actions,records,pending};

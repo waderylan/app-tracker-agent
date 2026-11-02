@@ -24,7 +24,7 @@ export function createService(options:any) {
       if(name==='kb_propose')return preference({...options,time,store},input);
       if(name==='weather_forecast')return options.weather.forecast(input.days);
       if(name==='research_search')return options.search.search(input.query);
-      const now=time.now(),s=await readState(store,now),records=[...s.records.values()];
+      const now=time.now(),s=await readState(store,now,name.startsWith('jobs_')?options.mail:undefined),records=[...s.records.values()];
       if(name==='calendar_list') {
         const bounds=range(input,now),events=await options.calendar.list(bounds.since,bounds.until);
         return safe({events,free_blocks:freeBlocks(events,bounds.since,bounds.until)});
