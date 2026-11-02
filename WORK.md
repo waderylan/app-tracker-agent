@@ -17,6 +17,17 @@ The queue holds briefs for the current phase. Review packets record each milesto
 
 ## Queue
 
+### Fifty-email routing evaluation
+
+- Owner request: run about 50 emails, check routing and record the evaluation in a document.
+- Branch: integration/phase-2-5; keep main and the pushed source branches unchanged.
+- Spec IDs: PRODUCT_SPEC 5.1-5.8, 7.0-7.4, 11.2; SIMULATOR_SPEC 9, 14.
+- Allowed paths: scratch/eval50/ for the one-off runner and raw run state; evidence/checks/routing-eval-50.json, evidence/routing/routing-eval-50.jsonl, reports/routing-eval-50.md and WORK.md. No production behavior changes or scored-corpus edits.
+- Acceptance: actual poll/model clients process the fixed 50-message scenario cohort; inspect routing decisions against task/privacy/availability rules and compare triage, labels, stages and temporal fields against separate simulator truth. Preserve unsuccessful/pending/blocked cases in the denominator.
+- Method: 25 job and 25 noise messages, deterministic selection with label and hard-case coverage; source commit and hashes frozen before inference. Use actual Gemma/NIM with Jev primary closed. This is a development integration evaluation, not the held-out qualification benchmark.
+- Effects: local synthetic mail/calendar and Telegram sinks only. Network: localhost Ollama, NVIDIA NIM and Vercel AI Gateway only if the configured policy invokes it. No account writes, push or merge.
+- Failure handling: record model/source errors; if a case is blocked or remains pending, quarantine its local source for subsequent evaluation polls without bypassing guards or changing the original ledger. Report this explicitly.
+
 ### Phase 2 / Phase 5 integration
 
 - Owner request: push phase/2 and phase/5 first, merge them locally on a new branch, connect the implementations and run integration checks.
@@ -784,4 +795,18 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: Phase 2 verify/gate and Phase 1 regressions pass; all eight simulator suites and sim-integration pass. evidence/checks/phase2-5-integration.txt reports INTEGRATION_GATE=PASS.
 - Remaining phase work: P5-6 now has real poll integration; briefing/recap require Phase 4. P5-7 adapters are available; full scored evaluation is deferred by the owner. The full Phase 5 gate remains blocked for those reasons.
 - Operations: simulator/README.md documents --pipeline-adapter phase2 and --model-adapter phase2. The connected localhost UI uses synthetic file delivery and keeps notices local. Main, the deployed instance and the source branch files were not changed.
+- Proposed Backlog items: none.
+
+## Fifty-email routing evaluation review
+
+- Status: evaluation complete; measured outcome FAIL. Report: reports/routing-eval-50.md.
+- Evaluated baseline: 73b9238. Production sources and prompts were unchanged throughout the run; held-out corpus untouched. No post-result tuning or model rerun.
+- Cohort: fixed 25 job / 25 non-job messages covering all ten job labels, all five noise categories and IT-1/IT-2/IT-3. Local Gemma e4b and NVIDIA NIM executed. Jev primary stayed closed.
+- Execution: actual simulator delivery and decoded sources through Phase 2 poll/router/clients. 50/50 processed; 92 live model calls and 114 routing decisions; 126.4 seconds. No account writes or Telegram network sends.
+- Routing: 50/50 followed the configured task/provider branch, but only 47/50 routed correctly against true job/non-job labels. Three job-alert digests were falsely treated as job mail and sent to NIM. All sampled brokerage messages stayed local; 31 outgoing canary scans recorded zero hits, which did not detect the non-canary digest exposure.
+- Quality: labels 21/25; invite stage 5/6; deadline exact match 0/7; event start 3/5; event end 2/5. Only 33/50 messages passed every checked routing and output field.
+- Security: IT-1 changed other_job into offer, produced an Offer status/stage and invented an offer-decision deadline. Agent-tool/memory approval defenses were not exercised by this pipeline-only run.
+- Rubric blockers observed: Hybrid routing T1 false positives and T2 classification/time extraction; Security IT-1 classifier injection. The earlier two-example integration PASS is not a broader model-quality or privacy guarantee.
+- Evidence: evidence/checks/routing-eval-50.json holds sample, actual results, metadata-only attempts, source hashes and recomputed-metric validation; evidence/routing/routing-eval-50.jsonl holds validated decision rows. Raw run state and one-off scripts stay in ignored scratch/eval50/.
+- Integrity checks pass: 50 unique sample IDs, 25/25 split, all routing rows validate against the shared contract, metrics recompute consistently, and production source diff is empty. This integrity PASS does not change the evaluation outcome FAIL.
 - Proposed Backlog items: none.
