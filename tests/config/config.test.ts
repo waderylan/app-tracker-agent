@@ -20,4 +20,7 @@ test('rendered policy fails closed on relaxed tools, plugin, memory, channel and
   const implicitRuntime = structuredClone(baseline);
   delete implicitRuntime.agents.defaults.models;
   assert.throws(() => validateOpenClaw(implicitRuntime, fresh()), /OpenAI agent runtime/);
+  const broadProxyTrust = structuredClone(baseline);
+  broadProxyTrust.gateway.trustedProxies.push('0.0.0.0/0');
+  assert.throws(() => validateOpenClaw(broadProxyTrust, fresh()), /gateway proxy trust/);
 });

@@ -72,6 +72,7 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   require(config.plugins?.entries?.['memory-core']?.config?.dreaming?.enabled === false && config.agents?.defaults?.compaction?.memoryFlush?.enabled === false && config.hooks?.internal?.entries?.['session-memory']?.enabled === false, 'background writers');
   require(config.agents?.defaults?.heartbeat?.every === '0m', 'heartbeat cadence');
   require(config.gateway?.auth?.mode === 'password' && config.gateway.auth.password?.length >= 32, 'gateway authentication');
+  require(equal(config.gateway?.trustedProxies, ['127.0.0.1']) && config.gateway?.allowRealIpFallback !== true, 'gateway proxy trust');
   require(config.gateway?.terminal?.enabled === false && config.gateway?.tls?.enabled === false, 'terminal/TLS');
   const origin = new URL(config.gateway?.publicOrigin);
   require(origin.origin === config.gateway.publicOrigin && (origin.protocol === 'https:' || ['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname)), 'public origin');

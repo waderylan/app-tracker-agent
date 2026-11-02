@@ -893,8 +893,8 @@ Research results (docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/con
 - Auto-approval exists for direct loopback only. Trusted-proxy auto-approval needs an identity-authenticating proxy and cannot be combined with a shared token. Cloud Run's front end is not such a proxy.
 - A shared token or password is trusted operator access, effectively admin (P). No read-only shared secret is documented. Device-token rotation with `--scope operator.read` and named roles exist but need host-side CLI access or identity auth.
 - The admin-scoped Control UI terminal is on by default and opens a host PTY in the agent workspace. It is turned off (A34).
-- Behind Cloud Run: set `gateway.auth.mode` explicitly; set `gateway.publicOrigin` and `gateway.controlUi.allowedOrigins` to the instance origin; leave `gateway.tls.enabled` false because Cloud Run terminates TLS. The `gateway.trustedProxies` values are U (Cloud Run front-end addresses are not documented).
-- The instance URL is `https://INSTANCE_NAME-PROJECT_NUMBER.REGION.run.app`. Public access uses `--public` or `invokerIamDisabled` (V in the blog and the REST example). Restricting an Instance to IAM invokers is U. The gateway password is then the only gate, and `/healthz`, `/startupz`, `/readyz` are unauthenticated (V).
+- Behind Cloud Run: set `gateway.auth.mode` explicitly; set `gateway.publicOrigin` and `gateway.controlUi.allowedOrigins` to the instance origin; leave `gateway.tls.enabled` false because Cloud Run terminates TLS. The application gate connects to the gateway over IPv4 loopback, and `gateway.trustedProxies` contains only `127.0.0.1`. The gate removes incoming proxy and Tailscale identity claims and builds forwarded attribution from its socket peer and configured public origin. Cloud Run front-end addresses are not trusted by the gateway; per-client rate limits share the front-end peer address.
+- The instance URL is `https://INSTANCE_NAME-PROJECT_NUMBER.REGION.run.app`. Public access uses `--public` or `invokerIamDisabled` (V in the blog and the REST example). Restricting an Instance to IAM invokers is U. The gateway password is then the only gate. The deployed public origin serves unauthenticated `/startupz` and `/readyz`; `/healthz` returns a Google Frontend 404. Internal liveness uses the gateway's loopback `/healthz` (V).
 - WebSockets are supported on Cloud Run with request timeouts up to 60 minutes (V for services; Instances U).
 
 Decisions:
@@ -1145,7 +1145,7 @@ For `reports/performance-comparison.md`:
 - Planned clean restarts every 3 hours (A29): snapshot, `stop`, `start`, restore, verify, log. `restart` is not used (Deployment Reference notes it is flaky). A script on the owner's laptop issues `gcloud beta run instances stop` then `start`, at times at least 20 minutes away from 07:30 and 18:30 (A29).
 - Connectivity check each `poll`: Ollama reachable through the forwarder. Three consecutive failures raise a health alert; recovery restarts the Tailscale process and the forwarder. The Tailscale path has dropped after about 3.5 hours in prior runs (Deployment Reference).
 - Missed jobs are detected from cron run history (7 days, newest 2,000 rows per job, V) and recorded.
-- Exported log and snapshot object names include a boot ID, so a restart never overwrites an earlier export. A SIGTERM trap runs `logexport` and `snapshot`, and the restart script waits for it; SIGTERM grace on Instances is U (F68). Scheduled-execution evidence is `poll_summary` plus sent markers on the bucket; cron history only corroborates it (A48).
+- Exported log and snapshot object names include a boot ID, so a restart never overwrites an earlier export. A SIGTERM trap runs `logexport` and `snapshot`, and the restart script waits for it. Cloud Run stop produces a verified flush receipt and checksummed snapshot (F68, V); a configurable grace-period value remains U. Scheduled-execution evidence is `poll_summary` plus sent markers on the bucket; cron history only corroborates it (A48).
 
 ### 12.4 Evidence capture
 
@@ -1263,8 +1263,8 @@ Priority order.
 | F64 | Tavily privacy: query data may improve responses, retained for an unspecified period, may be shared with third-party index providers; FAQ claims zero retention | tavily.com/privacy, docs.tavily.com/faq | V (conflict between sources) |
 | F65 | Tavily `GET /usage` returns key and plan usage (10 requests per 10 minutes); the logs API requires a paid plan and holds no request content | docs.tavily.com usage and logs references | V |
 | F66 | Custom tool names must not collide with core tool names; collisions are skipped and reported | docs.openclaw.ai/plugins/building-plugins | V |
-| F67 | Append integrity and cross-process visibility of day files on an Instances bucket mount | not confirmed | U (probed in the first cloud deploy) |
-| F68 | SIGTERM grace period on Instances; whether a trap can finish a flush | not confirmed | U |
+| F67 | Append integrity and cross-process visibility on an Instances bucket mount; tested with four sequential writer processes | `evidence/persistence/bucket-append-cloud.json` | V (concurrent appends not tested) |
+| F68 | A stop-triggered application flush completes and its snapshot checksums verify; the requested grace setting is absent from API readback | `evidence/persistence/sigterm-cloud.json` | V (flush); U (configurable grace period) |
 | F69 | Instances deliver named Secret Manager secrets through environment references and file mounts | Live Instance readback and successful runtime config/OAuth seeding; `evidence/checks/cloud-secret-delivery.json` | V |
 | F70 | Jev: request and response format, probabilities, pricing, rate limits, through the Vercel AI Gateway | HW1 repository history only | U |
 | F71 | Vercel AI Gateway: whether usage can bill a card after credits run out, spend limits, the error returned when credits are exhausted | not confirmed | U |

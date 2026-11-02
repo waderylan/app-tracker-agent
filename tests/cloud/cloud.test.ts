@@ -130,7 +130,7 @@ test('gateway probe observes health and WebSocket upgrade without claiming authe
     assert.equal(report.websocket_upgrade, true);
     assert.equal(report.authentication_verified, false);
     assert.equal(report.pairing_verified, false);
-    assert.deepEqual(report.health, { '/startupz': 200, '/healthz': 200 });
+    assert.deepEqual(report.health, { '/startupz': 200, '/readyz': 200 });
   } finally {
     for (const socket of upgraded) socket.destroy();
     server.closeAllConnections(); await new Promise<void>(done => server.close(() => done()));

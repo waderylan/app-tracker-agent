@@ -53,7 +53,16 @@ export function monitorHealth(url: string, unhealthy: () => void, { intervalMs =
   return () => clearInterval(timer);
 }
 
-export async function createGate(port: number, gatewayPort: number) {
+export function proxyHeaders(headers: Record<string, string | string[] | undefined>, peer: string, publicOrigin: string) {
+  const clean = Object.fromEntries(Object.entries(headers).filter(([key]) => !/^(forwarded|x-real-ip|x-forwarded-.*|tailscale-.*)$/i.test(key)));
+  const origin = new URL(publicOrigin);
+  clean.host = origin.host;
+  clean['x-forwarded-for'] = peer;
+  clean['x-forwarded-proto'] = origin.protocol.slice(0, -1);
+  clean['x-forwarded-host'] = origin.host;
+  return clean;
+}
+export async function createGate(port: number, gatewayPort: number, publicOrigin = 'http://127.0.0.1:8080') {
   let ready = false;
   const upgrades = new Set<ReturnType<typeof createConnection>>();
   const server = createServer((req, res) => {
@@ -77,7 +86,7 @@ export async function createGate(port: number, gatewayPort: number) {
       health.end(); return;
     }
     if (!ready) { res.writeHead(503); res.end('starting'); return; }
-    const upstream = request({ host: '127.0.0.1', port: gatewayPort, path: req.url, method: req.method, headers: req.headers }, incoming => { res.writeHead(incoming.statusCode ?? 502, incoming.headers); incoming.pipe(res); });
+    const upstream = request({ host: '127.0.0.1', port: gatewayPort, path: req.url, method: req.method, headers: proxyHeaders(req.headers, req.socket.remoteAddress!, publicOrigin) }, incoming => { res.writeHead(incoming.statusCode ?? 502, incoming.headers); incoming.pipe(res); });
     upstream.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); }); req.pipe(upstream);
   });
   server.on('upgrade', (req, socket, head) => {
@@ -85,7 +94,8 @@ export async function createGate(port: number, gatewayPort: number) {
     const upstream = createConnection({ host: '127.0.0.1', port: gatewayPort });
     upgrades.add(socket as ReturnType<typeof createConnection>); upgrades.add(upstream);
     upstream.on('connect', () => {
-      upstream.write(`${req.method} ${req.url} HTTP/${req.httpVersion}\r\n` + req.rawHeaders.reduce((lines, value, i) => lines + (i % 2 === 0 ? value + ': ' : value + '\r\n'), '') + '\r\n');
+      const headers = proxyHeaders(req.headers, req.socket.remoteAddress!, publicOrigin);
+      upstream.write(`${req.method} ${req.url} HTTP/${req.httpVersion}\r\n` + Object.entries(headers).filter(([, value]) => value !== undefined).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(', ') : value}\r\n`).join('') + '\r\n');
       if (head.length) upstream.write(head); socket.pipe(upstream); upstream.pipe(socket);
     });
     upstream.on('error', () => socket.destroy()); socket.on('error', () => upstream.destroy());
@@ -120,7 +130,7 @@ export async function runBoot(env = process.env) {
     const line = JSON.stringify({ v: 1, ts: time.now().toISOString(), boot_id: bootId, event: name, ...extra }) + '\n';
     process.stdout.write(line); await appendFile(lifecycle, line, { mode: 0o600 });
   };
-  const gate = await createGate(Number(env.PORT ?? 8080), 18789);
+  const gate = await createGate(Number(env.PORT ?? 8080), 18789, env.PUBLIC_ORIGIN ?? 'http://127.0.0.1:8080');
   let gateway: ChildProcess | undefined, tailscaled: ChildProcess | undefined;
   let forwarder: Awaited<ReturnType<typeof startForwarder>> | undefined;
   let closing: Promise<void> | undefined;

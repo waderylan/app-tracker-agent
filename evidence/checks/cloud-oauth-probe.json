@@ -1,25 +1,25 @@
 {
-  "event": "oauth_probe_result",
   "result_keys": [
     "provider",
     "status",
     "latencyMs",
     "results"
   ],
-  "v": 1,
+  "status": "ok",
   "provider": "openai",
+  "event": "oauth_probe_result",
+  "v": 1,
   "ts": "2026-11-02T08:29:44.420Z",
+  "boot_id": "663c809d-130f-4118-93e4-5e551949b407",
   "results": [
     {
+      "status": "ok",
       "result_keys": [
         "profileId",
         "label",
         "status",
         "latencyMs"
-      ],
-      "status": "ok"
+      ]
     }
-  ],
-  "boot_id": "663c809d-130f-4118-93e4-5e551949b407",
-  "status": "ok"
+  ]
 }

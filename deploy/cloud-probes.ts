@@ -85,7 +85,7 @@ export async function probeGateway(options: { baseUrl: string; timeoutMs?: numbe
   const base = origin(options.baseUrl);
   const timeout = options.timeoutMs ?? 10_000;
   const health: Record<string, number> = {};
-  for (const path of ['/startupz', '/healthz']) {
+  for (const path of ['/startupz', '/readyz']) {
     const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(timeout), redirect: 'error' });
     health[path] = response.status;
     await response.body?.cancel();

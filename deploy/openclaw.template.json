@@ -1,6 +1,7 @@
 {
   "gateway": {
     "mode": "local",
+    "trustedProxies": ["127.0.0.1"],
     "bind": "lan",
     "port": 8080,
     "auth": {

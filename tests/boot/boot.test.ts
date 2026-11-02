@@ -3,8 +3,16 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { createConnection } from 'node:net';
-import { createGate, waitForStartup, monitorHealth } from '../../deploy/boot.ts';
+import { createGate, waitForStartup, monitorHealth, proxyHeaders } from '../../deploy/boot.ts';
 import { openAIProfiles } from '../../deploy/auth.ts';
+
+test('proxy attribution uses its socket peer and fixed origin, never incoming identity claims', () => {
+  const spoofed = { host: 'attacker.example', 'x-forwarded-for': '127.0.0.1', 'x-forwarded-host': 'attacker.example', 'x-forwarded-proto': 'http', forwarded: 'for=127.0.0.1', 'x-real-ip': '127.0.0.1', 'tailscale-user-login': 'attacker', upgrade: 'websocket', origin: 'https://assistant.example' };
+  assert.deepEqual(proxyHeaders(spoofed, '169.254.8.1', 'https://assistant.example'), { host: 'assistant.example', upgrade: 'websocket', origin: 'https://assistant.example', 'x-forwarded-for': '169.254.8.1', 'x-forwarded-host': 'assistant.example', 'x-forwarded-proto': 'https' });
+  const local = proxyHeaders(spoofed, '127.0.0.1', 'http://127.0.0.1:8080');
+  assert.equal(local['x-forwarded-for'], '127.0.0.1');
+  assert.equal(local['tailscale-user-login'], undefined);
+});
 
 test('OAuth seed admits complete OpenAI profiles and excludes unrelated credentials', () => {
   const profile = { provider: 'openai', type: 'oauth', access: 'synthetic-access', refresh: 'synthetic-refresh', expires: Date.now() + 3600000 };
