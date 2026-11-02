@@ -4,7 +4,7 @@ import type { Mail } from '../core/linking.ts';
 
 export interface MailSource { list(since: string): Promise<string[]>; get(id: string): Promise<Mail> }
 export type CalendarEvent = { id: string; title: string; description: string; start: string; end: string; allDay?: boolean; transparent?: boolean };
-export interface CalendarSource { list(start: string, end: string): Promise<CalendarEvent[]>; create(event: Omit<CalendarEvent,'id'>): Promise<string> }
+export interface CalendarSource { list(start: string, end: string): Promise<CalendarEvent[]>; get?(id:string):Promise<CalendarEvent|null>; create(event: Omit<CalendarEvent,'id'>): Promise<string> }
 export class SourceError extends Error {
   kind: 'auth'|'unavailable'|'invalid'|'read_only';
   constructor(kind: SourceError['kind']) {super(`Source failed: ${kind}`);this.kind=kind;}
@@ -27,6 +27,7 @@ export function createFixtureSources(messages: Mail[], events: CalendarEvent[] =
     async get(id) {const row=mailRows.find(row=>row.id===id);if (!row) throw new SourceError('unavailable');return structuredClone(row);},
   };
   const calendar:CalendarSource={
+    async get(id) {return structuredClone(calendarRows.find(row=>row.id===id) ?? null);},
     async list(start,end) {instant(start);instant(end);return structuredClone(calendarRows.filter(row=>Date.parse(row.start)<Date.parse(end)&&Date.parse(row.end)>Date.parse(start)));},
     async create(event) {const id=`fixture-event-${calendarRows.length+1}`;calendarRows.push(validateEvent({...structuredClone(event),id}));return id;},
   };
@@ -37,12 +38,13 @@ export function gogExecutor(options:{account:string;client?:string;executable?:s
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(options.account)) throw new SourceError('invalid');
   const run=promisify(execFile);
   return async args=>{
-    const allowed=(args[0]==='gmail'&&((args[1]==='messages'&&args[2]==='search')||args[1]==='get')) || (args[0]==='calendar'&&args[1]==='events');
+    const allowed=(args[0]==='gmail'&&((args[1]==='messages'&&args[2]==='search')||args[1]==='get')) || (args[0]==='calendar'&&['events','event'].includes(args[1]));
     if (!allowed) throw new SourceError('read_only');
     try {
       const result=await run(options.executable ?? 'gog',['--account',options.account,'--client',options.client ?? 'pipeline','--json','--no-input','--readonly','--gmail-no-send',...args],{env:options.env ?? process.env,encoding:'utf8',maxBuffer:16*1024*1024,timeout:60000,windowsHide:true});
       return JSON.parse(result.stdout);
     } catch(error:any) {
+      if(args[0]==='calendar'&&args[1]==='event'&&/\b404\b/.test(String(error.stderr ?? '')))return null;
       const auth=/invalid_grant|unauthorized|not authenticated|no token|authentication|reauth|credentials/i.test(String(error.stderr ?? ''));
       throw new SourceError(auth?'auth':'unavailable');
     }
@@ -114,6 +116,11 @@ export function createGogSources(options:{run:GogExecutor;calendarId:string}) {
     async get(id) {if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new SourceError('invalid');return normalizeGogMail(id,await options.run(['gmail','get',id,'--format','full']));},
   };
   const calendar:CalendarSource={
+    async get(id) {
+      if(!/^[a-zA-Z0-9_][a-zA-Z0-9_-]*$/.test(id))throw new SourceError('invalid');
+      const data=await options.run(['calendar','event',options.calendarId,id]);
+      return data===null?null:normalizeGogEvent(data.event ?? data);
+    },
     async list(start,end) {instant(start);instant(end);const rows=await pages(options.run,['calendar','events',options.calendarId,'--from',start,'--to',end,'--max','100'],'events');return rows.map(normalizeGogEvent).filter(Boolean) as CalendarEvent[];},
     async create() {throw new SourceError('read_only');},
   };

@@ -1,0 +1,3 @@
+Removed required selfcheck evidence: executable gate refused and replaced stale PASS with FAIL
+Restored evidence; full phase remains blocked by inherited IT-1
+PASS

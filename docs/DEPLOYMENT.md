@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-02 17:38 UTC**. The Instance reports Running, generation 2, with the image below. Public `/startupz` and `/readyz` return 200. Full Phase 1 acceptance is recorded at 2026-11-02 09:13 UTC; this later read-only check does not rerun model or recovery tests.
+Last live check: **2026-11-02 21:32 UTC**. The Instance reports Running, generation 6, with the Phase 3 image below. Public `/startupz` and `/readyz` return 200; WebSocket upgrade, authenticated tool inventory, Google reads, registered read tools, weather, workspace migration, OpenAI OAuth and Gemma inference passed. No real email send or calendar write was performed. Evidence: [deployment](../evidence/checks/phase3-deployment.json), [live tools](../evidence/checks/phase3-live-tools.json).
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-02 17:38 UTC**. The Instance reports Running, generat
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main`, with Phase 1 merged. Phase 1 completion commit `8284750`; future phase branches inherit the current `main`. |
-| Latest verified healthy boot | `4d64edbd-65d9-4d6c-985f-36fc39541360` |
+| Implementation checkout | `main` includes Phase 3 and its verified deployment. The running image was built from deployment packaging `b583457`, following reviewed Phase 3 fixes `cbdb5ea`; deployment evidence was committed at `35ae94e`. |
+| Latest verified healthy boot | `5db06900-77db-4b6c-b4b1-64a95565d8b1` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:f94d0dc8a8bf0bc2a37eb105af4f54f6efbcb74cfd60b8eb0e54df6ce7c93812
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a459d9a437a86afe4b11055303777d686429a4dc63a77385ceec0318c9943c80
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -44,7 +44,11 @@ The instance runs continuously, including idle time. Google describes its CPU al
 | External administrative CLI | Use a signed device identity and obtain host approval for the requested operator scopes. |
 | Read-only public checks | GET `/startupz` and `/readyz`; the transport probe below also checks WebSocket upgrade. |
 
-Phase 1 supplies the connected gateway, model access, restricted plugin skeleton, persistence and maintenance jobs. The eleven tool definitions and `/approve`, `/reject`, `/pending`, `/jobstatus`, `/forget` commands are explicit stubs. They perform no job actions. Mail/calendar adapters belong to P2-6, and poll/briefing/recap registration belongs to P4-5.
+The eleven project tools and `/approve`, `/reject`, `/pending`, `/jobstatus`, `/forget` commands are implemented. Drafts and calendar proposals remain pending until an authenticated approver command. Google reads use William's existing pipeline grant; the read adapter remains read-only. Five skills and the synthetic persona are installed, and existing placeholder workspace files upgrade while retaining Learned entries and owner edits.
+
+The deployment check ran one seeding-mode poll against the empty test inbox, then exercised job statistics, job/email/calendar lists and weather through registered handlers. There were zero application records and zero upcoming calendar events. The only scheduled jobs remain `snapshot` and `logexport`: poll, briefing and recap registration is Phase 4 work. This deployment does not start automatic inbox processing or proactive messages.
+
+Real approver/non-approver Telegram checks and approved Google writes remain attended and unperformed. The full Phase 3 gate remains blocked by inherited IT-1; the routing and temporal failures in [the evaluation](../reports/routing-eval-50.md) are unchanged.
 
 ## Credentials and local dependencies
 
@@ -52,6 +56,8 @@ Phase 1 supplies the connected gateway, model access, restricted plugin skeleton
 - The runtime service account reads named Secret Manager secrets through environment references and mounted files. [cloud.ts](../deploy/cloud.ts) defines those bindings; [cloud-secret-delivery.json](../evidence/checks/cloud-secret-delivery.json) records verification.
 - The cloud OpenAI OAuth grant uses the USC identity in the account registry. Laptop and cloud use separate grants. A refresh-token grant runs in one runtime at a time.
 - On initial boot, [auth.ts](../deploy/auth.ts) writes the OpenAI profile through OpenClaw's public provider-auth SDK into canonical local SQLite. Restored boots use the profile retained in the snapshot.
+- The image includes checksum-pinned `gog` v0.47.1 and the Phase 2 pipeline/router modules. `a3-google-pipeline` mounts at `/run/secrets/google/pipeline.json` through `GOOGLE_PIPELINE_FILE`. It holds only the existing pipeline OAuth client/token and test account/calendar configuration; no simulator grant is deployed. The runtime identity has accessor permission on that named secret.
+- [google.ts](../deploy/google.ts) imports that grant into the local encrypted file keyring at boot and removes its temporary plaintext import files. `GOG_KEYRING_PASSWORD` remains a separate secret environment reference. Test account/calendar values are supplied to the gateway process in memory. Google credentials stay outside the bucket and snapshots.
 - The cloud receives a tagged Tailscale auth key. The Tailscale administration API token stays on the laptop.
 - Laptop Tailscale and Ollama remain running and the laptop remains awake for Gemma access. Use the tailnet target in the account registry and runtime configuration; changing physical Wi-Fi does not require changing that target.
 
@@ -222,7 +228,7 @@ These are two ordered operations. Inspect the receipt between them. After start,
 
 1. Read the account registry and current live readback. Preserve the bucket, secrets and runtime identity.
 2. Install locked local dependencies with `npm ci --ignore-scripts`, then run checks relevant to the change. The integration commands are `node deploy/local/phase1.ts plugin` and `node deploy/local/phase1.ts system`; these use local fixtures. The system check uses the `a3-phase1:local` image.
-3. Build and publish the image to the repository in the resource table. Use [cloud.ts](../deploy/cloud.ts) to render `instanceManifest` with the current origin and private Ollama target. Its planner prints commands and executes no deployment.
+3. Build and publish the image to the repository in the resource table. Resolve its `linux/amd64` manifest digest with `docker buildx imagetools inspect --raw IMAGE`; use that immutable platform digest. Use [cloud.ts](../deploy/cloud.ts) to render `instanceManifest` with the current origin and private Ollama target. Its planner prints commands and executes no deployment. Preserve the existing environment bindings, SSH setting, bucket and identity; provision the named Google secret and its accessor binding before mounting it.
 4. Keep rendered manifests and build output in ignored `scratch/`. Quote comma-delimited CLI flags in PowerShell, or use the JSON manifest.
 5. Apply the reviewed manifest with explicit project and region:
 
@@ -230,13 +236,23 @@ These are two ordered operations. Inspect the receipt between them. After start,
    gcloud beta run instances replace scratch/phase1/instance.json --project=csci-599-hw3 --region=us-west1
    ```
 
-6. Compare v2 `containerStatuses.imageDigest` with the published linux/amd64 manifest. Inspect lifecycle events and wait through the configured startup allowance.
+6. Compare v2 `containerStatuses.imageDigest` with the published linux/amd64 manifest. In the Phase 3 rollout, `replace` updated the requested image but a subsequent start retained the old imported container. An explicit image update applied the new code:
+
+   ```powershell
+   gcloud beta run instances update job-assistant --project=csci-599-hw3 --region=us-west1 --container=assistant --image=REGISTRY_IMAGE_AT_LINUX_AMD64_DIGEST --quiet
+   ```
+
+   Run this correction only if readback differs from the intended image. Verify the actual digest again, inspect the new boot's lifecycle events and wait through the configured startup allowance. The tested Phase 3 boot reached application readiness in about five minutes.
 7. Verify authenticated access, actual OAuth and Gemma inference, effective tool inventory and any affected recovery behavior. The saved-evidence gate is `node deploy/local/phase1.ts gate`; its PASS is a record of those saved checks, not a fresh live test.
 8. Update this document's verification time, image, resource table and changed operating instructions. Update the corresponding evidence and phase review; keep credentials out of both.
 
 If a fresh Instance is needed, first obtain a verified snapshot and save its configuration. Recreation targets only `job-assistant`; retain its existing bucket, secrets, runtime identity and registry. Read back the resolved image after creation.
 
 ## Evidence and maintenance
+
+- [phase3-deployment.json](../evidence/checks/phase3-deployment.json): current image readback, preserved identity/resources, snapshot and model/startup checks.
+- [phase3-live-tools.json](../evidence/checks/phase3-live-tools.json): authenticated inventory, Google reads, empty-inbox poll, registered read tools, weather, wrong-channel approval refusal and migrated workspace.
+- [phase3-startup-cloud.json](../evidence/isolation/phase3-startup-cloud.json), [phase3-gemma-cloud.json](../evidence/routing/phase3-gemma-cloud.json), [phase3-gateway-cloud.json](../evidence/checks/phase3-gateway-cloud.json): current boot isolation, actual local inference and public transport.
 
 - [cloud-deployment.json](../evidence/checks/cloud-deployment.json): full acceptance readback and immutable image.
 - [cloud-oauth-probe.json](../evidence/checks/cloud-oauth-probe.json): actual OAuth inference.

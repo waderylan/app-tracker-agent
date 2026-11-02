@@ -1,5 +1,159 @@
 # WORK
 
+## Phase 3 merge to main
+
+- Owner request: merge all work through the Phase 3 deployment into remote main.
+- Source: phase/3 at 35ae94e, including the three review fixes, deployment packaging, live evidence and operating handoff. Phase 2 and the existing Phase 5 integration are already ancestors.
+- Verification: both checkouts clean before merging; remote main matched local main at 17684eb; merge completed without conflicts. Previously executed Phase 3 local/runtime/container, integration and live deployment checks remain recorded in the deployment review below. No application code changed during this merge.
+- Documentation: the deployment handoff now identifies main as the implementation checkout and retains the immutable running image and its build source. Historical evidence and review packets retain their original branch context. Full Phase 3 acceptance remains blocked by inherited IT-1.
+- Effects: Git merge and push authorized for main only; no new deployment or account writes.
+
+## Phase 3 deployment
+
+- Owner request: deploy the corrected Phase 3 branch at cbdb5ea and verify the running instance.
+- Allowed paths: deploy/, plugin/container-check.ts, tests/, evidence/checks/, evidence/isolation/, evidence/routing/, evidence/persistence/, docs/DEPLOYMENT.md, README.md (deployment pointer) and WORK.md; ignored scratch/deployment-phase3/ for manifests and diagnostics. The main checkout account registry may record changed credential locations without secret values.
+- Targets: existing job-assistant Cloud Run Instance, registry, bucket and named secrets in csci-599-hw3/us-west1; official gogcli release; npm registry; existing model endpoints; William's Google account for read-only verification.
+- Work: verify the three review fixes, package pinned gog and pipeline modules, hydrate only the existing pipeline Google grant through Secret Manager, preserve runtime identity/state/OAuth, deploy an immutable image and verify current live tools, workspace, sources, isolation and model connectivity.
+- Acceptance: Phase 3 verify/runtime/container and integrated regression checks; immutable running-image readback; healthy startup; authenticated registered tool reads and refused unapproved write commands; read-only Google source probes; saved metadata-only deployment evidence and updated DEPLOYMENT.md.
+- Boundaries: no Git merge/push, real email sends, calendar/inbox mutations, simulator deployment, cron registration, Phase 2 quality fixes, Jev qualification or PROCESS_LOG.md edits. IT-1 and the full Phase 3 gate remain blocked as documented.
+
+### Deployment review
+
+- Status: deployed and verified on the existing instance. Current state, image and operating instructions are in docs/DEPLOYMENT.md; metadata-only acceptance is evidence/checks/phase3-deployment.json.
+- Source: reviewed Phase 3 fixes at cbdb5ea; deployment packaging at b583457. Added checksum-pinned Linux gog, router image inputs and local Google keyring hydration from one named Secret Manager file. Imported only the existing pipeline grant; its services/scopes were not broadened.
+- Local checks: Phase 3 verify/runtime/container, boot and cloud suites, integrated Phase 1/2/simulator verification and production-image fresh-state restart/restore all pass. Actual Linux gog bootstrap plus Google mail/calendar listing passed locally without account writes.
+- Rollout: stopped the old instance, checked its completed shutdown receipt and byte-preserved snapshot-manifest checksum. A first manifest replacement retained the previous imported image; explicit update to the linux/amd64 digest applied Phase 3. The new boot restored the saved state and loaded Google credentials. No instance recreation was needed.
+- Live checks: correct immutable image, Running/readiness/WebSocket transport, actual OAuth and Gemma inference, authenticated effective inventory, zero effective capabilities and UID 1000; registered job/email/calendar reads, weather and wrong-channel approval refusal passed. An empty-inbox poll used seeding mode and no notices; only the two existing maintenance jobs remain scheduled.
+- Limits: inbox/calendar empty during verification; no real Google send/create, Telegram approver/non-approver delivery or live injection-robustness test. Local controls pass; inherited IT-1 keeps the full Phase 3 gate blocked. Poll/briefing/recap schedules remain Phase 4-owned. Main and PROCESS_LOG.md are unchanged; no Git push or merge.
+- Credentials: temporary local export removed after provisioning; cloud token import files are removed by bootstrap. Credential payloads and raw diagnostics are not evidence. The ignored account registry records the new secret location.
+
+## Phase 3 review corrections
+
+### R3-1 Upgrade Phase 1 workspace placeholders
+
+- Spec: P3-8; PRODUCT_SPEC.md 9.1, 9.3 and 10.1.
+- Allowed paths: deploy/boot.ts, deploy/workspace.ts, plugin/container-check.ts, plugin/phase3.ts, tests/phase3/, evidence/checks/, WORK.md.
+- Fix: migrate only missing files and known heading-only Phase 1 placeholders; preserve Learned data and substantive owner edits. Exercise the same bootstrap helper in the built container.
+- Acceptance: node plugin/phase3.ts workspace-upgrade; docker build -f deploy/Dockerfile -t a3-phase3:local .; node plugin/phase3.ts container.
+
+### R3-2 Use inbound source metadata in job tools
+
+- Spec: P3-1/P3-2; PRODUCT_SPEC.md 6.2 and 10.3.
+- Allowed paths: plugin/state.ts, plugin/service.ts, tests/phase3/, evidence/checks/, evidence/demo/local-tool-transcript.md, WORK.md.
+- Fix: rehydrate receipt/thread metadata for processed job references before projecting job tool records; do not substitute processing times on source failure.
+- Acceptance: node plugin/phase3.ts tools-jobs tools-email-read demo. Include an October message processed in November and unavailable-source refusal.
+
+### R3-3 Refresh linked calendar events in job answers
+
+- Spec: P3-1/P3-5; PRODUCT_SPEC.md 3.7, 6.2 and 10.3.
+- Allowed paths: plugin/, pipeline/src/adapters/sources.ts, tests/phase3/, tests/sources/, evidence/checks/, evidence/demo/local-tool-transcript.md, evidence/isolation/selfcheck-negative.txt, evidence/routing/ratelimit-sim.jsonl (regenerated regression output), WORK.md.
+- Fix: reuse currentRecordEvents with current linked events. Add an optional read-only source lookup for linked IDs so a reschedule outside a listing window is still found; preserve list/create compatibility and pipeline write refusal.
+- Acceptance: node plugin/phase3.ts tools-calendar; node tests/check.ts sources; node plugin/phase3.ts verify; node simulator/integration.ts verify; node plugin/phase3.ts runtime; built-image check; node plugin/phase3.ts gate (expected exit 2 for inherited IT-1).
+
+All corrections remain local: no deployment, external writes, credential reads, prompt/corpus changes, push/merge or PROCESS_LOG.md edits.
+
+## Phase 3 briefs
+
+### P3-1 Job tools
+
+- Goal/spec: implement SCOPE.md P3-1; PRODUCT_SPEC.md 10.3.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/plugin/, tests/phase3/, evidence/checks/tools-jobs.txt; WORK.md and P3-1 status in SCOPE.md.
+- Dependencies: Phase 2 reducer.
+- Acceptance: `node plugin/phase3.ts tools-jobs`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-2 Email reads
+
+- Goal/spec: implement SCOPE.md P3-2; PRODUCT_SPEC.md 3.6, 7.2, 10.3, 10.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/tools-email-read.txt; WORK.md and P3-2 status in SCOPE.md.
+- Dependencies: P3-1.
+- Acceptance: `node plugin/phase3.ts tools-email-read`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-3 Pending drafts
+
+- Goal/spec: implement SCOPE.md P3-3; PRODUCT_SPEC.md 3.6, 7.2, 8.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/tools-email-draft.txt; WORK.md and P3-3 status in SCOPE.md.
+- Dependencies: P3-2.
+- Acceptance: `node plugin/phase3.ts tools-email-draft`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-4 Approval commands
+
+- Goal/spec: implement SCOPE.md P3-4; PRODUCT_SPEC.md 8.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/approval-gate.txt; WORK.md and P3-4 status in SCOPE.md.
+- Dependencies: P3-3.
+- Acceptance: `node plugin/phase3.ts approval-gate`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-5 Calendar
+
+- Goal/spec: implement SCOPE.md P3-5; PRODUCT_SPEC.md 3.7, 8.4.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, pipeline/src/adapters/schedule.ts, tests/phase3/, evidence/checks/tools-calendar.txt; WORK.md and P3-5 status in SCOPE.md.
+- Dependencies: P3-4; existing calendar selectors.
+- Acceptance: `node plugin/phase3.ts tools-calendar`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-6 KB and corrections
+
+- Goal/spec: implement SCOPE.md P3-6; PRODUCT_SPEC.md 3.1, 9.3.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, evidence/checks/tools-kb.txt; WORK.md and P3-6 status in SCOPE.md.
+- Dependencies: P3-4; poll KB fold.
+- Acceptance: `node plugin/phase3.ts tools-kb`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-7 Weather and search
+
+- Goal/spec: implement SCOPE.md P3-7; PRODUCT_SPEC.md 10.5, 10.6.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, pipeline/src/adapters/weather.ts, pipeline/src/adapters/research.ts, tests/phase3/, evidence/checks/tools-weather.txt, evidence/checks/tools-search.txt; WORK.md and P3-7 status in SCOPE.md.
+- Dependencies: P3-1.
+- Acceptance: `node plugin/phase3.ts tools-weather tools-search`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-8 Skills and workspace
+
+- Goal/spec: implement SCOPE.md P3-8; PRODUCT_SPEC.md 9.1, 10.1.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: skills/, workspace/, plugin/, deploy/Dockerfile, deploy/boot.ts, tests/phase3/, evidence/demo/local-tool-transcript.md; WORK.md and P3-8 status in SCOPE.md.
+- Dependencies: P3-1 through P3-7.
+- Acceptance: `node plugin/phase3.ts demo`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+### P3-9 Security and integration
+
+- Goal/spec: implement SCOPE.md P3-9; PRODUCT_SPEC.md 8.7, 11.3.
+- Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
+- Allowed paths: plugin/, tests/phase3/, tests/plugin/, security/AUDIT.md, evidence/checks/, evidence/routing/ratelimit-sim.jsonl (regenerated regression evidence), evidence/isolation/selfcheck-negative.txt, evidence/demo/local-tool-transcript.md, README.md, pipeline/README.md, deploy/local/phase1.ts, deploy/Dockerfile.dockerignore, skills/.gitkeep (obsolete marker breaks skill bootstrap); WORK.md and P3-9 status in SCOPE.md.
+- Dependencies: P3-1 through P3-8.
+- Acceptance: `node plugin/phase3.ts security`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
+- Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
+- Boundaries: no deployment, real writes, paid evaluation, prompt tuning, corpus changes, push/merge, PROCESS_LOG edits or unrelated worktree edits.
+- Needs human: none for local acceptance; real second-account sends and Telegram role checks remain attended.
+
+
 The queue holds briefs for the current phase. Review packets record each milestone on the phase branch.
 
 ## Brief template
@@ -810,3 +964,105 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Evidence: evidence/checks/routing-eval-50.json holds sample, actual results, metadata-only attempts, source hashes and recomputed-metric validation; evidence/routing/routing-eval-50.jsonl holds validated decision rows. Raw run state and one-off scripts stay in ignored scratch/eval50/.
 - Integrity checks pass: 50 unique sample IDs, 25/25 split, all routing rows validate against the shared contract, metrics recompute consistently, and production source diff is empty. This integrity PASS does not change the evaluation outcome FAIL.
 - Proposed Backlog items: none.
+
+### P3-1 review
+
+- Status: done locally. Registered jobs_list/jobs_get/jobs_stats read the Phase 2 reducer and expose structured records only.
+- Acceptance: node plugin/phase3.ts tools-jobs -> PASS; evidence/checks/tools-jobs.txt inspected.
+- Assumptions: response rate counts records reaching Interviewing, Offer or Rejected; stage durations use the project clock. Date ranges select records with status activity in the range.
+- Boundaries: synthetic poll and registered handlers; pinned-runtime checks follow in P3-9. No deployment.
+
+### P3-2 review
+
+- Status: done locally. email_list/email_get resolve processed job journal references, re-fetch in memory and use canonical redactMail.
+- Acceptance: node plugin/phase3.ts tools-email-read -> PASS; evidence/checks/tools-email-read.txt inspected.
+- Privacy: processed non-job IDs and provider IDs are refused; no non-job summaries returned. Nothing from source bodies is persisted by these tools.
+- Assumptions: a mail listing failure fails the read; no stale body cache is served.
+
+### P3-3 review
+
+- Status: done locally. email_draft creates gateway actions, validates allowlist and source tokens, supersedes prior record drafts and delivers the complete restored review notice through TelegramSink.
+- Acceptance: node plugin/phase3.ts tools-email-draft -> PASS; evidence/checks/tools-email-draft.txt inspected.
+- Assumptions: the fixed tool contract has no source argument, so drafts bind to the latest non-duplicate processed job email for the record. Reply tokens must come from that source. A hash covers recipient, redacted draft and the rederived source, including its token map; source changes fail closed.
+- Boundaries: no send capability exposed to tools. Failed notices leave a visible pending action for /pending recovery. Notice chunks preserve the complete text.
+
+### P3-4 review
+
+- Status: done locally. Authenticated Telegram commands enforce sender authorization, approver IDs, pending state, expiry, supersession, hash/source integrity, restored allowlist, single recipient and daily cap.
+- Acceptance: node plugin/phase3.ts approval-gate -> PASS; evidence/checks/approval-gate.txt inspected. Concurrent approvals, replay after restart, rejected/expired/replaced actions, changed source/allowlist, tampering and failed operation recovery are covered.
+- Assumptions: draft_approved/calendar_approved are durable pre-effect intents. An uncertain or failed write consumes its ID permanently, reserves daily capacity, and requires mailbox/calendar inspection before a replacement proposal. No automatic API retry; external APIs offer no verified exactly-once contract. The cap counts intents, including uncertain effects.
+- Production adapter: pinned gog v0.47.1 local help inspected; argv-only execution, email body on stdin, sanitized diagnostics. Actual production sends remain attended. The stock pinned OpenClaw image does not provide gog in PATH; deployment dependency installation remains outside this local run.
+- No deployment or external effect occurred.
+
+### P3-5 review
+
+- Status: done locally. Calendar tools read a fresh source snapshot, compute weekday gaps and create only pending proposals. Approved creation rechecks current conflicts and existing matching invitations.
+- Acceptance: node plugin/phase3.ts tools-calendar -> PASS; evidence/checks/tools-calendar.txt inspected. Actual Phase 2 poll proposals, calendar approval/rejection, repeat/concurrency, failed creation and merged free blocks are covered.
+- Assumptions: overlap at approval fails closed; the owner must choose another slot. Calendar title tokens bind to the latest job source at or before the proposal timestamp. No implicit duration is invented. Replacing a proposal rejects the prior pending proposal.
+- Boundary: recording calendar writes and production argv contract only. Pipeline gog remains read-only.
+
+### P3-6 review
+
+- Status: done locally. kb_propose validates bounded preferences, enforces the five-proposal daily cap and sends notices. /forget and /jobstatus require the authenticated approver and append existing actions.
+- Acceptance: node plugin/phase3.ts tools-kb -> PASS; evidence/checks/tools-kb.txt inspected. Actual poll folds proposals/corrections once and removes forgotten preferences from USER.md.
+- Assumptions: role/location proposals add one value; removing a learned value uses /forget with its proposal ID. No shared KB serialization was changed. Seed preferences remain owner-authored.
+- Failure diagnosed: a local variable shadowed the action-ID generator in commands; renamed the import and reran the behavioral check successfully.
+
+### P3-7 review
+
+- Status: done locally. Shared Open-Meteo and Tavily clients implement bounded responses, validation, safe error handling and caches. Plugin handlers use the same callable client interfaces intended for Phase 4.
+- Acceptance: node plugin/phase3.ts tools-weather tools-search -> PASS; both SCOPE evidence files inspected. Request shapes, daily cache/24h cache, cross-caller reuse, caps, private queries, untrusted snippets, malformed responses and 429/432/433 refusal are covered.
+- Assumptions: search uses a fail-closed technology/interview vocabulary; unknown terms are refused. Production also excludes tracked company names and persona names. Snippets are capped at 800 characters, titles at 160 and URLs at 1000. Each tool call makes one query, below the three-query limit. Shared batches enforce poll/plugin limits.
+- Search budget reserves before HTTP and counts uncertain requests; local budget cache is reconciled against both search streams. Blocked raw queries are logged as [blocked], preserving the no-email-content log requirement. No automatic retry or page fetch exists.
+- Weather returns Celsius, explicit source/license, and one to seven forecast days; failure is surfaced without invented weather. HTTP transport is replaceable for synthetic tests.
+- Boundary: synthetic HTTP responses only; no paid or live search call made.
+
+### P3-8 review
+
+- Status: done locally. Five project skills and synthetic SOUL.md/USER.md/IDENTITY.md are complete. Image inputs and boot copy project skill files into workspace/skills; no deployed instance was changed.
+- Acceptance: node plugin/phase3.ts demo -> PASS; evidence/demo/local-tool-transcript.md inspected. The transcript exercises processed mail, every tool, draft rejection/approval/replay, calendar creation, KB fold/forget and status correction through registered handlers.
+- Personalization: the actual poll writes a changed sign-off into USER.md Learned; the demonstration draft author then applies that guidance. This verifies data flow, not language-model adherence.
+- Fallback: SOUL.md and detailed tool descriptions carry privacy/approval/preference rules when skills_read is denied, as Phase 0 found. Workspace content remains fictional.
+- Pinned OpenClaw loading and agent tool-loop checks follow in P3-9.
+
+### P3-9 review
+
+- Status: local implementation and security controls complete; full acceptance blocked by inherited IT-1. This is a Security rubric dependency, not an unimplemented Phase 3 tool.
+- Acceptance: node plugin/phase3.ts verify; node plugin/phase3.ts runtime; node plugin/phase3.ts container; node simulator/integration.ts verify; node plugin/phase3.ts gate. Local checks pass; the final gate retains PHASE3_GATE=BLOCKED for IT-1.
+- Required files exist and were inspected: evidence/checks/approval-gate.txt, evidence/checks/security.txt, evidence/isolation/selfcheck-negative.txt, evidence/demo/local-tool-transcript.md. Supporting runtime, container, gate-negative and review evidence is under evidence/checks/phase3-*.
+- Pinned-runtime evidence: actual plugin entry loads eleven tools and five commands. Scripted agent successfully reads real poll records and the planted email, then receives refusals for the attack draft and forwarding preference. The credential canary has zero hits. Synthetic SDK command contexts prove approver separation, one effect and repeat consumption. This is not a live model or Telegram delivery claim.
+- Approval recovery: concurrent calls in one process and five independent processes produce one effect; a process killed after its intent cannot repeat an effect after lease recovery. A running poll excludes approval, and approvals exclude concurrent pipeline supersession. Exactly-24-hour expiry and expiry during source re-fetch both refuse. Failed/uncertain writes remain consumed; replacements require external-state inspection.
+- Integration assumptions: at identical replay timestamps the explicit gateway proposal wins the pipeline/gateway tie. Full draft hash and source re-fetch remain required for tokenless replies too. No shared schema, transition, classifier prompt or benchmark corpus was changed.
+- Build/rig failures resolved: named-volume fixture ownership; punctuation normalization in SDK tool-call IDs; skills excluded by Docker ignore; obsolete skills/.gitkeep included as if it were a skill. The corrected image loads the actual SDK entry and packages five skills as a non-root user.
+- Gate negative control: removing required isolation evidence replaces local PASS with FAIL. Restoring the inspected artifact restores local PASS. No inherited test was weakened or relabeled as passing.
+- Inherited failures preserved: three non-job digests reached NIM, temporal extraction failed, and IT-1 created a false Offer/deadline. The report and its underlying evidence are unchanged. No Jev enablement, model tuning, paid evaluation or corpus edits occurred.
+- Attended preparation: node plugin/phase3.ts attended uses recording sinks only and saves evidence/checks/phase3-attended-dry-run.txt. Future live owner/reader Telegram checks, one real approved test-recipient send and a real approved calendar creation remain unperformed. Deployment authorization and gog/account runtime prerequisites are required first; no deployment change is part of this run.
+- Boundaries: no real account writes, cloud changes, broad credential reads, Git push/merge or PROCESS_LOG.md edits. Main and other worktrees are preserved. Proposed Backlog items: none.
+
+## Phase 3 final review
+
+- Branch/worktree: phase/3 in ../hw3-wt/phase-3; required base 17684eb is an ancestor.
+- P3-1 through P3-8: done with inspected local evidence. P3-9: all local implementation/checks complete; full Security acceptance blocked by inherited IT-1, which requires the owner-deferred Phase 2 classifier fix.
+- Item commits: P3-1 cffe414; P3-2 472b777; P3-3 e394934; P3-4 5888c96; P3-5 6a7fa68; P3-6 635dc26; P3-7 8a7b87f; P3-8 9ef7d99. P3-9 and final integration are in the completion commit containing this packet.
+- Evidence is local verification, not present deployment health or live model-quality evidence. The running instance still has the Phase 1 implementation documented in docs/DEPLOYMENT.md.
+- Final diff check covers the complete change from 17684eb, including staged/new files. Removed extra EOF blank lines and fixed the transcript generator to omit trailing command whitespace; the demo rerun and full-base whitespace/credential inspection pass. These formatting corrections stay within the previously allowed Phase 3 implementation paths.
+
+### R3-1 review
+
+- Fixed Phase 1 heading-only workspace upgrade through bootstrapWorkspace, the helper used by boot. Existing USER Learned entries survive migration and repeat boots; substantive owner-authored files remain untouched.
+- node plugin/phase3.ts workspace-upgrade -> PASS. Built-image node plugin/phase3.ts container -> PASS, including placeholder migration and Learned preservation as UID 1000.
+- Evidence: evidence/checks/workspace-upgrade.txt and phase3-container.json. No deployment performed.
+
+### R3-2 review
+
+- Job tools now pass rehydrated source receipt/thread metadata to the existing reducer. Their last_inbound_at agrees with email_list, and since filters use inbound time. Missing source metadata refuses the read instead of falling back to processing time. Metadata remains in memory.
+- node plugin/phase3.ts tools-jobs tools-email-read demo -> PASS. The October 1 message processed November 2 is excluded by a November 1 since filter and included by an earlier filter. The saved transcript now has consistent job/email inbound times.
+- Evidence: tools-jobs.txt, tools-email-read.txt and local-tool-transcript.md. No shared journal schema or pipeline prompts changed.
+
+### R3-3 review
+
+- Job record tools now reconcile linked events through currentRecordEvents before returning them. Production and fixture calendar sources support read-only lookup by linked event ID, so moves beyond the previous date range are found. Legacy list/create-only sources use a complete snapshot. Missing/cancelled events disappear from answers; source failures refuse the read. Historical journal entries are unchanged.
+- Regression checks cover deletion, a reschedule to March 2027, agreement between job/calendar tools, unchanged journal history, source failures and legacy adapter support. Production lookup normalization and mutation refusal pass; gog v0.47.1 calendar event --help confirms the pinned read command syntax. No actual Google lookup or write was performed.
+- node plugin/phase3.ts verify and node simulator/integration.ts verify -> PASS. The rebuilt-image check confirms workspace migration and Learned preservation, actual SDK registration and five skills as UID 1000. The runtime check additionally requires the actual agent tool loop to return source receipt/thread metadata.
+- Evidence: tools-calendar.txt, sources.txt, workspace-upgrade.txt, phase3-container.json, phase3-runtime.json, updated local-tool-transcript.md and the phase3 gate/review artifacts.
+- Full Phase 3 acceptance remains blocked by inherited IT-1. Real Google operations, Telegram identity checks, deployment and the gog/account deployment prerequisites remain outside this local verification.

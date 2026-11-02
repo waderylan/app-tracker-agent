@@ -83,15 +83,17 @@ Gate: `evidence/checks/approval-gate.txt`, `security.txt`, `evidence/isolation/s
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P3-1 | `jobs_list`, `jobs_get`, `jobs_stats` | Skills | 10.3 | `evidence/checks/tools-jobs.txt` | not started | no |
-| P3-2 | `email_list`, `email_get` | Skills, Security | 3.6, 10.3, 10.4 | `evidence/checks/tools-email-read.txt` | not started | no |
-| P3-3 | `email_draft` | Skills, Security | 3.6, 7.2, 8.4 | `evidence/checks/tools-email-draft.txt` | not started | no |
-| P3-4 | `/approve`, `/reject`, `/pending` | Security | 8.4 | `evidence/checks/approval-gate.txt` | not started | no |
-| P3-5 | `calendar_list`, `calendar_propose`, approve-create | Skills | 3.7 | `evidence/checks/tools-calendar.txt` | not started | no |
-| P3-6 | `kb_propose`, `/forget`, `/jobstatus` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | not started | no |
-| P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | not started | no |
-| P3-8 | Five SKILL.md files; workspace files | Skills, Memory | 9.1, 10.1 | `evidence/demo/local-tool-transcript.md` | not started | no |
-| P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | not started | no |
+| P3-1 | `jobs_list`, `jobs_get`, `jobs_stats` | Skills | 10.3 | `evidence/checks/tools-jobs.txt` | done | no |
+| P3-2 | `email_list`, `email_get` | Skills, Security | 3.6, 10.3, 10.4 | `evidence/checks/tools-email-read.txt` | done | no |
+| P3-3 | `email_draft` | Skills, Security | 3.6, 7.2, 8.4 | `evidence/checks/tools-email-draft.txt` | done | no |
+| P3-4 | `/approve`, `/reject`, `/pending` | Security | 8.4 | `evidence/checks/approval-gate.txt` | done | no |
+| P3-5 | `calendar_list`, `calendar_propose`, approve-create | Skills | 3.7 | `evidence/checks/tools-calendar.txt` | done | no |
+| P3-6 | `kb_propose`, `/forget`, `/jobstatus` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | done | no |
+| P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | done | no |
+| P3-8 | Five SKILL.md files; workspace files | Skills, Memory | 9.1, 10.1 | `evidence/demo/local-tool-transcript.md` | done | no |
+| P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | blocked | no |
+
+P3-9 local controls and runtime checks pass. Full acceptance is blocked by the inherited IT-1 classifier failure in reports/routing-eval-50.md; the owner deferred that Phase 2 fix. The Phase 3 gate records local PASS and full-phase BLOCKED separately.
 
 ### Phase 4: Proactive
 

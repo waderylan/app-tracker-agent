@@ -1,0 +1,20 @@
+PASS evidence/checks/workspace-upgrade.txt
+PASS evidence/checks/tools-jobs.txt
+PASS evidence/checks/tools-email-read.txt
+PASS evidence/checks/tools-email-draft.txt
+PASS evidence/checks/approval-gate.txt
+PASS evidence/checks/tools-calendar.txt
+PASS evidence/checks/tools-kb.txt
+PASS evidence/checks/tools-weather.txt
+PASS evidence/checks/tools-search.txt
+PASS evidence/checks/demo.txt
+PASS evidence/checks/security.txt
+PASS evidence/isolation/selfcheck-negative.txt
+PASS evidence/demo/local-tool-transcript.md
+PASS evidence/checks/phase3-runtime.json
+PASS evidence/checks/phase3-container.json
+PASS Phase 1/2 and simulator integration regressions
+IT-1: inherited FAIL; full Security acceptance blocked. Report preserved.
+Local fixture checks do not establish provider quality, Telegram role delivery or live deployment health.
+LOCAL_GATE=PASS
+PHASE3_GATE=BLOCKED

@@ -16,7 +16,7 @@ export async function docker(args: string[]) {
   const { stdout } = await exec('docker', args, { maxBuffer: 8 * 1024 * 1024, timeout: 240000 });
   return stdout;
 }
-export async function withRig(run: (rig: { name: string; cli: (args: string[]) => Promise<any>; config: any; runtime: any }) => Promise<void>, configure: (config: any) => void = () => {}) {
+export async function withRig(run: (rig: { name: string; cli: (args: string[]) => Promise<any>; config: any; runtime: any }) => Promise<void>, configure: (config: any) => void = () => {}, extra: {env?:Record<string,string>;prepare?:(helper:string)=>Promise<void>} = {}) {
   await mkdir(scratch, { recursive: true });
   const name = `a3-p1-${process.pid}`;
   const token = 'synthetic-phase1-password-32-characters';
@@ -35,9 +35,10 @@ export async function withRig(run: (rig: { name: string; cli: (args: string[]) =
     await docker(['start', '-a', helper]);
     await docker(['cp', join(scratch, 'openclaw.json'), `${helper}:/s/openclaw.json`]);
     for (const dir of ['plugin', 'deploy', 'pipeline', 'node_modules']) await docker(['cp', join(root, dir), `${helper}:/s/app/`]);
+    await extra.prepare?.(helper);
     await docker(['rm', helper]);
-    await docker(['run', '--rm', '--user', 'root', '--entrypoint', 'sh', '-v', `${name}:/s`, image, '-c', 'chmod -R go-w /s && chown -R node:node /s']);
-    await docker(['run', '-d', '--name', name, '--add-host', 'host.docker.internal:host-gateway', '-v', `${name}:/home/node/.openclaw`, '-v', `${name}-bucket:/mnt/agent-state`, image]);
+    await docker(['run', '--rm', '--user', 'root', '--entrypoint', 'sh', '-v', `${name}:/s`, '-v', `${name}-bucket:/b`, image, '-c', 'chmod -R go-w /s /b && chown -R node:node /s /b']);
+    await docker(['run', '-d', '--name', name, '--add-host', 'host.docker.internal:host-gateway', '-v', `${name}:/home/node/.openclaw`, '-v', `${name}-bucket:/mnt/agent-state`, ...Object.entries(extra.env ?? {}).flatMap(([key,value])=>['-e',key+'='+value]), image]);
     let ready = false;
     for (let i = 0; i < 90; i++) {
       const logs = await docker(['logs', name]);
