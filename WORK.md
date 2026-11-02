@@ -325,3 +325,14 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
+
+### P1-6 SQLite recovery and shutdown integration
+
+- Branch: phase/1
+- Status: blocked
+- Acceptance output: evidence/checks/persistence.txt PASS; evidence/persistence/snapshot-restore-local.txt FAIL.
+- Summary: Online SQLite WAL backups, credential sanitization, manifest verification, partial/corrupt snapshot rejection and boot-ID log exports pass component checks. Fresh boot produced a successful SIGTERM snapshot/export receipt. Fresh-state restart did not reach healthy state.
+- Assumptions and deviations: The combined integration command failed three times: nonexistent session inventory, authenticated idempotency requirement, then restored agent session admission still unavailable. Work stops on this item under the repository failure limit. No product behavior change is required; the follow-up must wait for restored session admission before inventory and prove restart end to end. Snapshots intentionally retain only the OpenAI OAuth exception; the upstream secret-table exclusion list is attributed in deploy/persistence.ts. PROCESS_LOG remains owner-written.
+- New platform facts: see saved acceptance output.
+- Blockers: restored agent session admission is not ready; full integration failed three times.
+- Proposed Backlog items: none.

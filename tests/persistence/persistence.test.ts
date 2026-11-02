@@ -61,10 +61,13 @@ test('global state is backed up with its secret-table and machine-state exclusio
     global.exec('CREATE TABLE cron_jobs (id TEXT); INSERT INTO cron_jobs VALUES (\'job-one\'); CREATE TABLE secret_store_entries (name TEXT, value TEXT); CREATE TABLE config_machine_state (state_key TEXT PRIMARY KEY, value_json TEXT, updated_at_ms INTEGER);');
     global.prepare('INSERT INTO secret_store_entries VALUES (?, ?)').run('google', 'SYNTHETIC_GLOBAL_GOOGLE');
     global.prepare('INSERT INTO config_machine_state VALUES (?, ?, ?)').run('nodeHost.secret', 'SYNTHETIC_NODE_SECRET', 1);
+    global.prepare('INSERT INTO config_machine_state VALUES (?, ?, ?)').run('authProfiles.store', JSON.stringify({ version: 1, profiles: { 'openai:default': { type: 'oauth', provider: 'openai', access: 'SYNTHETIC_SHARED_OPENAI_ACCESS', refresh: 'SYNTHETIC_SHARED_OPENAI_REFRESH', expires: 2000000000000 }, 'nvidia:default': { type: 'api_key', provider: 'nvidia', key: 'SYNTHETIC_SHARED_NVIDIA_SECRET' } } }), 1);
     const taken = await snapshot({ stateDir, bucketDir, bootId: 'boot-global' });
     const raw = await readFile(join(taken.path, 'state/openclaw.sqlite'));
     assert.ok(!raw.includes(Buffer.from('SYNTHETIC_GLOBAL_GOOGLE')));
     assert.ok(!raw.includes(Buffer.from('SYNTHETIC_NODE_SECRET')));
+    assert.ok(!raw.includes(Buffer.from('SYNTHETIC_SHARED_NVIDIA_SECRET')));
+    assert.ok(raw.includes(Buffer.from('SYNTHETIC_SHARED_OPENAI_REFRESH')));
     const saved = new DatabaseSync(join(taken.path, 'state/openclaw.sqlite'), { readOnly: true });
     try { assert.equal(saved.prepare('SELECT id FROM cron_jobs').get()!.id, 'job-one'); } finally { saved.close(); }
   } finally {

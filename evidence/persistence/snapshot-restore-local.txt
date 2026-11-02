@@ -1,0 +1,9 @@
+Environment: local Docker, production image, synthetic stub
+Fresh boot and graceful shutdown: PASS
+Snapshot and log receipt: PASS
+Fresh local state volume restart: FAIL
+Observed: sessions.create returns UNAVAILABLE while restored agent startup inspection and preparation continue
+Full system acceptance attempts: 3; stopped under AGENTS.md failure limit
+State recovery unit checks: evidence/checks/persistence.txt PASS
+Source inspected: scratch/phase1/system-second.log
+FAIL
