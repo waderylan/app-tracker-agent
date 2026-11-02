@@ -4,43 +4,43 @@ TAP version 13
 # Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
 ok 1 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
   ---
-  duration_ms: 189.3568
+  duration_ms: 180.6689
   type: 'test'
   ...
 # Subtest: pending private work retries in bounded batches after local recovery
 ok 2 - pending private work retries in bounded batches after local recovery
   ---
-  duration_ms: 54.962
+  duration_ms: 50.2982
   type: 'test'
   ...
 # Subtest: interrupted offer commits recover missing effects without another model call
 ok 3 - interrupted offer commits recover missing effects without another model call
   ---
-  duration_ms: 447.2266
+  duration_ms: 424.4191
   type: 'test'
   ...
 # Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
 ok 4 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
   ---
-  duration_ms: 103.7404
+  duration_ms: 95.4316
   type: 'test'
   ...
 # Subtest: overlap skips writes and stale dead-process lock is recovered
 ok 5 - overlap skips writes and stale dead-process lock is recovered
   ---
-  duration_ms: 61.9798
+  duration_ms: 60.3677
   type: 'test'
   ...
 # Subtest: actions and bounded knowledge fold once while preserving other USER sections
 ok 6 - actions and bounded knowledge fold once while preserving other USER sections
   ---
-  duration_ms: 121.6046
+  duration_ms: 115.9343
   type: 'test'
   ...
 # Subtest: notification failure retries its saved intent next run and source auth failure skips
 ok 7 - notification failure retries its saved intent next run and source auth failure skips
   ---
-  duration_ms: 64.8903
+  duration_ms: 65.4515
   type: 'test'
   ...
 1..7
@@ -51,6 +51,6 @@ ok 7 - notification failure retries its saved intent next run and source auth fa
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2123.5743
+# duration_ms 1885.6535
 
 PASS

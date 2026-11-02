@@ -203,7 +203,7 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 
 - Goal: Time/company matching, background isolation, email-only proposals, confirmed-event folding, replay idempotence, seeding suppression and notification recovery.
 - Spec IDs: 3.7, 6.7, 6.9.
-- Allowed paths: pipeline/src/calendar.ts, pipeline/src/poll.ts, tests/calendar-match/, tests/poll-fixture/, pipeline/README.md; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Allowed paths: pipeline/src/calendar.ts, pipeline/src/poll.ts, pipeline/src/core/reducer.ts, tests/calendar-match/, tests/poll-fixture/, pipeline/README.md; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
 - Acceptance checks: `node tests/check.ts calendar-match`; output: evidence/checks/calendar-match.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
 - Depends on: P2-7.
 - Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
@@ -539,4 +539,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Recovery evidence: interruptions after the processing intent, status, stage, deadline and done writes recover without another classification call; young claims wait, stale claims finish, and corrupt JSONL fails closed while releasing the lock. Telegram failures retry the saved intent next run. Fixture replay creates no additional processed emails or model calls.
 - Assumptions: `email_processed` is the durable intent, followed by idempotent effects and done; no shared schema addition. Default retry batch is 25 (call configuration can override). Source metadata rehydration supplies original inbound times and thread IDs; readers without source metadata use journal times. A live PID keeps its lock beyond 15 minutes to prevent two active writers. Skip receipts are consumed by the next lock holder.
 - Boundaries: fixtures exercise the complete path; no live inbox processing, Telegram sends, calendar writes or deployment. Health/proactive evaluators and provisional re-check remain Phase 4.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-8 Calendar snapshot and invitation proposals
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts calendar-match`; `node tests/check.ts poll-fixture` -> PASS; `evidence/checks/calendar-match.txt`, `evidence/checks/poll-fixture.txt`.
+- Summary: one read-only snapshot, five-minute/company-key matching, existing invitation links, one pending proposal for email-only invites, conflict/expiry notices, retry after notification failure and confirmed-proposal linking. Current event projection reflects snapshot reschedules/deletions without mutating historical journal entries.
+- Assumptions: missing event end never invents a duration; future proposals are suppressed during seeding and reconciled later. Replaced calendar proposals are excluded by `pendingCalendarProposals`; Phase 3 approval must use that selector. Explicit source cancellation generates a notice; absent times alone do not mean cancellation. Linked invitation IDs remain authoritative when only the snapshot changes.
+- Verification boundary: calendar fixtures and file Telegram sink, including reschedule/cancel/confirmation and replay. The gog adapter still refuses all calendar writes. Background events never become application events; unconfirmed proposals never become linked interviews.
 - Deviations / blockers / proposed backlog: none.

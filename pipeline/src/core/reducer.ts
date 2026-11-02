@@ -39,9 +39,13 @@ export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map
     else if (e.type === 'prep_cached') r.prep = e;
   }
   const closed = new Set(actions.filter(e => e.type==='send_result'&&e.ok || /_(?:rejected|expired|superseded|created)$/.test(e.type) && !['draft_created', 'calendar_proposed'].includes(e.type)).map(e => e.action_id));
+  const latestProposal=new Map<string,string>();
+  for(const action of actions)if(action.type==='calendar_proposed')latestProposal.set(action.record_id,action.action_id);
   for(const action of actions) {
     const id=action.record_id ?? journal.find(row=>row.type==='email_processed'&&row.email_id===action.source_email_id)?.record_id;
-    if(['draft_created','calendar_proposed'].includes(action.type) && records.has(id) && !closed.has(action.action_id))records.get(id)!.pending.push(action.action_id);
+    const replaced=action.type==='calendar_proposed'&&latestProposal.get(id)!==action.action_id;
+    const cancelled=action.type==='calendar_proposed'&&journal.some(row=>row.type==='alert_sent'&&row.kind==='calendar_cancel'&&row.record_id===id&&Date.parse(row.ts)>=Date.parse(action.ts));
+    if(['draft_created','calendar_proposed'].includes(action.type) && records.has(id) && !closed.has(action.action_id)&&!replaced&&!cancelled)records.get(id)!.pending.push(action.action_id);
   }
   for(const record of records.values())record.provisional=(provisional.get(record.id)?.size ?? 0)>0;
   return records;

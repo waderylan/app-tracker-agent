@@ -74,7 +74,7 @@ Gate: `evidence/checks/poll-fixture.txt`, `evidence/routing/ratelimit-sim.jsonl`
 | P2-5 | Model tasks: triage, summary, NIM classification and deadlines, Gemma provisional fallback, extraction with escalation | Routing | 5.3-5.5 | `evidence/checks/model-tasks.txt` | done | no |
 | P2-6 | Mail and calendar sources: fixture and `gog` adapters | Skills | 4.3, 6.9 | `evidence/checks/sources.txt` | done | no |
 | P2-7 | `poll`: lock, ledger states, retries, summary, action and KB fold | Proactive, Memory | 4.3, 4.6, 6.8 | `evidence/checks/poll-fixture.txt` | done | no |
-| P2-8 | Calendar snapshot, invite matching, proposals for email-only invites | Proactive | 3.7, 6.7 | `evidence/checks/calendar-match.txt` | not started | no |
+| P2-8 | Calendar snapshot, invite matching, proposals for email-only invites | Proactive | 3.7, 6.7 | `evidence/checks/calendar-match.txt` | done | no |
 | P2-9 | Jev live path: client, escalation, calibration check, gate switch, fallback chain (cut candidate) | Routing | 5.10 | `evidence/checks/jev.txt` | not started | no |
 
 ### Phase 3: Agent surface
