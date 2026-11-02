@@ -1,0 +1,35 @@
+NIM_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b listed in catalog (85 models): TRUE
+NIM_DEFAULT_REASONS=TRUE (HTTP 200, 10191 ms)
+NIM_THINKING_OFF=chat_template_kwargs.enable_thinking=false: reasoning_tokens=0, content="ok", 287 ms
+NIM_NO_THINK_PROMPT_WORKS=FALSE
+NIM_UNKNOWN_MODEL=HTTP 404 404 page not found 
+NIM_BACKUP_CANDIDATE nvidia/nemotron-3.5-super-vl-120b-a12b (listed in catalog: TRUE)=HTTP 200, 265 ms, content="ok"
+NIM_BACKUP_CANDIDATE mistralai/mistral-large-2-instruct (listed in catalog: TRUE)=HTTP 404, 71 ms, content=undefined
+NIM_BACKUP_CANDIDATE google/gemma-3-12b-it (listed in catalog: TRUE)=HTTP 404, 63 ms, content=undefined
+NIM_BACKUP_CANDIDATE nvidia/nemotron-3.5-bolt-e4b (listed in catalog: TRUE)=HTTP 200, 699 ms, content="ok"
+NIM_BACKUP_CANDIDATE minimaxai/minimax-m3.1-flash (listed in catalog: TRUE)=HTTP 200, 6726 ms, content="ok"
+NIM_BACKUP_CANDIDATE poolside/laguna-xs-2.1 (listed in catalog: TRUE)=HTTP 200, 318 ms, content="ok"
+NIM_BACKUP=nvidia/nemotron-3.5-super-vl-120b-a12b
+TAVILY=HTTP 200, 372 ms, results=3, result_fields=url,title,score,content,raw_content,id
+TAVILY_TOP_FIELDS=query,follow_up_questions,answer,images,results,response_time,usage,request_id; usage={"credits":1}
+JEV_CHAT_COMPLETIONS=HTTP 400: Model 'typesafe-ai/jev' is a decision model, not a language model. Use the decision generation API instead.
+JEV typesafe-ai/jev=HTTP 200, 233 ms, choice=invite, probabilities={"invite":1,"rejection":0,"other_job":0}, confidence=1, usage={"inputTokens":354,"outputTokens":41}, cost=0.000014868
+JEV typesafe-ai/jev-1.14.0=HTTP 200, 184 ms, choice=invite, probabilities={"invite":1,"rejection":0,"other_job":0}, confidence=1, usage={"inputTokens":354,"outputTokens":41}, cost=0.000014868
+JEV typesafe-ai/jev-1.13.0=HTTP 200, 195 ms, choice=invite, probabilities={"invite":1,"rejection":0,"other_job":0}, confidence=1, usage={"inputTokens":354,"outputTokens":41}, cost=0.000014868
+JEV_RESPONSE_FIELDS=answers,model,providerMetadata,usage; answer_fields=type,choice,probabilities,confidence
+JEV_PRICING=input 0.000000042 per token, output 0; context_window=32000; type=evaluation
+JEV_EMPTY_QUESTIONS=HTTP 400 questions: At least one question is required
+GATEWAY_CREDITS_ENDPOINT=HTTP 200, fields=balance,total_used, balance_usd=10.877714974
+F71_CARD_BILLING_AFTER_CREDITS=UNKNOWN (not tested: it needs exhausted credits)
+F71_EXHAUSTED_ERROR=UNKNOWN (not tested)
+GEMMA_TAG=gemma4:e4b; family=gemma4; parameters=7.5B; quantization=Q4_K_M; capabilities=completion,vision,audio,tools,thinking
+GEMMA_CALL num_ctx=16384: HTTP 200, 10296 ms, load_ms=9795, thinking_field=null, content={
+  "label": "invite"
+}
+OLLAMA_PS num_ctx=16384: gemma4:e4b dc35e8d9c606 381 MB 100% GPU 16384 llamacpp 9 minutes from now
+GEMMA_CALL num_ctx=29000: HTTP 200, 11261 ms, load_ms=10693, thinking_field=null, content={
+  "label": "invite"
+}
+OLLAMA_PS num_ctx=29000: gemma4:e4b dc35e8d9c606 395 MB 100% GPU 29000 llamacpp 9 minutes from now
+GEMMA_THINK_OFF_WORKS=think:false in /api/chat returned no thinking text
+PASS
