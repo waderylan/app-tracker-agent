@@ -90,3 +90,39 @@ Order: S0-1 and P1-1a run in parallel (no shared paths). Then S0-2 (after S0-1 i
 - Proposed Backlog items:
 
 ## Review packets
+
+### S0-1 Local OpenClaw rig and tool-policy probe
+
+- Branch: `chunk/S0-1`
+- Status: done (F43 install path and the F3 config-validate half not run; see below)
+- Acceptance output: `evidence/checks/s0-1-tool-policy.txt` (last line PASS; PASS means every scenario ran and tool names were written, not that every fact is TRUE)
+- Summary: `deploy/local/probe.ts tool-policy` boots `ghcr.io/openclaw/openclaw:2026.10.9` (digest `sha256:1a2a3ce113e435039dbeac5ae261759bb4759908563d91c81059e896b38c5d98`, Node v24.22.1) five times against `tests/stub-model/server.ts` and the plugins in `tests/fixtures/probe-plugin/`. Each boot runs one agent turn, then reads `tools.effective` and `plugins inspect --runtime`. Dumps are in `scratch/S0-1/`.
+- Results (each from `evidence/checks/s0-1-tool-policy.txt`):
+  - F2: FALSE. Spec policy gives the model `presence, probe_a, probe_b`. `presence` is a core tool that `minimal` allows and the spec does not list. Adding `presence` to `deny` gives `probe_a` only (F2_AFTER_DENYING_PRESENCE=TRUE). `read`, `exec`, `write`, `edit`, `gateway` are absent.
+  - F3: TRUE for "deny wins over allow" (`deny: probe_b` removed it from the model's tools). UNKNOWN for "`allow` and `alsoAllow` cannot coexist": not run.
+  - F49_WEB_ABSENT: TRUE. Web tools stay absent under `minimal` even without `group:web` in `deny`.
+  - F51: TRUE. With `toolSearch` unset the model gets `tool_search, tool_describe, tool_call` and no `probe_a`.
+  - F66: a collision does not replace the core tool. `presence` is owned by `core` when `collide-plugin` also registers it. The plugin loads; no diagnostic was read from the gateway log.
+  - A24 mechanism: `openclaw gateway call tools.effective --params '{"sessionKey":"agent:main:main"}' --json`. `toolAccess.tools[].status` equals `available` for exactly the tools in the model request (TOOL_LIST_MECHANISM match: TRUE in this run). The docs call it a preview, not the tool inventory of an active run.
+  - TS_PLUGIN: TRUE (`openclaw.extensions: ["./index.ts"]` loads, status loaded).
+  - TYPEBOX_PKG: `typebox@1.3.34`, installed in the plugin's own `node_modules`; the image does not ship it.
+  - F43: `plugins.load.paths` TRUE. `openclaw plugins install <dir>` not run (UNKNOWN).
+  - Stub model API: `openai-completions`, `POST /v1/chat/completions`, streamed SSE.
+- Diff stat: 10 files, 423 insertions (before this packet)
+- Assumptions made (proposed IDs):
+  - S0-1-1: The stub records tool names only, never prompts or messages.
+  - S0-1-2: Plugin dir and config live in a Docker named volume populated by a root helper container.
+  - S0-1-3: `tools.alsoAllow` names the probe tools; the probe plugin and `collide-plugin` use `plugins.allow` plus `plugins.entries`.
+- Deviations from spec: none.
+- New platform facts (Appendix A):
+  - `plugins.load.paths` blocks a world-writable plugin directory ("blocked plugin candidate: world-writable path"). Windows bind mounts show mode 777.
+  - A Windows bind mount for the state directory breaks OpenClaw (root-owned state dir, SQLite fails). A named volume works.
+  - `plugins.allow: [<id>]` makes the doctor warn that other bundled plugins become unavailable. Whether this excludes the Telegram channel and provider plugins is not tested.
+  - Gateway start creates the dreaming cron job (`memory-core`) and the heartbeat by default.
+  - Agent turn command: `openclaw agent --agent main --message ... --json`, with `OPENCLAW_GATEWAY_TOKEN` in the exec environment. The call times out if the stub is served from a process blocked on a synchronous child process.
+  - The image ships its docs at `/app/docs`.
+- Blockers: none.
+- Proposed Backlog items:
+  - Add `presence` to the 8.2 `deny` list or to the expected tool list in F2/A24.
+  - Probe `plugins.allow` against the Telegram channel and provider plugins before P0-3.
+  - Run `openclaw plugins install <dir> --force` and `config validate` with `allow` plus `alsoAllow` to close F43 and F3.
