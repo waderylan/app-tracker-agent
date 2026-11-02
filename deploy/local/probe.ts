@@ -210,6 +210,37 @@ async function toolPolicy(): Promise<string[]> {
       lines.push(`COLLISION_TOOLS=${list(collide.requestTools)}`);
       lines.push(`F66_PRESENCE_OWNERS=${presence.map((t) => t.source).join(",") || "(none)"}`);
     }
+
+    await attempt("allow plus alsoAllow validation", async () => {
+      const name = "s06-validate";
+      const config = configFor({});
+      (config.tools as Record<string, unknown>).allow = ["probe_a"];
+      prepareVolume(name, config);
+      try {
+        const validate = docker(["run", "--rm", "--entrypoint", "openclaw", "-v", `${name}:${STATE}`, IMAGE, "config", "validate"]);
+        const output = `${validate.out}${validate.err}`.replace(/\s+/g, " ");
+        lines.push(`F3_ALLOW_PLUS_ALSOALLOW_REJECTED=${flag(!validate.ok && /allow/i.test(output))} (config validate, exit ${validate.ok ? 0 : "nonzero"}: ${output.slice(0, 160)})`);
+      } finally {
+        removeRig(name);
+      }
+    });
+
+    await attempt("plugins install", async () => {
+      const name = "s07-install";
+      const config = configFor({ loadPaths: [] });
+      prepareVolume(name, config);
+      try {
+        const install = docker(["run", "--rm", "--entrypoint", "openclaw", "-v", `${name}:${STATE}`, IMAGE, "plugins", "install", `${STATE}/probe-plugin`, "--force"]);
+        const installText = `${install.out}${install.err}`.replace(/\s+/g, " ");
+        lines.push(`F43_PLUGINS_INSTALL_PATH=${flag(install.ok)} (openclaw plugins install <dir> --force, exit ${install.ok ? 0 : "nonzero"}: ${installText.match(/package install requires[^.]*\./)?.[0] ?? installText.slice(0, 200)})`);
+        if (install.ok) {
+          const inspect = docker(["run", "--rm", "--entrypoint", "openclaw", "-v", `${name}:${STATE}`, IMAGE, "plugins", "inspect", "probe-plugin", "--json"]);
+          lines.push(`F43_INSTALLED_PLUGIN_STATUS=${inspect.ok ? (JSON.parse(inspect.out).plugin?.status ?? "(no status)") : "inspect failed"}`);
+        }
+      } finally {
+        removeRig(name);
+      }
+    });
   } finally {
     await stub.close();
   }

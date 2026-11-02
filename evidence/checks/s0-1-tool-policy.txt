@@ -20,4 +20,6 @@ TOOL_SEARCH_UNSET_TOOLS=tool_call,tool_describe,tool_search
 F51=TRUE
 COLLISION_TOOLS=presence,probe_a,probe_b
 F66_PRESENCE_OWNERS=core
+F3_ALLOW_PLUS_ALSOALLOW_REJECTED=TRUE (config validate, exit nonzero: Config needs correction: ~/.openclaw/openclaw.json - openclaw.json:38 — tools: tools cannot set both allow and alsoAllow in the same scope (merge alsoAllow into)
+F43_PLUGINS_INSTALL_PATH=FALSE (openclaw plugins install <dir> --force, exit nonzero: package install requires compiled runtime output for TypeScript entry .)
 PASS
