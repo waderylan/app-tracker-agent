@@ -1,0 +1,23 @@
+IMAGE=ghcr.io/openclaw/openclaw@sha256:1a2a3ce113e435039dbeac5ae261759bb4759908563d91c81059e896b38c5d98
+IMAGE_TAG=ghcr.io/openclaw/openclaw:2026.10.9
+NODE=v24.22.1 (image); host v22.23.2
+STUB_MODEL_API=openai-completions (POST /v1/chat/completions, streamed SSE)
+SPEC_POLICY_TOOLS=presence,probe_a,probe_b
+F2=FALSE
+F2_EXTRA_CORE_TOOLS=presence
+FORBIDDEN_CORE_PRESENT=(none)
+TOOL_LIST_MECHANISM=tools.effective gateway RPC (openclaw gateway call, toolAccess.tools status available); matches the model request: TRUE
+TS_PLUGIN=TRUE
+TYPEBOX_PKG=typebox@1.3.34 (image ships none); plugin tool schemas built with it loaded: TRUE
+PLUGIN_COMMANDS=probe
+F43_LOAD_PATHS=TRUE
+DENY_PRESENCE_AND_PROBE_B_TOOLS=probe_a
+F2_AFTER_DENYING_PRESENCE=TRUE
+F3=TRUE
+NO_WEB_DENY_TOOLS=presence,probe_a,probe_b
+F49_WEB_ABSENT=TRUE
+TOOL_SEARCH_UNSET_TOOLS=tool_call,tool_describe,tool_search
+F51=TRUE
+COLLISION_TOOLS=presence,probe_a,probe_b
+F66_PRESENCE_OWNERS=core
+PASS
