@@ -36,6 +36,8 @@
 - Boot `54d866ca-7cd4-4aa2-9653-2449da33f2a0` resolves the repaired digest and passes credential import, Tailscale authentication and native configuration validation.
 - At `2026-11-02T07:10:17.947677Z`, Cloud Logging reports: startup HTTP probe fails 48 times, returning 503 `starting`. OpenClaw is still initializing after approximately 171 seconds of gateway startup. This identifies the managed four-minute startup deadline as the fresh boot's failure, rather than a credential rejection.
 - The Instance API accepts validation of a ten-minute startup window (`periodSeconds=5`, `failureThreshold=120`). The deployment manifest uses this bounded window; security checks continue to hold public traffic closed until they pass.
+- Boot `03aead9a-0c91-452f-a39b-b3c723c468a2` reaches gateway readiness, then its separate automation-inspection CLI hits the 60-second process timeout. Startup checks now use one authenticated loopback protocol-4 WebSocket. Positive and negative authentication, maintenance jobs and fresh-state recovery pass locally.
+- Boot `64615852-dbdf-4bfe-bb10-aefc5a26e9ee` hits the same process timeout in the duplicate `config validate` CLI. Startup retains static policy validation and gateway-native configuration validation, and launches no inspection CLI subprocesses. The rebuilt production image passes local startup and fresh-state recovery.
 
 ## Primary references
 

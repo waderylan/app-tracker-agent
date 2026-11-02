@@ -131,10 +131,6 @@ export async function runBoot(env = process.env) {
   const startup = new AbortController();
   const checkpoint = () => { if (cancelled) throw new Error('Startup cancelled'); };
   const childEnv = { ...env, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: join(stateDir, 'openclaw.json'), OPENCLAW_GATEWAY_PASSWORD: env.GATEWAY_PASSWORD, BOOT_ID: bootId, CLOCK_FILE: runtime.paths.clockFile ?? '', XDG_CONFIG_HOME: join(stateDir, 'config'), GOG_KEYRING_BACKEND: 'file' };
-  const cli = async (args: string[]) => {
-    const { stdout } = await exec('openclaw', args, { env: childEnv, timeout: 60000, maxBuffer: 4 * 1024 * 1024 });
-    return JSON.parse(stdout);
-  };
   const flush = async () => {
     const saved = await snapshot({ stateDir, bucketDir, bootId });
     const logs = await exportLogs({ logDir: '/tmp/openclaw', bucketDir, bootId });
@@ -219,7 +215,6 @@ export async function runBoot(env = process.env) {
     config = JSON.parse(await readFile(childEnv.OPENCLAW_CONFIG_PATH, 'utf8'));
     await step('config_validation');
     validateOpenClaw(config, runtime);
-    await cli(['config', 'validate', '--json']);
     checkpoint();
     await step('gateway_startup');
     gateway = spawn('openclaw', ['gateway', 'run'], { env: childEnv, stdio: 'inherit' });

@@ -4,14 +4,14 @@
   "model": "synthetic stub; no OAuth inference",
   "start": {
     "v": 1,
-    "ts": "2026-11-02T07:22:36.671Z",
+    "ts": "2026-11-02T07:31:25.153Z",
     "boot_id": "first",
     "event": "startup_step",
     "stage": "background_jobs"
   },
   "finish": {
     "v": 1,
-    "ts": "2026-11-02T07:22:51.660Z",
+    "ts": "2026-11-02T07:31:37.375Z",
     "boot_id": "first",
     "event": "healthy",
     "local_test": true
