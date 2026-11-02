@@ -17,4 +17,7 @@ test('rendered policy fails closed on relaxed tools, plugin, memory, channel and
     const config = structuredClone(baseline); mutate(config); assert.throws(() => validateOpenClaw(config, fresh()));
   }
   assert.throws(() => renderConfig(fresh(), { GATEWAY_PASSWORD: 'short' }));
+  const implicitRuntime = structuredClone(baseline);
+  delete implicitRuntime.agents.defaults.models;
+  assert.throws(() => validateOpenClaw(implicitRuntime, fresh()), /OpenAI agent runtime/);
 });

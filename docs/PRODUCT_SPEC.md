@@ -773,6 +773,7 @@ Exceptions, all documented:
 Configuration (composed from documented keys; each key V, the composition P until the phase-0 test passes):
 
 - `tools.profile: "minimal"`
+- `agents.defaults.models["openai/gpt-5.6-sol"].agentRuntime.id: "openclaw"` keeps the selected OAuth model on the OpenClaw tool loop. The provider explicitly declares the pinned image's GPT-5.6 Sol model metadata and `openai-chatgpt-responses` transport at `https://chatgpt.com/backend-api/codex`. This preserves the plugin registry during tool inspection; dynamic discovery produces an empty plugin inventory in the pinned image. Local provider-context verification passes; cloud composition is under verification.
 - `tools.alsoAllow`: the plugin's tool names listed explicitly (section 10.3), including `research_search` (A33). Not `group:plugins`: an `alsoAllow` example with that group is not documented. The plugin id is documented as an `allow` entry (V), not an `alsoAllow` entry.
 - `tools.deny: ["group:runtime", "group:fs", "group:web", "gateway", "session_status"]` (`group:web` denied so a later config change cannot surface the built-in web tools; A40)
 - `tools.toolSearch: false`, so plugin tool schemas are direct. With Tool Search on (the default when unset, V), plugin tools are deferred behind `dispatch_action`; the Deployment Reference also reports direct calls failing with "Tool ... not found".

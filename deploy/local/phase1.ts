@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderConfig, TOOL_NAMES } from '../config.ts';
+import { assertEffectiveTools } from '../selfcheck.ts';
 import { startStub } from '../../tests/stub-model/server.ts';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -15,7 +16,7 @@ export async function docker(args: string[]) {
   const { stdout } = await exec('docker', args, { maxBuffer: 8 * 1024 * 1024, timeout: 240000 });
   return stdout;
 }
-export async function withRig(run: (rig: { name: string; cli: (args: string[]) => Promise<any>; config: any; runtime: any }) => Promise<void>) {
+export async function withRig(run: (rig: { name: string; cli: (args: string[]) => Promise<any>; config: any; runtime: any }) => Promise<void>, configure: (config: any) => void = () => {}) {
   await mkdir(scratch, { recursive: true });
   const name = `a3-p1-${process.pid}`;
   const token = 'synthetic-phase1-password-32-characters';
@@ -24,6 +25,7 @@ export async function withRig(run: (rig: { name: string; cli: (args: string[]) =
   const config = renderConfig(runtime, { GATEWAY_PASSWORD: token, PLUGIN_PATH: `${app}/plugin` });
   config.agents.defaults.model = { primary: 'stub/stub-1' };
   config.models.providers.stub = { baseUrl: 'http://host.docker.internal:18912/v1', apiKey: 'synthetic-stub-key', api: 'openai-completions', models: [{ id: 'stub-1', name: 'Stub', reasoning: false, input: ['text'], contextWindow: 32000, maxTokens: 4096 }] };
+  configure(config);
   await writeFile(join(scratch, 'openclaw.json'), JSON.stringify(config));
   await docker(['volume', 'create', name]);
   await docker(['volume', 'create', `${name}-bucket`]);
@@ -78,6 +80,13 @@ async function plugin() {
       await writeFile(join(root, 'evidence/checks/plugin-load.txt'), output);
       process.stdout.write(output);
     });
+    await withRig(async ({ cli }) => {
+      await cli(['gateway', 'call', 'sessions.create', '--params', '{"key":"agent:main:main","agentId":"main"}', '--timeout', '120000', '--json']);
+      const effective = await cli(['gateway', 'call', 'tools.effective', '--params', '{"sessionKey":"agent:main:main"}', '--json']);
+      const tools = assertEffectiveTools(effective);
+      await writeFile(join(root, 'evidence/checks/openai-tool-inventory-local.json'), JSON.stringify({ environment: 'local-docker', model: 'openai/gpt-5.6-sol', runtime: 'openclaw', real_credentials: false, inference: false, effective_tools: tools, passed: true }, null, 2) + '\n');
+      process.stdout.write('OpenAI provider context: exact eleven tools, no credentials or inference\nPASS\n');
+    }, config => { config.agents.defaults.model = { primary: 'openai/gpt-5.6-sol' }; });
   } finally { await stub.close(); }
 }
 async function system() {

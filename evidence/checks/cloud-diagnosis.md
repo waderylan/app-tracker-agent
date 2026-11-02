@@ -41,6 +41,8 @@
 
 ## Primary references
 
+- The OpenAI model context reproduces an empty plugin inventory locally without credentials or inference. Selecting the OpenClaw runtime alone and adding provider activation hints do not resolve it. Declaring the pinned model metadata and ChatGPT OAuth transport restores exactly eleven available tools. The final regression check uses the unchanged plugin manifest; see `openai-tool-inventory-local.json`.
+
 - https://docs.cloud.google.com/run/docs/instances/create-and-manage-instances
 - https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.instances
 - https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.instances/patch
