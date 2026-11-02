@@ -4,7 +4,7 @@ TAP version 13
 # Subtest: skeleton registers the intended tools and all command paths refuse action
 ok 1 - skeleton registers the intended tools and all command paths refuse action
   ---
-  duration_ms: 2.6408
+  duration_ms: 3.2743
   type: 'test'
   ...
 1..1
@@ -15,6 +15,6 @@ ok 1 - skeleton registers the intended tools and all command paths refuse action
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 872.6278
+# duration_ms 1199.7318
 
 PASS

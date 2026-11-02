@@ -347,3 +347,24 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: see saved acceptance output.
 - Blockers: attended cloud verification; no cloud evidence claimed.
 - Proposed Backlog items: none.
+
+## Phase 1 review
+
+- Branch: phase/1. This work does not modify main; no merge or push.
+- Done: P1-1, P1-2, P1-3, P1-4, P1-5, P1-7.
+- Blocked: P1-6. The restored gateway answers health before its agent session admission is ready. sessions.create returns UNAVAILABLE during startup inspection. The combined system check failed three times; no further run was made under the AGENTS.md failure limit.
+- Attended: P1-8. Scripts are prepared and locally checked; no cloud effects ran. Deployment also depends on resolving P1-6.
+- Gate: evidence/checks/phase1-gate.txt reports LOCAL_GATE=FAIL and PHASE_GATE=FAIL. Existing local gate artifacts pass except snapshot-restore-local.txt, which records the actual failed restore. The three cloud evidence files are absent.
+- Component checks: node tests/check.ts core; contracts; config; plugin; boot; forwarder; isolation; persistence; telegram; cloud. Each suite has saved PASS output. These do not substitute for the failed integration.
+- Image build: docker build -f deploy/Dockerfile -t a3-phase1:local . (passed). Dockerfile.dockerignore excludes .env files, simulator, fixtures, tests and repository history.
+- Product plugin load: node deploy/local/phase1.ts plugin (passed with recording stub).
+- Full local lifecycle: node deploy/local/phase1.ts system (failed fresh-state restart; do not rerun until the failure-limit block is explicitly lifted).
+- Evidence gate: node deploy/local/phase1.ts gate (exit 1, actual failures listed).
+- Cloud plan dry-run: node deploy/cloud.ts plan --project csci-599-hw3 --region us-west1 --bucket csci-599-hw3-agent-state --image us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant:phase1 --instance job-assistant. Prints argv only; no execution mode.
+- Probe dry-run: node deploy/cloud-probes.ts plan. Actual probes require run --execute and an explicit named probe. Health/WebSocket transport does not establish browser authentication or pairing.
+- Owner session H2: Tailscale login, ephemeral tagged key, ACL and Serve; Secret Manager credentials and runtime configuration; initial OpenAI OAuth seed; deployed mount, liveness, stdout logging and gateway pairing. Google adapter/CLI packaging is P2-6 and remains necessary before hosted mail access.
+- Required follow-up: wait for restored agent session admission before session creation and effective-tool inventory, then repeat the fresh-state restore check. This repairs existing behavior and adds no product scope.
+- Current correction command: /jobstatus (L47).
+- Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source. PROCESS_LOG.md remains the owner's template.
+
+- Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b and does not include that separate documentation commit. No merge or cherry-pick was performed.

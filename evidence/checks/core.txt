@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: replay time, invalid clock and Los Angeles midnight across daylight saving
 ok 1 - replay time, invalid clock and Los Angeles midnight across daylight saving
   ---
-  duration_ms: 32.6306
+  duration_ms: 49.7092
   type: 'test'
   ...
 # Subtest: concurrent appends preserve order; streams and days merge by time; corrupt input fails closed
 ok 2 - concurrent appends preserve order; streams and days merge by time; corrupt input fails closed
   ---
-  duration_ms: 305.7142
+  duration_ms: 521.4937
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - concurrent appends preserve order; streams and days merge by time; corrup
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1292.8066
+# duration_ms 1993.1402
 
 PASS

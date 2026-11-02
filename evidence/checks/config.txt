@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
 ok 1 - runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
   ---
-  duration_ms: 9.6404
+  duration_ms: 22.9116
   type: 'test'
   ...
 # Subtest: rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
 ok 2 - rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
   ---
-  duration_ms: 3.4476
+  duration_ms: 7.6236
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - rendered policy fails closed on relaxed tools, plugin, memory, channel an
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 895.2019
+# duration_ms 1455.8475
 
 PASS
