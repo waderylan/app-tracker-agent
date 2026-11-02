@@ -3,13 +3,13 @@ TAP version 13
 # Subtest: draft validates source-bound restoration, allowlist, full notice and supersession without external effects
 ok 1 - draft validates source-bound restoration, allowlist, full notice and supersession without external effects
   ---
-  duration_ms: 344.5974
+  duration_ms: 177.3937
   type: 'test'
   ...
 # Subtest: recipient tokens restore only against the selected job source and are allowlisted twice
 ok 2 - recipient tokens restore only against the selected job source and are allowlisted twice
   ---
-  duration_ms: 196.2984
+  duration_ms: 92.6203
   type: 'test'
   ...
 1..2
@@ -20,6 +20,6 @@ ok 2 - recipient tokens restore only against the selected job source and are all
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3006.6876
+# duration_ms 1191.4248
 
 PASS

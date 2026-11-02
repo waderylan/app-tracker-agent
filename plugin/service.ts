@@ -8,6 +8,7 @@ import { draft,preference } from './actions.ts';
 import { command } from './commands.ts';
 import { propose } from './calendar.ts';
 import { freeBlocks } from '../pipeline/src/adapters/schedule.ts';
+import { currentRecordEvents } from '../pipeline/src/calendar.ts';
 
 export function createService(options:any) {
   const {config}=options,time=options.clock ?? clock(config.paths.clockFile ?? undefined),store=options.store ?? jsonl(config.paths.bucketDir);
@@ -25,6 +26,18 @@ export function createService(options:any) {
       if(name==='weather_forecast')return options.weather.forecast(input.days);
       if(name==='research_search')return options.search.search(input.query);
       const now=time.now(),s=await readState(store,now,name.startsWith('jobs_')?options.mail:undefined),records=[...s.records.values()];
+      if(name==='jobs_list'||name==='jobs_get') {
+        const linked=[...new Set(records.flatMap(r=>r.events.map(e=>e.calendar_event_id)))];
+        if(linked.length) {
+          const snapshot=[];
+          if(options.calendar.get)for(const id of linked) {
+            const event=await options.calendar.get(id);
+            if(event)snapshot.push(event);
+          }
+          else snapshot.push(...await options.calendar.list('0001-01-01T00:00:00.000Z','9999-12-31T23:59:59.999Z'));
+          currentRecordEvents(s.records,snapshot);
+        }
+      }
       if(name==='calendar_list') {
         const bounds=range(input,now),events=await options.calendar.list(bounds.since,bounds.until);
         return safe({events,free_blocks:freeBlocks(events,bounds.since,bounds.until)});

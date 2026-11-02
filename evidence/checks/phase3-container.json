@@ -15,6 +15,6 @@
   ],
   "external_writes": 0,
   "status": "PASS",
-  "image": "sha256:0ad279da3b05c03976b0c1c9f37afdeb0ab44f3f901aa91f080298b38409f4a3",
+  "image": "sha256:e5362ea5e846b309b53b54bb7e5c6a31c62a160ee48cb26f1f37db72c08bb5d0",
   "deployment": false
 }

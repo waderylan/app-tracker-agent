@@ -1,3 +1,4 @@
+PASS evidence/checks/workspace-upgrade.txt
 PASS evidence/checks/tools-jobs.txt
 PASS evidence/checks/tools-email-read.txt
 PASS evidence/checks/tools-email-draft.txt

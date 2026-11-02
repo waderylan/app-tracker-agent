@@ -4,20 +4,20 @@ TAP version 13
 # Subtest: scoring counts model failures, checks class recall, extraction fields and confidence calibration
 ok 1 - scoring counts model failures, checks class recall, extraction fields and confidence calibration
   ---
-  duration_ms: 3.7843
+  duration_ms: 8.6955
   type: 'test'
   ...
 # BENCHMARK_RUNNER=fixture verified; real scored benchmark not run; no model clients in Phase 2
 # Subtest: benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
 ok 2 - benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
   ---
-  duration_ms: 927.4736
+  duration_ms: 1932.2468
   type: 'test'
   ...
 # Subtest: comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
 ok 3 - comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
   ---
-  duration_ms: 1.1891
+  duration_ms: 2.2677
   type: 'test'
   ...
 1..3
@@ -28,6 +28,6 @@ ok 3 - comparison distinguishes missed processing, wrong labels, leaks and unapp
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1098.6383
+# duration_ms 2260.7484
 
 PASS

@@ -47,3 +47,29 @@ test('production calendar adapter uses pinned creation command without attendees
  const calls:any[]=[];const writer=approvedWrites({account:'synthetic@example.com',calendarId:'primary',run:async(args)=>{calls.push(args);return {event:{id:'recorded'}};}});
  assert.equal(await writer.create({title:'Fable',...times,description:'Record'}),'recorded');assert.equal(calls[0].at(-1),'none');assert.equal(calls[0].includes('--attendees'),false);
 });
+test('job records reconcile deleted and rescheduled linked events without changing historical journal entries',async()=>{
+ const original={id:'linked-invite',title:'Fable interview',description:'',...times};
+ const f=await fixture([{...fixtureMail,body:'TECHNICAL_INVITE'}],[original]);try{
+  const [r]=await f.tool('jobs_list'),journalBefore=JSON.stringify(await f.store.readAll(['journal']));
+  assert.equal(r.events[0].calendar_event_id,original.id);
+  let current:any={...original,start:'2027-03-10T18:00:00.000Z',end:'2027-03-10T19:00:00.000Z'},reads=0;
+  f.options.calendar.get=async(id:string)=>{reads++;assert.equal(id,original.id);return current;};
+  f.options.calendar.list=async(start:string,end:string)=>current&&Date.parse(current.start)<Date.parse(end)&&Date.parse(current.end)>Date.parse(start)?[current]:[];
+  const updated=await f.tool('jobs_get',{record_id:r.id});
+  assert.equal(updated.events[0].event_start,current.start);assert.equal(updated.events[0].event_end,current.end);
+  assert.equal((await f.tool('jobs_list'))[0].events[0].event_start,current.start);
+  const calendar=await f.tool('calendar_list',{since:'2027-03-10T00:00:00Z',until:'2027-03-11T00:00:00Z'});
+  assert.equal(updated.events[0].event_start,calendar.events[0].start);assert.ok(reads>=2);
+  // Existing list/create-only adapters remain supported for moves beyond the old range.
+  delete f.options.calendar.get;
+  assert.equal((await f.tool('jobs_get',{record_id:r.id})).events[0].event_start,current.start);
+  current=null;
+  assert.deepEqual((await f.tool('jobs_get',{record_id:r.id})).events,[]);
+  assert.deepEqual((await f.tool('jobs_list'))[0].events,[]);
+  f.options.calendar.list=async()=>{throw Error('unavailable calendar');};
+  assert.equal((await f.call('jobs_get',{record_id:r.id})).isError,true);
+  f.options.calendar.get=async()=>{throw Error('unavailable lookup');};
+  assert.equal((await f.call('jobs_get',{record_id:r.id})).isError,true);
+  assert.equal(JSON.stringify(await f.store.readAll(['journal'])),journalBefore);assert.equal(f.effects.length,0);
+ }finally{await f.close();}
+});

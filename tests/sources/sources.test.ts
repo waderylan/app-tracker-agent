@@ -43,3 +43,19 @@ test('the process executor rejects mutation commands before spawning gog',async(
  await assert.rejects(()=>run(['gmail','send']),(e:any)=>e.kind==='read_only');
  await assert.rejects(()=>run(['calendar','create']),(e:any)=>e.kind==='read_only');
 });
+test('read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures',async()=>{
+ const calls:string[][]=[];
+ let response:any={event:{id:'linked-event',summary:'Fable rescheduled',start:{dateTime:'2027-03-10T10:00:00-08:00'},end:{dateTime:'2027-03-10T11:00:00-08:00'}}};
+ const source=createGogSources({calendarId:'fixture-calendar',run:async args=>{calls.push(args);return response;}}).calendar;
+ assert.equal((await source.get!('linked-event'))!.start,'2027-03-10T18:00:00.000Z');
+ assert.deepEqual(calls[0],['calendar','event','fixture-calendar','linked-event']);
+ response=null;assert.equal(await source.get!('linked-event'),null);
+ response={event:{status:'cancelled'}};assert.equal(await source.get!('linked-event'),null);
+ const unavailable=createGogSources({calendarId:'fixture-calendar',run:async()=>{throw new SourceError('unavailable');}}).calendar;
+ await assert.rejects(unavailable.get!('linked-event'),SourceError);
+ await assert.rejects(source.get!('--invalid'),SourceError);
+ await assert.rejects(source.create({title:'No write',description:'',start:'2027-03-10T18:00:00Z',end:'2027-03-10T19:00:00Z'}),(e:any)=>e.kind==='read_only');
+ const fixture=createFixtureSources([],[{id:'linked-event',title:'Fable',description:'',start:'2027-03-10T18:00:00Z',end:'2027-03-10T19:00:00Z'}]).calendar;
+ const event=await fixture.get!('linked-event');event!.title='mutated';
+ assert.equal((await fixture.get!('linked-event'))!.title,'Fable');assert.equal(await fixture.get!('missing'),null);
+});

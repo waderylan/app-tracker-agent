@@ -1031,3 +1031,11 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Job tools now pass rehydrated source receipt/thread metadata to the existing reducer. Their last_inbound_at agrees with email_list, and since filters use inbound time. Missing source metadata refuses the read instead of falling back to processing time. Metadata remains in memory.
 - node plugin/phase3.ts tools-jobs tools-email-read demo -> PASS. The October 1 message processed November 2 is excluded by a November 1 since filter and included by an earlier filter. The saved transcript now has consistent job/email inbound times.
 - Evidence: tools-jobs.txt, tools-email-read.txt and local-tool-transcript.md. No shared journal schema or pipeline prompts changed.
+
+### R3-3 review
+
+- Job record tools now reconcile linked events through currentRecordEvents before returning them. Production and fixture calendar sources support read-only lookup by linked event ID, so moves beyond the previous date range are found. Legacy list/create-only sources use a complete snapshot. Missing/cancelled events disappear from answers; source failures refuse the read. Historical journal entries are unchanged.
+- Regression checks cover deletion, a reschedule to March 2027, agreement between job/calendar tools, unchanged journal history, source failures and legacy adapter support. Production lookup normalization and mutation refusal pass; gog v0.47.1 calendar event --help confirms the pinned read command syntax. No actual Google lookup or write was performed.
+- node plugin/phase3.ts verify and node simulator/integration.ts verify -> PASS. The rebuilt-image check confirms workspace migration and Learned preservation, actual SDK registration and five skills as UID 1000. The runtime check additionally requires the actual agent tool loop to return source receipt/thread metadata.
+- Evidence: tools-calendar.txt, sources.txt, workspace-upgrade.txt, phase3-container.json, phase3-runtime.json, updated local-tool-transcript.md and the phase3 gate/review artifacts.
+- Full Phase 3 acceptance remains blocked by inherited IT-1. Real Google operations, Telegram identity checks, deployment and the gog/account deployment prerequisites remain outside this local verification.
