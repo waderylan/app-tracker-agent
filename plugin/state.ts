@@ -11,6 +11,11 @@ export function activeDrafts(actions:any[],journal:any[],now:Date) {
 }
 export async function readState(store:ReturnType<typeof jsonl>,now:Date) {
   const journal=await store.readAll(['journal']),actions=await store.readAll(['actions-gw','actions-poll']);
+  const created=new Set();
+  for(const a of actions.filter(e=>['draft_created','calendar_proposed'].includes(e.type))) {
+    if(created.has(a.action_id))throw new Error('Duplicate action identity');
+    created.add(a.action_id);
+  }
   const records=reduceRecords(journal,actions);
   const pending=[...activeDrafts(actions,journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>!actions.some(e=>e.action_id===a.action_id&&e.type==='calendar_approved'))];
   for(const r of records.values())r.pending=pending.filter(a=>a.record_id===r.id||r.message_ids.includes(a.source_email_id)).map(a=>a.action_id);

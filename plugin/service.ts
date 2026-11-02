@@ -5,6 +5,7 @@ import { statuses,stages,origins } from '../pipeline/src/core/enums.ts';
 import { redact,redactMail } from '../pipeline/src/core/redaction.ts';
 import { labels } from '../pipeline/src/core/enums.ts';
 import { draft } from './actions.ts';
+import { command } from './commands.ts';
 
 export function createService(options:any) {
   const {config}=options,time=options.clock ?? clock(config.paths.clockFile ?? undefined),store=options.store ?? jsonl(config.paths.bucketDir);
@@ -53,7 +54,7 @@ export function createService(options:any) {
       }
       throw new Error('Tool unavailable');
     },
-    async command(_name:string,_context:any) {throw new Error('Command unavailable');}
+    async command(name:string,context:any) {return command({...options,time,store},name,context);}
   };
 }
 

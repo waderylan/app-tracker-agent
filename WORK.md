@@ -933,3 +933,11 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: node plugin/phase3.ts tools-email-draft -> PASS; evidence/checks/tools-email-draft.txt inspected.
 - Assumptions: the fixed tool contract has no source argument, so drafts bind to the latest non-duplicate processed job email for the record. Reply tokens must come from that source. A hash covers recipient, redacted draft and the rederived source, including its token map; source changes fail closed.
 - Boundaries: no send capability exposed to tools. Failed notices leave a visible pending action for /pending recovery. Notice chunks preserve the complete text.
+
+### P3-4 review
+
+- Status: done locally. Authenticated Telegram commands enforce sender authorization, approver IDs, pending state, expiry, supersession, hash/source integrity, restored allowlist, single recipient and daily cap.
+- Acceptance: node plugin/phase3.ts approval-gate -> PASS; evidence/checks/approval-gate.txt inspected. Concurrent approvals, replay after restart, rejected/expired/replaced actions, changed source/allowlist, tampering and failed operation recovery are covered.
+- Assumptions: draft_approved/calendar_approved are durable pre-effect intents. An uncertain or failed write consumes its ID permanently, reserves daily capacity, and requires mailbox/calendar inspection before a replacement proposal. No automatic API retry; external APIs offer no verified exactly-once contract. The cap counts intents, including uncertain effects.
+- Production adapter: pinned gog v0.47.1 local help inspected; argv-only execution, email body on stdin, sanitized diagnostics. Actual production sends remain attended. The stock pinned OpenClaw image does not provide gog in PATH; deployment dependency installation remains outside this local run.
+- No deployment or external effect occurred.
