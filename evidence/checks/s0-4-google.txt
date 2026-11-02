@@ -16,5 +16,5 @@ F40_THREAD_ID_PARAMETER=UNKNOWN (gog gmail import has no threadId flag; not test
 PROBE_MESSAGES_LEFT=2 imported messages labeled STARRED only, not in the inbox; the logins have no modify scope to trash them
 F37_CALENDAR_SCOPES=https://www.googleapis.com/auth/calendar (only the full calendar scope is listed for the calendar service)
 F36_FILE_KEYRING_NONINTERACTIVE=TRUE (credentials set and list with GOG_KEYRING_BACKEND=file, GOG_KEYRING_PASSWORD, --no-input)
-DEFERRED=sending from a second mailbox and calendar invitations from another organizer need test account 2 (docs/ACCOUNTS.md)
+DEFERRED=delivery of an approved send to a second mailbox needs test account 2, which can be any provider (docs/ACCOUNTS.md)
 PASS

@@ -131,7 +131,7 @@ await check("keyring and scopes", () => {
   }
 });
 
-lines.push("DEFERRED=sending from a second mailbox and calendar invitations from another organizer need test account 2 (docs/ACCOUNTS.md)");
+lines.push("DEFERRED=delivery of an approved send to a second mailbox needs test account 2, which can be any provider (docs/ACCOUNTS.md)");
 lines.push(...failures.map((failure) => `PROBE_FAILED ${failure}`));
 lines.push(failures.length === 0 ? "PASS" : "FAIL");
 const output = lines.join("\n");

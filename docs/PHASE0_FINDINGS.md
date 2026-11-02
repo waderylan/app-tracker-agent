@@ -117,4 +117,4 @@ Each of these cost time in Phase 0.
 
 ## Deferred, and graded
 
-These stay open because the rubric needs them: a second Telegram account for the reader-versus-approver test; a second Gmail account for the sender and invitation tests; the ClawHub login for the Advanced integration line. Account status is tracked in the owner's local `docs/ACCOUNTS.md` (git-ignored, not in worktrees).
+These stay open because the rubric needs them: a second Telegram account for the reader-versus-approver test; a second mailbox (any provider) to receive an approved send; the ClawHub login for the Advanced integration line. Account status is tracked in the owner's local `docs/ACCOUNTS.md` (git-ignored, not in worktrees).
