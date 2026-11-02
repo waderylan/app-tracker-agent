@@ -292,3 +292,14 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
+
+### P1-7 Telegram sender and file sink
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/telegram.txt; evidence/checks/telegram-sink.txt PASS.
+- Summary: Implemented plain-text Bot API sender with bounded timeout and sanitized errors; file sink preserves replay timestamps and serializes appends. Local HTTP checks cover rate limits, API errors, timeouts and write failures.
+- Assumptions and deviations: Caller owns persisted idempotency; Bot API has no idempotency key. Messages above 4096 UTF-16 units are rejected for caller formatting. No real Telegram calls.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
