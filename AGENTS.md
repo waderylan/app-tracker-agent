@@ -9,7 +9,7 @@ SCOPE.md            rubric line -> deliverable -> evidence -> status
 WORK.md             chunk queue (next 3-5 briefs) and review packets
 README.md           setup, deployment, verification
 PROCESS_LOG.md      Rylan Wade's own reflection; leave as template
-docs/               PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md
+docs/               PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md, ACCOUNTS.md
 docs/assignment/    spec and deployment reference
 deploy/             Dockerfile, startup, gcloud, Tailscale, .env.example inputs
 workspace/          SOUL.md, USER.md, memory files (synthetic data only)
@@ -31,13 +31,13 @@ scratch/            gitignored; one-off scripts and output
 - Docs: state the fact. No filler, no importance or novelty claims, no rationale unless a decision cannot be understood without it.
 - Scope: build only what `SCOPE.md` lists. Do not add features, directories, or dependencies outside it. Put ideas under Backlog in `SCOPE.md` and ask.
 - Put one-off scripts and run output in `scratch/`. Keep evidence in its `evidence/` folder, replaced rather than accumulated.
-- Keep secrets out of the repo. Placeholders only in `.env.example`.
+- Keep secrets out of the repo. Placeholders only in `.env.example`. Check `docs/ACCOUNTS.md` for what exists and what a brief may need from the owner.
 - Claim only what was run and inspected.
 
 ## Sources of truth
 
 - Each fact lives in one file. Other files point to it and do not restate it.
-- Assignment text: `docs/assignment/`. Product behavior and decisions: `docs/PRODUCT_SPEC.md`. Simulator: `docs/SIMULATOR_SPEC.md`. Persona: `docs/PERSONA.md`. Plan and status: `SCOPE.md`. Current work: `WORK.md`. Process rules: this file.
+- Assignment text: `docs/assignment/`. Product behavior and decisions: `docs/PRODUCT_SPEC.md`. Simulator: `docs/SIMULATOR_SPEC.md`. Persona: `docs/PERSONA.md`. Accounts, keys, external connections, and their status: `docs/ACCOUNTS.md` (local and git-ignored; absent from worktrees). Plan and status: `SCOPE.md`. Current work: `WORK.md`. Process rules: this file.
 - Platform-fact status (V, P, U) is authoritative in `docs/PRODUCT_SPEC.md` Appendix A. When a status changes, update Appendix A and the inline tag together.
 - A change to behavior goes to the owning spec first. If you find the same fact in two places, report it and remove the copy.
 
