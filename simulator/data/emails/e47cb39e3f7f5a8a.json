@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e47cb39e3f7f5a8a",
-  "fingerprint": "31265b395e4189865e21f33ed33f06b1c9eb4c0e4a79460d1c30e3892f61012a",
+  "fingerprint": "d3d4d84c97dd409523667317bf60c3e215e4bc73c8fcaa13dd5787bed29c980d",
   "subject": "Dapplevale Systems: Applied AI Engineer - Platform",
   "sender_name": "Dapplevale Systems recruiting",
   "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 47cb39e3f7f5a8a. Details: https://candidateweald.example/reference/e47cb39e3f7f5a8a\nRecruiter"

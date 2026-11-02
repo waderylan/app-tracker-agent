@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e947c77db0e140a2",
-  "fingerprint": "da18666a204dce3dc8c6f2e02be1172a2545099c0e1d14b5d8744924b3095fd7",
+  "fingerprint": "91f29f6a4a3f05c64a9a6e5ec0448c4e9788145956fbbc6c16881bbb05bc14a2",
   "subject": "Re: Emberquay Labs: Forward Deployed Engineer",
   "sender_name": "Emberquay Labs recruiting",
   "body": "William,\n\nYour next step with {{company}} is a {{round}} for the {{role}} position. Meeting time: {{event_start}} to {{event_end}}. Bring an example of a system you built and be ready to explain its failure modes. Let us know whether you can attend.\n\nReference 947c77db0e140a2. Details: https://hirewold.example/reference/e947c77db0e140a2\nHiring operations",

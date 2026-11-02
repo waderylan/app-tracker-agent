@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "efc5c1aeea8e24a3",
-  "fingerprint": "b5411f7d3b1d26162c7cc6213b2f4a632a7c56803a49fd06e5f902332e060573",
+  "fingerprint": "da8d944fc91dfe43622cc3051eb2f55103df5e4bcb525056b7ebe05e0455f6fa",
   "subject": "Re: Fallowmere Networks: Software Engineer",
   "sender_name": "Fallowmere Networks recruiting",
   "body": "Hello William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference fc5c1aeea8e24a3. Details: https://ledgerfern.example/reference/efc5c1aeea8e24a3\nRecruiting team",

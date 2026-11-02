@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c344047b824910f1",
-  "fingerprint": "f1fd553747cc6108c93877200317feb4dc479fc4643fc713577607379f024658",
+  "fingerprint": "20485a93dd5884cfe70c3cd94b2f2372879875a6bb9a39719ffbc8dd2c84a494",
   "subject": "Briarwold Systems: Forward Deployed Engineer",
   "sender_name": "Briarwold Systems recruiting",
   "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 344047b824910f1. Details: https://rosterquay.example/reference/c344047b824910f1\nTalent coordinator"

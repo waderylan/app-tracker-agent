@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c2a75389b96725b4",
-  "fingerprint": "7711ff9a99a918a1b16eb9bbf00aa7c14359f5389de690435342e3f4f30e6cb6",
+  "fingerprint": "145ae9670303a740eb5e4f4c57a746dccfb2d4e90ce8ddf9fcf91d6e014070a8",
   "subject": "Ashenmere Systems: ML Engineer",
   "sender_name": "Ashenmere Systems recruiting",
   "body": "William,\n\nYour next step with {{company}} is a {{round}} for the {{role}} position. Meeting time: {{event_start}} to {{event_end}}. Bring an example of a system you built and be ready to explain its failure modes. Let us know whether you can attend.\n\nReference 2a75389b96725b4. Details: https://ledgerfern.example/reference/c2a75389b96725b4\nHiring operations"

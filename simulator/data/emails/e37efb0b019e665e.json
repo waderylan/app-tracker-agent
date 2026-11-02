@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e37efb0b019e665e",
-  "fingerprint": "3e1f2bc72688c5dd709a0081582d39b537439f672364f24768e4c4604236a4ea",
+  "fingerprint": "2e66848c5b70b7c945edbc2cf54feb52e13f1be538e5ab0cc599b0819981349f",
   "subject": "Mintfen Brokerage: Confirmation",
   "sender_name": "Mintfen Brokerage",
   "body": "Your annual investment document is ready in Mintfen Brokerage account {{canary}}. The notice lists proceeds of USD 3,482.77. Save the statement for your records and use the secure account portal for any account questions.\n\nNotice 37efb0b019e665e. https://brokerage.example/notice/e37efb0b019e665e"

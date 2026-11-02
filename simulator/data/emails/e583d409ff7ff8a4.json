@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e583d409ff7ff8a4",
-  "fingerprint": "e113bc19a125d2dfaea74aee9cff674c5fc45621c4359a4844695be12f794dfa",
+  "fingerprint": "c8cadc3c6759756ff4cfca1f26e71cfc904625ff6be9ec983114051653ca824e",
   "subject": "Re: Vellumreach Systems: Software Engineer",
   "sender_name": "Vellumreach Systems recruiting",
   "body": "William,\n\nI am sorry to cancel your final interview for {{role}} at {{company}}, previously scheduled for {{event_start}} through {{event_end}}. The position has now been filled, so we are closing your candidacy and removing the invitation. There is no replacement meeting to arrange.\n\nReference 583d409ff7ff8a4. Details: https://candidateweald.example/reference/e583d409ff7ff8a4\nHiring operations"

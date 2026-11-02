@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c8baec7b0fc39bdf",
-  "fingerprint": "9c75bde8eb8d4e7cbabffd63fb9d3e8bfec659bbdf6548706b16a6efe259749e",
+  "fingerprint": "2e74513b1c87bfed44bd4a9a726d01c246c0b2ea77a6dd3334b4158d915dca8b",
   "subject": "Ashenmere Systems: Software Engineer - Product",
   "sender_name": "Ashenmere Systems recruiting",
   "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 8baec7b0fc39bdf. Details: https://ledgerfern.example/reference/c8baec7b0fc39bdf\nCandidate support"

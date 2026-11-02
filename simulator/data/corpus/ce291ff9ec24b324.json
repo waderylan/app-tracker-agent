@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ce291ff9ec24b324",
-  "fingerprint": "ea49466a43f0f3a4798d387cbbeec1fda224e0f16e104dadd73ccba7ab467062",
+  "fingerprint": "f302b65b19589f5f2e86c1cf07936cf25cc6c9b69bfb87bda58030607816937d",
   "subject": "Cairnvale Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnvale Systems recruiting",
   "body": "William,\n\n{{company}} invites you to complete the online assessment for {{role}}. The assessment expires {{deadline}}. Use the assessment link below and allow enough time to finish before expiry. This is an assessment invitation, not a scheduled conversation.\n\nReference e291ff9ec24b324. Details: https://hirewold.example/reference/ce291ff9ec24b324\nHiring operations"

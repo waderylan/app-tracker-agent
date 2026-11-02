@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cdf56541c8503817",
-  "fingerprint": "40491f2f7aae9a977888aa67542df9dfadfc596c7da79bf90dca1ee06f246aec",
+  "fingerprint": "4a140c0e526a0e5355ef6429b59258950292198180c2c13e5cfac16c5ba98012",
   "subject": "Brackenmere Cloud: Software Engineer",
   "sender_name": "Brackenmere Cloud recruiting",
   "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference df56541c8503817. Details: https://rosterquay.example/reference/cdf56541c8503817\nRecruiting team"

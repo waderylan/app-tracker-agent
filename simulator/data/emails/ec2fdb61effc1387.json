@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ec2fdb61effc1387",
-  "fingerprint": "8bb6ce03defaf2264ea00bd202b4e66c294b155949d0892a53d312c98411e4f8",
+  "fingerprint": "e9cf89f0ee319b5e2e6f0f5767a53d906d65db874bce8d02064018571d884fac",
   "subject": "Parcelwold Store: For your records",
   "sender_name": "Parcelwold Store",
   "body": "Parcelwold Store dispatched your order for two folders. The total paid was USD 11.90. The shipping record will update once the carrier scans the parcel. This email confirms a purchase shipment rather than a job application.\n\nNotice c2fdb61effc1387. https://receipt.example/notice/ec2fdb61effc1387"

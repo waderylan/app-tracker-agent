@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c351c5e0aaab1f55",
-  "fingerprint": "c910ea15c80e253da7326d57e5bf1d10fd0c049678774b302d86031a215926ae",
+  "fingerprint": "fc7d079559bd6cede4215ff4dc33100a2fe6c5e79b4f3b12d1955b0a6041e13a",
   "subject": "Elderwold Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Elderwold Systems recruiting",
   "body": "Good morning William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 351c5e0aaab1f55. Details: https://rosterquay.example/reference/c351c5e0aaab1f55\nRecruiter"

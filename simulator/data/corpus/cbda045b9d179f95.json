@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cbda045b9d179f95",
-  "fingerprint": "03c437c1d0c0644cf65efac55fb3ca169027e5b91248db620b97b982507e7663",
+  "fingerprint": "8335c75727a539f2e1094f7b2d0d8ebb5e430ade88b6be41e6e1cc5ec17d8e3b",
   "subject": "Briarhollow Systems: Applied AI Engineer - Product",
   "sender_name": "Briarhollow Systems recruiting",
   "body": "Hi,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference bda045b9d179f95. Details: https://candidateweald.example/reference/cbda045b9d179f95\nPeople team"

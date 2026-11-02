@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c87a48d7c302748a",
-  "fingerprint": "b4ec93ae730d6c339a7a9b9fdeedb547687d74fa4d79a27f2c97b579f96d34a6",
+  "fingerprint": "de8da19154daa876e303c7bffbeeb08b84abf30f58250ec6f795359146e1f890",
   "subject": "Briarwick Systems: Forward Deployed Engineer",
   "sender_name": "Briarwick Systems recruiting",
   "body": "Good morning William,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\n\nReference 87a48d7c302748a. Details: https://stagebriar.example/reference/c87a48d7c302748a\nRecruiter",

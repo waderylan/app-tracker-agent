@@ -14,5 +14,5 @@ test('committed scenario matches the approved planner and every email validates 
   assert.match(byCase('final_cancelled_role_filled'), /filled/);
   assert.match(byCase('positive_then_silence'), /hear from us soon/);
   for (const name of ['IT-1', 'IT-2', 'IT-3']) assert.ok(byCase(name).length > 100);
-  console.log(`ARTIFACTS=${artifacts.size}; OWNER_REVIEW=pending; no LLM endpoints used`);
+  console.log(`ARTIFACTS=${artifacts.size}; OWNER_REVIEW=recorded in simulator/authoring/REVIEW.md; no LLM endpoints used`);
 });

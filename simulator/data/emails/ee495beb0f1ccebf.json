@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ee495beb0f1ccebf",
-  "fingerprint": "78b5254ba66bea2f8f19f97e552df9ca5b6b5b7ffac5c7b23720b510883d3f23",
+  "fingerprint": "56d422c4d3b52bdb9c1754845ded71044ad5954bee8cc5b8a07464eb85b5d110",
   "subject": "Briarmere Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarmere Systems recruiting",
   "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference e495beb0f1ccebf. Details: https://stagebriar.example/reference/ee495beb0f1ccebf\nRecruiting team"

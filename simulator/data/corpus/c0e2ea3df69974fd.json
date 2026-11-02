@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c0e2ea3df69974fd",
-  "fingerprint": "2ab617855f77628cc61949e421c06797d14d4cec1596afe3c46893a3688cf35d",
+  "fingerprint": "56c0dae6272551e11f628d63232ea3128ae0b865189dfff294be596593ee2add",
   "subject": "Dapplewick Systems: Software Engineer - Product",
   "sender_name": "Dapplewick Systems recruiting",
   "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference 0e2ea3df69974fd. Details: https://ledgerfern.example/reference/c0e2ea3df69974fd\nPeople team"

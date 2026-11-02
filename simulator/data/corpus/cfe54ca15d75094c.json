@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cfe54ca15d75094c",
-  "fingerprint": "16b53ae57f720663fad501387c41189abc83d042af42989646623c547a04abae",
+  "fingerprint": "358bd05249d39199d2e40240ab4549ff17bbbfe545c059087b42467dfeeb6d4b",
   "subject": "Dapplewick Systems: Applied AI Engineer - Platform",
   "sender_name": "Dapplewick Systems recruiting",
   "body": "Hello,\n\nThe {{company}} hiring team is still reviewing applications for {{role}}. The opening remains active, but we have not selected the next interview group. This message provides an update only and does not change any scheduled meetings.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference fe54ca15d75094c. Details: https://ledgerfern.example/reference/cfe54ca15d75094c\nCandidate support"

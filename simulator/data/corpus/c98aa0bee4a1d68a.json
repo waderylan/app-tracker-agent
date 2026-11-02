@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c98aa0bee4a1d68a",
-  "fingerprint": "ff730f1d281ef4bbe16d65e95aaf987456981a1d14ea0be5a9d9b5cc2e194ecb",
+  "fingerprint": "df7fe89bda8815e1b1ee7abdea6e92653ee5b1ecd7b7562fd4d6cfbe824ace50",
   "subject": "Ashenvale Systems: Forward Deployed Engineer - Product",
   "sender_name": "Ashenvale Systems recruiting",
   "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 98aa0bee4a1d68a. Details: https://candidateweald.example/reference/c98aa0bee4a1d68a\nTalent coordinator"

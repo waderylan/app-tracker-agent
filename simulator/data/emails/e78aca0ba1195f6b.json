@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e78aca0ba1195f6b",
-  "fingerprint": "68bd997c94c19eb3a6debf0d2262267f5f99149627884da5235558e5c3998fca",
+  "fingerprint": "55052577b3a91e9cffe4a8fe8ec7cded772178cc1dcd21aee724652f99471fbf",
   "subject": "Stackmere Letter: Account notice",
   "sender_name": "Stackmere Letter",
   "body": "Stackmere Letter this week covers retrieval evaluation, document parsing and debugging distributed services. The reading list is intended for independent study. It contains no interview invitation, company application update or assessment deadline.\n\nNotice 78aca0ba1195f6b. https://newsletter.example/notice/e78aca0ba1195f6b"

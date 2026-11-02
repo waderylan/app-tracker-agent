@@ -2,7 +2,7 @@
 
 Test harness for the job-search assistant. It builds a fictional world for the persona in `PERSONA.md`, delivers its email into the dedicated test Gmail account and its calendar invitations and background events into the test calendar, and records the true label of everything it delivers. Product behavior is in `PRODUCT_SPEC.md`; references like A8 and L35 point to its decision register.
 
-Status as of 2026-11-02: story requirements updated by the owner; planner and delivery code not built. Decisions are locked except section 19 and the rows tagged U. The authored story draft is in `../simulator/authoring/STORY.md`.
+Status as of 2026-11-02: implementation and authored artifacts are under `simulator/`; acceptance status and remaining dependencies are in `../SCOPE.md`. Decisions are locked except section 19 and the rows tagged U. The owner-approved story basis is in `../simulator/authoring/STORY.md`.
 
 Tags: V verified on an official documentation page, P partly verified, U unverified.
 
@@ -110,7 +110,7 @@ Showcase applications may have compressed stage durations. They are flagged in t
 
 ### 4.7 Story authoring brief
 
-- `../simulator/authoring/STORY.md` holds the draft company threads for owner review. Its invented company names, round sequences and individual outcomes are proposals until accepted.
+- `../simulator/authoring/STORY.md` holds the owner-approved company threads. The seeded plan supplies their individual dates and message facts.
 - The planner implements the approved requirements in this specification. The assistant never reads the story draft or the plan.
 
 ## 5. Email content (L45)

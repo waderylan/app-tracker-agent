@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cdffaf66ad8ffba4",
-  "fingerprint": "87a8d147f6b3e1f7c0bec4943926441b9cdca533566e3e247c70f5c72ddeb469",
+  "fingerprint": "29491389061510bf78333caf425a16d4ca751b343c5c53576ad9577265115596",
   "subject": "Elderquay Systems: Applied AI Engineer - Product",
   "sender_name": "Elderquay Systems recruiting",
   "body": "Hi,\n\nThe hiring review for {{role}} at {{company}} is now complete. We will not be moving forward with your application. Thank you for considering the team and for taking the time to complete the steps requested.\n\nReference dffaf66ad8ffba4. Details: https://hirewold.example/reference/cdffaf66ad8ffba4\nPeople team"

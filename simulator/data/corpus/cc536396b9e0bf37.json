@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cc536396b9e0bf37",
-  "fingerprint": "69fd53f9513de44070b78d66c5c0ec64ae54ddfe0990b33addfa4e83997ae9a1",
+  "fingerprint": "ff4b5f5869b43801260abd04611c36cbe3396ebd0b7664e1d3125f2e301d25ca",
   "subject": "Ashenquay Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenquay Systems recruiting",
   "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference c536396b9e0bf37. Details: https://talentfen.example/reference/cc536396b9e0bf37\nCandidate support"

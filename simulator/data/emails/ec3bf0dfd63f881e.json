@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ec3bf0dfd63f881e",
-  "fingerprint": "140b5b2931ed6e5c43e0ff564d59e48d21b92fea26003b275cb26feeece80628",
+  "fingerprint": "97a8571067d7f270d0d350716fb1eeb7c689b31d41dfa48e4aba98c6ce55215e",
   "subject": "Re: Brackenmere Cloud: Software Engineer",
   "sender_name": "Brackenmere Cloud recruiting",
   "body": "Hello William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference c3bf0dfd63f881e. Details: https://rosterquay.example/reference/ec3bf0dfd63f881e\nRecruiting team"

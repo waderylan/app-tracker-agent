@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf1ca6a3e4daf1df",
-  "fingerprint": "abf40b9dcb55817f37b4d03093fd2d473fac54eb6ba3a1ee4ddde8cb8c9408b4",
+  "fingerprint": "a3ac2aa8d53f1a8c998b8c3b6829a1ad092e4e1b8afad15a0a377428ac8aed07",
   "subject": "Thistlemere Data: Forward Deployed Engineer - Platform",
   "sender_name": "Thistlemere Data recruiting",
   "body": "Hi William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference f1ca6a3e4daf1df. Details: https://rosterquay.example/reference/cf1ca6a3e4daf1df\nTalent coordinator"

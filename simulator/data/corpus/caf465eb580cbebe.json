@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "caf465eb580cbebe",
-  "fingerprint": "a816154a9a58b3ea179611c3dd8efc5d1a8841b0732f6f28bcf13aa884cd9d04",
+  "fingerprint": "a881c85ad3caf1080cb5e44d58c6d144f57a88147113bef698abb69333ce8dbe",
   "subject": "Cinderquay Analytics: Applied AI Engineer - Platform",
   "sender_name": "Cinderquay Analytics recruiting",
   "body": "Hi,\n\nThanks for checking in about {{role}} at {{company}}. The coordinator is waiting for the panel to return its notes. We cannot provide a decision yet. We will write again if there is a next step that needs your attention.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference af465eb580cbebe. Details: https://talentfen.example/reference/caf465eb580cbebe\nPeople team"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c96dbf1fb3407b65",
-  "fingerprint": "b6ae797fa672b78c53cf6ae47badda98a3882c917bcd644a0436b3cd756cda8c",
+  "fingerprint": "c74549996b8430ea3f96373e95128707b145e07b856f9d63d4e51d175d2a1455",
   "subject": "Elderwick Systems: Applied AI Engineer - Product",
   "sender_name": "Elderwick Systems recruiting",
   "body": "Good morning William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 96dbf1fb3407b65. Details: https://stagebriar.example/reference/c96dbf1fb3407b65\nRecruiter"

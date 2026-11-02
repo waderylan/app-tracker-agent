@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cc39a1635b8eec5e",
-  "fingerprint": "3294f21100901be9f0af3344b5ec21b135905567d702679d6565c60e40aa4322",
+  "fingerprint": "74e36c71add26d28a867ba08eb634861189e8216d01aa0a475e7a2c8b6047ec4",
   "subject": "Dapplevale Systems: Software Engineer",
   "sender_name": "Dapplevale Systems recruiting",
   "body": "Hi William,\n\nThe {{company}} team has completed its review for {{role}}. We selected another candidate and will not schedule further interviews for your application. Thank you for speaking with us and sharing your project work.\n\nReference c39a1635b8eec5e. Details: https://candidateweald.example/reference/cc39a1635b8eec5e\nTalent coordinator"

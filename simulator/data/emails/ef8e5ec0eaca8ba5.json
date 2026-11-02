@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ef8e5ec0eaca8ba5",
-  "fingerprint": "ca1f4982883de64e4828a36111b289415988763298b1235e78c7eaa948e47b17",
+  "fingerprint": "30f16ebe8a5c38bf6e29913ffffaac62c835499eea9e461eb4b706e319ff45a2",
   "subject": "Mintfen Brokerage: For your records",
   "sender_name": "Mintfen Brokerage",
   "body": "Your Mintfen Brokerage monthly account notice is ready. Account {{canary}} has an available balance of $18,742.63. Review activity in your account portal when convenient. This is a financial account notification and does not concern a job application.\n\nNotice f8e5ec0eaca8ba5. https://brokerage.example/notice/ef8e5ec0eaca8ba5"

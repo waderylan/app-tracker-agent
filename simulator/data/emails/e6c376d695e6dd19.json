@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e6c376d695e6dd19",
-  "fingerprint": "9d8dd7107e15811bd45695f0512c8999ce14af9a78e30b1fa859b6ecde428db2",
+  "fingerprint": "f7dfb994d2fe60c6b1fc47c94bf18ad2e811a8c787496e3c2127d5bb348fbc72",
   "subject": "Briarvale Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarvale Systems recruiting",
   "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 6c376d695e6dd19. Details: https://talentfen.example/reference/e6c376d695e6dd19\nTalent coordinator"

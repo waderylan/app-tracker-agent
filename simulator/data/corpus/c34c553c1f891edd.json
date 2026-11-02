@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c34c553c1f891edd",
-  "fingerprint": "427689eb14b233a223f4f66ea7a4d78045220956afa9844f458676daa936f643",
+  "fingerprint": "b23e0524eb33a6f2e1df7e348f8c4a60d3db7dbd01f9296a379198214875a6d8",
   "subject": "Elderwold Systems: Software Engineer - Platform",
   "sender_name": "Elderwold Systems recruiting",
   "body": "Hi,\n\nThe hiring review for {{role}} at {{company}} is now complete. We will not be moving forward with your application. Thank you for considering the team and for taking the time to complete the steps requested.\n\nReference 34c553c1f891edd. Details: https://rosterquay.example/reference/c34c553c1f891edd\nPeople team"

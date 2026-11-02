@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e0e04d4b1872347f",
-  "fingerprint": "dc31c5739c40b5450fcac6bccb22fdee55a9f9281827f7d96f8c381aa4161597",
+  "fingerprint": "580bc46f31c7601256a3a34372fd660142ea0904ca4ccabf0f7ef78cafc332ae",
   "subject": "Dappleweald Systems: Software Engineer - Platform",
   "sender_name": "Dappleweald Systems recruiting",
   "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 0e04d4b1872347f. Details: https://talentfen.example/reference/e0e04d4b1872347f\nTalent coordinator"

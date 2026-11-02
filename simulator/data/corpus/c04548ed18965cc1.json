@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c04548ed18965cc1",
-  "fingerprint": "564da97781dac65e2da38ea9576ecd1e39f5cd6c658c89820c605bc217abf2d7",
+  "fingerprint": "20f3176ba46aadf0fbe49fe5a57e94edfaf15c015b402d5bde75d406711fdb98",
   "subject": "Cairnreach Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnreach Systems recruiting",
   "body": "Hi William,\n\nThe {{company}} team has completed its review for {{role}}. We selected another candidate and will not schedule further interviews for your application. Thank you for speaking with us and sharing your project work.\n\nReference 04548ed18965cc1. Details: https://stagebriar.example/reference/c04548ed18965cc1\nTalent coordinator"

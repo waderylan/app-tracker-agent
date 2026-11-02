@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf947cf999e615ff",
-  "fingerprint": "e44f801275d8457c54b8919700e1b934b72b39cdc3465750f8f4122db65ca8df",
+  "fingerprint": "5f71cf58dbe066e5e7c23c01e57ad03cd9350fa733a9b64d5995bbe128ba15cd",
   "subject": "Briarvale Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarvale Systems recruiting",
   "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference f947cf999e615ff. Details: https://talentfen.example/reference/cf947cf999e615ff\nRecruiting team",

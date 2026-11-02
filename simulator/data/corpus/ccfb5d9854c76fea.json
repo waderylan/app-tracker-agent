@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ccfb5d9854c76fea",
-  "fingerprint": "1ea42ce676029082b93f49980b2122c6b13bfc96b86153f08a41992b18b7bc2a",
+  "fingerprint": "07e91057a0a2e27a3ff582729849c72ba26444b80d67419e1c540688ef87d861",
   "subject": "Elderwold Systems: Applied AI Engineer - Platform",
   "sender_name": "Elderwold Systems recruiting",
   "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference cfb5d9854c76fea. Details: https://rosterquay.example/reference/ccfb5d9854c76fea\nHiring operations",

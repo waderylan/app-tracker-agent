@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c31671e26728d2d1",
-  "fingerprint": "ebdf5bcc6db50cbf401ef033c1285c86d5c303f2adfd7aae316f8788ff66258c",
+  "fingerprint": "c4dcaefdbb03437a8cadf3dbae1c12a52d21a7048fc3795b36e4e6ec153fb0d8",
   "subject": "Cairnvale Systems: ML Engineer - Platform",
   "sender_name": "Cairnvale Systems recruiting",
   "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 31671e26728d2d1. Details: https://hirewold.example/reference/c31671e26728d2d1\nCandidate support"

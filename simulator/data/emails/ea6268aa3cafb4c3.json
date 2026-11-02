@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ea6268aa3cafb4c3",
-  "fingerprint": "39b33bdd11f8db79df1013ff74becef022bf8591388972262f1a8ce400bd87fd",
+  "fingerprint": "0092c46cec1644864d81e6923ad83b51613a15fa83b6659a8fdc923b30a15c60",
   "subject": "Thistlemere Data: Applied AI Engineer",
   "sender_name": "Thistlemere Data recruiting",
   "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference a6268aa3cafb4c3. Details: https://rosterquay.example/reference/ea6268aa3cafb4c3\nHiring operations"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c710b3e035c88dc1",
-  "fingerprint": "545dc2848658a55911fb6898cd230142751549ce8d9371b596be64172bfbcc10",
+  "fingerprint": "10248faa81e4b329bb3d8b0a233766e0ff59b4187b6ab56acf86d392864c3bca",
   "subject": "Briarhollow Systems: Software Engineer - Product",
   "sender_name": "Briarhollow Systems recruiting",
   "body": "Good morning William,\n\nFollowing our discussion, {{company}} has decided not to move forward with your {{role}} application. We know interview preparation takes time and appreciate your participation. There is no additional round to schedule.\n\nReference 710b3e035c88dc1. Details: https://candidateweald.example/reference/c710b3e035c88dc1\nRecruiter"

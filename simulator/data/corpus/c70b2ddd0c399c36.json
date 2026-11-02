@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c70b2ddd0c399c36",
-  "fingerprint": "fab153b67d19a121583a5020a4fcfe2c8c418e7f3ec02054de1f22a3146d7695",
+  "fingerprint": "5bee3f1a7bbe9d27280215c54738027ffad444361058a2f93fe207213911aa66",
   "subject": "Briarwick Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarwick Systems recruiting",
   "body": "Hello William,\n\nThe {{company}} hiring team is still reviewing applications for {{role}}. The opening remains active, but we have not selected the next interview group. This message provides an update only and does not change any scheduled meetings.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference 70b2ddd0c399c36. Details: https://stagebriar.example/reference/c70b2ddd0c399c36\nRecruiting team"

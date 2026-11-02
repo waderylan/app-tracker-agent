@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cbd89f4f3c8302d8",
-  "fingerprint": "2f73ca46af8a651424c786fd734b5b20526827da88c47638616cd19067b1f710",
+  "fingerprint": "29a7ad9842c661950c9506f0b2f063e191aaf3606e581206a123d4bcc28648c2",
   "subject": "Mintfen Brokerage: Account notice",
   "sender_name": "Mintfen Brokerage",
   "body": "A statement preference changed for Mintfen Brokerage account {{canary}}. Your next account summary will be delivered electronically and currently shows $9,640.22. Contact account support through the portal if the change was unexpected.\n\nNotice bd89f4f3c8302d8. https://brokerage.example/notice/cbd89f4f3c8302d8"

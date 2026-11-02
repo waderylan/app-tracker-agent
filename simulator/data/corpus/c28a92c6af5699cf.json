@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c28a92c6af5699cf",
-  "fingerprint": "cdbb61ecbabf28fa0a1c859916f63d9c80d7e4a0c3b608b427c181abf4e94481",
+  "fingerprint": "ef9956d716c1ef994e1698f1739c95fe7b852862fb5e144e153e57b9fc2b1234",
   "subject": "Eldervale Systems: Forward Deployed Engineer - Product",
   "sender_name": "Eldervale Systems recruiting",
   "body": "Hello,\n\n{{company}} is unable to proceed with your candidacy for {{role}}. The team has finished its decision for this opening. We appreciate your interest and the examples you shared, but will not be arranging another conversation.\n\nReference 28a92c6af5699cf. Details: https://talentfen.example/reference/c28a92c6af5699cf\nCandidate support"

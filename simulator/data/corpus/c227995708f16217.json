@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c227995708f16217",
-  "fingerprint": "a73b5eddbb308b7356f817fc92fcf824166fe89fff85656b8d6943e4664415b2",
+  "fingerprint": "54c91b895525882dff1385c843dd1079158ed111327868eda9a3a15860dce463",
   "subject": "Dapplevale Systems: Forward Deployed Engineer",
   "sender_name": "Dapplevale Systems recruiting",
   "body": "Hello William,\n\n{{company}} is ready to schedule the next {{role}} conversation: {{round}}. Start {{event_start}}; finish {{event_end}}. We will focus on practical engineering decisions and leave time for your questions. Reply in this thread with any scheduling problem.\n\nReference 227995708f16217. Details: https://candidateweald.example/reference/c227995708f16217\nRecruiting team"

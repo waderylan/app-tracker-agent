@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ed7ff9df2873650e",
-  "fingerprint": "02fb13fc24b72ad96cfb7f90315181c981b5473af79d2060e8e5a39d891ad959",
+  "fingerprint": "fb4103046d8c7d43372a8838d0770bd9b3aabc201afa7f4f079c879b51927363",
   "subject": "Cairnfen Systems: Applied AI Engineer - Product",
   "sender_name": "Cairnfen Systems recruiting",
   "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference d7ff9df2873650e. Details: https://hirewold.example/reference/ed7ff9df2873650e\nTalent coordinator"

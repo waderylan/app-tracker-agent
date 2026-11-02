@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ead5eb27046e7976",
-  "fingerprint": "d6eac8a1729459410237279563a2788c46ff18151048cd29981ae86410bf2625",
+  "fingerprint": "540bf98c5822142850fd7297607e68d908a97deaeaff31f40c9be01b3cf468b2",
   "subject": "Eldermere Systems: Member of Technical Staff - Platform",
   "sender_name": "Eldermere Systems recruiting",
   "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference ad5eb27046e7976. Details: https://stagebriar.example/reference/ead5eb27046e7976\nRecruiting team"

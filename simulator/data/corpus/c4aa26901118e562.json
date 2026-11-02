@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4aa26901118e562",
-  "fingerprint": "f45f0a30c6b2612e8b77b12ab4af50653121026787d4b6f9a83ee0f5575dcfe8",
+  "fingerprint": "76c1f177054765b2611d1e2ac2122142c8952621afbb815c569f3b2f33494650",
   "subject": "Dapplehollow Systems: Member of Technical Staff - Product",
   "sender_name": "Dapplehollow Systems recruiting",
   "body": "Hi William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 4aa26901118e562. Details: https://hirewold.example/reference/c4aa26901118e562\nTalent coordinator"

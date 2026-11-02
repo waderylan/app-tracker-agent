@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cfd75dbcda734fa0",
-  "fingerprint": "2925cd6b480946494e40b0f4f298e43b72c9ba9a933fe3863415c44b0f24666f",
+  "fingerprint": "78662bb3055617009fb8848fe926733969cca44189fb7c74c271e0976c326313",
   "subject": "Briarmere Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarmere Systems recruiting",
   "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference fd75dbcda734fa0. Details: https://stagebriar.example/reference/cfd75dbcda734fa0\nRecruiter",

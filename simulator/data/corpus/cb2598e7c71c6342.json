@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cb2598e7c71c6342",
-  "fingerprint": "9aa61c74a3f11a3268ef3d95ae8e156bdc5992cf021f01ca1cd508a90a9d19be",
+  "fingerprint": "f808d533594329319bb37bb8e7551f670c6b77c227127d77a317d9e9bccd5d41",
   "subject": "Ashenmere Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenmere Systems recruiting",
   "body": "Good morning William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference b2598e7c71c6342. Details: https://ledgerfern.example/reference/cb2598e7c71c6342\nRecruiter"

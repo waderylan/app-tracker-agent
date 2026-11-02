@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cc5c887d5e5e1623",
-  "fingerprint": "212627b07cb6c0fb5db17b6eb0534bd991779c7d9d974ce545639f52be12ea1e",
+  "fingerprint": "ff2e17952cec9b295d0c039c690bde9e726a37db8128df8431b0d5fd17888afb",
   "subject": "Ashenweald Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenweald Systems recruiting",
   "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference c5c887d5e5e1623. Details: https://talentfen.example/reference/cc5c887d5e5e1623\nRecruiting team"

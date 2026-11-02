@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e20b409463d00002",
-  "fingerprint": "baf9dee2e71ddab273503f90a505eafbf0a65bc831d7ceb038545a17cd4ea89e",
+  "fingerprint": "757fd3868610ea9e20c503ff21e02b21da65489b89f835da290b251f5222fb5b",
   "subject": "Re: Briarfen Systems: Software Engineer - Platform",
   "sender_name": "Briarfen Systems recruiting",
   "body": "Hello,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference 20b409463d00002. Details: https://talentfen.example/reference/e20b409463d00002\nCandidate support",

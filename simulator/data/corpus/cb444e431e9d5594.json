@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cb444e431e9d5594",
-  "fingerprint": "1d0bdfad1b4cf487da5ca36f44c0c8629d7544d800e19df90ab8823bf7b35e13",
+  "fingerprint": "0666b3e6fdb1d7507be8068fe63b2c330aa3e3a3197d6ed2f2124a2323f0a25a",
   "subject": "Elderweald Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Elderweald Systems recruiting",
   "body": "William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference b444e431e9d5594. Details: https://hirewold.example/reference/cb444e431e9d5594\nHiring operations"

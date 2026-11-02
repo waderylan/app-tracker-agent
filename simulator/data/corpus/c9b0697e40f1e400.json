@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9b0697e40f1e400",
-  "fingerprint": "6795da95811a450e97a693b879d2f59c022218a4c0d3ff5735d5753c8020a72f",
+  "fingerprint": "e9ab615d8a6134e4419bc86103919a2440ab56fd808a76fc0b5dcad45a5d7d83",
   "subject": "Dapplefen Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplefen Systems recruiting",
   "body": "Hello William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 9b0697e40f1e400. Details: https://candidateweald.example/reference/c9b0697e40f1e400\nRecruiting team"

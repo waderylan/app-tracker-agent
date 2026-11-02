@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7bb5f118d7443cb",
-  "fingerprint": "a5cdc4a1ff78a98f74bd663023f12cfbde5affef931934fe8e962b7d83e9a253",
+  "fingerprint": "272abb5349dfc6885a05eb7fefffacbdbbee6a13f0cbaee1969f4677d5acf35c",
   "subject": "Cairnvale Systems: ML Engineer",
   "sender_name": "Cairnvale Systems recruiting",
   "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference 7bb5f118d7443cb. Details: https://hirewold.example/reference/c7bb5f118d7443cb\nRecruiting team"

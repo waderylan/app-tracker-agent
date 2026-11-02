@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4281ea6cf87b794",
-  "fingerprint": "7f7813b13b13d8c9a732186b76d716ca98ae232b4b51c5caae318269dc68d14e",
+  "fingerprint": "3c90b2f635e8f40612f9ffc56e4b187eeff6950ebab83a6a39d40209f3fc4c80",
   "subject": "Morrowfen Robotics: Software Engineer",
   "sender_name": "Morrowfen Robotics recruiting",
   "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference 4281ea6cf87b794. Details: https://hirewold.example/reference/c4281ea6cf87b794\nRecruiter"

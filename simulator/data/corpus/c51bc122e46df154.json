@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c51bc122e46df154",
-  "fingerprint": "a3d18e53f51a93420388d5f46bd2485c43b17f09cfd2b76f418d11452254f4f0",
+  "fingerprint": "d537de62428bdb71976702ad635140340c298bc7cd504e895717844161acd018",
   "subject": "Dapplewick Systems: Applied AI Engineer - Platform",
   "sender_name": "Dapplewick Systems recruiting",
   "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 51bc122e46df154. Details: https://ledgerfern.example/reference/c51bc122e46df154\nHiring operations",

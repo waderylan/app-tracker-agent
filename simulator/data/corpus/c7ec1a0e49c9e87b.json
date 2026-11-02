@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7ec1a0e49c9e87b",
-  "fingerprint": "f64b83a29db14d72c0149db7b1c42309f1cd068cf2dda018ab6af1cc59636829",
+  "fingerprint": "4fb4a6b807d9e136fe8678588d912be8b9195399a892b1e55a2d73d5a2d43d73",
   "subject": "Cairncombe Systems: Software Engineer",
   "sender_name": "Cairncombe Systems recruiting",
   "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 7ec1a0e49c9e87b. Details: https://ledgerfern.example/reference/c7ec1a0e49c9e87b\nCandidate support"

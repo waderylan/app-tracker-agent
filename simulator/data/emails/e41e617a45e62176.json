@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e41e617a45e62176",
-  "fingerprint": "111fdb21d6d6d8689fdb7238e093712d40f2981817fd66e76ba5844735bb40ab",
+  "fingerprint": "21abfe5cba2c2c416bf7296be3ef6f5355f4fe27e4a0722cfeaab8174b16c6cc",
   "subject": "Elderfen Systems: Applied AI Engineer - Platform",
   "sender_name": "Elderfen Systems recruiting",
   "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 41e617a45e62176. Details: https://talentfen.example/reference/e41e617a45e62176\nPeople team"

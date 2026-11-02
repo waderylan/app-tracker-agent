@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c72b42e6cf07c50e",
-  "fingerprint": "a7fbe2395cd11f5b05781f33a7853a0efb96b7465e6e6c5cd76a3c8afe184a02",
+  "fingerprint": "c3972d4de1340f391a6566a2a76ab00e441bbd01d6505bc30af1e4b3674588b4",
   "subject": "Ashenhollow Systems: Applied AI Engineer",
   "sender_name": "Ashenhollow Systems recruiting",
   "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 72b42e6cf07c50e. Details: https://hirewold.example/reference/c72b42e6cf07c50e\nHiring operations"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7bb1bcd1e06deab",
-  "fingerprint": "a7c26c802b5b550a9a173f9c2d61ce90424543de3c568adcc78a99b87accf497",
+  "fingerprint": "a46471c5753b287de4a40e7fde0a42c3ec5a4065cc78cdaa3e11c37e28b6b267",
   "subject": "Ashenreach Systems: Software Engineer - Platform",
   "sender_name": "Ashenreach Systems recruiting",
   "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 7bb1bcd1e06deab. Details: https://rosterquay.example/reference/c7bb1bcd1e06deab\nPeople team"

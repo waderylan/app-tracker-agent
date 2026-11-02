@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7547bcd0b9dcacb",
-  "fingerprint": "d3204b8b020ba8dcfa885e8c52282174e4a9eda4f77dba4897acd2813ccb18f6",
+  "fingerprint": "93138d646758e16ef581f31db34ed949a9d46db4d9039d5528e54b2482d38e20",
   "subject": "Eldercombe Systems: Software Engineer",
   "sender_name": "Eldercombe Systems recruiting",
   "body": "Hi,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 7547bcd0b9dcacb. Details: https://rosterquay.example/reference/c7547bcd0b9dcacb\nPeople team",

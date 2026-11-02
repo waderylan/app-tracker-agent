@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e80f283cd27db5f7",
-  "fingerprint": "bb759c6974abd9b6510c7cc84db932a66686fc81d681106ff94fad7f3d3b920b",
+  "fingerprint": "0841233e46571e45d3dfccb08fe681bc21a3d07107b06b99e19aa7271fce8b19",
   "subject": "Cairncombe Systems: Applied AI Engineer - Product",
   "sender_name": "Cairncombe Systems recruiting",
   "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 80f283cd27db5f7. Details: https://ledgerfern.example/reference/e80f283cd27db5f7\nRecruiter"

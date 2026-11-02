@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ca2df145dde58d76",
-  "fingerprint": "66ece34c4784c8121ae73bf72f0172e07229c63f95d49d8d6e010fa7f1ebb443",
+  "fingerprint": "d0880f9f6067f765882321ca91df0f72b56223617e60519832fcff8f11fdf034",
   "subject": "Ashenvale Systems: ML Engineer - Product",
   "sender_name": "Ashenvale Systems recruiting",
   "body": "Hi,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference a2df145dde58d76. Details: https://candidateweald.example/reference/ca2df145dde58d76\nPeople team"

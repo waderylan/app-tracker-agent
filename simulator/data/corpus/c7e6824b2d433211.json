@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7e6824b2d433211",
-  "fingerprint": "348f3e35630166da65d9a419f0a3b7bb0e10e5df110554282f8e59d06c06b920",
+  "fingerprint": "2e20518b05260e7d882d06180c9ee09094ca10e9f386a6eb49e01b4b068ea190",
   "subject": "Ashenhollow Systems: Software Engineer - Platform",
   "sender_name": "Ashenhollow Systems recruiting",
   "body": "William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 7e6824b2d433211. Details: https://hirewold.example/reference/c7e6824b2d433211\nHiring operations"

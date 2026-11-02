@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e84abbd2380598ca",
-  "fingerprint": "924188f75817da6873a8a278747911b1c0f133007cb9a8080b294c314823c831",
+  "fingerprint": "837684e7476ea281a88fe4f2ccd5e0456f22a5163812a21f3f2c9804e702bb8e",
   "subject": "Briarwick Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarwick Systems recruiting",
   "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 84abbd2380598ca. Details: https://stagebriar.example/reference/e84abbd2380598ca\nTalent coordinator"

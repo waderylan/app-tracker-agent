@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c6fc4df3ae5ff5f2",
-  "fingerprint": "36b96f7a99969704395450d60e39154fdc62fb1e97b5e2f2644cc6e3b046ad2a",
+  "fingerprint": "d784029511c78052233fa380435db0acdff013b81b6419aadba69f86a69d3825",
   "subject": "Brackenmere Cloud: Forward Deployed Engineer - Platform",
   "sender_name": "Brackenmere Cloud recruiting",
   "body": "Hi William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 6fc4df3ae5ff5f2. Details: https://rosterquay.example/reference/c6fc4df3ae5ff5f2\nTalent coordinator"

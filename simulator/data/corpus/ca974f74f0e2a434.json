@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ca974f74f0e2a434",
-  "fingerprint": "17ba05ae0e96799e9565a9b2e4ff77afc2b9893720829780c97b603c56d79dd0",
+  "fingerprint": "a78ed0e8b5439f196599311502473e563a8d2b8d758b903606b74686d5650e77",
   "subject": "Cairnmere Systems: ML Engineer",
   "sender_name": "Cairnmere Systems recruiting",
   "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference a974f74f0e2a434. Details: https://rosterquay.example/reference/ca974f74f0e2a434\nRecruiter"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ea5cbc6b9d90a088",
-  "fingerprint": "0ec5039c412e1e842a434528212a5a38d1a81f8d495704f9dffa4af6a1be9c63",
+  "fingerprint": "b78fc8a5a08e6cadba6412ccd6849fecb7aec0bd1e04ccad39d3a78a4f3b8b39",
   "subject": "Re: Morrowfen Robotics: Forward Deployed Engineer",
   "sender_name": "Morrowfen Robotics recruiting",
   "body": "Good morning William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference a5cbc6b9d90a088. Details: https://hirewold.example/reference/ea5cbc6b9d90a088\nRecruiter",

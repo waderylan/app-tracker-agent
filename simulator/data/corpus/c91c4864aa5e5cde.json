@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c91c4864aa5e5cde",
-  "fingerprint": "418077aa45b3022a08fd5f8a7452e476074866d976847d2209731a5a9e88826b",
+  "fingerprint": "47bfc6001790a01abc13d78f91dae7e2c61f7468517839a13a169da12d1ad279",
   "subject": "Alderwake Systems: Forward Deployed Engineer",
   "sender_name": "Alderwake Systems recruiting",
   "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference 91c4864aa5e5cde. Details: https://ledgerfern.example/reference/c91c4864aa5e5cde\nPeople team"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e262705dca2c08f3",
-  "fingerprint": "1fcf3b70a3298db053e394aa216a5a777490b35740c6ee58f77b38da7f6178d8",
+  "fingerprint": "e6eedf7af7b9eae1f74512970b03a847df8ba15aeee62b8e302761cef0e536e3",
   "subject": "Re: Fallowmere Networks: Software Engineer",
   "sender_name": "Fallowmere Networks recruiting",
   "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 262705dca2c08f3. Details: https://ledgerfern.example/reference/e262705dca2c08f3\nRecruiter"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c0a2212efeddca99",
-  "fingerprint": "48d108342482a3ffc0e4caf6bbffc8e896e1d4c47a178052e8640634b375f81e",
+  "fingerprint": "30b1c2cb1c002b61491a38d8f5098ffe4f8e5bdd9aaeb67ec07d314070df2fa3",
   "subject": "Cairncombe Systems: Applied AI Engineer - Platform",
   "sender_name": "Cairncombe Systems recruiting",
   "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 0a2212efeddca99. Details: https://ledgerfern.example/reference/c0a2212efeddca99\nRecruiter",

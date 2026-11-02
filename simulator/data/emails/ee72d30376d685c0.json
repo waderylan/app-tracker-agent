@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ee72d30376d685c0",
-  "fingerprint": "259dc678272e749174fac03cc2cbf909be3147cac383f4505d27c85774447071",
+  "fingerprint": "1579f0d43f16996bc1b02974e8cb65b512bf6f23a3c85b840ccc0d3406aecaa2",
   "subject": "Ashenweald Systems: Applied AI Engineer - Product",
   "sender_name": "Ashenweald Systems recruiting",
   "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference e72d30376d685c0. Details: https://talentfen.example/reference/ee72d30376d685c0\nHiring operations"

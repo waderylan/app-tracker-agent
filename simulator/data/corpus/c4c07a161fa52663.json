@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4c07a161fa52663",
-  "fingerprint": "56648a03bdff6019c492caabef40aca9055f95d2f5f8a16acafcb76062360f61",
+  "fingerprint": "95050cf7741120454aab4f30a93e8109fce2bf8de6eee305125e859a9c685a72",
   "subject": "Briarwold Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarwold Systems recruiting",
   "body": "Hello,\n\nThis is an automatic response about {{role}} at {{company}}. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 4c07a161fa52663. Details: https://rosterquay.example/reference/c4c07a161fa52663\nCandidate support"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c78244acf4e85841",
-  "fingerprint": "06344c1ae72683394ececb911a05130d09f6d60f1c29001e75f75c1f2e9fa20c",
+  "fingerprint": "dec2bb21ef62e29aa1155ba587ddd24efbc08b6c2d3e6150007d3481f13212f7",
   "subject": "Vellumreach Systems: Forward Deployed Engineer",
   "sender_name": "Vellumreach Systems recruiting",
   "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference 78244acf4e85841. Details: https://candidateweald.example/reference/c78244acf4e85841\nRecruiter"

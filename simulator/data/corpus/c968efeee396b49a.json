@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c968efeee396b49a",
-  "fingerprint": "566d543f8381c44f290fd52a8fd855690f739944d89a6df0581fab9d68619529",
+  "fingerprint": "a8a2f185b68fc2ca1c7cdf41ff8b3113f65d61c3fd3ded30733e22740f06fdee",
   "subject": "Briarhollow Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarhollow Systems recruiting",
   "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 968efeee396b49a. Details: https://candidateweald.example/reference/c968efeee396b49a\nTalent coordinator",

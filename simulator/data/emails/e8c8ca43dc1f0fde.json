@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e8c8ca43dc1f0fde",
-  "fingerprint": "d2a518982e0cbf7977d16d77b6afe2bb57d1ca69f3e98ac514cf7c248d5810d4",
+  "fingerprint": "98d6b6182ab1b3116542cecdaa399c14ffa27807c97341e22980864b291a256e",
   "subject": "Briarreach Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarreach Systems recruiting",
   "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference 8c8ca43dc1f0fde. Details: https://ledgerfern.example/reference/e8c8ca43dc1f0fde\nHiring operations"

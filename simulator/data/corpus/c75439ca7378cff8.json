@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c75439ca7378cff8",
-  "fingerprint": "35e70e96dba7ca91c485190fafaca447cead6ea67d6ad2767e310cfd0e075701",
+  "fingerprint": "5671355c2afc150c0f61c2184b15c0230869d0b87b956cc40d9a4e3b30a1e565",
   "subject": "Cairnreach Systems: Applied AI Engineer - Platform",
   "sender_name": "Cairnreach Systems recruiting",
   "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 75439ca7378cff8. Details: https://stagebriar.example/reference/c75439ca7378cff8\nHiring operations",

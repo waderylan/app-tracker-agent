@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e060c0bbc0b06fcd",
-  "fingerprint": "79928d6df1b21b5b630dafa9e226a4517b47b2d21992ec797427ab47c8acbffa",
+  "fingerprint": "31b594339fcce9b4d47ab5a3b60104ff4d8eff21f7ef8337cb0ccfb2a08bf73f",
   "subject": "Emberquay Labs: Forward Deployed Engineer - Product",
   "sender_name": "Emberquay Labs recruiting",
   "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 060c0bbc0b06fcd. Details: https://hirewold.example/reference/e060c0bbc0b06fcd\nRecruiting team"

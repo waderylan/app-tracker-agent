@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4104c8d312c9091",
-  "fingerprint": "2e4e478e6a863ede06fcfee88cd1cf7520279cfbc14de55f869443b7929d4601",
+  "fingerprint": "d7c621c73b9d1e15f2eeef0c1098c1ada0fb90c74789dea35135dca81f58c8ad",
   "subject": "Elderfen Systems: Software Engineer",
   "sender_name": "Elderfen Systems recruiting",
   "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 4104c8d312c9091. Details: https://talentfen.example/reference/c4104c8d312c9091\nCandidate support"

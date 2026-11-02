@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c05c75debf26d57e",
-  "fingerprint": "5d086b5cf4266b2fa9f6a9ebf3c55621ea7cabe94175f417ed7ca101c39ba9c9",
+  "fingerprint": "c43a5ab84bb1b922c2fbe16f861f5562f9b0878b8b5f6f64d4fbc30c5f5fc12e",
   "subject": "Cairnmere Systems: Applied AI Engineer - Product",
   "sender_name": "Cairnmere Systems recruiting",
   "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 05c75debf26d57e. Details: https://rosterquay.example/reference/c05c75debf26d57e\nRecruiting team"

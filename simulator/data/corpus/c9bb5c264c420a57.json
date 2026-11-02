@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9bb5c264c420a57",
-  "fingerprint": "773a9340b3cb0316b5c89b7aa606ab1b0bc50cf5086f10c638eaa7282aa85050",
+  "fingerprint": "8c2824da758a43999f26e6f84beae24faab46973d8bd6f6f2d37ffbe8ff31b3e",
   "subject": "Ashenwick Systems: Applied AI Engineer",
   "sender_name": "Ashenwick Systems recruiting",
   "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 9bb5c264c420a57. Details: https://ledgerfern.example/reference/c9bb5c264c420a57\nCandidate support"

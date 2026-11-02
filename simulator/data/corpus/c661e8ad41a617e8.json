@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c661e8ad41a617e8",
-  "fingerprint": "a5f91ce5c1481cfff290f484970e70b256aef5e1cc8fd1014a3d4507a4d7ca9d",
+  "fingerprint": "8e2e6e5e879f3ad6dea22e59c848cde23fe92d814c7209f8dd9e64f306dfd3a9",
   "subject": "Cairnvale Systems: Applied AI Engineer - Platform",
   "sender_name": "Cairnvale Systems recruiting",
   "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 661e8ad41a617e8. Details: https://hirewold.example/reference/c661e8ad41a617e8\nHiring operations",

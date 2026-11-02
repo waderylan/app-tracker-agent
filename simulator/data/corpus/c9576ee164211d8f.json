@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9576ee164211d8f",
-  "fingerprint": "809853b15fa1807ae2f8f4b63fe90d9c4ad880fc74aadbd7e660eacb85c8ee17",
+  "fingerprint": "47d8720f24bca98fe8c4a7f25b2d9d45f13117eb1e0694f7fe2f9cca6796d50f",
   "subject": "Fallowmere Networks: Forward Deployed Engineer",
   "sender_name": "Fallowmere Networks recruiting",
   "body": "Good morning William,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 9576ee164211d8f. Details: https://ledgerfern.example/reference/c9576ee164211d8f\nRecruiter",

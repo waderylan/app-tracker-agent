@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c67b1b498ed6c28b",
-  "fingerprint": "c80332ae139e2a6e789506be9529e150c4ad77ba7bcfdcb249bd789c73d1b802",
+  "fingerprint": "04532da7e9baea86e443f152b4645bef6293b22e878c4eabdacd3473672debbb",
   "subject": "Ashenwold Systems: Member of Technical Staff - Product",
   "sender_name": "Ashenwold Systems recruiting",
   "body": "Good morning William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 67b1b498ed6c28b. Details: https://stagebriar.example/reference/c67b1b498ed6c28b\nRecruiter"

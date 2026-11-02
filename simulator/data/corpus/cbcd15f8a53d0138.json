@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cbcd15f8a53d0138",
-  "fingerprint": "e7d876a24a0f518a0df35099afc4e9f2ce8bfd489a5b081868622f34f1014201",
+  "fingerprint": "d7e73149fb32a4da71c50f4e37daedfdc184bf397119dcafba10cce86f3ecd93",
   "subject": "Briarfen Systems: ML Engineer - Product",
   "sender_name": "Briarfen Systems recruiting",
   "body": "Good morning William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference bcd15f8a53d0138. Details: https://talentfen.example/reference/cbcd15f8a53d0138\nRecruiter"

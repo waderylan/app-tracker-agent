@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf9d89f605c6c2a2",
-  "fingerprint": "03f44e10acdd2e17227e7c770fec7e076649c2592317ac2e8918053c2d0690fa",
+  "fingerprint": "6bf33dcf50d2fbb962c201b4889ba7eaeca974b9acaa094936e6b2214c6dbd0a",
   "subject": "Ashenweald Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenweald Systems recruiting",
   "body": "Hello,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference f9d89f605c6c2a2. Details: https://talentfen.example/reference/cf9d89f605c6c2a2\nCandidate support"

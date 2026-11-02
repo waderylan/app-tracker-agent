@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cb148799aed9e0ca",
-  "fingerprint": "f0907ce4293029694b1cbe1e78eb4b12b9acabdcb5038d6ed7a2f33978a45c2c",
+  "fingerprint": "4f831b1aaa838f7c60e087520997082143e36e5f2e5c3fc66708eb62526755cc",
   "subject": "Cairnfen Systems: Software Engineer",
   "sender_name": "Cairnfen Systems recruiting",
   "body": "Good morning William,\n\nThank you for speaking with me about {{role}} at {{company}} today. I enjoyed the conversation and the team was positive about your background. You should hear from us soon once I have spoken with the hiring manager. I do not have a next-round time to share yet.\n\nReference b148799aed9e0ca. Details: https://hirewold.example/reference/cb148799aed9e0ca\nRecruiter"

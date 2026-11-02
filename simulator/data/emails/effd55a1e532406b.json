@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "effd55a1e532406b",
-  "fingerprint": "7546a4d1aa1ab682c75e7724f2f9c266b8b501bae8d31af33bf1892151553bd7",
+  "fingerprint": "32297897a646305674bd7e1caa6d3d84fb4080b5bc6a861a214e4f56c76b0505",
   "subject": "Ashenmere Systems: Applied AI Engineer - Platform",
   "sender_name": "Ashenmere Systems recruiting",
   "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference ffd55a1e532406b. Details: https://ledgerfern.example/reference/effd55a1e532406b\nRecruiter"

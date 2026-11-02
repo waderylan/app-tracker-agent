@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e5f45b489cb5ac48",
-  "fingerprint": "697d79f63831f85239187ce626b6fed62af5a08b81171108806376c54dc123a8",
+  "fingerprint": "5cd911859631c092f61dd5e538940621332b03cb5890e0d91198d8e5ceeac9b1",
   "subject": "Dapplefen Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplefen Systems recruiting",
   "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference 5f45b489cb5ac48. Details: https://candidateweald.example/reference/e5f45b489cb5ac48\nHiring operations"

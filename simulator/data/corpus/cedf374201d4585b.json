@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cedf374201d4585b",
-  "fingerprint": "cd507fa1b3e0810b068f771b29e299fca2cd2204ee42f0b22d7a72e431ae9290",
+  "fingerprint": "8d9ef7ca301da94317bc1a5443e24651ebdd20763baef677cf02131ad0d9d878",
   "subject": "Dapplewold Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplewold Systems recruiting",
   "body": "Hi,\n\n{{company}} invites you to complete the online assessment for {{role}}. The assessment expires {{deadline}}. Use the assessment link below and allow enough time to finish before expiry. This is an assessment invitation, not a scheduled conversation.\n\nReference edf374201d4585b. Details: https://stagebriar.example/reference/cedf374201d4585b\nPeople team"

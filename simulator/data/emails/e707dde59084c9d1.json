@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e707dde59084c9d1",
-  "fingerprint": "628b53e661f1c9dae35a9c3d67d1ae0b6b2032888f8e2597b9ec72c4a14b766a",
+  "fingerprint": "c40a9b86a98c69751ec0498cbe9abaf88c33b04fa3d1f095c068e3a5e9e7d12f",
   "subject": "Re: Ashenquay Systems: Forward Deployed Engineer - Product",
   "sender_name": "Ashenquay Systems recruiting",
   "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference 707dde59084c9d1. Details: https://talentfen.example/reference/e707dde59084c9d1\nRecruiting team"

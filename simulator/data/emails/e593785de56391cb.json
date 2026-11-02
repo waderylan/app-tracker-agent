@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e593785de56391cb",
-  "fingerprint": "6b99621d8f7156e753de06b9ca49bd31049328cbf12e3eec08906cd5e9edb9ed",
+  "fingerprint": "494b7b6ccdf8f3c684843214d145e94a085e4b782b759bb1f445859bb76eb91a",
   "subject": "Dapplemere Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplemere Systems recruiting",
   "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference 593785de56391cb. Details: https://ledgerfern.example/reference/e593785de56391cb\nRecruiter"

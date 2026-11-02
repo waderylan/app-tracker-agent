@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ccf3334c24576e02",
-  "fingerprint": "e8ab55e37f04badf5a4b4e82785fe801db36b605b62e98c64a1b4f03f1c026d6",
+  "fingerprint": "77f1cc42851a9814ebda089117116a3f0db2cbe45c98d680cba5479183b224f2",
   "subject": "Briarwick Systems: Forward Deployed Engineer",
   "sender_name": "Briarwick Systems recruiting",
   "body": "Hello,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference cf3334c24576e02. Details: https://stagebriar.example/reference/ccf3334c24576e02\nCandidate support"

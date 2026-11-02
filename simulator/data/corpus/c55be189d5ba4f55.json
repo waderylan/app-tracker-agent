@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c55be189d5ba4f55",
-  "fingerprint": "8e0dab49f123cc35086052f5573b16dd5c4cb3b70c1161269e141b3ac73f3232",
+  "fingerprint": "fea5e465e3aa5f3868284433e6ea9e923d5476240d7bff7a4bf06b82231be871",
   "subject": "Briarwick Systems: Applied AI Engineer - Platform",
   "sender_name": "Briarwick Systems recruiting",
   "body": "Hello,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 55be189d5ba4f55. Details: https://stagebriar.example/reference/c55be189d5ba4f55\nCandidate support",

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cdf0bc5e90994d2e",
-  "fingerprint": "877aac7949073f6ecd14931a0de98184af8ea1633c8af6ec6d8e45f2cb4ab97b",
+  "fingerprint": "0434f2faadd4825968ea524446189a526e0a2f009a3e178cff491faa2a6f4419",
   "subject": "Elderreach Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Elderreach Systems recruiting",
   "body": "Hi,\n\nThe hiring review for {{role}} at {{company}} is now complete. We will not be moving forward with your application. Thank you for considering the team and for taking the time to complete the steps requested.\n\nReference df0bc5e90994d2e. Details: https://ledgerfern.example/reference/cdf0bc5e90994d2e\nPeople team"

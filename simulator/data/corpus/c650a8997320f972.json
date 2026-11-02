@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c650a8997320f972",
-  "fingerprint": "08cf92f45439e21d0065a1ed938df0efa4ac80192c1e390dc947b4983f7d192e",
+  "fingerprint": "f22072f30b0a33c9439270218c688dacc64fb26610398e792e0d59705a2d977f",
   "subject": "Ashenreach Systems: Software Engineer",
   "sender_name": "Ashenreach Systems recruiting",
   "body": "Hello William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference 650a8997320f972. Details: https://rosterquay.example/reference/c650a8997320f972\nRecruiting team",

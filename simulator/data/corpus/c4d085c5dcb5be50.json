@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4d085c5dcb5be50",
-  "fingerprint": "3b83aaf9db71000d7c49ba8484f3cb7a33ad8099747711707d622a2bc6547fd9",
+  "fingerprint": "b00131418f94c1a94f68aa67af16869858ed0d47cf7d7ef11f02c6fd9a1a9e13",
   "subject": "Eldervale Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Eldervale Systems recruiting",
   "body": "Hi William,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 4d085c5dcb5be50. Details: https://talentfen.example/reference/c4d085c5dcb5be50\nTalent coordinator"

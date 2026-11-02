@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c3824ea4c7b738ae",
-  "fingerprint": "38203d129fb206c3fbd0e6cf175c40d011bbe9726471f6c38160e8a9fb0e2f28",
+  "fingerprint": "0e94daadedfb05950d1c87806a60b651692bdd086b569410aafdd7a939a6b7eb",
   "subject": "Briarwold Systems: ML Engineer - Product",
   "sender_name": "Briarwold Systems recruiting",
   "body": "William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 3824ea4c7b738ae. Details: https://rosterquay.example/reference/c3824ea4c7b738ae\nHiring operations"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c5e22a57a5a1a7e5",
-  "fingerprint": "cf444735594ef7fe22b8693ec11c3d09145cb8a07a3a761e328cf2b1e8a22c0d",
+  "fingerprint": "366a248316fed2fbe1eff6428dd260b053649194659ab9b98359772611e0db19",
   "subject": "Ashenhollow Systems: Applied AI Engineer - Platform",
   "sender_name": "Ashenhollow Systems recruiting",
   "body": "Hello William,\n\nOur engineers have finished their initial review and are still collecting feedback on {{role}} at {{company}}. There is no decision to share today. We will contact you when we have a concrete next step; no meeting has been scheduled.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference 5e22a57a5a1a7e5. Details: https://hirewold.example/reference/c5e22a57a5a1a7e5\nRecruiting team"

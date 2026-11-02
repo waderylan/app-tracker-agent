@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ce343a8d5ba02226",
-  "fingerprint": "022a9b86ea00aaab225176acd8c6349527f1fac4502f5046d638d948bc58bb1f",
+  "fingerprint": "02ece3fb2d17a99415fc88fdf50d3171de9a8205a3384a1a3dbba04624122268",
   "subject": "Ashenvale Systems: ML Engineer - Product",
   "sender_name": "Ashenvale Systems recruiting",
   "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference e343a8d5ba02226. Details: https://candidateweald.example/reference/ce343a8d5ba02226\nRecruiting team"

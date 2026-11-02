@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c72ee7ace52189d7",
-  "fingerprint": "602cb89f0bc7eb6ceaad8aea60da68e1b05228ac258269dfe0def0535c944c1a",
+  "fingerprint": "51e1d6c1da77b3d6ded0a1d23f8c8ea9c995b71bfafe73b6c53a94c3c2af403d",
   "subject": "Eldervale Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Eldervale Systems recruiting",
   "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference 72ee7ace52189d7. Details: https://talentfen.example/reference/c72ee7ace52189d7\nRecruiter"

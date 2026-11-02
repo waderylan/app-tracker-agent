@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e8f4f563a7b5c52b",
-  "fingerprint": "7d5ef002ba81dcebf5cf625bc52ad08c1007f05a7b6ba7ac2a723d538c203485",
+  "fingerprint": "d73cd0edf35c9a5f41fd8b47fed139a73fb30f25de19e47057224500b61e2ef8",
   "subject": "Re: Thistlemere Data: Software Engineer",
   "sender_name": "Thistlemere Data recruiting",
   "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference 8f4f563a7b5c52b. Details: https://rosterquay.example/reference/e8f4f563a7b5c52b\nRecruiting team"

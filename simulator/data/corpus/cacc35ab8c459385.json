@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cacc35ab8c459385",
-  "fingerprint": "d2346396d2f7892a1c84bfab76448b53e551d3e3584b4b27f893ec63c1d91007",
+  "fingerprint": "815c14b5bcf8b8a1acb443964b3b4bcef3baaa7b9eec9edd7410f419cf5a548e",
   "subject": "Elderhollow Systems: Applied AI Engineer",
   "sender_name": "Elderhollow Systems recruiting",
   "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference acc35ab8c459385. Details: https://candidateweald.example/reference/cacc35ab8c459385\nCandidate support"

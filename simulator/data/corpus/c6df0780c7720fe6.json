@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c6df0780c7720fe6",
-  "fingerprint": "e605b5fa8c12e93860b69fd0b5168bb7882a7c2138ceda15130411b410cb5323",
+  "fingerprint": "95fe23cc883e3b2b0b5b5fee5020b3996725d330b36d170f81f5bb512885b893",
   "subject": "Cairnfen Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnfen Systems recruiting",
   "body": "William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 6df0780c7720fe6. Details: https://hirewold.example/reference/c6df0780c7720fe6\nHiring operations"

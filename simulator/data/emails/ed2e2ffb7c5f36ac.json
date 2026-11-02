@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ed2e2ffb7c5f36ac",
-  "fingerprint": "288379b4981f2c2b5fea83a312174fe29c09eecba6e026a59760b0e8097fece8",
+  "fingerprint": "6eb37d2d6100b2735e600e6f149788a51e1dfd8d4d391667a0268b2df7a730ce",
   "subject": "Ternhollow Infrastructure: Software Engineer - Product",
   "sender_name": "Ternhollow Infrastructure recruiting",
   "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference d2e2ffb7c5f36ac. Details: https://stagebriar.example/reference/ed2e2ffb7c5f36ac\nRecruiting team"

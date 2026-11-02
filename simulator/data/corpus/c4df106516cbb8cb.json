@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4df106516cbb8cb",
-  "fingerprint": "c3f3dd59213bcbb19b744b0de075696dff932d7006d958f2e56d06d167b0da0d",
+  "fingerprint": "3b085cce56cbe9fa3b59a5ce26bb2425b2566d1b69ebe5d495b302b619e8b225",
   "subject": "Dapplemere Systems: Software Engineer - Platform",
   "sender_name": "Dapplemere Systems recruiting",
   "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 4df106516cbb8cb. Details: https://ledgerfern.example/reference/c4df106516cbb8cb\nTalent coordinator",

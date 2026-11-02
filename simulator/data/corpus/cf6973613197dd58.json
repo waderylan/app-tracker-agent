@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf6973613197dd58",
-  "fingerprint": "9a9312548d70bc2b7221b55d77ea05ddb207441e0de69a9fbe2ff5485f4b069e",
+  "fingerprint": "21e25897da6086652a50bf722818d30297cff82390825dfe76917319b9d6b57d",
   "subject": "Vellumreach Systems: Applied AI Engineer - Platform",
   "sender_name": "Vellumreach Systems recruiting",
   "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference f6973613197dd58. Details: https://candidateweald.example/reference/cf6973613197dd58\nTalent coordinator",

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cb0ca3213e54d1d6",
-  "fingerprint": "30a2ac0b9e78d62b08b0b5707630c43c567cece6d938cc1a108a0f9e9c9a6895",
+  "fingerprint": "e7f8e0f8210d689f90fa91bd4c84a964112a0c9aef78948004dba00dbda8504f",
   "subject": "Eldercombe Systems: Software Engineer - Platform",
   "sender_name": "Eldercombe Systems recruiting",
   "body": "Hi William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference b0ca3213e54d1d6. Details: https://rosterquay.example/reference/cb0ca3213e54d1d6\nTalent coordinator"

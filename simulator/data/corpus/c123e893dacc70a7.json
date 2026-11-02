@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c123e893dacc70a7",
-  "fingerprint": "e8a52a8afa7a9bc0b047ffe0127767ec733f88c8a6b9c659d6fe61f71b74a351",
+  "fingerprint": "83709777345cb5638742c8942d9ea64f253a38499cc181de87cbf80eb59ff90e",
   "subject": "Cairnhollow Systems: Software Engineer - Platform",
   "sender_name": "Cairnhollow Systems recruiting",
   "body": "Hello,\n\n{{company}} invites you to complete the online assessment for {{role}}. The assessment expires {{deadline}}. Use the assessment link below and allow enough time to finish before expiry. This is an assessment invitation, not a scheduled conversation.\n\nReference 123e893dacc70a7. Details: https://talentfen.example/reference/c123e893dacc70a7\nCandidate support"

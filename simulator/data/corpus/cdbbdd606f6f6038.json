@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cdbbdd606f6f6038",
-  "fingerprint": "3a9c55d4b1387f9804c715a8372593b2f4f6c0890141652707b89249844985b7",
+  "fingerprint": "63e54fe484dc81d0cb5674f7add16a60265b7f83b4b41d6eb9cf5c38c2999a3d",
   "subject": "Elderweald Systems: Forward Deployed Engineer",
   "sender_name": "Elderweald Systems recruiting",
   "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference dbbdd606f6f6038. Details: https://hirewold.example/reference/cdbbdd606f6f6038\nCandidate support"

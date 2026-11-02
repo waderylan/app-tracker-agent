@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ed155255d054bac6",
-  "fingerprint": "74076db1ebc71fbf91bd2396ef01649d20fee82461751cbe9c141b8e0a43c3bb",
+  "fingerprint": "93e8f3ff539c8534ee8fe7bde6f3532dad18782e564da673cba08adcb21866c0",
   "subject": "Alderwake Systems: Forward Deployed Engineer - Product",
   "sender_name": "Alderwake Systems recruiting",
   "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference d155255d054bac6. Details: https://ledgerfern.example/reference/ed155255d054bac6\nTalent coordinator"

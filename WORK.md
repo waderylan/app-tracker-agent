@@ -515,3 +515,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Safety: credentials and account identifiers stay out of evidence. Calendar create/update/delete requests suppress attendee notifications. Reset is limited to receipts; Google mailbox reset requires modify permission that the insert-only grant does not have. That limit is documented rather than broadening scopes.
 - Code shared with P5-6: storage and delivery orchestration form the playback core.
 - Proposed Backlog items: none.
+
+### P5-6 Playback, seeding and comparison
+
+- Status: blocked for actual assistant integration; the simulator engine, CLI and fixture acceptance are implemented.
+- Acceptance run: node tests/check.ts sim-advance; evidence/checks/sim-advance.txt ends PASS. It exercises the complete 501-event scenario once, restart deduplication, actual cancellation/reschedule state in the file sink, replay job times and seed suppression.
+- Changed: headless controls, target/run binding, exclusive locks, atomic run state, receipts, local replay and real-time delivery, backlog pause/resume, seed flags, comparison and export. Usage is in simulator/README.md.
+- Date checks: the showcase is exactly 48 elapsed hours across daylight saving; shifted application dates derive from the original submission instant. Canonical fingerprints were refreshed without changing reviewed prose.
+- Missing dependency: the Phase 1 base has no Phase 2 poll job or Phase 4 briefing/recap jobs. The local adapter contract is ready, but an actual assistant replay and suppression behavior cannot be verified until those jobs exist. No fixture callback is presented as real assistant processing.
+- Reset limit: the insert-only simulator grant cannot trash Google mail. Local reset removes recorded EML files and receipts. A full real assistant reset also needs the owning pipeline/state operation; this implementation does not delete read-only bucket journals.
+- Proposed Backlog items: none.

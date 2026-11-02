@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7af7c291aa8e250",
-  "fingerprint": "782fbb7bb58661611bdb36fc9823327dff273d5838a036a260486324e954b374",
+  "fingerprint": "0922489418c4262dd8f3d6c1e6c156f01e347e50ecc4fb14b17d5b64a95e8a11",
   "subject": "Cairnfen Systems: Applied AI Engineer - Platform",
   "sender_name": "Cairnfen Systems recruiting",
   "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 7af7c291aa8e250. Details: https://hirewold.example/reference/c7af7c291aa8e250\nPeople team",

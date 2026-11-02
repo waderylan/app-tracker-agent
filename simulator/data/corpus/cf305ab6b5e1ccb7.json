@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf305ab6b5e1ccb7",
-  "fingerprint": "c990ae592d184da04893af5720c526c023b30e38b4f329dd4e297c42a9d170d0",
+  "fingerprint": "221785c7bb14b88f914423c62b357b34fc8c96089d18d9c4730b0863920c01bd",
   "subject": "Eldervale Systems: Applied AI Engineer - Platform",
   "sender_name": "Eldervale Systems recruiting",
   "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference f305ab6b5e1ccb7. Details: https://talentfen.example/reference/cf305ab6b5e1ccb7\nRecruiting team",

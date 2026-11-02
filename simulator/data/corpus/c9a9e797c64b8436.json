@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9a9e797c64b8436",
-  "fingerprint": "b4b34fa1ab1552b47b2bd6f9a6f8a4166cf43c2c0150cdd062f3ef7a9491f3af",
+  "fingerprint": "9f85ad9c1d5d10eb6c8acc9105188b972b1b7cb8392c96bbb17dfcd7d53c8262",
   "subject": "Elderwick Systems: Forward Deployed Engineer",
   "sender_name": "Elderwick Systems recruiting",
   "body": "William,\n\n{{company}} is ready to schedule the next {{role}} conversation: {{round}}. Start {{event_start}}; finish {{event_end}}. We will focus on practical engineering decisions and leave time for your questions. Reply in this thread with any scheduling problem.\n\nReference 9a9e797c64b8436. Details: https://stagebriar.example/reference/c9a9e797c64b8436\nHiring operations"

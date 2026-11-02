@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cd16e45e26716c73",
-  "fingerprint": "bf641ef701014d4949ea7a419df15288c7c6c5e125f451c1388d0b3571113886",
+  "fingerprint": "6cdb41c406cc1b6a9e4190046cb10de88cf3d0440736e9ffde09e49dccc60af0",
   "subject": "Elderwold Systems: Forward Deployed Engineer",
   "sender_name": "Elderwold Systems recruiting",
   "body": "Hi William,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\n\nReference d16e45e26716c73. Details: https://rosterquay.example/reference/cd16e45e26716c73\nTalent coordinator",

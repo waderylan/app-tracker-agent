@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e956eb965944e48a",
-  "fingerprint": "c57c5b3d0143f56b9eff7b6272edebddaae76bb33aec836706738350dc0bc090",
+  "fingerprint": "08d42b43720ecb191c7cf82684cdd0116986a75157ea48d64e271ef4b7f86b97",
   "subject": "Cairnquay Systems: Developer Relations Engineer - Product",
   "sender_name": "Cairnquay Systems recruiting",
   "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference 956eb965944e48a. Details: https://candidateweald.example/reference/e956eb965944e48a\nHiring operations"

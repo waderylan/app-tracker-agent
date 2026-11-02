@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c61619d271bab1ce",
-  "fingerprint": "ad065ea28fde43f4a54876320f83deecdd696765ec52e7dff6a88a08e93eb366",
+  "fingerprint": "c8f32048f4fcddaa5c38fe8cede8b85ed09eed8ef993324019cfa5a93050ec4c",
   "subject": "Elderfen Systems: Member of Technical Staff",
   "sender_name": "Elderfen Systems recruiting",
   "body": "Hi,\n\n{{company}} needs an update for your {{role}} candidacy. Please confirm your graduation month and the earliest date you could start. We can continue planning once we have that information. Reply in this thread rather than submitting another application.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 61619d271bab1ce. Details: https://talentfen.example/reference/c61619d271bab1ce\nPeople team"

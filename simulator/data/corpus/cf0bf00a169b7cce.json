@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf0bf00a169b7cce",
-  "fingerprint": "40d47469f713cae612d59b9303ffb2aa6dcd0c3ac8b2fc6dd6e6588866a820fd",
+  "fingerprint": "3329a041bb274fd03645965ea3a2b1f9c441429ad94d058df9e414e6ce98c7be",
   "subject": "Vellumreach Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Vellumreach Systems recruiting",
   "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference f0bf00a169b7cce. Details: https://candidateweald.example/reference/cf0bf00a169b7cce\nCandidate support"

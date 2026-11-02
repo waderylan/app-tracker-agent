@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c044e49ab938293b",
-  "fingerprint": "57d8c00526a0dc1377b3de74a4bf0f32bf868f7f53f7c7f41601acc066935f69",
+  "fingerprint": "49f0860259a45791de93a78506b1638cd1f9e6785b8cfeeb3a7e275e994ceb7a",
   "subject": "Cairnweald Systems: Forward Deployed Engineer",
   "sender_name": "Cairnweald Systems recruiting",
   "body": "Hi William,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 044e49ab938293b. Details: https://candidateweald.example/reference/c044e49ab938293b\nTalent coordinator"

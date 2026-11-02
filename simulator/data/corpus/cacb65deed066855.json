@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cacb65deed066855",
-  "fingerprint": "4c684ee8fffd75b11be3704ccde17de0d997c6f3e662cd0e0e3367f0a1cc765e",
+  "fingerprint": "c95d4c5a998591874a7e9d4e062b7a3d59b8fb0f493191ec5758ca69add05068",
   "subject": "Elderweald Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Elderweald Systems recruiting",
   "body": "Hi William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference acb65deed066855. Details: https://hirewold.example/reference/cacb65deed066855\nTalent coordinator"

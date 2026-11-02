@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c1aac4e99fdddb6a",
-  "fingerprint": "9e417f86b29468a32d6f18d09f2ecf620f2c538c433aab6007961670c267e9a4",
+  "fingerprint": "98247e2d7cdabbd8f095681f1b75e2101463e449b48d5a92f7d04fbaa7ae237e",
   "subject": "Ashenwold Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenwold Systems recruiting",
   "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 1aac4e99fdddb6a. Details: https://stagebriar.example/reference/c1aac4e99fdddb6a\nRecruiting team"

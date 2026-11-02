@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "eaff76a0376a1ada",
-  "fingerprint": "900f95a1f842b118a1c439db11686f79646a66de528ce85250ae6ed9ff3aaa01",
+  "fingerprint": "1425060dae8bca13af2a5299ba690719eca3595b162bd63ff5bb9c8817958ada",
   "subject": "Dapplecombe Systems: Applied AI Engineer - Platform",
   "sender_name": "Dapplecombe Systems recruiting",
   "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference aff76a0376a1ada. Details: https://stagebriar.example/reference/eaff76a0376a1ada\nHiring operations"

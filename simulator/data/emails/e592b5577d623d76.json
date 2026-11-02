@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e592b5577d623d76",
-  "fingerprint": "af291fd0a4e35fe111d8327e96629659db75a8c3246d4705db779464d821f226",
+  "fingerprint": "dd6dabe9166f282ed879ac1adbe8e60554fb50c9005832a6400acff896290ca8",
   "subject": "Re: Cairnreach Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnreach Systems recruiting",
   "body": "William,\n\nWe have an update on {{role}} at {{company}}. Your application was not selected to continue in the current process. This decision closes this particular application. Thank you for the effort you invested in applying.\n\nReference 592b5577d623d76. Details: https://stagebriar.example/reference/e592b5577d623d76\nHiring operations"

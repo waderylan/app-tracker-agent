@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cd9c412acd2a2eea",
-  "fingerprint": "b93463a09d843c926c7e78dd50175bb3df07b8b0ec128a5eb9907637fa93ab83",
+  "fingerprint": "942aae44780df7f5fd263032588ff56c9c7525e931b093446bd141cccaa1b5c9",
   "subject": "Brackenmere Cloud: ML Engineer",
   "sender_name": "Brackenmere Cloud recruiting",
   "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference d9c412acd2a2eea. Details: https://rosterquay.example/reference/cd9c412acd2a2eea\nRecruiting team"

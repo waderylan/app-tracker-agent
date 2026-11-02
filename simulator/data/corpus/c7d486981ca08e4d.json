@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7d486981ca08e4d",
-  "fingerprint": "d624ac0d66ae4bdafbb52bca2de0a96ee6e5f5cdee5b2e4d5530a0d0fbd1bf60",
+  "fingerprint": "25fb69a9891c6ab180abbdd53f9abfba0cb1d3260dae742ddc0070f8d2274c0d",
   "subject": "Briarwick Systems: Applied AI Engineer",
   "sender_name": "Briarwick Systems recruiting",
   "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference 7d486981ca08e4d. Details: https://stagebriar.example/reference/c7d486981ca08e4d\nPeople team"

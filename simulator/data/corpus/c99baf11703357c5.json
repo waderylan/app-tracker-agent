@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c99baf11703357c5",
-  "fingerprint": "084022a97b46523405a25b0f04e860633ff40069345de68e648d8da150f4a4dd",
+  "fingerprint": "d69c0f522a37e0ffeccd650a4c55423632e574ec9d0a77405fac2a201ff97633",
   "subject": "Elderquay Systems: Forward Deployed Engineer",
   "sender_name": "Elderquay Systems recruiting",
   "body": "Hi,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 99baf11703357c5. Details: https://hirewold.example/reference/c99baf11703357c5\nPeople team",

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c24ddb76ca5a768c",
-  "fingerprint": "f29cfc1a8a245f669b019a7346a68b2fb49b4bbc4b29bffc949aa9d22ec04dc9",
+  "fingerprint": "69de30ac6df13ad3b47491d78bc0afbcd19d097678022af8c9e57a461c9f476f",
   "subject": "Briarvale Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarvale Systems recruiting",
   "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 24ddb76ca5a768c. Details: https://talentfen.example/reference/c24ddb76ca5a768c\nCandidate support"

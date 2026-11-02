@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cd6e7188e843c304",
-  "fingerprint": "1a85e98a5df25d7b81c96ee5335030223898f3596d7c4f2c91314dd5ba2432ee",
+  "fingerprint": "54e10b1c3a86d5b45e88e05380d6dbbda8808bbfd074c4d0248f6e93694f12bb",
   "subject": "Cairnmere Systems: Forward Deployed Engineer",
   "sender_name": "Cairnmere Systems recruiting",
   "body": "Hello,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference d6e7188e843c304. Details: https://rosterquay.example/reference/cd6e7188e843c304\nCandidate support"

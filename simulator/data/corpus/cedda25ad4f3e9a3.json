@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cedda25ad4f3e9a3",
-  "fingerprint": "5cb728a1688482be61067ddf04cd4f3875e12edaa5d076b89e359dd7a73491fc",
+  "fingerprint": "b0aa76c34e767fdc004ca420f1fcf5c5db4b9f22125ad04734cefe34b2b0a30d",
   "subject": "Eldercombe Systems: Software Engineer",
   "sender_name": "Eldercombe Systems recruiting",
   "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference edda25ad4f3e9a3. Details: https://rosterquay.example/reference/cedda25ad4f3e9a3\nPeople team"

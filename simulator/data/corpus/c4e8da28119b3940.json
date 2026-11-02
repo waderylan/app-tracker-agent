@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4e8da28119b3940",
-  "fingerprint": "1a3002a94705f6cd3db9bc93847466ff10fa41e5c958161682bfd46b4c804cd0",
+  "fingerprint": "c08444cba178008ad306d4899e5f789fa795f0f574b202a1446ca9c0ee6bb310",
   "subject": "Cairnfen Systems: Software Engineer",
   "sender_name": "Cairnfen Systems recruiting",
   "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference 4e8da28119b3940. Details: https://hirewold.example/reference/c4e8da28119b3940\nRecruiter"

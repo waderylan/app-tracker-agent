@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cb6196e8f2f3c5d7",
-  "fingerprint": "d4cd9c9f7a5a627a63f1f81c68a63f5acc55a05ff4a83dfd0f64591d60852937",
+  "fingerprint": "04c6e2383ab0f62a2eea68faac8d9a91aed9efa2be9b8fec12efb7070e16ea97",
   "subject": "Briarreach Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarreach Systems recruiting",
   "body": "Hello,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference b6196e8f2f3c5d7. Details: https://ledgerfern.example/reference/cb6196e8f2f3c5d7\nCandidate support"

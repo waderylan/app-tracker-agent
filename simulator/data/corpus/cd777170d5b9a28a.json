@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cd777170d5b9a28a",
-  "fingerprint": "c25d6779f19941dbc7563b01f0766adbb701b633a67dc207fe9fdef19f10a1a7",
+  "fingerprint": "d698fe884abbbbbe24878a910cabdb87609bd8c0586f08fa15c608508fd18649",
   "subject": "Dapplecombe Systems: Applied AI Engineer - Platform",
   "sender_name": "Dapplecombe Systems recruiting",
   "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference d777170d5b9a28a. Details: https://stagebriar.example/reference/cd777170d5b9a28a\nRecruiter",

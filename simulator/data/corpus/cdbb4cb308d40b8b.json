@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cdbb4cb308d40b8b",
-  "fingerprint": "77c123ce775f9bd65c0855ec477f2f65d868131e4bc25d186bf1912eeae9755f",
+  "fingerprint": "c04cd043f77c384f97746f57924c39b7b33036917803c39bdf3bb20b76b42572",
   "subject": "Cairnmere Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnmere Systems recruiting",
   "body": "Good morning William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference dbb4cb308d40b8b. Details: https://rosterquay.example/reference/cdbb4cb308d40b8b\nRecruiter"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "eee80a90a10bef50",
-  "fingerprint": "1a2ac97e4cacc7cc8f2a3556a6955ad54147391db04706c8c22732f6db1015d0",
+  "fingerprint": "d5f38b2636398830663aa1f42a094c26a8113cf9afe566b387cdb27fc9241be5",
   "subject": "Stackmere Letter: Latest issue",
   "sender_name": "Stackmere Letter",
   "body": "The latest Stackmere Letter has arrived: three notes on typed APIs, one essay on storage consistency and a short example of a bounded worker queue. Save the issue for your next study block or browse it whenever convenient.\n\nNotice ee80a90a10bef50. https://newsletter.example/notice/eee80a90a10bef50"

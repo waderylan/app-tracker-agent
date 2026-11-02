@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c0f639ca71319a6e",
-  "fingerprint": "9b16cef66bed8a5289aa068670bab46f045a95e2c7ecc19c5ded3d1c00edde9a",
+  "fingerprint": "e1466e8da6f5b297ee4c04a8537abfdd9cfd7683011cd139adbc0699ebda7c88",
   "subject": "Cairnreach Systems: Member of Technical Staff",
   "sender_name": "Cairnreach Systems recruiting",
   "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 0f639ca71319a6e. Details: https://stagebriar.example/reference/c0f639ca71319a6e\nHiring operations"

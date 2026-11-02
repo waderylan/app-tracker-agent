@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c87005cd98d6f618",
-  "fingerprint": "640684687ae2d21ee980ba2bf203e1bf83045a72db96a3a0eab594305d16a95e",
+  "fingerprint": "4e13226bdc3261c918d4a6743d144593964d5d611419b0fe9fb75aa132d5ccc3",
   "subject": "Elderhollow Systems: ML Engineer - Product",
   "sender_name": "Elderhollow Systems recruiting",
   "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 87005cd98d6f618. Details: https://candidateweald.example/reference/c87005cd98d6f618\nRecruiting team"

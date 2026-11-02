@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ed3f39fa118e02b2",
-  "fingerprint": "6cd03090b99515cb2cb00462267dda75bc7cd25f2e11e53d0b6b2c8169b495cd",
+  "fingerprint": "506353288e81b86315c2a6b1c461f23bc30b29c9110ba21d524773284e8f278e",
   "subject": "Parcelwold Store: Your update",
   "sender_name": "Parcelwold Store",
   "body": "Parcelwold Store received your order for a desk notebook and a set of pens. The total is $23.80 and the delivery estimate is three business days. Keep the receipt reference below for order questions. No reply is required.\n\nNotice d3f39fa118e02b2. https://receipt.example/notice/ed3f39fa118e02b2"

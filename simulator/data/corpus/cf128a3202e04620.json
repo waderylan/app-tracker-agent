@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf128a3202e04620",
-  "fingerprint": "5d20276470aa4903d369b5705c4d9d0a68409886e8f806372927f2425d42eef3",
+  "fingerprint": "bc1b5c9f0259780d13525a21924a41c95e9fd11dabb3fb188d1f1896a673b4d1",
   "subject": "Ternhollow Infrastructure: Applied AI Engineer - Platform",
   "sender_name": "Ternhollow Infrastructure recruiting",
   "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference f128a3202e04620. Details: https://stagebriar.example/reference/cf128a3202e04620\nPeople team",

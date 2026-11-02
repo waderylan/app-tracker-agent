@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e2ee7c9d86b01027",
-  "fingerprint": "a6c778f350d3dc99f86f77de912e5aa82fa3d1fb62811f6eb9d984b50ded2d51",
+  "fingerprint": "58b43b4eb7b62e9254e7dae7015749534f7b7784fc46f222953b2d031f47019f",
   "subject": "Ashenhollow Systems: Applied AI Engineer - Product",
   "sender_name": "Ashenhollow Systems recruiting",
   "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 2ee7c9d86b01027. Details: https://hirewold.example/reference/e2ee7c9d86b01027\nCandidate support"

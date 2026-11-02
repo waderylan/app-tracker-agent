@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c262d5ea482e35ae",
-  "fingerprint": "71873d006a1ca1febb06109f98c41876b95d743c2cd379e6d7b3a3a6769aca6f",
+  "fingerprint": "218b7ba476e4ae1fc4740ce07eca2e3b07da7025f4f4e1d3f587852ae94df01c",
   "subject": "Dapplemere Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplemere Systems recruiting",
   "body": "Hello,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 262d5ea482e35ae. Details: https://ledgerfern.example/reference/c262d5ea482e35ae\nCandidate support"

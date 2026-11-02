@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c86b7bf1d02416ce",
-  "fingerprint": "5a6894c4e25dcacc76ff8a761e8bf7fdf6b5bcdb4332108214a193058fa3f807",
+  "fingerprint": "7b2c737b588f2b021ab2028a205385fae98ffef7d54b142d6fdc8bdab090282b",
   "subject": "Thistlemere Data: Applied AI Engineer - Platform",
   "sender_name": "Thistlemere Data recruiting",
   "body": "Hi William,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference 86b7bf1d02416ce. Details: https://rosterquay.example/reference/c86b7bf1d02416ce\nTalent coordinator"

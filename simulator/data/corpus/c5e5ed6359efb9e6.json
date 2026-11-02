@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c5e5ed6359efb9e6",
-  "fingerprint": "fe4eaad9f71078e738e6866af205a336102508d979715fd3cd2e8e28af8bc2da",
+  "fingerprint": "75a41cc618eb85f28f2c9c0c0481d432aedc06c9807334b6ece74512a0ffaefb",
   "subject": "Ternhollow Infrastructure: Applied AI Engineer",
   "sender_name": "Ternhollow Infrastructure recruiting",
   "body": "Hi,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 5e5ed6359efb9e6. Details: https://stagebriar.example/reference/c5e5ed6359efb9e6\nPeople team",

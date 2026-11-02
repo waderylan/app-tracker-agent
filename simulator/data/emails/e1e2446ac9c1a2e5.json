@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e1e2446ac9c1a2e5",
-  "fingerprint": "1ba2a9c0cfbf1fea27493631cf30f6e99822d1b9e8b7933433389efc4e6af935",
+  "fingerprint": "254f98148f5e643e9d852a669db8a3e323377dd4e65e1a98a2932bdf7169f963",
   "subject": "Flintquay Systems: ML Engineer - Product",
   "sender_name": "Flintquay Systems recruiting",
   "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference 1e2446ac9c1a2e5. Details: https://candidateweald.example/reference/e1e2446ac9c1a2e5\nHiring operations"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "edf8425df18a9fec",
-  "fingerprint": "4b2f40e806e00d494ddde0f0762726835833eedc19e0b924f0bede117382fa9f",
+  "fingerprint": "9278533b67de12e1cadba8dbfa89974d41682713ab5a0b5e5002ef1ba774ed81",
   "subject": "Cairnweald Systems: ML Engineer - Platform",
   "sender_name": "Cairnweald Systems recruiting",
   "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference df8425df18a9fec. Details: https://candidateweald.example/reference/edf8425df18a9fec\nCandidate support"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ce74f670d0de0f43",
-  "fingerprint": "56b54a97d4980ae5cdd4a938b560d34aa737f884f7970e0a1221161b7422c96d",
+  "fingerprint": "261ce0cfd62981d7b85c1e2b7ea5a05047196870999f60343df4fbdf2b704a1c",
   "subject": "Dapplequay Systems: Applied AI Engineer - Platform",
   "sender_name": "Dapplequay Systems recruiting",
   "body": "Hello,\n\nThe hiring team at {{company}} can now review your {{role}} application, dated {{applied_date}}. The opening lists {{stack}}. You do not need to resubmit your resume. Any assessment or interview request will arrive in a separate message.\n\nReference e74f670d0de0f43. Details: https://talentfen.example/reference/ce74f670d0de0f43\nCandidate support"

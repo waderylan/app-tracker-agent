@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c20dfbefdd20b625",
-  "fingerprint": "c5950020b53379a8c8751855d93b347c0d9621beaac62650b7ce45d3b5a79fad",
+  "fingerprint": "7f10e1ae0cbef92db83da6a4deeeda180171a0b48fa90cbeca2660cca1e73c34",
   "subject": "Ashenfen Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenfen Systems recruiting",
   "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 20dfbefdd20b625. Details: https://candidateweald.example/reference/c20dfbefdd20b625\nCandidate support"

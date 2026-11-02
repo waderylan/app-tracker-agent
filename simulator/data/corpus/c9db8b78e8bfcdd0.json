@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9db8b78e8bfcdd0",
-  "fingerprint": "bfc72a9172d17935e0e824a32902c11b9c27bdf7e6492b943da5609993ff01b3",
+  "fingerprint": "be1c2fa667dc289a4c1956df4753afc7843283e9da9102d5fcf51a79feabe05e",
   "subject": "Briarquay Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarquay Systems recruiting",
   "body": "William,\n\nWe have an update on {{role}} at {{company}}. Your application was not selected to continue in the current process. This decision closes this particular application. Thank you for the effort you invested in applying.\n\nReference 9db8b78e8bfcdd0. Details: https://hirewold.example/reference/c9db8b78e8bfcdd0\nHiring operations"

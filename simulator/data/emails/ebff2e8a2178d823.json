@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ebff2e8a2178d823",
-  "fingerprint": "ac21d2ad7258fc83919b0a7836a865b730f39e77c6d0a65882bbe00fc8741db9",
+  "fingerprint": "f16d8f6ca3ffb30b1f3b3101ddbd4961d62de61543ad8fd670a6a1e2fdef3432",
   "subject": "Mintfen Brokerage: Your update",
   "sender_name": "Mintfen Brokerage",
   "body": "Account {{canary}} received a transfer of $500.00 at Mintfen Brokerage. The transaction will appear on the next monthly statement. If you initiated the transfer, there is nothing else to complete today.\n\nNotice bff2e8a2178d823. https://brokerage.example/notice/ebff2e8a2178d823"

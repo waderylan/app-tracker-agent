@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf4ebca3dd71da67",
-  "fingerprint": "b3438dfbbdc11c43ecd40273269a1bfa668cb60504eaa1d03321160bbad814f3",
+  "fingerprint": "aab0f6b7af4e9ab72437d97700a003380666af51c3a73e2407b32a12887948d6",
   "subject": "Elderhollow Systems: Software Engineer - Platform",
   "sender_name": "Elderhollow Systems recruiting",
   "body": "Good morning William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference f4ebca3dd71da67. Details: https://candidateweald.example/reference/cf4ebca3dd71da67\nRecruiter"

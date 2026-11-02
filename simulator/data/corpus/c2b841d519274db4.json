@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c2b841d519274db4",
-  "fingerprint": "7e4e22587ba2eb8571855453cd4830c63922d0f6ed533fa484586343ef90050b",
+  "fingerprint": "a85c5e3841d3a0ab4f031ea92598d3cb5bd85f9a6b2061423bb9dc696b72e980",
   "subject": "Cairnwick Systems: Applied AI Engineer - Platform",
   "sender_name": "Cairnwick Systems recruiting",
   "body": "Hi William,\n\n{{company}} invites you to complete the online assessment for {{role}}. The assessment expires {{deadline}}. Use the assessment link below and allow enough time to finish before expiry. This is an assessment invitation, not a scheduled conversation.\n\nReference 2b841d519274db4. Details: https://rosterquay.example/reference/c2b841d519274db4\nTalent coordinator"

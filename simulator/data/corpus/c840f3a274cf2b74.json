@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c840f3a274cf2b74",
-  "fingerprint": "866dcba158447f2a59143434f0cdd9ba98b5da26b7930454896d630af3b9153e",
+  "fingerprint": "a228582d06ba82b1f334e5ea30b9063248d661abf6112096484050ef7bdbd0f1",
   "subject": "Briarweald Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarweald Systems recruiting",
   "body": "William,\n\nThis is an automatic response about {{role}} at {{company}}. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 840f3a274cf2b74. Details: https://hirewold.example/reference/c840f3a274cf2b74\nHiring operations"

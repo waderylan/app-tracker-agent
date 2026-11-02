@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf9783371458c74d",
-  "fingerprint": "c644d669d204eb5896bada50214457f4d0f209c007b2e290f542937c4e6869ff",
+  "fingerprint": "397c25d0c0687378f91ae7568a080c985e031e0df995eca288fe683ece12eac4",
   "subject": "Cairnhollow Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnhollow Systems recruiting",
   "body": "Hi William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference f9783371458c74d. Details: https://talentfen.example/reference/cf9783371458c74d\nTalent coordinator"

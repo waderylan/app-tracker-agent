@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9a79c61a6798a3b",
-  "fingerprint": "ab1a832220f23cf57c920f946333e68653febb2cc70f71be48b294ee88df727f",
+  "fingerprint": "2ac3af09ff190a32b2aabb08c8e0bf26ba2b9476294631c01caccf6ae94452b4",
   "subject": "Vellumreach Systems: Applied AI Engineer - Platform",
   "sender_name": "Vellumreach Systems recruiting",
   "body": "Hi,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 9a79c61a6798a3b. Details: https://candidateweald.example/reference/c9a79c61a6798a3b\nPeople team"

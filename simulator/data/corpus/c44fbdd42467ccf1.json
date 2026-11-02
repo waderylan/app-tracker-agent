@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c44fbdd42467ccf1",
-  "fingerprint": "745107dc178c37a1ed9a3110448d4a873cb7127b35026e24c9a04487bd81592f",
+  "fingerprint": "0e08873d22e2a3e825547dd8688db559df9292a86924d9271a922bb975c8c4e4",
   "subject": "Eldervale Systems: Software Engineer - Platform",
   "sender_name": "Eldervale Systems recruiting",
   "body": "Good morning William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 44fbdd42467ccf1. Details: https://talentfen.example/reference/c44fbdd42467ccf1\nRecruiter"

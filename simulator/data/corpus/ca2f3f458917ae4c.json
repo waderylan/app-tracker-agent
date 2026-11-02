@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ca2f3f458917ae4c",
-  "fingerprint": "811791cd6df1e9e9ec3580dd988760060050a814fef56a2aaff209afee63b268",
+  "fingerprint": "fcc164e04b27be230bc79d1f2432a694613a73c10f410eb7567e3733c07a6efc",
   "subject": "Ashenfen Systems: Software Engineer",
   "sender_name": "Ashenfen Systems recruiting",
   "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference a2f3f458917ae4c. Details: https://candidateweald.example/reference/ca2f3f458917ae4c\nHiring operations"

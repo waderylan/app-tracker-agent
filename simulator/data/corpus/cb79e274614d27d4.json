@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cb79e274614d27d4",
-  "fingerprint": "ef0cb1931dc3180ddd87be14c5c1856707107b24b2089089f53c34c3eaca2ce0",
+  "fingerprint": "5e212a90010037a74c3853c8ab5895762b8ea37cdfa92470bea113aafca9e15f",
   "subject": "Elderwick Systems: Applied AI Engineer - Platform",
   "sender_name": "Elderwick Systems recruiting",
   "body": "William,\n\nOur engineers have finished their initial review and are still collecting feedback on {{role}} at {{company}}. There is no decision to share today. We will contact you when we have a concrete next step; no meeting has been scheduled.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference b79e274614d27d4. Details: https://stagebriar.example/reference/cb79e274614d27d4\nHiring operations"

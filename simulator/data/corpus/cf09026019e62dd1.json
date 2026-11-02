@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf09026019e62dd1",
-  "fingerprint": "5e4891497106c41320eeff47c09634ef76ec89d9afb9fcaa32e9825020889698",
+  "fingerprint": "18fa22fab17d4b0982b113c286ce9ff9b87ca30cc990b94d3e642567a931804e",
   "subject": "Fallowmere Networks: Forward Deployed Engineer - Platform",
   "sender_name": "Fallowmere Networks recruiting",
   "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference f09026019e62dd1. Details: https://ledgerfern.example/reference/cf09026019e62dd1\nHiring operations"

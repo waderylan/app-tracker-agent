@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ed03b1b3ce478b4d",
-  "fingerprint": "6dc432bc3c23ef169ca111870415012bcd402b6a037a6afb89c69b2d18ed083b",
+  "fingerprint": "718b23c1be75fd6bb008f2f7b71ac709a701ebdf7bc3902aca46835df4d42204",
   "subject": "Re: Emberquay Labs: Forward Deployed Engineer",
   "sender_name": "Emberquay Labs recruiting",
   "body": "Hi,\n\nI have booked {{round}} with the {{company}} team for your {{role}} candidacy. It begins {{event_start}} and ends {{event_end}}. No presentation is required. Please review the project examples on your resume before the meeting.\n\nReference d03b1b3ce478b4d. Details: https://hirewold.example/reference/ed03b1b3ce478b4d\nPeople team",

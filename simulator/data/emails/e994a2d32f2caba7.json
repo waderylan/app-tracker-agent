@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e994a2d32f2caba7",
-  "fingerprint": "3dfcf86b86c556b7f005cdf477e78f2044e782f0977a31f92d4978c60a88e267",
+  "fingerprint": "c1643c9ea0611a2bc2210ba9ac0f00eda70aa2413678cf39a1406ef915e04ae7",
   "subject": "Re: Cinderquay Analytics: ML Engineer",
   "sender_name": "Cinderquay Analytics recruiting",
   "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 994a2d32f2caba7. Details: https://talentfen.example/reference/e994a2d32f2caba7\nHiring operations"

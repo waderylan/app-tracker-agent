@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c19a230e5d760db6",
-  "fingerprint": "a411fd0ea88e302f06d7dd23b1f99aeb59ef3dc7b682560b972bf2094cefb111",
+  "fingerprint": "cc3f100b9fe962fb28a25f398c75e0249ab13f35599439da97109ed061590b56",
   "subject": "Cairnquay Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnquay Systems recruiting",
   "body": "Good morning William,\n\nFollowing our discussion, {{company}} has decided not to move forward with your {{role}} application. We know interview preparation takes time and appreciate your participation. There is no additional round to schedule.\n\nReference 19a230e5d760db6. Details: https://candidateweald.example/reference/c19a230e5d760db6\nRecruiter"

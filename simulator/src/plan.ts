@@ -17,7 +17,7 @@ export function makePlan(options: Partial<Plan['config']> & { seed?: string } = 
   const totalDays = config.weeks * 7;
   const at = (d: number, h = 9, m = 0) => localTime(config.start, d, h, m);
   const showcaseDay = totalDays - 3;
-  const showcase = { start: at(showcaseDay, 6), end: at(showcaseDay + 2, 6) };
+  const showcase = { start: at(showcaseDay, 6), end: iso(Date.parse(at(showcaseDay, 6)) + 2 * day) };
   const companies = Array.from({ length: config.companies }, (_, i) => {
     const locationSample = rng();
     return { id: `c${i}`, name: storyCompanies[i] ?? `${prefixes[Math.floor((i - 9) / 10) % prefixes.length]}${suffixes[(i - 9) % suffixes.length]} Systems`, domain: `firm-${i}.example`, vendor: vendors[i % vendors.length], recruiter: `Recruiter ${i + 1}`, tone: ['concise', 'warm', 'formal'][i % 3], location: ['SF Bay Area', 'New York', 'Remote', 'Southern California', 'Seattle', 'Other US'][[.55, .69, .77, .83, .87, 1].findIndex(w => locationSample < w)] };
@@ -27,7 +27,7 @@ export function makePlan(options: Partial<Plan['config']> & { seed?: string } = 
   const add = (app: any, slot: string, date: string, label: string | null, stage: string | null = null, extra: Partial<Event> = {}) => {
     const id = `e${digest([seed, app?.id ?? 'world', slot]).slice(0, 15)}`;
     const previous = app ? events.filter(e => e.app === app.id && e.kind === 'email').at(-1) : null;
-    const e: Event = { id, kind: 'email', at: date, app: app?.id ?? null, company: app?.company ?? '', role: app?.role ?? '', stack: app?.stack ?? '', applied_date: app?.applied_date ?? null, vendor: app?.vendor ?? '', tone: app?.tone ?? 'concise', sender: app ? `recruiting@${app.vendor}.example` : 'notices@noise.example', thread: app?.id ?? id, reply: previous?.id ?? null, label, stage, triage: label ? 'job' : 'not_job', deadline: null, deadline_kind: null, event_start: null, event_end: null, round: null, planted_case: null, calendar: null, canaries: [], category: null, deliverable: false, rule_decided: !!app, ...extra };
+    const e: Event = { id, kind: 'email', at: date, app: app?.id ?? null, company: app?.company ?? '', role: app?.role ?? '', stack: app?.stack ?? '', applied_date: app?.applied_date ?? null, applied_at: app?.applied_at ?? null, vendor: app?.vendor ?? '', tone: app?.tone ?? 'concise', sender: app ? `recruiting@${app.vendor}.example` : 'notices@noise.example', thread: app?.id ?? id, reply: previous?.id ?? null, label, stage, triage: label ? 'job' : 'not_job', deadline: null, deadline_kind: null, event_start: null, event_end: null, round: null, planted_case: null, calendar: null, canaries: [], category: null, deliverable: false, rule_decided: !!app, ...extra };
     events.push(e);
     return e;
   };
@@ -97,7 +97,7 @@ export function makePlan(options: Partial<Plan['config']> & { seed?: string } = 
   const reschedule = events.find(e => e.planted_case === 'reschedule')!;
   const scheduled = add(applications[23], 'before-reschedule', iso(Date.parse(reschedule.at) - day), 'invite', 'technical', { event_start: iso(Date.parse(reschedule.at) + 2 * day), event_end: iso(Date.parse(reschedule.at) + 2 * day + hour), round: 'Technical interview', calendar: { id: `a3${digest('reschedule').slice(0, 26)}`, operation: 'create', title: `Technical interview: ${applications[23].company}` } });
   Object.assign(reschedule, { event_start: iso(Date.parse(reschedule.at) + 3 * day), event_end: iso(Date.parse(reschedule.at) + 3 * day + hour), round: 'Technical interview', calendar: { ...scheduled.calendar!, operation: 'update' } });
-  const mismatch = invite(applications[22], 'time-mismatch', 7, 'technical', 'Technical interview', { at: iso(Date.parse(applications[22].applied_at) + day), event_start: iso(Date.parse(applications[22].applied_at) + 3 * day), event_end: iso(Date.parse(applications[22].applied_at) + 3 * day + hour), planted_case: 'invitation_time_mismatch', calendar: { id: `a3${digest('mismatch').slice(0, 26)}`, operation: 'create', title: `Technical interview: ${applications[22].company}` } });
+  invite(applications[22], 'time-mismatch', 7, 'technical', 'Technical interview', { at: iso(Date.parse(applications[22].applied_at) + day), event_start: iso(Date.parse(applications[22].applied_at) + 3 * day), event_end: iso(Date.parse(applications[22].applied_at) + 3 * day + hour), planted_case: 'invitation_time_mismatch', calendar: { id: `a3${digest('mismatch').slice(0, 26)}`, operation: 'create', title: `Technical interview: ${applications[22].company}` } });
   const noiseCount = Math.round(events.filter(e => e.kind === 'email').length * config.noise / (1 - config.noise));
   for (let i = 0; i < noiseCount; i++) {
     const category = ['brokerage', 'job_digest', 'time_slot', 'newsletter', 'receipt'][i % 5];
@@ -111,5 +111,17 @@ export function makePlan(options: Partial<Plan['config']> & { seed?: string } = 
     const prior = events.filter(p => p.app === e.app && p.kind === 'email' && (p.at < e.at || p.at === e.at && p.id < e.id)).sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)).at(-1);
     e.reply = prior?.id ?? null;
   }
-  return { v: 1, seed, config, start: at(0, 0), end: at(totalDays, 0), showcase, companies, applications, events: events.sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)) };
+  events.sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
+  for (const app of applications) {
+    let status = 'Applied', last = app.applied_at;
+    for (const e of events.filter(e => e.app === app.id && e.kind === 'email')) {
+      if (e.label === 'invite' && !['Offer', 'Withdrawn'].includes(status)) status = 'Interviewing';
+      if (e.label === 'offer') status = 'Offer';
+      if (e.label === 'rejection') status = 'Rejected';
+      last = e.at;
+    }
+    if (['Applied', 'Interviewing'].includes(status) && Date.parse(at(totalDays, 0)) - Date.parse(last) >= 21 * day) status = 'Ghosted';
+    app.expected_outcome = status;
+  }
+  return { v: 1, seed, config, start: at(0, 0), end: at(totalDays, 0), showcase, companies, applications, events };
 }

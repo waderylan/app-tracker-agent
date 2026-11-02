@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: seeded story preserves coverage, five offers, independent rounds and overlapping traffic
 ok 1 - seeded story preserves coverage, five offers, independent rounds and overlapping traffic
   ---
-  duration_ms: 576.8489
+  duration_ms: 1017.0172
   type: 'test'
   ...
 # Subtest: calendar conversion respects daylight saving and stable IDs survive extra noise
 ok 2 - calendar conversion respects daylight saving and stable IDs survive extra noise
   ---
-  duration_ms: 400.9931
+  duration_ms: 679.6613
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - calendar conversion respects daylight saving and stable IDs survive extra
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1251.9278
+# duration_ms 2092.2044
 
 PASS

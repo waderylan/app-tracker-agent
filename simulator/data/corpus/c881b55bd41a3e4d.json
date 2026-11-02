@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c881b55bd41a3e4d",
-  "fingerprint": "b54d8b9cc6dcb506a9d0a7c24b53f7f80a850c34548f6e4e3131fe6f8073f085",
+  "fingerprint": "990b4253370cb28f474875cd525d140c74e163272b987e0634bef8023381be0e",
   "subject": "Elderwold Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Elderwold Systems recruiting",
   "body": "William,\n\nThis is an automatic response about {{role}} at {{company}}. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 881b55bd41a3e4d. Details: https://rosterquay.example/reference/c881b55bd41a3e4d\nHiring operations"

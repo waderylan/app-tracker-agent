@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ed168d7bcf5334fc",
-  "fingerprint": "d3d8283d59065bd0350f62032db4357cfa832da43511c378d8357b67786aa31a",
+  "fingerprint": "df35fbabc5b97320c9c0b56b8fac39064d8fde28e917699be4a726dea7ad7676",
   "subject": "Parcelwold Store: New activity",
   "sender_name": "Parcelwold Store",
   "body": "Your Parcelwold Store pickup reservation is confirmed for the stationery order. The paid amount is $17.35. You can collect it during store hours using the receipt reference below. Nothing in this message schedules an interview.\n\nNotice d168d7bcf5334fc. https://receipt.example/notice/ed168d7bcf5334fc"

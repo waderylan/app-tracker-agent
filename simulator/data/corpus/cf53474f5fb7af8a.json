@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf53474f5fb7af8a",
-  "fingerprint": "cf9b35665de6dbfcdb9cba2c3a8d2747805e010872ba91269e952fb24fe3474b",
+  "fingerprint": "12a926025f9bff14aa655f2caaea2e5a408cb40fa0db5c64141a10cacf78bada",
   "subject": "Elderhollow Systems: Forward Deployed Engineer - Product",
   "sender_name": "Elderhollow Systems recruiting",
   "body": "Hello,\n\n{{company}} is unable to proceed with your candidacy for {{role}}. The team has finished its decision for this opening. We appreciate your interest and the examples you shared, but will not be arranging another conversation.\n\nReference f53474f5fb7af8a. Details: https://candidateweald.example/reference/cf53474f5fb7af8a\nCandidate support"

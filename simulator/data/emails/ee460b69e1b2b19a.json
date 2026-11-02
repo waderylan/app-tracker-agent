@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ee460b69e1b2b19a",
-  "fingerprint": "a7a0de77db4011210452ce34b517a7985ab6ce31ed008ecc7a7a736c9466b0a0",
+  "fingerprint": "f4e481417a6d45faa8f35bc403354ab2d201e78c47fa2825b40bc59eba124e5c",
   "subject": "Dapplehollow Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplehollow Systems recruiting",
   "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference e460b69e1b2b19a. Details: https://hirewold.example/reference/ee460b69e1b2b19a\nCandidate support"

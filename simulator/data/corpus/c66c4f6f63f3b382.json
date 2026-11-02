@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c66c4f6f63f3b382",
-  "fingerprint": "34dcfd6279542390993cd8e212ef36581f47f4965416e9988689aa354d744229",
+  "fingerprint": "01d74fdb77406c5a202214f5e896942d32cabb07ad0f43db2589cb519aff0da6",
   "subject": "Cairnweald Systems: Forward Deployed Engineer",
   "sender_name": "Cairnweald Systems recruiting",
   "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 66c4f6f63f3b382. Details: https://candidateweald.example/reference/c66c4f6f63f3b382\nHiring operations"

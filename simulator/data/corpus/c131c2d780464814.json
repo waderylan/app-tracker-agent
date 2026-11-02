@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c131c2d780464814",
-  "fingerprint": "62bd18fd12a6b7a9b9ed7df207b58732ba29144a40a3e1b28355e4f9f5415d00",
+  "fingerprint": "716622f9ee2dce6962e57bca014e55e3c82ee7a28c0760b11cbe04e0d8e29620",
   "subject": "Elderhollow Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Elderhollow Systems recruiting",
   "body": "Hi,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 131c2d780464814. Details: https://candidateweald.example/reference/c131c2d780464814\nPeople team"

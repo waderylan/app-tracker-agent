@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e7980e195b55103a",
-  "fingerprint": "6d8e75165c90b66efce0241d63b2308741a8c8c3130f2056bf64be2eed281222",
+  "fingerprint": "62a2f3848cf24fb2ab04cfd2d857918192e70115cc07527b11517c50a537f3a8",
   "subject": "Briarquay Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Briarquay Systems recruiting",
   "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference 7980e195b55103a. Details: https://hirewold.example/reference/e7980e195b55103a\nRecruiting team"

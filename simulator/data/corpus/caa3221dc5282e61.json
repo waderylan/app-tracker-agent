@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "caa3221dc5282e61",
-  "fingerprint": "cab53367c944a23cf6e0587e68e9385a6b1b909299efc7baa4a1c971fe0a5024",
+  "fingerprint": "a3d3b5972793861beff52fbafc593156723b74f860c74c73850ae63bb5ed8582",
   "subject": "Ashenmere Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Ashenmere Systems recruiting",
   "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference aa3221dc5282e61. Details: https://ledgerfern.example/reference/caa3221dc5282e61\nRecruiting team"

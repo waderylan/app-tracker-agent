@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7bf793177e2cad0",
-  "fingerprint": "6e562ebfd82e69987433a2e780b3022b3280f53e2b65296a8497654152f273f6",
+  "fingerprint": "b4dc14a74ab8c23c7ef93bfd396bcd5685bff22420480e0555968b06720318c2",
   "subject": "Dapplecombe Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplecombe Systems recruiting",
   "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 7bf793177e2cad0. Details: https://stagebriar.example/reference/c7bf793177e2cad0\nCandidate support"

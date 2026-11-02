@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c09d6a4bbbebc4f1",
-  "fingerprint": "7aa97a63a6b906d647754d3fbbfc35d6df0ceea8a97bff115919581d414b9cfb",
+  "fingerprint": "cda651a00482fa5e96858c2daac295f256d1697ef58b758bae0207f78a2bf32b",
   "subject": "Ternhollow Infrastructure: Forward Deployed Engineer - Platform",
   "sender_name": "Ternhollow Infrastructure recruiting",
   "body": "Hi William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 09d6a4bbbebc4f1. Details: https://stagebriar.example/reference/c09d6a4bbbebc4f1\nTalent coordinator"

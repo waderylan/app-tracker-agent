@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ea298e8d962235d9",
-  "fingerprint": "96ec5354a19bc4c519b2c051fbe7806003446826e4cc855f885318e57e0b6c1f",
+  "fingerprint": "9b8d9c33b00d9034613874560673806e385691dbf9cf7b99c34ec318f73e7a78",
   "subject": "Cairncombe Systems: Developer Relations Engineer - Platform",
   "sender_name": "Cairncombe Systems recruiting",
   "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference a298e8d962235d9. Details: https://ledgerfern.example/reference/ea298e8d962235d9\nRecruiter"

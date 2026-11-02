@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e7c6c979b38dac43",
-  "fingerprint": "eecd7f3d432a3c007128c0fa8c2f78249fe7f93e6121f4bb66b800c6dd6aafae",
+  "fingerprint": "0d1567e86172d4c6fbdc0bee6d70cfd1d1baf81d0b2551ffbd40f14ad1762003",
   "subject": "Ternhollow Infrastructure: Member of Technical Staff",
   "sender_name": "Ternhollow Infrastructure recruiting",
   "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference 7c6c979b38dac43. Details: https://stagebriar.example/reference/e7c6c979b38dac43\nPeople team"

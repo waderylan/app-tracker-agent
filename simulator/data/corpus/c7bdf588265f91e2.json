@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c7bdf588265f91e2",
-  "fingerprint": "9e366bba69f3906bef08adc5b6cc6f5b40d0488707e0d50bf62cd075449644a5",
+  "fingerprint": "d4bcb2ff504cf3ee7af80169cbed6518a1628d89faceb844d86ca2c5b271c38f",
   "subject": "Alderwake Systems: Applied AI Engineer - Platform",
   "sender_name": "Alderwake Systems recruiting",
   "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 7bdf588265f91e2. Details: https://ledgerfern.example/reference/c7bdf588265f91e2\nRecruiter",

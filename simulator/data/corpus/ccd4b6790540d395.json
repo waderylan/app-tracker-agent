@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ccd4b6790540d395",
-  "fingerprint": "e4ab7348cd808435a2bd16a321b5936fa419b32e80f4273669f4a31c5f0405c4",
+  "fingerprint": "d7eeb559779bd7576463e3c508209e1eadfecd3e083cdf9cec5631f7c2a150c9",
   "subject": "Alderwake Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Alderwake Systems recruiting",
   "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference cd4b6790540d395. Details: https://ledgerfern.example/reference/ccd4b6790540d395\nPeople team"

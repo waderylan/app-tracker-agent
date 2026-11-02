@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e0e50a02e9c7cee9",
-  "fingerprint": "3979d1f0dc6cfc350033645fcbe3cba7d2b04e342a408b75c620c832dc85247d",
+  "fingerprint": "9c699fbcf5df9889cdf69458fcb9f6b7885b4518a2991669cec2f7fb00e2ee86",
   "subject": "Cairnhollow Systems: Software Engineer - Product",
   "sender_name": "Cairnhollow Systems recruiting",
   "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 0e50a02e9c7cee9. Details: https://talentfen.example/reference/e0e50a02e9c7cee9\nRecruiting team"

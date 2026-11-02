@@ -23,7 +23,7 @@ export const localDay = (at: string) => new Intl.DateTimeFormat('sv-SE', { timeZ
 
 export type Event = {
   id: string; kind: 'email' | 'calendar'; at: string; app: string | null; company: string; role: string; stack: string;
-  sender: string; vendor: string; tone: string; thread: string; reply: string | null; applied_date: string | null;
+  sender: string; vendor: string; tone: string; thread: string; reply: string | null; applied_date: string | null; applied_at: string | null;
   label: string | null; stage: string | null; triage: 'job' | 'not_job'; deadline: string | null; deadline_kind: string | null;
   event_start: string | null; event_end: string | null; round: string | null; planted_case: string | null;
   calendar: null | { id: string; operation: 'create' | 'update' | 'delete'; title: string };
@@ -34,8 +34,8 @@ export type Artifact = { v: 1; event_id: string; fingerprint: string; subject: s
 export function fingerprint(event: Event) { return digest(event); }
 export function shifted(event: Event, offset: number): Event {
   const copy = { ...event };
-  for (const key of ['at', 'deadline', 'event_start', 'event_end'] as const) if (copy[key]) copy[key] = iso(Date.parse(copy[key]!) + offset);
-  if (copy.applied_date) copy.applied_date = localDay(iso(Date.parse(`${copy.applied_date}T12:00:00Z`) + offset));
+  for (const key of ['at', 'applied_at', 'deadline', 'event_start', 'event_end'] as const) if (copy[key]) copy[key] = iso(Date.parse(copy[key]!) + offset);
+  if (copy.applied_date && copy.applied_at) copy.applied_date = localDay(copy.applied_at);
   return copy;
 }
 export function bindings(event: Event) {

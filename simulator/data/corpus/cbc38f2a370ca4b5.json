@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cbc38f2a370ca4b5",
-  "fingerprint": "17dc4dd23a1576764ba57bf0b45e116b01cfc34500cbcdbf3a0dff2a7125ab76",
+  "fingerprint": "55386174592a41b0f62206eca755fa149be54b1423d89979d6354ec4fd935ebe",
   "subject": "Alderwake Systems: Forward Deployed Engineer",
   "sender_name": "Alderwake Systems recruiting",
   "body": "William,\n\nA reminder about your {{role}} process at {{company}}: the take-home submission is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference bc38f2a370ca4b5. Details: https://ledgerfern.example/reference/cbc38f2a370ca4b5\nHiring operations"

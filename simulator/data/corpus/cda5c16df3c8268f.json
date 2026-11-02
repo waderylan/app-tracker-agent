@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cda5c16df3c8268f",
-  "fingerprint": "7182061b7449424779302a3f1044ba22e764bc16bae52e4fc3e4fd110a6caa82",
+  "fingerprint": "81f420919b8ae3bf8ea43af265940b7cf5fa448701af903a79521642a3262642",
   "subject": "Ashenfen Systems: Applied AI Engineer - Platform",
   "sender_name": "Ashenfen Systems recruiting",
   "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference da5c16df3c8268f. Details: https://candidateweald.example/reference/cda5c16df3c8268f\nPeople team"

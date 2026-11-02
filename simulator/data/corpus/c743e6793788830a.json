@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c743e6793788830a",
-  "fingerprint": "64e14c2fbb7442d4c477b56f3877943e3beb3dbb71ad553eb8ead2495f54254b",
+  "fingerprint": "00866d6916c4fdd85e58e8fc52db4bded473d2cd12245fbf1e4ced7a730b0bb6",
   "subject": "Eldermere Systems: Applied AI Engineer - Product",
   "sender_name": "Eldermere Systems recruiting",
   "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference 743e6793788830a. Details: https://stagebriar.example/reference/c743e6793788830a\nRecruiting team"

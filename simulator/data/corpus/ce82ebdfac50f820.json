@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ce82ebdfac50f820",
-  "fingerprint": "3d35af4811538ff350e407b0049ade3c585deddf60babfd568147b3dfe495158",
+  "fingerprint": "c7b84699cecb7f57380d97bf073d076013d815b99f5c38e47cdab5aaab8c591d",
   "subject": "Ashenmere Systems: ML Engineer - Product",
   "sender_name": "Ashenmere Systems recruiting",
   "body": "Hi,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference e82ebdfac50f820. Details: https://ledgerfern.example/reference/ce82ebdfac50f820\nPeople team"

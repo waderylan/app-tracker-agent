@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9c3b337ba7d9023",
-  "fingerprint": "1985bf78afd38f438275e4f51787ccc6d2211bcde5ac20feb8209b6c251576d3",
+  "fingerprint": "135e54984727ddbe6d684d4a660744ab8d2716dea6db800d09fb6d284dd2164b",
   "subject": "Fallowmere Networks: Applied AI Engineer - Platform",
   "sender_name": "Fallowmere Networks recruiting",
   "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 9c3b337ba7d9023. Details: https://ledgerfern.example/reference/c9c3b337ba7d9023\nPeople team",

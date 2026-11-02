@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c385251772a25aca",
-  "fingerprint": "6d5a3ced586972b12c1d78fad284491a937c9513710a1092eb7d8a769b6b065f",
+  "fingerprint": "71810f7d111d22c30ae44f64ba7f774172a083b8d5b4a84bc4f06231e24c251f",
   "subject": "Elderweald Systems: Forward Deployed Engineer",
   "sender_name": "Elderweald Systems recruiting",
   "body": "Hello,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 385251772a25aca. Details: https://hirewold.example/reference/c385251772a25aca\nCandidate support"

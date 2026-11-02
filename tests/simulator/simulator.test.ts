@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makePlan } from '../../simulator/src/plan.ts';
-import { localTime } from '../../simulator/src/model.ts';
+import { localTime, localDay, shifted, hour } from '../../simulator/src/model.ts';
 
 test('seeded story preserves coverage, five offers, independent rounds and overlapping traffic', () => {
   const a = makePlan();
@@ -12,6 +12,7 @@ test('seeded story preserves coverage, five offers, independent rounds and overl
   assert.equal(a.companies.length, 60);
   assert.equal(new Set(a.events.map(e => e.id)).size, a.events.length);
   assert.equal(a.events.filter(e => e.label === 'offer').length, 5);
+  assert.equal(Date.parse(a.showcase.end) - Date.parse(a.showcase.start), 48 * hour);
   assert.equal(a.events.filter(e => e.planted_case === 'final_cancelled_role_filled').length, 1);
   assert.equal(a.events.filter(e => e.app === 'a0002' && e.label === 'invite').length, 8);
   assert.equal(a.events.filter(e => e.app === 'a0007' && e.label === 'invite').length, 8);
@@ -37,4 +38,7 @@ test('calendar conversion respects daylight saving and stable IDs survive extra 
   const a = makePlan(), b = makePlan({ noise: .6 });
   assert.deepEqual(a.events.filter(e => e.app).map(e => e.id).sort(), b.events.filter(e => e.app).map(e => e.id).sort());
   assert.throws(() => makePlan({ applications: 3 }));
+  const late = a.events.find(e => e.applied_at && new Date(e.applied_at).getUTCHours() === 6 && e.applied_date)!;
+  const moved = shifted(late, 10 * hour);
+  assert.equal(moved.applied_date, localDay(moved.applied_at!));
 });

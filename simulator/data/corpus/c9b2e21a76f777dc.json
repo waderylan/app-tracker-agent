@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c9b2e21a76f777dc",
-  "fingerprint": "3d96d990663347afa45ebbb80d3dec91002ec6243df87fa535ea76bb5b9371ee",
+  "fingerprint": "34b8ad172d7b7565f223108cf0a1d1edec7f41eb49e1f63f56677c575b0bb7ed",
   "subject": "Morrowfen Robotics: Forward Deployed Engineer - Platform",
   "sender_name": "Morrowfen Robotics recruiting",
   "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference 9b2e21a76f777dc. Details: https://hirewold.example/reference/c9b2e21a76f777dc\nCandidate support"

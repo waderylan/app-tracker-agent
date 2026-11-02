@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf77beff1f330dc2",
-  "fingerprint": "505648c2e402aee22e471e7e576cc5f7fd3e48d75f5de14dbeeaa9d3daad0fba",
+  "fingerprint": "9ddca80e4f17d159d1b8aa7049eb635129c54089cdc55d87a56508c6bd03b2c5",
   "subject": "Elderfen Systems: Member of Technical Staff - Platform",
   "sender_name": "Elderfen Systems recruiting",
   "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference f77beff1f330dc2. Details: https://talentfen.example/reference/cf77beff1f330dc2\nRecruiting team"

@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cf3ae3c0ee9ea7ba",
-  "fingerprint": "247ee29cd71b4e675e305b1b8c09fa5953a2c4d975fe4849498f1e187106ad1b",
+  "fingerprint": "a9111fa99f187c39f94303cc496c535851b3f270998f9f83cb756b8c8063c80b",
   "subject": "Dapplehollow Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Dapplehollow Systems recruiting",
   "body": "Hi,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference f3ae3c0ee9ea7ba. Details: https://hirewold.example/reference/cf3ae3c0ee9ea7ba\nPeople team"

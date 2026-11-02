@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e2600ba1857a2a8b",
-  "fingerprint": "f3ffee9e9f002cea534a6490c9150d3b91a36b3620a34bdc3eabb3f1ff3bf08f",
+  "fingerprint": "1fe9c885f2d90065ba2a23f31bb66e7be05bf662e4370ea6a44bbef4188674f5",
   "subject": "Cairnvale Systems: Member of Technical Staff - Product",
   "sender_name": "Cairnvale Systems recruiting",
   "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 2600ba1857a2a8b. Details: https://hirewold.example/reference/e2600ba1857a2a8b\nTalent coordinator"

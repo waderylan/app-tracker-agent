@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cdcbdef6f7150d01",
-  "fingerprint": "1f91b0c5b500f16c82702bca4f92b7105e33798a9b618322816aa780ae5aef0f",
+  "fingerprint": "2df4733478d810154a6967e4acc6ae8d8c2ad97715b4fee4fa9bb7e4c9ecccf2",
   "subject": "Briarmere Systems: Software Engineer - Platform",
   "sender_name": "Briarmere Systems recruiting",
   "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference dcbdef6f7150d01. Details: https://stagebriar.example/reference/cdcbdef6f7150d01\nRecruiting team"

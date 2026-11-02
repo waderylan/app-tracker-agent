@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c546cc32a76ac260",
-  "fingerprint": "b3f35eafb1fa91679d2b9ad17c600e0b26ca5084ba44efaf159719a9e7c9690e",
+  "fingerprint": "94969820999c44da13a56bd806895f18c760b5893ae6d6108a835f346374a5da",
   "subject": "Ashenwick Systems: Applied AI Engineer - Platform",
   "sender_name": "Ashenwick Systems recruiting",
   "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 546cc32a76ac260. Details: https://ledgerfern.example/reference/c546cc32a76ac260\nTalent coordinator",

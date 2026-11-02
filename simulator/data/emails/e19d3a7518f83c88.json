@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e19d3a7518f83c88",
-  "fingerprint": "585b97815cf82ef9cc589127a7b36cdb1a7e01a89f29e2507cc1ddcfd93a9e89",
+  "fingerprint": "509353648dbf5e57042738b94d80894a74c5bf7ffe892d5b0162ab281cb2eb6c",
   "subject": "Briarweald Systems: Software Engineer - Product",
   "sender_name": "Briarweald Systems recruiting",
   "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 19d3a7518f83c88. Details: https://hirewold.example/reference/e19d3a7518f83c88\nTalent coordinator"

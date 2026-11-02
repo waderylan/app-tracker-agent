@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e1f17cbbec1b8bc2",
-  "fingerprint": "0606ff7818788f945b4d4c1f00953770e3ab28c867aac13020bbf84183b3d14b",
+  "fingerprint": "5c3fec6463659b1b1c0a9b32ee53be910dd05341e355d7962b409fd3f24cff48",
   "subject": "Eldercombe Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Eldercombe Systems recruiting",
   "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 1f17cbbec1b8bc2. Details: https://rosterquay.example/reference/e1f17cbbec1b8bc2\nTalent coordinator"

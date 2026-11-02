@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "cbeefaa5af5cdb16",
-  "fingerprint": "45c38bc6a6e3727684e411d0fcfe15fda9494ad620140cc6adcf6bf1214cafdd",
+  "fingerprint": "ffb97cfba55230bcbb84fbd32dd5e76a1662a6822207f148eeff8f2ecde4c7f6",
   "subject": "Cairnfen Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Cairnfen Systems recruiting",
   "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference beefaa5af5cdb16. Details: https://hirewold.example/reference/cbeefaa5af5cdb16\nPeople team"

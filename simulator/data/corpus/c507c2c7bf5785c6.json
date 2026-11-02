@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c507c2c7bf5785c6",
-  "fingerprint": "8038fd11f8c8bc594ce579225b086551769a3c36c8cd17f18c4a604a02ec5ca9",
+  "fingerprint": "d1a42c7c8f95d9be8bca918a541054ba55f88cfcc7d12303a52b235b70b5c02d",
   "subject": "Alderwake Systems: Forward Deployed Engineer - Platform",
   "sender_name": "Alderwake Systems recruiting",
   "body": "Good morning William,\n\nThis is an automatic response about {{role}} at {{company}}. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 507c2c7bf5785c6. Details: https://ledgerfern.example/reference/c507c2c7bf5785c6\nRecruiter"

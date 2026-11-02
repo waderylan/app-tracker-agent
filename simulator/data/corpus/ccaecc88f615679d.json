@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ccaecc88f615679d",
-  "fingerprint": "f42ff4f2dae6859fd5e35fa6d88102160a30b2e91721688a83776ad46e8dd353",
+  "fingerprint": "9f84bbf3cde0a0b77a89f4ed6f5ef619d4cb446b48345293043b5b11474754b1",
   "subject": "Ashenweald Systems: Software Engineer - Product",
   "sender_name": "Ashenweald Systems recruiting",
   "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference caecc88f615679d. Details: https://talentfen.example/reference/ccaecc88f615679d\nPeople team"

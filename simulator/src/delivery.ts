@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { hour, iso, render, type Artifact, type Event } from './model.ts';
 import { readJson, saveJson } from './storage.ts';
@@ -47,7 +47,14 @@ export function fixtureDelivery(directory: string, targets: Targets): Delivery {
       await saveJson(statePath, state);
       return calendar.id;
     },
-    async reset() { await saveJson(statePath, { mail: {}, calendar: {} }); },
+    async reset() {
+      const state = await readJson(statePath, { mail: {}, calendar: {} });
+      for (const id of Object.keys(state.mail)) {
+        if (!/^e[a-f0-9]{15}$/.test(id)) throw new Error('Invalid fixture message identity; reset refused');
+        try { await unlink(join(directory, `${id}.eml`)); } catch (error: any) { if (error.code !== 'ENOENT') throw error; }
+      }
+      await saveJson(statePath, { mail: {}, calendar: {} });
+    },
   };
 }
 

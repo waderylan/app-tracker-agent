@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "c4dc5a0b376fb706",
-  "fingerprint": "852f7045bb234ec037822315915cfe83dd28a0e71552c9ba16982ee1680e2231",
+  "fingerprint": "35d7ad5f92cbb91ef2cf5ac4d21b22b9c7ded8fe9da221246674645ba1ef8b09",
   "subject": "Dapplehollow Systems: Software Engineer - Product",
   "sender_name": "Dapplehollow Systems recruiting",
   "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 4dc5a0b376fb706. Details: https://hirewold.example/reference/c4dc5a0b376fb706\nRecruiter"
