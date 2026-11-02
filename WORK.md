@@ -504,3 +504,14 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Assumptions: floor allocation gives approximately 30/70 within every class. Corpus messages use the approved authored voices with distinct companies, references and event facts. No benchmark mail is delivered to an inbox.
 - Scored calls: not run; P5-7 records that separate acceptance.
 - Proposed Backlog items: none.
+
+### P5-5 Mail and calendar delivery
+
+- Status: done.
+- Acceptance: node tests/check.ts sim-delivery; local checks end PASS. The owner authorized the real account probe by replying yes. evidence/checks/sim-delivery-google.json records all five account checks passing and calendar cleanup.
+- Changed: async gog simulator-client adapter, RFC822 imports, stable run identities, calendar private-property lookup, partial-operation receipts and a file sink; explicit target confirmations and primary-calendar refusal.
+- Real check: imported dates, threading, unread state, inbox placement and calendar time match. Three attempts retained six synthetic probe messages total; every temporary invitation was deleted. No email was sent.
+- Diagnosis: fictional domains were classified as spam until never-mark-spam was set; ordinary subject headers and INBOX,UNREAD imports restore the intended thread/inbox behavior. CLI timestamp comparisons use second precision.
+- Safety: credentials and account identifiers stay out of evidence. Calendar create/update/delete requests suppress attendee notifications. Reset is limited to receipts; Google mailbox reset requires modify permission that the insert-only grant does not have. That limit is documented rather than broadening scopes.
+- Code shared with P5-6: storage and delivery orchestration form the playback core.
+- Proposed Backlog items: none.

@@ -1,0 +1,8 @@
+{
+  "targets": {
+    "account": "william@test.example",
+    "recipientAccount": "recruiter@test.example",
+    "calendar": "dedicated-test-calendar@test.example"
+  },
+  "backlogLimit": 100
+}
