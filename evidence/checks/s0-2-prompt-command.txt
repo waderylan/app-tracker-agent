@@ -1,0 +1,26 @@
+F7_SKILL_NAME_IN_PROMPT=FALSE
+F7_SKILL_DESCRIPTION_IN_PROMPT=FALSE
+F7_SKILL_BODY_IN_PROMPT=FALSE
+F7=FALSE (a workspace skill is visible to the model with the read tool denied; body FALSE)
+F47_SOUL=TRUE
+F47_USER=TRUE
+F47_IDENTITY=TRUE
+F47=TRUE
+F47_RELOAD=TRUE (USER.md edited from outside, then a new session id)
+SKILLS_LIST_PROBE_SKILL=source openclaw-workspace, eligible TRUE, modelVisible TRUE
+BUNDLED_SKILLS_MODEL_VISIBLE=clawhub,control-ui,diagram-maker,healthcheck,meme-maker,node-connect,node-inspect-debugger,notion,python-debugpy,skill-creator,spike,visualize,weather
+WORKSPACE_PATH_CONFIGURABLE=TRUE (agents.defaults.workspace=/home/node/ws, outside /home/node/.openclaw; its SOUL.md reached the prompt)
+WORKSPACE_WRITES=AGENTS.md,IDENTITY.md,SOUL.md,USER.md
+DEFAULT_WORKSPACE_ENTRIES=(none)
+CMD_REACHED_VIA_CHAT_SEND=TRUE (gateway call chat.send with message /probe; reply read from chat.history)
+CMD_CONTEXT_FIELDS=accountId:undefined,agentId:string,args:undefined,channel:string,channelId:string,commandBody:string,config:object,detachConversationBinding:function,diagnosticsSessions:undefined,from:string,gatewayClientScopes:object,getCurrentConversationBinding:function,isAuthorizedSender:boolean,messageThreadId:undefined,requestConversationBinding:function,runtimeContext:object,senderId:string,sessionFile:string,sessionId:string,sessionKey:string,sessionTarget:object,threadParentId:undefined,to:string
+F21_SENDER_ID_FIELD=TRUE
+F21_SENDER_IS_OWNER_FIELD=FALSE (isAuthorizedSender present: TRUE)
+F21_REQUIRE_AUTH=UNKNOWN (not a context field; the registerCommand option was not tested)
+F21_NOTE=fields are from an internal gateway sender; a Telegram sender may fill more fields (P0-3)
+F7_CONTROL_READ_ALLOWED=tools presence,probe_a,probe_b,read,skills_read; skill name in prompt TRUE, description TRUE, body FALSE
+F7_CONTROL_SKILLS_READ_ALLOWED=tools presence,probe_a,probe_b,skills_read; skill name in prompt TRUE, description TRUE, body FALSE
+OWNER_ONLY_BUILTIN_CMDS_PER_DOCS=/export-session,/login,/model,/diagnostics,/openclaw,/loop,/acp,/config,/mcp,/plugins,/debug,/update,/send,/dreaming
+NONOWNER_BUILTIN_CMDS=UNKNOWN at runtime: the local CLI sender is the owner and no non-owner sender exists here. Docs (tools/slash-commands.md) say authorized non-owners are refused on owner-only commands. P0-3 covers the runtime check.
+OWNER_ALLOW_FROM_RESTRICTS=UNKNOWN at runtime. Docs: commands.ownerAllowFrom is the explicit owner allowlist, separate from commands.allowFrom.
+PASS

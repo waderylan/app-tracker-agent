@@ -1,10 +1,10 @@
 import { createServer } from "node:http";
 
-export type Recorded = { url: string; model: string; stream: boolean; tools: string[] };
+export type Recorded = { url: string; model: string; stream: boolean; tools: string[]; found: string[] };
 
 const REPLY = "ok";
 
-export function startStub(port: number) {
+export function startStub(port: number, markers: string[] = []) {
   const requests: Recorded[] = [];
 
   const server = createServer(async (req, res) => {
@@ -26,7 +26,8 @@ export function startStub(port: number) {
 
     const tools: string[] = (body.tools ?? []).map((tool: { function?: { name: string }; name?: string }) => tool.function?.name ?? tool.name);
     const stream = body.stream === true;
-    requests.push({ url, model: body.model, stream, tools });
+    const text = JSON.stringify(body);
+    requests.push({ url, model: body.model, stream, tools, found: markers.filter((marker) => text.includes(marker)) });
 
     const base = { id: "chatcmpl-stub", created: 0, model: body.model ?? "stub-1" };
     const usage = { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 };

@@ -9,6 +9,8 @@ const STUB_PORT = 18911;
 const TOKEN = "probe-token";
 const root = resolve(import.meta.dirname, "../..");
 const pluginSource = resolve(root, "tests/fixtures/probe-plugin");
+const workspaceSource = resolve(root, "tests/fixtures/probe-workspace");
+const WORKSPACE = "/home/node/ws";
 const scratch = resolve(root, "scratch/S0-1");
 const STATE = "/home/node/.openclaw";
 
@@ -21,6 +23,8 @@ type Policy = {
   toolSearchUnset?: true;
   plugins?: string[];
   loadPaths?: string[];
+  workspace?: string;
+  alsoAllow?: string[];
 };
 
 function docker(args: string[]) {
@@ -48,10 +52,10 @@ function configFor(policy: Policy) {
         },
       },
     },
-    agents: { defaults: { model: { primary: "stub/stub-1" } } },
+    agents: { defaults: { model: { primary: "stub/stub-1" }, ...(policy.workspace ? { workspace: policy.workspace } : {}) } },
     tools: {
       profile: "minimal",
-      alsoAllow: ["probe_a", "probe_b"],
+      alsoAllow: policy.alsoAllow ?? ["probe_a", "probe_b"],
       deny,
       ...(policy.toolSearchUnset ? {} : { toolSearch: false }),
     },
@@ -63,7 +67,7 @@ function configFor(policy: Policy) {
   };
 }
 
-function prepareVolume(name: string, config: object) {
+function prepareVolume(name: string, config: object, withWorkspace = false) {
   const dir = resolve(scratch, name);
   mkdirSync(dir, { recursive: true });
   writeFileSync(resolve(dir, "openclaw.json"), JSON.stringify(config, null, 2));
@@ -74,16 +78,25 @@ function prepareVolume(name: string, config: object) {
     ...["-v", `${name}:/s`, "-v", `${dir}:/cfg:ro`, "-v", `${pluginSource}:/src:ro`, IMAGE],
     ...["-c", "cp /cfg/openclaw.json /s/ && cp -r /src /s/probe-plugin && chmod -R go-w /s/probe-plugin && chown -R node:node /s"],
   ]);
+  if (!withWorkspace) return;
+  docker(["volume", "rm", "-f", `${name}-ws`]);
+  dockerOrThrow(["volume", "create", `${name}-ws`]);
+  dockerOrThrow([
+    ...["run", "--rm", "-u", "root", "--entrypoint", "sh"],
+    ...["-v", `${name}-ws:/w`, "-v", `${workspaceSource}:/src:ro`, IMAGE],
+    ...["-c", "cp -r /src/. /w/ && chown -R node:node /w"],
+  ]);
 }
 
 function removeRig(name: string) {
   docker(["rm", "-f", name]);
-  docker(["volume", "rm", "-f", name]);
+  docker(["volume", "rm", "-f", name, `${name}-ws`]);
 }
 
-async function startGateway(name: string) {
+async function startGateway(name: string, withWorkspace = false) {
   docker(["rm", "-f", name]);
-  dockerOrThrow(["run", "-d", "--name", name, "--add-host", "host.docker.internal:host-gateway", "-v", `${name}:${STATE}`, IMAGE]);
+  const workspaceMount = withWorkspace ? ["-v", `${name}-ws:${WORKSPACE}`] : [];
+  dockerOrThrow(["run", "-d", "--name", name, "--add-host", "host.docker.internal:host-gateway", "-v", `${name}:${STATE}`, ...workspaceMount, IMAGE]);
   for (let waited = 0; waited < 180; waited += 3) {
     if (docker(["logs", name]).out.includes("[gateway] ready")) return;
     await new Promise((done) => setTimeout(done, 3000));
@@ -205,7 +218,118 @@ async function toolPolicy(): Promise<string[]> {
   return lines;
 }
 
-const probes: Record<string, () => Promise<string[]>> = { "tool-policy": toolPolicy };
+const MARKER = {
+  SOUL: "MARK_SOUL_A1",
+  USER: "MARK_USER_B2",
+  IDENTITY: "MARK_IDENT_C3",
+  SKILL_NAME: "mark-skname-d4",
+  SKILL_DESC: "MARK_SKDESC_E5",
+  SKILL_BODY: "MARK_SKBODY_F6",
+  USER_EDITED: "MARK_USER_EDIT_G7",
+};
+
+function exec(name: string, command: string): string {
+  return dockerOrThrow(["exec", name, "sh", "-c", command]);
+}
+
+async function promptCommand(): Promise<string[]> {
+  const lines: string[] = [];
+  const failures: string[] = [];
+  const stub = await startStub(STUB_PORT, Object.values(MARKER));
+  const name = "s02-prompt-command";
+  mkdirSync(resolve(scratch, name), { recursive: true });
+  const reached = (found: string[], marker: string) => found.includes(marker);
+
+  try {
+    prepareVolume(name, configFor({ workspace: WORKSPACE }), true);
+    try {
+      await startGateway(name, true);
+
+      const before = stub.requests.length;
+      await cli(name, ["agent", "--agent", "main", "--message", "hello", "--json"]);
+      const first = stub.requests.slice(before).at(-1);
+      if (!first) throw new Error("the stub model received no request for the first turn");
+      lines.push(`F7_SKILL_NAME_IN_PROMPT=${flag(reached(first.found, MARKER.SKILL_NAME))}`);
+      lines.push(`F7_SKILL_DESCRIPTION_IN_PROMPT=${flag(reached(first.found, MARKER.SKILL_DESC))}`);
+      lines.push(`F7_SKILL_BODY_IN_PROMPT=${flag(reached(first.found, MARKER.SKILL_BODY))}`);
+      lines.push(`F7=${flag(reached(first.found, MARKER.SKILL_NAME) || reached(first.found, MARKER.SKILL_DESC))} (a workspace skill is visible to the model with the read tool denied; body ${flag(reached(first.found, MARKER.SKILL_BODY))})`);
+      lines.push(`F47_SOUL=${flag(reached(first.found, MARKER.SOUL))}`, `F47_USER=${flag(reached(first.found, MARKER.USER))}`, `F47_IDENTITY=${flag(reached(first.found, MARKER.IDENTITY))}`);
+      lines.push(`F47=${flag([MARKER.SOUL, MARKER.USER, MARKER.IDENTITY].every((marker) => reached(first.found, marker)))}`);
+
+      exec(name, `sed -i 's/${MARKER.USER}/${MARKER.USER_EDITED}/' ${WORKSPACE}/USER.md`);
+      const beforeFresh = stub.requests.length;
+      await cli(name, ["agent", "--agent", "main", "--session-id", "fresh-session", "--message", "hello again", "--json"]);
+      const fresh = stub.requests.slice(beforeFresh).at(-1);
+      lines.push(`F47_RELOAD=${flag(Boolean(fresh && reached(fresh.found, MARKER.USER_EDITED) && !reached(fresh.found, MARKER.USER)))} (USER.md edited from outside, then a new session id)`);
+
+      const skills = JSON.parse(await cli(name, ["skills", "list", "--json"])).skills as { name: string; source: string; eligible: boolean; modelVisible: boolean }[];
+      const probeSkill = skills.find((skill) => skill.name === MARKER.SKILL_NAME);
+      lines.push(`SKILLS_LIST_PROBE_SKILL=source ${probeSkill?.source}, eligible ${flag(Boolean(probeSkill?.eligible))}, modelVisible ${flag(Boolean(probeSkill?.modelVisible))}`);
+      lines.push(`BUNDLED_SKILLS_MODEL_VISIBLE=${list(skills.filter((skill) => skill.source === "openclaw-bundled" && skill.modelVisible).map((skill) => skill.name))}`);
+
+      const workspaceFiles = exec(name, `cd ${WORKSPACE} && find . -type f -not -path './skills/*' | sort`).trim().split("\n");
+      const defaultWorkspace = docker(["exec", name, "sh", "-c", `ls -A ${STATE}/workspace 2>/dev/null | head -20`]).out.trim().split("\n").filter(Boolean);
+      lines.push(`WORKSPACE_PATH_CONFIGURABLE=${flag(reached(first.found, MARKER.SOUL))} (agents.defaults.workspace=${WORKSPACE}, outside ${STATE}; its SOUL.md reached the prompt)`);
+      lines.push(`WORKSPACE_WRITES=${list(workspaceFiles.map((file) => file.replace("./", "")))}`);
+      lines.push(`DEFAULT_WORKSPACE_ENTRIES=${list(defaultWorkspace)}`);
+
+      await cli(name, ["gateway", "call", "chat.send", "--params", JSON.stringify({ sessionKey: "agent:main:main", message: "/probe", idempotencyKey: "probe-command" }), "--json"]);
+      let fields: string | undefined;
+      for (let attempt = 0; attempt < 10 && !fields; attempt++) {
+        await new Promise((done) => setTimeout(done, 1500));
+        const history = JSON.parse(await cli(name, ["gateway", "call", "chat.history", "--params", JSON.stringify({ sessionKey: "agent:main:main", limit: 10 }), "--json"]));
+        fields = JSON.stringify(history).match(/fields: ([A-Za-z0-9_:,]+)/)?.[1];
+      }
+      lines.push(`CMD_REACHED_VIA_CHAT_SEND=${flag(Boolean(fields))} (gateway call chat.send with message /probe; reply read from chat.history)`);
+      lines.push(`CMD_CONTEXT_FIELDS=${fields ?? "(the command handler did not run)"}`);
+      const present = (fields ?? "").split(",").filter((field) => !field.endsWith(":undefined")).map((field) => field.split(":")[0]);
+      lines.push(`F21_SENDER_ID_FIELD=${flag(present.includes("senderId"))}`);
+      lines.push(`F21_SENDER_IS_OWNER_FIELD=${flag(present.includes("senderIsOwner"))} (isAuthorizedSender present: ${flag(present.includes("isAuthorizedSender"))})`);
+      lines.push("F21_REQUIRE_AUTH=UNKNOWN (not a context field; the registerCommand option was not tested)");
+      lines.push("F21_NOTE=fields are from an internal gateway sender; a Telegram sender may fill more fields (P0-3)");
+    } finally {
+      writeFileSync(resolve(scratch, name, "gateway.log"), docker(["logs", name]).out);
+    }
+
+    const controls = [
+      { label: "F7_CONTROL_READ_ALLOWED", name: "s02-read-allowed", extra: "read", deny: SPEC_DENY.filter((entry) => entry !== "group:fs") },
+      { label: "F7_CONTROL_SKILLS_READ_ALLOWED", name: "s02-skills-read", extra: "skills_read", deny: SPEC_DENY },
+    ];
+    for (const control of controls) {
+      mkdirSync(resolve(scratch, control.name), { recursive: true });
+      prepareVolume(control.name, configFor({ workspace: WORKSPACE, deny: control.deny, alsoAllow: ["probe_a", "probe_b", control.extra] }), true);
+      try {
+        await startGateway(control.name, true);
+        const beforeControl = stub.requests.length;
+        await cli(control.name, ["agent", "--agent", "main", "--message", "hello", "--json"]);
+        const request = stub.requests.slice(beforeControl).at(-1);
+        const seen = (marker: string) => flag(Boolean(request && reached(request.found, marker)));
+        lines.push(`${control.label}=tools ${list(request?.tools ?? [])}; skill name in prompt ${seen(MARKER.SKILL_NAME)}, description ${seen(MARKER.SKILL_DESC)}, body ${seen(MARKER.SKILL_BODY)}`);
+      } finally {
+        writeFileSync(resolve(scratch, control.name, "gateway.log"), docker(["logs", control.name]).out);
+        removeRig(control.name);
+      }
+    }
+
+    const doc = dockerOrThrow(["run", "--rm", "--entrypoint", "cat", IMAGE, "/app/docs/tools/slash-commands.md"]);
+    const ownerOnlyRows = doc.split("\n").filter((row) => /^\s*\| `\//.test(row) && /owner/i.test(row));
+    const ownerOnly = [...new Set(ownerOnlyRows.map((row) => /`(\/[a-z-]+)/.exec(row)?.[1]).filter(Boolean))];
+    lines.push(`OWNER_ONLY_BUILTIN_CMDS_PER_DOCS=${list(ownerOnly as string[])}`);
+    lines.push("NONOWNER_BUILTIN_CMDS=UNKNOWN at runtime: the local CLI sender is the owner and no non-owner sender exists here. Docs (tools/slash-commands.md) say authorized non-owners are refused on owner-only commands. P0-3 covers the runtime check.");
+    lines.push("OWNER_ALLOW_FROM_RESTRICTS=UNKNOWN at runtime. Docs: commands.ownerAllowFrom is the explicit owner allowlist, separate from commands.allowFrom.");
+  } catch (error) {
+    failures.push((error as Error).message);
+  } finally {
+    removeRig(name);
+    await stub.close();
+  }
+  lines.push(...failures.map((failure) => `PROBE_FAILED ${failure}`));
+  lines.push(failures.length === 0 ? "PASS" : "FAIL");
+  return lines;
+}
+
+const probes: Record<string, () => Promise<string[]>> = { "tool-policy": toolPolicy, "prompt-command": promptCommand };
+const evidenceFiles: Record<string, string> = { "tool-policy": "s0-1-tool-policy.txt", "prompt-command": "s0-2-prompt-command.txt" };
 const name = process.argv[2] ?? "";
 if (!probes[name]) {
   console.error(`usage: node deploy/local/probe.ts <${Object.keys(probes).join("|")}>`);
@@ -213,6 +337,6 @@ if (!probes[name]) {
 }
 const output = (await probes[name]()).join("\n");
 mkdirSync(resolve(root, "evidence/checks"), { recursive: true });
-writeFileSync(resolve(root, "evidence/checks/s0-1-tool-policy.txt"), `${output}\n`);
+writeFileSync(resolve(root, "evidence/checks", evidenceFiles[name]), `${output}\n`);
 console.log(output);
 process.exit(output.endsWith("PASS") ? 0 : 1);

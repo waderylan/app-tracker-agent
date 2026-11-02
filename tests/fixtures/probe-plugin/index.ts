@@ -20,7 +20,9 @@ export default definePluginEntry({
     api.registerCommand({
       name: "probe",
       description: "Report the command handler context fields",
-      handler: async (context: Record<string, unknown>) => ({ text: `fields: ${Object.keys(context).sort().join(",")}` }),
+      handler: async (context: Record<string, unknown>) => ({
+        text: `fields: ${Object.entries(context).map(([key, value]) => `${key}:${typeof value}`).sort().join(",")}`,
+      }),
     });
   },
 });
