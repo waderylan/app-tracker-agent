@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-export async function connectGateway(password: string, url = 'ws://127.0.0.1:18789', timeoutMs = 60000) {
+export async function connectGateway(password: string, url = 'ws://127.0.0.1:18789', timeoutMs = 120000) {
   const target = new URL(url);
   if (target.protocol !== 'ws:' || target.hostname !== '127.0.0.1' || target.username || target.password || !password) throw new Error('Gateway supervisor requires loopback and explicit credentials');
   const pending = new Map<string, { resolve: (value: any) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();

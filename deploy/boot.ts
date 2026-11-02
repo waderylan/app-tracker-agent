@@ -1,7 +1,7 @@
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, writeFile, appendFile, copyFile, readdir, cp, rm, lstat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, appendFile, copyFile, readdir, cp, rm, lstat, statfs, realpath } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
 import { createConnection } from 'node:net';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -130,6 +130,10 @@ export async function runBoot(env = process.env) {
   const step = async (name: string) => { stage = name; await event('startup_step', { stage }); };
   const startup = new AbortController();
   const checkpoint = () => { if (cancelled) throw new Error('Startup cancelled'); };
+  const runtimeProbe = async () => {
+    const limit = (name: string) => readFile(`/sys/fs/cgroup/${name}`, 'utf8').then(value => value.trim()).catch(() => 'unavailable');
+    await event('runtime_probe', { uid: process.getuid?.(), gid: process.getgid?.(), state_realpath: await realpath(stateDir), state_fs_type: await statfs(stateDir).then(value => value.type.toString(16)).catch(() => 'unavailable'), cpu_limit: await limit('cpu.max'), cpu_usage: await limit('cpu.stat'), memory_limit: await limit('memory.max'), memory_usage: await limit('memory.current') });
+  };
   const childEnv = { ...env, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: join(stateDir, 'openclaw.json'), OPENCLAW_GATEWAY_PASSWORD: env.GATEWAY_PASSWORD, BOOT_ID: bootId, CLOCK_FILE: runtime.paths.clockFile ?? '', XDG_CONFIG_HOME: join(stateDir, 'config'), GOG_KEYRING_BACKEND: 'file' };
   const flush = async () => {
     const saved = await snapshot({ stateDir, bucketDir, bootId });
@@ -161,6 +165,7 @@ export async function runBoot(env = process.env) {
     const restored = await restoreLatest({ stateDir, bucketDir });
     checkpoint();
     await event('state_restored', { restored: restored.restored });
+    await runtimeProbe();
     await step('configuration');
     await mkdir(workspaceDir, { recursive: true });
     const seed = resolve(fileURLToPath(new URL('../workspace-seed', import.meta.url)));
@@ -223,6 +228,7 @@ export async function runBoot(env = process.env) {
     await waitForStartup('http://127.0.0.1:18789', { signal: startup.signal });
     checkpoint();
     await step('background_jobs');
+    await runtimeProbe();
     rpc = await connectGateway(env.GATEWAY_PASSWORD!);
     checkpoint();
     assertNoBackgroundJobs(await rpc.request('cron.list', { includeDisabled: true }));
@@ -262,8 +268,10 @@ export async function runBoot(env = process.env) {
     return { bootId, shutdown, gate };
   } catch (error) {
     const failure = error as any;
-    await event('boot_failed', { stage, error: error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : 'startup_check_failed', exit_code: typeof failure?.code === 'number' ? failure.code : undefined, signal: ['SIGTERM', 'SIGKILL'].includes(failure?.signal) ? failure.signal : undefined, timed_out: failure?.killed === true });
-    if (!local && !cancelled && env.TELEGRAM_BOT_TOKEN) await createTelegramSink({ token: env.TELEGRAM_BOT_TOKEN, chatId: runtime.approverIds[0] }).send(`Assistant boot ${bootId} failed its startup checks. Inspect lifecycle logs.`, `boot-failed:${bootId}`).catch(() => {});
+    const rpcTimeout = error instanceof Error && /^Gateway (RPC|authentication) timed out/.test(error.message);
+    const reason = error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : rpcTimeout ? 'gateway_rpc_timeout' : 'startup_check_failed';
+    await event('boot_failed', { stage, error: reason, exit_code: typeof failure?.code === 'number' ? failure.code : undefined, signal: ['SIGTERM', 'SIGKILL'].includes(failure?.signal) ? failure.signal : undefined, timed_out: failure?.killed === true || rpcTimeout });
+    if (!local && !cancelled && env.TELEGRAM_BOT_TOKEN) await createTelegramSink({ token: env.TELEGRAM_BOT_TOKEN, chatId: runtime.approverIds[0] }).send(`Assistant boot ${bootId} failed at ${stage} (${reason}). Inspect lifecycle logs.`, `boot-failed:${bootId}`).catch(() => {});
     await shutdown(1, false);
     throw new Error('Boot failed; inspect lifecycle events and gateway logs');
   }
