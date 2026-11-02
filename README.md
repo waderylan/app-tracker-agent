@@ -12,4 +12,26 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the current instance, access, h
 
 ## Verify
 
+Run from the repository root with Node 22.18 or newer:
+
+~~~powershell
+npm ci --ignore-scripts
+node plugin/phase3.ts verify
+node plugin/phase3.ts runtime
+node simulator/integration.ts verify
+node plugin/phase3.ts gate
+~~~
+
+Build/package check: `docker build -f deploy/Dockerfile -t a3-phase3:local .`, then `node plugin/phase3.ts container`. This checks the built image as UID 1000, imports production modules, inspects actual SDK registration and finds all five packaged skills. `node plugin/phase3.ts attended` dry-runs the two-account procedure using only recording sinks and saves its future live-check steps.
+
+Phase 3 verify uses synthetic mail, scripted model responses and recording sinks. The runtime command requires local Docker and port 18912; it loads the actual entry in pinned OpenClaw, exercises a scripted agent tool loop, invokes registered commands with synthetic authenticated contexts and checks the effective inventory. No live model or Telegram calls occur. Raw container logs stay in scratch/.
+
+The gate separates local verification from full phase acceptance. IT-1 remains a measured inherited failure in [the routing evaluation](reports/routing-eval-50.md); Phase 3 does not fix or qualify the classifier. See [the security audit](security/AUDIT.md) and [WORK.md](WORK.md) for boundaries and prepared attended checks. The deployed instance is unchanged.
+
+Gate exit codes: 1 for missing/failed local evidence; 2 when local checks pass but full acceptance is blocked or requires review. The inherited IT-1 failure currently produces exit 2.
+
+Individual acceptance commands are in the P3 briefs in WORK.md. See [the local transcript](evidence/demo/local-tool-transcript.md).
+
 ## Attribution
+
+Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Celsius and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.

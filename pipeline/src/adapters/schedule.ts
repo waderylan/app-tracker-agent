@@ -21,4 +21,3 @@ export function freeBlocks(events:CalendarEvent[],since:string,until:string) {
  }
  return result;
 }
-

@@ -60,4 +60,3 @@ export function createSearchClient(options:{config:any;apiKey:string;caller:'plu
   async search(query:string) {return (await this.searchMany([query]))[0];}
  };
 }
-

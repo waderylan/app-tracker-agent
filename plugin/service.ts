@@ -67,4 +67,3 @@ export function createService(options:any) {
     async command(name:string,context:any) {return command({...options,time,store},name,context);}
   };
 }
-

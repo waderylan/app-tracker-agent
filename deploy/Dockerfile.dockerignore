@@ -10,6 +10,8 @@
 !pipeline/**
 !workspace/
 !workspace/**
+!skills/
+!skills/**
 deploy/.env*
 deploy/local/
 **/node_modules/

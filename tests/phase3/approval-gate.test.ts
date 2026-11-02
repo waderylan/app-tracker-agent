@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { fixture } from './fixture.ts';
 import { approvedWrites } from '../../plugin/writes.ts';
 import { createService } from '../../plugin/service.ts';
+import { readFile,writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { localDate } from '../../pipeline/src/core/clock.ts';
 const input=async(f:any)=>({record_id:(await f.tool('jobs_list'))[0].id,to:f.config.allowlist[0],subject:'Reply',body:'Thanks [AMOUNT_1].'});
 test('only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent',async()=>{
  const f=await fixture();try{
@@ -21,7 +24,7 @@ test('reject, expiry, supersession, changed allowlist, source changes and draft 
  const f=await fixture();try{
   const data=await input(f),a=await f.tool('email_draft',data);
   assert.match(await f.command('reject',a.action_id),/Rejected/);assert.match(await f.command('approve',a.action_id),/Already/);
-  const b=await f.tool('email_draft',data);f.time.value=new Date('2026-11-04T18:00:00Z');
+  const b=await f.tool('email_draft',data);f.time.value=new Date('2026-11-03T18:00:00Z');
   assert.match(await f.command('approve',b.action_id),/expired/);f.time.value=new Date('2026-11-02T18:00:00Z');
   const c=await f.tool('email_draft',data),d=await f.tool('email_draft',data);assert.match(await f.command('approve',c.action_id),/superseded/);
   f.config.allowlist=['changed@example.com'];assert.match(await f.command('approve',d.action_id),/refused/);f.config.allowlist=[data.to];
@@ -56,4 +59,20 @@ test('production writer uses constrained argv and stdin, no shell or extra recip
  assert.deepEqual(calls[0],{args:['gmail','send','--to','recruiter@example.com','--subject','$(hostile)','--body-file','-'],body:'test body'});
  await assert.rejects(writer.send({to:'a@example.com,b@example.com',subject:'x',body:'x'}));
 });
-
+test('changing stored draft text without its source-bound hash blocks a real approval attempt',async()=>{
+ const f=await fixture();try{
+  const a=await f.tool('email_draft',await input(f)),file=join(f.config.paths.bucketDir,'actions-gw-'+localDate(f.time.now())+'.jsonl');
+  const rows=(await readFile(file,'utf8')).trim().split('\n').map(line=>JSON.parse(line));
+  rows.find(e=>e.type==='draft_created'&&e.action_id===a.action_id).draft_text='Tampered.';
+  await writeFile(file,rows.map(row=>JSON.stringify(row)).join('\n')+'\n');
+  assert.match(await f.command('approve',a.action_id),/refused/);assert.equal(f.effects.length,0);
+ }finally{await f.close();}
+});
+test('an action expiring while its source is fetched cannot reach the writer',async()=>{
+ const f=await fixture();try{
+  const a=await f.tool('email_draft',await input(f));
+  f.time.value=new Date('2026-11-03T17:59:59Z');
+  const original=f.options.mail.get;f.options.mail.get=async(id:string)=>{const m=await original(id);f.time.value=new Date('2026-11-03T18:00:00Z');return m;};
+  assert.match(await f.command('approve',a.action_id),/refused/);assert.equal(f.effects.length,0);
+ }finally{await f.close();}
+});

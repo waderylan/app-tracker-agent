@@ -13,7 +13,12 @@ export function draftHash(draft:any,source:any) {
 export async function locked(config:any,time:any,run:()=>Promise<any>) {
   const lock=await acquirePollLock(join(config.paths.stateDir,'gateway-actions'),time.now(),config.thresholds.lockMinutes);
   if(!lock)throw new Error('Gateway action busy; retry');
-  try{return await run();}finally{await lock.release();}
+  let pollLock:Awaited<ReturnType<typeof acquirePollLock>>;
+  try {
+    pollLock=await acquirePollLock(config.paths.stateDir,time.now(),config.thresholds.lockMinutes);
+    if(!pollLock)throw new Error('Poll active; retry after it finishes');
+    return await run();
+  } finally{try{await pollLock?.release();}finally{await lock.release();}}
 }
 export function entry(time:any,type:string,fields:any) {return {v:1,ts:time.now().toISOString(),type,...fields};}
 export function allowRecipient(value:string,config:any) {
@@ -32,7 +37,7 @@ export async function draft(options:any,input:any) {
   const source=redactMail(await sourceMail(mail,row.email_id));
   const to=restore(input.to,row.email_id,source);allowRecipient(to,config);
   if(/[\r\n]/.test(input.subject)||redact(row.email_id,input.subject).text!==input.subject||redact(row.email_id,input.body).text!==input.body)throw new Error('Draft must use redacted source tokens');
-  const a=entry(time,'draft_created',{action_id:actionId('g'),source_email_id:row.email_id,to:input.to,subject:input.subject,draft_text:input.body,expires_at:new Date(time.now().getTime()+config.thresholds.expiryHours*3600000).toISOString()});
+  const a=entry(time,'draft_created',{action_id:actionId('g'),source_email_id:row.email_id,to:input.to,subject:input.subject,draft_text:input.body,expires_at:new Date(time.now().getTime()+Math.min(24,config.thresholds.expiryHours)*3600000).toISOString()});
   a.hash=draftHash(a,source);
   const subject=restore(a.subject,row.email_id,source),body=restore(a.draft_text,row.email_id,source);
   for(const previous of activeDrafts(s.actions,s.journal,time.now())) {
@@ -55,4 +60,3 @@ export async function preference(options:any,input:any) {
   return {proposal_id:id};
  });
 }
-

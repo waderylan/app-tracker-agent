@@ -3,21 +3,27 @@ import { reduceRecords } from '../pipeline/src/core/reducer.ts';
 import { pendingCalendarProposals } from '../pipeline/src/calendar.ts';
 import { emailId } from '../pipeline/src/core/ids.ts';
 
+export function unexpired(action:any,now:Date) {
+  const age=now.getTime()-Date.parse(action.ts);
+  return age>=0&&age<86400000&&Date.parse(action.expires_at)>now.getTime();
+}
 export function activeDrafts(actions:any[],journal:any[],now:Date) {
   const records=new Map(journal.filter(e=>e.type==='email_processed'&&e.triage==='job').map(e=>[e.email_id,e.record_id]));
   const latest=new Map();
   for(const a of actions)if(a.type==='draft_created')latest.set(records.get(a.source_email_id) ?? a.source_email_id,a);
-  return [...latest.values()].filter(a=>Date.parse(a.expires_at)>now.getTime()&&!actions.some(e=>e.action_id===a.action_id&&['draft_approved','draft_rejected','draft_expired','draft_superseded'].includes(e.type)));
+  return [...latest.values()].filter(a=>unexpired(a,now)&&!actions.some(e=>e.action_id===a.action_id&&['draft_approved','draft_rejected','draft_expired','draft_superseded'].includes(e.type)));
 }
 export async function readState(store:ReturnType<typeof jsonl>,now:Date) {
   const journal=await store.readAll(['journal']),actions=await store.readAll(['actions-gw','actions-poll']);
+  // At an identical replay timestamp, the explicit gateway proposal wins the tie.
+  actions.sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts)||Number(a.action_id.startsWith('g'))-Number(b.action_id.startsWith('g')));
   const created=new Set();
   for(const a of actions.filter(e=>['draft_created','calendar_proposed'].includes(e.type))) {
     if(created.has(a.action_id))throw new Error('Duplicate action identity');
     created.add(a.action_id);
   }
   const records=reduceRecords(journal,actions);
-  const pending=[...activeDrafts(actions,journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>!actions.some(e=>e.action_id===a.action_id&&e.type==='calendar_approved'))];
+  const pending=[...activeDrafts(actions,journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>unexpired(a,now)&&!actions.some(e=>e.action_id===a.action_id&&e.type==='calendar_approved'))];
   for(const r of records.values())r.pending=pending.filter(a=>a.record_id===r.id||r.message_ids.includes(a.source_email_id)).map(a=>a.action_id);
   return {journal,actions,records,pending};
 }
@@ -33,4 +39,3 @@ export function range(input:any,now:Date) {
   if(!Number.isFinite(Date.parse(since))||!Number.isFinite(Date.parse(until))||Date.parse(until)<Date.parse(since))throw new Error('Invalid date range');
   return {since,until};
 }
-

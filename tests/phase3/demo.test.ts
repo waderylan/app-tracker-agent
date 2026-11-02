@@ -14,7 +14,7 @@ test('processed synthetic mail flows through actual registry, notices, commands,
   registerTools({registerTool:t=>f.tools.set(t.name,t),registerCommand:c=>f.commands.set(c.name,c)},()=>createService({...f.options,writes:f.writes,weather,search}));
   const lines=['# Local Phase 3 tool transcript','','- Environment: actual Phase 2 poll with scripted model responses; registered plugin handlers; synthetic source and recording sinks.','- Invocation: scripted local calls. Pinned OpenClaw execution is checked separately by the runtime command.','- External mail/calendar writes and Telegram network sends: zero.','- Inherited classifier/temporal failures remain in reports/routing-eval-50.md.','','~~~text'];
   async function tool(name:string,input:any={}) {const result=await f.tool(name,input);lines.push(name+' '+JSON.stringify(input),JSON.stringify(result));return result;}
-  async function command(name:string,args:string) {const result=await f.command(name,args);lines.push('/'+name+' '+args,result);return result;}
+  async function command(name:string,args:string) {const result=await f.command(name,args);lines.push(('/'+name+' '+args).trimEnd(),result);return result;}
   const r=(await tool('jobs_list'))[0];await tool('jobs_get',{record_id:r.id});await tool('jobs_stats');
   const mail=(await tool('email_list'))[0];await tool('email_get',{message_ref:mail.message_ref});
   const before={record_id:r.id,to:f.config.allowlist[0],subject:'Reply',body:'Thanks for the update. Best, William'};

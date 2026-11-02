@@ -1,0 +1,4 @@
+Actual pinned gateway inventory: eleven project tools
+Injected forbidden exec into observed inventory: rejected
+No runtime/filesystem/web tools admitted
+PASS

@@ -3,17 +3,23 @@ TAP version 13
 # Subtest: registered job handlers use actual poll projection and filter/history statistics
 ok 1 - registered job handlers use actual poll projection and filter/history statistics
   ---
-  duration_ms: 115.4153
+  duration_ms: 299.6915
   type: 'test'
   ...
-1..1
-# tests 1
+# Subtest: funnel counts each reached stage once and measures response and elapsed stage time
+ok 2 - funnel counts each reached stage once and measures response and elapsed stage time
+  ---
+  duration_ms: 256.5884
+  type: 'test'
+  ...
+1..2
+# tests 2
 # suites 0
-# pass 1
+# pass 2
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 996.368
+# duration_ms 2091.2003
 
 PASS

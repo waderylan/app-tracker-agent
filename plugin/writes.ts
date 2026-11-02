@@ -23,4 +23,3 @@ export function approvedWrites(options:{account:string;calendarId:string;executa
   }
  };
 }
-

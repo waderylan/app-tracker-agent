@@ -3,13 +3,13 @@ TAP version 13
 # Subtest: shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
 ok 1 - shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
   ---
-  duration_ms: 203.4047
+  duration_ms: 246.0223
   type: 'test'
   ...
 # Subtest: 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
 ok 2 - 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
   ---
-  duration_ms: 106.6947
+  duration_ms: 140.3921
   type: 'test'
   ...
 1..2
@@ -20,6 +20,6 @@ ok 2 - 429/432/433 and malformed responses do not retry or cache; reserved budge
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1188.7334
+# duration_ms 1667.9892
 
 PASS

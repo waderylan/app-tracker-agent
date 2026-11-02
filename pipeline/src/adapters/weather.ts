@@ -50,4 +50,3 @@ export function createWeatherClient(options:{stateDir:string;clock?:{now():Date}
   const data=await pending;return {...data,forecast:data.forecast.slice(0,days)};
  }};
 }
-

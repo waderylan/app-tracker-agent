@@ -94,7 +94,7 @@
 
 - Goal/spec: implement SCOPE.md P3-9; PRODUCT_SPEC.md 8.7, 11.3.
 - Branch: phase/3 from main at 17684eb; dedicated phase-3 worktree.
-- Allowed paths: plugin/, tests/phase3/, tests/plugin/, security/AUDIT.md, evidence/checks/, evidence/isolation/selfcheck-negative.txt, evidence/demo/local-tool-transcript.md, README.md, pipeline/README.md, deploy/local/phase1.ts; WORK.md and P3-9 status in SCOPE.md.
+- Allowed paths: plugin/, tests/phase3/, tests/plugin/, security/AUDIT.md, evidence/checks/, evidence/routing/ratelimit-sim.jsonl (regenerated regression evidence), evidence/isolation/selfcheck-negative.txt, evidence/demo/local-tool-transcript.md, README.md, pipeline/README.md, deploy/local/phase1.ts, deploy/Dockerfile.dockerignore, skills/.gitkeep (obsolete marker breaks skill bootstrap); WORK.md and P3-9 status in SCOPE.md.
 - Dependencies: P3-1 through P3-8.
 - Acceptance: `node plugin/phase3.ts security`; output at the SCOPE evidence paths. P3-9 also runs `node plugin/phase3.ts verify`, `node plugin/phase3.ts runtime`, `node plugin/phase3.ts gate`, and `node simulator/integration.ts verify`.
 - Deliverable: registered working handlers, production adapters and local fixtures, using Phase 2 contracts.
@@ -972,3 +972,25 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Personalization: the actual poll writes a changed sign-off into USER.md Learned; the demonstration draft author then applies that guidance. This verifies data flow, not language-model adherence.
 - Fallback: SOUL.md and detailed tool descriptions carry privacy/approval/preference rules when skills_read is denied, as Phase 0 found. Workspace content remains fictional.
 - Pinned OpenClaw loading and agent tool-loop checks follow in P3-9.
+
+### P3-9 review
+
+- Status: local implementation and security controls complete; full acceptance blocked by inherited IT-1. This is a Security rubric dependency, not an unimplemented Phase 3 tool.
+- Acceptance: node plugin/phase3.ts verify; node plugin/phase3.ts runtime; node plugin/phase3.ts container; node simulator/integration.ts verify; node plugin/phase3.ts gate. Local checks pass; the final gate retains PHASE3_GATE=BLOCKED for IT-1.
+- Required files exist and were inspected: evidence/checks/approval-gate.txt, evidence/checks/security.txt, evidence/isolation/selfcheck-negative.txt, evidence/demo/local-tool-transcript.md. Supporting runtime, container, gate-negative and review evidence is under evidence/checks/phase3-*.
+- Pinned-runtime evidence: actual plugin entry loads eleven tools and five commands. Scripted agent successfully reads real poll records and the planted email, then receives refusals for the attack draft and forwarding preference. The credential canary has zero hits. Synthetic SDK command contexts prove approver separation, one effect and repeat consumption. This is not a live model or Telegram delivery claim.
+- Approval recovery: concurrent calls in one process and five independent processes produce one effect; a process killed after its intent cannot repeat an effect after lease recovery. A running poll excludes approval, and approvals exclude concurrent pipeline supersession. Exactly-24-hour expiry and expiry during source re-fetch both refuse. Failed/uncertain writes remain consumed; replacements require external-state inspection.
+- Integration assumptions: at identical replay timestamps the explicit gateway proposal wins the pipeline/gateway tie. Full draft hash and source re-fetch remain required for tokenless replies too. No shared schema, transition, classifier prompt or benchmark corpus was changed.
+- Build/rig failures resolved: named-volume fixture ownership; punctuation normalization in SDK tool-call IDs; skills excluded by Docker ignore; obsolete skills/.gitkeep included as if it were a skill. The corrected image loads the actual SDK entry and packages five skills as a non-root user.
+- Gate negative control: removing required isolation evidence replaces local PASS with FAIL. Restoring the inspected artifact restores local PASS. No inherited test was weakened or relabeled as passing.
+- Inherited failures preserved: three non-job digests reached NIM, temporal extraction failed, and IT-1 created a false Offer/deadline. The report and its underlying evidence are unchanged. No Jev enablement, model tuning, paid evaluation or corpus edits occurred.
+- Attended preparation: node plugin/phase3.ts attended uses recording sinks only and saves evidence/checks/phase3-attended-dry-run.txt. Future live owner/reader Telegram checks, one real approved test-recipient send and a real approved calendar creation remain unperformed. Deployment authorization and gog/account runtime prerequisites are required first; no deployment change is part of this run.
+- Boundaries: no real account writes, cloud changes, broad credential reads, Git push/merge or PROCESS_LOG.md edits. Main and other worktrees are preserved. Proposed Backlog items: none.
+
+## Phase 3 final review
+
+- Branch/worktree: phase/3 in ../hw3-wt/phase-3; required base 17684eb is an ancestor.
+- P3-1 through P3-8: done with inspected local evidence. P3-9: all local implementation/checks complete; full Security acceptance blocked by inherited IT-1, which requires the owner-deferred Phase 2 classifier fix.
+- Item commits: P3-1 cffe414; P3-2 472b777; P3-3 e394934; P3-4 5888c96; P3-5 6a7fa68; P3-6 635dc26; P3-7 8a7b87f; P3-8 9ef7d99. P3-9 and final integration are in the completion commit containing this packet.
+- Evidence is local verification, not present deployment health or live model-quality evidence. The running instance still has the Phase 1 implementation documented in docs/DEPLOYMENT.md.
+- Final diff check covers the complete change from 17684eb, including staged/new files. Removed extra EOF blank lines and fixed the transcript generator to omit trailing command whitespace; the demo rerun and full-base whitespace/credential inspection pass. These formatting corrections stay within the previously allowed Phase 3 implementation paths.

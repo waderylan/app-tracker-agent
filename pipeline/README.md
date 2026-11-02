@@ -1,5 +1,9 @@
 # Phase 2 pipeline
 
+Phase 3 shared adapters: createWeatherClient in src/adapters/weather.ts exposes forecast(days); createSearchClient in src/adapters/research.ts exposes search(query) and searchMany(queries, recordId). Pass the same runtime config, project clock, caller (poll/plugin) and private API key. Use fixture HTTP transports for tests. Search clients coordinate the shared local daily budget, read both search streams and cache normalized queries for 24 hours. Query vocabulary is fail-closed; private or unsupported queries are refused before transport and logged as [blocked]. Results are untrusted web data. No fetch/extract or send path is provided.
+
+Gateway approvals share the existing poll lock as well as the gateway action lock, preventing poll supersession while approval checks or writes run. Busy commands refuse and may be retried. Consumed approval intents must never be retried as effects. Draft hashing and source binding are exported by plugin/actions.ts for later scheduled-draft integration.
+
 Phase 2 runs locally. It does not register cron jobs or change the deployed Phase 1 instance.
 
 `router/clients.ts` exports native Ollama and NIM clients. Supply NIM credentials in memory from the environment. NIM retries its configured backup only on HTTP 404. Responses must identify the responding model and pass the requested schema. Transport errors expose status categories, never provider bodies.

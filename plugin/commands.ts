@@ -1,5 +1,5 @@
 import { entry,locked,allowRecipient,draftHash } from './actions.ts';
-import { readState,sourceMail } from './state.ts';
+import { readState,sourceMail,unexpired } from './state.ts';
 import { redactMail,restore } from '../pipeline/src/core/redaction.ts';
 import { localDate } from '../pipeline/src/core/clock.ts';
 import { approveCalendar } from './calendar.ts';
@@ -42,6 +42,7 @@ export async function command(options:any,name:string,context:any) {
   if(/[\r\n]/.test(subject))throw new Error('Invalid subject');
   const reserved=s.actions.filter(e=>e.type==='draft_approved'&&localDate(e.ts)===localDate(time.now())).length;
   if(reserved>=Math.min(10,config.thresholds.dailySends))throw new Error('Daily send cap');
+  if(!unexpired(a,time.now()))throw new Error('Approval expired during source read');
   // The durable intent consumes this ID even if the API result is lost.
   await store.append('actions-gw',entry(time,'draft_approved',{action_id:actionId}));
   let gmailMessageId:string;
@@ -51,4 +52,3 @@ export async function command(options:any,name:string,context:any) {
   return `Sent ${actionId}.`;
  });
 }
-

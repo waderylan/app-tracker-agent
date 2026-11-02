@@ -29,8 +29,9 @@ test('pipeline proposals share approval path; matching invitations, rejection, c
   assert.match(await f.command('pending'),new RegExp(a.action_id));
   f.writes.create=async()=>{throw new Error('credential must not escape');};
   assert.match(await f.command('approve',a.action_id),/uncertain/);assert.match(await f.command('approve',a.action_id),/Already/);
-  const record=(await f.tool('jobs_list'))[0];f.time.value=new Date(f.time.now().getTime()+1000);
+  const record=(await f.tool('jobs_list'))[0];
   const b=await f.tool('calendar_propose',{...times,record_id:record.id,title:'Fable interview'});
+  assert.match(await f.command('pending'),new RegExp(b.action_id));
   assert.match(await f.command('reject',b.action_id),/Rejected/);
   await f.options.calendar.create({id:'existing',title:'Fable interview',description:'',...times} as any);
   assert.equal((await f.call('calendar_propose',{...times,record_id:record.id,title:'Fable interview'})).isError,true);
@@ -46,4 +47,3 @@ test('production calendar adapter uses pinned creation command without attendees
  const calls:any[]=[];const writer=approvedWrites({account:'synthetic@example.com',calendarId:'primary',run:async(args)=>{calls.push(args);return {event:{id:'recorded'}};}});
  assert.equal(await writer.create({title:'Fable',...times,description:'Record'}),'recorded');assert.equal(calls[0].at(-1),'none');assert.equal(calls[0].includes('--attendees'),false);
 });
-

@@ -1,0 +1,5 @@
+Inspected gate exit code: 2
+Local checks: PASS
+Full acceptance: BLOCKED by inherited IT-1
+No full-phase success exit reported
+PASS
