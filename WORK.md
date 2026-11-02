@@ -474,3 +474,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Reflection requested by rwade: the completion commit records the direction to pause repeated attempts, consolidate facts and hypotheses, review assignment setup hints, and authorize a fresh deployment. PROCESS_LOG.md remains the owner's template.
 - Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b; no merge or cherry-pick is performed.
 - Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source.
+
+### P5-2 Authoring contract and validator
+
+- Status: done.
+- Acceptance: node tests/check.ts sim-validate-tool; evidence/checks/sim-validate-tool.txt ends PASS.
+- Changed: documented JSON artifact fields and literal date bindings; authoring guide and prohibited-brand list; validator for missing/stale facts, required content, dates, domains, sensitive patterns and near-duplicates.
+- Evidence proves: invalid artifacts fail, copied prose is detected, and delivery date shifting updates the authored application date.
+- Assumptions: five-word shingle similarity threshold 0.94; 80-2500 body characters. No runtime text generation or new dependencies.
+- Owner work: 50-email semantic review remains P5-3.
+- Proposed Backlog items: none.
