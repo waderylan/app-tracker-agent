@@ -891,16 +891,16 @@ Research results (docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/con
 - The Control UI has chat, sessions, and logs. Authentication is a gateway token or password.
 - After authentication, a new browser stops at "disconnected (1008): pairing required". Someone with host-side access approves it with `openclaw devices list` and `openclaw devices approve <requestId>`, or an `operator.pairing` browser approves it from the Devices page. Each browser profile, including a private window, is a new device. An approved device is not asked again unless revoked.
 - Auto-approval exists for direct loopback only. Trusted-proxy auto-approval needs an identity-authenticating proxy and cannot be combined with a shared token. Cloud Run's front end is not such a proxy.
-- A shared token or password is trusted operator access, effectively admin (P). No read-only shared secret is documented. Device-token rotation with `--scope operator.read` and named roles exist but need host-side CLI access or identity auth.
+- A password authenticates the connection. An unpaired remote CLI receives no operator scopes and cannot read cron jobs; a browser and signed CLI require host approval before receiving their requested operator scopes (F57, V). No read-only shared secret is documented. Device-token rotation with `--scope operator.read` and named roles exist but need host-side CLI access or identity auth.
 - The admin-scoped Control UI terminal is on by default and opens a host PTY in the agent workspace. It is turned off (A34).
 - Behind Cloud Run: set `gateway.auth.mode` explicitly; set `gateway.publicOrigin` and `gateway.controlUi.allowedOrigins` to the instance origin; leave `gateway.tls.enabled` false because Cloud Run terminates TLS. The application gate connects to the gateway over IPv4 loopback, and `gateway.trustedProxies` contains only `127.0.0.1`. The gate removes incoming proxy and Tailscale identity claims and builds forwarded attribution from its socket peer and configured public origin. Cloud Run front-end addresses are not trusted by the gateway; per-client rate limits share the front-end peer address.
 - The instance URL is `https://INSTANCE_NAME-PROJECT_NUMBER.REGION.run.app`. Public access uses `--public` or `invokerIamDisabled` (V in the blog and the REST example). Restricting an Instance to IAM invokers is U. The gateway password is then the only gate. The deployed public origin serves unauthenticated `/startupz` and `/readyz`; `/healthz` returns a Google Frontend 404. Internal liveness uses the gateway's loopback `/healthz` (V).
-- WebSockets are supported on Cloud Run with request timeouts up to 60 minutes (V for services; Instances U).
+- Control UI WebSockets, password authentication, host-approved browser pairing and a signed external CLI are verified on the Instance (F57, V). A 60-minute request timeout is documented for services; that duration remains U for Instances.
 
 Decisions:
 
 - Grading does not depend on a live gateway. The submission ZIP carries an evidence bundle (A34).
-- Graders receive the gateway URL and password through Brightspace. The owner approves pairing requests during grading. How the owner runs `openclaw devices approve` against the cloud instance from the laptop is U and is tested in phase 0.
+- Graders receive the gateway URL and password through Brightspace. The owner approves pairing requests during grading. Host access through `gcloud beta run instances ssh` and loopback supervisor RPC are verified; the Windows path workaround and host approval procedure are recorded in `evidence/checks/cloud-diagnosis.md`. Snapshot recovery clears device pairing; the owner approves devices again.
 - Telegram: real grader IDs are added to `allowFrom` at submission; the approver list does not change.
 - Credentials are tested from outside the network before submission and rotated after grading.
 
@@ -1176,7 +1176,7 @@ Priority order.
 2. Whether SKILL.md loads with `read` denied, and whether workspace bootstrap files reach the prompt without `read` (sections 8.2, 9.1).
 3. Whether `registerCommand` handlers receive the sender's Telegram ID, and whether commands work on Telegram (section 8.4).
 4. How a local-folder plugin is installed into the official image (A35, section 10.2).
-5. Grader access mechanics: how the owner runs `openclaw devices approve` against the cloud instance from the laptop, `gateway.trustedProxies` values for Cloud Run, the terminal config key path, IAM restriction for Instances, WebSockets on Instances (section 8.9).
+5. IAM invoker restriction and maximum WebSocket connection duration on Instances (section 8.9).
 6. Cloud Logging capture of container stdout for Instances (section 5.8), and the exact path of OpenClaw's SQLite state and the snapshot mechanism (section 4.6).
 7. The ClawHub upload gate (GitHub account age) and rate limits (section 10.7).
 8. Whether OpenClaw's Ollama provider can use the SOCKS5 proxy directly, and Ollama in the primary fallbacks list (sections 5.2, 4.7).
@@ -1191,7 +1191,7 @@ Priority order.
 17. Tavily: its FAQ claims zero data retention while its privacy policy describes query retention and sharing with third-party index providers. Ask Tavily support, or accept that queries carry technology terms only. Also open: the Acceptable Use Policy text and the free key's rate limit (section 10.5).
 18. Jev: request and response shape, probability output, pricing, rate limits, and whether the Vercel AI Gateway can bill a card after credits run out (F70, F71). Probed in phase 0 with the owner's gateway key; the owner turns auto top-up off and sets a spend limit.
 19. Whether the Jev gate passes (T2 bars) and whether its probabilities are calibrated (A53). The answer decides the primary classifier and the escalation rule, and is recorded in this spec.
-20. SIGTERM grace, secret delivery, and bucket append visibility on Instances (F67-F69).
+20. Configurable SIGTERM grace on Instances (F68).
 
 ## Appendix A: Platform fact register
 
@@ -1253,7 +1253,7 @@ Priority order.
 | F54 | Instances: `--public` and `invokerIamDisabled` documented; IAM-invoker restriction for Instances | blog, create-and-manage-instances | P (restriction U) |
 | F55 | Container stdout goes to Cloud Logging for Instances | Phase 1 boot lifecycle and gateway startup events; `evidence/checks/cloud-diagnosis.md` | V |
 | F56 | Open-Meteo free tier: non-commercial, 600/min, 5,000/hour, 10,000/day per IP and application, CC BY 4.0; server-side use not addressed | open-meteo.com/en/terms | V (server use P) |
-| F57 | Control UI WebSocket works on Cloud Run Instances; `gateway.trustedProxies` values for Cloud Run | not confirmed | U |
+| F57 | Control UI WebSocket, password authentication, host approval and signed external CLI work on the Instance; only the application loopback proxy is trusted | `evidence/checks/gateway-transport-cloud.json`, `gateway-auth-cloud.json`, `gateway-browser-cloud.json`; section 8.9 | V (connection and pairing); U (maximum connection duration) |
 | F58 | Official image runs as uid 1000 (`node`); the blog example mounts the bucket at `/home/node/.openclaw` | docs.openclaw.ai/plugins troubleshooting, Cloud Run blog | V |
 | F59 | Cloud Run bucket mount: no file locking, not fully POSIX, last write wins, about 64 MiB memory per file open for streaming writes | docs.cloud.google.com/run/docs/configuring/instances/cloud-storage-volume-mounts | V |
 | F60 | Tavily search: `POST https://api.tavily.com/search`, Bearer auth, fields `query`, `search_depth` (`basic`, `advanced`, `fast`, `ultra-fast`), `max_results` (0-20), `include_usage`; response `results[]`, `response_time`, `usage`, `request_id` | docs.tavily.com/documentation/api-reference/endpoint/search | V |

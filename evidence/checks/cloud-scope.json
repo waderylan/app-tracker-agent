@@ -3,6 +3,351 @@
   "source": "Cloud Audit Logs, project-scoped Admin Activity",
   "entries": [
     {
+      "ts": "2026-11-02T09:11:41.785761337Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T09:10:16.578848275Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T09:06:30.047020Z",
+      "method": "google.cloud.run.v1.Instances.StopInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T09:05:19.321978070Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T09:05:19.095913Z",
+      "method": "google.cloud.run.v1.Instances.ReplaceInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T09:02:33.708035235Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T09:00:40.502890384Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:54:05.365051362Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:54:04.770280Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:54:02.010703Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:52:48.120314Z",
+      "method": "google.cloud.run.v1.Instances.StopInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:43:41.929019051Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:43:41.310208Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:43:38.637259Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:40:24.537642Z",
+      "method": "google.cloud.run.v1.Instances.StopInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:33:02.334300488Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:33:01.461861Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:32:58.359547Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:25:41.343994550Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:25:40.940102Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:25:37.552645Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:09:20.879761685Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:09:20.687186Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:09:17.847847Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:02:20.801350741Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T08:02:20.145798Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T08:02:17.379077Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:52:59.747771663Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:52:58.817219Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:52:55.692260Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:43:51.674669074Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:43:51.121094Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:43:48.508528Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:32:20.425014228Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:32:19.203972Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:32:15.961580Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:27:04.154055160Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:27:02.905678Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:27:00.247282Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:13:10.978141243Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:13:10.869622Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:12:42.942017Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:12:19.656155Z",
+      "method": "google.cloud.run.v1.Instances.StartInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:11:48.063977206Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:11:46.885397Z",
+      "method": "google.cloud.run.v1.Instances.ReplaceInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:11:07.573145226Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:11:06.587215Z",
+      "method": "google.cloud.run.v2.Instances.UpdateInstance",
+      "resource": "projects/csci-599-hw3/locations/us-west1/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:06:09.054895679Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:06:08.124172Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:05:57.630936Z",
+      "method": "google.cloud.run.v1.Instances.DeleteInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T07:02:53.393605320Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T07:02:53.119048Z",
+      "method": "google.cloud.run.v2.Instances.UpdateInstance",
+      "resource": "projects/csci-599-hw3/locations/us-west1/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:59:12.875182Z",
+      "method": "google.cloud.run.v1.Instances.StartInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:58:42.810656454Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:58:42.154153Z",
+      "method": "google.cloud.run.v1.Instances.ReplaceInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:58:29.847544156Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:58:28.428723Z",
+      "method": "google.cloud.run.v1.Instances.ReplaceInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:55:34.383975988Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:55:33.402803433Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:55:04.345257Z",
+      "method": "google.longrunning.Operations.GetOperation",
+      "resource": "projects/533271794884/operations/acat.p2-533271794884-11b37887-bdef-4d83-b35b-468994fc93ad"
+    },
+    {
+      "ts": "2026-11-02T06:55:02.742670826Z",
+      "method": "google.api.serviceusage.v1.ServiceUsage.EnableService",
+      "resource": "projects/csci-599-hw3/services/oslogin.googleapis.com"
+    },
+    {
+      "ts": "2026-11-02T06:55:01.452819Z",
+      "method": "google.longrunning.Operations.GetOperation",
+      "resource": "projects/533271794884/operations/acat.p2-533271794884-11b37887-bdef-4d83-b35b-468994fc93ad"
+    },
+    {
+      "ts": "2026-11-02T06:55:00.820733Z",
+      "method": "google.api.serviceusage.v1.ServiceUsage.EnableService",
+      "resource": "projects/csci-599-hw3/services/oslogin.googleapis.com"
+    },
+    {
+      "ts": "2026-11-02T06:52:46.646566328Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:52:46.277135Z",
+      "method": "google.cloud.run.v1.Instances.ReplaceInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:52:26.918291Z",
+      "method": "google.cloud.run.v1.Instances.StopInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:49:51.798311Z",
+      "method": "google.cloud.run.v1.Instances.StopInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
+      "ts": "2026-11-02T06:46:00.120507398Z",
+      "method": "iam.serviceAccounts.actAs",
+      "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
+    },
+    {
+      "ts": "2026-11-02T06:45:59.984088Z",
+      "method": "google.cloud.run.v1.Instances.CreateInstance",
+      "resource": "namespaces/csci-599-hw3/instances/job-assistant"
+    },
+    {
       "ts": "2026-11-02T06:40:59.934168877Z",
       "method": "iam.serviceAccounts.actAs",
       "resource": "projects/-/serviceAccounts/agent-runtime@csci-599-hw3.iam.gserviceaccount.com"
@@ -156,31 +501,6 @@
       "ts": "2026-11-02T06:28:20.402800656Z",
       "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
       "resource": "projects/533271794884/secrets/a3-tavily-api-key"
-    },
-    {
-      "ts": "2026-11-02T06:28:15.813472696Z",
-      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
-      "resource": "projects/533271794884/secrets/a3-tavily-api-key/versions/1"
-    },
-    {
-      "ts": "2026-11-02T06:28:11.511970459Z",
-      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
-      "resource": "projects/533271794884/secrets/a3-tavily-api-key"
-    },
-    {
-      "ts": "2026-11-02T06:28:07.610227384Z",
-      "method": "google.cloud.secretmanager.v1.SecretManagerService.SetIamPolicy",
-      "resource": "projects/533271794884/secrets/a3-nvidia-api-key"
-    },
-    {
-      "ts": "2026-11-02T06:28:02.804387841Z",
-      "method": "google.cloud.secretmanager.v1.SecretManagerService.AddSecretVersion",
-      "resource": "projects/533271794884/secrets/a3-nvidia-api-key/versions/1"
-    },
-    {
-      "ts": "2026-11-02T06:27:58.490976184Z",
-      "method": "google.cloud.secretmanager.v1.SecretManagerService.CreateSecret",
-      "resource": "projects/533271794884/secrets/a3-nvidia-api-key"
     }
   ],
   "default_project": "unset",

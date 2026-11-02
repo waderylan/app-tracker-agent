@@ -1,7 +1,7 @@
 {
+  "ts": "2026-11-02T09:06:41.703Z",
+  "boot_id": "4d64edbd-65d9-4d6c-985f-36fc39541360",
   "event": "state_restored",
-  "ts": "2026-11-02T08:44:01.220Z",
   "v": 1,
-  "restored": true,
-  "boot_id": "81a86a36-0558-42f0-b89f-db6c59887e20"
+  "restored": true
 }

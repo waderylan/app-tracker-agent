@@ -1,0 +1,32 @@
+{
+  "probe": "external_gateway_auth",
+  "outcome": "ok",
+  "origin": "https://job-assistant-533271794884.us-west1.run.app",
+  "auth": {
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.pairing"
+    ]
+  },
+  "jobs": [
+    {
+      "name": "snapshot",
+      "enabled": true
+    },
+    {
+      "name": "logexport",
+      "enabled": true
+    },
+    {
+      "name": "heartbeat-main",
+      "enabled": false
+    }
+  ],
+  "main_session": {
+    "key": "agent:main:main",
+    "sessionId": "d8657ccb-1191-458e-9500-f627bdd40462"
+  }
+}

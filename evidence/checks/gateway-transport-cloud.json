@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T09:13:59.794Z",
+  "probe": "gateway_transport",
+  "outcome": "ok",
+  "origin": "https://job-assistant-533271794884.us-west1.run.app",
+  "health": {
+    "/startupz": 200,
+    "/readyz": 200
+  },
+  "websocket_upgrade": true,
+  "authentication_verified": false,
+  "pairing_verified": false,
+  "limitation": "Upgrade and health only; owner must authenticate and approve a fresh browser pairing"
+}

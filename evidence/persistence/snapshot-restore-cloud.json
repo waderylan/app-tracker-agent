@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T09:13:59.981193+00:00",
+  "probe": "cloud_snapshot_restore",
+  "environment": "cloud-run-instance",
+  "source_boot_id": "b442e481-6267-4a74-a58a-e6df44bd460d",
+  "restored_boot_id": "4d64edbd-65d9-4d6c-985f-36fc39541360",
+  "method": "Cloud Run stop, verified snapshot, fresh Instance and local state disk, native external session readback",
+  "snapshot_checksums_verified": true,
+  "restore_event": true,
+  "startup_checks_passed": true,
+  "main_session_id_before": "d8657ccb-1191-458e-9500-f627bdd40462",
+  "main_session_id_after": "d8657ccb-1191-458e-9500-f627bdd40462",
+  "passed": true
+}

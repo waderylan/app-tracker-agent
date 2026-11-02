@@ -5,5 +5,5 @@ Uniform bucket-level access: enabled
 Public access prevention: enforced
 Runtime service account: objectAdmin on this bucket
 Source: live gcloud bucket metadata and IAM policy
-Instance mount and append visibility: pending deployment
+Instance mount and append visibility: verified; see bucket-append-cloud.json
 PASS

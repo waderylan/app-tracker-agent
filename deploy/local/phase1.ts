@@ -162,7 +162,7 @@ async function system() {
 }
 async function gate() {
   const local = ['evidence/checks/core.txt', 'evidence/checks/contracts.txt', 'evidence/checks/config.txt', 'evidence/checks/plugin-load.txt', 'evidence/checks/openai-tool-inventory-local.json', 'evidence/checks/gateway-auth-local.txt', 'evidence/checks/boot-local.txt', 'evidence/isolation/startup-report-local.json', 'evidence/persistence/snapshot-restore-local.txt', 'evidence/checks/telegram-sink.txt', 'evidence/checks/cloud.txt'];
-  const cloud = ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt', 'evidence/checks/gateway-transport-cloud.json', 'evidence/checks/gateway-auth-cloud.json', 'evidence/checks/gateway-browser-cloud.json', 'evidence/persistence/sigterm-cloud.json', 'evidence/persistence/snapshot-restore-cloud.json'];
+  const cloud = ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt', 'evidence/checks/cloud-deployment.json', 'evidence/checks/gateway-transport-cloud.json', 'evidence/checks/gateway-auth-cloud.json', 'evidence/checks/gateway-browser-cloud.json', 'evidence/checks/gateway-wrong-password-cloud.json', 'evidence/persistence/sigterm-cloud.json', 'evidence/persistence/snapshot-restore-cloud.json'];
   const lines = [];
   let localPass = true, attended = false;
   for (const path of [...local, ...cloud]) {

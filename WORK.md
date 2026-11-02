@@ -100,7 +100,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 4.7, 4.8, 8.9; F55, F57, F67, F68, F69.
-- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, deploy/local/auth-login.ts, deploy/auth.ts, deploy/gateway.ts, deploy/config.ts, docs/PRODUCT_SPEC.md (4.8, Appendix A platform facts and their corresponding inline tags), deploy/boot.ts, tests/boot/, tests/cloud/, evidence/isolation/, evidence/persistence/, evidence/routing/, deploy/local/phase1.ts (gate and native supervisor authentication acceptance), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, deploy/local/auth-login.ts, deploy/local/gateway-host.py (verified Windows host-access helper for F57), deploy/auth.ts, deploy/gateway.ts, deploy/config.ts, docs/PRODUCT_SPEC.md (deployment, gateway access and corresponding platform facts), deploy/boot.ts, tests/boot/, tests/cloud/, evidence/isolation/, evidence/persistence/, evidence/routing/, deploy/local/phase1.ts (gate and native supervisor authentication acceptance), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for cloud; node deploy/local/phase1.ts gate; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
@@ -339,63 +339,28 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 ### P1-8 Cloud deployment and probes
 
-- Branch: phase/1
-- Status: in progress
-- Acceptance output: evidence/checks/cloud.txt PASS; cloud gate files absent (attended).
-- Summary: Prepared a print-only argv deployment planner for the existing project, region, runtime identity, image registry and bucket. Explicitly invoked probes cover cross-process append visibility, Gemma inference identity, gateway health/WebSocket transport, and shutdown receipts with checksums. Planner and probes were dry-run with local fixtures.
-- Assumptions and deviations: The owner authorizes cloud deployment. Runtime secrets, resource-scoped IAM, OpenAI browser OAuth, laptop Tailscale login, tagged node key, ACL and Serve are configured. Initial cloud startup fails. A fresh Instance now resolves the tested repaired image; startup-stage diagnostics are available. Google adapter packaging remains P2-6.
-- New platform facts: see saved acceptance output.
-- Remaining checks: healthy deployed startup, actual cloud OAuth inference, cloud isolation, Gemma over Tailscale, gateway access and cloud stop/start persistence. Local passes do not substitute for these.
+- Branch: phase/1.
+- Status: done.
+- Acceptance: evidence/checks/phase1-gate.txt reports LOCAL_GATE=PASS and PHASE_GATE=PASS.
+- Summary: The HW3 Instance runs the pinned image with two CPUs, 2 GiB, OnFailure restarts, a managed startup probe and application liveness watchdog. Cloud OAuth, the exact eleven-tool policy, UID/capability isolation, actual Gemma inference over Tailscale, bucket append visibility, browser pairing, signed external CLI access, wrong-password rejection, graceful flush and restored session identity all have saved evidence.
+- Assumptions and deviations: The owner authorizes the Phase 1 cloud setup and continued diagnosis. A one-CPU cloud trial encounters an internal worker timeout and slow admission; two CPUs provide startup margin. This does not establish a strict CPU minimum. A requested 60-second grace value is absent from API readback; observed flush completion is verified separately.
+- Platform facts: F55, F57, F67 and F69 have deployment evidence. F68 verifies an observed flush, with configurable grace still unverified. F74 records the rejected managed liveness field and the application watchdog.
+- Procedure: evidence/checks/cloud-diagnosis.md records the working configuration, checks and host-side pairing procedure. python deploy/local/gateway-host.py opens the named HW3 host with Windows path quoting; it is verified against the deployed image.
+- Remaining Phase 1 checks: none. Tool and command implementations remain explicit Phase 1 stubs; Google adapter packaging is P2-6.
 - Proposed Backlog items: none.
 
 ## Phase 1 review
 
-- Branch: phase/1. This work does not modify main; no merge or push.
-- Done: P1-1, P1-2, P1-3, P1-4, P1-5, P1-6, P1-7.
-- Recovery: fresh-state restore and graceful termination pass against the production image.
-- In progress: P1-8, authorized cloud deployment and verification.
-- Gate: evidence/checks/phase1-gate.txt reports LOCAL_GATE=PASS and PHASE_GATE=ATTENDED. Cloud isolation and first Gemma inference evidence remain absent; bucket configuration is saved.
-- Component checks: node tests/check.ts core; contracts; config; plugin; boot; forwarder; isolation; persistence; telegram; cloud. Each suite has saved PASS output. Cloud behavior requires separate deployed checks.
-- Image build: docker build -f deploy/Dockerfile -t a3-phase1:local . (passed). Dockerfile.dockerignore excludes .env files, simulator, fixtures, tests and repository history.
-- Product plugin load: node deploy/local/phase1.ts plugin (passed with recording stub).
-- Full local lifecycle: node deploy/local/phase1.ts system (PASS; fresh state volume, actual SQLite session history, workspace preference and SIGTERM flush).
-- Evidence gate: node deploy/local/phase1.ts gate (exit 2; cloud checks pending).
-- Cloud plan dry-run: node deploy/cloud.ts plan --project csci-599-hw3 --region us-west1 --bucket csci-599-hw3-agent-state --image us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant:phase1 --instance job-assistant. Prints argv only; no execution mode.
-- Probe dry-run: node deploy/cloud-probes.ts plan. Actual probes require run --execute and an explicit named probe. Health/WebSocket transport does not establish browser authentication or pairing.
-- Owner session H2: Tailscale login, ephemeral tagged key, ACL and Serve; Secret Manager credentials and runtime configuration; initial OpenAI OAuth seed; deployed mount, liveness, stdout logging and gateway pairing. Google adapter/CLI packaging is P2-6 and remains necessary before hosted mail access.
-- Remaining: P1-8 deployed acceptance checks; sign-ins are complete.
-- Current correction command: /jobstatus (L47).
-- Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source. PROCESS_LOG.md remains the owner's template.
-
-- Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b and does not include that separate documentation commit. No merge or cherry-pick was performed.
-
-- Owner authorization: Phase 1 gcloud setup/deployment and continued debugging are authorized. Open the Tailscale and OpenAI sign-in links after independent preparation.
-
-### P1-8 Live deployment progress
-
-- Owner authorizes Phase 1 gcloud setup and deployment. Every write names project csci-599-hw3; default project remains unset. Project-scoped audit records are in evidence/checks/cloud-scope.json.
-- Tested image uploaded to the HW3 Artifact Registry. Runtime secrets and resource-scoped accessor bindings are created. The Tailscale admin API credential remains laptop-only; the cloud receives a separate tagged ephemeral auth key.
-- OpenAI uses the owner's USC identity. Tailscale uses the owner's Gmail identity. Identifiers and current network status live only in the ignored accounts registry.
-- Tailnet begins with one verified laptop. The project policy allows only the cloud tag to its Ollama TCP port; policy validation includes denied owner-identity and SSH checks. Serve forwards tailnet traffic to loopback Ollama.
-- Instance API rejects livenessProbe. A36 uses a process watchdog and F74 records the observed limitation. Startup probing remains managed by the Instance.
-- instanceManifest builds v1 Instance JSON with secret references, bucket mount, startup probe, 1 CPU and 2 GiB. It contains no credential values. A requested 60-second termination grace is absent from API readback; the manifest omits that ineffective setting and F68 remains unverified.
-- Deployment request for job-assistant is accepted; image import and deployed checks are in progress.
-- Initial cloud boots fail approximately 120 seconds into the full Doctor repair command used for credential migration. Local reproduction shows that command also repairs configuration and runs unrelated checks. Startup now uses the public provider-auth SDK to write and verify the OpenAI OAuth seed in canonical SQLite, without a JSON sidecar or configuration repair. The production-image synthetic check passes under 1 CPU/2 GiB and leaves configuration unchanged.
-- Startup lifecycle events identify each stage. Failure events include only stage, numeric exit code, termination signal and timeout status; credentials and child output are suppressed. Restart policy is temporarily Never during cloud diagnostics.
-- Consolidated cloud facts, hypotheses, assignment setup guidance, image-digest mismatch and controlled recovery are in evidence/checks/cloud-diagnosis.md. The owner authorizes removing the failed HW3 Instance and recreating it from the tested image. Existing secrets, identities, registry and bucket are preserved.
-- Fresh-instance readback resolves the repaired linux/amd64 digest. Startup emits configuration and oauth_seed stages; cloud checks remain pending.
-- Fresh boot passes OAuth seeding, Tailscale authentication and native config validation. Cloud Logging identifies the four-minute startup probe deadline terminating a still-initializing gateway. The Instance API validates a ten-minute startup window; instanceManifest uses it. Public traffic remains gated on every startup check.
-- Reflection note requested by the owner: the completion commit records how rwade redirected the work—pause repeated attempts, consolidate facts and hypotheses, reread the assignment's deployment reference, and authorize a fresh Instance. This exposed the old-image mismatch and the actual startup-probe deadline.
-- Boot 03aead9a-0c91-452f-a39b-b3c723c468a2 reaches gateway readiness, then its separate `automations list` CLI process exceeds 60 seconds. The supervisor now authenticates one loopback protocol-4 WebSocket and performs the same checks and maintenance registration through gateway RPC. The gateway readiness timeout and managed probe share STARTUP_TIMEOUT_MS.
-- Native supervisor authentication is checked against pinned OpenClaw: correct-password read-only RPC succeeds; an incorrect password receives an authentication rejection. The production image passes startup, maintenance jobs, graceful shutdown and fresh-state chat/workspace recovery with this transport. Evidence: gateway-auth-local.txt, gateway-rpc-local.json and snapshot-restore-local.txt.
-- An ephemeral tagged local Docker diagnostic reaches laptop Ollama through the real Tailscale SOCKS and Serve path. This verifies ACL, Serve and forwarder locally; it does not claim cloud inference. See evidence/checks/tailscale-local.txt.
-- Boot 64615852-dbdf-4bfe-bb10-aefc5a26e9ee exceeds the remaining 60-second `config validate` CLI timeout. The supervisor retains its static validator and relies on gateway startup for native configuration validation; it launches no separate OpenClaw inspection CLI processes.
-- Boot 770ce365-be9e-4359-a5ed-f28dfa30ad8d passes gateway readiness and background-job inspection, but cold sessions.create exceeds the 60-second RPC wait. The bounded RPC wait is 120 seconds within the ten-minute overall startup budget. Lifecycle diagnostics record CPU/memory cgroup values and the actual local-state filesystem before and after gateway startup. Owner alerts identify the failed stage and timeout class.
-- Boot 9742533d-588a-4026-bd86-dc595158f81a creates the session in approximately 98 seconds, then rejects a tool-inventory mismatch. The lifecycle log records actual tool IDs and availability statuses before the strict check. A temporary two-CPU diagnostic deployment shortens initialization; the intended deployment remains one CPU and must be retested before completion.
-- The two-CPU run reaches gateway readiness faster but stops during background-job inspection. Diagnostics now preserve known-safe internal error messages and selected job/tool/OAuth result metadata; arbitrary child-process errors remain suppressed because Tailscale command arguments contain a credential.
-- The two-CPU diagnostic identifies RPC UNAVAILABLE during initial admission. Only the initial authentication and read-only cron.list may retry an UNAVAILABLE response within the overall startup deadline, and never when retryable=false. Permission failures, policy checks and mutations are not retried. Structured RPC diagnostics preserve machine codes, not arbitrary server error text.
-- Boot 04b6245e-2a11-4dec-817b-6f00fb1a7107 passes read-only admission and session creation. Its effective inventory contains zero available tools and no job-assistant tool entries. Pinned runtime documentation supports explicitly selecting OpenClaw for the OpenAI OAuth route; local verification now exercises this real provider/model context without credentials or inference.
-- Local reproduction isolates dynamic OpenAI model discovery: both the explicit runtime alone and provider activation hints retain the empty inventory. Explicit GPT-5.6 Sol metadata with the pinned ChatGPT OAuth transport restores all eleven tools. The final plugin acceptance passes with no activation hint, real credentials or inference. Evidence: openai-tool-inventory-local.json. A fresh cloud Instance resolves the repaired image c93f8edd6f8c645cafc7a6170e91d88457c1661af3576fb74a4c26a2bb3fa24a; deployed checks are in progress.
-- Boot 663c809d-130f-4118-93e4-5e551949b407 passes the exact deployed tool inventory and real OpenAI OAuth inference. Its first maintenance registration receives SqliteWorkerAdmissionTimeoutError after host admission; the server states rollback. Pinned source confirms declaration-keyed additions converge inside one transaction. Startup now retries only this recognized rollback error with the same key, bounded by its deadline and cancellation. Generic UNAVAILABLE, permission failures and retryable=false are not retried. Focused acceptance passes.
-- Boot b442e481-6267-4a74-a58a-e6df44bd460d reaches healthy startup, then passes real Gemma inference through Tailscale and cross-process bucket append checks. An explicit Cloud Run stop completes the snapshot and log flush in 7.511 seconds; downloaded artifacts pass all checksums. The public browser rejects unsanitized proxy attribution. The gate now rebuilds forwarded headers from its socket peer and fixed origin, removes incoming identity claims, and the gateway trusts only IPv4 loopback. Google Frontend returns 404 for public /healthz; public checks use /startupz and /readyz. One-CPU restore and browser authentication remain to verify.
-- The final image passes the full local lifecycle at one CPU. Cloud boot 81a86a36-0558-42f0-b89f-db6c59887e20 restores the verified snapshot, but its one-CPU admission encounters an internal worker timeout and reaches session creation only after about eight minutes. The deployment retains two CPUs for headroom; this is a measured deployment adjustment within P1-8. Browser authentication and restored-session identity remain to verify.
+- Branch: phase/1 in its own worktree. Main is untouched; no merge or Git push.
+- Done: P1-1 through P1-8.
+- Gate: node deploy/local/phase1.ts gate prints PASS for every required file and PHASE_GATE=PASS.
+- Component checks: core, contracts, config, plugin, boot, forwarder, isolation, persistence, telegram and cloud have saved executable PASS output. Checks cover behaviors and fail-closed cases.
+- Pinned gateway integration: real model requests receive exactly eleven tools; the actual OpenAI provider context has the same inventory without credentials or inference. Native supervisor authentication accepts the correct password and rejects an incorrect password.
+- Final production image: the local one-CPU lifecycle passes startup, two maintenance jobs, graceful shutdown, real SQLite chat recovery into fresh state and workspace retention.
+- Cloud acceptance: cloud-deployment.json records the running two-CPU Instance with OnFailure policy and the resolved immutable image. Cloud reports record actual OAuth and Gemma inference. Fresh-instance recovery preserves the original session UUID; the production-policy restart also passes startup and external access.
+- Public access: gateway-transport-cloud.json, gateway-auth-cloud.json, gateway-browser-cloud.json and gateway-wrong-password-cloud.json record transport, approved operator access, a connected GPT-5.6 Sol browser session, and authentication rejection.
+- Accounts, identities and connection status are maintained in the main checkout's ignored docs/ACCOUNTS.md. Credentials are excluded from committed files and the image.
+- Cloud scope: every write names csci-599-hw3. The project-scoped audit is evidence/checks/cloud-scope.json; other projects are not queried or modified.
+- Reflection requested by rwade: the completion commit records the direction to pause repeated attempts, consolidate facts and hypotheses, review assignment setup hints, and authorize a fresh deployment. PROCESS_LOG.md remains the owner's template.
+- Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b; no merge or cherry-pick is performed.
+- Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source.

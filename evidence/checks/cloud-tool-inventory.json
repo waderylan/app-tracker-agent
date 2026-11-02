@@ -1,17 +1,9 @@
 {
-  "model": "openai/gpt-5.6-sol",
-  "event": "effective_tool_inventory",
-  "boot_id": "663c809d-130f-4118-93e4-5e551949b407",
-  "ts": "2026-11-02T08:29:00.218Z",
-  "inventory_keys": [
-    "checked",
-    "profiles",
-    "tools"
-  ],
+  "ts": "2026-11-02T09:09:27.044Z",
   "tools": [
     {
-      "status": "excluded",
-      "id": "ls"
+      "id": "ls",
+      "status": "excluded"
     },
     {
       "status": "excluded",
@@ -26,20 +18,20 @@
       "status": "excluded"
     },
     {
-      "id": "apply_patch",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "apply_patch"
     },
     {
-      "id": "exec",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "exec"
     },
     {
       "status": "excluded",
       "id": "process"
     },
     {
-      "status": "excluded",
-      "id": "code_execution"
+      "id": "code_execution",
+      "status": "excluded"
     },
     {
       "id": "secrets",
@@ -50,8 +42,8 @@
       "id": "web_search"
     },
     {
-      "id": "web_fetch",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "web_fetch"
     },
     {
       "status": "excluded",
@@ -62,8 +54,8 @@
       "id": "memory_search"
     },
     {
-      "id": "memory_get",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "memory_get"
     },
     {
       "id": "presence",
@@ -82,16 +74,16 @@
       "status": "excluded"
     },
     {
-      "id": "sessions_search",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "sessions_search"
     },
     {
       "id": "conversations_list",
       "status": "excluded"
     },
     {
-      "status": "excluded",
-      "id": "conversations_send"
+      "id": "conversations_send",
+      "status": "excluded"
     },
     {
       "id": "conversations_turn",
@@ -126,12 +118,12 @@
       "id": "session_status"
     },
     {
-      "status": "excluded",
-      "id": "suggest_task"
+      "id": "suggest_task",
+      "status": "excluded"
     },
     {
-      "id": "dismiss_task",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "dismiss_task"
     },
     {
       "id": "browser",
@@ -146,12 +138,12 @@
       "status": "excluded"
     },
     {
-      "status": "excluded",
-      "id": "dashboard"
+      "id": "dashboard",
+      "status": "excluded"
     },
     {
-      "id": "terminal",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "terminal"
     },
     {
       "status": "excluded",
@@ -190,28 +182,28 @@
       "status": "excluded"
     },
     {
-      "status": "excluded",
-      "id": "nodes"
+      "id": "nodes",
+      "status": "excluded"
     },
     {
-      "status": "excluded",
-      "id": "computer"
+      "id": "computer",
+      "status": "excluded"
     },
     {
       "id": "mobile_ui",
       "status": "excluded"
     },
     {
-      "status": "excluded",
-      "id": "decision_evaluate"
+      "id": "decision_evaluate",
+      "status": "excluded"
     },
     {
       "status": "excluded",
       "id": "agents_list"
     },
     {
-      "status": "excluded",
-      "id": "get_goal"
+      "id": "get_goal",
+      "status": "excluded"
     },
     {
       "id": "create_goal",
@@ -226,20 +218,20 @@
       "status": "excluded"
     },
     {
-      "id": "ask_user",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "ask_user"
     },
     {
       "status": "excluded",
       "id": "skill_workshop"
     },
     {
-      "id": "skills_search",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "skills_search"
     },
     {
-      "status": "excluded",
-      "id": "skills_read"
+      "id": "skills_read",
+      "status": "excluded"
     },
     {
       "id": "view_image",
@@ -250,12 +242,12 @@
       "id": "image_generate"
     },
     {
-      "id": "music_generate",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "music_generate"
     },
     {
-      "status": "excluded",
-      "id": "video_generate"
+      "id": "video_generate",
+      "status": "excluded"
     },
     {
       "id": "transcripts",
@@ -270,16 +262,16 @@
       "status": "excluded"
     },
     {
-      "id": "agents_wait",
-      "status": "excluded"
+      "status": "excluded",
+      "id": "agents_wait"
     },
     {
       "status": "available",
       "id": "jobs_list"
     },
     {
-      "status": "available",
-      "id": "jobs_get"
+      "id": "jobs_get",
+      "status": "available"
     },
     {
       "status": "available",
@@ -298,29 +290,37 @@
       "id": "email_draft"
     },
     {
-      "status": "available",
-      "id": "calendar_list"
-    },
-    {
-      "id": "calendar_propose",
+      "id": "calendar_list",
       "status": "available"
     },
     {
       "status": "available",
-      "id": "kb_propose"
+      "id": "calendar_propose"
     },
     {
-      "status": "available",
-      "id": "weather_forecast"
+      "id": "kb_propose",
+      "status": "available"
     },
     {
-      "status": "available",
-      "id": "research_search"
+      "id": "weather_forecast",
+      "status": "available"
+    },
+    {
+      "id": "research_search",
+      "status": "available"
     },
     {
       "id": "node_inference",
       "status": "excluded"
     }
   ],
-  "v": 1
+  "boot_id": "4d64edbd-65d9-4d6c-985f-36fc39541360",
+  "model": "openai/gpt-5.6-sol",
+  "event": "effective_tool_inventory",
+  "v": 1,
+  "inventory_keys": [
+    "checked",
+    "profiles",
+    "tools"
+  ]
 }

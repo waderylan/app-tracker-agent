@@ -1,48 +1,65 @@
-# Cloud deployment diagnosis
+# Verified cloud deployment procedure
 
-## Verified
+## Runtime and acceptance
 
-- Project: `csci-599-hw3`; region: `us-west1`; Instance: `job-assistant`.
-- Initial boots exit approximately 123 seconds after `state_restored`. Gateway and Tailscale never report starting. The initial error handler suppresses the child-process error, so the exact failing operation is not established.
-- Full Doctor repair completes locally but also migrates unrelated state, rewrites configuration and runs checks. The dedicated public provider-auth SDK writes and reads back a synthetic OAuth seed without changing configuration under 1 CPU/2 GiB. `oauth-seed-local.txt` records this check.
-- The repaired production image passes startup, graceful shutdown, SQLite chat recovery into fresh local state, and bucket workspace retention. See `boot-local.txt` and `../persistence/snapshot-restore-local.txt`.
-- Repaired image index: `sha256:c2bb025a875de0d01308a2f364ad28131e698c332fef72fefa7bcf77f8116ca9`; linux/amd64 manifest: `sha256:2d160377a2a0139b4763637161e41a40d7fbc77de56911f77f38799a1188dd82`.
-- Cloud Run accepts image changes in its desired configuration, but its v2 `containerStatuses.imageDigest` remains the old linux/amd64 manifest `sha256:b0e81174d0f1d043d0ed4a711427a4c492d6181b0134d823ffa9df7503d75e8b`. Subsequent boot stack locations also match the old source. Neither the CLI update nor a completed REST patch establishes execution of the repaired image.
-- The failed Instance has restart policy `NEVER`. No healthy cloud startup, cloud OAuth inference, cloud isolation report, or cloud Gemma inference is claimed.
-- A requested 60-second termination grace does not appear in Instance readback. F68 remains unverified; do not claim that setting is effective.
+- The deployment target is `csci-599-hw3 / us-west1 / job-assistant`. Its public origin is https://job-assistant-533271794884.us-west1.run.app.
+- Build the pinned Docker image, publish it to the HW3 registry, and deploy the immutable linux/amd64 manifest digest. Check the actual `containerStatuses.imageDigest` through the v2 API before interpreting a boot result.
+- Resource allocation and health supervision follow [PRODUCT_SPEC.md section 4.8](../../docs/PRODUCT_SPEC.md#48-resources). [cloud-resources.json](cloud-resources.json) records the one-CPU trial and the choice of two CPUs for headroom.
+- The public provider-auth SDK seeds the OpenAI OAuth profile in canonical local SQLite. Snapshot recovery preserves the live OpenAI profile. Other credential classes remain excluded.
+- The gateway validates its configuration during startup. The supervisor uses one authenticated loopback protocol-4 connection for inspection, OAuth inference and maintenance declarations.
+- The startup deadline and managed startup probe both allow ten minutes. Cold RPCs have bounded waits. Initial read-only admission may retry transient unavailability; maintenance registration retries only the recognized SQLite admission rollback with its stable declaration key.
+- The explicit model definition and OpenClaw runtime selection in [section 8.2](../../docs/PRODUCT_SPEC.md#82-tool-policy-and-self-check) preserve the custom plugin registry. [openai-tool-inventory-local.json](openai-tool-inventory-local.json) verifies the real provider context without credentials or inference.
+- Cloud OAuth, isolation, native Gemma inference through Tailscale, and bucket append visibility have actual deployment evidence. [snapshot-restore-cloud.json](../persistence/snapshot-restore-cloud.json) compares the original database session ID with external gateway readback after fresh-instance recovery.
+- [sigterm-cloud.json](../persistence/sigterm-cloud.json) verifies a stop-triggered snapshot, exported logs and database checksums. The supported CLI accepts a 60-second grace request, but that value is absent from API readback. No configurable grace-period value is claimed.
+- The application proxy rebuilds forwarded attribution and trusts only its IPv4 loopback hop. Public probes use `/startupz` and `/readyz`; the Google frontend returns 404 for public `/healthz`. Internal liveness uses loopback `/healthz`.
+- Browser login requires the password and host-approved device pairing. A remote CLI needs a signed, approved device before it receives administrative scopes. [gateway-browser-cloud.json](gateway-browser-cloud.json) and [gateway-auth-cloud.json](gateway-auth-cloud.json) record successful checks.
+- Snapshot recovery clears device pairing. Approve the browser and CLI again after recovery.
+- Run `node deploy/local/phase1.ts gate` for the saved-evidence gate. Planning output and local fixtures do not establish cloud acceptance.
 
-## Hypotheses
+## Host access and pairing
 
-- The initial failure likely occurs at the 120-second Doctor timeout. Timing alone does not prove the cause.
-- Updating the failed Instance appears to retain its previously imported image. The backend cause is unknown; the observed mismatch does not establish a general platform limitation.
+From the worktree on the laptop:
 
-## Assignment guidance reviewed
+```powershell
+python deploy/local/gateway-host.py
+```
 
-- `Assignment_3_Description.md` 3.1: browser OAuth for USC; separate laptop/cloud sign-ins because refresh tokens are single-use.
-- `Deployment_Reference.pdf` 5: official compatible image, actual gateway command, native Ollama endpoint and explicit SOCKS forwarding.
-- Reference 7: SQLite on local disk, consistent snapshots in Cloud Storage, non-root bucket access.
-- Reference 8.2: startup can take several minutes on one CPU; prefer stop then start; SSH requires alpha and OS Login and lacks container environment.
-- Reference 8.6 and 9: verify the actual running image, gateway, cloud model, Tailscale, local model, and persistence independently.
+The helper targets only HW3. It quotes certificate and known-host paths and uses Windows argument escaping for OpenSSH's proxy process. The installed SDK files remain unchanged. The host banner identifies the project, instance, container and image.
 
-## Controlled recovery
+Cloud Run SSH starts a root administrative shell without the container's application environment. The gateway itself runs as UID 1000. Read the supervisor password into memory and use its loopback client; do not print the environment or RPC approval payload.
 
-- Owner authorizes a fresh deployment, including removing the failed Instance if useful.
-- Save its configuration and diagnosis; recreate only this HW3 Instance with the tested linux/amd64 image digest and existing resource references. Preserve the bucket, secrets, registry and identities.
-- Verify resolved image digest and startup-stage events before interpreting any authentication or networking result. Keep automatic retries disabled until verified healthy.
-- On failure, inspect the identified stage and safe exit/timeout details before changing anything else.
+List pending requests on the host:
 
-## Fresh-instance result
+```sh
+/usr/local/bin/node --input-type=module <<'NODE'
+import { readFileSync } from 'node:fs';
+import { connectGateway } from '/opt/a3/deploy/gateway.ts';
+const prefix = 'GATEWAY_PASSWORD=';
+const password = readFileSync('/proc/1/environ', 'utf8')
+  .split('\0').find(value => value.startsWith(prefix))?.slice(prefix.length);
+if (!password) throw new Error('Supervisor password is unavailable');
+const client = await connectGateway(password);
+try {
+  const result = await client.request('device.pair.list', {});
+  console.log(result.pending.map(({ requestId, clientId }) => ({ requestId, clientId })));
+} finally { client.close(); }
+NODE
+```
 
-- Boot `54d866ca-7cd4-4aa2-9653-2449da33f2a0` resolves the repaired digest and passes credential import, Tailscale authentication and native configuration validation.
-- At `2026-11-02T07:10:17.947677Z`, Cloud Logging reports: startup HTTP probe fails 48 times, returning 503 `starting`. OpenClaw is still initializing after approximately 171 seconds of gateway startup. This identifies the managed four-minute startup deadline as the fresh boot's failure, rather than a credential rejection.
-- The Instance API accepts validation of a ten-minute startup window (`periodSeconds=5`, `failureThreshold=120`). The deployment manifest uses this bounded window; security checks continue to hold public traffic closed until they pass.
-- Boot `03aead9a-0c91-452f-a39b-b3c723c468a2` reaches gateway readiness, then its separate automation-inspection CLI hits the 60-second process timeout. Startup checks now use one authenticated loopback protocol-4 WebSocket. Positive and negative authentication, maintenance jobs and fresh-state recovery pass locally.
-- Boot `64615852-dbdf-4bfe-bb10-aefc5a26e9ee` hits the same process timeout in the duplicate `config validate` CLI. Startup retains static policy validation and gateway-native configuration validation, and launches no inspection CLI subprocesses. The rebuilt production image passes local startup and fresh-state recovery.
+Approve only the request ID displayed by the intended browser or CLI. Use the same host snippet with the `try` body replaced by:
 
-## Primary references
+```js
+const requestId = 'REQUEST_ID_FROM_THE_INTENDED_CLIENT';
+await client.request('device.pair.approve', { requestId });
+console.log({ requestId, approved: true });
+```
 
-- The OpenAI model context reproduces an empty plugin inventory locally without credentials or inference. Selecting the OpenClaw runtime alone and adding provider activation hints do not resolve it. Declaring the pinned model metadata and ChatGPT OAuth transport restores exactly eleven available tools. The final regression check uses the unchanged plugin manifest; see `openai-tool-inventory-local.json`.
+The browser reconnects after approval. Close the host shell with `exit`.
 
-- https://docs.cloud.google.com/run/docs/instances/create-and-manage-instances
-- https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.instances
-- https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.instances/patch
+## Assignment guidance used
+
+- `Assignment_3_Description.md` 3.1: browser OAuth for USC and separate laptop/cloud grants.
+- `Deployment_Reference.pdf` 5: compatible image, native Ollama endpoint and explicit SOCKS forwarding.
+- Reference 7: local SQLite, consistent bucket snapshots, non-root bucket access.
+- Reference 8.2: several-minute cold starts, bounded startup allowance, stop/start and host-access constraints.
+- Reference 8.6 and 9: verify actual image, model inference, Tailscale and persistence independently.

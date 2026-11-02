@@ -12,10 +12,12 @@ PASS evidence/checks/cloud.txt
 PASS evidence/isolation/startup-report-cloud.json
 PASS evidence/routing/first-gemma-call.json
 PASS evidence/persistence/bucket-config.txt
-ATTENDED evidence/checks/gateway-transport-cloud.json
-ATTENDED evidence/checks/gateway-auth-cloud.json
-ATTENDED evidence/checks/gateway-browser-cloud.json
+PASS evidence/checks/cloud-deployment.json
+PASS evidence/checks/gateway-transport-cloud.json
+PASS evidence/checks/gateway-auth-cloud.json
+PASS evidence/checks/gateway-browser-cloud.json
+PASS evidence/checks/gateway-wrong-password-cloud.json
 PASS evidence/persistence/sigterm-cloud.json
-ATTENDED evidence/persistence/snapshot-restore-cloud.json
+PASS evidence/persistence/snapshot-restore-cloud.json
 LOCAL_GATE=PASS
-PHASE_GATE=ATTENDED
+PHASE_GATE=PASS
