@@ -1,0 +1,16 @@
+{
+  "id": "probe-plugin",
+  "name": "Probe Plugin",
+  "description": "Two inert tools and one command for the tool-policy probe",
+  "categories": ["other"],
+  "contracts": {
+    "tools": ["probe_a", "probe_b"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}
