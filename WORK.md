@@ -281,3 +281,14 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
+
+### P1-3 Plugin skeleton
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/plugin.txt; evidence/checks/plugin-load.txt PASS.
+- Summary: Loaded eleven tool schemas and five commands in the pinned OpenClaw gateway; the stub model received exactly the allowed tool list. Tools and commands explicitly report unavailable and perform no action.
+- Assumptions and deviations: Phase 1 stubs are intentionally fail-closed; real tool behavior and approval code remain Phase 3. Current correction command is /jobstatus (L47).
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
