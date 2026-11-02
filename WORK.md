@@ -525,3 +525,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Missing dependency: the Phase 1 base has no Phase 2 poll job or Phase 4 briefing/recap jobs. The local adapter contract is ready, but an actual assistant replay and suppression behavior cannot be verified until those jobs exist. No fixture callback is presented as real assistant processing.
 - Reset limit: the insert-only simulator grant cannot trash Google mail. Local reset removes recorded EML files and receipts. A full real assistant reset also needs the owning pipeline/state operation; this implementation does not delete read-only bucket journals.
 - Proposed Backlog items: none.
+
+### P5-7 Model benchmark
+
+- Status: blocked for actual scoring; the runner, fixture checks and report generation are implemented.
+- Acceptance run: node tests/check.ts sim-benchmark; evidence/checks/sim-benchmark.txt ends PASS. Checks cover failed-call denominators, rare-class recall, extraction fields, overconfidence, model-input isolation and exclusive result reservations.
+- Changed: T1-T3 scorer, held-out run reservation and fingerprints, actual responding-model requirement, latency/token/billing accounting, probability bins, gate results and Markdown tables. No model receives corpus truth.
+- Missing dependency: no Phase 2 model clients/tasks exist on this branch. CLI benchmark fails explicitly without --model-adapter. evidence/routing/benchmark-test.json is intentionally absent; fixture JSON is not substituted.
+- reports/performance-comparison.md lists intended routes and marks provider measurements unmeasured. Jev cannot become primary from fixture results. Actual scoring must freeze dev-tuned prompts/signals/threshold before the test split.
+- Owner action: attend scoring once the real adapter is available. No unavailable model-size setup or provider costs are guessed.
+- Proposed Backlog items: none.
