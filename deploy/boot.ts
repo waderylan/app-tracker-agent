@@ -237,6 +237,7 @@ export async function runBoot(env = process.env) {
     checkpoint();
     await step('effective_tools');
     const effective = await rpc.request('tools.effective', { sessionKey: 'agent:main:main' });
+    await event('effective_tool_inventory', { model: config.agents.defaults.model.primary, tools: Array.isArray(effective?.toolAccess?.tools) ? effective.toolAccess.tools.map((tool: any) => ({ id: tool.id, status: tool.status, reason: tool.reason })) : [], inventory_keys: Object.keys(effective?.toolAccess ?? {}) });
     assertEffectiveTools(effective);
     if (!local) {
       await step('oauth_inference');
