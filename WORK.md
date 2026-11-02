@@ -174,7 +174,7 @@ Order: S0-1 and P1-1a run in parallel (no shared paths). Then S0-2 (after S0-1 i
 ### P0-4 Google adapters (no brief in the queue; SCOPE item P0-4)
 
 - Branch: `phase-0`
-- Status: in progress. Single-account checks done; sending from a second mailbox and invitations from another organizer are deferred (account 2).
+- Status: in progress. Single-account checks done; delivery of an approved send to a second mailbox is deferred (account 2, any provider).
 - Acceptance output: `evidence/checks/s0-4-google.txt` (last line PASS, with a DEFERRED line)
 - Summary: `node deploy/local/probe-google.ts` runs `gog` v0.47.1 against the test account (William Ryan) with the pipeline and simulator OAuth clients.
 - Results:
