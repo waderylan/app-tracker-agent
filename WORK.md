@@ -941,3 +941,10 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Assumptions: draft_approved/calendar_approved are durable pre-effect intents. An uncertain or failed write consumes its ID permanently, reserves daily capacity, and requires mailbox/calendar inspection before a replacement proposal. No automatic API retry; external APIs offer no verified exactly-once contract. The cap counts intents, including uncertain effects.
 - Production adapter: pinned gog v0.47.1 local help inspected; argv-only execution, email body on stdin, sanitized diagnostics. Actual production sends remain attended. The stock pinned OpenClaw image does not provide gog in PATH; deployment dependency installation remains outside this local run.
 - No deployment or external effect occurred.
+
+### P3-5 review
+
+- Status: done locally. Calendar tools read a fresh source snapshot, compute weekday gaps and create only pending proposals. Approved creation rechecks current conflicts and existing matching invitations.
+- Acceptance: node plugin/phase3.ts tools-calendar -> PASS; evidence/checks/tools-calendar.txt inspected. Actual Phase 2 poll proposals, calendar approval/rejection, repeat/concurrency, failed creation and merged free blocks are covered.
+- Assumptions: overlap at approval fails closed; the owner must choose another slot. Calendar title tokens bind to the latest job source at or before the proposal timestamp. No implicit duration is invented. Replacing a proposal rejects the prior pending proposal.
+- Boundary: recording calendar writes and production argv contract only. Pipeline gog remains read-only.

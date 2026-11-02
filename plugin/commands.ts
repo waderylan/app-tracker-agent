@@ -2,6 +2,7 @@ import { entry,locked,allowRecipient,draftHash } from './actions.ts';
 import { readState,sourceMail } from './state.ts';
 import { redactMail,restore } from '../pipeline/src/core/redaction.ts';
 import { localDate } from '../pipeline/src/core/clock.ts';
+import { approveCalendar } from './calendar.ts';
 
 export async function command(options:any,name:string,context:any) {
  const {config,time,store}=options;
@@ -20,7 +21,7 @@ export async function command(options:any,name:string,context:any) {
   if(!s.pending.some(e=>e.action_id===actionId))return 'Already handled, expired or superseded.';
   const type=a.type==='draft_created'?'draft':'calendar';
   if(name==='reject'){await store.append('actions-gw',entry(time,type+'_rejected',{action_id:actionId}));return `Rejected ${actionId}.`;}
-  if(type!=='draft')throw new Error('Calendar approval unavailable');
+  if(type==='calendar')return approveCalendar(options,a,s);
   const source=redactMail(await sourceMail(options.mail,a.source_email_id));
   if(draftHash(a,source)!==a.hash)throw new Error('Draft integrity mismatch');
   const to=restore(a.to,a.source_email_id,source),subject=restore(a.subject,a.source_email_id,source),body=restore(a.draft_text,a.source_email_id,source);

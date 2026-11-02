@@ -6,6 +6,8 @@ import { redact,redactMail } from '../pipeline/src/core/redaction.ts';
 import { labels } from '../pipeline/src/core/enums.ts';
 import { draft } from './actions.ts';
 import { command } from './commands.ts';
+import { propose } from './calendar.ts';
+import { freeBlocks } from '../pipeline/src/adapters/schedule.ts';
 
 export function createService(options:any) {
   const {config}=options,time=options.clock ?? clock(config.paths.clockFile ?? undefined),store=options.store ?? jsonl(config.paths.bucketDir);
@@ -18,7 +20,12 @@ export function createService(options:any) {
   return {
     async tool(name:string,input:any) {
       if(name==='email_draft')return draft({...options,time,store},input);
+      if(name==='calendar_propose')return propose({...options,time,store},input);
       const now=time.now(),s=await readState(store,now),records=[...s.records.values()];
+      if(name==='calendar_list') {
+        const bounds=range(input,now),events=await options.calendar.list(bounds.since,bounds.until);
+        return safe({events,free_blocks:freeBlocks(events,bounds.since,bounds.until)});
+      }
       if(name==='jobs_list') {
         for(const [key,values] of [['status',statuses],['stage',stages],['origin',origins]] as const)if(input[key]&&!values.includes(input[key] as never))throw new Error('Invalid job filter');
         if(input.since&&!Number.isFinite(Date.parse(input.since)))throw new Error('Invalid since');
