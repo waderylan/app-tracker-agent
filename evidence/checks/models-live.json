@@ -1,0 +1,43 @@
+{
+  "mode": "live_synthetic_probes",
+  "checked_at": "2026-11-02T18:46:22.518Z",
+  "results": [
+    {
+      "provider": "gemma",
+      "task": "triage",
+      "model": "gemma4:e4b",
+      "latency_ms": 674.1622000000001,
+      "validated": true,
+      "outcome": "ok"
+    },
+    {
+      "provider": "gemma",
+      "task": "extract",
+      "model": "gemma4:e4b",
+      "latency_ms": 346.96029999999996,
+      "validated": true,
+      "outcome": "ok"
+    },
+    {
+      "provider": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 1211.0425000000002,
+      "validated": true,
+      "outcome": "ok"
+    },
+    {
+      "provider": "jev",
+      "task": "classify",
+      "model": "typesafe-ai/jev-1.14.0",
+      "latency_ms": 285.78690000000006,
+      "validated": true,
+      "outcome": "ok"
+    }
+  ],
+  "outgoing_canary_checks": 2,
+  "outgoing_canary_hits": 0,
+  "jev_primary_gate": "closed",
+  "benchmark_qualification": false,
+  "status": "PASS"
+}

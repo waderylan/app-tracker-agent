@@ -206,6 +206,112 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Depends on: P1-4, P1-5, P1-6.
 - Needs human: cloud deploy, secrets, OAuth, Tailscale and pairing. Network for unattended work: localhost only.
 
+
+## Phase 2 briefs
+
+- Branch: `phase/2`, based on `main` at `dc771d7`; worktree: `../hw3-wt/phase-2`. No deployment changes.
+- Historical P2-1a: `git show 50ec040:WORK.md` defines pure `transition` and `statusBeforeGhost`; `9b75090` deferred it. P2-1 includes that existing requirement, not an additional scope row.
+- Shared contracts stay unchanged. Source header/link metadata is rehydrated in memory from the mail source; journal entries contain only the existing fields.
+
+### P2-1 Transition table, reducer and ghost timer
+
+- Goal: Exhaustive transition sweep, historical pre-Ghosted state, persisted 21-day ghost entries, replay and action reduction.
+- Spec IDs: 6.1, 6.2, 6.5, 6.9.
+- Allowed paths: pipeline/src/core/transitions.ts, pipeline/src/core/reducer.ts, tests/transitions/, tests/reducer/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts transitions`; `node tests/check.ts reducer`; output: evidence/checks/transitions.txt, reducer.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P1-1.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-2 Regex redaction and source-bound restoration
+
+- Goal: Amounts/ranges, phones, URLs and emails; deterministic source maps, wrong-source and unresolved-token refusal.
+- Spec IDs: 7.0-7.4.
+- Allowed paths: pipeline/src/core/redaction.ts, tests/redaction/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts redaction`; output: evidence/checks/redaction.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P1-1.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-3 Linking and duplicate detection
+
+- Goal: Header links before thread links before company/role; ATS tenant isolation, two-role separation, duplicate window.
+- Spec IDs: 6.6, 6.9.
+- Allowed paths: pipeline/src/core/linking.ts, tests/linking/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts linking`; output: evidence/checks/linking.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P2-1.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-4 Model clients, routing and privacy boundary
+
+- Goal: Native Ollama, NIM 404 backup, schema failure, timeouts, simulated 429, metadata-only routing, canary refusal and transcript scan.
+- Spec IDs: 5.1-5.9, 7.4.
+- Allowed paths: router/, tests/router/, tests/canary-scan/, tests/fixtures/phase2/, pipeline/README.md; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts router`; `node tests/check.ts canary-scan`; output: evidence/checks/router.txt, canary-scan.txt; evidence/routing/ratelimit-sim.jsonl. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P2-2.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-5 Model tasks and structural escalation
+
+- Goal: Rules/local triage, local summaries, NIM classification/times, provisional fallback, pending privacy work, extraction signals and one schema retry.
+- Spec IDs: 5.3-5.5, 5.10, 6.7, 6.9.
+- Allowed paths: pipeline/src/tasks.ts, router/, tests/model-tasks/, tests/fixtures/phase2/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts model-tasks`; output: evidence/checks/model-tasks.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P2-1, P2-2, P2-3, P2-4.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-6 Fixture and gog source adapters
+
+- Goal: Message-level pagination, RFC headers and MIME bodies, bounded calendar pagination, read-only command allowlist and fixture sources; optional live read-only probe (`node pipeline/phase2.ts sources <ignored-env-file>`, evidence/checks/sources-live.json).
+- Spec IDs: 4.3, 6.9; PHASE0_FINDINGS F36-F40.
+- Allowed paths: pipeline/src/adapters/sources.ts, tests/sources/, tests/fixtures/phase2/, pipeline/phase2.ts, pipeline/README.md; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts sources`; output: evidence/checks/sources.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P1-1.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-7 Poll orchestration and recovery
+
+- Goal: Complete fixture poll, replay/dedup, interrupted writes and claims, stale/live lock, pending batches, summaries, action folding and bounded Learned-section folding.
+- Spec IDs: 4.3, 4.5, 4.6, 6.8, 6.9, 9.3, 12.5.
+- Allowed paths: pipeline/src/poll.ts, pipeline/src/core/lock.ts, pipeline/src/core/kb.ts, pipeline/src/core/reducer.ts, pipeline/phase2.ts, pipeline/README.md, tests/poll-fixture/, tests/reducer/, tests/fixtures/phase2/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts poll-fixture`; output: evidence/checks/poll-fixture.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P2-1 through P2-6.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-8 Calendar snapshot and invitation proposals
+
+- Goal: Time/company matching, background isolation, email-only proposals, confirmed-event folding, replay idempotence, seeding suppression and notification recovery.
+- Spec IDs: 3.7, 6.7, 6.9.
+- Allowed paths: pipeline/src/calendar.ts, pipeline/src/poll.ts, pipeline/src/core/reducer.ts, tests/calendar-match/, tests/poll-fixture/, pipeline/README.md; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts calendar-match`; output: evidence/checks/calendar-match.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Depends on: P2-7.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
+### P2-9 Jev gate, calibration and fallback chain
+
+- Goal: Typed evaluate API, response probabilities, low-confidence and miscalibration escalation, credits/errors fail closed, gate evidence validation; primary stays closed without qualifying scored evidence.
+- Spec IDs: 5.6, 5.10, 6.9.
+- Allowed paths: router/, pipeline/src/tasks.ts, pipeline/src/poll.ts, pipeline/phase2.ts, pipeline/README.md, tests/jev/, tests/router/, tests/model-tasks/, tests/poll-fixture/, tests/fixtures/phase2/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts jev`; output: evidence/checks/jev.txt. `node pipeline/phase2.ts models <ignored-env-file>` saves evidence/checks/models-live.json and evidence/routing/phase2-model-probes.jsonl. `node pipeline/phase2.ts verify` saves relevant Phase 1 regressions in evidence/checks/phase2-regressions.txt. Final gate: `node pipeline/phase2.ts gate`, evidence/checks/phase2-gate.txt. Final diff/credential/commit inspection: evidence/checks/phase2-review.txt. Model fixtures, live probes and benchmark qualification are labeled separately.
+- Depends on: P2-4, P2-5.
+- Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
+- Stop conditions: unavailable access, external change or owner decision; continue independent checks.
+- Needs human: none. Network: localhost Ollama/HTTP fixtures; integrate.api.nvidia.com and ai-gateway.vercel.sh for synthetic model probes; Gmail/Calendar through the configured pipeline gog client, read-only; registry.npmjs.org for locked dependencies. No other targets.
+
 ## Review packet template
 
 ### <id> <title>
@@ -556,3 +662,99 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Prepared commands: simulator/README.md documents adapter contracts, local playback, seed/live setup, model scoring and gate execution. Actual local assistant replay needs Phase 2 poll and Phase 4 briefing/recap jobs; scored inference needs Phase 2 model tasks.
 - Gate output: evidence/checks/phase5-gate.txt records local PASS and full-phase BLOCKED.
 - Process log: left for the owner. No push, merge or cloud deployment performed.
+
+## Phase 2 review packets
+
+### P2-1 Transition table, reducer and ghost timer
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts transitions`; `node tests/check.ts reducer` -> PASS. Evidence: `evidence/checks/transitions.txt`, `evidence/checks/reducer.txt`.
+- Summary: pure transitions, pre-Ghosted history lookup, journal/action projection, stage history and persisted ghost entries. Historical P2-1a is covered.
+- Effects: `create_applied`, `create_sourced`, `create_review`, `record_event`, `stage`, `deadline`, `notice`, `match_event`, `action_needed`.
+- Assumptions: orphan actionable messages start Applied/unknown before their label transition; Ghosted without retained history falls back to Applied. Recruiting-event classification remains an email event with no application record. Caller supplies the clock and persists timer entries.
+- Deviations / blockers / proposed backlog: none. No shared-contract changes.
+
+### P2-2 Regex redaction and source-bound restoration
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts redaction` -> PASS; `evidence/checks/redaction.txt`.
+- Summary: deterministic per-type tokens ordered by source appearance, overlapping URLs/contact values handled once, currency ranges and hourly/yearly amounts covered. Maps remain in memory; restoration checks the source ID and issued map; unresolved tokens block.
+- Assumptions: token names are scoped by the draft source ID. Identical token spellings in different messages never authorize using another message's map. Callers re-fetch and rederive the bound source map; follow-ups use no tokens.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-3 Linking and duplicate detection
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts linking` -> PASS; `evidence/checks/linking.txt`.
+- Summary: Message-ID reference precedence, then Gmail thread, then unique company/similar-role candidate. ATS tenant/display organization keys prevent vendor-domain cross-linking. Semantic duplicates use thread, label, normalized subject and an inclusive 24-hour window.
+- Assumptions: ambiguous company/role candidates remain unlinked for review; role similarity uses token overlap >= 0.8 and excludes unspecified roles. A record lifetime starts at its first source message and has no arbitrary expiry, permitting later replies to terminal/Ghosted records.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-4 Model clients, routing and privacy boundary
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts router`; `node tests/check.ts canary-scan` -> PASS. Evidence: `evidence/checks/router.txt`, `evidence/checks/canary-scan.txt`, `evidence/routing/ratelimit-sim.jsonl`.
+- Summary: native Ollama JSON/think-off, NIM think-off with 404-only backup, validated response schemas, response model identity, provider flag simulation and metadata-only routing. Canary guard blocks before HTTP; SQLite scanner reads stored transcript/prompt columns without exposing them.
+- Verification boundary: loopback HTTP fixtures and synthetic SQLite only. Deliberate canary-hit controls prove refusal; eligible payload/transcript checks have zero hits. Live probes and scored qualification are separate.
+- Assumptions: the shared routing outcome `timeout` represents unavailable providers, with exact HTTP status in signals; failed HTTP calls have model null because no response model exists. Transport elapsed time uses a monotonic timer; timestamps use the project clock.
+- Deviations / blockers / proposed backlog: none. Agent-turn failover remains Phase 6.
+
+### P2-5 Model tasks and structural escalation
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts model-tasks` -> PASS; `evidence/checks/model-tasks.txt`.
+- Summary: sender/tracked-thread rules, local unknown triage and non-job summaries, redacted NIM classification/temporal fields, local provisional fallback, queued private work, field extraction and all five structural escalation signals. Schemas and date/order checks reject invalid outputs before successful routing records.
+- Assumptions: token length is estimated conservatively from character length / 4; distinct explicit role titles and nested quote markers implement the structural signals. Obvious structural signals route directly to NIM. A schema failure gets one retry; no confidence claim is used for Gemma. Deadline reminders derive their kind from the current record stage.
+- Verification boundary: scripted model fixtures, not measured accuracy. Provisional notification qualification and re-check jobs remain owned by P4/P5; Phase 2 does not claim the benchmark bars.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-6 Fixture and gog source adapters
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts sources` -> PASS; `evidence/checks/sources.txt`. Live: `node pipeline/phase2.ts sources ../../hw3/deploy/.env` -> PASS; `evidence/checks/sources-live.json`.
+- Summary: paginated message-level search and fetch, RFC header normalization, MIME plain-text preference, calendar pagination and timezone-aware all-day events. Fixture sources implement isolated in-memory reads/creation. The gog executor enforces read-only commands and sanitizes failures.
+- Live boundary: configured test account only; message listing and a full-message sample verified, calendar listing succeeded with zero events, no mutations. Live event normalization is not claimed; fixtures cover that shape. Calendar writes remain denied in the Phase 2 adapter; Phase 3 owns approved creation.
+- Assumptions: inbox history remains available for in-memory header rehydration; no new tracked metadata stream is introduced. Expired/auth errors expose only a category. Page loops or incomplete pagination fail rather than truncate.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-7 Poll orchestration and recovery
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts poll-fixture` -> PASS; `evidence/checks/poll-fixture.txt`. Reducer regression: `node tests/check.ts reducer` -> PASS.
+- Summary: local exclusive lock, overlap skip receipts, 15-minute abandoned claims, bounded pending retries, processing-intent recovery, metadata-only ledger/routing, summaries, persisted ghosting, action folding and bounded KB projection into only USER.md Learned. `/jobstatus` corrections apply once. Source/auth failures are recorded without raw diagnostics.
+- Recovery evidence: interruptions after the processing intent, status, stage, deadline and done writes recover without another classification call; young claims wait, stale claims finish, and corrupt JSONL fails closed while releasing the lock. Telegram failures retry the saved intent next run. Fixture replay creates no additional processed emails or model calls.
+- Assumptions: `email_processed` is the durable intent, followed by idempotent effects and done; no shared schema addition. Default retry batch is 25 (call configuration can override). Source metadata rehydration supplies original inbound times and thread IDs; readers without source metadata use journal times. A live PID keeps its lock beyond 15 minutes to prevent two active writers. Skip receipts are consumed by the next lock holder.
+- Boundaries: fixtures exercise the complete path; no live inbox processing, Telegram sends, calendar writes or deployment. Health/proactive evaluators and provisional re-check remain Phase 4.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-8 Calendar snapshot and invitation proposals
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts calendar-match`; `node tests/check.ts poll-fixture` -> PASS; `evidence/checks/calendar-match.txt`, `evidence/checks/poll-fixture.txt`.
+- Summary: one read-only snapshot, five-minute/company-key matching, existing invitation links, one pending proposal for email-only invites, conflict/expiry notices, retry after notification failure and confirmed-proposal linking. Current event projection reflects snapshot reschedules/deletions without mutating historical journal entries.
+- Assumptions: missing event end never invents a duration; future proposals are suppressed during seeding and reconciled later. Replaced calendar proposals are excluded by `pendingCalendarProposals`; Phase 3 approval must use that selector. Explicit source cancellation generates a notice; absent times alone do not mean cancellation. Linked invitation IDs remain authoritative when only the snapshot changes.
+- Verification boundary: calendar fixtures and file Telegram sink, including reschedule/cancel/confirmation and replay. The gog adapter still refuses all calendar writes. Background events never become application events; unconfirmed proposals never become linked interviews.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-9 Jev qualification, calibration and fallback chain
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts jev` -> PASS; `evidence/checks/jev.txt`. Full native-HTTP fixture polls exercise normal errors and both simulated-provider combinations. `node pipeline/phase2.ts verify` and `node pipeline/phase2.ts gate` -> PASS; evidence/checks/phase2-regressions.txt and phase2-gate.txt.
+- Live probes: `node pipeline/phase2.ts models ../../hw3/deploy/.env` -> PASS; evidence/checks/models-live.json and evidence/routing/phase2-model-probes.jsonl. Gemma triage/extraction, NIM classification and pinned Jev evaluate responses passed schemas; outgoing canary hits zero. No benchmark qualification is claimed.
+- Summary: typed choice/probability client, credit/errors fail closed, low-confidence NIM answer wins, miscalibration uses structural signals, NIM temporal extraction, provisional Gemma and queue. Gate requires the runtime switch plus a valid held-out qualification artifact with class minimums, accuracy/recall bars, frozen matching threshold and dev calibration.
+- Present gate: closed. No qualifying Phase 5 artifact exists on this branch. The fixture qualification lives only under tests and is not evidence. `pipeline/README.md` documents callable APIs and the normalized qualification format for the Phase 5 runner.
+- Assumptions: invite confidence is the lower of label/stage selected probabilities; stage accuracy is reported without inventing an extra threshold. Actual NIM returned offset timestamps rather than Z; explicit offsets now canonicalize to UTC before strict validation, while invalid dates or missing zones fail. Provider HTTP redirects are refused.
+- Boundaries: no deployment, cloud resource changes, real mail sends, calendar writes, scored benchmark runs or PROCESS_LOG edits. No shared schema changes.
+- Deviations / blockers / proposed backlog: none. Phase 5 evidence is required only to open Jev primary, not to complete its closed-gate implementation.
+
+## Phase 2 final review
+
+- Status: complete locally. All P2-1 through P2-9 acceptance files exist and pass; historical P2-1a is included in P2-1. Jev primary remains closed pending Phase 5 qualification.
+- Milestones: P2-1 `946060c`; P2-2 `baefbbf`; P2-3 `1b821ea`; P2-4 `4bf7e84`; P2-5 `57261f9`; P2-6 `1a738f5`; P2-7 `f4f8764`; P2-8 `feab5df`; P2-9 `5e2b347`. Planning: `d8f1cd9`. Final integration fixes follow these milestones.
+- Final integration: SQLite transaction guards concurrent stale-lock takeover, with atomic lease publication and a two-process recovery check. Canonical `redactMail` makes re-fetch token numbering consistent; compact phones, bare hourly amounts and incomplete tokens are covered. Unknown company keys never link unrelated records. CLOCK_FILE uses the Phase 1 clock. Provider health retains observed state rather than asserting untested reachability. Irrelevant model dates never become deadlines/interviews.
+- Verification: `node pipeline/phase2.ts verify` -> PASS (all Phase 2 behavior suites and relevant local Phase 1 regressions). `node pipeline/phase2.ts gate` -> PASS. The three required gate files exist: evidence/checks/poll-fixture.txt, evidence/routing/ratelimit-sim.jsonl, evidence/checks/canary-scan.txt. Gate also checks the other Phase 2 checks and saved regressions.
+- Gate negative control: removing the simulated NIM failure makes the executable gate reject and replace stale PASS with FAIL; restoring the actual evidence restores PASS. The temporary checker is removed after this run.
+- Inspection: complete branch diff, shared-path boundaries, required evidence and commit bullet bodies inspected; credential scan output is evidence/checks/phase2-review.txt. Temporary diagnostic/check scripts are removed; no audit tools were downloaded.
+- Phase 5 handoff: callable poll, task, source, model, redaction, routing and qualification APIs with examples are in pipeline/README.md. Existing section 6.9 schemas are unchanged. Corpus authoring, delivery, benchmark reports and scored qualification remain Phase 5-owned.
+- Verification limits: fixtures prove recovery/routing/privacy behavior; live synthetic probes prove the configured Gemma/NIM/Jev API shapes; live gog verifies mail reads and empty-calendar listing. No deployed poll, live calendar-event normalization or scored accuracy is claimed. No external mail/calendar writes, deployment, restart, cron registration, push or merge occurred. PROCESS_LOG.md is unchanged.
+- Remaining Phase 2 blockers / owner decisions / proposed backlog: none. Qualifying benchmark evidence is required before enabling Jev primary.

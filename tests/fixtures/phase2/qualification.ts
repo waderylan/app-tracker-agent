@@ -1,0 +1,2 @@
+// Control-flow fixture only; this is not benchmark evidence.
+export const qualification={v:1,kind:'jev_qualification',split:'test',scored_at:'2026-11-02T18:00:00Z',corpus_sha256:'a'.repeat(64),threshold:0.8,threshold_frozen:true,counts:{job:150,not_job:50,rejection:50,offer:50,invite:50,deadline:50},label_accuracy:0.94,stage_accuracy:0.93,recall:{rejection:0.96,offer:0.96,invite:0.96},calibration:{split:'dev',bins:[{count:30,meanConfidence:0.9,accuracy:0.9}]}};
