@@ -1,11 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile,writeFile,access } from 'node:fs/promises';
+import { readFile,writeFile,access,mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
 import { fixtureMail as mail,classification } from '../fixtures/phase2/models.ts';
 import { scriptedClient } from '../fixtures/phase2/models.ts';
-import { ModelError } from '../../router/clients.ts';
+import { ModelError,createOllamaClient,createNimClient } from '../../router/clients.ts';
+import { canaryGuard } from '../../router/canary.ts';
+import { createJevClient } from '../../router/jev.ts';
+import { modelServer } from '../fixtures/phase2/http.ts';
+import { qualification } from '../fixtures/phase2/qualification.ts';
 import { createFixtureSources,SourceError } from '../../pipeline/src/adapters/sources.ts';
 import { TelegramSendError } from '../../pipeline/src/adapters/telegram.ts';
 import { emailId } from '../../pipeline/src/core/ids.ts';
@@ -110,4 +114,29 @@ test('notification failure retries its saved intent next run and source auth fai
   const failed=await f.run({mail:{async list(){throw new SourceError('auth');},async get(){throw Error('must not fetch');}}});
   assert.ok(failed.summary.active_flags.includes('mail_auth_failure'));
  }finally{await f.close();}
+});
+test('complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback',async()=>{
+ for(const providers of ['', 'jev\n', 'jev\nnim\n']) {
+  const noise={...mail,id:'noise-http',messageId:'<noise-http@bank.example>',threadId:'noise',from:'bank@bank.example',subject:'Synthetic statement',body:'PRIVATE_FIXTURE_CANARY non-job contents'};
+  const f=await pollFixture([mail,noise]),scans:any[]=[];
+  const server=await modelServer((path,payload)=>{
+   const prompt=payload.messages?.at(-1)?.content ?? '';
+   if(path==='/evaluate')return {status:402};
+   let value:any=classification;
+   if(path==='/api/chat')value=payload.format.properties.triage?{triage:'not_job'}:payload.format.properties.summary?{summary:'Synthetic statement received.'}:payload.format.properties.company?{company:'Fable',role:'AI Engineer',applied_date:'2026-11-02'}:classification;
+   return {body:path==='/api/chat'?{model:'fixture-native-gemma',message:{content:JSON.stringify(value)},prompt_eval_count:11,eval_count:4}:{model:'fixture-native-nim',choices:[{message:{content:JSON.stringify(value)}}],usage:{prompt_tokens:22,completion_tokens:6}}};
+  });
+  try{
+   f.config.jev.gatePassed=true;await mkdir(f.config.paths.stateDir,{recursive:true});if(providers)await writeFile(f.config.paths.flagFile,providers);
+   const scan=canaryGuard(['PRIVATE_FIXTURE_CANARY'],row=>{scans.push(row);});
+   const clients={gemma:createOllamaClient({baseUrl:server.baseUrl}),nim:createNimClient({apiKey:'fixture',baseUrl:server.baseUrl,scan}),jev:createJevClient({apiKey:'fixture',baseUrl:server.baseUrl,scan})};
+   const result=await f.run({clients,jevQualification:qualification});assert.equal(result.summary.pending_backlog,0);assert.equal(result.records.size,1);
+   assert.equal([...result.records.values()][0].provisional,providers.includes('nim'));
+   assert.ok(server.requests.filter(req=>req.path!=='/api/chat').every(req=>!JSON.stringify(req.payload).includes('PRIVATE_FIXTURE_CANARY')));assert.equal(scans.filter(row=>row.hit).length,0);
+   const routing=await f.store.readAll(['routing-poll']);
+   if(providers)assert.ok(routing.some(row=>row.route==='jev'&&row.simulated&&row.outcome==='429'));
+   if(providers.includes('nim'))assert.ok(routing.some(row=>row.route==='gemma'&&row.provisional&&row.outcome==='ok'));
+   const count=server.requests.length;await f.run({clients,jevQualification:qualification});assert.equal(server.requests.length,count);
+  }finally{await server.close();await f.close();}
+ }
 });

@@ -31,7 +31,7 @@ export function createRouter(options: { clients: { gemma: ModelClient; nim: Mode
         const client = options.clients[route];
         if (!client) throw new ModelError('timeout');
         const reply = await client.complete(request);
-        try { decoded(reply.value,request.schema); request.validateValue?.(reply.value); }
+        try { reply.value=decoded(reply.value,request.schema); request.validateValue?.(reply.value); }
         catch { throw new ModelError('invalid_json',{attempts:[...(reply.attempts ?? []),{model:reply.model,outcome:'invalid_json',latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out}]}); }
         health[`${route}_ok`] = true;
         for (const attempt of reply.attempts ?? []) await log(request,route,decision.property,{...fields,...attempt});

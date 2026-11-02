@@ -4,7 +4,7 @@ TAP version 13
 # Subtest: journal replay, persisted ghost threshold, inbound recovery and owner correction
 ok 1 - journal replay, persisted ghost threshold, inbound recovery and owner correction
   ---
-  duration_ms: 8.7651
+  duration_ms: 8.6851
   type: 'test'
   ...
 1..1
@@ -15,6 +15,6 @@ ok 1 - journal replay, persisted ghost threshold, inbound recovery and owner cor
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 867.499
+# duration_ms 894.0583
 
 PASS

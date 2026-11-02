@@ -27,3 +27,41 @@ Gateway actions fold into journal entries once per `(action_id, type)`. `/jobsta
 `reconcileCalendar` fetches one snapshot covering retained invitation times and the next 30 days. Matching uses a company key and a start within five minutes. Existing invitation IDs stay authoritative through snapshot reschedules/deletions; background events remain unlinked. `currentRecordEvents(records, snapshot)` projects current event times and removes deleted events from the returned view; historical journal entries remain append-only.
 
 Email-only invitations create one `p` proposal with conflicts and a 24-hour expiry. A failed notice retries the existing proposal. Seeding suppresses proposals and notices, and later live reconciliation can propose future invitations. `pendingCalendarProposals(actions, journal, now)` returns only the latest unexpired, unhandled proposal per record; Phase 3 approval handlers must use this selector so replaced proposals cannot be approved. Confirmed `calendar_created` actions link the actual snapshot event. No unconfirmed proposal is a linked interview event. Cancellation notices require an explicit cancellation in the source message; missing times are not interpreted as cancellation.
+
+`createJevClient` uses the pinned evaluate API and returns label, stage, probabilities-derived confidence, response model and usage. Confidence is the selected label probability, or the lower of label/stage probabilities for an invite. Malformed distributions and gateway/credit failures fall to NIM. High-confidence Jev decisions still use NIM for temporal fields. Below-threshold decisions use NIM's full classification; NIM failure uses provisional Gemma, then queues.
+
+Jev stays closed by default. The existing runtime `jev.gatePassed` switch alone cannot enable it: `poll` also needs `jevQualification`, validated by `qualificationSchema` in `router/gate.ts`. Missing evidence, insufficient test counts, failed bars or a changed threshold retain NIM. `calibrate(devRows)` bins `{confidence, correct}` observations. Overconfidence beyond the spec's tolerance switches escalation to structural signals. These functions do not perform or claim a scored benchmark.
+
+Phase 5 can consume these entry points without changing shared JSONL contracts:
+
+```ts
+import { createTasks } from './src/tasks.ts';
+import { createRouter } from '../router/router.ts';
+import { calibrate, assessJevQualification } from '../router/gate.ts';
+import { poll } from './src/poll.ts';
+
+const router = createRouter({ clients, clock, runId, append, flagFile });
+const tasks = createTasks({ router, domains }); // NIM primary; local T1/T3
+const triage = await tasks.triage(mail, trackedThread);
+const classification = await tasks.classify(mail);
+const fields = await tasks.extract(mail);
+
+// Phase 5 supplies real held-out metrics; no qualifying artifact is bundled here.
+const qualification = {
+  v: 1, kind: 'jev_qualification', split: 'test',
+  scored_at: clock.now().toISOString(), corpus_sha256: corpusHash,
+  threshold, threshold_frozen: true, counts: testCounts,
+  label_accuracy: labelAccuracy, stage_accuracy: stageAccuracy,
+  recall: { rejection: rejectionRecall, offer: offerRecall, invite: inviteRecall },
+  calibration: { split: 'dev', bins: calibrate(devDecisions) },
+};
+const gate = assessJevQualification(qualification);
+const result = await poll({ config, mail: mailSource, calendar: calendarSource,
+  clients, telegram: fileSink, clock, jevQualification: qualification });
+```
+
+Qualification counts are `job`, `not_job`, `rejection`, `offer`, `invite`, `deadline`; rates use 0..1. The schema is the API authority. Freeze the threshold before scoring test data. Phase 5 owns corpus validation, scored results and qualification; control-flow fixtures under `tests/fixtures/phase2/` are not qualifying evidence. Production triage never sends unknown or non-job content to a cloud client; benchmark-only exceptions remain the benchmark runner's responsibility under product spec 7.3.
+
+`node pipeline/phase2.ts models <ignored-env-file>` runs live synthetic shape probes and writes `models-live.json` plus metadata-only `phase2-model-probes.jsonl`. It keeps Jev primary closed and does not measure accuracy. Explicit timestamp offsets from model responses canonicalize to UTC before schema validation; missing zones and invalid dates fail. Model HTTP clients refuse redirects.
+
+Run `node pipeline/phase2.ts verify`, then `node pipeline/phase2.ts gate`. Verify executes every Phase 2 suite and local Phase 1 regressions; gate checks saved PASS outputs and the actual simulated-routing lines. It makes no deployment or scored-benchmark claim. Live account probes are separate commands. CLI poll accepts an optional qualification file after the runtime and environment file arguments.

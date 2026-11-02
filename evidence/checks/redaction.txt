@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: regex redaction covers compensation, contacts and URL overlaps in appearance order
 ok 1 - regex redaction covers compensation, contacts and URL overlaps in appearance order
   ---
-  duration_ms: 6.3222
+  duration_ms: 6.6479
   type: 'test'
   ...
 # Subtest: maps stay in memory and restoration rejects wrong sources and unknown tokens
 ok 2 - maps stay in memory and restoration rejects wrong sources and unknown tokens
   ---
-  duration_ms: 0.8123
+  duration_ms: 0.773
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - maps stay in memory and restoration rejects wrong sources and unknown tok
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 140.4469
+# duration_ms 148.7785
 
 PASS

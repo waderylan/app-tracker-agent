@@ -17,7 +17,7 @@ import { SourceError,type MailSource,type CalendarSource } from './adapters/sour
 import { TelegramSendError,type TelegramSink } from './adapters/telegram.ts';
 import { reconcileCalendar,currentRecordEvents,pendingCalendarProposals } from './calendar.ts';
 
-export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean};
+export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown};
 export async function poll(options:PollOptions):Promise<any> {
   const {config}=options;validateRuntime(config);
   const time=options.clock ?? clock(config.paths.clockFile ?? ''),now=time.now(),runId=randomUUID();
@@ -30,7 +30,7 @@ export async function poll(options:PollOptions):Promise<any> {
   const write=async(stream:any,row:any)=>{await lock.assertOwned();await store.append(stream,row);if(stream==='journal')journal.push(row);if(stream==='ledger')ledger.push(row);if(stream==='actions-poll')actions.push(row);};
   const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...fields});
   const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,append:row=>write('routing-poll',row)});
-  const tasks=createTasks({router,domains:config.domains});
+  const tasks=createTasks({router,domains:config.domains,jev:{...config.jev,qualification:options.jevQualification}});
   const counts=Object.fromEntries(labels.map(label=>[label,0]));
   const skips=await skippedRuns(config.paths.stateDir);
   const latest=()=>new Map(ledger.map(row=>[row.email_id,row]));

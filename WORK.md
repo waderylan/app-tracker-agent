@@ -214,8 +214,8 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 
 - Goal: Typed evaluate API, response probabilities, low-confidence and miscalibration escalation, credits/errors fail closed, gate evidence validation; primary stays closed without qualifying scored evidence.
 - Spec IDs: 5.6, 5.10, 6.9.
-- Allowed paths: router/, pipeline/src/tasks.ts, pipeline/phase2.ts, pipeline/README.md, tests/jev/, tests/model-tasks/, tests/poll-fixture/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
-- Acceptance checks: `node tests/check.ts jev`; output: evidence/checks/jev.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
+- Allowed paths: router/, pipeline/src/tasks.ts, pipeline/src/poll.ts, pipeline/phase2.ts, pipeline/README.md, tests/jev/, tests/router/, tests/model-tasks/, tests/poll-fixture/, tests/fixtures/phase2/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Acceptance checks: `node tests/check.ts jev`; output: evidence/checks/jev.txt. `node pipeline/phase2.ts models <ignored-env-file>` saves evidence/checks/models-live.json and evidence/routing/phase2-model-probes.jsonl. `node pipeline/phase2.ts verify` saves relevant Phase 1 regressions in evidence/checks/phase2-regressions.txt. Final gate: `node pipeline/phase2.ts gate`, evidence/checks/phase2-gate.txt. Model fixtures, live probes and benchmark qualification are labeled separately.
 - Depends on: P2-4, P2-5.
 - Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
 - Stop conditions: unavailable access, external change or owner decision; continue independent checks.
@@ -549,3 +549,14 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Assumptions: missing event end never invents a duration; future proposals are suppressed during seeding and reconciled later. Replaced calendar proposals are excluded by `pendingCalendarProposals`; Phase 3 approval must use that selector. Explicit source cancellation generates a notice; absent times alone do not mean cancellation. Linked invitation IDs remain authoritative when only the snapshot changes.
 - Verification boundary: calendar fixtures and file Telegram sink, including reschedule/cancel/confirmation and replay. The gog adapter still refuses all calendar writes. Background events never become application events; unconfirmed proposals never become linked interviews.
 - Deviations / blockers / proposed backlog: none.
+
+### P2-9 Jev qualification, calibration and fallback chain
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts jev` -> PASS; `evidence/checks/jev.txt`. Full native-HTTP fixture polls exercise normal errors and both simulated-provider combinations. `node pipeline/phase2.ts verify` and `node pipeline/phase2.ts gate` -> PASS; evidence/checks/phase2-regressions.txt and phase2-gate.txt.
+- Live probes: `node pipeline/phase2.ts models <main-checkout>/deploy/.env` -> PASS; evidence/checks/models-live.json and evidence/routing/phase2-model-probes.jsonl. Gemma triage/extraction, NIM classification and pinned Jev evaluate responses passed schemas; outgoing canary hits zero. No benchmark qualification is claimed.
+- Summary: typed choice/probability client, credit/errors fail closed, low-confidence NIM answer wins, miscalibration uses structural signals, NIM temporal extraction, provisional Gemma and queue. Gate requires the runtime switch plus a valid held-out qualification artifact with class minimums, accuracy/recall bars, frozen matching threshold and dev calibration.
+- Present gate: closed. No qualifying Phase 5 artifact exists on this branch. The fixture qualification lives only under tests and is not evidence. `pipeline/README.md` documents callable APIs and the normalized qualification format for the Phase 5 runner.
+- Assumptions: invite confidence is the lower of label/stage selected probabilities; stage accuracy is reported without inventing an extra threshold. Actual NIM returned offset timestamps rather than Z; explicit offsets now canonicalize to UTC before strict validation, while invalid dates or missing zones fail. Provider HTTP redirects are refused.
+- Boundaries: no deployment, cloud resource changes, real mail sends, calendar writes, scored benchmark runs or PROCESS_LOG edits. No shared schema changes.
+- Deviations / blockers / proposed backlog: none. Phase 5 evidence is required only to open Jev primary, not to complete its closed-gate implementation.

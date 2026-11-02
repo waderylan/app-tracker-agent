@@ -5,13 +5,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Type } from 'typebox';
 import { modelServer } from '../fixtures/phase2/http.ts';
-import { createOllamaClient, createNimClient, ModelError } from '../../router/clients.ts';
+import { createOllamaClient, createNimClient, decoded, ModelError } from '../../router/clients.ts';
 import { createRouter } from '../../router/router.ts';
 import { canaryGuard } from '../../router/canary.ts';
 import { redact } from '../../pipeline/src/core/redaction.ts';
 const emailId='0123456789abcdef';
 const request={task:'classify',emailId,privacy:'job' as const,input:redact(emailId,'Synthetic technical interview'),instruction:'Classify synthetic data.',schema:Type.Object({label:Type.Literal('invite')},{additionalProperties:false})};
 const time={now:()=>new Date('2026-11-02T18:00:00.000Z')};
+test('explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail',()=>{
+ const schema=Type.Object({event_start:Type.String({pattern:'^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$'})});
+ assert.equal(decoded({event_start:'2026-11-06T10:00:00-08:00'},schema).event_start,'2026-11-06T18:00:00.000Z');
+ assert.throws(()=>decoded({event_start:'2026-02-31T18:00:00+00:00'},schema),ModelError);
+ assert.throws(()=>decoded({event_start:'2026-11-06T18:00:00'},schema),ModelError);
+});
 test('native Ollama controls, NIM thinking switch, response identity and 404 backup',async()=>{
  const server=await modelServer((path,payload)=> payload.model==='missing' ? {status:404} : {body:path==='/api/chat' ? {model:'gemma4:e4b-response',message:{content:'{"label":"invite"}'},prompt_eval_count:12,eval_count:3} : {model:'nim-response-version',choices:[{message:{content:'{"label":"invite"}'}}],usage:{prompt_tokens:15,completion_tokens:4}}});
  try {

@@ -4,53 +4,59 @@ TAP version 13
 # Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
 ok 1 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
   ---
-  duration_ms: 180.6689
+  duration_ms: 185.9812
   type: 'test'
   ...
 # Subtest: pending private work retries in bounded batches after local recovery
 ok 2 - pending private work retries in bounded batches after local recovery
   ---
-  duration_ms: 50.2982
+  duration_ms: 53.3869
   type: 'test'
   ...
 # Subtest: interrupted offer commits recover missing effects without another model call
 ok 3 - interrupted offer commits recover missing effects without another model call
   ---
-  duration_ms: 424.4191
+  duration_ms: 440.1432
   type: 'test'
   ...
 # Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
 ok 4 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
   ---
-  duration_ms: 95.4316
+  duration_ms: 99.3856
   type: 'test'
   ...
 # Subtest: overlap skips writes and stale dead-process lock is recovered
 ok 5 - overlap skips writes and stale dead-process lock is recovered
   ---
-  duration_ms: 60.3677
+  duration_ms: 58.5731
   type: 'test'
   ...
 # Subtest: actions and bounded knowledge fold once while preserving other USER sections
 ok 6 - actions and bounded knowledge fold once while preserving other USER sections
   ---
-  duration_ms: 115.9343
+  duration_ms: 114.5888
   type: 'test'
   ...
 # Subtest: notification failure retries its saved intent next run and source auth failure skips
 ok 7 - notification failure retries its saved intent next run and source auth failure skips
   ---
-  duration_ms: 65.4515
+  duration_ms: 68.0695
   type: 'test'
   ...
-1..7
-# tests 7
+# Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+ok 8 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+  ---
+  duration_ms: 348.5782
+  type: 'test'
+  ...
+1..8
+# tests 8
 # suites 0
-# pass 7
+# pass 8
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1885.6535
+# duration_ms 2319.7118
 
 PASS

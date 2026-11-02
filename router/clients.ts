@@ -24,7 +24,7 @@ export function endpoint(baseUrl: string, path: string): string {
 }
 export async function postJson(url: string, payload: any, headers: Record<string,string>, timeoutMs: number, fetcher: typeof fetch = fetch): Promise<any> {
   let response: Response;
-  try { response = await fetcher(url, { method:'POST', headers:{'content-type':'application/json',...headers}, body:JSON.stringify(payload), signal:AbortSignal.timeout(timeoutMs) }); }
+  try { response = await fetcher(url, { method:'POST', redirect:'error', headers:{'content-type':'application/json',...headers}, body:JSON.stringify(payload), signal:AbortSignal.timeout(timeoutMs) }); }
   catch { throw new ModelError('timeout'); }
   if (!response.ok) { await response.body?.cancel(); throw new ModelError(response.status === 429 ? '429' : 'timeout',{status:response.status}); }
   try { return await response.json(); } catch { throw new ModelError('invalid_json'); }
@@ -32,12 +32,23 @@ export async function postJson(url: string, payload: any, headers: Record<string
 export function decoded(value: unknown, schema: any): any {
   let data: any;
   try { data = typeof value === 'string' ? JSON.parse(value) : value; } catch { throw new ModelError('invalid_json'); }
+  if(data && typeof data==='object' && !Array.isArray(data)) {
+    data={...data};
+    for(const key of ['deadline','event_start','event_end']) {
+      const date=data[key];
+      if(typeof date==='string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(date)) {
+        const parsed=new Date(date), day=new Date(date.slice(0,10)+'T00:00:00Z');
+        if(!Number.isFinite(parsed.getTime())||!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==date.slice(0,10))throw new ModelError('invalid_json');
+        data[key]=parsed.toISOString();
+      }
+    }
+  }
   if (!Check(schema,data)) throw new ModelError('invalid_json');
   return data;
 }
 export const tokenCount = (value: any) => Number.isSafeInteger(value) && value >= 0 ? value : null;
 export function modelIdentity(body: any): string {
-  if (typeof body?.model !== 'string' || !body.model.trim()) throw new ModelError('invalid_json');
+  if (typeof body?.model !== 'string' || body.model.length>200 || !/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(body.model)) throw new ModelError('invalid_json');
   return body.model;
 }
 export function createOllamaClient(options: { model?: string; baseUrl?: string; timeoutMs?: number; fetcher?: typeof fetch } = {}): ModelClient {

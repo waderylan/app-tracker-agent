@@ -5,6 +5,7 @@ import { redact } from './core/redaction.ts';
 import { domainMatch, senderAddress, type Mail } from './core/linking.ts';
 import { ModelError, type ModelRequest } from '../../router/clients.ts';
 import type { Router } from '../../router/router.ts';
+import { jevPolicy } from '../../router/gate.ts';
 
 const choice = (values: readonly string[]) => Type.Union(values.map(value=>Type.Literal(value)));
 const nullable = (schema: any) => Type.Union([schema,Type.Null()]);
@@ -56,8 +57,9 @@ export function checkTaskDates(value: any): void {
   if (value.event_start && value.event_end && Date.parse(value.event_end)<=Date.parse(value.event_start)) throw new ModelError('invalid_json');
 }
 
-export function createTasks(options: { router: Router; domains: Domains; tokenCap?: number }) {
+export function createTasks(options: { router: Router; domains: Domains; tokenCap?: number; jev?:{gatePassed:boolean;threshold:number;qualification?:unknown} }) {
   const {router,domains}=options;
+  const policy=jevPolicy(options.jev ?? {gatePassed:false,threshold:0.8},options.jev?.qualification);
   function request(mail: Mail, task: keyof typeof taskSchemas, privacy: ModelRequest['privacy'], instruction: string): ModelRequest {
     const id=emailId(mail.messageId);
     const text=`From: ${mail.from}\nDate: ${mail.receivedAt}\nSubject: ${mail.subject}\n\n${mail.body}`;
@@ -66,7 +68,7 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
   async function call(route:'gemma'|'nim'|'jev', req:ModelRequest, decision:any) {
     for (let retry=0;;retry++) {
       try { const result=await router.call(route,req,decision);checkTaskDates(result.value);return result; }
-      catch (error) {if (!(error instanceof ModelError) || error.outcome!=='invalid_json' || retry>=1) throw error;}
+      catch (error) {if (!(error instanceof ModelError) || error.outcome!=='invalid_json' || retry>=1 || route==='jev') throw error;}
     }
   }
   async function queued(mail: Mail, task: string, from: string, reason: PendingWork['reason']): Promise<never> {
@@ -74,7 +76,7 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
     throw new PendingWork(reason);
   }
   return {
-    request, call,
+    request, call,policy,
     async triage(mail: Mail, trackedThread=false): Promise<{triage:'job'|'not_job';route:'rule'|'gemma'}> {
       if (deterministicTriage(mail,trackedThread,domains)) {
         await router.log({task:'triage',emailId:emailId(mail.messageId)},'rule','rule',{signals:[trackedThread?'tracked_thread':'sender_domain']});
@@ -89,7 +91,24 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
     },
     async classify(mail: Mail): Promise<any> {
       const req=request(mail,'classify','job',`Classify label from ${labels.join(', ')}. Stage is only for invite, otherwise null; invite without a named stage is unknown. Extract UTC deadline only for invite oa/take_home, deadline_reminder, offer, or info_request. Extract event_start/end only for invite or scheduling_update. Null for absent fields; do not invent dates or times.`);
-      try {const result=await call('nim',req,{property:'accuracy_need'});return {...result.value,provisional:false};}
+      let nimDecision:any={property:'accuracy_need',signals:policy.primary==='nim'?[`jev:${policy.reason}`]:[]};
+      let temporal:ModelRequest|null=null;
+      let selected:any=null;
+      if(policy.primary==='jev') {
+        const signals=policy.mode==='structural'?structuralSignals(mail,domains,options.tokenCap):[];
+        try {
+          const result=await call('jev',request(mail,'decision','job','Choose label and stage from the locked choice lists.'),{property:'accuracy_need',signals,threshold:policy.mode==='probability'?policy.threshold:undefined,escalated:signals.length>0});
+          const escalate=policy.mode==='probability'?(result.confidence ?? 0)<policy.threshold:signals.length>0;
+          if(escalate)nimDecision={property:policy.mode==='structural'?'complexity_signal':'accuracy_need',signals:policy.mode==='structural'?signals:['low_confidence'],fallback_from:'jev',escalated:true};
+          else {
+            selected=result.value;
+            if(!needsTimes(selected.label,selected.stage))return {...selected,deadline:null,event_start:null,event_end:null,provisional:false};
+            temporal=request(mail,'times','job',`The label is ${selected.label}, stage ${selected.stage}. Extract UTC deadline only for invite oa/take_home, deadline_reminder, offer, or info_request; event times only for invite or scheduling_update. Null for absent values.`);
+            nimDecision={property:'accuracy_need',signals:['temporal_fields']};
+          }
+        } catch(error) {if(!(error instanceof ModelError))throw error;nimDecision={property:'availability',fallback_from:'jev'};}
+      }
+      try {const result=await call('nim',temporal ?? req,nimDecision);return {...(temporal?selected:{}),...result.value,provisional:false};}
       catch(error) {
         if (!(error instanceof ModelError)) throw error;
         try {return {...(await call('gemma',req,{property:'availability',fallback_from:'nim',provisional:true})).value,provisional:true};}

@@ -4,25 +4,25 @@ TAP version 13
 # Subtest: domain/tracked-thread rules precede local triage; non-job summaries never reach cloud
 ok 1 - domain/tracked-thread rules precede local triage; non-job summaries never reach cloud
   ---
-  duration_ms: 20.46
+  duration_ms: 11.5917
   type: 'test'
   ...
 # Subtest: NIM classification receives only redacted jobs; outage uses provisional local classification then queues
 ok 2 - NIM classification receives only redacted jobs; outage uses provisional local classification then queues
   ---
-  duration_ms: 13.2052
+  duration_ms: 7.3323
   type: 'test'
   ...
 # Subtest: structural signals select NIM; invalid local extraction retries once before escalation
 ok 3 - structural signals select NIM; invalid local extraction retries once before escalation
   ---
-  duration_ms: 75.0764
+  duration_ms: 31.9278
   type: 'test'
   ...
 # Subtest: deadline kinds and invalid temporal output are checked before acceptance
 ok 4 - deadline kinds and invalid temporal output are checked before acceptance
   ---
-  duration_ms: 5.7028
+  duration_ms: 1.8395
   type: 'test'
   ...
 1..4
@@ -33,6 +33,6 @@ ok 4 - deadline kinds and invalid temporal output are checked before acceptance
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2050.8783
+# duration_ms 919.5662
 
 PASS
