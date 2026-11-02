@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: artifact validation rejects stale facts, real domains, missing bindings and hidden decisions
 ok 1 - artifact validation rejects stale facts, real domains, missing bindings and hidden decisions
   ---
-  duration_ms: 275.1608
+  duration_ms: 280.6349
   type: 'test'
   ...
 # Subtest: duplicate prose is detected rather than counted as separate authored coverage
 ok 2 - duplicate prose is detected rather than counted as separate authored coverage
   ---
-  duration_ms: 248.3691
+  duration_ms: 247.8086
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - duplicate prose is detected rather than counted as separate authored cove
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 795.9449
+# duration_ms 759.7027
 
 PASS

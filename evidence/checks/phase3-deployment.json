@@ -1,0 +1,123 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T21:32:24.489Z",
+  "status": "PASS",
+  "environment": "cloud-run-instance",
+  "project": "csci-599-hw3",
+  "region": "us-west1",
+  "instance": "job-assistant",
+  "source_commit": "b5834570c98397e3bf7d04f0d9292aa2077f26e7",
+  "phase3_reviewed_base": "cbdb5ea",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a459d9a437a86afe4b11055303777d686429a4dc63a77385ceec0318c9943c80",
+  "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+  "generation": "6",
+  "observed_generation": "6",
+  "terminal_condition": {
+    "type": "Running",
+    "state": "CONDITION_SUCCEEDED",
+    "message": "Started instance in 2.36s.",
+    "lastTransitionTime": "2026-11-02T21:22:37.998129Z"
+  },
+  "restart_policy": "ON_FAILURE",
+  "resources": {
+    "limits": {
+      "cpu": "2",
+      "memory": "2Gi"
+    }
+  },
+  "identity_preserved": true,
+  "existing_environment_preserved": true,
+  "google_secret": "a3-google-pipeline",
+  "simulator_credentials_deployed": false,
+  "google_client": "pipeline",
+  "gog": "v0.47.1",
+  "checks": {
+    "public_health": true,
+    "websocket_upgrade": true,
+    "authenticated_tool_inventory": true,
+    "registered_read_tools": true,
+    "google_sources_read_only": true,
+    "empty_inbox_poll": true,
+    "workspace_upgrade": true,
+    "five_skills": true,
+    "openai_oauth_inference": true,
+    "gemma_inference": true,
+    "non_root": true,
+    "zero_effective_capabilities": true,
+    "snapshot_checksum": true,
+    "state_restored": true,
+    "wrong_channel_approval_refused": true
+  },
+  "snapshot_before_update": {
+    "boot_id": "4d64edbd-65d9-4d6c-985f-36fc39541360",
+    "completed_at": "2026-11-02T21:15:29.611Z",
+    "path": "snapshots/2026-11-02T21-15-28-252Z-4d64edbd-65d9-4d6c-985f-36fc39541360-a6251b46-d148-4293-ad0b-10f71bc4bc81",
+    "manifest_sha256": "8b5236ae64d2dd4238d6b3eb37b953b0478898a91477b4518d3e9931f689c720"
+  },
+  "lifecycle": [
+    {
+      "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+      "event": "cloud_probes_complete",
+      "ts": "2026-11-02T21:27:42.948Z",
+      "v": 1
+    },
+    {
+      "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+      "event": "healthy",
+      "local_test": false,
+      "ts": "2026-11-02T21:27:38.948Z",
+      "v": 1
+    },
+    {
+      "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "result_keys": [
+        "provider",
+        "status",
+        "latencyMs",
+        "results"
+      ],
+      "results": [
+        {
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ],
+          "status": "ok"
+        }
+      ],
+      "status": "ok",
+      "ts": "2026-11-02T21:27:36.854Z",
+      "v": 1
+    },
+    {
+      "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+      "client": "pipeline",
+      "event": "google_credentials_ready",
+      "ts": "2026-11-02T21:22:50.067Z",
+      "v": 1
+    },
+    {
+      "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+      "event": "state_restored",
+      "restored": true,
+      "ts": "2026-11-02T21:22:47.327Z",
+      "v": 1
+    }
+  ],
+  "automatic_jobs": [
+    "snapshot",
+    "logexport"
+  ],
+  "real_mail_sends": 0,
+  "calendar_writes": 0,
+  "telegram_network_sends_during_tool_checks": 0,
+  "live_telegram_identity_verified": false,
+  "live_google_write_path_verified": false,
+  "full_phase3_gate": "BLOCKED: inherited IT-1",
+  "git_merge": false,
+  "git_push": false
+}

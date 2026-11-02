@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T21:28:23.933Z",
+  "environment": "cloud-run-instance",
+  "source_commit": "b583457",
+  "status": "PASS",
+  "uid": 1000,
+  "effective_tools": [
+    "jobs_list",
+    "jobs_get",
+    "jobs_stats",
+    "email_list",
+    "email_get",
+    "email_draft",
+    "calendar_list",
+    "calendar_propose",
+    "kb_propose",
+    "weather_forecast",
+    "research_search"
+  ],
+  "registered_tools": 11,
+  "commands": 5,
+  "google": {
+    "pipeline_grant": true,
+    "mail_listing": true,
+    "mail_count": 0,
+    "calendar_listing": true,
+    "event_count": 0,
+    "account_writes": 0
+  },
+  "empty_poll": true,
+  "tools": {
+    "jobs_list": true,
+    "jobs_stats": true,
+    "email_list": true,
+    "calendar_list": true,
+    "weather_forecast": true
+  },
+  "record_count": 0,
+  "email_count": 0,
+  "weather_days": 1,
+  "wrong_channel_approval_refused": true,
+  "workspace_migrated": true,
+  "skills": [
+    "calendar",
+    "email",
+    "job-tracker",
+    "weather",
+    "web-search"
+  ],
+  "gog_version": "v0.47.1 (cbb7f01f 2026-10-27T02:50:07Z)",
+  "maintenance_jobs": [
+    "snapshot",
+    "logexport"
+  ],
+  "real_mail_sends": 0,
+  "calendar_writes": 0,
+  "telegram_network_sends": 0,
+  "live_telegram_identity_verified": false,
+  "live_model_injection_robustness": false,
+  "full_phase_gate": "BLOCKED: inherited IT-1"
+}

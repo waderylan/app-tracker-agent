@@ -4,43 +4,43 @@ TAP version 13
 # Subtest: login helper opens only the official OAuth flow with the expected local callback
 ok 1 - login helper opens only the official OAuth flow with the expected local callback
   ---
-  duration_ms: 1.1758
+  duration_ms: 2.4262
   type: 'test'
   ...
 # Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
 ok 2 - instance manifest binds secret references and rejects public inference targets and mismatched origins
   ---
-  duration_ms: 2.3118
+  duration_ms: 3.1298
   type: 'test'
   ...
 # Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
 ok 3 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
   ---
-  duration_ms: 1.5064
+  duration_ms: 1.9535
   type: 'test'
   ...
 # Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
 ok 4 - append probe checks new writer process visibility after each append and removes only its synthetic file
   ---
-  duration_ms: 231.3351
+  duration_ms: 276.0763
   type: 'test'
   ...
 # Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
 ok 5 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
   ---
-  duration_ms: 50.131
+  duration_ms: 63.9946
   type: 'test'
   ...
 # Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
 ok 6 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
   ---
-  duration_ms: 27.7428
+  duration_ms: 31.5554
   type: 'test'
   ...
 # Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
 ok 7 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
   ---
-  duration_ms: 23.7554
+  duration_ms: 24.9047
   type: 'test'
   ...
 1..7
@@ -51,6 +51,6 @@ ok 7 - gateway probe observes health and WebSocket upgrade without claiming auth
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1095.1275
+# duration_ms 1627.1159
 
 PASS

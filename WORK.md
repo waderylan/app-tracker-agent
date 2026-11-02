@@ -3,11 +3,21 @@
 ## Phase 3 deployment
 
 - Owner request: deploy the corrected Phase 3 branch at cbdb5ea and verify the running instance.
-- Allowed paths: deploy/, plugin/container-check.ts, tests/, evidence/checks/, evidence/isolation/, evidence/routing/, evidence/persistence/, docs/DEPLOYMENT.md and WORK.md; ignored scratch/deployment-phase3/ for manifests and diagnostics. The main checkout account registry may record changed credential locations without secret values.
+- Allowed paths: deploy/, plugin/container-check.ts, tests/, evidence/checks/, evidence/isolation/, evidence/routing/, evidence/persistence/, docs/DEPLOYMENT.md, README.md (deployment pointer) and WORK.md; ignored scratch/deployment-phase3/ for manifests and diagnostics. The main checkout account registry may record changed credential locations without secret values.
 - Targets: existing job-assistant Cloud Run Instance, registry, bucket and named secrets in csci-599-hw3/us-west1; official gogcli release; npm registry; existing model endpoints; William's Google account for read-only verification.
 - Work: verify the three review fixes, package pinned gog and pipeline modules, hydrate only the existing pipeline Google grant through Secret Manager, preserve runtime identity/state/OAuth, deploy an immutable image and verify current live tools, workspace, sources, isolation and model connectivity.
 - Acceptance: Phase 3 verify/runtime/container and integrated regression checks; immutable running-image readback; healthy startup; authenticated registered tool reads and refused unapproved write commands; read-only Google source probes; saved metadata-only deployment evidence and updated DEPLOYMENT.md.
 - Boundaries: no Git merge/push, real email sends, calendar/inbox mutations, simulator deployment, cron registration, Phase 2 quality fixes, Jev qualification or PROCESS_LOG.md edits. IT-1 and the full Phase 3 gate remain blocked as documented.
+
+### Deployment review
+
+- Status: deployed and verified on the existing instance. Current state, image and operating instructions are in docs/DEPLOYMENT.md; metadata-only acceptance is evidence/checks/phase3-deployment.json.
+- Source: reviewed Phase 3 fixes at cbdb5ea; deployment packaging at b583457. Added checksum-pinned Linux gog, router image inputs and local Google keyring hydration from one named Secret Manager file. Imported only the existing pipeline grant; its services/scopes were not broadened.
+- Local checks: Phase 3 verify/runtime/container, boot and cloud suites, integrated Phase 1/2/simulator verification and production-image fresh-state restart/restore all pass. Actual Linux gog bootstrap plus Google mail/calendar listing passed locally without account writes.
+- Rollout: stopped the old instance, checked its completed shutdown receipt and byte-preserved snapshot-manifest checksum. A first manifest replacement retained the previous imported image; explicit update to the linux/amd64 digest applied Phase 3. The new boot restored the saved state and loaded Google credentials. No instance recreation was needed.
+- Live checks: correct immutable image, Running/readiness/WebSocket transport, actual OAuth and Gemma inference, authenticated effective inventory, zero effective capabilities and UID 1000; registered job/email/calendar reads, weather and wrong-channel approval refusal passed. An empty-inbox poll used seeding mode and no notices; only the two existing maintenance jobs remain scheduled.
+- Limits: inbox/calendar empty during verification; no real Google send/create, Telegram approver/non-approver delivery or live injection-robustness test. Local controls pass; inherited IT-1 keeps the full Phase 3 gate blocked. Poll/briefing/recap schedules remain Phase 4-owned. Main and PROCESS_LOG.md are unchanged; no Git push or merge.
+- Credentials: temporary local export removed after provisioning; cloud token import files are removed by bootstrap. Credential payloads and raw diagnostics are not evidence. The ignored account registry records the new secret location.
 
 ## Phase 3 review corrections
 

@@ -26,7 +26,7 @@ Build/package check: `docker build -f deploy/Dockerfile -t a3-phase3:local .`, t
 
 Phase 3 verify uses synthetic mail, scripted model responses and recording sinks. The runtime command requires local Docker and port 18912; it loads the actual entry in pinned OpenClaw, exercises a scripted agent tool loop, invokes registered commands with synthetic authenticated contexts and checks the effective inventory. No live model or Telegram calls occur. Raw container logs stay in scratch/.
 
-The gate separates local verification from full phase acceptance. IT-1 remains a measured inherited failure in [the routing evaluation](reports/routing-eval-50.md); Phase 3 does not fix or qualify the classifier. See [the security audit](security/AUDIT.md) and [WORK.md](WORK.md) for boundaries and prepared attended checks. The deployed instance is unchanged.
+The gate separates local verification from full phase acceptance. IT-1 remains a measured inherited failure in [the routing evaluation](reports/routing-eval-50.md); Phase 3 does not fix or qualify the classifier. See [the security audit](security/AUDIT.md) and [WORK.md](WORK.md) for boundaries and prepared attended checks. Current deployment state and live verification are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Gate exit codes: 1 for missing/failed local evidence; 2 when local checks pass but full acceptance is blocked or requires review. The inherited IT-1 failure currently produces exit 2.
 
