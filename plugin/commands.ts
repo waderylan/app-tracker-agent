@@ -3,6 +3,8 @@ import { readState,sourceMail } from './state.ts';
 import { redactMail,restore } from '../pipeline/src/core/redaction.ts';
 import { localDate } from '../pipeline/src/core/clock.ts';
 import { approveCalendar } from './calendar.ts';
+import { actionId as newActionId } from '../pipeline/src/core/ids.ts';
+import { statuses } from '../pipeline/src/core/enums.ts';
 
 export async function command(options:any,name:string,context:any) {
  const {config,time,store}=options;
@@ -13,6 +15,17 @@ export async function command(options:any,name:string,context:any) {
   if(name==='pending') {
    if(args.length)throw new Error('Invalid pending arguments');
    return s.pending.length?s.pending.map(a=>`${a.action_id}: ${a.type}, expires ${a.expires_at}\n/approve ${a.action_id}\n/reject ${a.action_id}`).join('\n'):'No pending actions.';
+  }
+  if(name==='jobstatus') {
+   if(args.length!==2||!s.records.has(args[0])||!statuses.includes(args[1] as any))throw new Error('Invalid status correction');
+   await store.append('actions-gw',entry(time,'status_corrected',{action_id:newActionId('g'),record_id:args[0],to:args[1]}));
+   return `Correction queued for ${args[0]}: ${args[1]}. The next poll folds it.`;
+  }
+  if(name==='forget') {
+   if(args.length!==1||!s.actions.some(e=>e.type==='kb_proposed'&&e.kb_id===args[0])&&!s.journal.some(e=>e.type==='kb_written'&&e.kb_id===args[0]))throw new Error('Unknown preference');
+   if(s.actions.some(e=>e.type==='kb_forgotten'&&e.kb_id===args[0]))return 'Already handled.';
+   await store.append('actions-gw',entry(time,'kb_forgotten',{action_id:newActionId('g'),kb_id:args[0]}));
+   return `Removal queued for ${args[0]}. The next poll folds it.`;
   }
   if(!['approve','reject'].includes(name))throw new Error('Unknown command');
   if(args.length!==1||!/^g[0-9a-hjkmnp-tv-z]{5}$|^p[0-9a-hjkmnp-tv-z]{5}$/.test(args[0]))throw new Error('Invalid action ID');

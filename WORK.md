@@ -948,3 +948,10 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: node plugin/phase3.ts tools-calendar -> PASS; evidence/checks/tools-calendar.txt inspected. Actual Phase 2 poll proposals, calendar approval/rejection, repeat/concurrency, failed creation and merged free blocks are covered.
 - Assumptions: overlap at approval fails closed; the owner must choose another slot. Calendar title tokens bind to the latest job source at or before the proposal timestamp. No implicit duration is invented. Replacing a proposal rejects the prior pending proposal.
 - Boundary: recording calendar writes and production argv contract only. Pipeline gog remains read-only.
+
+### P3-6 review
+
+- Status: done locally. kb_propose validates bounded preferences, enforces the five-proposal daily cap and sends notices. /forget and /jobstatus require the authenticated approver and append existing actions.
+- Acceptance: node plugin/phase3.ts tools-kb -> PASS; evidence/checks/tools-kb.txt inspected. Actual poll folds proposals/corrections once and removes forgotten preferences from USER.md.
+- Assumptions: role/location proposals add one value; removing a learned value uses /forget with its proposal ID. No shared KB serialization was changed. Seed preferences remain owner-authored.
+- Failure diagnosed: a local variable shadowed the action-ID generator in commands; renamed the import and reran the behavioral check successfully.

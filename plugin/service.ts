@@ -4,7 +4,7 @@ import { readState,range,sourceMail } from './state.ts';
 import { statuses,stages,origins } from '../pipeline/src/core/enums.ts';
 import { redact,redactMail } from '../pipeline/src/core/redaction.ts';
 import { labels } from '../pipeline/src/core/enums.ts';
-import { draft } from './actions.ts';
+import { draft,preference } from './actions.ts';
 import { command } from './commands.ts';
 import { propose } from './calendar.ts';
 import { freeBlocks } from '../pipeline/src/adapters/schedule.ts';
@@ -21,6 +21,7 @@ export function createService(options:any) {
     async tool(name:string,input:any) {
       if(name==='email_draft')return draft({...options,time,store},input);
       if(name==='calendar_propose')return propose({...options,time,store},input);
+      if(name==='kb_propose')return preference({...options,time,store},input);
       const now=time.now(),s=await readState(store,now),records=[...s.records.values()];
       if(name==='calendar_list') {
         const bounds=range(input,now),events=await options.calendar.list(bounds.since,bounds.until);

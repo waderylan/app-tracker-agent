@@ -5,6 +5,7 @@ import { actionId } from '../pipeline/src/core/ids.ts';
 import { localDate } from '../pipeline/src/core/clock.ts';
 import { restore,redactMail,redact } from '../pipeline/src/core/redaction.ts';
 import { readState,sourceMail,activeDrafts } from './state.ts';
+import { validPreference } from '../pipeline/src/core/kb.ts';
 
 export function draftHash(draft:any,source:any) {
   return createHash('sha256').update(JSON.stringify([draft.source_email_id,draft.to,draft.subject,draft.draft_text,source.text,[...source.tokens]])).digest('hex');
@@ -40,6 +41,18 @@ export async function draft(options:any,input:any) {
   await store.append('actions-gw',a);
   await notice(telegram,`To: ${to}\nSubject: ${subject}\n\n${body}\n\nExpires: ${a.expires_at}\n/approve ${a.action_id}\n/reject ${a.action_id}`,a.action_id);
   return {action_id:a.action_id,subject:a.subject,draft_text:a.draft_text,expires_at:a.expires_at};
+ });
+}
+export async function preference(options:any,input:any) {
+ const {config,time,store,telegram}=options;
+ return locked(config,time,async()=>{
+  if(!validPreference(input.key,input.value)||Array.isArray(input.value)&&input.value.length!==1)throw new Error('Invalid preference');
+  const s=await readState(store,time.now());
+  if(s.actions.filter(e=>e.type==='kb_proposed'&&localDate(e.ts)===localDate(time.now())).length>=Math.min(5,config.thresholds.dailyKb))throw new Error('KB daily cap');
+  const id=actionId('k');
+  await store.append('actions-gw',entry(time,'kb_proposed',{action_id:id,kb_id:id,key:input.key,value:input.value}));
+  await notice(telegram,`Preference ${id}: ${input.key} = ${JSON.stringify(input.value)}\nApplied by the next poll.\n/forget ${id}`,id);
+  return {proposal_id:id};
  });
 }
 
