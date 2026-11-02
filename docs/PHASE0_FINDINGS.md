@@ -43,7 +43,7 @@ Spec IDs are rows in `docs/PRODUCT_SPEC.md` Appendix A. "Held" means the probe a
 | F70 | Jev request and response format | Found: `POST https://ai-gateway.vercel.sh/v1/evaluate`. Chat completions returns HTTP 400 | Resolved | s0-5 |
 | F71 | Gateway billing after credits run out | `GET /v1/credits` exists. Card billing and the exhausted-credit error were not tested | Still unknown | s0-5 |
 | F72 | Workspace path outside the state directory | `agents.defaults.workspace` works. OpenClaw writes `AGENTS.md` there; the default `<state>/workspace` is not created | Held | s0-2 |
-| F73 | Non-owners can reach native commands | With `commands.ownerAllowFrom` set to another ID, an allowed sender ran the plugin command `/probe`. `/config` and `/status` got no reply at all (owner report; gateway log shows "no queued reply payloads") | Changed. Silent drop, not a refusal message | s0-3 |
+| F73 | Non-owners can reach native commands | With `commands.ownerAllowFrom` set to another ID, an allowed sender ran the plugin command `/probe`. The built-in diagnostic commands got no reply at all (owner report; gateway log shows "no queued reply payloads") | Changed. Silent drop, not a refusal message | s0-3 |
 | A24 | Startup self-check of the effective tool list | `openclaw gateway call tools.effective --params '{"sessionKey":"agent:main:main"}' --json` matched the model request. Docs call it a preview | Mechanism found | s0-1 |
 
 ## Other facts found

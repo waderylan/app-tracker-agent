@@ -191,7 +191,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Results:
   - F21: a Telegram sender's ID reaches the command handler (`senderId` equals the Telegram user ID); `channel` is `telegram`. `senderIsOwner` is not a field. `isAuthorizedSender` is TRUE for an allow-listed sender.
   - F22: `dmPolicy: allowlist` with `allowFrom` excluding the owner blocked the owner's message (0 model requests). An allow-listed sender's message reached the model.
-  - F73: with `commands.ownerAllowFrom` listing another ID, the allow-listed owner could run the plugin command `/probe`, while the built-in `/config` and `/status` received no reply at all (owner report; the gateway log says "visible channel turn dispatched with no queued reply payloads"). So a chat-allowed non-owner is not refused with a message; owner-only and some inline commands are silently dropped.
+  - F73: with `commands.ownerAllowFrom` listing another ID, the allow-listed owner could run the plugin command `/probe`, while the built-in diagnostic commands received no reply at all (owner report; the gateway log says "visible channel turn dispatched with no queued reply payloads"). So a chat-allowed non-owner is not refused with a message; owner-only and some inline commands are silently dropped.
   - Bot API `sendMessage` succeeds while the gateway long-polls.
   - With `plugins.allow` listing only `probe-plugin`, the configured Telegram channel still started (3 plugins loaded: memory-core, probe-plugin, telegram).
   - A Telegram direct message maps to session `agent:main:main`. Replies to commands go straight to Telegram and are not in the session transcript.

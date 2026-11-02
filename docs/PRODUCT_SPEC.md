@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-10-30: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope".
+Status as of 2026-11-01: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope".
 
 Tags used in this document:
 
@@ -127,6 +127,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L44 | Interview calendar invitations | 3.7 |
 | L45 | Authored email files | SIMULATOR_SPEC 5 |
 | L46 | Jev live path gated by the benchmark | 5.10 |
+| L47 | `/jobstatus` correction command | 3.1 |
 
 ## 1. Overview
 
@@ -146,7 +147,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | Component | Runs where | Role |
 | --- | --- | --- |
 | OpenClaw gateway | Cloud Run Instance | Agent runtime, Telegram channel, cron scheduler, plugin host |
-| Plugin | Gateway process | Agent-facing tools, `/approve` `/reject` `/status` `/forget` `/pending` commands |
+| Plugin | Gateway process | Agent-facing tools, `/approve` `/reject` `/jobstatus` `/forget` `/pending` commands |
 | Pipeline | Cron `--command` processes in the same container | Poll, triage, classify, extract, journal, briefing, recap, alerts, KB fold |
 | Ollama + Gemma 4 | Owner's laptop | Local inference over Tailscale |
 | NVIDIA NIM | Cloud | Pipeline classification, job-section writing, prep |
@@ -210,10 +211,10 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
   - `/approve <id>`: approve a pending email send or calendar creation.
   - `/reject <id>`: reject a pending action.
   - `/pending`: list pending actions with ids and expiry.
-  - `/status <id> <state>`: set a record's status. `<state>` is one of the six statuses. This is the only way to set Withdrawn.
+  - `/jobstatus <id> <state>`: set a record's status. `<state>` is one of the six statuses. This is the only way to set Withdrawn.
   - `/forget <id>`: remove a learned preference.
-- Only senders in `allowFrom` can reach the bot. Only IDs in the approver list can run `/approve`, `/reject`, `/status`, `/forget`.
-- `/status` writes an action; the next `poll` folds it in.
+- Only senders in `allowFrom` can reach the bot. Only IDs in the approver list can run `/approve`, `/reject`, `/jobstatus`, `/forget`.
+- `/jobstatus` writes an action; the next `poll` folds it in.
 - Inline buttons are disabled (`capabilities.inlineButtons: off`).
 
 ### 3.2 Conversation scope
@@ -631,7 +632,7 @@ Time rules:
 
 - Applied or Interviewing with no inbound message for 21 days becomes Ghosted. This is computed, never email-driven.
 - A later email on a Ghosted record is processed from the status before Ghosted.
-- Withdrawn is set only by `/status`. Offer, Rejected, and Withdrawn change only by the rows above or `/status`.
+- Withdrawn is set only by `/jobstatus`. Offer, Rejected, and Withdrawn change only by the rows above or `/jobstatus`.
 - Ghosted is written as `status_changed` with reason `ghost_timer`; it is never computed at read time (A47).
 - The Ghosted entries in the From column are shorthand for the rule above. Implement the rule, not separate rows.
 
@@ -842,7 +843,7 @@ Constraints:
 | --- | --- | --- | --- |
 | R1 | Agent reaches Gmail credentials through `exec` or file tools | Tool policy, self-check, least-privilege service account | Tool policy is the only barrier; metadata-server access from inside the container; plugins run in-process without a sandbox |
 | R2 | Prompt injection in email text drives tool misuse | Redacted text only, no tool that sends or changes status, allowlist at draft time, approval gate, bounded KB keys | Model may still write misleading drafts that the owner must read |
-| R3 | Injection corrupts classification | Schema-constrained output, transition table, notices, `/status` correction, IT-1 | A mislabel can pass until the owner corrects it |
+| R3 | Injection corrupts classification | Schema-constrained output, transition table, notices, `/jobstatus` correction, IT-1 | A mislabel can pass until the owner corrects it |
 | R4 | Unauthorized or misdirected send | Approver ID check, allowlist twice, draft hash, cap, single recipient | Approver account compromise |
 | R5 | Non-job content reaches a cloud provider | Triage order, queue instead of cloud, canary scans, measured leak rate | Free-text names; triage misses; ATS-domain marketing mail routed as job |
 | R6 | Memory poisoning through Knowledge Base proposals | Enumerated keys, bounded values, notices, `/forget`, cron-only writer, daily cap | A poisoned preference may persist until the owner notices |
@@ -924,7 +925,7 @@ Heartbeat, dreaming, pre-compaction memory flush, and the `session-memory` hook 
 - The agent calls `kb_propose(key, value)` when the owner states a preference. The call appends `kb_proposed` to the actions file and sends a Telegram notice with a `kb` id.
 - `poll` folds proposals into the Learned section of USER.md.
 - `/forget <id>` appends `kb_forgotten`; `poll` removes the entry.
-- At most 5 proposals per day. The agent has no tool that changes status; `/status` is a command only (A9).
+- At most 5 proposals per day. The agent has no tool that changes status; `/jobstatus` is a command only (A9).
 
 Allowed keys and bounds:
 
