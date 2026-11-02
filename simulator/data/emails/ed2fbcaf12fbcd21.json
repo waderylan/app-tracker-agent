@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ed2fbcaf12fbcd21",
+  "fingerprint": "6d5b4c0837a41c16e9bd0386f5507000ccb02fc8d204fb5e868afb0520e37433",
+  "subject": "Elderwold Systems: Software Engineer - Platform",
+  "sender_name": "Elderwold Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference d2fbcaf12fbcd21. Details: https://rosterquay.example/reference/ed2fbcaf12fbcd21\nHiring operations"
+}

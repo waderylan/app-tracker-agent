@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e96a753879703f2f",
+  "fingerprint": "aeef1df38f06cadb177d02342eb19bb23f01e20f17a8c86a49d012eb8c368f3e",
+  "subject": "Ashenmere Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Ashenmere Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 96a753879703f2f. Details: https://ledgerfern.example/reference/e96a753879703f2f\nCandidate support"
+}

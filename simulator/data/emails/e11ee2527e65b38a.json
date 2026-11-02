@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e11ee2527e65b38a",
+  "fingerprint": "a21c85c1b905206adbca39ad762f1724387ba7b01b700aac4555816654f1ae50",
+  "subject": "Dapplewick Systems: Member of Technical Staff - Platform",
+  "sender_name": "Dapplewick Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference 11ee2527e65b38a. Details: https://ledgerfern.example/reference/e11ee2527e65b38a\nRecruiting team"
+}

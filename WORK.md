@@ -484,3 +484,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Assumptions: five-word shingle similarity threshold 0.94; 80-2500 body characters. No runtime text generation or new dependencies.
 - Owner work: 50-email semantic review remains P5-3.
 - Proposed Backlog items: none.
+
+### P5-3 Authored scenario content
+
+- Status: done.
+- Acceptance: node tests/check.ts sim-validate; evidence/checks/sim-validate.txt ends PASS.
+- Owner review: Rylan Wade replied approved to the prepared 50-email review packet on 2026-11-02.
+- Changed: 452 saved email artifacts with invitation descriptions, the canonical plan and simulator/authoring/REVIEW.md. The authoring session used an ignored scratch materialization helper; runtime simulator code only reads saved prose and renders declared bindings.
+- Coverage: all locked labels, compensation, deadlines, varied vendor messages, noise, positive-then-silence and the one filled-role final cancellation.
+- Assumptions: canonical dates are authoring coordinates; live placement shifts all dates through declared bindings. Vendor and noise variants are intentionally reused with distinct facts.
+- Proposed Backlog items: none.

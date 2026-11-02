@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e4fe56e9d0fd203e",
+  "fingerprint": "0aab1f25aece348efc77042f2d9189e695a68518f1515c9ec8a3402afa9991a6",
+  "subject": "Stackmere Letter: For your records",
+  "sender_name": "Stackmere Letter",
+  "body": "Stackmere Letter published a new issue about testing data pipelines. Topics include input contracts, stale caches and retry storms. The subscription is unchanged and this notice requires no action. Thanks for reading the monthly digest.\n\nNotice 4fe56e9d0fd203e. https://newsletter.example/notice/e4fe56e9d0fd203e"
+}

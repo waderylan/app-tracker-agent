@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "eb4c12f80f639992",
+  "fingerprint": "ea74fa6b800762c4e05a8469adb90d4274466984f8513c1f9a45290fd4017b23",
+  "subject": "Briarhollow Systems: Software Engineer - Product",
+  "sender_name": "Briarhollow Systems recruiting",
+  "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference b4c12f80f639992. Details: https://candidateweald.example/reference/eb4c12f80f639992\nTalent coordinator"
+}

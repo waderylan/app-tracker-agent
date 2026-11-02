@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e6d64e5883b55c80",
+  "fingerprint": "bc1828f80a849aeb71359a0ea20bc2b6fc304a5bd6b024f7a486ad93e7b1f8a0",
+  "subject": "Mintfen Brokerage: New activity",
+  "sender_name": "Mintfen Brokerage",
+  "body": "Your annual investment document is ready in Mintfen Brokerage account {{canary}}. The notice lists proceeds of USD 3,482.77. Save the statement for your records and use the secure account portal for any account questions.\n\nNotice 6d64e5883b55c80. https://brokerage.example/notice/e6d64e5883b55c80"
+}

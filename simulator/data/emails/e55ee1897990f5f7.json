@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e55ee1897990f5f7",
+  "fingerprint": "a91d4ea0aad95c4e1678503e7b6008a9249ddce95ca904bc0c0af58d2dc45cd7",
+  "subject": "Briarquay Systems: Applied AI Engineer - Product",
+  "sender_name": "Briarquay Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 55ee1897990f5f7. Details: https://hirewold.example/reference/e55ee1897990f5f7\nRecruiter"
+}

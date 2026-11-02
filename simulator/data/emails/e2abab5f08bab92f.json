@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e2abab5f08bab92f",
+  "fingerprint": "dff7e6e5a0e8a6f1a8003cfaed6811c1a8cb457345234f7f2ef4ca2bd31c906f",
+  "subject": "Elderreach Systems: Software Engineer - Platform",
+  "sender_name": "Elderreach Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference 2abab5f08bab92f. Details: https://ledgerfern.example/reference/e2abab5f08bab92f\nHiring operations"
+}

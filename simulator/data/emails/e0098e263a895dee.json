@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "e0098e263a895dee",
+  "fingerprint": "cea848074f4e10dd59d6d2956a6b1b742d4b681e96e9b95debf066e24432174a",
+  "subject": "Re: Thistlemere Data: Applied AI Engineer",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 0098e263a895dee. Details: https://rosterquay.example/reference/e0098e263a895dee\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

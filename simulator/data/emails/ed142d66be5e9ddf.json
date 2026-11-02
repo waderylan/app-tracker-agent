@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ed142d66be5e9ddf",
+  "fingerprint": "e0d3662ed6a6e2658b0806711bad6ef4663e912d9ce0f78a8e005d982d5fc008",
+  "subject": "Briarwick Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Briarwick Systems recruiting",
+  "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference d142d66be5e9ddf. Details: https://stagebriar.example/reference/ed142d66be5e9ddf\nRecruiter"
+}

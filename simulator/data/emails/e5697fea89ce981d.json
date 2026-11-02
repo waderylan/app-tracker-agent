@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "e5697fea89ce981d",
+  "fingerprint": "7491a7b12a914b2e3e0199f113a3e9723983fed1f0f14c96765f8159c479608a",
+  "subject": "Re: Vellumreach Systems: Software Engineer",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "William,\n\nYour next step with {{company}} is a {{round}} for the {{role}} position. Meeting time: {{event_start}} to {{event_end}}. Bring an example of a system you built and be ready to explain its failure modes. Let us know whether you can attend.\n\nReference 5697fea89ce981d. Details: https://candidateweald.example/reference/e5697fea89ce981d\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

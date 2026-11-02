@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e96a78d8d05afafc",
+  "fingerprint": "f101f96668c18a4648aab44e98dd910f3d28fc4b822df5a86da4e9f6055b7d77",
+  "subject": "Ashenfen Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenfen Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 96a78d8d05afafc. Details: https://candidateweald.example/reference/e96a78d8d05afafc\nTalent coordinator"
+}

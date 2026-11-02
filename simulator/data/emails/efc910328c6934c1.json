@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "efc910328c6934c1",
+  "fingerprint": "c403bcb06b3bbf08a7907f7a9c3946bceed77f792a98a6e300d0cc529bc1bc20",
+  "subject": "Ashenreach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenreach Systems recruiting",
+  "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference fc910328c6934c1. Details: https://rosterquay.example/reference/efc910328c6934c1\nRecruiter"
+}

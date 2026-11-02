@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ed8a9edb56a139d2",
+  "fingerprint": "d3acf8f120faef68eeb42097503f5f15caef4ba010c306474246ee778225cf02",
+  "subject": "Ashenwold Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference d8a9edb56a139d2. Details: https://stagebriar.example/reference/ed8a9edb56a139d2\nHiring operations"
+}

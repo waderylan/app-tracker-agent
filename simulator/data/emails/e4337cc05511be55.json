@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e4337cc05511be55",
+  "fingerprint": "222850e6c5adfc770545515c94b38f765cb955dcc3d478bd035b58af26857d7d",
+  "subject": "Ashencombe Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashencombe Systems recruiting",
+  "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference 4337cc05511be55. Details: https://stagebriar.example/reference/e4337cc05511be55\nHiring operations"
+}

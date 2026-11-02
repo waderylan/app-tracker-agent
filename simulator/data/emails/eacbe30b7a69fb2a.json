@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "eacbe30b7a69fb2a",
+  "fingerprint": "23a62e3f6ba4a2f4001e5f7766fa0d17bd1f2cab511027f9e4ee92643b9c4fac",
+  "subject": "Briarfen Systems: Software Engineer - Platform",
+  "sender_name": "Briarfen Systems recruiting",
+  "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference acbe30b7a69fb2a. Details: https://talentfen.example/reference/eacbe30b7a69fb2a\nPeople team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e24f8a6297380ae8",
+  "fingerprint": "0e548fe60f15c8ef3662130a0439ac9d2203e54887900fddddccb9fa5414ffd7",
+  "subject": "Fallowmere Networks: Software Engineer",
+  "sender_name": "Fallowmere Networks recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 24f8a6297380ae8. Details: https://ledgerfern.example/reference/e24f8a6297380ae8\nPeople team"
+}

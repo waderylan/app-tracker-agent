@@ -39,7 +39,7 @@ export function validateArtifacts(events: Event[], artifacts: Map<string, Artifa
       if (event.label === 'application_received' && (!body.includes(event.applied_date!) || !body.includes(event.stack))) errors.push(`confirmation-facts:${event.id}`);
       if (event.deadline && !a.body.includes('{{deadline}}')) errors.push(`deadline:${event.id}`);
       if (event.event_start && !a.body.includes('{{event_start}}')) errors.push(`event-time:${event.id}`);
-      if (event.label === 'rejection' && !/not (?:be )?mov(?:e|ing) forward|filled|closed|another candidate|not selected|unable to proceed|not proceeding/i.test(body)) errors.push(`rejection-decision:${event.id}`);
+      if (event.label === 'rejection' && !/not (?:be |to )?mov(?:e|ing) forward|filled|closed|another candidate|not selected|unable to proceed|not proceeding/i.test(body)) errors.push(`rejection-decision:${event.id}`);
       if (event.label === 'offer' && !/offer|offering/i.test(body)) errors.push(`offer-decision:${event.id}`);
       if (event.canaries.some(c => !body.includes(c))) errors.push(`canary:${event.id}`);
       if (event.calendar && event.kind === 'email' && event.calendar.operation !== 'delete' && (!a.invitation_description || render(a.invitation_description, event).length < 30)) errors.push(`invitation-description:${event.id}`);

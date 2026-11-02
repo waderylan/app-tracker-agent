@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e93304a993dc4139",
+  "fingerprint": "f734f6715514645e30c33e7b64c9a98bc68962349e7126dae799648eeaf19097",
+  "subject": "Elderhollow Systems: Software Engineer - Platform",
+  "sender_name": "Elderhollow Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 93304a993dc4139. Details: https://candidateweald.example/reference/e93304a993dc4139\nRecruiter"
+}

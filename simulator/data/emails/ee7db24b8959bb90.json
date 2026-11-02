@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ee7db24b8959bb90",
+  "fingerprint": "6477103490b8a1a25a02a3efd994dc6058a09354c350204720ae92dae0c61b72",
+  "subject": "Briarwold Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarwold Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference e7db24b8959bb90. Details: https://rosterquay.example/reference/ee7db24b8959bb90\nHiring operations"
+}

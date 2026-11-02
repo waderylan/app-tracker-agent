@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ee41b57c394a9c6e",
+  "fingerprint": "3d45b6464fad9c92e50fdd986a854d1562a022e20b21be6afd108931c214d506",
+  "subject": "Dapplereach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Dapplereach Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference e41b57c394a9c6e. Details: https://rosterquay.example/reference/ee41b57c394a9c6e\nRecruiter"
+}

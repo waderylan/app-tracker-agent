@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e467abe806dcc1ec",
+  "fingerprint": "1d2c65e20f5a52cd6e8ae6500e6dd965db9a6d19438f79740e3c776436e0f357",
+  "subject": "Cairnwold Systems: Software Engineer - Product",
+  "sender_name": "Cairnwold Systems recruiting",
+  "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference 467abe806dcc1ec. Details: https://ledgerfern.example/reference/e467abe806dcc1ec\nHiring operations"
+}

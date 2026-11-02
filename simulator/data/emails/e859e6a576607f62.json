@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e859e6a576607f62",
+  "fingerprint": "63f82b7050aa35b3298634a3262688e2dae4eac4c5406ef0da59ba7bc1612729",
+  "subject": "Cairnfen Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnfen Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference 859e6a576607f62. Details: https://hirewold.example/reference/e859e6a576607f62\nRecruiting team"
+}

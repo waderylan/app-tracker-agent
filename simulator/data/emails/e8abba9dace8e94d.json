@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e8abba9dace8e94d",
+  "fingerprint": "f664543df0f58e96b0ae90b79ee98fb2e4d1332d2926228c4fbcaf2721514e96",
+  "subject": "Cairnreach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnreach Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 8abba9dace8e94d. Details: https://stagebriar.example/reference/e8abba9dace8e94d\nRecruiting team"
+}

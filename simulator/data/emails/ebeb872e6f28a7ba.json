@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ebeb872e6f28a7ba",
+  "fingerprint": "15c20708038821a1532a77ecb86d1cb062e7768b68cb0338fc85303e8855a19a",
+  "subject": "Ashenquay Systems: Software Engineer - Platform",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference beb872e6f28a7ba. Details: https://talentfen.example/reference/ebeb872e6f28a7ba\nRecruiting team"
+}

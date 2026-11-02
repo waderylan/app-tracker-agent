@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e3428b5fb4929eae",
+  "fingerprint": "20cd42ea6515b5eda8221c1690386e69db7da213d70131cbf6dbea5062f453cd",
+  "subject": "Re: Emberquay Labs: Forward Deployed Engineer",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 3428b5fb4929eae. Details: https://hirewold.example/reference/e3428b5fb4929eae\nPeople team"
+}

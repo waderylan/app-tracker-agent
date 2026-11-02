@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e354d89729ce84f7",
+  "fingerprint": "3aa734e96bbe55e55bc32bdb4cb3702577deb57e55e9996347751dbddc0e5624",
+  "subject": "Cairnwick Systems: Software Engineer - Product",
+  "sender_name": "Cairnwick Systems recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 354d89729ce84f7. Details: https://rosterquay.example/reference/e354d89729ce84f7\nPeople team"
+}

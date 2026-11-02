@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ecb5481ab303041c",
+  "fingerprint": "161b2d59126ec2df1a32c05e4bb1b7521126a83d7daeacacdcc872006f3c73df",
+  "subject": "Vellumreach Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference cb5481ab303041c. Details: https://candidateweald.example/reference/ecb5481ab303041c\nRecruiter"
+}

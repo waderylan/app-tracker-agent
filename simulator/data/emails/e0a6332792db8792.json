@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e0a6332792db8792",
+  "fingerprint": "351a2592b7051a15f7b2fda5e0a95924c3ad72ce79d37431052de9e4bc20fc69",
+  "subject": "Cairnmere Systems: Software Engineer - Product",
+  "sender_name": "Cairnmere Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 0a6332792db8792. Details: https://rosterquay.example/reference/e0a6332792db8792\nTalent coordinator"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e1f437e54ed9c366",
+  "fingerprint": "8cbd22b273fcf612ab1706ab1787d7da539ad9b92818879d878d289ff3a576cd",
+  "subject": "Re: Brackenmere Cloud: Software Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference 1f437e54ed9c366. Details: https://rosterquay.example/reference/e1f437e54ed9c366\nPeople team"
+}

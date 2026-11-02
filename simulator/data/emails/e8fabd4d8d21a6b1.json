@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e8fabd4d8d21a6b1",
+  "fingerprint": "bb1e6021a56df4d5e1a6d0c3945dac8b436f61d6b1cd8faa9ac99a3f526f2045",
+  "subject": "Elderweald Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderweald Systems recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 8fabd4d8d21a6b1. Details: https://hirewold.example/reference/e8fabd4d8d21a6b1\nPeople team"
+}

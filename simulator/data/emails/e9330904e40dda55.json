@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e9330904e40dda55",
+  "fingerprint": "225b13f64a788f64abcb8228e52a52559ce01a20c17ef24de079aa549c34e82d",
+  "subject": "Mintfen Brokerage: Account notice",
+  "sender_name": "Mintfen Brokerage",
+  "body": "Mintfen Brokerage has posted the quarterly statement for {{canary}}. The ending account value is $24,590.18. Sign in through your usual account page if you want the full transaction listing. This automated notice cannot accept replies.\n\nNotice 9330904e40dda55. https://brokerage.example/notice/e9330904e40dda55"
+}

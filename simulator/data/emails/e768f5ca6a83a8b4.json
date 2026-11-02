@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e768f5ca6a83a8b4",
+  "fingerprint": "fef39845f2f47b8d7e06ef86bc626c553d1293dee8f57e2cfa5b66e04175704b",
+  "subject": "Briarcombe Systems: Applied AI Engineer - Platform",
+  "sender_name": "Briarcombe Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 768f5ca6a83a8b4. Details: https://rosterquay.example/reference/e768f5ca6a83a8b4\nTalent coordinator"
+}

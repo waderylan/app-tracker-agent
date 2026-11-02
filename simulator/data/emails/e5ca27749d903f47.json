@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e5ca27749d903f47",
+  "fingerprint": "0c403c79edcd768b73b931a1cc9e9146eefb023f9f51c16d9e38adbf845561ae",
+  "subject": "Alderwake Systems: Applied AI Engineer",
+  "sender_name": "Alderwake Systems recruiting",
+  "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference 5ca27749d903f47. Details: https://ledgerfern.example/reference/e5ca27749d903f47\nRecruiter"
+}
