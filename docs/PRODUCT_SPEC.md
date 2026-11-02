@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-01: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope".
+Status as of 2026-11-02: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -405,7 +405,7 @@ Rules:
 
 ### 4.8 Resources
 
-- 2 vCPUs and 2 GiB memory (A17). The one-CPU cloud restore exhibits an internal worker timeout and takes about eight minutes to reach session creation. Two CPUs pass startup, OAuth, isolation and Gemma checks; the deployment retains that margin. The assignment's one-CPU configuration is the cost-saving starting point.
+- Resource allocation, live readback and the supporting measurements are recorded in [DEPLOYMENT.md](DEPLOYMENT.md#current-resources) (A17).
 - The container's writable filesystem is in-memory and counts against memory (P: container contract, summarized). Log files, SQLite state, and transcripts use RAM; log size is capped by `logging.maxFileBytes`. Bucket files open for streaming writes use about 64 MiB each during upload (V).
 - Region `us-west1` is supported (V).
 - Health supervision (A36): the Instance startup probe uses `/startupz`. The Instance API rejects `livenessProbe` (F74, V). After startup, the boot supervisor checks the gateway's loopback `/healthz` every 30 seconds with a 5-second timeout; three consecutive failures terminate the container nonzero. Public probe behavior is in section 8.9. Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container (V).
@@ -414,7 +414,7 @@ Rules:
 
 ### 4.9 Boot sequence
 
-Order, each step logged with a timestamp:
+The full-product sequence below is implemented by phase. Operate the current deployed sequence and maintenance jobs through [DEPLOYMENT.md](DEPLOYMENT.md#gateway-and-startup). Order, each step logged with a timestamp:
 
 1. Restore the latest snapshot to local disk.
 2. Read secrets; write OAuth tokens and gog keyring to local disk.
@@ -900,7 +900,7 @@ Research results (docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/con
 Decisions:
 
 - Grading does not depend on a live gateway. The submission ZIP carries an evidence bundle (A34).
-- Graders receive the gateway URL and password through Brightspace. The owner approves pairing requests during grading. Host access through `gcloud beta run instances ssh` and loopback supervisor RPC are verified; the Windows path workaround and host approval procedure are recorded in `evidence/checks/cloud-diagnosis.md`. Snapshot recovery clears device pairing; the owner approves devices again.
+- Graders receive the gateway URL and password through Brightspace. The owner uses the current host-access and pairing procedure in [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing).
 - Telegram: real grader IDs are added to `allowFrom` at submission; the approver list does not change.
 - Credentials are tested from outside the network before submission and rotated after grading.
 
@@ -1251,7 +1251,7 @@ Priority order.
 | F52 | Native plugins load in-process and are not sandboxed | docs.openclaw.ai/plugins/architecture | V ("loaded in-process"); P (not sandboxed, summarized) |
 | F53 | Skill frontmatter `command-dispatch: tool` and `command-tool` dispatch a slash command to a registered tool without the model | docs.openclaw.ai/tools/skills | V (policy application U) |
 | F54 | Instances: `--public` and `invokerIamDisabled` documented; IAM-invoker restriction for Instances | blog, create-and-manage-instances | P (restriction U) |
-| F55 | Container stdout goes to Cloud Logging for Instances | Phase 1 boot lifecycle and gateway startup events; `evidence/checks/cloud-diagnosis.md` | V |
+| F55 | Container stdout goes to Cloud Logging for Instances | Phase 1 lifecycle events in `evidence/checks/cloud-oauth-probe.json`; log commands in `docs/DEPLOYMENT.md` | V |
 | F56 | Open-Meteo free tier: non-commercial, 600/min, 5,000/hour, 10,000/day per IP and application, CC BY 4.0; server-side use not addressed | open-meteo.com/en/terms | V (server use P) |
 | F57 | Control UI WebSocket, password authentication, host approval and signed external CLI work on the Instance; only the application loopback proxy is trusted | `evidence/checks/gateway-transport-cloud.json`, `gateway-auth-cloud.json`, `gateway-browser-cloud.json`; section 8.9 | V (connection and pairing); U (maximum connection duration) |
 | F58 | Official image runs as uid 1000 (`node`); the blog example mounts the bucket at `/home/node/.openclaw` | docs.openclaw.ai/plugins troubleshooting, Cloud Run blog | V |

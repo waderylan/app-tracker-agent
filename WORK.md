@@ -19,6 +19,14 @@ The queue holds briefs for the current phase. Review packets record each milesto
 
 Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item with its review packet. Phase 1 gcloud setup and deployment are authorized. Interactive sign-ins require the owner. Prior merged Phase 0 briefs are retained in Git history. P2-1a is deferred to Phase 2.
 
+### Deployment handoff documentation
+
+- Owner request: one authoritative document for the present deployment and working operating commands, referenced under Deployment in AGENTS.md.
+- Status: done. Live readback, public readiness, WebSocket transport and the documented failure-log queries succeed. Local documentation links resolve and CLAUDE.md imports AGENTS.md. Runtime configuration and raw acceptance evidence are unchanged.
+- Allowed paths: AGENTS.md, README.md, WORK.md, docs/DEPLOYMENT.md, docs/PRODUCT_SPEC.md deployment pointers, docs/PHASE0_FINDINGS.md scope pointer, evidence/checks/cloud-diagnosis.md pointer, and the ignored account registry's deployment pointer.
+- Acceptance: inspect current instance and public readiness; execute the documented read-only status, transport and log queries; verify local documentation links. Preserve raw evidence files.
+- Out of scope: runtime changes, deployment mutations, credentials in documentation, Git push or merge.
+
 ### P1-1 Shared core and file contracts
 
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
@@ -310,7 +318,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Status: done
 - Acceptance output: evidence/checks/boot.txt; evidence/checks/forwarder.txt; evidence/checks/boot-local.txt PASS.
 - Summary: Built pinned OpenClaw plus Tailscale image; fresh local boot reaches healthy state under 1 CPU/2 GiB with capabilities dropped. Readiness gate proxies HTTP/WebSocket only after checks; liveness probes the gateway. Local SOCKS handshake, reset, timeout and shutdown checks pass.
-- Assumptions and deviations: Boot uses gateway RPC sessions.create without a model turn before tools.effective. Heartbeat cadence is 0m; disabled monitor rows may remain but no active heartbeat or dreaming jobs exist. Poll/briefing/recap registration remains P4-5. Google adapter and CLI packaging remain P2-6; cloud secret delivery and keyring hydration are attended. Fresh-state restart acceptance is blocked under P1-6.
+- Assumptions and deviations: Boot uses gateway RPC sessions.create without a model turn before tools.effective. Heartbeat cadence is 0m; disabled monitor rows may remain but no active heartbeat or dreaming jobs exist. Poll/briefing/recap registration remains P4-5. Google adapter and CLI packaging remain P2-6. Cloud credential delivery is checked under P1-8; recovery acceptance is under P1-6.
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
@@ -321,7 +329,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Status: done
 - Acceptance output: evidence/checks/isolation.txt PASS; evidence/isolation/startup-report-local.json passed=true.
 - Summary: The production image reports UID/GID 1000, all Linux capability sets zero, 1 CPU, 2 GiB and exactly eleven allowed tools. Negative checks reject missing, extra, duplicated and forbidden tools, unsafe model jobs, and failed OAuth inference results.
-- Assumptions and deviations: Local report uses synthetic stub only; no real OAuth inference or cloud isolation is claimed. Tool inventory requires a pre-existing session; boot creates the main session by RPC without starting a model turn. models.probe is the gateway-safe OAuth verification route; standalone CLI probe requires exclusive state.
+- Assumptions and deviations: This packet checks the local synthetic fixture. Deployed acceptance is under P1-8 and current operations are in docs/DEPLOYMENT.md. Tool inventory requires a pre-existing session; boot creates the main session by RPC without starting a model turn. models.probe is the gateway-safe OAuth verification route; standalone CLI probe requires exclusive state.
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
@@ -342,10 +350,10 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Branch: phase/1.
 - Status: done.
 - Acceptance: evidence/checks/phase1-gate.txt reports LOCAL_GATE=PASS and PHASE_GATE=PASS.
-- Summary: The HW3 Instance runs the pinned image with two CPUs, 2 GiB, OnFailure restarts, a managed startup probe and application liveness watchdog. Cloud OAuth, the exact eleven-tool policy, UID/capability isolation, actual Gemma inference over Tailscale, bucket append visibility, browser pairing, signed external CLI access, wrong-password rejection, graceful flush and restored session identity all have saved evidence.
-- Assumptions and deviations: The owner authorizes the Phase 1 cloud setup and continued diagnosis. A one-CPU cloud trial encounters an internal worker timeout and slow admission; two CPUs provide startup margin. This does not establish a strict CPU minimum. A requested 60-second grace value is absent from API readback; observed flush completion is verified separately.
+- Summary: Cloud OAuth, tool policy, isolation, Gemma inference, bucket append visibility, paired access, authentication rejection, graceful flush and restored session identity pass the Phase 1 acceptance checks. Current deployment state and operations are maintained in docs/DEPLOYMENT.md.
+- Assumptions and deviations: The owner authorizes the Phase 1 cloud setup and diagnosis. Deployment allocation and verification limits are recorded in docs/DEPLOYMENT.md with links to their evidence.
 - Platform facts: F55, F57, F67 and F69 have deployment evidence. F68 verifies an observed flush, with configurable grace still unverified. F74 records the rejected managed liveness field and the application watchdog.
-- Procedure: evidence/checks/cloud-diagnosis.md records the working configuration, checks and host-side pairing procedure. python deploy/local/gateway-host.py opens the named HW3 host with Windows path quoting; it is verified against the deployed image.
+- Procedure: docs/DEPLOYMENT.md owns the operating guide, including the verified Windows host-access helper and pairing procedure.
 - Remaining Phase 1 checks: none. Tool and command implementations remain explicit Phase 1 stubs; Google adapter packaging is P2-6.
 - Proposed Backlog items: none.
 
@@ -357,9 +365,9 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Component checks: core, contracts, config, plugin, boot, forwarder, isolation, persistence, telegram and cloud have saved executable PASS output. Checks cover behaviors and fail-closed cases.
 - Pinned gateway integration: real model requests receive exactly eleven tools; the actual OpenAI provider context has the same inventory without credentials or inference. Native supervisor authentication accepts the correct password and rejects an incorrect password.
 - Final production image: the local one-CPU lifecycle passes startup, two maintenance jobs, graceful shutdown, real SQLite chat recovery into fresh state and workspace retention.
-- Cloud acceptance: cloud-deployment.json records the running two-CPU Instance with OnFailure policy and the resolved immutable image. Cloud reports record actual OAuth and Gemma inference. Fresh-instance recovery preserves the original session UUID; the production-policy restart also passes startup and external access.
+- Cloud acceptance: cloud-deployment.json records the tested configuration and immutable image. Cloud reports record actual OAuth and Gemma inference. Fresh-instance recovery preserves the original session UUID; the production-policy restart also passes startup and external access. Present deployment state is maintained in docs/DEPLOYMENT.md.
 - Public access: gateway-transport-cloud.json, gateway-auth-cloud.json, gateway-browser-cloud.json and gateway-wrong-password-cloud.json record transport, approved operator access, a connected GPT-5.6 Sol browser session, and authentication rejection.
-- Accounts, identities and connection status are maintained in the main checkout's ignored docs/ACCOUNTS.md. Credentials are excluded from committed files and the image.
+- Private identities and credential locations are maintained in the main checkout's ignored docs/ACCOUNTS.md. Deployment state and operating commands are maintained in docs/DEPLOYMENT.md. Credentials are excluded from committed files and the image.
 - Cloud scope: every write names csci-599-hw3. The project-scoped audit is evidence/checks/cloud-scope.json; other projects are not queried or modified.
 - Reflection requested by rwade: the completion commit records the direction to pause repeated attempts, consolidate facts and hypotheses, review assignment setup hints, and authorize a fresh deployment. PROCESS_LOG.md remains the owner's template.
 - Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b; no merge or cherry-pick is performed.

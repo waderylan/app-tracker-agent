@@ -2,6 +2,8 @@
 
 Read this before changing the plan or writing code against OpenClaw, Telegram, `gog`, or the model APIs. It records what the Phase 0 spikes ran, which spec claims held, which changed, and the mistakes made along the way.
 
+Current deployment state and operating commands are maintained in [DEPLOYMENT.md](DEPLOYMENT.md). The results below are scoped to Phase 0.
+
 - Exact values live in the evidence files named below. This file points to them and does not restate every line.
 - The spec's platform-fact table (`docs/PRODUCT_SPEC.md` Appendix A) is the authority for V, P, U status. It has not been updated from these results. Updating it goes through the `scope-change` skill, only when the owner asks.
 - Status as of 2026-11-01. Image `ghcr.io/openclaw/openclaw:2026.10.9` (digest in `evidence/checks/s0-1-tool-policy.txt`), `gog` v0.47.1, ClawHub CLI 0.25.0, Ollama 0.40.13.

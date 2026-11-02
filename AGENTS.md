@@ -9,7 +9,7 @@ SCOPE.md            rubric line -> deliverable -> evidence -> status
 WORK.md             briefs and review packets for the current phase
 README.md           setup, deployment, verification
 PROCESS_LOG.md      Rylan Wade's own reflection; leave as template
-docs/               PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md, PHASE0_FINDINGS.md, ACCOUNTS.md
+docs/               DEPLOYMENT.md, PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md, PHASE0_FINDINGS.md, ACCOUNTS.md
 docs/assignment/    spec and deployment reference
 deploy/             Dockerfile, startup, gcloud, Tailscale, .env.example inputs
 workspace/          SOUL.md, USER.md, memory files (synthetic data only)
@@ -38,9 +38,17 @@ scratch/            gitignored; one-off scripts and output
 ## Sources of truth
 
 - Each fact lives in one file. Other files point to it and do not restate it.
-- Assignment text: `docs/assignment/`. Product behavior and decisions: `docs/PRODUCT_SPEC.md`. Simulator: `docs/SIMULATOR_SPEC.md`. Persona: `docs/PERSONA.md`. Phase 0 results, changed spec claims, and mistakes to avoid: `docs/PHASE0_FINDINGS.md`. Accounts, keys, external connections, and their status: `docs/ACCOUNTS.md` (local and git-ignored; absent from worktrees). Plan and status: `SCOPE.md`. Current work: `WORK.md`. Process rules: this file.
+- Assignment text: `docs/assignment/`. Product behavior and decisions: `docs/PRODUCT_SPEC.md`. Current deployed state and operating procedures: `docs/DEPLOYMENT.md`. Simulator: `docs/SIMULATOR_SPEC.md`. Persona: `docs/PERSONA.md`. Phase 0 results, changed spec claims, and mistakes to avoid: `docs/PHASE0_FINDINGS.md`. Accounts, keys and private connection details: `docs/ACCOUNTS.md` (local and git-ignored; absent from worktrees). Plan and status: `SCOPE.md`. Current work: `WORK.md`. Process rules: this file.
 - Platform-fact status (V, P, U) is authoritative in `docs/PRODUCT_SPEC.md` Appendix A. When a status changes, update Appendix A and the inline tag together.
 - A change to behavior goes to the owning spec first. If you find the same fact in two places, report it and remove the copy.
+
+## Deployment
+
+- Read [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) before interacting with or changing the deployed instance. It is the authoritative handoff for the running configuration, access, verification, restart and deployment procedures.
+- Use its current-phase description when operating the instance. `PRODUCT_SPEC.md` also describes behavior planned for later phases.
+- Future phase branches inherit the implementation recorded in that document; verify branch ancestry before creating the next worktree.
+- Check live state with the documented read-only commands before making changes. Evidence files prove a named run; they do not establish present health.
+- After a verified deployment change, update `docs/DEPLOYMENT.md` with the check time, running image and changed operating details. Keep credentials in the ignored account registry and secret stores. Other docs link to the deployment document instead of copying its operating instructions.
 
 ## Changing scope
 
