@@ -1,5 +1,30 @@
 # WORK
 
+## Phase 3 review corrections
+
+### R3-1 Upgrade Phase 1 workspace placeholders
+
+- Spec: P3-8; PRODUCT_SPEC.md 9.1, 9.3 and 10.1.
+- Allowed paths: deploy/boot.ts, deploy/workspace.ts, plugin/container-check.ts, plugin/phase3.ts, tests/phase3/, evidence/checks/, WORK.md.
+- Fix: migrate only missing files and known heading-only Phase 1 placeholders; preserve Learned data and substantive owner edits. Exercise the same bootstrap helper in the built container.
+- Acceptance: node plugin/phase3.ts workspace-upgrade; docker build -f deploy/Dockerfile -t a3-phase3:local .; node plugin/phase3.ts container.
+
+### R3-2 Use inbound source metadata in job tools
+
+- Spec: P3-1/P3-2; PRODUCT_SPEC.md 6.2 and 10.3.
+- Allowed paths: plugin/state.ts, plugin/service.ts, tests/phase3/, evidence/checks/, evidence/demo/local-tool-transcript.md, WORK.md.
+- Fix: rehydrate receipt/thread metadata for processed job references before projecting job tool records; do not substitute processing times on source failure.
+- Acceptance: node plugin/phase3.ts tools-jobs tools-email-read demo. Include an October message processed in November and unavailable-source refusal.
+
+### R3-3 Refresh linked calendar events in job answers
+
+- Spec: P3-1/P3-5; PRODUCT_SPEC.md 3.7, 6.2 and 10.3.
+- Allowed paths: plugin/, pipeline/src/adapters/sources.ts, tests/phase3/, tests/sources/, evidence/checks/, evidence/demo/local-tool-transcript.md, evidence/isolation/selfcheck-negative.txt, evidence/routing/ratelimit-sim.jsonl (regenerated regression output), WORK.md.
+- Fix: reuse currentRecordEvents with current linked events. Add an optional read-only source lookup for linked IDs so a reschedule outside a listing window is still found; preserve list/create compatibility and pipeline write refusal.
+- Acceptance: node plugin/phase3.ts tools-calendar; node tests/check.ts sources; node plugin/phase3.ts verify; node simulator/integration.ts verify; node plugin/phase3.ts runtime; built-image check; node plugin/phase3.ts gate (expected exit 2 for inherited IT-1).
+
+All corrections remain local: no deployment, external writes, credential reads, prompt/corpus changes, push/merge or PROCESS_LOG.md edits.
+
 ## Phase 3 briefs
 
 ### P3-1 Job tools
@@ -994,3 +1019,9 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Item commits: P3-1 cffe414; P3-2 472b777; P3-3 e394934; P3-4 5888c96; P3-5 6a7fa68; P3-6 635dc26; P3-7 8a7b87f; P3-8 9ef7d99. P3-9 and final integration are in the completion commit containing this packet.
 - Evidence is local verification, not present deployment health or live model-quality evidence. The running instance still has the Phase 1 implementation documented in docs/DEPLOYMENT.md.
 - Final diff check covers the complete change from 17684eb, including staged/new files. Removed extra EOF blank lines and fixed the transcript generator to omit trailing command whitespace; the demo rerun and full-base whitespace/credential inspection pass. These formatting corrections stay within the previously allowed Phase 3 implementation paths.
+
+### R3-1 review
+
+- Fixed Phase 1 heading-only workspace upgrade through bootstrapWorkspace, the helper used by boot. Existing USER Learned entries survive migration and repeat boots; substantive owner-authored files remain untouched.
+- node plugin/phase3.ts workspace-upgrade -> PASS. Built-image node plugin/phase3.ts container -> PASS, including placeholder migration and Learned preservation as UID 1000.
+- Evidence: evidence/checks/workspace-upgrade.txt and phase3-container.json. No deployment performed.

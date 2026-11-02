@@ -7,7 +7,7 @@ import { runtimeCheck } from './runtime-check.ts';
 import { attended } from './attended.ts';
 import { containerCheck } from './container-check.ts';
 const run=promisify(execFile);
-const suites=['tools-jobs','tools-email-read','tools-email-draft','approval-gate','tools-calendar','tools-kb','tools-weather','tools-search','demo','security'];
+const suites=['workspace-upgrade','tools-jobs','tools-email-read','tools-email-draft','approval-gate','tools-calendar','tools-kb','tools-weather','tools-search','demo','security'];
 export async function check(name:string) {
  await mkdir('evidence/checks',{recursive:true});
  let output:string;
@@ -38,7 +38,7 @@ export async function gate() {
  passed&&=runtime;lines.push(`${runtime?'PASS':'FAIL'} evidence/checks/phase3-runtime.json`);
  let packaged=false;try{
   const data=JSON.parse(await readFile('evidence/checks/phase3-container.json','utf8'));
-  packaged=data.status==='PASS'&&data.uid===1000&&data.plugin_loaded&&data.tools===11&&data.commands===5&&data.skills.length===5&&data.external_writes===0;
+  packaged=data.status==='PASS'&&data.uid===1000&&data.workspace_upgrade&&data.learned_preserved&&data.plugin_loaded&&data.tools===11&&data.commands===5&&data.skills.length===5&&data.external_writes===0;
  }catch{}
  passed&&=packaged;lines.push(`${packaged?'PASS':'FAIL'} evidence/checks/phase3-container.json`);
  let regressions=false;try{regressions=(await readFile('evidence/checks/phase2-5-integration.txt','utf8')).includes('INTEGRATION_GATE=PASS');}catch{}

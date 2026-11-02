@@ -1,7 +1,7 @@
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, writeFile, appendFile, copyFile, readdir, cp, rm, lstat, statfs, realpath } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, appendFile, cp, rm, lstat, statfs, realpath } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
 import { createConnection } from 'node:net';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -15,6 +15,7 @@ import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolat
 import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
 import { createTelegramSink } from '../pipeline/src/adapters/telegram.ts';
 import { probeBucketAppend, probeGemma } from './cloud-probes.ts';
+import { bootstrapWorkspace } from './workspace.ts';
 
 const exec = promisify(execFile);
 
@@ -178,17 +179,9 @@ export async function runBoot(env = process.env) {
     await event('state_restored', { restored: restored.restored });
     await runtimeProbe();
     await step('configuration');
-    await mkdir(workspaceDir, { recursive: true });
     const seed = resolve(fileURLToPath(new URL('../workspace-seed', import.meta.url)));
-    const source = await readdir(seed).catch(() => []);
-    for (const name of source) if (/^(SOUL|USER|IDENTITY)\.md$/.test(name)) {
-      try { await copyFile(join(seed, name), join(workspaceDir, name), 1); } catch (error: any) { if (error.code !== 'EEXIST') throw error; }
-    }
     const skillsSeed = resolve(fileURLToPath(new URL('../skills-seed', import.meta.url)));
-    for (const name of await readdir(skillsSeed).catch(() => [])) {
-      await mkdir(join(workspaceDir, 'skills', name), { recursive: true });
-      await copyFile(join(skillsSeed, name, 'SKILL.md'), join(workspaceDir, 'skills', name, 'SKILL.md'));
-    }
+    await bootstrapWorkspace(workspaceDir, seed, skillsSeed);
     if (env.GOG_KEYRING_DIR) {
       const keyring = join(stateDir, 'config/gogcli/keyring');
       await mkdir(dirname(keyring), { recursive: true, mode: 0o700 });
