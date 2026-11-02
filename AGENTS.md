@@ -61,10 +61,13 @@ scratch/            gitignored; one-off scripts and output
 - Work on one branch, `phase/<n>`, in its own worktree. Commit after each item. Never merge, push, or touch main.
 - At the start, write a brief in `WORK.md` for each item of the phase that has none, from its `SCOPE.md` row and spec references. A brief adds no scope. Stay inside each brief's allowed paths.
 - Do not wait for answers. Pick the spec-consistent default, record it as an assumption in the item's review packet, and continue.
-- Mark an item blocked and continue with the next independent item when: a check fails three times, a new dependency or directory is needed, the spec conflicts with the task, or a U fact in `docs/PRODUCT_SPEC.md` Appendix A turns out false.
+- Solve failures independently. There is no fixed retry limit. Diagnose each failure, use the evidence to change the implementation or approach, and rerun the relevant check. Do not repeat an unchanged failing attempt without a new reason to expect a different result.
+- Investigate failed platform assumptions and resolve implementation problems within the assigned scope. Mark an item blocked only when progress requires unavailable access, an external change, or an owner decision; state the missing dependency and continue independent work.
 - Items marked attended in `SCOPE.md` need the owner present. Prepare their scripts and list them in the final report. Run them only when the owner asks.
 - Before asking the owner to do a step by hand, dry-run it without them.
-- No external effects: no `gcloud`, no push, no secret reads, no real sends, no calendar or inbox writes. Network only to targets the brief declares.
+- Run `gcloud` and related deployment commands when the owner authorizes the work, within the assigned project's resources and phase. The owner authorizes Phase 1 cloud setup and deployment. Carry that authorization across turns; do not ask again for each command.
+- Read only credentials needed for authorized work. Keep secret values out of logs, chat, source files, and evidence. Open browser sign-in links when requested; the owner completes interactive authentication.
+- No Git push or merge, real email sends, or inbox/calendar writes without explicit authorization for those actions. Network only to targets the brief declares or the authorized deployment needs.
 - Acceptance is an executable check whose output is saved as evidence. Mark an item done only when its evidence exists.
 - Design changes go to the spec first, with a decision register ID, then to code.
 - Fill the review packet in `WORK.md` as each item finishes.

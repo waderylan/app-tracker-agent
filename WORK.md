@@ -17,7 +17,7 @@ The queue holds briefs for the current phase. Review packets record each milesto
 
 ## Queue
 
-Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item with its review packet. P1-8 is prepared and dry-run locally; cloud effects remain attended. Prior merged Phase 0 briefs are retained in Git history. P2-1a is deferred to Phase 2.
+Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item with its review packet. Phase 1 gcloud setup and deployment are authorized. Interactive sign-ins require the owner. Prior merged Phase 0 briefs are retained in Git history. P2-1a is deferred to Phase 2.
 
 ### P1-1 Shared core and file contracts
 
@@ -25,8 +25,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 4.5, 4.6, 4.10, 5.8, 6.1, 6.8, 6.9.
 - Allowed paths: package.json, package-lock.json, pipeline/src/core/, tests/check.ts, tests/core/, tests/contracts/, tests/fixtures/contracts/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for core; contracts; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: none.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -36,8 +36,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 8.2, 8.3, 8.8, 9.2.
 - Allowed paths: deploy/config.ts, deploy/openclaw.template.json, deploy/runtime.example.json, deploy/.env.example, tests/config/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for config; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-1.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -47,8 +47,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 10.2, 10.3.
 - Allowed paths: plugin/, tests/plugin/, deploy/local/phase1.ts, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for plugin; node deploy/local/phase1.ts plugin; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-1, P1-2.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -58,8 +58,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 4.7, 4.9, 4.10.
 - Allowed paths: deploy/Dockerfile, deploy/Dockerfile.dockerignore, deploy/config.ts, deploy/.env.example, deploy/boot.ts, deploy/forwarder.ts, deploy/local/phase1.ts, deploy/openclaw.template.json, tests/boot/, tests/forwarder/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for boot; forwarder; node deploy/local/phase1.ts system (fresh boot); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-2, P1-3.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -69,8 +69,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 8.1, 8.2.
 - Allowed paths: deploy/selfcheck.ts, deploy/boot.ts, deploy/local/phase1.ts, tests/isolation/, evidence/checks/, evidence/isolation/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for isolation; node deploy/local/phase1.ts system (startup report); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-3, P1-4.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -80,8 +80,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 4.6, 12.3, 8.3.
 - Allowed paths: deploy/persistence.ts, deploy/boot.ts, deploy/local/phase1.ts, tests/persistence/, evidence/checks/, evidence/persistence/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for persistence; node deploy/local/phase1.ts system (fresh-state restore); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-4.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -91,8 +91,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 4.4, 6.9.
 - Allowed paths: pipeline/src/adapters/telegram.ts, tests/telegram/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for telegram; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-1.
 - Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
@@ -102,8 +102,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Spec IDs: 4.7, 4.8, 8.9; F55, F57, F67, F68, F69.
 - Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, tests/cloud/, deploy/local/phase1.ts (gate only), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for cloud; node deploy/local/phase1.ts gate; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
-- Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
-- Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: P1-4, P1-5, P1-6.
 - Needs human: cloud deploy, secrets, OAuth, Tailscale and pairing. Network for unattended work: localhost only.
 
@@ -332,9 +332,9 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Status: blocked
 - Acceptance output: evidence/checks/persistence.txt PASS; evidence/persistence/snapshot-restore-local.txt FAIL.
 - Summary: Online SQLite WAL backups, credential sanitization, manifest verification, partial/corrupt snapshot rejection and boot-ID log exports pass component checks. Fresh boot produced a successful SIGTERM snapshot/export receipt. Fresh-state restart did not reach healthy state.
-- Assumptions and deviations: The combined integration command failed three times: nonexistent session inventory, authenticated idempotency requirement, then restored agent session admission still unavailable. Work stops on this item under the repository failure limit. No product behavior change is required; the follow-up must wait for restored session admission before inventory and prove restart end to end. Snapshots intentionally retain only the OpenAI OAuth exception; the upstream secret-table exclusion list is attributed in deploy/persistence.ts. PROCESS_LOG remains owner-written.
+- Assumptions and deviations: The combined integration command failed three times: nonexistent session inventory, authenticated idempotency requirement, then restored agent session admission still unavailable. The owner authorizes continued debugging with evidence-based changes. No product behavior change is required; the follow-up must wait for restored session admission before inventory and prove restart end to end. Snapshots intentionally retain only the OpenAI OAuth exception; the upstream secret-table exclusion list is attributed in deploy/persistence.ts. PROCESS_LOG remains owner-written.
 - New platform facts: see saved acceptance output.
-- Blockers: restored agent session admission is not ready; full integration failed three times.
+- Blockers: restored agent session admission needs a readiness fix; implementation is in progress.
 - Proposed Backlog items: none.
 
 ### P1-8 Attended cloud deploy preparation
@@ -352,13 +352,13 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 - Branch: phase/1. This work does not modify main; no merge or push.
 - Done: P1-1, P1-2, P1-3, P1-4, P1-5, P1-7.
-- Blocked: P1-6. The restored gateway answers health before its agent session admission is ready. sessions.create returns UNAVAILABLE during startup inspection. The combined system check failed three times; no further run was made under the AGENTS.md failure limit.
+- In progress: P1-6. The restored gateway answers health before agent session admission is ready. Startup must wait for restored session inspection before inventory checks.
 - Attended: P1-8. Scripts are prepared and locally checked; no cloud effects ran. Deployment also depends on resolving P1-6.
 - Gate: evidence/checks/phase1-gate.txt reports LOCAL_GATE=FAIL and PHASE_GATE=FAIL. Existing local gate artifacts pass except snapshot-restore-local.txt, which records the actual failed restore. The three cloud evidence files are absent.
 - Component checks: node tests/check.ts core; contracts; config; plugin; boot; forwarder; isolation; persistence; telegram; cloud. Each suite has saved PASS output. These do not substitute for the failed integration.
 - Image build: docker build -f deploy/Dockerfile -t a3-phase1:local . (passed). Dockerfile.dockerignore excludes .env files, simulator, fixtures, tests and repository history.
 - Product plugin load: node deploy/local/phase1.ts plugin (passed with recording stub).
-- Full local lifecycle: node deploy/local/phase1.ts system (failed fresh-state restart; do not rerun until the failure-limit block is explicitly lifted).
+- Full local lifecycle: node deploy/local/phase1.ts system (fresh-state restart check; continue debugging from its observed failure).
 - Evidence gate: node deploy/local/phase1.ts gate (exit 1, actual failures listed).
 - Cloud plan dry-run: node deploy/cloud.ts plan --project csci-599-hw3 --region us-west1 --bucket csci-599-hw3-agent-state --image us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant:phase1 --instance job-assistant. Prints argv only; no execution mode.
 - Probe dry-run: node deploy/cloud-probes.ts plan. Actual probes require run --execute and an explicit named probe. Health/WebSocket transport does not establish browser authentication or pairing.
@@ -368,3 +368,5 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source. PROCESS_LOG.md remains the owner's template.
 
 - Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b and does not include that separate documentation commit. No merge or cherry-pick was performed.
+
+- Owner authorization: Phase 1 gcloud setup/deployment and continued debugging are authorized. Open the Tailscale and OpenAI sign-in links after independent preparation.
