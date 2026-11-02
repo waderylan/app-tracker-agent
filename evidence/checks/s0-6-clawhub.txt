@@ -1,0 +1,5 @@
+CLAWHUB_CLI_VERSION=0.25.0
+PUBLISH_DRY_RUN_WITHOUT_LOGIN=TRUE (status would-publish, version 1.0.0, files 1)
+CLAWHUB_LOGIN=BLOCKED (Error: Not logged in. Run: clawhub login; the web sign-in with GitHub is broken, so login is deferred)
+F44_UPLOAD_GATE=UNKNOWN (needs a logged-in publish)
+PARTIAL
