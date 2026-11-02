@@ -20,7 +20,7 @@ export function instanceManifest(options: CloudOptions, connection: { publicOrig
     spec: {
       serviceAccountName: `agent-runtime@${options.project}.iam.gserviceaccount.com`, restartPolicy: 'OnFailure',
       containers: [{
-        name: 'assistant', image: options.image, ports: [{ containerPort: 8080 }], resources: { limits: { cpu: '1', memory: '2Gi' } },
+        name: 'assistant', image: options.image, ports: [{ containerPort: 8080 }], resources: { limits: { cpu: '2', memory: '2Gi' } },
         env: [
           ...Object.entries(secretEnv).map(([name, secret]) => ({ name, valueFrom: { secretKeyRef: { name: secret, key: 'latest' } } })),
           ...Object.entries({ RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', PUBLIC_ORIGIN: connection.publicOrigin, OLLAMA_TAILNET_HOST: connection.ollamaHost, GOG_KEYRING_BACKEND: 'file', NVIDIA_MODEL_ID: 'nvidia/nemotron-3.5-lightning-30b-a3b', NVIDIA_BACKUP_MODEL_ID: 'nvidia/nemotron-3.5-super-vl-120b-a12b', PHASE1_PROBES: '1' }).map(([name, value]) => ({ name, value })),
@@ -47,7 +47,7 @@ export function deploymentPlan(options: CloudOptions) {
     status: 'prepared',
     executed: false,
     options,
-    runtime: { account, cpu: 1, memory: '2Gi', port: 8080, mountPath: '/mnt/agent-state', restartPolicy: 'on-failure' },
+    runtime: { account, cpu: 2, memory: '2Gi', port: 8080, mountPath: '/mnt/agent-state', restartPolicy: 'on-failure' },
     steps: [
       { id: 'verify-instance-flags', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'replace', '--help'], effect: 'read-only help', verifiedLocally: true },
       { id: 'build', executable: 'docker', argv: ['build', '-f', 'deploy/Dockerfile', '-t', image, '.'], effect: 'local image build', verifiedLocally: false },

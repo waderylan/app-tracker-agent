@@ -1,0 +1,7 @@
+{
+  "event": "state_restored",
+  "ts": "2026-11-02T08:44:01.220Z",
+  "v": 1,
+  "restored": true,
+  "boot_id": "81a86a36-0558-42f0-b89f-db6c59887e20"
+}

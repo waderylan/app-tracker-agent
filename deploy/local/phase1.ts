@@ -161,15 +161,19 @@ async function system() {
   }
 }
 async function gate() {
-  const local = ['evidence/checks/core.txt', 'evidence/checks/contracts.txt', 'evidence/checks/config.txt', 'evidence/checks/plugin-load.txt', 'evidence/checks/boot-local.txt', 'evidence/isolation/startup-report-local.json', 'evidence/persistence/snapshot-restore-local.txt', 'evidence/checks/telegram-sink.txt', 'evidence/checks/cloud.txt'];
-  const cloud = ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt'];
+  const local = ['evidence/checks/core.txt', 'evidence/checks/contracts.txt', 'evidence/checks/config.txt', 'evidence/checks/plugin-load.txt', 'evidence/checks/openai-tool-inventory-local.json', 'evidence/checks/gateway-auth-local.txt', 'evidence/checks/boot-local.txt', 'evidence/isolation/startup-report-local.json', 'evidence/persistence/snapshot-restore-local.txt', 'evidence/checks/telegram-sink.txt', 'evidence/checks/cloud.txt'];
+  const cloud = ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt', 'evidence/checks/gateway-transport-cloud.json', 'evidence/checks/gateway-auth-cloud.json', 'evidence/checks/gateway-browser-cloud.json', 'evidence/persistence/sigterm-cloud.json', 'evidence/persistence/snapshot-restore-cloud.json'];
   const lines = [];
   let localPass = true, attended = false;
   for (const path of [...local, ...cloud]) {
     try {
       const data = readFileSync(join(root, path), 'utf8');
       const parsed = path.endsWith('.json') ? JSON.parse(data) : undefined;
-      const passed = parsed ? path.includes('first-gemma-call') ? parsed.route === 'gemma' && parsed.outcome === 'ok' && /^gemma4:/.test(parsed.model) : parsed.passed === true : data.trimEnd().endsWith('PASS');
+      const passed = parsed ? path.includes('first-gemma-call') ? parsed.route === 'gemma' && parsed.outcome === 'ok' && /^gemma4:/.test(parsed.model) && parsed.simulated === false && parsed.environment === 'cloud-run-instance'
+        : path.includes('gateway-transport') ? parsed.outcome === 'ok' && parsed.websocket_upgrade === true && parsed.health?.['/startupz'] === 200 && parsed.health?.['/readyz'] === 200
+        : path.includes('gateway-auth') ? parsed.outcome === 'ok' && parsed.auth?.scopes?.includes('operator.admin')
+        : path.includes('sigterm-cloud') ? parsed.outcome === 'ok' && parsed.environment === 'cloud-run-instance'
+        : parsed.passed === true : data.trimEnd().endsWith('PASS');
       lines.push(`${passed ? 'PASS' : 'FAIL'} ${path}`);
       if (!passed && local.includes(path)) localPass = false;
       if (!passed && cloud.includes(path)) attended = true;

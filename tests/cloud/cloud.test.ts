@@ -33,7 +33,7 @@ test('deployment is a print-only manifest plan with scoped resources and require
   assert.ok(plan.steps.find(step => step.id === 'deploy')?.blockedBy?.some(reason => reason.includes('F69')));
   assert.equal(plan.secretBindings.valuesPrinted, false);
   assert.equal(JSON.stringify(plan).includes('A3_LOCAL_TEST'), false);
-  assert.equal(plan.runtime.cpu, 1);
+  assert.equal(plan.runtime.cpu, 2);
   assert.equal(plan.runtime.memory, '2Gi');
   assert.throws(() => parseCloudArgs(['apply']));
   assert.throws(() => deploymentPlan({ ...cloud, instance: '--delete' }));

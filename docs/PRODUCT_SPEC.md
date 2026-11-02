@@ -405,10 +405,10 @@ Rules:
 
 ### 4.8 Resources
 
-- 1 vCPU. Memory 2 GiB unless a measured run fits 1 GiB (A17). The report records the reason.
+- 2 vCPUs and 2 GiB memory (A17). The one-CPU cloud restore exhibits an internal worker timeout and takes about eight minutes to reach session creation. Two CPUs pass startup, OAuth, isolation and Gemma checks; the deployment retains that margin. The assignment's one-CPU configuration is the cost-saving starting point.
 - The container's writable filesystem is in-memory and counts against memory (P: container contract, summarized). Log files, SQLite state, and transcripts use RAM; log size is capped by `logging.maxFileBytes`. Bucket files open for streaming writes use about 64 MiB each during upload (V).
 - Region `us-west1` is supported (V).
-- Health supervision (A36): the Instance startup probe uses `/startupz`. The Instance API rejects `livenessProbe` (F74, V). After startup, the boot supervisor checks the gateway's `/healthz` every 30 seconds with a 5-second timeout; three consecutive failures terminate the container nonzero. Both HTTP endpoints are unauthenticated and externally reachable. Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container (V).
+- Health supervision (A36): the Instance startup probe uses `/startupz`. The Instance API rejects `livenessProbe` (F74, V). After startup, the boot supervisor checks the gateway's loopback `/healthz` every 30 seconds with a 5-second timeout; three consecutive failures terminate the container nonzero. Public probe behavior is in section 8.9. Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container (V).
 - The bucket mount has no file locking, is not fully POSIX, and the last write wins (V). The design relies on one writer per file (section 4.6).
 - The timestamped startup report supplies isolation evidence when interactive shell access is unavailable (assignment 2.3).
 
