@@ -31,6 +31,12 @@
 - Verify resolved image digest and startup-stage events before interpreting any authentication or networking result. Keep automatic retries disabled until verified healthy.
 - On failure, inspect the identified stage and safe exit/timeout details before changing anything else.
 
+## Fresh-instance result
+
+- Boot `54d866ca-7cd4-4aa2-9653-2449da33f2a0` resolves the repaired digest and passes credential import, Tailscale authentication and native configuration validation.
+- At `2026-11-02T07:10:17.947677Z`, Cloud Logging reports: startup HTTP probe fails 48 times, returning 503 `starting`. OpenClaw is still initializing after approximately 171 seconds of gateway startup. This identifies the managed four-minute startup deadline as the fresh boot's failure, rather than a credential rejection.
+- The Instance API accepts validation of a ten-minute startup window (`periodSeconds=5`, `failureThreshold=120`). The deployment manifest uses this bounded window; security checks continue to hold public traffic closed until they pass.
+
 ## Primary references
 
 - https://docs.cloud.google.com/run/docs/instances/create-and-manage-instances

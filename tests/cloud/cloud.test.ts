@@ -18,6 +18,7 @@ test('instance manifest binds secret references and rejects public inference tar
   assert.ok(env.every(entry => entry.name !== 'TAILSCALE_API_KEY'));
   assert.equal('livenessProbe' in manifest.spec.containers[0], false);
   assert.equal(manifest.spec.containers[0].startupProbe.httpGet.path, '/startupz');
+  assert.equal(manifest.spec.containers[0].startupProbe.periodSeconds * manifest.spec.containers[0].startupProbe.failureThreshold, 600);
   assert.throws(() => instanceManifest(cloud, { ...connection, publicOrigin: 'https://other.example' }));
   assert.throws(() => instanceManifest(cloud, { ...connection, ollamaHost: '8.8.8.8' }));
 });

@@ -17,7 +17,7 @@ export function instanceManifest(options: CloudOptions, connection: { publicOrig
     apiVersion: 'run.googleapis.com/v1', kind: 'Instance',
     metadata: { name: options.instance, namespace: options.project, labels: { 'cloud.googleapis.com/location': options.region }, annotations: { 'run.googleapis.com/launch-stage': 'BETA', 'run.googleapis.com/ingress': 'all', 'run.googleapis.com/invoker-iam-disabled': 'true' } },
     spec: {
-      serviceAccountName: `agent-runtime@${options.project}.iam.gserviceaccount.com`, restartPolicy: 'OnFailure', terminationGracePeriodSeconds: 60,
+      serviceAccountName: `agent-runtime@${options.project}.iam.gserviceaccount.com`, restartPolicy: 'OnFailure',
       containers: [{
         name: 'assistant', image: options.image, ports: [{ containerPort: 8080 }], resources: { limits: { cpu: '1', memory: '2Gi' } },
         env: [
@@ -25,7 +25,7 @@ export function instanceManifest(options: CloudOptions, connection: { publicOrig
           ...Object.entries({ RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', PUBLIC_ORIGIN: connection.publicOrigin, OLLAMA_TAILNET_HOST: connection.ollamaHost, GOG_KEYRING_BACKEND: 'file', NVIDIA_MODEL_ID: 'nvidia/nemotron-3.5-lightning-30b-a3b', NVIDIA_BACKUP_MODEL_ID: 'nvidia/nemotron-3.5-super-vl-120b-a12b', PHASE1_PROBES: '1' }).map(([name, value]) => ({ name, value })),
         ],
         volumeMounts: [{ name: 'state', mountPath: '/mnt/agent-state' }, { name: 'runtime', mountPath: '/run/secrets/runtime' }, { name: 'openai', mountPath: '/run/secrets/openai' }],
-        startupProbe: { httpGet: { path: '/startupz', port: 8080 }, timeoutSeconds: 3, periodSeconds: 5, failureThreshold: 48 },
+        startupProbe: { httpGet: { path: '/startupz', port: 8080 }, timeoutSeconds: 3, periodSeconds: 5, failureThreshold: 120 },
       }],
       volumes: [{ name: 'state', csi: { driver: 'gcsfuse.run.googleapis.com', readOnly: false, volumeAttributes: { bucketName: options.bucket, mountOptions: 'uid=1000,gid=1000,file-mode=600,dir-mode=700' } } }, secretFile('runtime', 'a3-runtime', 'config.json'), secretFile('openai', 'a3-openai-auth', 'auth.json')],
     },
