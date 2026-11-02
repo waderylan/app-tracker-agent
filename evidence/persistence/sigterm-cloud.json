@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T08:42:23.262Z",
+  "probe": "sigterm_flush",
+  "outcome": "ok",
+  "boot_id": "b442e481-6267-4a74-a58a-e6df44bd460d",
+  "stop_requested_at": "2026-11-02T08:40:22.583722Z",
+  "shutdown_completed_at": "2026-11-02T08:40:30.094Z",
+  "elapsed_ms": 7511,
+  "snapshot_path": "snapshots/2026-11-02T08-40-28-851Z-b442e481-6267-4a74-a58a-e6df44bd460d-de359ce3-0f11-4c57-87d0-34e96b5d3b74",
+  "logs_path": "logs/b442e481-6267-4a74-a58a-e6df44bd460d/2026-11-02T08-40-29-911Z-068f2982-529b-4912-b226-f6cbaea9db13",
+  "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs",
+  "environment": "cloud-run-instance",
+  "instance": "job-assistant",
+  "source": "Cloud Storage artifacts from an explicit Cloud Run stop; validated locally"
+}

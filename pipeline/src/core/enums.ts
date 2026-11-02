@@ -1,0 +1,11 @@
+export const statuses = ['Applied', 'Interviewing', 'Offer', 'Rejected', 'Ghosted', 'Withdrawn'] as const;
+export const labels = ['application_received', 'outreach', 'invite', 'scheduling_update', 'deadline_reminder', 'offer', 'rejection', 'recruiting_event', 'info_request', 'other_job'] as const;
+export const classifierStages = ['oa', 'recruiter_screen', 'technical', 'take_home', 'onsite', 'work_trial', 'unknown'] as const;
+export const stages = ['applied', 'sourced', ...classifierStages.slice(0, -1), 'offer', 'unknown'] as const;
+export const origins = ['applied', 'sourced'] as const;
+export const ledgerStates = ['claimed', 'done', 'pending', 'failed'] as const;
+export const routes = ['rule', 'gemma', 'jev', 'nim', 'queued'] as const;
+export const routingTasks = ['triage', 'summary', 'classify', 'extract', 'brief_job', 'prep_queries', 'prep_notes', 'followup_draft'] as const;
+export const routingProperties = ['rule', 'privacy_class', 'accuracy_need', 'complexity_signal', 'availability', 'writing_quality'] as const;
+export const streams = ['journal', 'ledger', 'routing-poll', 'routing-briefing', 'routing-recap', 'actions-gw', 'actions-poll', 'search-gw', 'search-poll', 'briefing', 'recap'] as const;
+export type Stream = typeof streams[number];

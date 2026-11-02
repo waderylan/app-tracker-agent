@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T09:13:59.367674+00:00",
+  "project": "csci-599-hw3",
+  "region": "us-west1",
+  "instance": "job-assistant",
+  "origin": "https://job-assistant-533271794884.us-west1.run.app",
+  "generation": "2",
+  "observed_generation": "2",
+  "terminal_condition": {
+    "type": "Running",
+    "state": "CONDITION_SUCCEEDED",
+    "message": "Started instance.",
+    "lastTransitionTime": "2026-11-02T09:06:37.755775Z"
+  },
+  "restart_policy": "ON_FAILURE",
+  "resources": {
+    "limits": {
+      "cpu": "2",
+      "memory": "2Gi"
+    }
+  },
+  "startup_probe": {
+    "timeoutSeconds": 3,
+    "periodSeconds": 5,
+    "failureThreshold": 120,
+    "httpGet": {
+      "path": "/startupz",
+      "port": 8080
+    }
+  },
+  "resolved_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:f94d0dc8a8bf0bc2a37eb105af4f54f6efbcb74cfd60b8eb0e54df6ce7c93812",
+  "runtime_service_account": "agent-runtime@csci-599-hw3.iam.gserviceaccount.com",
+  "verified_boot_id": "4d64edbd-65d9-4d6c-985f-36fc39541360",
+  "requested_grace_seconds": 60,
+  "grace_setting_present_in_readback": false,
+  "passed": true
+}

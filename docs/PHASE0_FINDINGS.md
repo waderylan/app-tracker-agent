@@ -2,6 +2,8 @@
 
 Read this before changing the plan or writing code against OpenClaw, Telegram, `gog`, or the model APIs. It records what the Phase 0 spikes ran, which spec claims held, which changed, and the mistakes made along the way.
 
+Current deployment state and operating commands are maintained in [DEPLOYMENT.md](DEPLOYMENT.md). The results below are scoped to Phase 0.
+
 - Exact values live in the evidence files named below. This file points to them and does not restate every line.
 - The spec's platform-fact table (`docs/PRODUCT_SPEC.md` Appendix A) is the authority for V, P, U status. It has not been updated from these results. Updating it goes through the `scope-change` skill, only when the owner asks.
 - Status as of 2026-11-01. Image `ghcr.io/openclaw/openclaw:2026.10.9` (digest in `evidence/checks/s0-1-tool-policy.txt`), `gog` v0.47.1, ClawHub CLI 0.25.0, Ollama 0.40.13.
@@ -43,7 +45,7 @@ Spec IDs are rows in `docs/PRODUCT_SPEC.md` Appendix A. "Held" means the probe a
 | F70 | Jev request and response format | Found: `POST https://ai-gateway.vercel.sh/v1/evaluate`. Chat completions returns HTTP 400 | Resolved | s0-5 |
 | F71 | Gateway billing after credits run out | `GET /v1/credits` exists. Card billing and the exhausted-credit error were not tested | Still unknown | s0-5 |
 | F72 | Workspace path outside the state directory | `agents.defaults.workspace` works. OpenClaw writes `AGENTS.md` there; the default `<state>/workspace` is not created | Held | s0-2 |
-| F73 | Non-owners can reach native commands | With `commands.ownerAllowFrom` set to another ID, an allowed sender ran the plugin command `/probe`. `/config` and `/status` got no reply at all (owner report; gateway log shows "no queued reply payloads") | Changed. Silent drop, not a refusal message | s0-3 |
+| F73 | Non-owners can reach native commands | With `commands.ownerAllowFrom` set to another ID, an allowed sender ran the plugin command `/probe`. The built-in diagnostic commands got no reply at all (owner report; gateway log shows "no queued reply payloads") | Changed. Silent drop, not a refusal message | s0-3 |
 | A24 | Startup self-check of the effective tool list | `openclaw gateway call tools.effective --params '{"sessionKey":"agent:main:main"}' --json` matched the model request. Docs call it a preview | Mechanism found | s0-1 |
 
 ## Other facts found

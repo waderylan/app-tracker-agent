@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "inventory_keys": [
+    "jobs",
+    "snapshotRevision",
+    "total",
+    "offset",
+    "limit",
+    "hasMore",
+    "nextOffset",
+    "deliveryPreviews"
+  ],
+  "ts": "2026-11-02T09:09:04.322Z",
+  "boot_id": "4d64edbd-65d9-4d6c-985f-36fc39541360",
+  "event": "background_job_inventory",
+  "jobs": [
+    {
+      "payload_kind": "command",
+      "enabled": true,
+      "id": "ae6ae789-40de-450d-8069-56b95508f8bd",
+      "name": "snapshot"
+    },
+    {
+      "name": "logexport",
+      "payload_kind": "command",
+      "id": "b4ae67ea-a06f-472f-a859-71c185e5f333",
+      "enabled": true
+    },
+    {
+      "enabled": false,
+      "id": "7f2d833e-0475-499d-bc61-6f0818c31cdd",
+      "payload_kind": "heartbeat",
+      "name": "heartbeat-main"
+    }
+  ]
+}

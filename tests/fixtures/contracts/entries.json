@@ -1,0 +1,691 @@
+[
+  {
+    "kind": "email_processed",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "email_processed",
+      "email_id": "0123456789abcdef",
+      "triage": "job",
+      "triage_route": "rule",
+      "label": "application_received",
+      "stage": "oa",
+      "deadline": null,
+      "deadline_kind": "oa_expiry",
+      "event_start": "2026-11-02T08:00:00.000Z",
+      "event_end": "2026-11-02T09:00:00.000Z",
+      "record_id": "r123456",
+      "provisional": false,
+      "duplicate_of": null
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "email_processed",
+      "email_id": "0123456789abcdef",
+      "triage": "job",
+      "triage_route": "rule",
+      "label": "application_received",
+      "stage": "oa",
+      "deadline": null,
+      "deadline_kind": "oa_expiry",
+      "event_start": "2026-11-02T08:00:00.000Z",
+      "event_end": "2026-11-02T09:00:00.000Z",
+      "record_id": "r123456",
+      "provisional": false,
+      "duplicate_of": null
+    }
+  },
+  {
+    "kind": "record_created",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "record_created",
+      "record_id": "r123456",
+      "origin": "applied",
+      "company": "fixture",
+      "role": "fixture",
+      "applied_date": "2026-11-01",
+      "email_id": "0123456789abcdef",
+      "needs_review": false
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "record_created",
+      "record_id": "r123456",
+      "origin": "applied",
+      "company": "fixture",
+      "role": "fixture",
+      "applied_date": "2026-11-01",
+      "email_id": "0123456789abcdef",
+      "needs_review": false
+    }
+  },
+  {
+    "kind": "status_changed",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "status_changed",
+      "record_id": "r123456",
+      "from": "Applied",
+      "to": "Applied",
+      "reason": "label",
+      "email_id": "0123456789abcdef"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "status_changed",
+      "record_id": "r123456",
+      "from": "Applied",
+      "to": "Applied",
+      "reason": "label",
+      "email_id": "0123456789abcdef"
+    }
+  },
+  {
+    "kind": "stage_changed",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "stage_changed",
+      "record_id": "r123456",
+      "stage": "applied",
+      "email_id": "0123456789abcdef"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "stage_changed",
+      "record_id": "r123456",
+      "stage": "applied",
+      "email_id": "0123456789abcdef"
+    }
+  },
+  {
+    "kind": "deadline_set",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "deadline_set",
+      "record_id": "r123456",
+      "kind": "oa_expiry",
+      "at": "2026-11-02T08:00:00.000Z",
+      "email_id": "0123456789abcdef"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "deadline_set",
+      "record_id": "r123456",
+      "kind": "oa_expiry",
+      "at": "2026-11-02T08:00:00.000Z",
+      "email_id": "0123456789abcdef"
+    }
+  },
+  {
+    "kind": "event_recorded",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "event_recorded",
+      "record_id": "r123456",
+      "event_start": "2026-11-02T08:00:00.000Z",
+      "event_end": "2026-11-02T09:00:00.000Z",
+      "source": "calendar",
+      "calendar_event_id": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "event_recorded",
+      "record_id": "r123456",
+      "event_start": "2026-11-02T08:00:00.000Z",
+      "event_end": "2026-11-02T09:00:00.000Z",
+      "source": "calendar",
+      "calendar_event_id": "fixture"
+    }
+  },
+  {
+    "kind": "alert_sent",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "alert_sent",
+      "key": "fixture",
+      "kind": "fixture",
+      "record_id": "r123456",
+      "threshold": 0,
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "alert_sent",
+      "key": "fixture",
+      "kind": "fixture",
+      "record_id": "r123456",
+      "threshold": 0,
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "fixture"
+    }
+  },
+  {
+    "kind": "prep_cached",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "prep_cached",
+      "record_id": "r123456",
+      "queries": [],
+      "notes": "fixture",
+      "generated_at": "2026-11-01T08:00:00.000Z"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "prep_cached",
+      "record_id": "r123456",
+      "queries": [],
+      "notes": "fixture",
+      "generated_at": "2026-11-01T08:00:00.000Z"
+    }
+  },
+  {
+    "kind": "provisional_recheck",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "provisional_recheck",
+      "record_id": "r123456",
+      "email_id": "0123456789abcdef",
+      "provisional_label": "application_received",
+      "rechecked_label": "application_received",
+      "agreed": false
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "provisional_recheck",
+      "record_id": "r123456",
+      "email_id": "0123456789abcdef",
+      "provisional_label": "application_received",
+      "rechecked_label": "application_received",
+      "agreed": false
+    }
+  },
+  {
+    "kind": "kb_written",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_written",
+      "kb_id": "k12345",
+      "key": "fixture",
+      "value": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_written",
+      "kb_id": "k12345",
+      "key": "fixture",
+      "value": "fixture"
+    }
+  },
+  {
+    "kind": "kb_removed",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_removed",
+      "kb_id": "k12345",
+      "key": "fixture",
+      "value": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_removed",
+      "kb_id": "k12345",
+      "key": "fixture",
+      "value": "fixture"
+    }
+  },
+  {
+    "kind": "action_folded",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "action_folded",
+      "action_id": "g12345",
+      "action_type": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "action_folded",
+      "action_id": "g12345",
+      "action_type": "fixture"
+    }
+  },
+  {
+    "kind": "poll_summary",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "poll_summary",
+      "counts": {
+        "application_received": 0,
+        "outreach": 0,
+        "invite": 0,
+        "scheduling_update": 0,
+        "deadline_reminder": 0,
+        "offer": 0,
+        "rejection": 0,
+        "recruiting_event": 0,
+        "info_request": 0,
+        "other_job": 0
+      },
+      "pending_backlog": 0,
+      "gemma_ok": false,
+      "jev_ok": false,
+      "nim_ok": false,
+      "active_flags": [],
+      "skipped_runs": 0
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "poll_summary",
+      "counts": {
+        "application_received": 0,
+        "outreach": 0,
+        "invite": 0,
+        "scheduling_update": 0,
+        "deadline_reminder": 0,
+        "offer": 0,
+        "rejection": 0,
+        "recruiting_event": 0,
+        "info_request": 0,
+        "other_job": 0
+      },
+      "pending_backlog": 0,
+      "gemma_ok": false,
+      "jev_ok": false,
+      "nim_ok": false,
+      "active_flags": [],
+      "skipped_runs": 0
+    }
+  },
+  {
+    "kind": "draft_created",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_created",
+      "action_id": "g12345",
+      "source_email_id": "0123456789abcdef",
+      "to": "fixture",
+      "subject": "fixture",
+      "draft_text": "fixture",
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expires_at": "2026-11-02T08:00:00.000Z"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_created",
+      "action_id": "g12345",
+      "source_email_id": "0123456789abcdef",
+      "to": "fixture",
+      "subject": "fixture",
+      "draft_text": "fixture",
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expires_at": "2026-11-02T08:00:00.000Z"
+    }
+  },
+  {
+    "kind": "calendar_proposed",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_proposed",
+      "action_id": "g12345",
+      "record_id": "r123456",
+      "title": "fixture",
+      "start": "2026-11-02T08:00:00.000Z",
+      "end": "2026-11-02T09:00:00.000Z",
+      "conflicts": [],
+      "expires_at": "2026-11-02T08:00:00.000Z"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_proposed",
+      "action_id": "g12345",
+      "record_id": "r123456",
+      "title": "fixture",
+      "start": "2026-11-02T08:00:00.000Z",
+      "end": "2026-11-02T09:00:00.000Z",
+      "conflicts": [],
+      "expires_at": "2026-11-02T08:00:00.000Z"
+    }
+  },
+  {
+    "kind": "send_result",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "send_result",
+      "action_id": "g12345",
+      "gmail_message_id": "fixture",
+      "ok": false
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "send_result",
+      "action_id": "g12345",
+      "gmail_message_id": "fixture",
+      "ok": false
+    }
+  },
+  {
+    "kind": "calendar_created",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_created",
+      "action_id": "g12345",
+      "calendar_event_id": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_created",
+      "action_id": "g12345",
+      "calendar_event_id": "fixture"
+    }
+  },
+  {
+    "kind": "kb_proposed",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_proposed",
+      "action_id": "k12345",
+      "kb_id": "k12345",
+      "key": "fixture",
+      "value": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_proposed",
+      "action_id": "k12345",
+      "kb_id": "k12345",
+      "key": "fixture",
+      "value": "fixture"
+    }
+  },
+  {
+    "kind": "kb_forgotten",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_forgotten",
+      "action_id": "g12345",
+      "kb_id": "k12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "kb_forgotten",
+      "action_id": "g12345",
+      "kb_id": "k12345"
+    }
+  },
+  {
+    "kind": "status_corrected",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "status_corrected",
+      "action_id": "g12345",
+      "record_id": "r123456",
+      "to": "Applied"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "status_corrected",
+      "action_id": "g12345",
+      "record_id": "r123456",
+      "to": "Applied"
+    }
+  },
+  {
+    "kind": "draft_approved",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_approved",
+      "action_id": "g12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_approved",
+      "action_id": "g12345"
+    }
+  },
+  {
+    "kind": "draft_rejected",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_rejected",
+      "action_id": "g12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_rejected",
+      "action_id": "g12345"
+    }
+  },
+  {
+    "kind": "draft_expired",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_expired",
+      "action_id": "g12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_expired",
+      "action_id": "g12345"
+    }
+  },
+  {
+    "kind": "draft_superseded",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_superseded",
+      "action_id": "g12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "draft_superseded",
+      "action_id": "g12345"
+    }
+  },
+  {
+    "kind": "calendar_approved",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_approved",
+      "action_id": "g12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_approved",
+      "action_id": "g12345"
+    }
+  },
+  {
+    "kind": "calendar_rejected",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_rejected",
+      "action_id": "g12345"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "calendar_rejected",
+      "action_id": "g12345"
+    }
+  },
+  {
+    "kind": "ledger",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "run_id": "fixture",
+      "type": "ledger",
+      "email_id": "0123456789abcdef",
+      "state": "claimed",
+      "reason": "fixture"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "run_id": "fixture",
+      "type": "ledger",
+      "email_id": "0123456789abcdef",
+      "state": "claimed",
+      "reason": "fixture"
+    }
+  },
+  {
+    "kind": "routing",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "routing",
+      "email_id": "0123456789abcdef",
+      "task": "triage",
+      "route": "rule",
+      "model": "fixture",
+      "property": "rule",
+      "signals": [],
+      "fallback_from": "rule",
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": 0,
+      "escalated": false,
+      "latency_ms": 0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "routing",
+      "email_id": "0123456789abcdef",
+      "task": "triage",
+      "route": "rule",
+      "model": "fixture",
+      "property": "rule",
+      "signals": [],
+      "fallback_from": "rule",
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": 0,
+      "escalated": false,
+      "latency_ms": 0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    }
+  },
+  {
+    "kind": "search",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "search",
+      "caller": "poll",
+      "record_id": "r123456",
+      "query": "fixture",
+      "depth": "basic",
+      "result_count": 0,
+      "credits": 0,
+      "latency_ms": 0,
+      "outcome": "ok"
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "search",
+      "caller": "poll",
+      "record_id": "r123456",
+      "query": "fixture",
+      "depth": "basic",
+      "result_count": 0,
+      "credits": 0,
+      "latency_ms": 0,
+      "outcome": "ok"
+    }
+  },
+  {
+    "kind": "briefing",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "briefing_sent",
+      "date": "2026-11-01",
+      "telegram_message_ids": []
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "briefing_sent",
+      "date": "2026-11-01",
+      "telegram_message_ids": []
+    }
+  },
+  {
+    "kind": "recap",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "recap_sent",
+      "date": "2026-11-01",
+      "telegram_message_ids": []
+    },
+    "invalid": {
+      "v": 2,
+      "ts": "2026-11-01T08:00:00.000Z",
+      "type": "recap_sent",
+      "date": "2026-11-01",
+      "telegram_message_ids": []
+    }
+  }
+]

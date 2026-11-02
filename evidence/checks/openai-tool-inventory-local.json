@@ -1,0 +1,21 @@
+{
+  "environment": "local-docker",
+  "model": "openai/gpt-5.6-sol",
+  "runtime": "openclaw",
+  "real_credentials": false,
+  "inference": false,
+  "effective_tools": [
+    "calendar_list",
+    "calendar_propose",
+    "email_draft",
+    "email_get",
+    "email_list",
+    "jobs_get",
+    "jobs_list",
+    "jobs_stats",
+    "kb_propose",
+    "research_search",
+    "weather_forecast"
+  ],
+  "passed": true
+}

@@ -1,0 +1,5 @@
+Environment: pinned OpenClaw in local Docker
+Supervisor protocol 4: authenticated read-only RPC succeeds
+Incorrect password: gateway rejects authentication
+No real providers or messaging credentials used
+PASS

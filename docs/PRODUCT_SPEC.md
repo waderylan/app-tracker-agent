@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-10-30: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope".
+Status as of 2026-11-02: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -127,6 +127,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L44 | Interview calendar invitations | 3.7 |
 | L45 | Authored email files | SIMULATOR_SPEC 5 |
 | L46 | Jev live path gated by the benchmark | 5.10 |
+| L47 | `/jobstatus` correction command | 3.1 |
 
 ## 1. Overview
 
@@ -146,7 +147,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | Component | Runs where | Role |
 | --- | --- | --- |
 | OpenClaw gateway | Cloud Run Instance | Agent runtime, Telegram channel, cron scheduler, plugin host |
-| Plugin | Gateway process | Agent-facing tools, `/approve` `/reject` `/status` `/forget` `/pending` commands |
+| Plugin | Gateway process | Agent-facing tools, `/approve` `/reject` `/jobstatus` `/forget` `/pending` commands |
 | Pipeline | Cron `--command` processes in the same container | Poll, triage, classify, extract, journal, briefing, recap, alerts, KB fold |
 | Ollama + Gemma 4 | Owner's laptop | Local inference over Tailscale |
 | NVIDIA NIM | Cloud | Pipeline classification, job-section writing, prep |
@@ -210,10 +211,10 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
   - `/approve <id>`: approve a pending email send or calendar creation.
   - `/reject <id>`: reject a pending action.
   - `/pending`: list pending actions with ids and expiry.
-  - `/status <id> <state>`: set a record's status. `<state>` is one of the six statuses. This is the only way to set Withdrawn.
+  - `/jobstatus <id> <state>`: set a record's status. `<state>` is one of the six statuses. This is the only way to set Withdrawn.
   - `/forget <id>`: remove a learned preference.
-- Only senders in `allowFrom` can reach the bot. Only IDs in the approver list can run `/approve`, `/reject`, `/status`, `/forget`.
-- `/status` writes an action; the next `poll` folds it in.
+- Only senders in `allowFrom` can reach the bot. Only IDs in the approver list can run `/approve`, `/reject`, `/jobstatus`, `/forget`.
+- `/jobstatus` writes an action; the next `poll` folds it in.
 - Inline buttons are disabled (`capabilities.inlineButtons: off`).
 
 ### 3.2 Conversation scope
@@ -357,6 +358,8 @@ All jobs are OpenClaw cron jobs created with `--command` (no model, V), delivery
 | `snapshot` | hourly | snapshot objects in the bucket |
 | `logexport` | hourly | copies of OpenClaw log files in the bucket |
 
+Maintenance registrations use stable declaration keys. The pinned scheduler converges an existing declaration inside one store transaction. Startup may retry a reported SQLite host admission timeout after rollback within the overall startup deadline; permission failures and other mutation errors fail startup.
+
 No scheduled job has a send or calendar-create path. The extra `briefing` and `recap` runs cover a missed job; the sent-marker stops a duplicate.
 
 Heartbeat and the dreaming job do not exist in the job list.
@@ -402,16 +405,16 @@ Rules:
 
 ### 4.8 Resources
 
-- 1 vCPU. Memory 2 GiB unless a measured run fits 1 GiB (A17). The report records the reason.
+- Resource allocation, live readback and the supporting measurements are recorded in [DEPLOYMENT.md](DEPLOYMENT.md#current-resources) (A17).
 - The container's writable filesystem is in-memory and counts against memory (P: container contract, summarized). Log files, SQLite state, and transcripts use RAM; log size is capped by `logging.maxFileBytes`. Bucket files open for streaming writes use about 64 MiB each during upload (V).
 - Region `us-west1` is supported (V).
-- Probes (A36): startup probe on `/startupz`, liveness probe on `/healthz`; both are unauthenticated and externally reachable (V). Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container, limiting repeated restarts (V).
+- Health supervision (A36): the Instance startup probe uses `/startupz`. The Instance API rejects `livenessProbe` (F74, V). After startup, the boot supervisor checks the gateway's loopback `/healthz` every 30 seconds with a 5-second timeout; three consecutive failures terminate the container nonzero. Public probe behavior is in section 8.9. Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container (V).
 - The bucket mount has no file locking, is not fully POSIX, and the last write wins (V). The design relies on one writer per file (section 4.6).
-- Interactive shell access is not available (the blog lists SSH as coming soon), so isolation evidence is the startup report (assignment 2.3).
+- The timestamped startup report supplies isolation evidence when interactive shell access is unavailable (assignment 2.3).
 
 ### 4.9 Boot sequence
 
-Order, each step logged with a timestamp:
+The full-product sequence below is implemented by phase. Operate the current deployed sequence and maintenance jobs through [DEPLOYMENT.md](DEPLOYMENT.md#gateway-and-startup). Order, each step logged with a timestamp:
 
 1. Restore the latest snapshot to local disk.
 2. Read secrets; write OAuth tokens and gog keyring to local disk.
@@ -542,7 +545,7 @@ One line per model decision. Bodies are never logged. File: `routing-<job>-YYYY-
 Agent-turn routing (OpenAI versus Ollama):
 
 - Evidence is OpenClaw's own logs: `[model-fetch]` lines (provider, model, status, latency; debug level, so `OPENCLAW_DEBUG_MODEL_TRANSPORT=1` or debug log level is set, V), failover warnings (`Model request failed`, `model-fallback/decision`), and the `openclaw.model.failover` metric attributes (from, to, reason; V).
-- Logs are written to `/tmp/openclaw/openclaw-YYYY-MM-DD.log` and pruned after 24 hours (V). The `logexport` job copies them to the bucket hourly, and that copy is the evidence. `logging.consoleStyle: json` also prints JSON to stdout for Cloud Logging (capture U).
+- Logs are written to `/tmp/openclaw/openclaw-YYYY-MM-DD.log` and pruned after 24 hours (V). The `logexport` job copies them to the bucket hourly, and that copy is the evidence. `logging.consoleStyle: json` also prints JSON to stdout for Cloud Logging (F55, V).
 - If a test shows the logs lack provider, model, latency, or failover reason, a plugin hook on `model_call_started` and `model_call_ended` (catalog V, signature U) logs them to `routing-agent-YYYY-MM-DD.jsonl`, one writer.
 
 ### 5.9 Ollama
@@ -631,7 +634,7 @@ Time rules:
 
 - Applied or Interviewing with no inbound message for 21 days becomes Ghosted. This is computed, never email-driven.
 - A later email on a Ghosted record is processed from the status before Ghosted.
-- Withdrawn is set only by `/status`. Offer, Rejected, and Withdrawn change only by the rows above or `/status`.
+- Withdrawn is set only by `/jobstatus`. Offer, Rejected, and Withdrawn change only by the rows above or `/jobstatus`.
 - Ghosted is written as `status_changed` with reason `ghost_timer`; it is never computed at read time (A47).
 - The Ghosted entries in the From column are shorthand for the rule above. Implement the rule, not separate rows.
 
@@ -772,6 +775,7 @@ Exceptions, all documented:
 Configuration (composed from documented keys; each key V, the composition P until the phase-0 test passes):
 
 - `tools.profile: "minimal"`
+- `agents.defaults.models["openai/gpt-5.6-sol"].agentRuntime.id: "openclaw"` keeps the selected OAuth model on the OpenClaw tool loop. The provider explicitly declares the pinned image's GPT-5.6 Sol model metadata and `openai-chatgpt-responses` transport at `https://chatgpt.com/backend-api/codex`. This preserves the plugin registry during tool inspection; dynamic discovery produces an empty plugin inventory in the pinned image. Local provider-context verification passes; cloud composition is under verification.
 - `tools.alsoAllow`: the plugin's tool names listed explicitly (section 10.3), including `research_search` (A33). Not `group:plugins`: an `alsoAllow` example with that group is not documented. The plugin id is documented as an `allow` entry (V), not an `alsoAllow` entry.
 - `tools.deny: ["group:runtime", "group:fs", "group:web", "gateway", "session_status"]` (`group:web` denied so a later config change cannot surface the built-in web tools; A40)
 - `tools.toolSearch: false`, so plugin tool schemas are direct. With Tool Search on (the default when unset, V), plugin tools are deferred behind `dispatch_action`; the Deployment Reference also reports direct calls failing with "Tool ... not found".
@@ -793,7 +797,7 @@ Self-check at boot (A24): the effective tool list for the agent must contain non
 
 ### 8.3 Credential management
 
-- API keys (NIM, Telegram tokens), the gateway secret, the Gmail and Calendar OAuth client, and the allowlist and approver list live in Secret Manager.
+- API keys (NIM, Telegram tokens), the gateway secret, the Gmail and Calendar OAuth client, and the allowlist and approver list live in Secret Manager. Instances deliver named secrets through environment references and file mounts (F69, V).
 - OAuth tokens are materialized on local disk at boot (A18) and excluded from snapshots and the bucket.
 - The OpenAI OAuth profile (A48): Secret Manager seeds only the first boot, the live profile is snapshotted on SIGTERM (refresh tokens are single-use, so a stale restored profile fails), and the boot self-check makes one cheap OAuth call and alerts on failure. The audit names the snapshotted credential.
 - The `gog` keyring uses the file backend with `GOG_KEYRING_BACKEND=file` and `GOG_KEYRING_PASSWORD` from a secret (V).
@@ -842,7 +846,7 @@ Constraints:
 | --- | --- | --- | --- |
 | R1 | Agent reaches Gmail credentials through `exec` or file tools | Tool policy, self-check, least-privilege service account | Tool policy is the only barrier; metadata-server access from inside the container; plugins run in-process without a sandbox |
 | R2 | Prompt injection in email text drives tool misuse | Redacted text only, no tool that sends or changes status, allowlist at draft time, approval gate, bounded KB keys | Model may still write misleading drafts that the owner must read |
-| R3 | Injection corrupts classification | Schema-constrained output, transition table, notices, `/status` correction, IT-1 | A mislabel can pass until the owner corrects it |
+| R3 | Injection corrupts classification | Schema-constrained output, transition table, notices, `/jobstatus` correction, IT-1 | A mislabel can pass until the owner corrects it |
 | R4 | Unauthorized or misdirected send | Approver ID check, allowlist twice, draft hash, cap, single recipient | Approver account compromise |
 | R5 | Non-job content reaches a cloud provider | Triage order, queue instead of cloud, canary scans, measured leak rate | Free-text names; triage misses; ATS-domain marketing mail routed as job |
 | R6 | Memory poisoning through Knowledge Base proposals | Enumerated keys, bounded values, notices, `/forget`, cron-only writer, daily cap | A poisoned preference may persist until the owner notices |
@@ -887,16 +891,16 @@ Research results (docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/con
 - The Control UI has chat, sessions, and logs. Authentication is a gateway token or password.
 - After authentication, a new browser stops at "disconnected (1008): pairing required". Someone with host-side access approves it with `openclaw devices list` and `openclaw devices approve <requestId>`, or an `operator.pairing` browser approves it from the Devices page. Each browser profile, including a private window, is a new device. An approved device is not asked again unless revoked.
 - Auto-approval exists for direct loopback only. Trusted-proxy auto-approval needs an identity-authenticating proxy and cannot be combined with a shared token. Cloud Run's front end is not such a proxy.
-- A shared token or password is trusted operator access, effectively admin (P). No read-only shared secret is documented. Device-token rotation with `--scope operator.read` and named roles exist but need host-side CLI access or identity auth.
+- A password authenticates the connection. An unpaired remote CLI receives no operator scopes and cannot read cron jobs; a browser and signed CLI require host approval before receiving their requested operator scopes (F57, V). No read-only shared secret is documented. Device-token rotation with `--scope operator.read` and named roles exist but need host-side CLI access or identity auth.
 - The admin-scoped Control UI terminal is on by default and opens a host PTY in the agent workspace. It is turned off (A34).
-- Behind Cloud Run: set `gateway.auth.mode` explicitly; set `gateway.publicOrigin` and `gateway.controlUi.allowedOrigins` to the instance origin; leave `gateway.tls.enabled` false because Cloud Run terminates TLS. The `gateway.trustedProxies` values are U (Cloud Run front-end addresses are not documented).
-- The instance URL is `https://INSTANCE_NAME-PROJECT_NUMBER.REGION.run.app`. Public access uses `--public` or `invokerIamDisabled` (V in the blog and the REST example). Restricting an Instance to IAM invokers is U. The gateway password is then the only gate, and `/healthz`, `/startupz`, `/readyz` are unauthenticated (V).
-- WebSockets are supported on Cloud Run with request timeouts up to 60 minutes (V for services; Instances U).
+- Behind Cloud Run: set `gateway.auth.mode` explicitly; set `gateway.publicOrigin` and `gateway.controlUi.allowedOrigins` to the instance origin; leave `gateway.tls.enabled` false because Cloud Run terminates TLS. The application gate connects to the gateway over IPv4 loopback, and `gateway.trustedProxies` contains only `127.0.0.1`. The gate removes incoming proxy and Tailscale identity claims and builds forwarded attribution from its socket peer and configured public origin. Cloud Run front-end addresses are not trusted by the gateway; per-client rate limits share the front-end peer address.
+- The instance URL is `https://INSTANCE_NAME-PROJECT_NUMBER.REGION.run.app`. Public access uses `--public` or `invokerIamDisabled` (V in the blog and the REST example). Restricting an Instance to IAM invokers is U. The gateway password is then the only gate. The deployed public origin serves unauthenticated `/startupz` and `/readyz`; `/healthz` returns a Google Frontend 404. Internal liveness uses the gateway's loopback `/healthz` (V).
+- Control UI WebSockets, password authentication, host-approved browser pairing and a signed external CLI are verified on the Instance (F57, V). A 60-minute request timeout is documented for services; that duration remains U for Instances.
 
 Decisions:
 
 - Grading does not depend on a live gateway. The submission ZIP carries an evidence bundle (A34).
-- Graders receive the gateway URL and password through Brightspace. The owner approves pairing requests during grading. How the owner runs `openclaw devices approve` against the cloud instance from the laptop is U and is tested in phase 0.
+- Graders receive the gateway URL and password through Brightspace. The owner uses the current host-access and pairing procedure in [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing).
 - Telegram: real grader IDs are added to `allowFrom` at submission; the approver list does not change.
 - Credentials are tested from outside the network before submission and rotated after grading.
 
@@ -924,7 +928,7 @@ Heartbeat, dreaming, pre-compaction memory flush, and the `session-memory` hook 
 - The agent calls `kb_propose(key, value)` when the owner states a preference. The call appends `kb_proposed` to the actions file and sends a Telegram notice with a `kb` id.
 - `poll` folds proposals into the Learned section of USER.md.
 - `/forget <id>` appends `kb_forgotten`; `poll` removes the entry.
-- At most 5 proposals per day. The agent has no tool that changes status; `/status` is a command only (A9).
+- At most 5 proposals per day. The agent has no tool that changes status; `/jobstatus` is a command only (A9).
 
 Allowed keys and bounds:
 
@@ -1141,7 +1145,7 @@ For `reports/performance-comparison.md`:
 - Planned clean restarts every 3 hours (A29): snapshot, `stop`, `start`, restore, verify, log. `restart` is not used (Deployment Reference notes it is flaky). A script on the owner's laptop issues `gcloud beta run instances stop` then `start`, at times at least 20 minutes away from 07:30 and 18:30 (A29).
 - Connectivity check each `poll`: Ollama reachable through the forwarder. Three consecutive failures raise a health alert; recovery restarts the Tailscale process and the forwarder. The Tailscale path has dropped after about 3.5 hours in prior runs (Deployment Reference).
 - Missed jobs are detected from cron run history (7 days, newest 2,000 rows per job, V) and recorded.
-- Exported log and snapshot object names include a boot ID, so a restart never overwrites an earlier export. A SIGTERM trap runs `logexport` and `snapshot`, and the restart script waits for it; SIGTERM grace on Instances is U (F68). Scheduled-execution evidence is `poll_summary` plus sent markers on the bucket; cron history only corroborates it (A48).
+- Exported log and snapshot object names include a boot ID, so a restart never overwrites an earlier export. A SIGTERM trap runs `logexport` and `snapshot`, and the restart script waits for it. Cloud Run stop produces a verified flush receipt and checksummed snapshot (F68, V); a configurable grace-period value remains U. Scheduled-execution evidence is `poll_summary` plus sent markers on the bucket; cron history only corroborates it (A48).
 
 ### 12.4 Evidence capture
 
@@ -1172,7 +1176,7 @@ Priority order.
 2. Whether SKILL.md loads with `read` denied, and whether workspace bootstrap files reach the prompt without `read` (sections 8.2, 9.1).
 3. Whether `registerCommand` handlers receive the sender's Telegram ID, and whether commands work on Telegram (section 8.4).
 4. How a local-folder plugin is installed into the official image (A35, section 10.2).
-5. Grader access mechanics: how the owner runs `openclaw devices approve` against the cloud instance from the laptop, `gateway.trustedProxies` values for Cloud Run, the terminal config key path, IAM restriction for Instances, WebSockets on Instances (section 8.9).
+5. IAM invoker restriction and maximum WebSocket connection duration on Instances (section 8.9).
 6. Cloud Logging capture of container stdout for Instances (section 5.8), and the exact path of OpenClaw's SQLite state and the snapshot mechanism (section 4.6).
 7. The ClawHub upload gate (GitHub account age) and rate limits (section 10.7).
 8. Whether OpenClaw's Ollama provider can use the SOCKS5 proxy directly, and Ollama in the primary fallbacks list (sections 5.2, 4.7).
@@ -1187,7 +1191,7 @@ Priority order.
 17. Tavily: its FAQ claims zero data retention while its privacy policy describes query retention and sharing with third-party index providers. Ask Tavily support, or accept that queries carry technology terms only. Also open: the Acceptable Use Policy text and the free key's rate limit (section 10.5).
 18. Jev: request and response shape, probability output, pricing, rate limits, and whether the Vercel AI Gateway can bill a card after credits run out (F70, F71). Probed in phase 0 with the owner's gateway key; the owner turns auto top-up off and sets a spend limit.
 19. Whether the Jev gate passes (T2 bars) and whether its probabilities are calibrated (A53). The answer decides the primary classifier and the escalation rule, and is recorded in this spec.
-20. SIGTERM grace, secret delivery, and bucket append visibility on Instances (F67-F69).
+20. Configurable SIGTERM grace on Instances (F68).
 
 ## Appendix A: Platform fact register
 
@@ -1225,7 +1229,7 @@ Priority order.
 | F30 | `agents.defaults.model.primary` and `.fallbacks`; `openai/...` refs for ChatGPT OAuth | gateway/config-agents/models | V |
 | F31 | Ollama ref in `agents.defaults.model.fallbacks` | not shown | U |
 | F32 | No documented way to inject a provider failure | searched | V (absence) |
-| F33 | `logging.consoleStyle: json` prints JSON lines to stdout; Cloud Logging capture | /logging | V (capture U) |
+| F33 | `logging.consoleStyle: json` prints JSON lines to stdout; Instance capture is tracked by F55 | /logging | V |
 | F34 | SQLite on GCS FUSE | not addressed by OpenClaw docs | U |
 | F35 | `gog` skill is instructions run through the CLI (exec) | openclaw/openclaw skills/gog/SKILL.md | P |
 | F36 | `gog` file keyring with `GOG_KEYRING_BACKEND=file`, `GOG_KEYRING_PASSWORD`, `GOG_ACCOUNT`; `--services`; `--gmail-scope read-send`; `--no-input`, `--json` | github.com/openclaw/gogcli docs | V |
@@ -1238,7 +1242,7 @@ Priority order.
 | F43 | Plugin tool registration (`registerTool`, TypeBox `parameters`, manifest, local install, `plugins.load.paths`); MCP stdio servers expose `<server>__<tool>` under `bundle-mcp` | docs.openclaw.ai/plugins/building-plugins, /gateway/config-extensions | V (behavior under the policy untested) |
 | F44 | ClawHub: `clawhub skill publish`, MIT-0, 50 MB, `SKILL.md` required, security scan, `openclaw skills install @owner/slug [--version]`; no skill hash documented; upload gate and rate limits not documented | docs.openclaw.ai/clawhub/* | V (gate U) |
 | F45 | Control UI chat, sessions, logs; token or password auth; browser pairing approval; shared secret is admin-level; terminal on by default; `/healthz`, `/startupz`, `/readyz` unauthenticated | docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/config-gateway, /gateway/health | V (admin-level P) |
-| F46 | `us-west1` supported; HTTPS URL format; in-memory writable filesystem counts against memory; probes; restart policy; bucket mount without locking | docs.cloud.google.com/run/docs/... | V (filesystem P) |
+| F46 | `us-west1` supported; HTTPS URL format; in-memory writable filesystem counts against memory; startup probe; restart policy; bucket mount without locking | docs.cloud.google.com/run/docs/...; Phase 1 Instance API | V (filesystem P; liveness limitation F74) |
 | F47 | Workspace bootstrap files reach the prompt with `read` denied | not researched | U |
 | F48 | OpenClaw's Ollama provider uses the native API without `/v1`; SOCKS5 proxy use | Deployment Reference | U (not re-read) |
 | F49 | `group:web` = `web_search`, `x_search`, `web_fetch`; not in `minimal`; not used (A31) | docs.openclaw.ai/tools/web, /gateway/config-tools/tool-policy | V |
@@ -1247,9 +1251,9 @@ Priority order.
 | F52 | Native plugins load in-process and are not sandboxed | docs.openclaw.ai/plugins/architecture | V ("loaded in-process"); P (not sandboxed, summarized) |
 | F53 | Skill frontmatter `command-dispatch: tool` and `command-tool` dispatch a slash command to a registered tool without the model | docs.openclaw.ai/tools/skills | V (policy application U) |
 | F54 | Instances: `--public` and `invokerIamDisabled` documented; IAM-invoker restriction for Instances | blog, create-and-manage-instances | P (restriction U) |
-| F55 | Container stdout goes to Cloud Logging for Instances | not confirmed | U |
+| F55 | Container stdout goes to Cloud Logging for Instances | Phase 1 lifecycle events in `evidence/checks/cloud-oauth-probe.json`; log commands in `docs/DEPLOYMENT.md` | V |
 | F56 | Open-Meteo free tier: non-commercial, 600/min, 5,000/hour, 10,000/day per IP and application, CC BY 4.0; server-side use not addressed | open-meteo.com/en/terms | V (server use P) |
-| F57 | Control UI WebSocket works on Cloud Run Instances; `gateway.trustedProxies` values for Cloud Run | not confirmed | U |
+| F57 | Control UI WebSocket, password authentication, host approval and signed external CLI work on the Instance; only the application loopback proxy is trusted | `evidence/checks/gateway-transport-cloud.json`, `gateway-auth-cloud.json`, `gateway-browser-cloud.json`; section 8.9 | V (connection and pairing); U (maximum connection duration) |
 | F58 | Official image runs as uid 1000 (`node`); the blog example mounts the bucket at `/home/node/.openclaw` | docs.openclaw.ai/plugins troubleshooting, Cloud Run blog | V |
 | F59 | Cloud Run bucket mount: no file locking, not fully POSIX, last write wins, about 64 MiB memory per file open for streaming writes | docs.cloud.google.com/run/docs/configuring/instances/cloud-storage-volume-mounts | V |
 | F60 | Tavily search: `POST https://api.tavily.com/search`, Bearer auth, fields `query`, `search_depth` (`basic`, `advanced`, `fast`, `ultra-fast`), `max_results` (0-20), `include_usage`; response `results[]`, `response_time`, `usage`, `request_id` | docs.tavily.com/documentation/api-reference/endpoint/search | V |
@@ -1259,10 +1263,11 @@ Priority order.
 | F64 | Tavily privacy: query data may improve responses, retained for an unspecified period, may be shared with third-party index providers; FAQ claims zero retention | tavily.com/privacy, docs.tavily.com/faq | V (conflict between sources) |
 | F65 | Tavily `GET /usage` returns key and plan usage (10 requests per 10 minutes); the logs API requires a paid plan and holds no request content | docs.tavily.com usage and logs references | V |
 | F66 | Custom tool names must not collide with core tool names; collisions are skipped and reported | docs.openclaw.ai/plugins/building-plugins | V |
-| F67 | Append integrity and cross-process visibility of day files on an Instances bucket mount | not confirmed | U (probed in the first cloud deploy) |
-| F68 | SIGTERM grace period on Instances; whether a trap can finish a flush | not confirmed | U |
-| F69 | How secrets reach an Instance (env, volume, or the API through the metadata server) | not confirmed | U |
+| F67 | Append integrity and cross-process visibility on an Instances bucket mount; tested with four sequential writer processes | `evidence/persistence/bucket-append-cloud.json` | V (concurrent appends not tested) |
+| F68 | A stop-triggered application flush completes and its snapshot checksums verify; the requested grace setting is absent from API readback | `evidence/persistence/sigterm-cloud.json` | V (flush); U (configurable grace period) |
+| F69 | Instances deliver named Secret Manager secrets through environment references and file mounts | Live Instance readback and successful runtime config/OAuth seeding; `evidence/checks/cloud-secret-delivery.json` | V |
 | F70 | Jev: request and response format, probabilities, pricing, rate limits, through the Vercel AI Gateway | HW1 repository history only | U |
 | F71 | Vercel AI Gateway: whether usage can bill a card after credits run out, spend limits, the error returned when credits are exhausted | not confirmed | U |
 | F72 | Workspace path configurability and which files OpenClaw writes there | not confirmed | U |
 | F73 | Native chat commands reachable by non-owner senders in `allowFrom` | not confirmed | U |
+| F74 | Cloud Run Instances rejects container `livenessProbe`; use the startup probe and application supervisor | Phase 1 API rejection, `evidence/checks/cloud-platform.txt` | V |

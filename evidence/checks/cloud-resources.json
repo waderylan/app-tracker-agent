@@ -1,0 +1,89 @@
+{
+  "project": "csci-599-hw3",
+  "instance": "job-assistant",
+  "source": "Cloud Logging selected startup stages and internal timeout events",
+  "one_cpu": {
+    "boot_id": "81a86a36-0558-42f0-b89f-db6c59887e20",
+    "configured_cpu": 1,
+    "configured_memory": "2Gi",
+    "events": [
+      {
+        "ts": "2026-11-02T08:44:01.512607Z",
+        "stage": "configuration",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:44:01.721260Z",
+        "stage": "tailscale",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:44:03.769425Z",
+        "stage": "config_validation",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:44:03.925605Z",
+        "stage": "gateway_startup",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:49:56.570009Z",
+        "stage": "background_jobs",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:50:56.630Z",
+        "stage": null,
+        "event": null,
+        "worker_timeout": true
+      },
+      {
+        "ts": "2026-11-02T08:50:57.033Z",
+        "stage": null,
+        "event": null,
+        "worker_timeout": true
+      },
+      {
+        "ts": "2026-11-02T08:50:57.573Z",
+        "stage": null,
+        "event": null,
+        "worker_timeout": true
+      },
+      {
+        "ts": "2026-11-02T08:50:57.672Z",
+        "stage": null,
+        "event": null,
+        "worker_timeout": true
+      },
+      {
+        "ts": "2026-11-02T08:52:02.930887Z",
+        "stage": "session_creation",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:53:17.934059Z",
+        "stage": "effective_tools",
+        "event": "startup_step",
+        "worker_timeout": null
+      },
+      {
+        "ts": "2026-11-02T08:53:29.771599Z",
+        "stage": "oauth_inference",
+        "event": "startup_step",
+        "worker_timeout": null
+      }
+    ],
+    "accepted": false,
+    "ended_by": "replacement after worker timeout and slow startup; the final boot was interrupted during OAuth inference"
+  },
+  "selected_cpu": 2,
+  "reason": "Startup headroom after a two-CPU boot passes OAuth, isolation, Gemma inference and graceful flush",
+  "limitation": "Sequential diagnostic observations, not a controlled CPU benchmark or proof of a minimum CPU requirement"
+}

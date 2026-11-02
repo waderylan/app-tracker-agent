@@ -1,0 +1,23 @@
+PASS evidence/checks/core.txt
+PASS evidence/checks/contracts.txt
+PASS evidence/checks/config.txt
+PASS evidence/checks/plugin-load.txt
+PASS evidence/checks/openai-tool-inventory-local.json
+PASS evidence/checks/gateway-auth-local.txt
+PASS evidence/checks/boot-local.txt
+PASS evidence/isolation/startup-report-local.json
+PASS evidence/persistence/snapshot-restore-local.txt
+PASS evidence/checks/telegram-sink.txt
+PASS evidence/checks/cloud.txt
+PASS evidence/isolation/startup-report-cloud.json
+PASS evidence/routing/first-gemma-call.json
+PASS evidence/persistence/bucket-config.txt
+PASS evidence/checks/cloud-deployment.json
+PASS evidence/checks/gateway-transport-cloud.json
+PASS evidence/checks/gateway-auth-cloud.json
+PASS evidence/checks/gateway-browser-cloud.json
+PASS evidence/checks/gateway-wrong-password-cloud.json
+PASS evidence/persistence/sigterm-cloud.json
+PASS evidence/persistence/snapshot-restore-cloud.json
+LOCAL_GATE=PASS
+PHASE_GATE=PASS

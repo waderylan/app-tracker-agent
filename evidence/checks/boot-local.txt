@@ -1,0 +1,7 @@
+Environment: production image in local Docker
+Fresh boot: healthy
+Runtime: UID 1000, 1 CPU, 2 GiB, all capabilities dropped
+Active jobs: snapshot and logexport only
+Graceful SIGTERM: snapshot and log receipt produced
+Fresh-state restore is checked separately
+PASS

@@ -1,0 +1,7 @@
+Project: csci-599-hw3
+Source: actual Cloud Run Instance API via gcloud beta run instances replace
+Observed rejection: instance.spec.containers: Cloud Run Instance currently does not support liveness probe.
+Managed startup probe: supported by installed SDK and manifest
+Liveness strategy: application supervisor polls gateway health and exits nonzero on repeated failure
+Decision: A36; fact: F74
+PASS

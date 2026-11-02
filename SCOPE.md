@@ -52,14 +52,14 @@ Gate: `evidence/checks/core.txt`, `contracts.txt`, `evidence/isolation/startup-r
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P1-1 | Stack, check runner, enums, clock, JSONL store, file contracts | Docs | 4.5, 4.6, 4.10, 6.9 | `evidence/checks/core.txt`, `contracts.txt` | not started | no |
-| P1-2 | OpenClaw config template and static validator; runtime config loader; `.env.example` | Security | 8.2, 8.3, 8.8, 9.2 | `evidence/checks/config.txt` | not started | no |
-| P1-3 | Plugin skeleton with stub tools and commands | Skills | 10.2, 10.3 | `evidence/checks/plugin-load.txt` | not started | no |
-| P1-4 | Image and boot script | Security | 4.7, 4.9, 4.10 | `evidence/checks/boot-local.txt` | not started | no |
-| P1-5 | Boot self-check and startup isolation report | Security | 8.1, 8.2 | `evidence/isolation/startup-report-local.json` | not started | no |
-| P1-6 | SQLite snapshot and restore; boot-ID log export; SIGTERM flush | Memory, Routing | 4.6, 12.3 | `evidence/persistence/snapshot-restore-local.txt` | not started | no |
-| P1-7 | Telegram sender with a file sink for tests | Proactive | 4.4 | `evidence/checks/telegram-sink.txt` | not started | no |
-| P1-8 | First cloud deploy and the cloud probes | Routing, Security, Memory | 4.7, 4.8, 8.9; F55, F57, F67, F68, F69 | `evidence/isolation/startup-report-cloud.json`, `evidence/routing/first-gemma-call.json`, `evidence/persistence/bucket-config.txt` | not started | yes |
+| P1-1 | Stack, check runner, enums, clock, JSONL store, file contracts | Docs | 4.5, 4.6, 4.10, 6.9 | `evidence/checks/core.txt`, `contracts.txt` | done | no |
+| P1-2 | OpenClaw config template and static validator; runtime config loader; `.env.example` | Security | 8.2, 8.3, 8.8, 9.2 | `evidence/checks/config.txt` | done | no |
+| P1-3 | Plugin skeleton with stub tools and commands | Skills | 10.2, 10.3 | `evidence/checks/plugin-load.txt` | done | no |
+| P1-4 | Image and boot script | Security | 4.7, 4.9, 4.10 | `evidence/checks/boot-local.txt` | done | no |
+| P1-5 | Boot self-check and startup isolation report | Security | 8.1, 8.2 | `evidence/isolation/startup-report-local.json` | done | no |
+| P1-6 | SQLite snapshot and restore; boot-ID log export; SIGTERM flush | Memory, Routing | 4.6, 12.3 | `evidence/persistence/snapshot-restore-local.txt` | done | no |
+| P1-7 | Telegram sender with a file sink for tests | Proactive | 4.4 | `evidence/checks/telegram-sink.txt` | done | no |
+| P1-8 | First cloud deploy and the cloud probes | Routing, Security, Memory | 4.7, 4.8, 8.9; F55, F57, F67, F68, F69 | `evidence/isolation/startup-report-cloud.json`, `evidence/routing/first-gemma-call.json`, `evidence/persistence/bucket-config.txt` | done | yes |
 
 ### Phase 2: Pipeline core
 
@@ -88,7 +88,7 @@ Gate: `evidence/checks/approval-gate.txt`, `security.txt`, `evidence/isolation/s
 | P3-3 | `email_draft` | Skills, Security | 3.6, 7.2, 8.4 | `evidence/checks/tools-email-draft.txt` | not started | no |
 | P3-4 | `/approve`, `/reject`, `/pending` | Security | 8.4 | `evidence/checks/approval-gate.txt` | not started | no |
 | P3-5 | `calendar_list`, `calendar_propose`, approve-create | Skills | 3.7 | `evidence/checks/tools-calendar.txt` | not started | no |
-| P3-6 | `kb_propose`, `/forget`, `/status` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | not started | no |
+| P3-6 | `kb_propose`, `/forget`, `/jobstatus` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | not started | no |
 | P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | not started | no |
 | P3-8 | Five SKILL.md files; workspace files | Skills, Memory | 9.1, 10.1 | `evidence/demo/local-tool-transcript.md` | not started | no |
 | P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | not started | no |

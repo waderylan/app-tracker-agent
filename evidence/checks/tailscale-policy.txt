@@ -1,0 +1,9 @@
+Source: live Tailscale API
+Initial tailnet: one verified laptop, default policy
+Policy validation: cloud-tag access accepted for Ollama TCP port; SSH and owner-identity access to inference denied
+Policy apply/readback: matched
+Node auth key: reusable, ephemeral, preauthorized, project tag, 90-day expiry
+Admin API token: laptop only
+Cloud node auth key: Secret Manager
+Secret values: not logged
+PASS

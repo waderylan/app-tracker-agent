@@ -1,0 +1,62 @@
+Suite: persistence
+Node: v22.23.2
+TAP version 13
+# Subtest: online backup captures committed WAL data, removes other credentials, and restores after loss
+ok 1 - online backup captures committed WAL data, removes other credentials, and restores after loss
+  ---
+  duration_ms: 159.2063
+  type: 'test'
+  ...
+# Subtest: global state is backed up with its secret-table and machine-state exclusions
+ok 2 - global state is backed up with its secret-table and machine-state exclusions
+  ---
+  duration_ms: 176.9261
+  type: 'test'
+  ...
+# Subtest: incomplete snapshots are ignored, completed corruption and unsafe paths are refused
+ok 3 - incomplete snapshots are ignored, completed corruption and unsafe paths are refused
+  ---
+  duration_ms: 144.1169
+  type: 'test'
+  ...
+# Subtest: unknown credential storage fails before any complete snapshot is published
+ok 4 - unknown credential storage fails before any complete snapshot is published
+  ---
+  duration_ms: 75.5822
+  type: 'test'
+  ...
+# Subtest: complete markers cannot hide missing files or unrecognized auth stores
+ok 5 - complete markers cannot hide missing files or unrecognized auth stores
+  ---
+  duration_ms: 138.5654
+  type: 'test'
+  ...
+# Subtest: snapshot refuses directory junctions rather than following another state tree
+ok 6 - snapshot refuses directory junctions rather than following another state tree
+  ---
+  duration_ms: 47.5151
+  type: 'test'
+  ...
+# Subtest: restore refuses a destination junction before replacing state
+ok 7 - restore refuses a destination junction before replacing state
+  ---
+  duration_ms: 107.7308
+  type: 'test'
+  ...
+# Subtest: log exports are boot-scoped and never overwrite previous exports
+ok 8 - log exports are boot-scoped and never overwrite previous exports
+  ---
+  duration_ms: 25.7072
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1048.6489
+
+PASS

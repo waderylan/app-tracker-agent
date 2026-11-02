@@ -1,6 +1,6 @@
 # WORK
 
-The queue holds the next 3 to 5 briefs. Remove a brief when its chunk is merged; git keeps the history.
+The queue holds briefs for the current phase. Review packets record each milestone on the phase branch.
 
 ## Brief template
 
@@ -17,62 +17,103 @@ The queue holds the next 3 to 5 briefs. Remove a brief when its chunk is merged;
 
 ## Queue
 
-Order: S0-1 and P1-1a run in parallel (no shared paths). Then S0-2 (after S0-1 is merged) and P2-1a (after P1-1a is merged) in parallel. Then P1-1b. Briefs point to the spec for behavior and carry only acceptance and boundaries.
+Phase 1 is complete and merged into `main`. Future phase branches use the current `main` as their base. The briefs and review packets below record accepted work; phase status is in SCOPE.md and present deployment operations are in docs/DEPLOYMENT.md. Interactive sign-ins require the owner. P2-1a belongs to Phase 2.
 
-### S0-1 Local OpenClaw rig and tool-policy probe
+### Deployment handoff documentation
 
-- Goal: run a pinned official OpenClaw image locally in Docker with a request-recording stub model and a probe plugin (tools `probe_a`, `probe_b`; command `/probe`). Apply the policy in `docs/PRODUCT_SPEC.md` 8.2 with the probe tool names in place of the plugin's. Record TRUE, FALSE, or UNKNOWN, with the source, for: F2, F3, F49 (built-in web tools absent), F51, and the A24 mechanism. Also record the image tag and digest, the Node version, whether a `.ts` plugin entry loads, the TypeBox package the SDK uses, the working plugin install path (F43), which local model API the stub implements, and whether a custom tool named like a core tool collides (F66).
-- Spec: 8.2, 10.2; F2, F3, F4, F43, F49, F51, F66; A24, A33, A35.
-- Allowed paths: `deploy/local/`, `tests/stub-model/`, `tests/fixtures/probe-plugin/`, `evidence/checks/`, `scratch/S0-1/`.
-- Acceptance checks: `node deploy/local/probe.ts tool-policy` prints `F2=`, `F3=`, `F49_WEB_ABSENT=`, `F51=`, `TOOL_LIST_MECHANISM=`, `NODE=`, `TS_PLUGIN=`, `TYPEBOX_PKG=`, then `PASS` if every probe ran and the captured tool names were written, else `FAIL`. Output saved to `evidence/checks/s0-1-tool-policy.txt` (tool names only, no prompts).
-- Out of scope: Telegram, real providers, Ollama, Google, NIM, OpenAI, Tavily, Jev, product tools, the production Dockerfile.
-- Stop conditions: the image will not pull; plugin install fails 3 times on documented paths (record the attempts as the F43 result); any probe needs a credential.
+- Owner request: one authoritative document for the present deployment and working operating commands, referenced under Deployment in AGENTS.md.
+- Status: done. Live readback, public readiness, WebSocket transport and the documented failure-log queries succeed. Local documentation links resolve and CLAUDE.md imports AGENTS.md. Runtime configuration and raw acceptance evidence are unchanged.
+- Allowed paths: AGENTS.md, README.md, WORK.md, docs/DEPLOYMENT.md, docs/PRODUCT_SPEC.md deployment pointers, docs/PHASE0_FINDINGS.md scope pointer, evidence/checks/cloud-diagnosis.md pointer, and the ignored account registry's deployment pointer.
+- Acceptance: inspect current instance and public readiness; execute the documented read-only status, transport and log queries; verify local documentation links. Preserve raw evidence files.
+- Out of scope: runtime changes, deployment mutations, credentials in documentation, Git push or merge.
+
+### P1-1 Shared core and file contracts
+
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 4.5, 4.6, 4.10, 5.8, 6.1, 6.8, 6.9.
+- Allowed paths: package.json, package-lock.json, pipeline/src/core/, tests/check.ts, tests/core/, tests/contracts/, tests/fixtures/contracts/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for core; contracts; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
 - Depends on: none.
-- Needs human: none. Network: ghcr.io, registry.npmjs.org, docs.openclaw.ai, github.com/openclaw (read only).
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
-### P1-1a Stack, check runner, enums, clock, JSONL store
+### P1-2 Runtime and OpenClaw configuration
 
-- Goal: build the stack in `docs/PRODUCT_SPEC.md` 4.10 and these modules in `pipeline/src/core/`: `enums.ts` (statuses, labels, stage values, record stages, origins, ledger states, routing values; lists in 6.1, 6.8, 5.8), `clock.ts` (4.5), `jsonl.ts` (`append(stream, entry)` and `readAll(stream, range)`; day files and one writer per file per 4.6 and 6.9; appends serialized per file in process; the file layout stays private to the module). Add `tests/check.ts <suite>`, which runs `node --test tests/<suite>/`, writes `evidence/checks/<suite>.txt`, and prints `PASS` or `FAIL` as the last line.
-- Spec: 4.5, 4.6, 4.10, 5.8, 6.1, 6.8, 6.9.
-- Allowed paths: `package.json`, `tests/check.ts`, `tests/core/`, `pipeline/src/core/`, `evidence/checks/`.
-- Acceptance checks: `node tests/check.ts core` prints PASS when: enum values equal the spec lists; the clock reads system time without `CLOCK_FILE` and the file value with it; `localDate` flips at Los Angeles midnight; 200 concurrent appends yield 200 valid lines in call order; `readAll` merges two days and two streams by `ts`. Output saved to `evidence/checks/core.txt`.
-- Out of scope: entry schemas, TypeBox, bucket behavior, job logic.
-- Stop conditions: Node cannot run `.ts` without a flag (record the version and the needed flag); a dependency appears necessary.
-- Depends on: none.
-- Needs human: none.
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 8.2, 8.3, 8.8, 9.2.
+- Allowed paths: deploy/config.ts, deploy/openclaw.template.json, deploy/runtime.example.json, deploy/.env.example, tests/config/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for config; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-1.
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
-### S0-2 Prompt contents and command context with `read` denied
+### P1-3 Fail-closed plugin skeleton
 
-- Goal: on the S0-1 rig and policy, using planted marker strings, find out and record TRUE, FALSE, or UNKNOWN with the source: (1) a workspace skill's name or body reaches the system prompt (F7); (2) SOUL.md, USER.md, and IDENTITY.md reach the prompt, and an external USER.md edit appears in the next session (F47); (3) whether the workspace path can be set outside the state directory, and which files OpenClaw writes there (F72); (4) the fields of the `registerCommand` handler context, from the SDK type declarations and a runtime dump (F21); (5) which built-in slash commands a non-owner can run, and whether `commands.ownerAllowFrom` restricts them (F73).
-- Spec: 8.2, 8.4, 8.8, 9.1, 9.3; F7, F21, F47, F72, F73.
-- Allowed paths: `deploy/local/`, `tests/fixtures/probe-plugin/`, `tests/fixtures/probe-workspace/`, `evidence/checks/`, `scratch/S0-2/`.
-- Acceptance checks: `node deploy/local/probe.ts prompt-command` prints `F7=`, `F47=`, `F47_RELOAD=`, `WORKSPACE_PATH_CONFIGURABLE=`, `WORKSPACE_WRITES=<list>`, `CMD_CONTEXT_FIELDS=<list>`, `NONOWNER_BUILTIN_CMDS=<list>`, then `PASS` if every probe ran, else `FAIL`. Output saved to `evidence/checks/s0-2-prompt-command.txt` (marker strings only).
-- Out of scope: Telegram (P0-3), real models, product SKILL.md text, self-check code.
-- Stop conditions: no local path invokes a registered command (record it; P0-3 covers it); a credential is needed.
-- Depends on: S0-1 merged.
-- Needs human: none. Network: as S0-1.
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 10.2, 10.3.
+- Allowed paths: plugin/, tests/plugin/, deploy/local/phase1.ts, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for plugin; node deploy/local/phase1.ts plugin; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-1, P1-2.
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
-### P2-1a Transition table as pure code
+### P1-4 Pinned image, userspace forwarder and boot
 
-- Goal: `pipeline/src/core/transitions.ts` exports `transition({label, stage, status, hasTrackedThread})`, returning the new status, stage, and a list of effects, exactly per `docs/PRODUCT_SPEC.md` 6.5 and 6.6 (effect names are chosen here and listed in the review packet). Also export `statusBeforeGhost(history)`. Withdrawn is unreachable from any label. No I/O, no clock.
-- Spec: 6.1, 6.5, 6.6; A22, A23, A47.
-- Allowed paths: `pipeline/src/core/transitions.ts`, `tests/transitions/`, `evidence/checks/`.
-- Acceptance checks: `node tests/check.ts transitions` prints PASS when: every 6.5 row matches; an exhaustive sweep over labels x stages x (statuses + no record) gives either a listed row or "no change"; no input reaches Withdrawn; Ghosted resolves from the status before Ghosted. Output saved to `evidence/checks/transitions.txt`.
-- Out of scope: the reducer, linking, the ghost timer, I/O.
-- Stop conditions: two 6.5 rows contradict each other. For other ambiguities, take the 6.5 reading and record it as an assumption.
-- Depends on: P1-1a merged.
-- Needs human: none.
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 4.7, 4.9, 4.10.
+- Allowed paths: deploy/Dockerfile, deploy/Dockerfile.dockerignore, deploy/config.ts, deploy/.env.example, deploy/boot.ts, deploy/forwarder.ts, deploy/local/phase1.ts, deploy/openclaw.template.json, tests/boot/, tests/forwarder/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for boot; forwarder; node deploy/local/phase1.ts system (fresh boot); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-2, P1-3.
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
 
-### P1-1b File contracts
+### P1-5 Effective-tool self-check and isolation report
 
-- Goal: `pipeline/src/core/contracts.ts` defines TypeBox schemas and `validate(kind, entry)` for every stream, entry type, and configuration listed in `docs/PRODUCT_SPEC.md` 6.9, and `ids.ts` provides `emailId` and the ID formats from 6.9. Each type gets one valid and one invalid fixture under `tests/fixtures/contracts/`. Where 6.9 leaves a field type open, choose it and list the choice in the review packet.
-- Spec: 5.8, 6.3, 6.4, 6.8, 6.9; A39, A40, A44-A46.
-- Allowed paths: `pipeline/src/core/contracts.ts`, `pipeline/src/core/ids.ts`, `tests/contracts/`, `tests/fixtures/contracts/`, `package.json` (TypeBox only), `evidence/checks/`.
-- Acceptance checks: `node tests/check.ts contracts` prints PASS when: each type's valid fixture passes and invalid fixture fails; schemas reject the keys `raw`, `html`, `email_body`, `content`; `emailId` matches three fixed vectors; action ID prefixes are enforced per stream. Output saved to `evidence/checks/contracts.txt`.
-- Out of scope: readers, the reducer, simulator formats, plugin tool parameters, the Tavily client.
-- Stop conditions: the TypeBox package name is unknown because S0-1 is not merged.
-- Depends on: P1-1a merged, S0-1 packet.
-- Needs human: none.
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 8.1, 8.2.
+- Allowed paths: deploy/selfcheck.ts, deploy/boot.ts, deploy/local/phase1.ts, tests/isolation/, evidence/checks/, evidence/isolation/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for isolation; node deploy/local/phase1.ts system (startup report); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-3, P1-4.
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
+
+### P1-6 Consistent snapshots, restore and log export
+
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 4.6, 12.3, 8.3.
+- Allowed paths: deploy/persistence.ts, deploy/boot.ts, deploy/local/phase1.ts, tests/persistence/, evidence/checks/, evidence/persistence/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for persistence; node deploy/local/phase1.ts system (fresh-state restore); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-4.
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
+
+### P1-7 Telegram sender and file sink
+
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 4.4, 6.9.
+- Allowed paths: pipeline/src/adapters/telegram.ts, tests/telegram/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for telegram; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-1.
+- Needs human: none. Network: localhost, registry.npmjs.org, ghcr.io, registry-1.docker.io, auth.docker.io, dl.tailscale.com, github.com/openclaw/gogcli (pinned image/build inputs only).
+
+### P1-8 Attended deployment and cloud-probe preparation
+
+- Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
+- Spec IDs: 4.7, 4.8, 8.9; F55, F57, F67, F68, F69.
+- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, deploy/local/auth-login.ts, deploy/local/gateway-host.py (verified Windows host-access helper for F57), deploy/auth.ts, deploy/gateway.ts, deploy/config.ts, docs/PRODUCT_SPEC.md (deployment, gateway access and corresponding platform facts), deploy/boot.ts, tests/boot/, tests/cloud/, evidence/isolation/, evidence/persistence/, evidence/routing/, deploy/local/phase1.ts (gate and native supervisor authentication acceptance), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for cloud; node deploy/local/phase1.ts gate; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
+- Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
+- Depends on: P1-4, P1-5, P1-6.
+- Needs human: cloud deploy, secrets, OAuth, Tailscale and pairing. Network for unattended work: localhost only.
 
 ## Review packet template
 
@@ -158,7 +199,7 @@ Order: S0-1 and P1-1a run in parallel (no shared paths). Then S0-2 (after S0-1 i
 - Results:
   - F21: a Telegram sender's ID reaches the command handler (`senderId` equals the Telegram user ID); `channel` is `telegram`. `senderIsOwner` is not a field. `isAuthorizedSender` is TRUE for an allow-listed sender.
   - F22: `dmPolicy: allowlist` with `allowFrom` excluding the owner blocked the owner's message (0 model requests). An allow-listed sender's message reached the model.
-  - F73: with `commands.ownerAllowFrom` listing another ID, the allow-listed owner could run the plugin command `/probe`, while the built-in `/config` and `/status` received no reply at all (owner report; the gateway log says "visible channel turn dispatched with no queued reply payloads"). So a chat-allowed non-owner is not refused with a message; owner-only and some inline commands are silently dropped.
+  - F73: with `commands.ownerAllowFrom` listing another ID, the allow-listed owner could run the plugin command `/probe`, while the built-in diagnostic commands received no reply at all (owner report; the gateway log says "visible channel turn dispatched with no queued reply payloads"). So a chat-allowed non-owner is not refused with a message; owner-only and some inline commands are silently dropped.
   - Bot API `sendMessage` succeeds while the gateway long-polls.
   - With `plugins.allow` listing only `probe-plugin`, the configured Telegram channel still started (3 plugins loaded: memory-core, probe-plugin, telegram).
   - A Telegram direct message maps to session `agent:main:main`. Replies to commands go straight to Telegram and are not in the session transcript.
@@ -225,3 +266,109 @@ Order: S0-1 and P1-1a run in parallel (no shared paths). Then S0-2 (after S0-1 i
 - New platform facts (Appendix A): F44 upload gate stays U.
 - Blockers: ClawHub login.
 - Proposed Backlog items: none.
+
+### P1-1 Shared core and contracts
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/core.txt; evidence/checks/contracts.txt (PASS).
+- Summary: typed stream contracts, replay clock, Los Angeles day files, serialized JSONL append/read, IDs, and Node test evidence runner. Checks exercise concurrent writes, corruption, privacy-field rejection, stream prefixes, and triage separation.
+- Assumptions: Crockford canonical lowercase Base32 alphabet; absent record/deadline fields are null; notification thresholds are numeric; action lifecycle records reference the original action ID, including p-prefixed actions approved by the gateway. Runtime configuration validation belongs to P1-2.
+- Deviations: fixture pairs share one entries.json file; no separate test of enum constants.
+- New platform facts: none.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-2 Runtime and gateway configuration
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/config.txt PASS.
+- Summary: Validated runtime JSON and rendered OpenClaw policy; reject unsafe tool overrides, mismatched approvers, extra recipients, overlapping state/bucket paths, background memory writers, and terminal exposure.
+- Assumptions and deviations: Deny presence to satisfy the existing exact plugin-only invariant (Phase 0 F2); keep read and skills_read unavailable and use the existing instruction fallback. gateway.terminal.enabled verified in pinned image docs. No product spec edits.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-3 Plugin skeleton
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/plugin.txt; evidence/checks/plugin-load.txt PASS.
+- Summary: Loaded eleven tool schemas and five commands in the pinned OpenClaw gateway; the stub model received exactly the allowed tool list. Tools and commands explicitly report unavailable and perform no action.
+- Assumptions and deviations: Phase 1 stubs are intentionally fail-closed; real tool behavior and approval code remain Phase 3. Current correction command is /jobstatus (L47).
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-7 Telegram sender and file sink
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/telegram.txt; evidence/checks/telegram-sink.txt PASS.
+- Summary: Implemented plain-text Bot API sender with bounded timeout and sanitized errors; file sink preserves replay timestamps and serializes appends. Local HTTP checks cover rate limits, API errors, timeouts and write failures.
+- Assumptions and deviations: Caller owns persisted idempotency; Bot API has no idempotency key. Messages above 4096 UTF-16 units are rejected for caller formatting. No real Telegram calls.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-4 Pinned image and boot lifecycle
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/boot.txt; evidence/checks/forwarder.txt; evidence/checks/boot-local.txt PASS.
+- Summary: Built pinned OpenClaw plus Tailscale image; fresh local boot reaches healthy state under 1 CPU/2 GiB with capabilities dropped. Readiness gate proxies HTTP/WebSocket only after checks; liveness probes the gateway. Local SOCKS handshake, reset, timeout and shutdown checks pass.
+- Assumptions and deviations: Boot uses gateway RPC sessions.create without a model turn before tools.effective. Heartbeat cadence is 0m; disabled monitor rows may remain but no active heartbeat or dreaming jobs exist. Poll/briefing/recap registration remains P4-5. Google adapter and CLI packaging remain P2-6. Cloud credential delivery is checked under P1-8; recovery acceptance is under P1-6.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-5 Startup self-check and isolation evidence
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/isolation.txt PASS; evidence/isolation/startup-report-local.json passed=true.
+- Summary: The production image reports UID/GID 1000, all Linux capability sets zero, 1 CPU, 2 GiB and exactly eleven allowed tools. Negative checks reject missing, extra, duplicated and forbidden tools, unsafe model jobs, and failed OAuth inference results.
+- Assumptions and deviations: This packet checks the local synthetic fixture. Deployed acceptance is under P1-8 and current operations are in docs/DEPLOYMENT.md. Tool inventory requires a pre-existing session; boot creates the main session by RPC without starting a model turn. models.probe is the gateway-safe OAuth verification route; standalone CLI probe requires exclusive state.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-6 SQLite recovery and shutdown integration
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/boot.txt; evidence/checks/persistence.txt; evidence/persistence/snapshot-restore-local.txt (PASS).
+- Summary: boot waits for OpenClaw startup inspection and readiness before creating or checking sessions. A fresh state volume restores the actual gateway chat history and retains the bucket workspace preference. Both boots produce graceful-shutdown snapshots and log receipts.
+- Assumptions and deviations: component tests use synthetic credentials and a recording stub. The production image runs under 1 CPU, 2 GiB, UID 1000 and zero capabilities. Credential filtering retains only the specified OpenAI OAuth exception.
+- New platform facts: pinned /app/docs/gateway/health.md defines /healthz as HTTP liveness and /startupz as settled agent inspection. /readyz also checks admission and configured channels.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-8 Cloud deployment and probes
+
+- Branch: phase/1.
+- Status: done.
+- Acceptance: evidence/checks/phase1-gate.txt reports LOCAL_GATE=PASS and PHASE_GATE=PASS.
+- Summary: Cloud OAuth, tool policy, isolation, Gemma inference, bucket append visibility, paired access, authentication rejection, graceful flush and restored session identity pass the Phase 1 acceptance checks. Current deployment state and operations are maintained in docs/DEPLOYMENT.md.
+- Assumptions and deviations: The owner authorizes the Phase 1 cloud setup and diagnosis. Deployment allocation and verification limits are recorded in docs/DEPLOYMENT.md with links to their evidence.
+- Platform facts: F55, F57, F67 and F69 have deployment evidence. F68 verifies an observed flush, with configurable grace still unverified. F74 records the rejected managed liveness field and the application watchdog.
+- Procedure: docs/DEPLOYMENT.md owns the operating guide, including the verified Windows host-access helper and pairing procedure.
+- Remaining Phase 1 checks: none. Tool and command implementations remain explicit Phase 1 stubs; Google adapter packaging is P2-6.
+- Proposed Backlog items: none.
+
+## Phase 1 review
+
+- Phase 1 is merged into main on the owner's instruction. Its milestone commits and the account-2 correction are preserved. Main is the base for future phase branches.
+- Done: P1-1 through P1-8.
+- Gate: node deploy/local/phase1.ts gate prints PASS for every required file and PHASE_GATE=PASS.
+- Component checks: core, contracts, config, plugin, boot, forwarder, isolation, persistence, telegram and cloud have saved executable PASS output. Checks cover behaviors and fail-closed cases.
+- Pinned gateway integration: real model requests receive exactly eleven tools; the actual OpenAI provider context has the same inventory without credentials or inference. Native supervisor authentication accepts the correct password and rejects an incorrect password.
+- Final production image: the local one-CPU lifecycle passes startup, two maintenance jobs, graceful shutdown, real SQLite chat recovery into fresh state and workspace retention.
+- Cloud acceptance: cloud-deployment.json records the tested configuration and immutable image. Cloud reports record actual OAuth and Gemma inference. Fresh-instance recovery preserves the original session UUID; the production-policy restart also passes startup and external access. Present deployment state is maintained in docs/DEPLOYMENT.md.
+- Public access: gateway-transport-cloud.json, gateway-auth-cloud.json, gateway-browser-cloud.json and gateway-wrong-password-cloud.json record transport, approved operator access, a connected GPT-5.6 Sol browser session, and authentication rejection.
+- Private identities and credential locations are maintained in the main checkout's ignored docs/ACCOUNTS.md. Deployment state and operating commands are maintained in docs/DEPLOYMENT.md. Credentials are excluded from committed files and the image.
+- Cloud scope: every write names csci-599-hw3. The project-scoped audit is evidence/checks/cloud-scope.json; other projects are not queried or modified.
+- Reflection requested by rwade: the completion commit records the direction to pause repeated attempts, consolidate facts and hypotheses, review assignment setup hints, and authorize a fresh deployment. PROCESS_LOG.md remains the owner's template.
+- Concurrent repository change: main advanced independently to ab600db with the account-2 correction. phase/1 starts at 753976b; no merge or cherry-pick is performed.
+- Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source.

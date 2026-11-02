@@ -1,0 +1,9 @@
+{
+  "id": "job-assistant",
+  "name": "Job Assistant",
+  "description": "Job-search tools and human-only commands",
+  "categories": ["other"],
+  "contracts": { "tools": ["jobs_list", "jobs_get", "jobs_stats", "email_list", "email_get", "email_draft", "calendar_list", "calendar_propose", "kb_propose", "weather_forecast", "research_search"] },
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

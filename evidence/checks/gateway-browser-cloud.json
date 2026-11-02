@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "ts": "2026-11-02T09:13:04.697Z",
+  "probe": "browser_login_and_pairing",
+  "origin": "https://job-assistant-533271794884.us-west1.run.app",
+  "path": "/chat/main",
+  "browser": "isolated Chrome profile",
+  "authentication_verified": true,
+  "pairing_verified": true,
+  "model_label": "GPT-5.6 Sol",
+  "approval": "explicit host-side device approval",
+  "passed": true
+}
