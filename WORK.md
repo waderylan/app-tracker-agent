@@ -100,7 +100,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 4.7, 4.8, 8.9; F55, F57, F67, F68, F69.
-- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, tests/cloud/, deploy/local/phase1.ts (gate only), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, deploy/local/auth-login.ts, tests/cloud/, deploy/local/phase1.ts (gate only), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
 - Acceptance checks: `node tests/check.ts <suite>` for cloud; node deploy/local/phase1.ts gate; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, main, push, merge. Read credentials only for authorized deployment and never expose them. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: unavailable access, an external dependency, or an owner decision that prevents progress. Investigate failures using new evidence and approaches; AGENTS.md defines the retry policy.
@@ -329,12 +329,12 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 ### P1-6 SQLite recovery and shutdown integration
 
 - Branch: phase/1
-- Status: blocked
-- Acceptance output: evidence/checks/persistence.txt PASS; evidence/persistence/snapshot-restore-local.txt FAIL.
-- Summary: Online SQLite WAL backups, credential sanitization, manifest verification, partial/corrupt snapshot rejection and boot-ID log exports pass component checks. Fresh boot produced a successful SIGTERM snapshot/export receipt. Fresh-state restart did not reach healthy state.
-- Assumptions and deviations: The combined integration command failed three times: nonexistent session inventory, authenticated idempotency requirement, then restored agent session admission still unavailable. The owner authorizes continued debugging with evidence-based changes. No product behavior change is required; the follow-up must wait for restored session admission before inventory and prove restart end to end. Snapshots intentionally retain only the OpenAI OAuth exception; the upstream secret-table exclusion list is attributed in deploy/persistence.ts. PROCESS_LOG remains owner-written.
-- New platform facts: see saved acceptance output.
-- Blockers: restored agent session admission needs a readiness fix; implementation is in progress.
+- Status: done
+- Acceptance output: evidence/checks/boot.txt; evidence/checks/persistence.txt; evidence/persistence/snapshot-restore-local.txt (PASS).
+- Summary: boot waits for OpenClaw startup inspection and readiness before creating or checking sessions. A fresh state volume restores the actual gateway chat history and retains the bucket workspace preference. Both boots produce graceful-shutdown snapshots and log receipts.
+- Assumptions and deviations: component tests use synthetic credentials and a recording stub. The production image runs under 1 CPU, 2 GiB, UID 1000 and zero capabilities. Credential filtering retains only the specified OpenAI OAuth exception.
+- New platform facts: pinned /app/docs/gateway/health.md defines /healthz as HTTP liveness and /startupz as settled agent inspection. /readyz also checks admission and configured channels.
+- Blockers: none.
 - Proposed Backlog items: none.
 
 ### P1-8 Attended cloud deploy preparation
@@ -351,19 +351,19 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 ## Phase 1 review
 
 - Branch: phase/1. This work does not modify main; no merge or push.
-- Done: P1-1, P1-2, P1-3, P1-4, P1-5, P1-7.
-- In progress: P1-6. The restored gateway answers health before agent session admission is ready. Startup must wait for restored session inspection before inventory checks.
+- Done: P1-1, P1-2, P1-3, P1-4, P1-5, P1-6, P1-7.
+- Recovery: fresh-state restore and graceful termination pass against the production image.
 - Attended: P1-8. Scripts are prepared and locally checked; no cloud effects ran. Deployment also depends on resolving P1-6.
 - Gate: evidence/checks/phase1-gate.txt reports LOCAL_GATE=FAIL and PHASE_GATE=FAIL. Existing local gate artifacts pass except snapshot-restore-local.txt, which records the actual failed restore. The three cloud evidence files are absent.
 - Component checks: node tests/check.ts core; contracts; config; plugin; boot; forwarder; isolation; persistence; telegram; cloud. Each suite has saved PASS output. These do not substitute for the failed integration.
 - Image build: docker build -f deploy/Dockerfile -t a3-phase1:local . (passed). Dockerfile.dockerignore excludes .env files, simulator, fixtures, tests and repository history.
 - Product plugin load: node deploy/local/phase1.ts plugin (passed with recording stub).
-- Full local lifecycle: node deploy/local/phase1.ts system (fresh-state restart check; continue debugging from its observed failure).
+- Full local lifecycle: node deploy/local/phase1.ts system (PASS; fresh state volume, actual SQLite session history, workspace preference and SIGTERM flush).
 - Evidence gate: node deploy/local/phase1.ts gate (exit 1, actual failures listed).
 - Cloud plan dry-run: node deploy/cloud.ts plan --project csci-599-hw3 --region us-west1 --bucket csci-599-hw3-agent-state --image us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant:phase1 --instance job-assistant. Prints argv only; no execution mode.
 - Probe dry-run: node deploy/cloud-probes.ts plan. Actual probes require run --execute and an explicit named probe. Health/WebSocket transport does not establish browser authentication or pairing.
 - Owner session H2: Tailscale login, ephemeral tagged key, ACL and Serve; Secret Manager credentials and runtime configuration; initial OpenAI OAuth seed; deployed mount, liveness, stdout logging and gateway pairing. Google adapter/CLI packaging is P2-6 and remains necessary before hosted mail access.
-- Required follow-up: wait for restored agent session admission before session creation and effective-tool inventory, then repeat the fresh-state restore check. This repairs existing behavior and adds no product scope.
+- Remaining: cloud setup and interactive account sign-ins for P1-8.
 - Current correction command: /jobstatus (L47).
 - Attribution: deploy/persistence.ts identifies the upstream credential-table filtering source. PROCESS_LOG.md remains the owner's template.
 

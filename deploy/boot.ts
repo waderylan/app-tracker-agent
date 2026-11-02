@@ -6,6 +6,7 @@ import { createServer, request } from 'node:http';
 import { createConnection } from 'node:net';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { clock } from '../pipeline/src/core/clock.ts';
 import { loadRuntime, renderConfig, validateOpenClaw } from './config.ts';
 import { startForwarder } from './forwarder.ts';
@@ -14,7 +15,24 @@ import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
 import { createTelegramSink } from '../pipeline/src/adapters/telegram.ts';
 
 const exec = promisify(execFile);
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+export async function waitForStartup(origin: string, { timeoutMs = 240000, signal }: { timeoutMs?: number; signal?: AbortSignal } = {}) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    signal?.throwIfAborted();
+    let ready = true;
+    for (const path of ['/startupz', '/readyz']) {
+      const timeout = AbortSignal.timeout(2000);
+      const response = await fetch(new URL(path, origin), { signal: signal ? AbortSignal.any([signal, timeout]) : timeout }).catch(() => undefined);
+      await response?.body?.cancel();
+      if (!response?.ok) { ready = false; break; }
+    }
+    signal?.throwIfAborted();
+    if (ready) return;
+    await sleep(1000, undefined, { signal });
+  }
+  throw new Error('Gateway startup inspection/readiness timed out');
+}
 
 export async function createGate(port: number, gatewayPort: number) {
   let ready = false;
@@ -30,7 +48,7 @@ export async function createGate(port: number, gatewayPort: number) {
         const ok = ready && healthy;
         res.writeHead(ok ? 200 : 503); res.end(ok ? 'ready' : 'unavailable');
       };
-      const health = request({ host: '127.0.0.1', port: gatewayPort, path: '/healthz', method: 'GET', agent: false }, response => {
+      const health = request({ host: '127.0.0.1', port: gatewayPort, path: req.url, method: 'GET', agent: false }, response => {
         response.resume();
         reply(response.statusCode === 200);
       });
@@ -87,6 +105,7 @@ export async function runBoot(env = process.env) {
   let forwarder: Awaited<ReturnType<typeof startForwarder>> | undefined;
   let closing: Promise<void> | undefined;
   let cancelled = false;
+  const startup = new AbortController();
   const checkpoint = () => { if (cancelled) throw new Error('Startup cancelled'); };
   const childEnv = { ...env, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: join(stateDir, 'openclaw.json'), OPENCLAW_GATEWAY_PASSWORD: env.GATEWAY_PASSWORD, BOOT_ID: bootId, CLOCK_FILE: runtime.paths.clockFile ?? '', XDG_CONFIG_HOME: join(stateDir, 'config'), GOG_KEYRING_BACKEND: 'file' };
   const cli = async (args: string[]) => {
@@ -103,6 +122,7 @@ export async function runBoot(env = process.env) {
   const shutdown = (code: number, save = true) => {
     if (closing) return closing;
     cancelled = true;
+    startup.abort();
     closing = (async () => {
       gate.setReady(false);
       const graceful = await stop(gateway);
@@ -179,13 +199,8 @@ export async function runBoot(env = process.env) {
     gateway = spawn('openclaw', ['gateway', 'run'], { env: childEnv, stdio: 'inherit' });
     gateway.on('error', () => void shutdown(1, false));
     gateway.once('exit', () => { if (!closing) void shutdown(1, false); });
-    let ready = false;
-    for (let i = 0; i < 120; i++) {
-      if (closing) throw new Error('Gateway stopped during startup');
-      const response = await fetch('http://127.0.0.1:18789/healthz', { signal: AbortSignal.timeout(2000) }).catch(() => undefined);
-      if (response?.ok) { ready = true; break; } await sleep(2000);
-    }
-    if (!ready) throw new Error('Gateway startup timed out');
+    await waitForStartup('http://127.0.0.1:18789', { signal: startup.signal });
+    checkpoint();
     assertNoBackgroundJobs(await cli(['automations', 'list', '--json']));
     await cli(['gateway', 'call', 'sessions.create', '--params', '{"key":"agent:main:main","agentId":"main"}', '--json']);
     checkpoint();

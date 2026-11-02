@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { createConnection } from 'node:net';
-import { createGate } from '../../deploy/boot.ts';
+import { createGate, waitForStartup } from '../../deploy/boot.ts';
 
 test('gateway is inaccessible until startup checks finish; health and forwarding track readiness', async () => {
   let healthy = true;
-  const backend = createServer((req, res) => { res.writeHead(req.url === '/healthz' ? (healthy ? 200 : 503) : 401); res.end('gateway auth'); });
+  const backend = createServer((req, res) => { res.writeHead(['/healthz', '/startupz', '/readyz'].includes(req.url!) ? (healthy ? 200 : 503) : 401); res.end('gateway auth'); });
   backend.listen(0, '127.0.0.1'); await once(backend, 'listening');
   const gate = await createGate(0, (backend.address() as any).port);
   const url = `http://127.0.0.1:${(gate.server.address() as any).port}`;
@@ -24,6 +24,24 @@ test('gateway is inaccessible until startup checks finish; health and forwarding
     gate.setReady(false);
     assert.equal((await fetch(url + '/healthz')).status, 503);
   } finally { await gate.close(); await new Promise<void>(r => backend.close(() => r())); }
+});
+
+test('restored startup waits for inspection and readiness even while liveness is already healthy', async () => {
+  let startupChecks = 0, readyChecks = 0, healthChecks = 0;
+  const backend = createServer((req, res) => {
+    if (req.url === '/startupz') res.writeHead(++startupChecks > 1 ? 200 : 503);
+    else if (req.url === '/readyz') res.writeHead(++readyChecks > 1 ? 200 : 503);
+    else { healthChecks++; res.writeHead(200); }
+    res.end();
+  });
+  backend.listen(0, '127.0.0.1'); await once(backend, 'listening');
+  try {
+    await waitForStartup(`http://127.0.0.1:${(backend.address() as any).port}`, { timeoutMs: 5000 });
+    assert.ok(startupChecks >= 3);
+    assert.equal(readyChecks, 2);
+    assert.equal(healthChecks, 0);
+    await assert.rejects(waitForStartup(`http://127.0.0.1:${(backend.address() as any).port}`, { signal: AbortSignal.abort() }));
+  } finally { await new Promise<void>(r => backend.close(() => r())); }
 });
 
 test('liveness fails within a bounded timeout when the gateway stops responding', async () => {

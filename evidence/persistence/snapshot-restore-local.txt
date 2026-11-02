@@ -1,9 +1,9 @@
-Environment: local Docker, production image, synthetic stub
-Fresh boot and graceful shutdown: PASS
-Snapshot and log receipt: PASS
-Fresh local state volume restart: FAIL
-Observed: sessions.create returns UNAVAILABLE while restored agent startup inspection and preparation continue
-Full system acceptance attempts: 3; stopped under AGENTS.md failure limit
-State recovery unit checks: evidence/checks/persistence.txt PASS
-Source inspected: scratch/phase1/system-second.log
-FAIL
+Environment: local Docker, production image, synthetic stub only
+Non-root startup and readiness gate: PASS
+Active jobs: snapshot, logexport (no background model jobs)
+SIGTERM: graceful shutdown, snapshot and log export receipt verified
+Fresh local state volume: SQLite chat history restored
+Bucket workspace: learned fixture retained
+Boot IDs: first and second preserved separately
+Cloud deployment and real OAuth/Tailscale: NOT RUN
+PASS
