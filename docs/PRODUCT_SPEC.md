@@ -358,6 +358,8 @@ All jobs are OpenClaw cron jobs created with `--command` (no model, V), delivery
 | `snapshot` | hourly | snapshot objects in the bucket |
 | `logexport` | hourly | copies of OpenClaw log files in the bucket |
 
+Maintenance registrations use stable declaration keys. The pinned scheduler converges an existing declaration inside one store transaction. Startup may retry a reported SQLite host admission timeout after rollback within the overall startup deadline; permission failures and other mutation errors fail startup.
+
 No scheduled job has a send or calendar-create path. The extra `briefing` and `recap` runs cover a missed job; the sent-marker stops a duplicate.
 
 Heartbeat and the dreaming job do not exist in the job list.

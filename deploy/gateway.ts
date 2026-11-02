@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 export class GatewayRpcError extends Error {
   code: string;
@@ -9,7 +10,25 @@ export class GatewayRpcError extends Error {
     super(`Gateway RPC rejected: ${code}`);
     this.code = code;
     this.detailCode = typeof error?.details?.code === 'string' && /^[A-Z0-9_]{1,120}$/.test(error.details.code) ? error.details.code : undefined;
+    if (!this.detailCode && code === 'UNAVAILABLE' && typeof error?.message === 'string' && error.message.includes('SqliteWorkerAdmissionTimeoutError: SQLite host admission timed out; retry after transaction rollback: code=admission-timeout')) this.detailCode = 'SQLITE_ADMISSION_TIMEOUT';
     this.retryable = typeof error?.retryable === 'boolean' ? error.retryable : undefined;
+  }
+}
+
+export async function ensureMaintenanceJobs(rpc: { request: (method: string, params: any) => Promise<any> }, options: { deadline: number; signal: AbortSignal; onRetry: (job: string) => Promise<void> }) {
+  for (const job of ['snapshot', 'logexport']) {
+    while (true) {
+      options.signal.throwIfAborted();
+      if (Date.now() >= options.deadline) throw new Error('Maintenance registration timed out');
+      try {
+        await rpc.request('cron.add', { name: job, declarationKey: `a3:${job}`, schedule: { kind: 'every', everyMs: 3600000 }, sessionTarget: 'isolated', wakeMode: 'now', payload: { kind: 'command', argv: [process.execPath, '/opt/a3/deploy/boot.ts', job] }, delivery: { mode: 'none' } });
+        break;
+      } catch (error) {
+        if (!(error instanceof GatewayRpcError) || error.detailCode !== 'SQLITE_ADMISSION_TIMEOUT' || error.retryable === false) throw error;
+        await options.onRetry(job);
+        await sleep(Math.min(5000, Math.max(0, options.deadline - Date.now())), undefined, { signal: options.signal });
+      }
+    }
   }
 }
 

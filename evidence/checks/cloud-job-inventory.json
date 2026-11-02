@@ -1,0 +1,17 @@
+{
+  "event": "background_job_inventory",
+  "boot_id": "04b6245e-2a11-4dec-817b-6f00fb1a7107",
+  "jobs": [],
+  "v": 1,
+  "inventory_keys": [
+    "jobs",
+    "snapshotRevision",
+    "total",
+    "offset",
+    "limit",
+    "hasMore",
+    "nextOffset",
+    "deliveryPreviews"
+  ],
+  "ts": "2026-11-02T08:11:51.933Z"
+}
