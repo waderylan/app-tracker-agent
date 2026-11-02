@@ -56,7 +56,7 @@ Gate: `evidence/checks/core.txt`, `contracts.txt`, `evidence/isolation/startup-r
 | P1-2 | OpenClaw config template and static validator; runtime config loader; `.env.example` | Security | 8.2, 8.3, 8.8, 9.2 | `evidence/checks/config.txt` | done | no |
 | P1-3 | Plugin skeleton with stub tools and commands | Skills | 10.2, 10.3 | `evidence/checks/plugin-load.txt` | done | no |
 | P1-4 | Image and boot script | Security | 4.7, 4.9, 4.10 | `evidence/checks/boot-local.txt` | done | no |
-| P1-5 | Boot self-check and startup isolation report | Security | 8.1, 8.2 | `evidence/isolation/startup-report-local.json` | not started | no |
+| P1-5 | Boot self-check and startup isolation report | Security | 8.1, 8.2 | `evidence/isolation/startup-report-local.json` | done | no |
 | P1-6 | SQLite snapshot and restore; boot-ID log export; SIGTERM flush | Memory, Routing | 4.6, 12.3 | `evidence/persistence/snapshot-restore-local.txt` | not started | no |
 | P1-7 | Telegram sender with a file sink for tests | Proactive | 4.4 | `evidence/checks/telegram-sink.txt` | done | no |
 | P1-8 | First cloud deploy and the cloud probes | Routing, Security, Memory | 4.7, 4.8, 8.9; F55, F57, F67, F68, F69 | `evidence/isolation/startup-report-cloud.json`, `evidence/routing/first-gemma-call.json`, `evidence/persistence/bucket-config.txt` | not started | yes |

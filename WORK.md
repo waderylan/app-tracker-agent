@@ -314,3 +314,14 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
+
+### P1-5 Startup self-check and isolation evidence
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/isolation.txt PASS; evidence/isolation/startup-report-local.json passed=true.
+- Summary: The production image reports UID/GID 1000, all Linux capability sets zero, 1 CPU, 2 GiB and exactly eleven allowed tools. Negative checks reject missing, extra, duplicated and forbidden tools, unsafe model jobs, and failed OAuth inference results.
+- Assumptions and deviations: Local report uses synthetic stub only; no real OAuth inference or cloud isolation is claimed. Tool inventory requires a pre-existing session; boot creates the main session by RPC without starting a model turn. models.probe is the gateway-safe OAuth verification route; standalone CLI probe requires exclusive state.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
