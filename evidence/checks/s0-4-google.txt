@@ -1,0 +1,20 @@
+GMAIL_SEARCH_FIELDS=top: count,has_more,nextPageToken,threads; thread: id,date,internalDateIso,from,subject,labels,messageCount
+GMAIL_GET_FIELDS=top: body,headers,message,unsubscribe; headers: bcc,cc,date,from,in_reply_to,message_id,references,reply_to,subject,to
+CALENDAR_CREATE_FIELDS=event; event: created,creator,description,end,endDayOfWeek,endLocal,etag,eventType,htmlLink,iCalUID,id,kind,organizer,reminders,start,startDayOfWeek,startLocal,status,summary,timezone,updated
+CALENDAR_EVENTS_FIELDS=top: events,nextPageToken; event: created,creator,description,end,endDayOfWeek,endLocal,etag,eventType,htmlLink,iCalUID,id,kind,organizer,reminders,start,startDayOfWeek,startLocal,status,summary,timezone,updated
+CALENDAR_EVENT_FIELDS=top: event; event: created,creator,description,end,endDayOfWeek,endLocal,etag,eventType,htmlLink,iCalUID,id,kind,organizer,reminders,start,startDayOfWeek,startLocal,status,summary,timezone,updated
+PIPELINE_CLIENT_CALENDAR_WRITE=TRUE (the pipeline login holds the full calendar scope)
+GMAIL_IMPORT_RESULT_FIELDS=internalDate,labelIds,messageId,threadId
+F39_INSERT_SCOPE=TRUE (import worked with a login holding gmail.insert and gmail.readonly, no gmail.modify)
+GMAIL_IMPORT_OUTPUT=messageId only is meaningful; internalDate is 0, labelIds null, threadId empty, so results are read back with gmail get
+GMAIL_GET_MESSAGE_FIELDS=historyId,id,internalDate,labelIds,payload,sizeEstimate,snippet,threadId
+F40_ARBITRARY_DATE=TRUE (header dates 2026-10-20 09:00 -0700 and 2026-10-21 14:30 -0700; stored 2026-10-20T16:00:00.000Z and 2026-10-21T21:30:00.000Z)
+F40_LABELS=TRUE (asked for STARRED; stored ["STARRED","CATEGORY_PERSONAL"])
+F40_THREADING_BY_HEADERS=TRUE (In-Reply-To and References plus a Re: subject; both messages in one thread)
+IMPORT_DEDUPES_BY_MESSAGE_ID=TRUE (importing the same Message-ID again returned the same id)
+F40_THREAD_ID_PARAMETER=UNKNOWN (gog gmail import has no threadId flag; not tested against the REST API)
+PROBE_MESSAGES_LEFT=2 imported messages labeled STARRED only, not in the inbox; the logins have no modify scope to trash them
+F37_CALENDAR_SCOPES=https://www.googleapis.com/auth/calendar (only the full calendar scope is listed for the calendar service)
+F36_FILE_KEYRING_NONINTERACTIVE=TRUE (credentials set and list with GOG_KEYRING_BACKEND=file, GOG_KEYRING_PASSWORD, --no-input)
+DEFERRED=sending from a second mailbox and calendar invitations from another organizer need test account 2 (docs/ACCOUNTS.md)
+PASS

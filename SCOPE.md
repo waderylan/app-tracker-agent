@@ -39,12 +39,12 @@ Gate: every `evidence/checks/s0-*.txt` below exists, and the Appendix A rows nam
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P0-1 | Local OpenClaw rig with a recording stub model: tool policy, effective-tool-list mechanism, plugin install path | Security | 8.2, 10.2; F2, F3, F43, F49, F51; A24 | `evidence/checks/s0-1-tool-policy.txt` | not started | no |
-| P0-2 | Skills and workspace files in the prompt with `read` denied; command handler context; native commands for non-owners; workspace path | Security, Skills, Memory | 8.2, 8.4, 9.1; F7, F21, F47, F72, F73 | `evidence/checks/s0-2-prompt-command.txt` | not started | no |
-| P0-3 | Telegram: command sender ID, `allowFrom`, Bot API send while the gateway polls | Security | 8.4, 8.8; F21, F22 | `evidence/checks/s0-3-telegram.txt` | not started | yes |
-| P0-4 | Google: `gog` JSON shapes, Gmail import fields | Skills, Proactive | 8.3; F36, F37, F39, F40 | `evidence/checks/s0-4-google.txt` | not started | yes |
-| P0-5 | Model APIs: NIM IDs and 404 backup, Gemma controls, `ollama ps`, one Tavily call, Jev request and response shape, pricing, billing behavior | Routing, Skills | 5.2, 5.9, 5.10, 10.5; F60, F70, F71 | `evidence/routing/s0-5-models.txt` | not started | yes |
-| P0-6 | ClawHub login and `publish --dry-run` | Advanced | 10.7; F44 | `evidence/checks/s0-6-clawhub.txt` | not started | yes |
+| P0-1 | Local OpenClaw rig with a recording stub model: tool policy, effective-tool-list mechanism, plugin install path | Security | 8.2, 10.2; F2, F3, F43, F49, F51; A24 | `evidence/checks/s0-1-tool-policy.txt` | done | no |
+| P0-2 | Skills and workspace files in the prompt with `read` denied; command handler context; native commands for non-owners; workspace path | Security, Skills, Memory | 8.2, 8.4, 9.1; F7, F21, F47, F72, F73 | `evidence/checks/s0-2-prompt-command.txt` | done | no |
+| P0-3 | Telegram: command sender ID, `allowFrom`, Bot API send while the gateway polls | Security | 8.4, 8.8; F21, F22 | `evidence/checks/s0-3-telegram.txt` | in progress | yes |
+| P0-4 | Google: `gog` JSON shapes, Gmail import fields | Skills, Proactive | 8.3; F36, F37, F39, F40 | `evidence/checks/s0-4-google.txt` | in progress | yes |
+| P0-5 | Model APIs: NIM IDs and 404 backup, Gemma controls, `ollama ps`, one Tavily call, Jev request and response shape, pricing, billing behavior | Routing, Skills | 5.2, 5.9, 5.10, 10.5; F60, F70, F71 | `evidence/routing/s0-5-models.txt` | done | yes |
+| P0-6 | ClawHub login and `publish --dry-run` | Advanced | 10.7; F44 | `evidence/checks/s0-6-clawhub.txt` | blocked | yes |
 
 ### Phase 1: Skeleton
 

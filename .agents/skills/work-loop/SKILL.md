@@ -1,5 +1,6 @@
 ---
 name: work-loop
+disable-model-invocation: true
 description: Walks the repo owner through the chunked agent development loop for this project (plan briefs, run chunks, review packets, spec changes, phase gates). Use when rwade says "work-loop", "next chunk", "plan briefs", "review packets", "what's next", or asks for project status. Orchestration only: never writes feature code.
 ---
 

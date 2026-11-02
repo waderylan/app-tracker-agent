@@ -90,3 +90,138 @@ Order: S0-1 and P1-1a run in parallel (no shared paths). Then S0-2 (after S0-1 i
 - Proposed Backlog items:
 
 ## Review packets
+
+### S0-1 Local OpenClaw rig and tool-policy probe
+
+- Branch: `chunk/S0-1`
+- Status: done
+- Acceptance output: `evidence/checks/s0-1-tool-policy.txt` (last line PASS; PASS means every scenario ran and tool names were written, not that every fact is TRUE)
+- Summary: `deploy/local/probe.ts tool-policy` boots `ghcr.io/openclaw/openclaw:2026.10.9` (digest `sha256:1a2a3ce113e435039dbeac5ae261759bb4759908563d91c81059e896b38c5d98`, Node v24.22.1) five times against `tests/stub-model/server.ts` and the plugins in `tests/fixtures/probe-plugin/`. Each boot runs one agent turn, then reads `tools.effective` and `plugins inspect --runtime`. Dumps are in `scratch/S0-1/`.
+- Results (each from `evidence/checks/s0-1-tool-policy.txt`):
+  - F2: FALSE. Spec policy gives the model `presence, probe_a, probe_b`. `presence` is a core tool that `minimal` allows and the spec does not list. Adding `presence` to `deny` gives `probe_a` only (F2_AFTER_DENYING_PRESENCE=TRUE). `read`, `exec`, `write`, `edit`, `gateway` are absent.
+  - F3: TRUE. `deny: probe_b` removed it from the model's tools, and `openclaw config validate` rejects `allow` plus `alsoAllow` in one scope ("tools cannot set both allow and alsoAllow in the same scope").
+  - F49_WEB_ABSENT: TRUE. Web tools stay absent under `minimal` even without `group:web` in `deny`.
+  - F51: TRUE. With `toolSearch` unset the model gets `tool_search, tool_describe, tool_call` and no `probe_a`.
+  - F66: a collision does not replace the core tool. `presence` is owned by `core` when `collide-plugin` also registers it. The plugin loads; no diagnostic was read from the gateway log.
+  - A24 mechanism: `openclaw gateway call tools.effective --params '{"sessionKey":"agent:main:main"}' --json`. `toolAccess.tools[].status` equals `available` for exactly the tools in the model request (TOOL_LIST_MECHANISM match: TRUE in this run). The docs call it a preview, not the tool inventory of an active run.
+  - TS_PLUGIN: TRUE (`openclaw.extensions: ["./index.ts"]` loads, status loaded).
+  - TYPEBOX_PKG: `typebox@1.3.34`, installed in the plugin's own `node_modules`; the image does not ship it.
+  - F43: `plugins.load.paths` TRUE, and it loads the `.ts` entry directly. `openclaw plugins install <dir> --force` FAILS for a TypeScript entry: it needs compiled output (`./dist/index.js`, `./index.js`, and similar) next to `./index.ts`. Installing a plugin that ships compiled JavaScript was not tested.
+  - Stub model API: `openai-completions`, `POST /v1/chat/completions`, streamed SSE.
+- Diff stat: 10 files, 423 insertions (before this packet)
+- Assumptions made (proposed IDs):
+  - S0-1-1: The stub records tool names only, never prompts or messages.
+  - S0-1-2: Plugin dir and config live in a Docker named volume populated by a root helper container.
+  - S0-1-3: `tools.alsoAllow` names the probe tools; the probe plugin and `collide-plugin` use `plugins.allow` plus `plugins.entries`.
+- Deviations from spec: none.
+- New platform facts (Appendix A):
+  - `plugins.load.paths` blocks a world-writable plugin directory ("blocked plugin candidate: world-writable path"). Windows bind mounts show mode 777.
+  - A Windows bind mount for the state directory breaks OpenClaw (root-owned state dir, SQLite fails). A named volume works.
+  - `plugins.allow: [<id>]` makes the doctor warn that other bundled plugins become unavailable. Whether this excludes the Telegram channel and provider plugins is not tested.
+  - Gateway start creates the dreaming cron job (`memory-core`) and the heartbeat by default.
+  - Agent turn command: `openclaw agent --agent main --message ... --json`, with `OPENCLAW_GATEWAY_TOKEN` in the exec environment. The call times out if the stub is served from a process blocked on a synchronous child process.
+  - The image ships its docs at `/app/docs`.
+- Blockers: none.
+- Proposed Backlog items:
+  - Add `presence` to the 8.2 `deny` list or to the expected tool list in F2/A24.
+  - Decide how the plugin reaches the image: `plugins.load.paths` with the `.ts` entry works, `plugins install` needs compiled JavaScript.
+
+### S0-2 Prompt contents and command context with `read` denied
+
+- Branch: `phase-0` (integration branch)
+- Status: done
+- Acceptance output: `evidence/checks/s0-2-prompt-command.txt` (last line PASS)
+- Summary: `node deploy/local/probe.ts prompt-command` plants marker strings in a probe workspace (`tests/fixtures/probe-workspace/`), points `agents.defaults.workspace` at `/home/node/ws` (outside the state directory), and checks which markers appear in the model request. Two control rigs allow `read` and `skills_read`.
+- Results:
+  - F7: FALSE under the spec policy. With `read` denied, the workspace skill's name, description, and body are absent from the model request, although `openclaw skills list` shows it eligible and model-visible. With `read` allowed, or with only `skills_read` allowed, the name and description appear and the body does not. 13 bundled skills are also model-visible (clawhub, control-ui, diagram-maker, healthcheck, meme-maker, node-connect, node-inspect-debugger, notion, python-debugpy, skill-creator, spike, visualize, weather).
+  - F47: TRUE for SOUL.md, USER.md, IDENTITY.md. An outside edit of USER.md appears in a new session (F47_RELOAD TRUE).
+  - F72: the workspace path is configurable outside the state directory. OpenClaw wrote `AGENTS.md` into the workspace; the default `<state>/workspace` was not created.
+  - F21: the command handler context has `senderId`, `isAuthorizedSender`, `channel`, `from`, `to`, `sessionKey`, `config`, and binding helpers. It has no `senderIsOwner`. `requireAuth` was not tested.
+  - F73: UNKNOWN from this probe (no non-owner sender locally). Covered by the P0-3 packet.
+  - A registered plugin command runs through `gateway call chat.send`; the reply is read from `chat.history`. The `openclaw agent --message "/probe"` path did not show a handler reply.
+- Assumptions made (proposed IDs):
+  - S0-2-1: The skill markers are a name `mark-skname-d4`, a description marker, and a body marker.
+  - S0-2-2: "Visible to the model" means the marker string is in the model request body the stub received.
+- Deviations from spec: the brief's allowed paths do not include `tests/stub-model/`. The stub gained an optional `markers` argument that records which markers appear in each request (never the request body).
+- New platform facts (Appendix A): the F7 and F72 results above; `skills_read` is a separate core tool that `read` implies; bundled skills are model-visible by default.
+- Blockers: none.
+- Proposed Backlog items:
+  - Decide how skills reach the model: allow `skills_read` in the policy, or put skill text in workspace files.
+  - Decide whether bundled skills should be disabled for R14.
+
+### P0-3 Telegram access control (no brief in the queue; SCOPE item P0-3)
+
+- Branch: `phase-0`
+- Status: in progress. The owner-account checks are done; the checks that need a real second Telegram account are deferred and still required for grading.
+- Acceptance output: `evidence/checks/s0-3-telegram.txt` (last line PASS, with a DEFERRED line)
+- Summary: `node deploy/local/probe.ts telegram` boots the rig with the dev bot `@WRjobassistant_bot` and a stub model, in four phases. The owner sent messages when the script asked. Settings change between phases to simulate other senders with one account.
+- Results:
+  - F21: a Telegram sender's ID reaches the command handler (`senderId` equals the Telegram user ID); `channel` is `telegram`. `senderIsOwner` is not a field. `isAuthorizedSender` is TRUE for an allow-listed sender.
+  - F22: `dmPolicy: allowlist` with `allowFrom` excluding the owner blocked the owner's message (0 model requests). An allow-listed sender's message reached the model.
+  - F73: with `commands.ownerAllowFrom` listing another ID, the allow-listed owner could run the plugin command `/probe`, while the built-in `/config` and `/status` received no reply at all (owner report; the gateway log says "visible channel turn dispatched with no queued reply payloads"). So a chat-allowed non-owner is not refused with a message; owner-only and some inline commands are silently dropped.
+  - Bot API `sendMessage` succeeds while the gateway long-polls.
+  - With `plugins.allow` listing only `probe-plugin`, the configured Telegram channel still started (3 plugins loaded: memory-core, probe-plugin, telegram).
+  - A Telegram direct message maps to session `agent:main:main`. Replies to commands go straight to Telegram and are not in the session transcript.
+- Assumptions made (proposed IDs):
+  - P0-3-1: The fake stranger ID `1000000001` stands for another sender.
+  - P0-3-2: The probe command writes its context to `/tmp/probe-commands.log` in the container so the script can read it.
+- Deviations from spec: no brief exists for P0-3; the SCOPE row and spec sections 8.4, 8.8 were used.
+- New platform facts (Appendix A): the F21, F22, F73 results above.
+- Blockers: the grader stand-in account (deferred, `docs/ACCOUNTS.md`): approver-versus-reader refusal with a second real account is not tested.
+- Proposed Backlog items:
+  - The approver check must compare `senderId` to the plugin's own approver list, because `senderIsOwner` is not provided.
+
+### P0-4 Google adapters (no brief in the queue; SCOPE item P0-4)
+
+- Branch: `phase-0`
+- Status: in progress. Single-account checks done; sending from a second mailbox and invitations from another organizer are deferred (account 2).
+- Acceptance output: `evidence/checks/s0-4-google.txt` (last line PASS, with a DEFERRED line)
+- Summary: `node deploy/local/probe-google.ts` runs `gog` v0.47.1 against the test account (William Ryan) with the pipeline and simulator OAuth clients.
+- Results:
+  - JSON shapes for `gmail search`, `gmail get`, `calendar create`, `calendar events`, and `calendar event` are listed in the evidence file.
+  - F39: import worked with only `gmail.insert` and `gmail.readonly`.
+  - F40: import honors arbitrary dates (`--internal-date-source dateHeader`), labels, and threading by headers (`In-Reply-To`, `References`, a `Re:` subject). Importing the same Message-ID twice returns the same message. `gog gmail import` has no `threadId` flag and returns only `messageId` (its other fields are empty), so results are read back with `gmail get`. The REST `threadId` parameter is UNKNOWN.
+  - F36: the file keyring backend works non-interactively (credentials set and list with `GOG_KEYRING_BACKEND=file`, `GOG_KEYRING_PASSWORD`, `--no-input`). A full browser login was not repeated.
+  - F37: the calendar service lists only the full `calendar` scope.
+  - The pipeline login also holds calendar write access (it has the full calendar scope).
+- Assumptions made (proposed IDs):
+  - P0-4-1: Probe messages use the label `STARRED` so they stay out of the inbox.
+  - P0-4-2: The probe calendar event is created on the test calendar and deleted in the same run.
+- Deviations from spec: no brief exists for P0-4; the SCOPE row and spec 8.3 were used. Two probe emails remain in the test mailbox (subject "S0-4 probe thread"); the logins have no scope to trash them.
+- New platform facts (Appendix A): the F36, F37, F39, F40 results above.
+- Blockers: test account 2 (deferred, graded).
+- Proposed Backlog items:
+  - The simulator's reset guard needs delete access to remove imported mail.
+
+### P0-5 Model APIs (no brief in the queue; SCOPE item P0-5)
+
+- Branch: `phase-0`
+- Status: done
+- Acceptance output: `evidence/routing/s0-5-models.txt` (last line PASS)
+- Summary: `node deploy/local/probe-models.ts` calls NIM, Tavily, Jev through the Vercel AI Gateway, and Gemma through Ollama, and records fields, latency, and behavior.
+- Results:
+  - NIM: `nvidia/nemotron-3.5-lightning-30b-a3b` reasons by default; `chat_template_kwargs: {enable_thinking: false}` turns reasoning off (0 reasoning tokens). A `/no_think` system message does not. The catalog lists models that return 404 (`mistralai/mistral-large-2-instruct`, `google/gemma-3-12b-it`). The backup that answered is `nvidia/nemotron-3.5-super-vl-120b-a12b`. The hw2 project documents a limit of 40 requests per minute on NIM; it was not tested here.
+  - Tavily: `POST /search` returns HTTP 200 with `results[]`, `response_time`, `usage`, `request_id`; basic depth costs 1 credit.
+  - Jev: chat completions returns HTTP 400 ("decision model"). `POST https://ai-gateway.vercel.sh/v1/evaluate` with `{model, state, questions}` works for `typesafe-ai/jev`, `jev-1.14.0`, and `jev-1.13.0`. A choice question returns `choice`, `probabilities`, and `confidence`. Latency was 183-343 ms. Pricing is $0.000000042 per input token and free output, about $0.000015 per 354-token call. An empty `questions` object returns HTTP 400.
+  - F71: the gateway exposes `GET /v1/credits` (balance $10.88 at the check). Whether a card is billed after credits run out, and the exhausted-credit error, are UNKNOWN (not tested).
+  - Gemma: `gemma4:e4b` (7.5B, Q4_K_M, 6.6 GB) runs on the RTX 3070 Laptop GPU (8 GB) at 100% GPU with context 16384 and 29000. `think: false` and a JSON schema in `format` both work. A cold load took 27 s and a 29000-context reload 19 s. `ollama ps` reports a size of 381-395 MB.
+- Assumptions made (proposed IDs):
+  - P0-5-1: Gemma tag `gemma4:e4b` (the owner asked for the 4B class).
+  - P0-5-2: The pinned Jev version is not chosen; both 1.13.0 and 1.14.0 answer identically on one test.
+- Deviations from spec: none. The spec expected the spend limit and auto top-up to be set; the owner said no spend limit is needed.
+- New platform facts (Appendix A): the F60, F70 results above; F71 stays U.
+- Blockers: none.
+- Proposed Backlog items:
+  - Pin `jev-1.14.0` instead of the unpinned alias, which lists a fallback provider.
+
+### P0-6 ClawHub (no brief in the queue; SCOPE item P0-6)
+
+- Branch: `phase-0`
+- Status: blocked (ClawHub web sign-in with GitHub is broken; deferred by the owner, graded under Advanced integration)
+- Acceptance output: `evidence/checks/s0-6-clawhub.txt` (last line PARTIAL)
+- Summary: `node deploy/local/probe-clawhub.ts` runs the ClawHub CLI v0.25.0 through `npx`. `clawhub skill publish <dir> --dry-run` works without a login and reports `would-publish`, version 1.0.0. `clawhub whoami` reports "Not logged in".
+- Assumptions made (proposed IDs): none.
+- Deviations from spec: none.
+- New platform facts (Appendix A): F44 upload gate stays U.
+- Blockers: ClawHub login.
+- Proposed Backlog items: none.

@@ -1,0 +1,16 @@
+{
+  "id": "collide-plugin",
+  "name": "Collide Plugin",
+  "description": "Registers one tool named like a core tool and one ordinary tool",
+  "categories": ["other"],
+  "contracts": {
+    "tools": ["presence", "probe_c"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

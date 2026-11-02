@@ -1,0 +1,14 @@
+PLUGINS_ALLOW_ONLY_PROBE_TELEGRAM_RUNNING=TRUE (plugins.allow lists only probe-plugin)
+PLUGINS_ALLOW_WITH_TELEGRAM_RUNNING=TRUE
+BOT_API_SEND_WHILE_GATEWAY_POLLS=TRUE
+TELEGRAM_COMMAND_REACHED=TRUE
+TELEGRAM_CMD_CONTEXT_FIELDS=accountId:string,agentId:string,args:undefined,channel:string,channelId:undefined,commandBody:string,config:object,detachConversationBinding:function,diagnosticsSessions:undefined,from:string,gatewayClientScopes:undefined,getCurrentConversationBinding:function,isAuthorizedSender:boolean,messageThreadId:undefined,requestConversationBinding:function,runtimeContext:object,senderId:string,sessionFile:string,sessionId:string,sessionKey:string,sessionTarget:undefined,threadParentId:undefined,to:string
+F21_SENDER_ID_IS_TELEGRAM_USER_ID=TRUE (channel telegram, isAuthorizedSender true, senderIsOwner undefined)
+ALLOWED_SENDER_REACHES_MODEL=TRUE
+NONOWNER_INBOUND_MESSAGES=2
+NONOWNER_PLUGIN_COMMAND_RUNS=TRUE (commands.ownerAllowFrom lists another ID; isAuthorizedSender true, senderIsOwner undefined)
+NONOWNER_BUILTIN_REPLIES=the replies to /config and /status go straight to Telegram and are not in the transcript or log; the owner reports them in WORK.md S0-3 packet
+ALLOWLIST_BLOCKS_OTHER_SENDER=TRUE (allowFrom excludes the owner's ID; model requests 0)
+ALLOWLIST_LOG_MENTIONS_BLOCK=TRUE
+DEFERRED=a real second Telegram account (grader stand-in) is not available; ownership and allow-list behavior above use the owner's account with changed config (docs/ACCOUNTS.md)
+PASS
