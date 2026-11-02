@@ -33,6 +33,7 @@ scratch/            gitignored; one-off scripts and output
 - Put one-off scripts and run output in `scratch/`. Keep evidence in its `evidence/` folder, replaced rather than accumulated.
 - Keep secrets out of the repo. Placeholders only in `.env.example`. Check `docs/ACCOUNTS.md` for what exists and what a brief may need from the owner.
 - Claim only what was run and inspected.
+- Tests: write a test only when it checks behavior that could break and matters. Do not add tests to raise the count of passing tests. Skip tests of trivial code, restated constants, and getters. Report what a check proves, not how many tests passed.
 
 ## Sources of truth
 
