@@ -1,5 +1,18 @@
 import { randomUUID } from 'node:crypto';
 
+export class GatewayRpcError extends Error {
+  code: string;
+  detailCode?: string;
+  retryable?: boolean;
+  constructor(error: any) {
+    const code = typeof error?.code === 'string' && /^[A-Z_]+$/.test(error.code) ? error.code : 'UNKNOWN';
+    super(`Gateway RPC rejected: ${code}`);
+    this.code = code;
+    this.detailCode = typeof error?.details?.code === 'string' && /^[A-Z0-9_]{1,120}$/.test(error.details.code) ? error.details.code : undefined;
+    this.retryable = typeof error?.retryable === 'boolean' ? error.retryable : undefined;
+  }
+}
+
 export async function connectGateway(password: string, url = 'ws://127.0.0.1:18789', timeoutMs = 120000) {
   const target = new URL(url);
   if (target.protocol !== 'ws:' || target.hostname !== '127.0.0.1' || target.username || target.password || !password) throw new Error('Gateway supervisor requires loopback and explicit credentials');
@@ -35,7 +48,7 @@ export async function connectGateway(password: string, url = 'ws://127.0.0.1:187
       if (!call) return;
       pending.delete(frame.id); clearTimeout(call.timer);
       if (frame.ok === true) call.resolve(frame.payload);
-      else call.reject(new Error(`Gateway RPC rejected: ${typeof frame.error?.code === 'string' && /^[A-Z_]+$/.test(frame.error.code) ? frame.error.code : 'unknown'}`));
+      else call.reject(new GatewayRpcError(frame.error));
     }
   });
   socket.addEventListener('error', () => fail(new Error('Gateway transport failed')));

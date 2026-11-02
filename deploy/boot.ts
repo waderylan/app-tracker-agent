@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { clock } from '../pipeline/src/core/clock.ts';
 import { loadRuntime, renderConfig, validateOpenClaw, STARTUP_TIMEOUT_MS } from './config.ts';
-import { connectGateway } from './gateway.ts';
+import { connectGateway, GatewayRpcError } from './gateway.ts';
 import { startForwarder } from './forwarder.ts';
 import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolationReport } from './selfcheck.ts';
 import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
@@ -111,6 +111,7 @@ export async function runBoot(env = process.env) {
   const runtime = loadRuntime(env.RUNTIME_CONFIG);
   const { stateDir, bucketDir, workspaceDir } = runtime.paths;
   const bootId = env.BOOT_ID ?? randomUUID();
+  const startupDeadline = Date.now() + STARTUP_TIMEOUT_MS;
   const time = clock(runtime.paths.clockFile ?? undefined);
   const local = env.A3_LOCAL_TEST === '1';
   const lifecycle = join(bucketDir, 'logs', bootId, 'lifecycle.jsonl');
@@ -229,9 +230,21 @@ export async function runBoot(env = process.env) {
     checkpoint();
     await step('background_jobs');
     await runtimeProbe();
-    rpc = await connectGateway(env.GATEWAY_PASSWORD!);
-    checkpoint();
-    const automations = await rpc.request('cron.list', { includeDisabled: true });
+    let automations: any;
+    while (true) {
+      checkpoint();
+      try {
+        rpc = await connectGateway(env.GATEWAY_PASSWORD!, undefined, Math.max(1, Math.min(120000, startupDeadline - Date.now())));
+        checkpoint();
+        automations = await rpc.request('cron.list', { includeDisabled: true });
+        break;
+      } catch (error) {
+        rpc?.close(); rpc = undefined;
+        if (!(error instanceof GatewayRpcError) || error.code !== 'UNAVAILABLE' || error.retryable === false || Date.now() >= startupDeadline) throw error;
+        await event('gateway_warming', { rpc_code: error.code, detail_code: error.detailCode, retryable: error.retryable, retry_in_ms: 5000 });
+        await sleep(5000, undefined, { signal: startup.signal });
+      }
+    }
     await event('background_job_inventory', { inventory_keys: Object.keys(automations ?? {}), jobs: (Array.isArray(automations) ? automations : automations?.jobs ?? []).map((job: any) => ({ id: job.id, name: job.name, enabled: job.enabled, kind: job.kind, payload_kind: job.payload?.kind })) });
     assertNoBackgroundJobs(automations);
     await step('session_creation');
@@ -275,7 +288,7 @@ export async function runBoot(env = process.env) {
     const rpcTimeout = error instanceof Error && /^Gateway (RPC|authentication) timed out/.test(error.message);
     const reason = error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : rpcTimeout ? 'gateway_rpc_timeout' : 'startup_check_failed';
     const safeDetail = error instanceof Error && /^(Gateway (RPC (rejected: [A-Z_]+|timed out: [a-zA-Z.]+)|authentication timed out|connection (closed|is closed)|transport failed|supervisor disconnected)|Unexpected background model job|Missing (automation|effective tool) inventory|Effective tool inventory mismatch: [a-zA-Z0-9_.:,-]*|OpenAI inference probe failed|Runtime must be non-root|Runtime has effective Linux capabilities)$/.test(error.message) ? error.message : undefined;
-    await event('boot_failed', { stage, error: reason, detail: safeDetail, exit_code: typeof failure?.code === 'number' ? failure.code : undefined, signal: ['SIGTERM', 'SIGKILL'].includes(failure?.signal) ? failure.signal : undefined, timed_out: failure?.killed === true || rpcTimeout });
+    await event('boot_failed', { stage, error: reason, detail: safeDetail, rpc_code: error instanceof GatewayRpcError ? error.code : undefined, rpc_detail_code: error instanceof GatewayRpcError ? error.detailCode : undefined, exit_code: typeof failure?.code === 'number' ? failure.code : undefined, signal: ['SIGTERM', 'SIGKILL'].includes(failure?.signal) ? failure.signal : undefined, timed_out: failure?.killed === true || rpcTimeout });
     if (!local && !cancelled && env.TELEGRAM_BOT_TOKEN) await createTelegramSink({ token: env.TELEGRAM_BOT_TOKEN, chatId: runtime.approverIds[0] }).send(`Assistant boot ${bootId} failed at ${stage} (${reason}). Inspect lifecycle logs.`, `boot-failed:${bootId}`).catch(() => {});
     await shutdown(1, false);
     throw new Error('Boot failed; inspect lifecycle events and gateway logs');
