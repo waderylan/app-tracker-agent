@@ -1,0 +1,26 @@
+Suite: contracts
+Node: v22.23.2
+TAP version 13
+# Subtest: stream contracts accept typed fixtures and reject raw-body fields and malformed entries
+ok 1 - stream contracts accept typed fixtures and reject raw-body fields and malformed entries
+  ---
+  duration_ms: 15.3383
+  type: 'test'
+  ...
+# Subtest: Message-ID normalization is stable and generated IDs fit stream contracts
+ok 2 - Message-ID normalization is stable and generated IDs fit stream contracts
+  ---
+  duration_ms: 1.2801
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 829.2548
+
+PASS

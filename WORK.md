@@ -258,3 +258,15 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts (Appendix A): F44 upload gate stays U.
 - Blockers: ClawHub login.
 - Proposed Backlog items: none.
+
+### P1-1 Shared core and contracts
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/core.txt; evidence/checks/contracts.txt (PASS).
+- Summary: typed stream contracts, replay clock, Los Angeles day files, serialized JSONL append/read, IDs, and Node test evidence runner. Checks exercise concurrent writes, corruption, privacy-field rejection, stream prefixes, and triage separation.
+- Assumptions: Crockford canonical lowercase Base32 alphabet; absent record/deadline fields are null; notification thresholds are numeric; action lifecycle records reference the original action ID, including p-prefixed actions approved by the gateway. Runtime configuration validation belongs to P1-2.
+- Deviations: fixture pairs share one entries.json file; no separate test of enum constants.
+- New platform facts: none.
+- Blockers: none.
+- Proposed Backlog items: none.

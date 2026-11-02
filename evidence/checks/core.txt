@@ -1,0 +1,26 @@
+Suite: core
+Node: v22.23.2
+TAP version 13
+# Subtest: replay time, invalid clock and Los Angeles midnight across daylight saving
+ok 1 - replay time, invalid clock and Los Angeles midnight across daylight saving
+  ---
+  duration_ms: 32.6306
+  type: 'test'
+  ...
+# Subtest: concurrent appends preserve order; streams and days merge by time; corrupt input fails closed
+ok 2 - concurrent appends preserve order; streams and days merge by time; corrupt input fails closed
+  ---
+  duration_ms: 305.7142
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1292.8066
+
+PASS
