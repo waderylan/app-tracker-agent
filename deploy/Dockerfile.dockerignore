@@ -8,6 +8,8 @@
 !plugin/**
 !pipeline/
 !pipeline/**
+!router/
+!router/**
 !workspace/
 !workspace/**
 !skills/

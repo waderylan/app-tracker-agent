@@ -1,5 +1,14 @@
 # WORK
 
+## Phase 3 deployment
+
+- Owner request: deploy the corrected Phase 3 branch at cbdb5ea and verify the running instance.
+- Allowed paths: deploy/, plugin/container-check.ts, tests/, evidence/checks/, evidence/isolation/, evidence/routing/, evidence/persistence/, docs/DEPLOYMENT.md and WORK.md; ignored scratch/deployment-phase3/ for manifests and diagnostics. The main checkout account registry may record changed credential locations without secret values.
+- Targets: existing job-assistant Cloud Run Instance, registry, bucket and named secrets in csci-599-hw3/us-west1; official gogcli release; npm registry; existing model endpoints; William's Google account for read-only verification.
+- Work: verify the three review fixes, package pinned gog and pipeline modules, hydrate only the existing pipeline Google grant through Secret Manager, preserve runtime identity/state/OAuth, deploy an immutable image and verify current live tools, workspace, sources, isolation and model connectivity.
+- Acceptance: Phase 3 verify/runtime/container and integrated regression checks; immutable running-image readback; healthy startup; authenticated registered tool reads and refused unapproved write commands; read-only Google source probes; saved metadata-only deployment evidence and updated DEPLOYMENT.md.
+- Boundaries: no Git merge/push, real email sends, calendar/inbox mutations, simulator deployment, cron registration, Phase 2 quality fixes, Jev qualification or PROCESS_LOG.md edits. IT-1 and the full Phase 3 gate remain blocked as documented.
+
 ## Phase 3 review corrections
 
 ### R3-1 Upgrade Phase 1 workspace placeholders

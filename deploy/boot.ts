@@ -16,6 +16,7 @@ import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
 import { createTelegramSink } from '../pipeline/src/adapters/telegram.ts';
 import { probeBucketAppend, probeGemma } from './cloud-probes.ts';
 import { bootstrapWorkspace } from './workspace.ts';
+import { bootstrapGoogle } from './google.ts';
 
 const exec = promisify(execFile);
 
@@ -182,6 +183,11 @@ export async function runBoot(env = process.env) {
     const seed = resolve(fileURLToPath(new URL('../workspace-seed', import.meta.url)));
     const skillsSeed = resolve(fileURLToPath(new URL('../skills-seed', import.meta.url)));
     await bootstrapWorkspace(workspaceDir, seed, skillsSeed);
+    if (env.GOOGLE_PIPELINE_FILE) {
+      await step('google_credentials');
+      Object.assign(childEnv, await bootstrapGoogle(env.GOOGLE_PIPELINE_FILE, stateDir, childEnv));
+      await event('google_credentials_ready', { client: 'pipeline' });
+    }
     if (env.GOG_KEYRING_DIR) {
       const keyring = join(stateDir, 'config/gogcli/keyring');
       await mkdir(dirname(keyring), { recursive: true, mode: 0o700 });
