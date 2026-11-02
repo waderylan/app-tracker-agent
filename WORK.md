@@ -336,3 +336,14 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: see saved acceptance output.
 - Blockers: restored agent session admission is not ready; full integration failed three times.
 - Proposed Backlog items: none.
+
+### P1-8 Attended cloud deploy preparation
+
+- Branch: phase/1
+- Status: partial
+- Acceptance output: evidence/checks/cloud.txt PASS; cloud gate files absent (attended).
+- Summary: Prepared a print-only argv deployment planner for the existing project, region, runtime identity, image registry and bucket. Explicitly invoked probes cover cross-process append visibility, Gemma inference identity, gateway health/WebSocket transport, and shutdown receipts with checksums. Planner and probes were dry-run with local fixtures.
+- Assumptions and deviations: No gcloud, registry push, secret reads, provider calls or deployed writes were run. First resolve P1-6, then attend H2 for Tailscale login/key/ACL/Serve, Secret Manager delivery F69, OpenAI OAuth, Google authorization, deployed storage and isolation, Cloud Logging, pairing and external access. Cloud flags marked provisional must be checked against installed beta help; cloud evidence remains absent.
+- New platform facts: see saved acceptance output.
+- Blockers: attended cloud verification; no cloud evidence claimed.
+- Proposed Backlog items: none.

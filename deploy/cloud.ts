@@ -1,0 +1,85 @@
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+export type CloudOptions = { project: string; region: string; bucket: string; image: string; instance: string };
+
+export function deploymentPlan(options: CloudOptions) {
+  const { project, region, bucket, image, instance } = options;
+  if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project)) throw new Error('Invalid project ID');
+  if (!/^[a-z]+-[a-z]+[0-9]$/.test(region)) throw new Error('Invalid region');
+  if (!/^[a-z][a-z0-9-]{1,61}[a-z0-9]$/.test(instance)) throw new Error('Invalid instance name');
+  if (!/^[a-z0-9][a-z0-9._-]{1,220}[a-z0-9]$/.test(bucket)) throw new Error('Invalid bucket name');
+  if (!image.startsWith(`${region}-docker.pkg.dev/${project}/`) || !/^[a-zA-Z0-9./_:@-]+$/.test(image) || !/[:@]/.test(image.split('/').at(-1)!)) throw new Error('Use a tagged or digest-pinned Artifact Registry image in this project and region');
+  const account = `agent-runtime@${project}.iam.gserviceaccount.com`;
+  const scope = ['--project', project, '--region', region];
+  return {
+    v: 1,
+    status: 'prepared',
+    executed: false,
+    options,
+    runtime: { account, cpu: 1, memory: '2Gi', port: 8080, mountPath: '/mnt/agent-state', restartPolicy: 'on-failure' },
+    steps: [
+      { id: 'verify-instance-flags', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'deploy', '--help'], effect: 'read-only help; owner runs', verifiedLocally: false },
+      { id: 'build', executable: 'docker', argv: ['build', '-f', 'deploy/Dockerfile', '-t', image, '.'], effect: 'local image build', verifiedLocally: false },
+      { id: 'publish-image', executable: 'docker', argv: ['push', image], effect: 'registry write; attended', verifiedLocally: false },
+      {
+        id: 'deploy', executable: 'gcloud',
+        argv: ['beta', 'run', 'instances', 'deploy', instance, '--image', image, ...scope],
+        provisionalArgs: ['--service-account', account, '--cpu', '1', '--memory', '2Gi', '--port', '8080', '--public'],
+        effect: 'creates or updates an instance; attended', verifiedLocally: false,
+        blockedBy: ['Validate provisional flags using installed gcloud beta help', 'Provision required secret and file bindings through the supported Instance mechanism (F69)', 'Set probes, restart policy, PUBLIC_ORIGIN, and runtime configuration before starting the workload'],
+      },
+      {
+        id: 'mount-bucket', executable: 'gcloud',
+        argv: ['beta', 'run', 'instances', 'update', instance, ...scope, '--add-volume', `mount-path=/mnt/agent-state,type=cloud-storage,bucket=${bucket},readonly=false,mount-options=uid=1000;gid=1000;file-mode=600;dir-mode=700`],
+        effect: 'updates instance storage; attended', verifiedLocally: false,
+      },
+      { id: 'inspect', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'describe', instance, ...scope, '--format=json'], effect: 'reads instance configuration; attended', verifiedLocally: false },
+      { id: 'stop-for-flush-probe', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'stop', instance, ...scope], effect: 'stops instance; attended after pre-stop timestamp capture', verifiedLocally: false },
+      { id: 'start-for-restore-probe', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'start', instance, ...scope], effect: 'starts instance; attended after successful stop', verifiedLocally: false },
+    ],
+    secretBindings: {
+      environment: ['GATEWAY_PASSWORD', 'TELEGRAM_BOT_TOKEN', 'TAILSCALE_AUTHKEY', 'GOG_KEYRING_PASSWORD', 'NVIDIA_API_KEY', 'TAVILY_API_KEY', 'AI_GATEWAY_API_KEY'],
+      files: { RUNTIME_CONFIG: '/run/secrets/runtime.json', OPENAI_AUTH_FILE: '/run/secrets/openai-auth.json', GOG_KEYRING_DIR: '/run/secrets/gog-keyring' },
+      valuesPrinted: false,
+      deliveryMechanism: 'unverified F69; configure during attended deployment',
+      bootstrap: 'OpenAI OAuth and gog keyring import require attended verification; file presence is not authorization proof',
+    },
+    nonSecretEnvironment: { PORT: '8080', GOG_KEYRING_BACKEND: 'file', PUBLIC_ORIGIN: 'owner supplies actual HTTPS instance origin', OLLAMA_TAILNET_HOST: 'owner supplies laptop tailnet IP or .ts.net hostname' },
+    permissions: { bucket: `object access on gs://${bucket} only`, secrets: 'secretAccessor on named runtime secrets only', logs: 'logWriter', image: `reader on the image repository in ${project}` },
+    attendedChecks: [
+      'Laptop Tailscale login, tagged ephemeral key, ACL restricted to laptop tcp:11434, and Tailscale Serve to loopback Ollama',
+      'Unauthenticated startup probe /startupz and liveness probe /healthz on port 8080; sufficient startup allowance',
+      'Actual Gemma request through the instance loopback forwarder; record responding model',
+      'Bucket append visibility from separate processes; inspect mount configuration',
+      'Capture pre-stop timestamp; stop/start; inspect successful shutdown receipt, restore, and resumed health',
+      'Inspect Cloud Logging for container stdout and startup isolation report; exported local logs alone do not prove F55',
+      'Gateway WebSocket upgrade, real OpenAI OAuth turn, browser authentication and owner-approved pairing from outside the network',
+    ],
+    expectedCloudEvidence: ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt'],
+    sources: ['docs/assignment/Deployment_Reference.pdf sections 7-9', 'docs/PRODUCT_SPEC.md sections 4.7, 4.8, 8.9; F55, F57, F67-F69'],
+    warning: 'This plan executes nothing. Provisional flags and credential delivery are not validated. No cloud evidence is produced by planning.',
+  };
+}
+
+export function parseCloudArgs(args: string[]): CloudOptions {
+  if (args[0] !== 'plan') throw new Error('Only plan is supported; no apply or deploy execution mode exists');
+  const allowed = new Set(['project', 'region', 'bucket', 'image', 'instance']);
+  const flags: Record<string, string> = {};
+  for (let i = 1; i < args.length; i += 2) {
+    const name = args[i]?.slice(2), value = args[i + 1];
+    if (!args[i]?.startsWith('--') || !allowed.has(name) || !value || value.startsWith('--') || flags[name]) throw new Error('Invalid or duplicate cloud plan argument');
+    flags[name] = value;
+  }
+  if ([...allowed].some(key => !flags[key])) throw new Error('Required: plan --project ID --region REGION --bucket NAME --image IMAGE --instance NAME');
+  return flags as CloudOptions;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  try {
+    const args = process.argv.slice(2);
+    const plan = args.length ? deploymentPlan(parseCloudArgs(args)) : { status: 'prepared', executed: false, usage: 'node deploy/cloud.ts plan --project ID --region REGION --bucket NAME --image IMAGE --instance NAME', warning: 'Print-only planner; no deployment execution mode exists' };
+    process.stdout.write(JSON.stringify(plan, null, 2) + '\n');
+  }
+  catch (error: any) { process.stderr.write(error.message + '\n'); process.exitCode = 1; }
+}

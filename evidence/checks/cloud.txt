@@ -1,0 +1,44 @@
+Suite: cloud
+Node: v22.23.2
+TAP version 13
+# Subtest: deployment is a print-only argv plan with scoped resources and unresolved secret delivery
+ok 1 - deployment is a print-only argv plan with scoped resources and unresolved secret delivery
+  ---
+  duration_ms: 2.8266
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 2 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 221.9154
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 3 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 47.2992
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 4 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 28.2284
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 5 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 24.3118
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 479.4892
+
+PASS

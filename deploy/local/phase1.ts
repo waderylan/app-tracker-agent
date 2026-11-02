@@ -149,7 +149,8 @@ async function gate() {
   for (const path of [...local, ...cloud]) {
     try {
       const data = readFileSync(join(root, path), 'utf8');
-      const passed = path.endsWith('.json') ? JSON.parse(data).passed === true : data.trimEnd().endsWith('PASS');
+      const parsed = path.endsWith('.json') ? JSON.parse(data) : undefined;
+      const passed = parsed ? path.includes('first-gemma-call') ? parsed.route === 'gemma' && parsed.outcome === 'ok' && /^gemma4:/.test(parsed.model) : parsed.passed === true : data.trimEnd().endsWith('PASS');
       lines.push(`${passed ? 'PASS' : 'FAIL'} ${path}`);
       if (!passed && local.includes(path)) localPass = false;
       if (!passed && cloud.includes(path)) attended = true;
