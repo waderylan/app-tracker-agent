@@ -487,3 +487,11 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Effects: `create_applied`, `create_sourced`, `create_review`, `record_event`, `stage`, `deadline`, `notice`, `match_event`, `action_needed`.
 - Assumptions: orphan actionable messages start Applied/unknown before their label transition; Ghosted without retained history falls back to Applied. Recruiting-event classification remains an email event with no application record. Caller supplies the clock and persists timer entries.
 - Deviations / blockers / proposed backlog: none. No shared-contract changes.
+
+### P2-2 Regex redaction and source-bound restoration
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts redaction` -> PASS; `evidence/checks/redaction.txt`.
+- Summary: deterministic per-type tokens ordered by source appearance, overlapping URLs/contact values handled once, currency ranges and hourly/yearly amounts covered. Maps remain in memory; restoration checks the source ID and issued map; unresolved tokens block.
+- Assumptions: token names are scoped by the draft source ID. Identical token spellings in different messages never authorize using another message's map. Callers re-fetch and rederive the bound source map; follow-ups use no tokens.
+- Deviations / blockers / proposed backlog: none.
