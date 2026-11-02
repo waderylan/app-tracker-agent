@@ -48,20 +48,14 @@ export function deploymentPlan(options: CloudOptions) {
     options,
     runtime: { account, cpu: 1, memory: '2Gi', port: 8080, mountPath: '/mnt/agent-state', restartPolicy: 'on-failure' },
     steps: [
-      { id: 'verify-instance-flags', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'deploy', '--help'], effect: 'read-only help; owner runs', verifiedLocally: false },
+      { id: 'verify-instance-flags', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'replace', '--help'], effect: 'read-only help', verifiedLocally: true },
       { id: 'build', executable: 'docker', argv: ['build', '-f', 'deploy/Dockerfile', '-t', image, '.'], effect: 'local image build', verifiedLocally: false },
       { id: 'publish-image', executable: 'docker', argv: ['push', image], effect: 'registry write; attended', verifiedLocally: false },
       {
         id: 'deploy', executable: 'gcloud',
-        argv: ['beta', 'run', 'instances', 'deploy', instance, '--image', image, ...scope],
-        provisionalArgs: ['--service-account', account, '--cpu', '1', '--memory', '2Gi', '--port', '8080', '--public'],
+        argv: ['beta', 'run', 'instances', 'replace', 'scratch/phase1/instance.json', ...scope],
         effect: 'creates or updates an instance; attended', verifiedLocally: false,
-        blockedBy: ['Validate provisional flags using installed gcloud beta help', 'Provision required secret and file bindings through the supported Instance mechanism (F69)', 'Set probes, restart policy, PUBLIC_ORIGIN, and runtime configuration before starting the workload'],
-      },
-      {
-        id: 'mount-bucket', executable: 'gcloud',
-        argv: ['beta', 'run', 'instances', 'update', instance, ...scope, '--add-volume', `mount-path=/mnt/agent-state,type=cloud-storage,bucket=${bucket},readonly=false,mount-options=uid=1000;gid=1000;file-mode=600;dir-mode=700`],
-        effect: 'updates instance storage; attended', verifiedLocally: false,
+        blockedBy: ['Render instanceManifest with the actual HTTPS origin and laptop tailnet target into scratch/phase1/instance.json', 'Provision named secret versions and runtime accessor bindings (F69)', 'Confirm the manifest image digest, startup probe, bucket and runtime identity before applying'],
       },
       { id: 'inspect', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'describe', instance, ...scope, '--format=json'], effect: 'reads instance configuration; attended', verifiedLocally: false },
       { id: 'stop-for-flush-probe', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'stop', instance, ...scope], effect: 'stops instance; attended after pre-stop timestamp capture', verifiedLocally: false },
@@ -69,16 +63,16 @@ export function deploymentPlan(options: CloudOptions) {
     ],
     secretBindings: {
       environment: ['GATEWAY_PASSWORD', 'TELEGRAM_BOT_TOKEN', 'TAILSCALE_AUTHKEY', 'GOG_KEYRING_PASSWORD', 'NVIDIA_API_KEY', 'TAVILY_API_KEY', 'AI_GATEWAY_API_KEY'],
-      files: { RUNTIME_CONFIG: '/run/secrets/runtime.json', OPENAI_AUTH_FILE: '/run/secrets/openai-auth.json', GOG_KEYRING_DIR: '/run/secrets/gog-keyring' },
+      files: { RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json' },
       valuesPrinted: false,
-      deliveryMechanism: 'unverified F69; configure during attended deployment',
-      bootstrap: 'OpenAI OAuth and gog keyring import require attended verification; file presence is not authorization proof',
+      deliveryMechanism: 'Secret Manager environment references and file volumes; F69',
+      bootstrap: 'First boot seeds OpenAI OAuth through the provider-auth SDK; restored boots retain the refreshed profile. Google keyring hydration belongs to P2-6.',
     },
     nonSecretEnvironment: { PORT: '8080', GOG_KEYRING_BACKEND: 'file', PUBLIC_ORIGIN: 'owner supplies actual HTTPS instance origin', OLLAMA_TAILNET_HOST: 'owner supplies laptop tailnet IP or .ts.net hostname' },
     permissions: { bucket: `object access on gs://${bucket} only`, secrets: 'secretAccessor on named runtime secrets only', logs: 'logWriter', image: `reader on the image repository in ${project}` },
     attendedChecks: [
       'Laptop Tailscale login, tagged ephemeral key, ACL restricted to laptop tcp:11434, and Tailscale Serve to loopback Ollama',
-      'Unauthenticated startup probe /startupz and liveness probe /healthz on port 8080; sufficient startup allowance',
+      'Managed startup probe /startupz with a ten-minute budget; application watchdog checks /healthz after readiness',
       'Actual Gemma request through the instance loopback forwarder; record responding model',
       'Bucket append visibility from separate processes; inspect mount configuration',
       'Capture pre-stop timestamp; stop/start; inspect successful shutdown receipt, restore, and resumed health',
@@ -87,7 +81,7 @@ export function deploymentPlan(options: CloudOptions) {
     ],
     expectedCloudEvidence: ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt'],
     sources: ['docs/assignment/Deployment_Reference.pdf sections 7-9', 'docs/PRODUCT_SPEC.md sections 4.7, 4.8, 8.9; F55, F57, F67-F69'],
-    warning: 'This plan executes nothing. Provisional flags and credential delivery are not validated. No cloud evidence is produced by planning.',
+    warning: 'This plan executes nothing. Apply the rendered manifest only after checking its resource references. No cloud evidence is produced by planning.',
   };
 }
 

@@ -22,7 +22,7 @@ test('instance manifest binds secret references and rejects public inference tar
   assert.throws(() => instanceManifest(cloud, { ...connection, publicOrigin: 'https://other.example' }));
   assert.throws(() => instanceManifest(cloud, { ...connection, ollamaHost: '8.8.8.8' }));
 });
-test('deployment is a print-only argv plan with scoped resources and unresolved secret delivery', async () => {
+test('deployment is a print-only manifest plan with scoped resources and required secret provisioning', async () => {
   const parsed = parseCloudArgs(['plan', ...Object.entries(cloud).flatMap(([key, value]) => [`--${key}`, value])]);
   assert.deepEqual(parsed, cloud);
   const plan = deploymentPlan(parsed);

@@ -408,7 +408,7 @@ Rules:
 - Region `us-west1` is supported (V).
 - Health supervision (A36): the Instance startup probe uses `/startupz`. The Instance API rejects `livenessProbe` (F74, V). After startup, the boot supervisor checks the gateway's `/healthz` every 30 seconds with a 5-second timeout; three consecutive failures terminate the container nonzero. Both HTTP endpoints are unauthenticated and externally reachable. Restart policy `on-failure`, the default (V); the instance also restarts after about 7 days (V). A failed boot self-check exits nonzero and Cloud Run restarts the container (V).
 - The bucket mount has no file locking, is not fully POSIX, and the last write wins (V). The design relies on one writer per file (section 4.6).
-- Interactive shell access is not available (the blog lists SSH as coming soon), so isolation evidence is the startup report (assignment 2.3).
+- The timestamped startup report supplies isolation evidence when interactive shell access is unavailable (assignment 2.3).
 
 ### 4.9 Boot sequence
 
@@ -543,7 +543,7 @@ One line per model decision. Bodies are never logged. File: `routing-<job>-YYYY-
 Agent-turn routing (OpenAI versus Ollama):
 
 - Evidence is OpenClaw's own logs: `[model-fetch]` lines (provider, model, status, latency; debug level, so `OPENCLAW_DEBUG_MODEL_TRANSPORT=1` or debug log level is set, V), failover warnings (`Model request failed`, `model-fallback/decision`), and the `openclaw.model.failover` metric attributes (from, to, reason; V).
-- Logs are written to `/tmp/openclaw/openclaw-YYYY-MM-DD.log` and pruned after 24 hours (V). The `logexport` job copies them to the bucket hourly, and that copy is the evidence. `logging.consoleStyle: json` also prints JSON to stdout for Cloud Logging (capture U).
+- Logs are written to `/tmp/openclaw/openclaw-YYYY-MM-DD.log` and pruned after 24 hours (V). The `logexport` job copies them to the bucket hourly, and that copy is the evidence. `logging.consoleStyle: json` also prints JSON to stdout for Cloud Logging (F55, V).
 - If a test shows the logs lack provider, model, latency, or failover reason, a plugin hook on `model_call_started` and `model_call_ended` (catalog V, signature U) logs them to `routing-agent-YYYY-MM-DD.jsonl`, one writer.
 
 ### 5.9 Ollama
@@ -794,7 +794,7 @@ Self-check at boot (A24): the effective tool list for the agent must contain non
 
 ### 8.3 Credential management
 
-- API keys (NIM, Telegram tokens), the gateway secret, the Gmail and Calendar OAuth client, and the allowlist and approver list live in Secret Manager.
+- API keys (NIM, Telegram tokens), the gateway secret, the Gmail and Calendar OAuth client, and the allowlist and approver list live in Secret Manager. Instances deliver named secrets through environment references and file mounts (F69, V).
 - OAuth tokens are materialized on local disk at boot (A18) and excluded from snapshots and the bucket.
 - The OpenAI OAuth profile (A48): Secret Manager seeds only the first boot, the live profile is snapshotted on SIGTERM (refresh tokens are single-use, so a stale restored profile fails), and the boot self-check makes one cheap OAuth call and alerts on failure. The audit names the snapshotted credential.
 - The `gog` keyring uses the file backend with `GOG_KEYRING_BACKEND=file` and `GOG_KEYRING_PASSWORD` from a secret (V).
@@ -1226,7 +1226,7 @@ Priority order.
 | F30 | `agents.defaults.model.primary` and `.fallbacks`; `openai/...` refs for ChatGPT OAuth | gateway/config-agents/models | V |
 | F31 | Ollama ref in `agents.defaults.model.fallbacks` | not shown | U |
 | F32 | No documented way to inject a provider failure | searched | V (absence) |
-| F33 | `logging.consoleStyle: json` prints JSON lines to stdout; Cloud Logging capture | /logging | V (capture U) |
+| F33 | `logging.consoleStyle: json` prints JSON lines to stdout; Instance capture is tracked by F55 | /logging | V |
 | F34 | SQLite on GCS FUSE | not addressed by OpenClaw docs | U |
 | F35 | `gog` skill is instructions run through the CLI (exec) | openclaw/openclaw skills/gog/SKILL.md | P |
 | F36 | `gog` file keyring with `GOG_KEYRING_BACKEND=file`, `GOG_KEYRING_PASSWORD`, `GOG_ACCOUNT`; `--services`; `--gmail-scope read-send`; `--no-input`, `--json` | github.com/openclaw/gogcli docs | V |
@@ -1248,7 +1248,7 @@ Priority order.
 | F52 | Native plugins load in-process and are not sandboxed | docs.openclaw.ai/plugins/architecture | V ("loaded in-process"); P (not sandboxed, summarized) |
 | F53 | Skill frontmatter `command-dispatch: tool` and `command-tool` dispatch a slash command to a registered tool without the model | docs.openclaw.ai/tools/skills | V (policy application U) |
 | F54 | Instances: `--public` and `invokerIamDisabled` documented; IAM-invoker restriction for Instances | blog, create-and-manage-instances | P (restriction U) |
-| F55 | Container stdout goes to Cloud Logging for Instances | not confirmed | U |
+| F55 | Container stdout goes to Cloud Logging for Instances | Phase 1 boot lifecycle and gateway startup events; `evidence/checks/cloud-diagnosis.md` | V |
 | F56 | Open-Meteo free tier: non-commercial, 600/min, 5,000/hour, 10,000/day per IP and application, CC BY 4.0; server-side use not addressed | open-meteo.com/en/terms | V (server use P) |
 | F57 | Control UI WebSocket works on Cloud Run Instances; `gateway.trustedProxies` values for Cloud Run | not confirmed | U |
 | F58 | Official image runs as uid 1000 (`node`); the blog example mounts the bucket at `/home/node/.openclaw` | docs.openclaw.ai/plugins troubleshooting, Cloud Run blog | V |
@@ -1262,7 +1262,7 @@ Priority order.
 | F66 | Custom tool names must not collide with core tool names; collisions are skipped and reported | docs.openclaw.ai/plugins/building-plugins | V |
 | F67 | Append integrity and cross-process visibility of day files on an Instances bucket mount | not confirmed | U (probed in the first cloud deploy) |
 | F68 | SIGTERM grace period on Instances; whether a trap can finish a flush | not confirmed | U |
-| F69 | How secrets reach an Instance (env, volume, or the API through the metadata server) | not confirmed | U |
+| F69 | Instances deliver named Secret Manager secrets through environment references and file mounts | Live Instance readback and successful runtime config/OAuth seeding; `evidence/checks/cloud-secret-delivery.json` | V |
 | F70 | Jev: request and response format, probabilities, pricing, rate limits, through the Vercel AI Gateway | HW1 repository history only | U |
 | F71 | Vercel AI Gateway: whether usage can bill a card after credits run out, spend limits, the error returned when credits are exhausted | not confirmed | U |
 | F72 | Workspace path configurability and which files OpenClaw writes there | not confirmed | U |
