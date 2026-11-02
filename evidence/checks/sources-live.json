@@ -1,0 +1,10 @@
+{
+  "mode": "live_read_only",
+  "checked_at": "2026-11-02T18:27:19.065Z",
+  "mail_list_ok": true,
+  "mail_sample_verified": true,
+  "calendar_list_ok": true,
+  "calendar_event_count": 0,
+  "mutations": 0,
+  "status": "PASS"
+}

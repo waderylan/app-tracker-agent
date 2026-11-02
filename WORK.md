@@ -179,7 +179,7 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 
 ### P2-6 Fixture and gog source adapters
 
-- Goal: Message-level pagination, RFC headers and MIME bodies, bounded calendar pagination, read-only command allowlist and fixture sources; optional live read-only probe.
+- Goal: Message-level pagination, RFC headers and MIME bodies, bounded calendar pagination, read-only command allowlist and fixture sources; optional live read-only probe (`node pipeline/phase2.ts sources <ignored-env-file>`, evidence/checks/sources-live.json).
 - Spec IDs: 4.3, 6.9; PHASE0_FINDINGS F36-F40.
 - Allowed paths: pipeline/src/adapters/sources.ts, tests/sources/, tests/fixtures/phase2/, pipeline/phase2.ts, pipeline/README.md; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
 - Acceptance checks: `node tests/check.ts sources`; output: evidence/checks/sources.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
@@ -520,4 +520,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Summary: sender/tracked-thread rules, local unknown triage and non-job summaries, redacted NIM classification/temporal fields, local provisional fallback, queued private work, field extraction and all five structural escalation signals. Schemas and date/order checks reject invalid outputs before successful routing records.
 - Assumptions: token length is estimated conservatively from character length / 4; distinct explicit role titles and nested quote markers implement the structural signals. Obvious structural signals route directly to NIM. A schema failure gets one retry; no confidence claim is used for Gemma. Deadline reminders derive their kind from the current record stage.
 - Verification boundary: scripted model fixtures, not measured accuracy. Provisional notification qualification and re-check jobs remain owned by P4/P5; Phase 2 does not claim the benchmark bars.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-6 Fixture and gog source adapters
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts sources` -> PASS; `evidence/checks/sources.txt`. Live: `node pipeline/phase2.ts sources <main-checkout>/deploy/.env` -> PASS; `evidence/checks/sources-live.json`.
+- Summary: paginated message-level search and fetch, RFC header normalization, MIME plain-text preference, calendar pagination and timezone-aware all-day events. Fixture sources implement isolated in-memory reads/creation. The gog executor enforces read-only commands and sanitizes failures.
+- Live boundary: configured test account only; message listing and a full-message sample verified, calendar listing succeeded with zero events, no mutations. Live event normalization is not claimed; fixtures cover that shape. Calendar writes remain denied in the Phase 2 adapter; Phase 3 owns approved creation.
+- Assumptions: inbox history remains available for in-memory header rehydration; no new tracked metadata stream is introduced. Expired/auth errors expose only a category. Page loops or incomplete pagination fail rather than truncate.
 - Deviations / blockers / proposed backlog: none.
