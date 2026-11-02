@@ -270,3 +270,14 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - New platform facts: none.
 - Blockers: none.
 - Proposed Backlog items: none.
+
+### P1-2 Runtime and gateway configuration
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/config.txt PASS.
+- Summary: Validated runtime JSON and rendered OpenClaw policy; reject unsafe tool overrides, mismatched approvers, extra recipients, overlapping state/bucket paths, background memory writers, and terminal exposure.
+- Assumptions and deviations: Deny presence to satisfy the existing exact plugin-only invariant (Phase 0 F2); keep read and skills_read unavailable and use the existing instruction fallback. gateway.terminal.enabled verified in pinned image docs. No product spec edits.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
