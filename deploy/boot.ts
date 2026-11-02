@@ -8,7 +8,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { clock } from '../pipeline/src/core/clock.ts';
-import { loadRuntime, renderConfig, validateOpenClaw } from './config.ts';
+import { loadRuntime, renderConfig, validateOpenClaw, STARTUP_TIMEOUT_MS } from './config.ts';
+import { connectGateway } from './gateway.ts';
 import { startForwarder } from './forwarder.ts';
 import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolationReport } from './selfcheck.ts';
 import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
@@ -17,7 +18,7 @@ import { probeBucketAppend, probeGemma } from './cloud-probes.ts';
 
 const exec = promisify(execFile);
 
-export async function waitForStartup(origin: string, { timeoutMs = 240000, signal }: { timeoutMs?: number; signal?: AbortSignal } = {}) {
+export async function waitForStartup(origin: string, { timeoutMs = STARTUP_TIMEOUT_MS, signal }: { timeoutMs?: number; signal?: AbortSignal } = {}) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     signal?.throwIfAborted();
@@ -123,6 +124,7 @@ export async function runBoot(env = process.env) {
   let forwarder: Awaited<ReturnType<typeof startForwarder>> | undefined;
   let closing: Promise<void> | undefined;
   let stopMonitoring: (() => void) | undefined;
+  let rpc: Awaited<ReturnType<typeof connectGateway>> | undefined;
   let cancelled = false;
   let stage = 'restore';
   const step = async (name: string) => { stage = name; await event('startup_step', { stage }); };
@@ -147,6 +149,7 @@ export async function runBoot(env = process.env) {
     closing = (async () => {
       gate.setReady(false);
       stopMonitoring?.();
+      rpc?.close();
       const graceful = await stop(gateway);
       try { if (save && gateway && graceful) await flush(); else await event('shutdown_without_snapshot', { graceful }); }
       catch { code = 1; await event('flush_failed'); }
@@ -225,20 +228,23 @@ export async function runBoot(env = process.env) {
     await waitForStartup('http://127.0.0.1:18789', { signal: startup.signal });
     checkpoint();
     await step('background_jobs');
-    assertNoBackgroundJobs(await cli(['automations', 'list', '--json']));
+    rpc = await connectGateway(env.GATEWAY_PASSWORD!);
+    checkpoint();
+    assertNoBackgroundJobs(await rpc.request('cron.list', { includeDisabled: true }));
     await step('session_creation');
-    await cli(['gateway', 'call', 'sessions.create', '--params', '{"key":"agent:main:main","agentId":"main"}', '--json']);
+    await rpc.request('sessions.create', { key: 'agent:main:main', agentId: 'main' });
     checkpoint();
     await step('effective_tools');
-    const effective = await cli(['gateway', 'call', 'tools.effective', '--params', '{"sessionKey":"agent:main:main"}', '--json']);
+    const effective = await rpc.request('tools.effective', { sessionKey: 'agent:main:main' });
     assertEffectiveTools(effective);
     if (!local) {
       await step('oauth_inference');
-      const auth = await cli(['gateway', 'call', 'models.probe', '--params', '{"provider":"openai","agentId":"main","timeoutMs":20000}', '--json']);
+      const auth = await rpc.request('models.probe', { provider: 'openai', agentId: 'main', timeoutMs: 20000 });
       assertOpenAIProbe(auth);
     }
     await step('maintenance_jobs');
-    for (const job of ['snapshot', 'logexport']) await cli(['cron', 'add', '--name', job, '--declaration-key', `a3:${job}`, '--every', '1h', '--command-argv', JSON.stringify([process.execPath, '/opt/a3/deploy/boot.ts', job]), '--no-deliver', '--json']);
+    for (const job of ['snapshot', 'logexport']) await rpc.request('cron.add', { name: job, declarationKey: `a3:${job}`, schedule: { kind: 'every', everyMs: 3600000 }, sessionTarget: 'isolated', wakeMode: 'now', payload: { kind: 'command', argv: [process.execPath, '/opt/a3/deploy/boot.ts', job] }, delivery: { mode: 'none' } });
+    rpc.close(); rpc = undefined;
     await step('isolation_report');
     const report = await isolationReport({ effective, config, runtime, bootId });
     await mkdir(join(bucketDir, 'isolation'), { recursive: true });

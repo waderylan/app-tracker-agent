@@ -58,12 +58,22 @@ export async function withRig(run: (rig: { name: string; cli: (args: string[]) =
 async function plugin() {
   const stub = await startStub(18912);
   try {
-    await withRig(async ({ cli }) => {
+    await withRig(async ({ cli, name }) => {
       const inspect = await cli(['plugins', 'inspect', 'job-assistant', '--runtime', '--json']);
       if (inspect.plugin.status !== 'loaded' || inspect.plugin.toolNames.length !== TOOL_NAMES.length || inspect.plugin.commands.length !== 5) throw new Error('Plugin tools or commands failed to load');
       await cli(['agent', '--agent', 'main', '--message', 'hello', '--json']);
       const actual = stub.requests.at(-1)?.tools.sort();
       if (JSON.stringify(actual) !== JSON.stringify([...TOOL_NAMES].sort())) throw new Error(`Unexpected tools: ${actual}`);
+      await docker(['exec', name, 'node', '-e', `
+        const {connectGateway}=await import('/home/node/.openclaw/app/deploy/gateway.ts');
+        const client=await connectGateway('synthetic-phase1-password-32-characters','ws://127.0.0.1:8080',10000);
+        await client.request('cron.list',{includeDisabled:true});client.close();
+        let rejected=false;
+        try {const wrong=await connectGateway('synthetic-wrong-password','ws://127.0.0.1:8080',10000);wrong.close();}
+        catch(error){if(!/^Gateway RPC rejected:/.test(error.message))throw error;rejected=true;}
+        if(!rejected)throw Error('Wrong supervisor password was accepted');
+      `]);
+      await writeFile(join(root, 'evidence/checks/gateway-auth-local.txt'), 'Environment: pinned OpenClaw in local Docker\nSupervisor protocol 4: authenticated read-only RPC succeeds\nIncorrect password: gateway rejects authentication\nNo real providers or messaging credentials used\nPASS\n');
       const output = `Pinned image: ${image}\nPlugin loaded: true\nModel request tools: ${actual.join(',')}\nNo real providers or channels used\nPASS\n`;
       await writeFile(join(root, 'evidence/checks/plugin-load.txt'), output);
       process.stdout.write(output);

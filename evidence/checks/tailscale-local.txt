@@ -1,0 +1,2 @@
+Synthetic diagnostic node authenticated with the HW3 tag
+Local Docker -> Tailscale SOCKS -> laptop Serve -> Ollama model listing: PASS

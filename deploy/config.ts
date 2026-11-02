@@ -81,3 +81,4 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   require(telegram?.dmPolicy === 'allowlist' && telegram.groupPolicy === 'disabled' && telegram.capabilities?.inlineButtons === 'off', 'Telegram policy');
   require(equal(telegram.allowFrom, runtime.allowFrom) && equal(config.commands?.ownerAllowFrom, runtime.approverIds.map((id: string) => `telegram:${id}`)), 'sender policy');
 }
+export const STARTUP_TIMEOUT_MS = 600000;

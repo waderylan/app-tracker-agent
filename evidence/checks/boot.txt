@@ -4,37 +4,37 @@ TAP version 13
 # Subtest: OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
 ok 1 - OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
   ---
-  duration_ms: 1.8967
+  duration_ms: 1.7317
   type: 'test'
   ...
 # Subtest: gateway is inaccessible until startup checks finish; health and forwarding track readiness
 ok 2 - gateway is inaccessible until startup checks finish; health and forwarding track readiness
   ---
-  duration_ms: 82.2448
+  duration_ms: 77.8906
   type: 'test'
   ...
 # Subtest: restored startup waits for inspection and readiness even while liveness is already healthy
 ok 3 - restored startup waits for inspection and readiness even while liveness is already healthy
   ---
-  duration_ms: 2051.3478
+  duration_ms: 2062.4138
   type: 'test'
   ...
 # Subtest: liveness fails within a bounded timeout when the gateway stops responding
 ok 4 - liveness fails within a bounded timeout when the gateway stops responding
   ---
-  duration_ms: 2010.7507
+  duration_ms: 2007.0398
   type: 'test'
   ...
 # Subtest: application watchdog resets on recovery and stops an unhealthy gateway once
 ok 5 - application watchdog resets on recovery and stops an unhealthy gateway once
   ---
-  duration_ms: 114.7033
+  duration_ms: 103.1013
   type: 'test'
   ...
 # Subtest: closing the gate closes established websocket tunnels
 ok 6 - closing the gate closes established websocket tunnels
   ---
-  duration_ms: 12.1373
+  duration_ms: 9.5343
   type: 'test'
   ...
 1..6
@@ -45,6 +45,6 @@ ok 6 - closing the gate closes established websocket tunnels
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5115.6123
+# duration_ms 5834.19
 
 PASS

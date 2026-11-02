@@ -1,0 +1,45 @@
+import { randomUUID } from 'node:crypto';
+
+export async function connectGateway(password: string, url = 'ws://127.0.0.1:18789', timeoutMs = 60000) {
+  const target = new URL(url);
+  if (target.protocol !== 'ws:' || target.hostname !== '127.0.0.1' || target.username || target.password || !password) throw new Error('Gateway supervisor requires loopback and explicit credentials');
+  const pending = new Map<string, { resolve: (value: any) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();
+  const socket = new WebSocket(target);
+  let resolveReady: () => void, rejectReady: (error: Error) => void;
+  const ready = new Promise<void>((resolve, reject) => { resolveReady = resolve; rejectReady = reject; });
+  const timer = setTimeout(() => fail(new Error('Gateway authentication timed out')), timeoutMs);
+  function fail(error: Error) {
+    clearTimeout(timer); rejectReady(error);
+    for (const call of pending.values()) { clearTimeout(call.timer); call.reject(error); }
+    pending.clear(); socket.close();
+  }
+  function request(method: string, params: any = {}) {
+    return new Promise<any>((resolve, reject) => {
+      if (socket.readyState !== WebSocket.OPEN) { reject(new Error('Gateway connection is closed')); return; }
+      const id = randomUUID();
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Gateway RPC timed out: ${method}`)); }, timeoutMs);
+      pending.set(id, { resolve, reject, timer });
+      socket.send(JSON.stringify({ type: 'req', id, method, params }));
+    });
+  }
+  let challenged = false;
+  socket.addEventListener('message', event => {
+    let frame: any;
+    try { frame = JSON.parse(String(event.data)); } catch { fail(new Error('Invalid gateway response')); return; }
+    if (frame.type === 'event' && frame.event === 'connect.challenge' && !challenged) {
+      challenged = true;
+      // Protocol 4 local CLI authentication uses the shared password; no device identity.
+      void request('connect', { minProtocol: 4, maxProtocol: 4, client: { id: 'cli', version: 'phase1', platform: process.platform, mode: 'cli' }, role: 'operator', scopes: ['operator.admin', 'operator.read', 'operator.write', 'operator.approvals', 'operator.pairing'], caps: [], auth: { password } }).then(() => { clearTimeout(timer); resolveReady(); }, fail);
+    } else if (frame.type === 'res') {
+      const call = pending.get(frame.id);
+      if (!call) return;
+      pending.delete(frame.id); clearTimeout(call.timer);
+      if (frame.ok === true) call.resolve(frame.payload);
+      else call.reject(new Error(`Gateway RPC rejected: ${typeof frame.error?.code === 'string' && /^[A-Z_]+$/.test(frame.error.code) ? frame.error.code : 'unknown'}`));
+    }
+  });
+  socket.addEventListener('error', () => fail(new Error('Gateway transport failed')));
+  socket.addEventListener('close', () => fail(new Error('Gateway connection closed')));
+  await ready;
+  return { request, close: () => { fail(new Error('Gateway supervisor disconnected')); } };
+}
