@@ -20,7 +20,7 @@ import { reconcileCalendar,currentRecordEvents,pendingCalendarProposals } from '
 export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown};
 export async function poll(options:PollOptions):Promise<any> {
   const {config}=options;validateRuntime(config);
-  const time=options.clock ?? clock(config.paths.clockFile ?? ''),now=time.now(),runId=randomUUID();
+  const time=options.clock ?? clock(config.paths.clockFile ?? undefined),now=time.now(),runId=randomUUID();
   const lock=await acquirePollLock(config.paths.stateDir,now,config.thresholds.lockMinutes);
   if(!lock){await recordSkippedRun(config.paths.stateDir,runId);return {skipped:true,run_id:runId};}
   try {
@@ -29,7 +29,8 @@ export async function poll(options:PollOptions):Promise<any> {
   const flags=new Set<string>();
   const write=async(stream:any,row:any)=>{await lock.assertOwned();await store.append(stream,row);if(stream==='journal')journal.push(row);if(stream==='ledger')ledger.push(row);if(stream==='actions-poll')actions.push(row);};
   const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...fields});
-  const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,append:row=>write('routing-poll',row)});
+  const priorHealth=journal.filter(row=>row.type==='poll_summary').at(-1);
+  const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>write('routing-poll',row)});
   const tasks=createTasks({router,domains:config.domains,jev:{...config.jev,qualification:options.jevQualification}});
   const counts=Object.fromEntries(labels.map(label=>[label,0]));
   const skips=await skippedRuns(config.paths.stateDir);

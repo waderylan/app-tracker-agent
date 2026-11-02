@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Type } from 'typebox';
 import { labels,classifierStages } from '../../pipeline/src/core/enums.ts';
 import { redact } from '../../pipeline/src/core/redaction.ts';
 import { createJevClient } from '../../router/jev.ts';

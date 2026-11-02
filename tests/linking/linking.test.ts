@@ -7,10 +7,12 @@ const records=[{id:'r000001',company:'Fable',role:'AI Engineer',since:'2026-10-0
 const messages=[{emailId:emailId('first@example'),recordId:'r000001',messageId:'<first@example>',threadId:'thread-x',subject:'Application update',label:'rejection',receivedAt:'2026-11-01T12:00:00Z'}];
 test('header > thread > company/role and two roles stay separate',()=>{
  assert.equal(linkMail({...mail,inReplyTo:'<first@example>'},'Fable','Software Engineer',messages,records)!.by,'header');
+ assert.equal(linkMail({...mail,inReplyTo:'<untracked@example> <first@example>'},'Other','Other',messages,records)!.by,'header');
  assert.equal(linkMail({...mail,threadId:'thread-x'},'Other','Other',messages,records)!.by,'thread');
  assert.equal(linkMail(mail,'Fable Inc.','AI Engineer',messages,records)!.recordId,'r000001');
  assert.equal(linkMail(mail,'Fable','Software Engineer',messages,records)!.recordId,'r000002');
  assert.equal(linkMail(mail,'Other','AI Engineer',messages,records),null);
+ assert.equal(linkMail(mail,'Unknown','AI Engineer',messages,[{id:'r000003',company:'Unknown',role:'AI Engineer'}]),null);
  assert.equal(linkMail({...mail,receivedAt:'2026-09-01T00:00:00Z'},'Fable','AI Engineer',messages,records),null);
  assert.equal(similarRole('Senior Engineer','Junior Engineer'),false);
  assert.equal(linkMail(mail,'Fable','AI Engineer',messages,[records[0],{...records[0],id:'r000003'}]),null);

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { redact, restore, assertNoTokens, isRedacted } from '../../pipeline/src/core/redaction.ts';
+import { redact, redactMail, restore, assertNoTokens, isRedacted } from '../../pipeline/src/core/redaction.ts';
+import { fixtureMail } from '../fixtures/phase2/models.ts';
 const source='0123456789abcdef';
 test('regex redaction covers compensation, contacts and URL overlaps in appearance order', () => {
   const text='William at Fable: $120k\u2013$150k per year, USD 42.50 per hour, \u20ac70,000, 150k. Call +1 (213) 555-0100 ext 2 or 555-0100. Email jobs@fable.example; https://fable.example/u?email=jobs@fable.example. Date 2026-11-02.';
@@ -18,8 +19,16 @@ test('maps stay in memory and restoration rejects wrong sources and unknown toke
   const b=redact('fedcba9876543210','other@fiction.example');
   assert.throws(()=>restore(a.text,source,b),/source mismatch/);
   assert.throws(()=>restore('[EMAIL_2]',source,a),/Unresolved/);
+  assert.throws(()=>restore('[EMAIL_bad]',source,a),/Unresolved/);
+  assert.throws(()=>restore('[EMAIL_1',source,a),/Unresolved/);
   assert.throws(()=>assertNoTokens('[URL_99]'),/Unresolved/);
   assertNoTokens('Best, William');
   assert.equal(isRedacted({...a}),false);
   assert.equal(JSON.stringify(a).includes('jobs@'),false);
+});
+test('canonical mail maps survive refetch and compact phone/hourly amounts redact',()=>{
+ const first=redactMail(fixtureMail),refetched=redactMail(structuredClone(fixtureMail));
+ assert.equal(first.text,refetched.text);assert.equal(restore('[EMAIL_1]',first.sourceEmailId,refetched),'fable@ats.example');
+ const sample=redact(source,'Call +12135550100 or (213)5550100 or 2135550100. Rate 45 per hour, 55/hr and 120000 per year.');
+ assert.equal(sample.tokens.size,6);assert.ok(!/5550100|per hour|55\/hr|120000/.test(sample.text));
 });

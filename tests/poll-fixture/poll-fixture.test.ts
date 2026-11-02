@@ -14,6 +14,9 @@ import { createFixtureSources,SourceError } from '../../pipeline/src/adapters/so
 import { TelegramSendError } from '../../pipeline/src/adapters/telegram.ts';
 import { emailId } from '../../pipeline/src/core/ids.ts';
 import { validPreference } from '../../pipeline/src/core/kb.ts';
+import { fork } from 'node:child_process';
+import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
 const later={...mail,id:'gmail-b',messageId:'<fixture-b@ats.example>',receivedAt:'2026-11-02T13:00:00.000Z',subject:'Re: Application for AI Engineer'};
 test('complete fixture path keeps privacy, links replies, deduplicates and replays without work',async()=>{
  const invite={...later,id:'invite',messageId:'<invite@ats.example>',subject:'Technical interview',inReplyTo:mail.messageId,body:'TECHNICAL_INVITE'};
@@ -120,7 +123,6 @@ test('complete native-HTTP fixture poll respects privacy and simulated Jev/NIM f
   const noise={...mail,id:'noise-http',messageId:'<noise-http@bank.example>',threadId:'noise',from:'bank@bank.example',subject:'Synthetic statement',body:'PRIVATE_FIXTURE_CANARY non-job contents'};
   const f=await pollFixture([mail,noise]),scans:any[]=[];
   const server=await modelServer((path,payload)=>{
-   const prompt=payload.messages?.at(-1)?.content ?? '';
    if(path==='/evaluate')return {status:402};
    let value:any=classification;
    if(path==='/api/chat')value=payload.format.properties.triage?{triage:'not_job'}:payload.format.properties.summary?{summary:'Synthetic statement received.'}:payload.format.properties.company?{company:'Fable',role:'AI Engineer',applied_date:'2026-11-02'}:classification;
@@ -139,4 +141,29 @@ test('complete native-HTTP fixture poll respects privacy and simulated Jev/NIM f
    const count=server.requests.length;await f.run({clients,jevQualification:qualification});assert.equal(server.requests.length,count);
   }finally{await server.close();await f.close();}
  }
+});
+test('two processes racing to recover a stale lock retain exactly one writer',{timeout:10000},async()=>{
+ const f=await pollFixture();const workers:any[]=[];
+ try{
+  await mkdir(f.config.paths.stateDir,{recursive:true});
+  await writeFile(join(f.config.paths.stateDir,'poll.lock'),JSON.stringify({token:'abandoned',pid:2147483647,ts:'2026-11-02T17:00:00Z'}));
+  const claims=await Promise.all([0,1].map(async()=>{
+   const child=fork(fileURLToPath(new URL('../fixtures/phase2/lock-worker.ts',import.meta.url)),[f.config.paths.stateDir],{execArgv:[],stdio:['ignore','ignore','ignore','ipc']});workers.push(child);
+   const [message]=await once(child,'message');return {child,...message};
+  }));
+  assert.equal(claims.filter(row=>row.acquired).length,1);
+  const owner=claims.find(row=>row.acquired)!;const ended=once(owner.child,'exit');owner.child.send('release');await ended;
+  assert.equal((await f.run()).skipped,false);
+ }finally{for(const child of workers)if(child.exitCode===null)child.kill();await f.close();}
+});
+test('a malformed fetched source enters failed state and retries successfully after repair',async()=>{
+ const f=await pollFixture();
+ try{
+  const original=f.options.mail;let gets=0;
+  const source={list:original.list,async get(id:string){if(++gets===2)throw new SourceError('invalid');return original.get(id);}};
+  assert.equal((await f.run({mail:source})).summary.pending_backlog,1);
+  assert.equal((await f.store.readAll(['ledger'])).at(-1).state,'failed');
+  assert.equal((await f.run({mail:source})).summary.pending_backlog,0);
+  assert.equal((await f.store.readAll(['ledger'])).at(-1).state,'done');
+ }finally{await f.close();}
 });

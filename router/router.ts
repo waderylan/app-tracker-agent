@@ -12,8 +12,8 @@ export async function simulatedProviders(flagFile?: string): Promise<Set<string>
     return new Set(values);
   } catch (error: any) { if (error.code === 'ENOENT') return new Set(); throw error; }
 }
-export function createRouter(options: { clients: { gemma: ModelClient; nim: ModelClient; jev?: ModelClient }; clock: { now(): Date }; runId: string; append: (entry: any) => Promise<void>; flagFile?: string }) {
-  const health = {gemma_ok:true,nim_ok:true,jev_ok:true};
+export function createRouter(options: { clients: { gemma: ModelClient; nim: ModelClient; jev?: ModelClient }; clock: { now(): Date }; runId: string; append: (entry: any) => Promise<void>; flagFile?: string; initialHealth?:{gemma_ok:boolean;nim_ok:boolean;jev_ok:boolean} }) {
+  const health = {...(options.initialHealth ?? {gemma_ok:false,nim_ok:false,jev_ok:false})};
   async function log(request: Pick<ModelRequest,'task'|'emailId'>, route: string, property: string, fields: any = {}) {
     const entry = {v:1,ts:options.clock.now().toISOString(),run_id:options.runId,type:'routing',email_id:request.emailId,task:request.task,route,model:null,property,signals:[],fallback_from:null,outcome:'ok',provisional:false,simulated:false,confidence:null,escalated:false,latency_ms:0,tokens_in:null,tokens_out:null,...fields};
     validate('routing-poll',entry); await options.append(entry); return entry;

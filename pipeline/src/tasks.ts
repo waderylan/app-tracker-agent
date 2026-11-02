@@ -1,7 +1,7 @@
 import { Type } from 'typebox';
 import { labels, classifierStages } from './core/enums.ts';
 import { emailId } from './core/ids.ts';
-import { redact } from './core/redaction.ts';
+import { redactMail,mailText } from './core/redaction.ts';
 import { domainMatch, senderAddress, type Mail } from './core/linking.ts';
 import { ModelError, type ModelRequest } from '../../router/clients.ts';
 import type { Router } from '../../router/router.ts';
@@ -45,8 +45,14 @@ export function deadlineKind(label: string, stage: string | null, currentStage?:
   const target=label==='deadline_reminder' ? currentStage : label==='invite' ? stage : null;
   return target==='oa' ? 'oa_expiry' : target==='take_home' ? 'take_home_due' : target==='offer' ? 'offer_decision' : null;
 }
-export function needsTimes(label: string, stage: string | null): boolean {
+export function needsTimes(label: string): boolean {
   return ['scheduling_update','deadline_reminder','offer','info_request','invite'].includes(label);
+}
+function classificationFields(value:any,provisional:boolean) {
+  const stage=value.label==='invite'?value.stage ?? 'unknown':null;
+  const hasDeadline=['deadline_reminder','offer','info_request'].includes(value.label)||value.label==='invite'&&['oa','take_home'].includes(stage);
+  const hasEvent=['invite','scheduling_update'].includes(value.label);
+  return {label:value.label,stage,deadline:hasDeadline?value.deadline ?? null:null,event_start:hasEvent?value.event_start ?? null:null,event_end:hasEvent?value.event_end ?? null:null,provisional};
 }
 export function checkTaskDates(value: any): void {
   for (const key of ['deadline','event_start','event_end','applied_date']) {
@@ -62,8 +68,7 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
   const policy=jevPolicy(options.jev ?? {gatePassed:false,threshold:0.8},options.jev?.qualification);
   function request(mail: Mail, task: keyof typeof taskSchemas, privacy: ModelRequest['privacy'], instruction: string): ModelRequest {
     const id=emailId(mail.messageId);
-    const text=`From: ${mail.from}\nDate: ${mail.receivedAt}\nSubject: ${mail.subject}\n\n${mail.body}`;
-    return {task:task==='times' || task==='decision' ? 'classify' : task,emailId:id,privacy,input:privacy==='job' ? redact(id,text) : text,schema:taskSchemas[task],instruction:`${safeInstruction}\n${instruction}`,validateValue:checkTaskDates};
+    return {task:task==='times' || task==='decision' ? 'classify' : task,emailId:id,privacy,input:privacy==='job' ? redactMail(mail) : mailText(mail),schema:taskSchemas[task],instruction:`${safeInstruction}\n${instruction}`,validateValue:checkTaskDates};
   }
   async function call(route:'gemma'|'nim'|'jev', req:ModelRequest, decision:any) {
     for (let retry=0;;retry++) {
@@ -102,16 +107,16 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
           if(escalate)nimDecision={property:policy.mode==='structural'?'complexity_signal':'accuracy_need',signals:policy.mode==='structural'?signals:['low_confidence'],fallback_from:'jev',escalated:true};
           else {
             selected=result.value;
-            if(!needsTimes(selected.label,selected.stage))return {...selected,deadline:null,event_start:null,event_end:null,provisional:false};
+            if(!needsTimes(selected.label))return classificationFields(selected,false);
             temporal=request(mail,'times','job',`The label is ${selected.label}, stage ${selected.stage}. Extract UTC deadline only for invite oa/take_home, deadline_reminder, offer, or info_request; event times only for invite or scheduling_update. Null for absent values.`);
             nimDecision={property:'accuracy_need',signals:['temporal_fields']};
           }
         } catch(error) {if(!(error instanceof ModelError))throw error;nimDecision={property:'availability',fallback_from:'jev'};}
       }
-      try {const result=await call('nim',temporal ?? req,nimDecision);return {...(temporal?selected:{}),...result.value,provisional:false};}
+      try {const result=await call('nim',temporal ?? req,nimDecision);return classificationFields({...(temporal?selected:{}),...result.value},false);}
       catch(error) {
         if (!(error instanceof ModelError)) throw error;
-        try {return {...(await call('gemma',req,{property:'availability',fallback_from:'nim',provisional:true})).value,provisional:true};}
+        try {return classificationFields((await call('gemma',req,{property:'availability',fallback_from:'nim',provisional:true})).value,true);}
         catch(local) {if (!(local instanceof ModelError)) throw local;return queued(mail,'classify','gemma','nim_unreachable');}
       }
     },

@@ -25,8 +25,10 @@ test('native Ollama controls, NIM thinking switch, response identity and 404 bac
   const nim=createNimClient({apiKey:'fixture-key',baseUrl:server.baseUrl,model:'missing',backupModel:'working',scan:canaryGuard([],e=>{scans.push(e);})});
   const gemma=createOllamaClient({baseUrl:server.baseUrl});
   const logs:any[]=[]; const router=createRouter({clients:{nim,gemma},clock:time,runId:'fixture',append:async e=>{logs.push(e);}});
+  assert.deepEqual(router.health,{gemma_ok:false,nim_ok:false,jev_ok:false});
   assert.equal((await router.call('nim',request,{property:'accuracy_need'})).model,'nim-response-version');
   assert.equal(logs.length,2); assert.equal(logs[0].model,null); assert.deepEqual(logs[0].signals,['http_404']); assert.equal(logs[1].tokens_in,15);
+  assert.equal(router.health.nim_ok,true);assert.equal(router.health.gemma_ok,false);
   await router.call('gemma',{...request,privacy:'unknown',input:'synthetic undecided'},{property:'privacy_class'});
   assert.equal(server.requests.at(-1)!.payload.think,false); assert.ok(server.requests.at(-1)!.payload.format.properties.label);
   assert.equal(server.requests[1].payload.chat_template_kwargs.enable_thinking,false); assert.equal(scans.length,2);

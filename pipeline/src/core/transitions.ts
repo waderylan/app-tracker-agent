@@ -1,4 +1,4 @@
-import { classifierStages, type statuses } from './enums.ts';
+import { classifierStages } from './enums.ts';
 
 export function statusBeforeGhost(history: { from?: string | null; to: string }[]): string | null {
   for (let i = history.length - 1; i >= 0; i--) {

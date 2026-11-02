@@ -96,7 +96,7 @@ export async function main(args=process.argv.slice(2)) {
   if (mode==='poll') {
     const config=loadRuntime(args[1]),env=await environment(args[2]);
     if(!env.TEST_GMAIL||!env.TEST_CALENDAR_ID)throw new Error('Test account configuration required');
-    const time=clock(config.paths.clockFile ?? '');
+    const time=clock(config.paths.clockFile ?? undefined);
     const sources=createGogSources({run:gogExecutor({account:env.TEST_GMAIL,env:gogEnvironment(env)}),calendarId:env.TEST_CALENDAR_ID});
     const canaries=await loadCanaries(config.paths.canaryFile);
     const scan=canaryGuard(canaries,row=>{console.log(JSON.stringify(row));});

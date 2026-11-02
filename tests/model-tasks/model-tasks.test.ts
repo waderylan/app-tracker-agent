@@ -51,3 +51,7 @@ test('deadline kinds and invalid temporal output are checked before acceptance',
  assert.equal((await checked.tasks.classify(mail)).provisional,true);
  assert.equal(checked.logs.filter(e=>e.route==='nim'&&e.outcome==='invalid_json').length,2);
 });
+test('schema-valid irrelevant model times never create job deadlines or interview fields',async()=>{
+ const extra=setup(()=>classification,()=>({...classification,label:'other_job',stage:'technical',deadline:'2026-11-10T18:00:00Z',event_start:'2026-11-06T18:00:00Z',event_end:'2026-11-06T19:00:00Z'}));
+ assert.deepEqual(await extra.tasks.classify(mail),{...classification,label:'other_job',provisional:false});
+});

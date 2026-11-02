@@ -36,7 +36,8 @@ export function similarRole(a: string, b: string): boolean {
 }
 export function linkMail(mail: Mail, company: string, role: string, messages: LinkMessage[], records: LinkRecord[]): { recordId: string; by: 'header' | 'thread' | 'company_role' } | null {
   const linked = messages.filter(m => m.recordId && !m.duplicateOf);
-  const refs = [mail.inReplyTo, ...[...(mail.references ?? [])].reverse()].filter(Boolean) as string[];
+  const parents=mail.inReplyTo ? mail.inReplyTo.match(/<[^>]+>/g) ?? [mail.inReplyTo] : [];
+  const refs = [...parents, ...[...(mail.references ?? [])].reverse()];
   for (const ref of refs) {
     const hit = linked.find(m => m.emailId === emailId(ref));
     if (hit) return { recordId: hit.recordId!, by:'header' };
@@ -44,6 +45,7 @@ export function linkMail(mail: Mail, company: string, role: string, messages: Li
   const thread = mail.threadId && linked.filter(m => m.threadId === mail.threadId).sort((a,b) => Date.parse(b.receivedAt)-Date.parse(a.receivedAt))[0];
   if (thread) return { recordId:thread.recordId!, by:'thread' };
   const key = normalizeCompany(company);
+  if(['','unknown','unspecified'].includes(key))return null;
   const candidates = records.filter(r => key && normalizeCompany(r.company) === key && similarRole(r.role,role) && (!r.since || Date.parse(mail.receivedAt) >= Date.parse(r.since)));
   return candidates.length === 1 ? { recordId:candidates[0].id, by:'company_role' } : null;
 }
