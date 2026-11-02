@@ -926,3 +926,10 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: node plugin/phase3.ts tools-email-read -> PASS; evidence/checks/tools-email-read.txt inspected.
 - Privacy: processed non-job IDs and provider IDs are refused; no non-job summaries returned. Nothing from source bodies is persisted by these tools.
 - Assumptions: a mail listing failure fails the read; no stale body cache is served.
+
+### P3-3 review
+
+- Status: done locally. email_draft creates gateway actions, validates allowlist and source tokens, supersedes prior record drafts and delivers the complete restored review notice through TelegramSink.
+- Acceptance: node plugin/phase3.ts tools-email-draft -> PASS; evidence/checks/tools-email-draft.txt inspected.
+- Assumptions: the fixed tool contract has no source argument, so drafts bind to the latest non-duplicate processed job email for the record. Reply tokens must come from that source. A hash covers recipient, redacted draft and the rederived source, including its token map; source changes fail closed.
+- Boundaries: no send capability exposed to tools. Failed notices leave a visible pending action for /pending recovery. Notice chunks preserve the complete text.

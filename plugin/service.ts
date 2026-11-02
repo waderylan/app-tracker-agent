@@ -4,6 +4,7 @@ import { readState,range,sourceMail } from './state.ts';
 import { statuses,stages,origins } from '../pipeline/src/core/enums.ts';
 import { redact,redactMail } from '../pipeline/src/core/redaction.ts';
 import { labels } from '../pipeline/src/core/enums.ts';
+import { draft } from './actions.ts';
 
 export function createService(options:any) {
   const {config}=options,time=options.clock ?? clock(config.paths.clockFile ?? undefined),store=options.store ?? jsonl(config.paths.bucketDir);
@@ -15,6 +16,7 @@ export function createService(options:any) {
   }
   return {
     async tool(name:string,input:any) {
+      if(name==='email_draft')return draft({...options,time,store},input);
       const now=time.now(),s=await readState(store,now),records=[...s.records.values()];
       if(name==='jobs_list') {
         for(const [key,values] of [['status',statuses],['stage',stages],['origin',origins]] as const)if(input[key]&&!values.includes(input[key] as never))throw new Error('Invalid job filter');
