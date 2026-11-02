@@ -22,6 +22,8 @@ export function createService(options:any) {
       if(name==='email_draft')return draft({...options,time,store},input);
       if(name==='calendar_propose')return propose({...options,time,store},input);
       if(name==='kb_propose')return preference({...options,time,store},input);
+      if(name==='weather_forecast')return options.weather.forecast(input.days);
+      if(name==='research_search')return options.search.search(input.query);
       const now=time.now(),s=await readState(store,now),records=[...s.records.values()];
       if(name==='calendar_list') {
         const bounds=range(input,now),events=await options.calendar.list(bounds.since,bounds.until);

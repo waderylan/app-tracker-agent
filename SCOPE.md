@@ -89,7 +89,7 @@ Gate: `evidence/checks/approval-gate.txt`, `security.txt`, `evidence/isolation/s
 | P3-4 | `/approve`, `/reject`, `/pending` | Security | 8.4 | `evidence/checks/approval-gate.txt` | done | no |
 | P3-5 | `calendar_list`, `calendar_propose`, approve-create | Skills | 3.7 | `evidence/checks/tools-calendar.txt` | done | no |
 | P3-6 | `kb_propose`, `/forget`, `/jobstatus` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | done | no |
-| P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | not started | no |
+| P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | done | no |
 | P3-8 | Five SKILL.md files; workspace files | Skills, Memory | 9.1, 10.1 | `evidence/demo/local-tool-transcript.md` | not started | no |
 | P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | not started | no |
 

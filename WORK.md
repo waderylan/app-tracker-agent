@@ -955,3 +955,12 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: node plugin/phase3.ts tools-kb -> PASS; evidence/checks/tools-kb.txt inspected. Actual poll folds proposals/corrections once and removes forgotten preferences from USER.md.
 - Assumptions: role/location proposals add one value; removing a learned value uses /forget with its proposal ID. No shared KB serialization was changed. Seed preferences remain owner-authored.
 - Failure diagnosed: a local variable shadowed the action-ID generator in commands; renamed the import and reran the behavioral check successfully.
+
+### P3-7 review
+
+- Status: done locally. Shared Open-Meteo and Tavily clients implement bounded responses, validation, safe error handling and caches. Plugin handlers use the same callable client interfaces intended for Phase 4.
+- Acceptance: node plugin/phase3.ts tools-weather tools-search -> PASS; both SCOPE evidence files inspected. Request shapes, daily cache/24h cache, cross-caller reuse, caps, private queries, untrusted snippets, malformed responses and 429/432/433 refusal are covered.
+- Assumptions: search uses a fail-closed technology/interview vocabulary; unknown terms are refused. Production also excludes tracked company names and persona names. Snippets are capped at 800 characters, titles at 160 and URLs at 1000. Each tool call makes one query, below the three-query limit. Shared batches enforce poll/plugin limits.
+- Search budget reserves before HTTP and counts uncertain requests; local budget cache is reconciled against both search streams. Blocked raw queries are logged as [blocked], preserving the no-email-content log requirement. No automatic retry or page fetch exists.
+- Weather returns Celsius, explicit source/license, and one to seven forecast days; failure is surfaced without invented weather. HTTP transport is replaceable for synthetic tests.
+- Boundary: synthetic HTTP responses only; no paid or live search call made.

@@ -1,11 +1,11 @@
 import { pollFixture } from '../fixtures/phase2/poll.ts';
 import { registerTools } from '../../plugin/definitions.ts';
 import { createService } from '../../plugin/service.ts';
-export async function fixture(messages?:any[],events?:any[]) {
+export async function fixture(messages?:any[],events?:any[],overrides:any={}) {
   const f=await pollFixture(messages,events);await f.run();
   const effects:any[]=[];
   const writes={async send(data:any){effects.push({kind:'mail',...data});return 'recorded-mail-1';},async create(data:any){effects.push({kind:'calendar',...data});return 'recorded-event-1';}};
-  const service=createService({...f.options,writes});
+  const service=createService({...f.options,writes,...overrides});
   const tools=new Map<string,any>(),commands=new Map<string,any>();
   registerTools({registerTool:t=>tools.set(t.name,t),registerCommand:c=>commands.set(c.name,c)},()=>service);
   const call=async(name:string,input:any={})=>tools.get(name).execute('fixture-call',input);
