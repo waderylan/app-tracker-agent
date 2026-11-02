@@ -503,3 +503,12 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Summary: Message-ID reference precedence, then Gmail thread, then unique company/similar-role candidate. ATS tenant/display organization keys prevent vendor-domain cross-linking. Semantic duplicates use thread, label, normalized subject and an inclusive 24-hour window.
 - Assumptions: ambiguous company/role candidates remain unlinked for review; role similarity uses token overlap >= 0.8 and excludes unspecified roles. A record lifetime starts at its first source message and has no arbitrary expiry, permitting later replies to terminal/Ghosted records.
 - Deviations / blockers / proposed backlog: none.
+
+### P2-4 Model clients, routing and privacy boundary
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts router`; `node tests/check.ts canary-scan` -> PASS. Evidence: `evidence/checks/router.txt`, `evidence/checks/canary-scan.txt`, `evidence/routing/ratelimit-sim.jsonl`.
+- Summary: native Ollama JSON/think-off, NIM think-off with 404-only backup, validated response schemas, response model identity, provider flag simulation and metadata-only routing. Canary guard blocks before HTTP; SQLite scanner reads stored transcript/prompt columns without exposing them.
+- Verification boundary: loopback HTTP fixtures and synthetic SQLite only. Deliberate canary-hit controls prove refusal; eligible payload/transcript checks have zero hits. Live probes and scored qualification are separate.
+- Assumptions: the shared routing outcome `timeout` represents unavailable providers, with exact HTTP status in signals; failed HTTP calls have model null because no response model exists. Transport elapsed time uses a monotonic timer; timestamps use the project clock.
+- Deviations / blockers / proposed backlog: none. Agent-turn failover remains Phase 6.
