@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c17c7f55b0de6d3c",
+  "fingerprint": "d701a856f10a25f414af795e349a33bb330201c64e8bf587a9e86aac3bad36c7",
+  "subject": "Briarweald Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarweald Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 17c7f55b0de6d3c. Details: https://hirewold.example/reference/c17c7f55b0de6d3c\nTalent coordinator"
+}

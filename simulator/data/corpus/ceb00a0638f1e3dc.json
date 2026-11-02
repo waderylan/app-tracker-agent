@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ceb00a0638f1e3dc",
+  "fingerprint": "e50f9d2cec92d4057addc842a37facde514e38f941259f4315902bbd8abf7bff",
+  "subject": "Cairnreach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnreach Systems recruiting",
+  "body": "Hi William,\n\n{{company}} invites you to complete the online assessment for {{role}}. The assessment expires {{deadline}}. Use the assessment link below and allow enough time to finish before expiry. This is an assessment invitation, not a scheduled conversation.\n\nReference eb00a0638f1e3dc. Details: https://stagebriar.example/reference/ceb00a0638f1e3dc\nTalent coordinator"
+}

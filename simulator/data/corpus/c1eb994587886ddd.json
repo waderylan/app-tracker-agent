@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1eb994587886ddd",
+  "fingerprint": "969566a244ea368c1fed675f0c37a6e641fbb33345250dee354d34bee10d114c",
+  "subject": "Ashenwold Systems: Software Engineer - Platform",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 1eb994587886ddd. Details: https://stagebriar.example/reference/c1eb994587886ddd\nTalent coordinator"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbe0c3b22b1dfe63",
+  "fingerprint": "d1cc1dbb9b9991ad5ffb2e2aa7585149f6773b775714e1f36ee923e7e7f81deb",
+  "subject": "Elderreach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderreach Systems recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference be0c3b22b1dfe63. Details: https://ledgerfern.example/reference/cbe0c3b22b1dfe63\nRecruiting team"
+}

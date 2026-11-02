@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cafe5208060697bd",
+  "fingerprint": "d81590615fcd63394e0ac5bdbb59fe0467f2cc869f90da86201a39400022b3bc",
+  "subject": "Elderfen Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderfen Systems recruiting",
+  "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference afe5208060697bd. Details: https://talentfen.example/reference/cafe5208060697bd\nRecruiting team"
+}

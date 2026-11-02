@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7541b1e5e22cd2a",
+  "fingerprint": "5fd0dd699c55f5ae17732521fe540ed7503a1138d71659e5a7e956b56c17c820",
+  "subject": "Cinderquay Analytics: Forward Deployed Engineer - Platform",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 7541b1e5e22cd2a. Details: https://talentfen.example/reference/c7541b1e5e22cd2a\nRecruiting team"
+}

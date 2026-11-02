@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca6c1322318950db",
+  "fingerprint": "6658e01036575b218815dc80c1b7f18b06849c1a52c6ffe66f76b118424c3fa1",
+  "subject": "Thistlemere Data: Forward Deployed Engineer - Platform",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hello,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference a6c1322318950db. Details: https://rosterquay.example/reference/ca6c1322318950db\nCandidate support"
+}

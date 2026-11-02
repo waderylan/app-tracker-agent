@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbc5ab3394d48281",
+  "fingerprint": "5168d6a3cdf92b218ff8354ee0e7765dd8167fb4efa9488cbb58eea1f1157a93",
+  "subject": "Emberquay Labs: Forward Deployed Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference bc5ab3394d48281. Details: https://hirewold.example/reference/cbc5ab3394d48281\nRecruiting team"
+}

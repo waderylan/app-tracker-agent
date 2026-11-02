@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0abb151107215e6",
+  "fingerprint": "318df745ec085aaf7c7ae77adecd22711ad6566243500bf06ec938af5e428c24",
+  "subject": "Dapplehollow Systems: Applied AI Engineer",
+  "sender_name": "Dapplehollow Systems recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 0abb151107215e6. Details: https://hirewold.example/reference/c0abb151107215e6\nCandidate support"
+}

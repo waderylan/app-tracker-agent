@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c7e9b44fa0179e8e",
+  "fingerprint": "f7daef879035cba95902d010ac753978efb95654e3cdebbb2f2865a2dacc6683",
+  "subject": "Eldervale Systems: Software Engineer",
+  "sender_name": "Eldervale Systems recruiting",
+  "body": "Hi,\n\nI have booked {{round}} with the {{company}} team for your {{role}} candidacy. It begins {{event_start}} and ends {{event_end}}. No presentation is required. Please review the project examples on your resume before the meeting.\n\nReference 7e9b44fa0179e8e. Details: https://talentfen.example/reference/c7e9b44fa0179e8e\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c677d047f9de731c",
+  "fingerprint": "097319f262804a1aaada1027bdff46c7e611185994c7fc24383326c8608709d2",
+  "subject": "Flintquay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Flintquay Systems recruiting",
+  "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 677d047f9de731c. Details: https://candidateweald.example/reference/c677d047f9de731c\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

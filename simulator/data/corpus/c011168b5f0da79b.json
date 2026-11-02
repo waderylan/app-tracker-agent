@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c011168b5f0da79b",
+  "fingerprint": "3c3abd08bfe8d0f8042b975ce15caca959e9d732167c97212d26ba90e99bff5f",
+  "subject": "Ashenquay Systems: Software Engineer",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hi,\n\nThe hiring review for {{role}} at {{company}} is now complete. We will not be moving forward with your application. Thank you for considering the team and for taking the time to complete the steps requested.\n\nReference 011168b5f0da79b. Details: https://talentfen.example/reference/c011168b5f0da79b\nPeople team"
+}

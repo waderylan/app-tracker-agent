@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb3201d6e7ad47e4",
+  "fingerprint": "35f64802f54895daf369ec4581e195e0aeb9341a201f2d35294eaa3682383079",
+  "subject": "Dapplereach Systems: Software Engineer - Product",
+  "sender_name": "Dapplereach Systems recruiting",
+  "body": "Hello,\n\nThe hiring team at {{company}} can now review your {{role}} application, dated {{applied_date}}. The opening lists {{stack}}. You do not need to resubmit your resume. Any assessment or interview request will arrive in a separate message.\n\nReference b3201d6e7ad47e4. Details: https://rosterquay.example/reference/cb3201d6e7ad47e4\nCandidate support"
+}

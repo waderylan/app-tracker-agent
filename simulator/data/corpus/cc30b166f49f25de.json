@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cc30b166f49f25de",
+  "fingerprint": "11969bc3b0e69d8b68cfa9007a6124cf29acd300f0914eeb5752a879ce02ee76",
+  "subject": "Ashenmere Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenmere Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference c30b166f49f25de. Details: https://ledgerfern.example/reference/cc30b166f49f25de\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

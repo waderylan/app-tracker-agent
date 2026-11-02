@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cccb4f38c0c62253",
+  "fingerprint": "a83c344df94b78627efa8b96d21c8f89d8f191129a56e24d60859242cfe56405",
+  "subject": "Ashenreach Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenreach Systems recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference ccb4f38c0c62253. Details: https://rosterquay.example/reference/cccb4f38c0c62253\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3c8f3ebb488bb0d",
+  "fingerprint": "3eb09855710e128bd6300c354d1419e59eb3c3a089e4b5f7d133b8857eac3b80",
+  "subject": "Cairncombe Systems: Software Engineer",
+  "sender_name": "Cairncombe Systems recruiting",
+  "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference 3c8f3ebb488bb0d. Details: https://ledgerfern.example/reference/c3c8f3ebb488bb0d\nHiring operations"
+}

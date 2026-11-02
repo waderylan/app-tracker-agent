@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c0cb3598f6b7ad35",
+  "fingerprint": "8f6d1a770a2b6d270cf718a688a43b5f50daeb94f28499c3b4ff8845b3fc7d41",
+  "subject": "Briarcombe Systems: Member of Technical Staff",
+  "sender_name": "Briarcombe Systems recruiting",
+  "body": "Hi,\n\nI have booked {{round}} with the {{company}} team for your {{role}} candidacy. It begins {{event_start}} and ends {{event_end}}. No presentation is required. Please review the project examples on your resume before the meeting.\n\nReference 0cb3598f6b7ad35. Details: https://rosterquay.example/reference/c0cb3598f6b7ad35\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

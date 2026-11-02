@@ -494,3 +494,13 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Coverage: all locked labels, compensation, deadlines, varied vendor messages, noise, positive-then-silence and the one filled-role final cancellation.
 - Assumptions: canonical dates are authoring coordinates; live placement shifts all dates through declared bindings. Vendor and noise variants are intentionally reused with distinct facts.
 - Proposed Backlog items: none.
+
+### P5-4 Benchmark corpus
+
+- Status: done.
+- Acceptance: node tests/check.ts sim-corpus; evidence/checks/sim-corpus.txt ends PASS.
+- Changed: 792 saved benchmark artifacts and their truth index; 231 development and 561 held-out test rows across the ten job labels plus non-job mail.
+- Evidence proves: at least 50 test examples for each required class and deadline coverage; no live event identity is reused; hard cases remain represented; all artifacts validate.
+- Assumptions: floor allocation gives approximately 30/70 within every class. Corpus messages use the approved authored voices with distinct companies, references and event facts. No benchmark mail is delivered to an inbox.
+- Scored calls: not run; P5-7 records that separate acceptance.
+- Proposed Backlog items: none.

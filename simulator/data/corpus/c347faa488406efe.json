@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c347faa488406efe",
+  "fingerprint": "078ef6a913529359d81039c23a45e213c7dcd54d11068169be4293433635ebc3",
+  "subject": "Cairnwold Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnwold Systems recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 347faa488406efe. Details: https://ledgerfern.example/reference/c347faa488406efe\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

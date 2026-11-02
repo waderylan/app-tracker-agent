@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca2ed825f627bb53",
+  "fingerprint": "ea80e8f1d40e00549dead6663b5664a6069821b149aa0629a1ccb5aec5fa6f1b",
+  "subject": "Alderwake Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Alderwake Systems recruiting",
+  "body": "Hi William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference a2ed825f627bb53. Details: https://ledgerfern.example/reference/ca2ed825f627bb53\nTalent coordinator"
+}

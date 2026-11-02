@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf6a0edba2f728b7",
+  "fingerprint": "79d3d8017db609062cad8291810fd2bbaae2691a11ecc34f2b6545c3040da52a",
+  "subject": "Ashenfen Systems: Software Engineer",
+  "sender_name": "Ashenfen Systems recruiting",
+  "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference f6a0edba2f728b7. Details: https://candidateweald.example/reference/cf6a0edba2f728b7\nRecruiting team"
+}

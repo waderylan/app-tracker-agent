@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf57a09c36cdae69",
+  "fingerprint": "fd455b8db31203428a72487bc9ee7cf7cb70691daadc46e795241d11db18099c",
+  "subject": "Eldermere Systems: ML Engineer",
+  "sender_name": "Eldermere Systems recruiting",
+  "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference f57a09c36cdae69. Details: https://stagebriar.example/reference/cf57a09c36cdae69\nRecruiting team"
+}

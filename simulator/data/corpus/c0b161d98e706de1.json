@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0b161d98e706de1",
+  "fingerprint": "c25882008aaf8ef80e2dd2b1cbe34918f199d1f9121e0d75781e399f996c9215",
+  "subject": "Vellumreach Systems: Software Engineer",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 0b161d98e706de1. Details: https://candidateweald.example/reference/c0b161d98e706de1\nCandidate support"
+}

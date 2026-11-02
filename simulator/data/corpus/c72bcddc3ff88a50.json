@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c72bcddc3ff88a50",
+  "fingerprint": "8f892f24700a4adf3cb82c7e5be178cab785eb15c1d316a02ae9f532ac95fdbf",
+  "subject": "Ashenhollow Systems: Software Engineer - Product",
+  "sender_name": "Ashenhollow Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 72bcddc3ff88a50. Details: https://hirewold.example/reference/c72bcddc3ff88a50\nRecruiting team"
+}

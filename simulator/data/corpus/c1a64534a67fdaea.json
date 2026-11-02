@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1a64534a67fdaea",
+  "fingerprint": "af89495bcdff7d40866608cdfb46de4457ccac09db372cf9eff97b31daa79f08",
+  "subject": "Ashenquay Systems: Member of Technical Staff",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hello,\n\n{{company}} needs an update for your {{role}} candidacy. Please confirm your graduation month and the earliest date you could start. We can continue planning once we have that information. Reply in this thread rather than submitting another application.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 1a64534a67fdaea. Details: https://talentfen.example/reference/c1a64534a67fdaea\nCandidate support"
+}

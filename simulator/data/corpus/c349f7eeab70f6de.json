@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c349f7eeab70f6de",
+  "fingerprint": "1d0c5bbf16a06babcc7b4a631ef55f29010a5bf58a6e7cacfde1b10be42ff83f",
+  "subject": "Morrowfen Robotics: Software Engineer - Platform",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hello,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 349f7eeab70f6de. Details: https://hirewold.example/reference/c349f7eeab70f6de\nCandidate support"
+}

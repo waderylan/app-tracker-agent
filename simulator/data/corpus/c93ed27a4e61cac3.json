@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c93ed27a4e61cac3",
+  "fingerprint": "a55e6a9e96befee88643f08c9f306f922e2e79f7803912c9119fad1e64694eea",
+  "subject": "Thistlemere Data: Applied AI Engineer - Product",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference 93ed27a4e61cac3. Details: https://rosterquay.example/reference/c93ed27a4e61cac3\nRecruiting team"
+}

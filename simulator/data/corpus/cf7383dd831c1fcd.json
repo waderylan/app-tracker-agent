@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf7383dd831c1fcd",
+  "fingerprint": "7c7b5e681df1c946b128145799491c2678858906440a3a8c243859345de3dec5",
+  "subject": "Cinderquay Analytics: Software Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hi,\n\nThe hiring review for {{role}} at {{company}} is now complete. We will not be moving forward with your application. Thank you for considering the team and for taking the time to complete the steps requested.\n\nReference f7383dd831c1fcd. Details: https://talentfen.example/reference/cf7383dd831c1fcd\nPeople team"
+}

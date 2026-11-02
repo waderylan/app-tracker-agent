@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c41efeb0af63a5ba",
+  "fingerprint": "b7ead0eaa77661db69a1ad80c087a7059381acd3a9da81038726a239cd1b9df6",
+  "subject": "Ashenreach Systems: Member of Technical Staff",
+  "sender_name": "Ashenreach Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 41efeb0af63a5ba. Details: https://rosterquay.example/reference/c41efeb0af63a5ba\nHiring operations"
+}

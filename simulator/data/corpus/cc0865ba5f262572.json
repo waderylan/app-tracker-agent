@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc0865ba5f262572",
+  "fingerprint": "37961ee6b1bb0c1210c0fb92f80f4b45a7a66735370fb7d608294a539457ac2c",
+  "subject": "Fallowmere Networks: Software Engineer",
+  "sender_name": "Fallowmere Networks recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference c0865ba5f262572. Details: https://ledgerfern.example/reference/cc0865ba5f262572\nHiring operations"
+}

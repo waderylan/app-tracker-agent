@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cb3baf73b21e2754",
+  "fingerprint": "39781a964717ce49c99109eb73ac7275e802ffbb08db3a7bf23c24bef6ec4393",
+  "subject": "Ternhollow Infrastructure: Forward Deployed Engineer",
+  "sender_name": "Ternhollow Infrastructure recruiting",
+  "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference b3baf73b21e2754. Details: https://stagebriar.example/reference/cb3baf73b21e2754\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

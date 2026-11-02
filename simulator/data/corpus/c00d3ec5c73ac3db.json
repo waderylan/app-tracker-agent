@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c00d3ec5c73ac3db",
+  "fingerprint": "d14ce6546a9b17d8b501581ea30002354ba8f35afb364ca2cfeed71b47d7df8c",
+  "subject": "Parcelwold Store: Account notice",
+  "sender_name": "Parcelwold Store",
+  "body": "Your Parcelwold Store parcel is ready for collection. It contains the cable organizer you ordered, with a paid total of $14.25. Bring the receipt reference if you collect it from the counter. This notice is a purchase update.\n\nNotice 00d3ec5c73ac3db. https://receipt.example/notice/c00d3ec5c73ac3db"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c260a62a216fea3a",
+  "fingerprint": "943c444bfb5c712f8a88729f113c449b7fa9946ecc57a69ed981b39185f22dc0",
+  "subject": "Brackenmere Cloud: ML Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference 260a62a216fea3a. Details: https://rosterquay.example/reference/c260a62a216fea3a\nPeople team"
+}

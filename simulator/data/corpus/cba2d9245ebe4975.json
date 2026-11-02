@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cba2d9245ebe4975",
+  "fingerprint": "69094fbc94f114f39af871007ac56e1702506ef723c47ce5dbaece90495742d3",
+  "subject": "Emberquay Labs: ML Engineer",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference ba2d9245ebe4975. Details: https://hirewold.example/reference/cba2d9245ebe4975\nPeople team"
+}

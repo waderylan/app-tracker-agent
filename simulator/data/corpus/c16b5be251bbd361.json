@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c16b5be251bbd361",
+  "fingerprint": "32f2c98e57f3f58e6a79e41109f2b50318cdae5b2d46cdb71ade51b3650a9e02",
+  "subject": "Cairnhollow Systems: Forward Deployed Engineer",
+  "sender_name": "Cairnhollow Systems recruiting",
+  "body": "Good morning William,\n\nFollowing our discussion, {{company}} has decided not to move forward with your {{role}} application. We know interview preparation takes time and appreciate your participation. There is no additional round to schedule.\n\nReference 16b5be251bbd361. Details: https://talentfen.example/reference/c16b5be251bbd361\nRecruiter"
+}

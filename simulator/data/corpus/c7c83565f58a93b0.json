@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7c83565f58a93b0",
+  "fingerprint": "60e270186ca0965caa500379f28d014478867b7b9727ba7a35323673aa4c03d0",
+  "subject": "Fallowmere Networks: Applied AI Engineer",
+  "sender_name": "Fallowmere Networks recruiting",
+  "body": "William,\n\nYour next step with {{company}} is a {{round}} for the {{role}} position. Meeting time: {{event_start}} to {{event_end}}. Bring an example of a system you built and be ready to explain its failure modes. Let us know whether you can attend.\n\nReference 7c83565f58a93b0. Details: https://ledgerfern.example/reference/c7c83565f58a93b0\nHiring operations"
+}

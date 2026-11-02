@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3318bb9e0bbdb68",
+  "fingerprint": "6e639493065656f0f9f28ab46d6b6e8282f747909cfc3715c049304700aa4bf3",
+  "subject": "Thistlemere Data: Applied AI Engineer - Platform",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hi,\n\nThanks for checking in about {{role}} at {{company}}. The coordinator is waiting for the panel to return its notes. We cannot provide a decision yet. We will write again if there is a next step that needs your attention.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference 3318bb9e0bbdb68. Details: https://rosterquay.example/reference/c3318bb9e0bbdb68\nPeople team"
+}

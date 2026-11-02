@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ccd677a2dc1ac31e",
+  "fingerprint": "7a957a309b8a82e630f334a60fe55b4a06207378eaa3e916dac3ecfea0bcbe1d",
+  "subject": "Dapplemere Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplemere Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference cd677a2dc1ac31e. Details: https://ledgerfern.example/reference/ccd677a2dc1ac31e\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

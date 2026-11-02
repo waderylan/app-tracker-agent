@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c04e23cd4b338c59",
+  "fingerprint": "0db8f7cbec2d99ac118d1c5330b437f2048e4462844d7359a85fc992537347d3",
+  "subject": "Briarmere Systems: ML Engineer",
+  "sender_name": "Briarmere Systems recruiting",
+  "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference 04e23cd4b338c59. Details: https://stagebriar.example/reference/c04e23cd4b338c59\nRecruiter"
+}

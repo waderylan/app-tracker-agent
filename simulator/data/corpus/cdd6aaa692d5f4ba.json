@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cdd6aaa692d5f4ba",
+  "fingerprint": "f22ea8f68a848f0aab876faa0489279538c7f95cd1885dc058a5a380ce475d95",
+  "subject": "Briarhollow Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarhollow Systems recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference dd6aaa692d5f4ba. Details: https://candidateweald.example/reference/cdd6aaa692d5f4ba\nRecruiting team"
+}

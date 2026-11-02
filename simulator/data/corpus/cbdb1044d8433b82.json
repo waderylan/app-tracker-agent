@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbdb1044d8433b82",
+  "fingerprint": "17f8b143d76d1d8a652b29662fed9d1524193744784edbc98b23cb4c73a588bc",
+  "subject": "Dapplewold Systems: Software Engineer - Platform",
+  "sender_name": "Dapplewold Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference bdb1044d8433b82. Details: https://stagebriar.example/reference/cbdb1044d8433b82\nTalent coordinator"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce7703f71c7d80b9",
+  "fingerprint": "f4c78a69691bd9ee65bd3b04ab75d9fbac783b07df0a6a7cc035bf1aac6c3f25",
+  "subject": "Elderwick Systems: Software Engineer - Platform",
+  "sender_name": "Elderwick Systems recruiting",
+  "body": "Hi,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference e7703f71c7d80b9. Details: https://stagebriar.example/reference/ce7703f71c7d80b9\nPeople team"
+}

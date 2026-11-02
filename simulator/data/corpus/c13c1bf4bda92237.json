@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c13c1bf4bda92237",
+  "fingerprint": "4ab4c8976dad14f3c2ced2d27ac3426cda5681b2493bc87d15583cbc426d3f40",
+  "subject": "Briarhollow Systems: Applied AI Engineer - Product",
+  "sender_name": "Briarhollow Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference 13c1bf4bda92237. Details: https://candidateweald.example/reference/c13c1bf4bda92237\nRecruiting team"
+}

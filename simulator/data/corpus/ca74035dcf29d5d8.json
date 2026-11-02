@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca74035dcf29d5d8",
+  "fingerprint": "d63a604234440324efa937fccc9dc32c249413b5eb9b4ca555fbffedebb9866a",
+  "subject": "Elderwick Systems: Applied AI Engineer - Platform",
+  "sender_name": "Elderwick Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference a74035dcf29d5d8. Details: https://stagebriar.example/reference/ca74035dcf29d5d8\nRecruiting team"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c6f96f2b45f76b6d",
+  "fingerprint": "b413ca159ecd85b905dbecaf897f18012f0907ee5ba934b4bc4379cceafd4bf4",
+  "subject": "Dapplefen Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplefen Systems recruiting",
+  "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference 6f96f2b45f76b6d. Details: https://candidateweald.example/reference/c6f96f2b45f76b6d\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

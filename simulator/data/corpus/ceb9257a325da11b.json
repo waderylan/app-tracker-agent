@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ceb9257a325da11b",
+  "fingerprint": "959292d400f524ccf710265f7b50826d1ab7219d54ba23c123a4233a2db4b590",
+  "subject": "Ashenvale Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenvale Systems recruiting",
+  "body": "Hi William,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference eb9257a325da11b. Details: https://candidateweald.example/reference/ceb9257a325da11b\nTalent coordinator"
+}

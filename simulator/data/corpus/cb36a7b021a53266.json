@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb36a7b021a53266",
+  "fingerprint": "abe064bf3855483f01b752de2cf95fe559a9b256dfa9e72efae0ae62540bb867",
+  "subject": "Alderwake Systems: ML Engineer",
+  "sender_name": "Alderwake Systems recruiting",
+  "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference b36a7b021a53266. Details: https://ledgerfern.example/reference/cb36a7b021a53266\nHiring operations"
+}

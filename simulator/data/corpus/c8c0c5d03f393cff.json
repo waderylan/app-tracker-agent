@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8c0c5d03f393cff",
+  "fingerprint": "c12c14ce0663c93c699191a8890c12381474f6282a9ddda50969aaadcc7d40ce",
+  "subject": "Ternhollow Infrastructure: Software Engineer - Platform",
+  "sender_name": "Ternhollow Infrastructure recruiting",
+  "body": "William,\n\nWe have an update on {{role}} at {{company}}. Your application was not selected to continue in the current process. This decision closes this particular application. Thank you for the effort you invested in applying.\n\nReference 8c0c5d03f393cff. Details: https://stagebriar.example/reference/c8c0c5d03f393cff\nHiring operations"
+}

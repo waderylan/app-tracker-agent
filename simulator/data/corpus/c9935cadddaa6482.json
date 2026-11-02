@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c9935cadddaa6482",
+  "fingerprint": "f0410b36bffe435cc24f8f331a2b5a050fe26b22bf515972b3fc13bcc556e7f9",
+  "subject": "Eldermere Systems: Applied AI Engineer",
+  "sender_name": "Eldermere Systems recruiting",
+  "body": "Good morning William,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 9935cadddaa6482. Details: https://stagebriar.example/reference/c9935cadddaa6482\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

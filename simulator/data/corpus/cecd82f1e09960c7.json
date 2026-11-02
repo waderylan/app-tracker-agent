@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cecd82f1e09960c7",
+  "fingerprint": "d4b57b9b87ab80fe950fc9600bad78472979ab579f935b1bbd41b96f5569630d",
+  "subject": "Dapplewold Systems: Software Engineer - Platform",
+  "sender_name": "Dapplewold Systems recruiting",
+  "body": "Hello,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference ecd82f1e09960c7. Details: https://stagebriar.example/reference/cecd82f1e09960c7\nCandidate support"
+}

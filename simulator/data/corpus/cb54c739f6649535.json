@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb54c739f6649535",
+  "fingerprint": "89e0749eb3b274b11cab3aab1ca8ebf44f61d6dc56d9769e61b24d2c47c56234",
+  "subject": "Briarhollow Systems: Applied AI Engineer",
+  "sender_name": "Briarhollow Systems recruiting",
+  "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference b54c739f6649535. Details: https://candidateweald.example/reference/cb54c739f6649535\nRecruiter"
+}

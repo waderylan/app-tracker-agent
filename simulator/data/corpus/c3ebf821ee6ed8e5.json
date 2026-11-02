@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c3ebf821ee6ed8e5",
+  "fingerprint": "3318d26cc0ef715e943a468aebcd70f70f4b44a956b7ed86db4ed47667f5fee2",
+  "subject": "Thistlemere Data: Software Engineer",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hello William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference 3ebf821ee6ed8e5. Details: https://rosterquay.example/reference/c3ebf821ee6ed8e5\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

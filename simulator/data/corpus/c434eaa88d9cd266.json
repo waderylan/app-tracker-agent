@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c434eaa88d9cd266",
+  "fingerprint": "57bad73b5cbeb47d6b18813c6278897f3ada6cbb53c6430da79d5293f0b7064a",
+  "subject": "Briarquay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Briarquay Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 434eaa88d9cd266. Details: https://hirewold.example/reference/c434eaa88d9cd266\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

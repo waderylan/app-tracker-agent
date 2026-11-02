@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c17abdc05198f193",
+  "fingerprint": "1a06c3d696dad5ca955252475528d2ffd93fc5afdba13c23f7fd3f51b8075ee5",
+  "subject": "Briarreach Systems: Software Engineer",
+  "sender_name": "Briarreach Systems recruiting",
+  "body": "Hello,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference 17abdc05198f193. Details: https://ledgerfern.example/reference/c17abdc05198f193\nCandidate support"
+}

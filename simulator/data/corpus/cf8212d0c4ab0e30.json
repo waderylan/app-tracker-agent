@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf8212d0c4ab0e30",
+  "fingerprint": "c37d7b07deebd72a48ec890eec26574ab5dd351c2fc97c404d1868ca11176ec4",
+  "subject": "Ashenweald Systems: Forward Deployed Engineer",
+  "sender_name": "Ashenweald Systems recruiting",
+  "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference f8212d0c4ab0e30. Details: https://talentfen.example/reference/cf8212d0c4ab0e30\nRecruiter"
+}

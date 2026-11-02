@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7f2b32fc44ec43c",
+  "fingerprint": "17c9ee6481397ebc89b2312973bd05464b2062ba7a47320e46e5efaee65729fb",
+  "subject": "Cairnquay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnquay Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 7f2b32fc44ec43c. Details: https://candidateweald.example/reference/c7f2b32fc44ec43c\nRecruiting team"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c6904bb2ecdaf269",
+  "fingerprint": "3d5fb8893e0d82356d1d103a6b46c4c44d19a53f814ed6d0a301664d25387626",
+  "subject": "Cinderquay Analytics: Applied AI Engineer - Platform",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 6904bb2ecdaf269. Details: https://talentfen.example/reference/c6904bb2ecdaf269\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca67c360e41a29ab",
+  "fingerprint": "e23c08169ab76e2dff04724cf9c5c3d0a6a08b251eb4ded3d36b849035ff1b85",
+  "subject": "Ashenquay Systems: Software Engineer - Platform",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hello,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference a67c360e41a29ab. Details: https://talentfen.example/reference/ca67c360e41a29ab\nCandidate support"
+}

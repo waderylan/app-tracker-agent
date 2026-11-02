@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca116ab675b4d968",
+  "fingerprint": "e175e06985be0633fd6d85fbb3f97359568404991472af4472324af783db5fe7",
+  "subject": "Dapplemere Systems: Software Engineer",
+  "sender_name": "Dapplemere Systems recruiting",
+  "body": "Hello William,\n\nI am sorry to cancel your final interview for {{role}} at {{company}}, previously scheduled for {{event_start}} through {{event_end}}. The position has now been filled, so we are closing your candidacy and removing the invitation. There is no replacement meeting to arrange.\n\nReference a116ab675b4d968. Details: https://ledgerfern.example/reference/ca116ab675b4d968\nRecruiting team"
+}

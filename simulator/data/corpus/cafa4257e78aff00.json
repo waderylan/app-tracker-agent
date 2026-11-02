@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cafa4257e78aff00",
+  "fingerprint": "ee767472000fe3d3488447fab2af08432d225fe6757db2e4a65ab6afc140c6ec",
+  "subject": "Briarmere Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarmere Systems recruiting",
+  "body": "Hi,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference afa4257e78aff00. Details: https://stagebriar.example/reference/cafa4257e78aff00\nPeople team"
+}

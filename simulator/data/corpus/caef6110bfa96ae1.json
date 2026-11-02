@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "caef6110bfa96ae1",
+  "fingerprint": "de14ac26e07979d2a36b27740ee4ae3e203298745cd839e46659c04e6624643f",
+  "subject": "Cinderquay Analytics: Forward Deployed Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference aef6110bfa96ae1. Details: https://talentfen.example/reference/caef6110bfa96ae1\nTalent coordinator"
+}

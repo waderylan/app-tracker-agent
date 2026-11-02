@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7146a6c7a87f1ef",
+  "fingerprint": "b9091c834e3834c9f9feb6a55fc9a750ed18201c6c9b74378976982a7e0153bd",
+  "subject": "Brackenmere Cloud: Forward Deployed Engineer - Platform",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Good morning William,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 7146a6c7a87f1ef. Details: https://rosterquay.example/reference/c7146a6c7a87f1ef\nRecruiter"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cabd02d7ade6e702",
+  "fingerprint": "560ebba82d4a94bc0750ae37a267df78e7e2e0a1ac7620ef629b6476d15845cf",
+  "subject": "Ashenvale Systems: ML Engineer",
+  "sender_name": "Ashenvale Systems recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference abd02d7ade6e702. Details: https://candidateweald.example/reference/cabd02d7ade6e702\nPeople team"
+}

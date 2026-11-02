@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c30907fdec5d974b",
+  "fingerprint": "853dc5b372abfb51a75b62314feac29f6f3dbe499bb2f0fb8f1d87efcfac3f59",
+  "subject": "Ashenwold Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 30907fdec5d974b. Details: https://stagebriar.example/reference/c30907fdec5d974b\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

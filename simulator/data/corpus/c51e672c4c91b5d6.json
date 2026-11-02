@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c51e672c4c91b5d6",
+  "fingerprint": "1612fa2a19623392abcacc6be60a0377d700e9ed2cb6fe5877fd90e474e631dd",
+  "subject": "Briarfen Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarfen Systems recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 51e672c4c91b5d6. Details: https://talentfen.example/reference/c51e672c4c91b5d6\nRecruiting team"
+}

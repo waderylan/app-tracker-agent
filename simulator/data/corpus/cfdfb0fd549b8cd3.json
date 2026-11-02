@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfdfb0fd549b8cd3",
+  "fingerprint": "c3af41c142d03d384739678e59b3e424a7c724ed63031b91400b37612db7abe7",
+  "subject": "Cairnvale Systems: Forward Deployed Engineer",
+  "sender_name": "Cairnvale Systems recruiting",
+  "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference fdfb0fd549b8cd3. Details: https://hirewold.example/reference/cfdfb0fd549b8cd3\nRecruiting team"
+}

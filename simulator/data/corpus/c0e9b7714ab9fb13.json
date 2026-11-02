@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0e9b7714ab9fb13",
+  "fingerprint": "25188f37306236835e64f8d747930e94167a2ee722ed2331c2842d1e79ab21c3",
+  "subject": "Briarvale Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarvale Systems recruiting",
+  "body": "Hello William,\n\nOur engineers have finished their initial review and are still collecting feedback on {{role}} at {{company}}. There is no decision to share today. We will contact you when we have a concrete next step; no meeting has been scheduled.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 0e9b7714ab9fb13. Details: https://talentfen.example/reference/c0e9b7714ab9fb13\nRecruiting team"
+}

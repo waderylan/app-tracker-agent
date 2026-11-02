@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c8fb0030206fe42b",
+  "fingerprint": "f1e9c8dcc7c574a75c03ada32827cb14f1bb2e6a1064663c3e1d7d7b05d4ec45",
+  "subject": "Elderfen Systems: Applied AI Engineer - Platform",
+  "sender_name": "Elderfen Systems recruiting",
+  "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 8fb0030206fe42b. Details: https://talentfen.example/reference/c8fb0030206fe42b\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

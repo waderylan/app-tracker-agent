@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c098a759b42c9822",
+  "fingerprint": "55be233c939c2d835804a399b1c84171b5a81b32115cfab628c0f695ed625763",
+  "subject": "Brackenmere Cloud: Applied AI Engineer - Platform",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 098a759b42c9822. Details: https://rosterquay.example/reference/c098a759b42c9822\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

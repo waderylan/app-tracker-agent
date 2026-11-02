@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c238ec9ea49abd51",
+  "fingerprint": "bc97d25edfdf6bb760970d8785641062dc7ae0057295b37eb356f5b4659ad891",
+  "subject": "Ashenfen Systems: Software Engineer",
+  "sender_name": "Ashenfen Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 238ec9ea49abd51. Details: https://candidateweald.example/reference/c238ec9ea49abd51\nHiring operations"
+}

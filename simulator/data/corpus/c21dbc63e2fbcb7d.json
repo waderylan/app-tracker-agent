@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c21dbc63e2fbcb7d",
+  "fingerprint": "d960668af75e734c83aa0d9fc30c9228550f629a2d444fa4c382b40dfecd6529",
+  "subject": "Thistlemere Data: Forward Deployed Engineer",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Good morning William,\n\nI have booked {{round}} with the {{company}} team for your {{role}} candidacy. It begins {{event_start}} and ends {{event_end}}. No presentation is required. Please review the project examples on your resume before the meeting.\n\nReference 21dbc63e2fbcb7d. Details: https://rosterquay.example/reference/c21dbc63e2fbcb7d\nRecruiter"
+}

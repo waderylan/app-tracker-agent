@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6a949eade9a426f",
+  "fingerprint": "4452df0f9725566aa0d8eec9c08bcc31717a791a5fb2501e3863d6a03b7f905d",
+  "subject": "Eldermere Systems: Software Engineer - Platform",
+  "sender_name": "Eldermere Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 6a949eade9a426f. Details: https://stagebriar.example/reference/c6a949eade9a426f\nCandidate support"
+}

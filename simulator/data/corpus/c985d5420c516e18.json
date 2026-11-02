@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c985d5420c516e18",
+  "fingerprint": "33a25272fed7334cc087e69d99df6bee69ea07db32ed65cc53b2ccd2536939be",
+  "subject": "Cinderquay Analytics: Forward Deployed Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello,\n\nYour next step with {{company}} is a {{round}} for the {{role}} position. Meeting time: {{event_start}} to {{event_end}}. Bring an example of a system you built and be ready to explain its failure modes. Let us know whether you can attend.\n\nReference 985d5420c516e18. Details: https://talentfen.example/reference/c985d5420c516e18\nCandidate support",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

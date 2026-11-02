@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cae5a30adc4a6ef9",
+  "fingerprint": "805bfe81878019cfa8557eefe8c57762fff9636d3d69060d14776aaa91990e6f",
+  "subject": "Cinderquay Analytics: Applied AI Engineer - Platform",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference ae5a30adc4a6ef9. Details: https://talentfen.example/reference/cae5a30adc4a6ef9\nRecruiting team"
+}

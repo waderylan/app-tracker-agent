@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4395cace4e121d6",
+  "fingerprint": "c5ff956701dfbb79bfd665519eb386112e384ea386a492ccf89ac43843438369",
+  "subject": "Alderwake Systems: Applied AI Engineer",
+  "sender_name": "Alderwake Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference 4395cace4e121d6. Details: https://ledgerfern.example/reference/c4395cace4e121d6\nHiring operations"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c57e9c457146213f",
+  "fingerprint": "bae8b222e233a602dbe62329ba0b1a62a87e0444e73bade40f5193d460b3fcea",
+  "subject": "Dapplewick Systems: Applied AI Engineer",
+  "sender_name": "Dapplewick Systems recruiting",
+  "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference 57e9c457146213f. Details: https://ledgerfern.example/reference/c57e9c457146213f\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

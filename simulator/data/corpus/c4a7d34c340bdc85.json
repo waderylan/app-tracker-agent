@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4a7d34c340bdc85",
+  "fingerprint": "2e5c47142a7b62105a32e50aa622c84e71fd97150c421fc24bcf7c900c413572",
+  "subject": "Dapplecombe Systems: Software Engineer",
+  "sender_name": "Dapplecombe Systems recruiting",
+  "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference 4a7d34c340bdc85. Details: https://stagebriar.example/reference/c4a7d34c340bdc85\nRecruiting team"
+}

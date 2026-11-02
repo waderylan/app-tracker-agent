@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb9f957aacad91d2",
+  "fingerprint": "8004817b1e4bfbf43ec10b40515b768c49cfb1688cf5ba0cda5c90b028c70b64",
+  "subject": "Emberquay Labs: Forward Deployed Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference b9f957aacad91d2. Details: https://hirewold.example/reference/cb9f957aacad91d2\nPeople team"
+}

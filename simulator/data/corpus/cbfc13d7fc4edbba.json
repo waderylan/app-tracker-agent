@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbfc13d7fc4edbba",
+  "fingerprint": "f032d519c5251773a6c379df203ece665332ed33533a152c3e91591188985a40",
+  "subject": "Cairnvale Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnvale Systems recruiting",
+  "body": "Good morning William,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference bfc13d7fc4edbba. Details: https://hirewold.example/reference/cbfc13d7fc4edbba\nRecruiter"
+}

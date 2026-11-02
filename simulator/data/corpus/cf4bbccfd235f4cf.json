@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf4bbccfd235f4cf",
+  "fingerprint": "0d438c3cd788077d9c0878562f2b686116a758cc271a31299d5fc70741c4f4af",
+  "subject": "Emberquay Labs: Forward Deployed Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi William,\n\nThanks for checking in about {{role}} at {{company}}. The coordinator is waiting for the panel to return its notes. We cannot provide a decision yet. We will write again if there is a next step that needs your attention.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference f4bbccfd235f4cf. Details: https://hirewold.example/reference/cf4bbccfd235f4cf\nTalent coordinator"
+}

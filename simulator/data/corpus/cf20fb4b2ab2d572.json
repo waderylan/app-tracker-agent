@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf20fb4b2ab2d572",
+  "fingerprint": "dc5e17d33c65418a662d53f8f16291d517fcaedc31f38727a2d0dba7096b205f",
+  "subject": "Ashenwold Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "Hi,\n\nThis is an automatic response about {{role}} at {{company}}. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference f20fb4b2ab2d572. Details: https://stagebriar.example/reference/cf20fb4b2ab2d572\nPeople team"
+}

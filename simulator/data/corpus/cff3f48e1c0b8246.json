@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cff3f48e1c0b8246",
+  "fingerprint": "a430eeb383d189c6304592bf5179fa9aa73f2d90221632eef5bdba3f67cf1059",
+  "subject": "Elderquay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Elderquay Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference ff3f48e1c0b8246. Details: https://hirewold.example/reference/cff3f48e1c0b8246\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

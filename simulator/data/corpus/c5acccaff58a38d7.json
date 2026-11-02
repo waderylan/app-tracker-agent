@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5acccaff58a38d7",
+  "fingerprint": "0e7b06be0837d8e1a443c6a150ffbea915b2bf084e9093d08b9ac2fcb59ddcee",
+  "subject": "Cairnweald Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnweald Systems recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 5acccaff58a38d7. Details: https://candidateweald.example/reference/c5acccaff58a38d7\nRecruiting team"
+}

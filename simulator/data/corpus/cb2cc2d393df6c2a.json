@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb2cc2d393df6c2a",
+  "fingerprint": "055b5e1d94c5b9453b658c5557f9299f6540030abc0d475899ea432505f85164",
+  "subject": "Cairnwold Systems: Forward Deployed Engineer",
+  "sender_name": "Cairnwold Systems recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference b2cc2d393df6c2a. Details: https://ledgerfern.example/reference/cb2cc2d393df6c2a\nCandidate support"
+}

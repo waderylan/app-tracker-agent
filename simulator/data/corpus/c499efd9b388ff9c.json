@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c499efd9b388ff9c",
+  "fingerprint": "6b96d6a719127b5435ec439642d9b4fe2630817e3fa2e9552de76f8b89f986c8",
+  "subject": "Cairnreach Systems: Software Engineer - Product",
+  "sender_name": "Cairnreach Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 499efd9b388ff9c. Details: https://stagebriar.example/reference/c499efd9b388ff9c\nRecruiter"
+}

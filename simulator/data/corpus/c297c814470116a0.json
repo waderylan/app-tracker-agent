@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c297c814470116a0",
+  "fingerprint": "6989e309be240abd32e49c579850a93267ccdd669a193b3b1f4964cbf46f919e",
+  "subject": "Ashenweald Systems: Forward Deployed Engineer",
+  "sender_name": "Ashenweald Systems recruiting",
+  "body": "William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference 297c814470116a0. Details: https://talentfen.example/reference/c297c814470116a0\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

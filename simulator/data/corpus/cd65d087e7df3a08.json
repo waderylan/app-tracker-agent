@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd65d087e7df3a08",
+  "fingerprint": "f0b56150cbedce281ecb4fabaddc33862aba70b051ec09ec2872cac7d2251fa0",
+  "subject": "Cinderquay Analytics: Applied AI Engineer - Platform",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello,\n\nThe {{company}} hiring team is still reviewing applications for {{role}}. The opening remains active, but we have not selected the next interview group. This message provides an update only and does not change any scheduled meetings.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference d65d087e7df3a08. Details: https://talentfen.example/reference/cd65d087e7df3a08\nCandidate support"
+}

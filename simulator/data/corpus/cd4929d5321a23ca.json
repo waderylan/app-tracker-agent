@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd4929d5321a23ca",
+  "fingerprint": "ccc9815e6fb2bd8e8e8869db1ba046ce20d336373815ab4b22eead17e162c96f",
+  "subject": "Cairnhollow Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnhollow Systems recruiting",
+  "body": "Hi,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference d4929d5321a23ca. Details: https://talentfen.example/reference/cd4929d5321a23ca\nPeople team"
+}

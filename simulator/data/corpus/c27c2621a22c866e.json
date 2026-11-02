@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c27c2621a22c866e",
+  "fingerprint": "a7457e7ea95961ea7b3a1585efb7565c1507c019022cd9856a862ba609821a8f",
+  "subject": "Briarfen Systems: Software Engineer",
+  "sender_name": "Briarfen Systems recruiting",
+  "body": "Good morning William,\n\nI am writing with an offer to join {{company}} as {{role}}. The proposed base salary is $147,500 per year. Please accept or decline by {{deadline}} so we can plan the next steps. This message confirms the offer; there are no additional interview rounds.\n\nReference 27c2621a22c866e. Details: https://talentfen.example/reference/c27c2621a22c866e\nRecruiter"
+}

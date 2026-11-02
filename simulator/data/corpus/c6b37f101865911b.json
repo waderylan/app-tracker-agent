@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6b37f101865911b",
+  "fingerprint": "da300264f7ada52a619e57bf8d915476b1eebcbd972f5ea283e77f0aa8311e35",
+  "subject": "Cairnhollow Systems: Applied AI Engineer",
+  "sender_name": "Cairnhollow Systems recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 6b37f101865911b. Details: https://talentfen.example/reference/c6b37f101865911b\nCandidate support"
+}

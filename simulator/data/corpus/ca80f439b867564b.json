@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca80f439b867564b",
+  "fingerprint": "f02b4459256a2fb323b2b2f18099a7eaa3f36267fabaf902edfcc3e3d49770bd",
+  "subject": "Elderweald Systems: ML Engineer - Product",
+  "sender_name": "Elderweald Systems recruiting",
+  "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference a80f439b867564b. Details: https://hirewold.example/reference/ca80f439b867564b\nPeople team"
+}

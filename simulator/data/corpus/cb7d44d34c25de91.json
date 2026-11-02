@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb7d44d34c25de91",
+  "fingerprint": "a752a160b6d8eb7bb49ad32a7c4e2092faba8f8be8297b44562e8968067a1646",
+  "subject": "Thistlemere Data: ML Engineer - Product",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Good morning William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference b7d44d34c25de91. Details: https://rosterquay.example/reference/cb7d44d34c25de91\nRecruiter"
+}

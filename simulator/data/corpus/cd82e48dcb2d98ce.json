@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd82e48dcb2d98ce",
+  "fingerprint": "1e00e814415356504235d6b2776ff9fea640249e635533d778db3f01e97588aa",
+  "subject": "Elderfen Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderfen Systems recruiting",
+  "body": "William,\n\nWe have an update on {{role}} at {{company}}. Your application was not selected to continue in the current process. This decision closes this particular application. Thank you for the effort you invested in applying.\n\nReference d82e48dcb2d98ce. Details: https://talentfen.example/reference/cd82e48dcb2d98ce\nHiring operations"
+}

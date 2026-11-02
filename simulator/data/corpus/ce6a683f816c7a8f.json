@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce6a683f816c7a8f",
+  "fingerprint": "294b43534cb40e0b5d53834eb7d76ca4f52a39ec2c82628bd9c42a4c641726c0",
+  "subject": "Briarmere Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarmere Systems recruiting",
+  "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference e6a683f816c7a8f. Details: https://stagebriar.example/reference/ce6a683f816c7a8f\nHiring operations"
+}

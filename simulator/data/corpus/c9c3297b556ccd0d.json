@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9c3297b556ccd0d",
+  "fingerprint": "8f6efdb8c4e76fc07e672b81e83a8073f0ef4c5bb41f5d659b63918531a51f41",
+  "subject": "Ashenquay Systems: Applied AI Engineer",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 9c3297b556ccd0d. Details: https://talentfen.example/reference/c9c3297b556ccd0d\nCandidate support"
+}

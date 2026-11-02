@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c8f7eaa84989d889",
+  "fingerprint": "bba6a7095085b0e0b414e659754db9d5ce2cc6f819b0398e5fccf2605497d382",
+  "subject": "Emberquay Labs: ML Engineer",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hello,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 8f7eaa84989d889. Details: https://hirewold.example/reference/c8f7eaa84989d889\nCandidate support",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

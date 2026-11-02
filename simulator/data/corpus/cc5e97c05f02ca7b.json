@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc5e97c05f02ca7b",
+  "fingerprint": "94e5deafbec90b8b6edcf07cb02ee038f9a4b94b255198527f1de95f5e8f27fb",
+  "subject": "Vellumreach Systems: ML Engineer",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference c5e97c05f02ca7b. Details: https://candidateweald.example/reference/cc5e97c05f02ca7b\nTalent coordinator"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c85b508109e21119",
+  "fingerprint": "3bea83061da10f2962af6eb7ec72288f3e953fcce9283dd30ddd59d6b7118511",
+  "subject": "Briarweald Systems: Forward Deployed Engineer",
+  "sender_name": "Briarweald Systems recruiting",
+  "body": "Hi William,\n\n{{company}} would like you to join us as {{role}}. This is a formal offer with an annual base of USD 151,000 and a $9,000 sign-on payment. The response deadline is {{deadline}}. Please review the terms and reply with any questions before deciding.\n\nReference 85b508109e21119. Details: https://hirewold.example/reference/c85b508109e21119\nTalent coordinator"
+}

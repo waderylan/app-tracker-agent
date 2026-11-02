@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c62bf0eb07f136b4",
+  "fingerprint": "49e5f08ee667a98eddd45cf212b549251998facd02a67ecdd7a4e77c9b967eb6",
+  "subject": "Cairnmere Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnmere Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} hiring team is still reviewing applications for {{role}}. The opening remains active, but we have not selected the next interview group. This message provides an update only and does not change any scheduled meetings.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 62bf0eb07f136b4. Details: https://rosterquay.example/reference/c62bf0eb07f136b4\nRecruiting team"
+}

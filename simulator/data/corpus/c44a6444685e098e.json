@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c44a6444685e098e",
+  "fingerprint": "fca41020ada01bdc6b3a192e63c0fc9c3cb38538d2528318024e6c20467de322",
+  "subject": "Eldermere Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Eldermere Systems recruiting",
+  "body": "Good morning William,\n\nThanks for checking in about {{role}} at {{company}}. The coordinator is waiting for the panel to return its notes. We cannot provide a decision yet. We will write again if there is a next step that needs your attention.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 44a6444685e098e. Details: https://stagebriar.example/reference/c44a6444685e098e\nRecruiter"
+}

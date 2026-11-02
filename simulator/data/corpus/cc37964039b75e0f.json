@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc37964039b75e0f",
+  "fingerprint": "5a07760a45154e1d54dbc66a5cd4f165e9d948f637ffd563b14f2071fe8b0c6a",
+  "subject": "Briarwick Systems: Software Engineer - Platform",
+  "sender_name": "Briarwick Systems recruiting",
+  "body": "Hi William,\n\nThe {{company}} team has completed its review for {{role}}. We selected another candidate and will not schedule further interviews for your application. Thank you for speaking with us and sharing your project work.\n\nReference c37964039b75e0f. Details: https://stagebriar.example/reference/cc37964039b75e0f\nTalent coordinator"
+}

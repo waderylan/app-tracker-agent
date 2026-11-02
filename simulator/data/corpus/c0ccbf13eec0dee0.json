@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c0ccbf13eec0dee0",
+  "fingerprint": "736acfd7d2c98024a44e6af3804e634c958f2aa85a6ad04436c42653ba8e5b09",
+  "subject": "Dapplequay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplequay Systems recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 0ccbf13eec0dee0. Details: https://talentfen.example/reference/c0ccbf13eec0dee0\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

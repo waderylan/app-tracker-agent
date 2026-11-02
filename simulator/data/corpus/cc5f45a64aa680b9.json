@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc5f45a64aa680b9",
+  "fingerprint": "b0d753836ad0c2b5d00c65ce3a584b6726ad573ee33d7ec6017f3f29e2c98373",
+  "subject": "Briarfen Systems: Applied AI Engineer - Product",
+  "sender_name": "Briarfen Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference c5f45a64aa680b9. Details: https://talentfen.example/reference/cc5f45a64aa680b9\nRecruiting team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd9d13d1c945dfe7",
+  "fingerprint": "90af298d172bbf6ad07f79b440cd0aedf2368e367fdc6ba3abd969c5ca06c1c9",
+  "subject": "Emberquay Labs: Forward Deployed Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference d9d13d1c945dfe7. Details: https://hirewold.example/reference/cd9d13d1c945dfe7\nPeople team"
+}

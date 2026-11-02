@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2e8f5f71a467989",
+  "fingerprint": "ff64a7a5d89866a7953895851afc884728cbada2a42c003e6ba496414b8ed018",
+  "subject": "Briarvale Systems: ML Engineer",
+  "sender_name": "Briarvale Systems recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference 2e8f5f71a467989. Details: https://talentfen.example/reference/c2e8f5f71a467989\nPeople team"
+}

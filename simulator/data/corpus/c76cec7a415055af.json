@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c76cec7a415055af",
+  "fingerprint": "9b81c8cc535aedab73e735e6cacadcaf2ed73f6df1c83bdf54192928a1377d8c",
+  "subject": "Dapplewold Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplewold Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 76cec7a415055af. Details: https://stagebriar.example/reference/c76cec7a415055af\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

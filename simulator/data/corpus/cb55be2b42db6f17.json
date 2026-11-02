@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb55be2b42db6f17",
+  "fingerprint": "fd788a1db5eba57920ce630f393d8a3aef05f5d382bc8517a6906ed29cbe570c",
+  "subject": "Dapplewick Systems: Applied AI Engineer",
+  "sender_name": "Dapplewick Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference b55be2b42db6f17. Details: https://ledgerfern.example/reference/cb55be2b42db6f17\nHiring operations"
+}
