@@ -512,3 +512,12 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Verification boundary: loopback HTTP fixtures and synthetic SQLite only. Deliberate canary-hit controls prove refusal; eligible payload/transcript checks have zero hits. Live probes and scored qualification are separate.
 - Assumptions: the shared routing outcome `timeout` represents unavailable providers, with exact HTTP status in signals; failed HTTP calls have model null because no response model exists. Transport elapsed time uses a monotonic timer; timestamps use the project clock.
 - Deviations / blockers / proposed backlog: none. Agent-turn failover remains Phase 6.
+
+### P2-5 Model tasks and structural escalation
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts model-tasks` -> PASS; `evidence/checks/model-tasks.txt`.
+- Summary: sender/tracked-thread rules, local unknown triage and non-job summaries, redacted NIM classification/temporal fields, local provisional fallback, queued private work, field extraction and all five structural escalation signals. Schemas and date/order checks reject invalid outputs before successful routing records.
+- Assumptions: token length is estimated conservatively from character length / 4; distinct explicit role titles and nested quote markers implement the structural signals. Obvious structural signals route directly to NIM. A schema failure gets one retry; no confidence claim is used for Gemma. Deadline reminders derive their kind from the current record stage.
+- Verification boundary: scripted model fixtures, not measured accuracy. Provisional notification qualification and re-check jobs remain owned by P4/P5; Phase 2 does not claim the benchmark bars.
+- Deviations / blockers / proposed backlog: none.

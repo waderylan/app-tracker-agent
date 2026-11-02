@@ -2,7 +2,7 @@ import { performance } from 'node:perf_hooks';
 import { Check } from 'typebox/value';
 import { isRedacted, type Redacted } from '../pipeline/src/core/redaction.ts';
 
-export type ModelRequest = { task: string; instruction: string; input: string | Redacted; privacy: 'unknown' | 'not_job' | 'job'; schema: any; emailId: string | null };
+export type ModelRequest = { task: string; instruction: string; input: string | Redacted; privacy: 'unknown' | 'not_job' | 'job'; schema: any; emailId: string | null; validateValue?: (value: any) => void };
 export type Attempt = { model: string | null; outcome: 'ok' | 'invalid_json' | '429' | 'timeout'; latency_ms: number; tokens_in: number | null; tokens_out: number | null; signals?: string[] };
 export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[] };
 export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply> }

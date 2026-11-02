@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { validate } from '../pipeline/src/core/contracts.ts';
 import { CanaryHit } from './canary.ts';
-import { cloudText, ModelError, type ModelClient, type ModelRequest, type ModelReply } from './clients.ts';
+import { cloudText, decoded, ModelError, type ModelClient, type ModelRequest, type ModelReply } from './clients.ts';
 
 export async function simulatedProviders(flagFile?: string): Promise<Set<string>> {
   if (!flagFile) return new Set();
@@ -31,14 +31,17 @@ export function createRouter(options: { clients: { gemma: ModelClient; nim: Mode
         const client = options.clients[route];
         if (!client) throw new ModelError('timeout');
         const reply = await client.complete(request);
+        try { decoded(reply.value,request.schema); request.validateValue?.(reply.value); }
+        catch { throw new ModelError('invalid_json',{attempts:[...(reply.attempts ?? []),{model:reply.model,outcome:'invalid_json',latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out}]}); }
         health[`${route}_ok`] = true;
         for (const attempt of reply.attempts ?? []) await log(request,route,decision.property,{...fields,...attempt});
         await log(request,route,decision.property,{...fields,model:reply.model,latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out,confidence:reply.confidence ?? null,escalated:decision.escalated || (reply.confidence !== undefined && threshold !== undefined && reply.confidence < threshold)});
         return reply;
       } catch (error) {
         if (error instanceof CanaryHit) throw error;
+        if (!(error instanceof ModelError)) throw error;
         health[`${route}_ok`] = false;
-        const failure = error instanceof ModelError ? error : new ModelError('timeout');
+        const failure = error;
         const attempts = failure.attempts.length ? failure.attempts : [{model:null,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in:null,tokens_out:null,signals:failure.status ? [`http_${failure.status}`] : []}];
         for (const attempt of attempts) await log(request,route,decision.property,{...fields,...attempt,signals:[...(decision.signals ?? []),...(attempt.signals ?? [])],simulated:failure.simulated});
         throw failure;
