@@ -1,0 +1,19 @@
+Phase 3: tools-jobs; synthetic local fixtures only
+TAP version 13
+# Subtest: registered job handlers use actual poll projection and filter/history statistics
+ok 1 - registered job handlers use actual poll projection and filter/history statistics
+  ---
+  duration_ms: 115.4153
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 996.368
+
+PASS

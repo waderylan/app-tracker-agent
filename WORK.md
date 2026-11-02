@@ -912,3 +912,10 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Evidence: evidence/checks/routing-eval-50.json holds sample, actual results, metadata-only attempts, source hashes and recomputed-metric validation; evidence/routing/routing-eval-50.jsonl holds validated decision rows. Raw run state and one-off scripts stay in ignored scratch/eval50/.
 - Integrity checks pass: 50 unique sample IDs, 25/25 split, all routing rows validate against the shared contract, metrics recompute consistently, and production source diff is empty. This integrity PASS does not change the evaluation outcome FAIL.
 - Proposed Backlog items: none.
+
+### P3-1 review
+
+- Status: done locally. Registered jobs_list/jobs_get/jobs_stats read the Phase 2 reducer and expose structured records only.
+- Acceptance: node plugin/phase3.ts tools-jobs -> PASS; evidence/checks/tools-jobs.txt inspected.
+- Assumptions: response rate counts records reaching Interviewing, Offer or Rejected; stage durations use the project clock. Date ranges select records with status activity in the range.
+- Boundaries: synthetic poll and registered handlers; pinned-runtime checks follow in P3-9. No deployment.

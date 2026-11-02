@@ -1,0 +1,36 @@
+import { jsonl } from '../pipeline/src/core/jsonl.ts';
+import { clock } from '../pipeline/src/core/clock.ts';
+import { readState,range } from './state.ts';
+import { statuses,stages,origins } from '../pipeline/src/core/enums.ts';
+import { redact } from '../pipeline/src/core/redaction.ts';
+
+export function createService(options:any) {
+  const {config}=options,time=options.clock ?? clock(config.paths.clockFile ?? undefined),store=options.store ?? jsonl(config.paths.bucketDir);
+  function safe(value:any):any {
+    if(typeof value==='string')return redact('0000000000000000',value).text;
+    if(Array.isArray(value))return value.map(safe);
+    if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,safe(v)]));
+    return value;
+  }
+  return {
+    async tool(name:string,input:any) {
+      const now=time.now(),s=await readState(store,now),records=[...s.records.values()];
+      if(name==='jobs_list') {
+        for(const [key,values] of [['status',statuses],['stage',stages],['origin',origins]] as const)if(input[key]&&!values.includes(input[key] as never))throw new Error('Invalid job filter');
+        if(input.since&&!Number.isFinite(Date.parse(input.since)))throw new Error('Invalid since');
+        return safe(records.filter(r=>(!input.status||r.status===input.status)&&(!input.stage||r.stage===input.stage)&&(!input.origin||r.origin===input.origin)&&(!input.company||r.company.toLowerCase().includes(input.company.toLowerCase()))&&(!input.since||r.last_inbound_at&&Date.parse(r.last_inbound_at)>=Date.parse(input.since))));
+      }
+      if(name==='jobs_get') {const r=s.records.get(input.record_id);if(!r)throw new Error('Unknown job record');return safe(r);}
+      if(name==='jobs_stats') {
+        const bounds=input.since||input.until?range(input,now):null;
+        const chosen=records.filter(r=>!bounds||r.status_history.some(h=>Date.parse(h.ts)>=Date.parse(bounds.since)&&Date.parse(h.ts)<=Date.parse(bounds.until)));
+        const responded=chosen.filter(r=>r.status_history.some(h=>['Interviewing','Offer','Rejected'].includes(h.to)));
+        const timeInStage=Object.fromEntries(chosen.map(r=>[r.id,r.stage_history.map((h,i,a)=>({stage:h.stage,hours:Math.max(0,(Date.parse(a[i+1]?.ts ?? now.toISOString())-Date.parse(h.ts))/3600000)}))]));
+        return {applications:chosen.length,active:chosen.filter(r=>['Applied','Interviewing','Offer'].includes(r.status!)).length,ghosted:chosen.filter(r=>r.status==='Ghosted').length,response_rate:chosen.length?responded.length/chosen.length:0,counts:Object.fromEntries(statuses.map(status=>[status,chosen.filter(r=>r.status===status).length])),funnel:Object.fromEntries(stages.map(stage=>[stage,chosen.filter(r=>r.stage_history.some(h=>h.stage===stage)).length])),time_in_stage:timeInStage};
+      }
+      throw new Error('Tool unavailable');
+    },
+    async command(_name:string,_context:any) {throw new Error('Command unavailable');}
+  };
+}
+

@@ -1,4 +1,6 @@
 import { Type } from 'typebox';
+import { Check } from 'typebox/value';
+import { productionService } from './runtime.ts';
 
 const text = Type.String({ minLength: 1 });
 const opt = (schema: any) => Type.Optional(schema);
@@ -18,15 +20,24 @@ const definitions = {
   research_search: ['Search technologies and interview types only. Never include email content, names or addresses.', fields({ query: Type.String({ minLength: 1, maxLength: 200 }) })],
 } as const;
 
-export function registerSkeleton(api: { registerTool: (tool: any) => void; registerCommand: (command: any) => void }) {
+export function registerTools(api: { registerTool: (tool: any) => void; registerCommand: (command: any) => void }, factory=productionService) {
+  let service: ReturnType<typeof productionService>;
+  const get=()=>service ??=factory();
   for (const [name, [description, parameters]] of Object.entries(definitions)) {
-    api.registerTool({ name, description, parameters, async execute() {
-      return { isError: true, content: [{ type: 'text', text: `${name} is unavailable in the Phase 1 skeleton. No action performed.` }], details: { implemented: false } };
+    api.registerTool({ name, description, parameters, async execute(_id:string,input:any) {
+      try {
+        if(!Check(parameters,input))throw new Error('Invalid tool input');
+        const result=await get().tool(name,input);
+        return { content: [{type:'text',text:JSON.stringify(result)}] };
+      } catch { return {isError:true,content:[{type:'text',text:'Request refused or unavailable. No success is confirmed.'}]}; }
     } });
   }
   for (const name of ['approve', 'reject', 'pending', 'jobstatus', 'forget']) {
-    api.registerCommand({ name, description: `${name}: unavailable until agent-surface implementation`, acceptsArgs: true, requireAuth: true,
-      async handler() { return { text: `${name} is unavailable in the Phase 1 skeleton. No action performed.` }; },
+    api.registerCommand({ name, description: `Human command: ${name}`, acceptsArgs: true, requireAuth: true,
+      async handler(context:any) {
+        try{return {text:await get().command(name,context)};}
+        catch{return {text:'Command refused or unavailable. No success is confirmed.'};}
+      },
     });
   }
 }
