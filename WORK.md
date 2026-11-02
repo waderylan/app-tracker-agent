@@ -192,7 +192,7 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 
 - Goal: Complete fixture poll, replay/dedup, interrupted writes and claims, stale/live lock, pending batches, summaries, action folding and bounded Learned-section folding.
 - Spec IDs: 4.3, 4.5, 4.6, 6.8, 6.9, 9.3, 12.5.
-- Allowed paths: pipeline/src/poll.ts, pipeline/src/core/lock.ts, pipeline/src/core/kb.ts, pipeline/phase2.ts, pipeline/README.md, tests/poll-fixture/, tests/fixtures/phase2/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
+- Allowed paths: pipeline/src/poll.ts, pipeline/src/core/lock.ts, pipeline/src/core/kb.ts, pipeline/src/core/reducer.ts, pipeline/phase2.ts, pipeline/README.md, tests/poll-fixture/, tests/reducer/, tests/fixtures/phase2/; matching Phase 2 briefs/packets in WORK.md and status row in SCOPE.md; named evidence only. Common runner/gate: pipeline/phase2.ts; temporary output: scratch/phase2/.
 - Acceptance checks: `node tests/check.ts poll-fixture`; output: evidence/checks/poll-fixture.txt. Model clients use loopback HTTP fixtures; live probes are separately labeled. Final gate: `node pipeline/phase2.ts gate`.
 - Depends on: P2-1 through P2-6.
 - Out of scope: deployment, cron registration, real sends/calendar writes, Phase 5 files and scored benchmark qualification, PROCESS_LOG.md.
@@ -529,4 +529,14 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Summary: paginated message-level search and fetch, RFC header normalization, MIME plain-text preference, calendar pagination and timezone-aware all-day events. Fixture sources implement isolated in-memory reads/creation. The gog executor enforces read-only commands and sanitizes failures.
 - Live boundary: configured test account only; message listing and a full-message sample verified, calendar listing succeeded with zero events, no mutations. Live event normalization is not claimed; fixtures cover that shape. Calendar writes remain denied in the Phase 2 adapter; Phase 3 owns approved creation.
 - Assumptions: inbox history remains available for in-memory header rehydration; no new tracked metadata stream is introduced. Expired/auth errors expose only a category. Page loops or incomplete pagination fail rather than truncate.
+- Deviations / blockers / proposed backlog: none.
+
+### P2-7 Poll orchestration and recovery
+
+- Branch: `phase/2`. Status: done.
+- Acceptance: `node tests/check.ts poll-fixture` -> PASS; `evidence/checks/poll-fixture.txt`. Reducer regression: `node tests/check.ts reducer` -> PASS.
+- Summary: local exclusive lock, overlap skip receipts, 15-minute abandoned claims, bounded pending retries, processing-intent recovery, metadata-only ledger/routing, summaries, persisted ghosting, action folding and bounded KB projection into only USER.md Learned. `/jobstatus` corrections apply once. Source/auth failures are recorded without raw diagnostics.
+- Recovery evidence: interruptions after the processing intent, status, stage, deadline and done writes recover without another classification call; young claims wait, stale claims finish, and corrupt JSONL fails closed while releasing the lock. Telegram failures retry the saved intent next run. Fixture replay creates no additional processed emails or model calls.
+- Assumptions: `email_processed` is the durable intent, followed by idempotent effects and done; no shared schema addition. Default retry batch is 25 (call configuration can override). Source metadata rehydration supplies original inbound times and thread IDs; readers without source metadata use journal times. A live PID keeps its lock beyond 15 minutes to prevent two active writers. Skip receipts are consumed by the next lock holder.
+- Boundaries: fixtures exercise the complete path; no live inbox processing, Telegram sends, calendar writes or deployment. Health/proactive evaluators and provisional re-check remain Phase 4.
 - Deviations / blockers / proposed backlog: none.

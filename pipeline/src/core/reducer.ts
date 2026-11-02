@@ -7,11 +7,12 @@ export type JobRecord = {
   last_inbound_at: string | null; provisional: boolean; needs_review: boolean; prep: any; pending: string[];
 };
 
-export function reduceRecords(journal: any[], actions: any[] = []): Map<string, JobRecord> {
+export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map<string,{threadId:string;receivedAt:string}> = new Map()): Map<string, JobRecord> {
   const records = new Map<string, JobRecord>();
   const folded = new Set(journal.filter(e => e.type === 'action_folded').map(e => `${e.action_id}:${e.action_type}`));
   const seen = new Set<string>();
-  const entries = [...journal, ...actions.filter(e => !folded.has(`${e.action_id}:${e.type}`))].sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
+  const entries = [...journal, ...actions.filter(e => e.type!=='status_corrected' || !folded.has(`${e.action_id}:${e.type}`))].sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
+  const provisional = new Map<string,Set<string>>();
   for (const e of entries) {
     if (e.type === 'record_created' && !records.has(e.record_id)) records.set(e.record_id, {
       id: e.record_id, origin: e.origin, company: e.company, role: e.role, applied_date: e.applied_date,
@@ -29,13 +30,20 @@ export function reduceRecords(journal: any[], actions: any[] = []): Map<string, 
     else if (e.type === 'event_recorded' && !r.events.some(event => event.calendar_event_id === e.calendar_event_id && event.event_start === e.event_start)) r.events.push(e);
     else if (e.type === 'email_processed' && e.triage === 'job' && !e.duplicate_of) {
       if (!r.message_ids.includes(e.email_id)) r.message_ids.push(e.email_id);
-      r.last_inbound_at = e.ts; r.provisional = r.provisional || e.provisional;
-    } else if (e.type === 'provisional_recheck') r.provisional = false;
+      const source=metadata.get(e.email_id);
+      if(source?.threadId && !r.thread_ids.includes(source.threadId))r.thread_ids.push(source.threadId);
+      const inbound=source?.receivedAt ?? e.ts;
+      if(!r.last_inbound_at || Date.parse(inbound)>Date.parse(r.last_inbound_at))r.last_inbound_at=inbound;
+      if(e.provisional){const ids=provisional.get(r.id) ?? new Set();ids.add(e.email_id);provisional.set(r.id,ids);}
+    } else if (e.type === 'provisional_recheck') provisional.get(r.id)?.delete(e.email_id);
     else if (e.type === 'prep_cached') r.prep = e;
-    else if (['draft_created', 'calendar_proposed'].includes(e.type)) r.pending.push(e.action_id);
   }
-  const closed = new Set(actions.filter(e => /_(?:rejected|expired|superseded|created)$/.test(e.type) && !['draft_created', 'calendar_proposed'].includes(e.type)).map(e => e.action_id));
-  for (const r of records.values()) r.pending = r.pending.filter(id => !closed.has(id));
+  const closed = new Set(actions.filter(e => e.type==='send_result'&&e.ok || /_(?:rejected|expired|superseded|created)$/.test(e.type) && !['draft_created', 'calendar_proposed'].includes(e.type)).map(e => e.action_id));
+  for(const action of actions) {
+    const id=action.record_id ?? journal.find(row=>row.type==='email_processed'&&row.email_id===action.source_email_id)?.record_id;
+    if(['draft_created','calendar_proposed'].includes(action.type) && records.has(id) && !closed.has(action.action_id))records.get(id)!.pending.push(action.action_id);
+  }
+  for(const record of records.values())record.provisional=(provisional.get(record.id)?.size ?? 0)>0;
   return records;
 }
 
