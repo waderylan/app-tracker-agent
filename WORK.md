@@ -17,7 +17,7 @@ The queue holds briefs for the current phase. Review packets record each milesto
 
 ## Queue
 
-Phase 5 work uses `phase/5`, based on main commit `dc771d7`. The owner requested completion from the story and feedback, accepting simulator/authoring/STORY.md as the scenario basis. Account writes and reset still need explicit authorization. No cloud deployment, push or merge is part of Phase 5. The 50-email owner review and scored/model or first-delivery attended checks remain separate acceptance steps. Acceptance commands below are implementation targets until their packets record execution.
+Phase 5 work uses `phase/5`, based on main commit `dc771d7`. The owner requested completion from the story and feedback, accepting simulator/authoring/STORY.md as the scenario basis. Owner review and the authorized real delivery probe are recorded in the packets. Other account writes and reset need explicit authorization. No cloud deployment, push or merge is part of Phase 5. Real scoring remains an attended step after the Phase 2 adapter exists. Acceptance commands below are implementation targets until their packets record execution.
 
 ### P5-1 Simulator planner
 
@@ -535,3 +535,24 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - reports/performance-comparison.md lists intended routes and marks provider measurements unmeasured. Jev cannot become primary from fixture results. Actual scoring must freeze dev-tuned prompts/signals/threshold before the test split.
 - Owner action: attend scoring once the real adapter is available. No unavailable model-size setup or provider costs are guessed.
 - Proposed Backlog items: none.
+
+### P5-8 Local simulator UI
+
+- Status: done.
+- Acceptance: node tests/check.ts sim-ui; evidence/checks/sim-ui.txt ends PASS. Actual HTTP requests exercise loopback binding, origin/token rejection, core stepping, confirmed reset and preview lookup boundaries.
+- Changed: localhost-only dashboard over the existing core; play/pause, speed, forward milestone seek, queue, timeline, delivery comparison, health, planned/actual outcomes and saved-email preview. No new packages or external assets.
+- Inspection: layout rendered and inspected in headless Chrome. Final HTTP readback shows the exact 48-hour window, 452 email artifacts, five planned offers and no invented assistant outcomes.
+- Operational preview: http://127.0.0.1:4315, local file mode; command and restart instructions are in simulator/README.md. It is not a cloud deployment or an assistant replay.
+- Assumptions: native HTML/CSS/JavaScript and Node HTTP server satisfy the unspecified optional UI framework. Controls remain thin delegates to the core; accelerated cloud replay is refused.
+- Dependencies: core fixture checks and benchmark-runner checks completed before building the UI. Blocked real scoring does not prevent reading scenario data.
+- Proposed Backlog items: none.
+
+## Phase 5 review
+
+- Done: P5-1, P5-2, P5-3, P5-4, P5-5 and P5-8. P5-6 and P5-7 implementations are prepared and locally tested; their actual assistant/model acceptance remains blocked by Phase 2-4 dependencies.
+- All eight local check suites pass. They prove generator, artifact, corpus, delivery, playback, scoring and UI behavior within their stated fixture coverage.
+- Owner gates completed: approved the 50-email review packet; authorized the first real delivery check, whose final receipt passes.
+- Required missing gate evidence: evidence/routing/benchmark-test.json and measured provider/routing tables. No actual model score is invented or inferred from a fixture.
+- Prepared commands: simulator/README.md documents adapter contracts, local playback, seed/live setup, model scoring and gate execution. Actual local assistant replay needs Phase 2 poll and Phase 4 briefing/recap jobs; scored inference needs Phase 2 model tasks.
+- Gate output: evidence/checks/phase5-gate.txt records local PASS and full-phase BLOCKED.
+- Process log: left for the owner. No push, merge or cloud deployment performed.
