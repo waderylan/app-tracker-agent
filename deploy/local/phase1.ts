@@ -70,7 +70,102 @@ async function plugin() {
     });
   } finally { await stub.close(); }
 }
+async function system() {
+  await mkdir(scratch, { recursive: true });
+  const prefix = `a3-system-${process.pid}`;
+  const bucket = `${prefix}-bucket`;
+  const stub = await startStub(18912);
+  const runtime = JSON.parse(readFileSync(join(root, 'deploy/runtime.example.json'), 'utf8'));
+  const runtimeFile = join(scratch, 'runtime.json');
+  await writeFile(runtimeFile, JSON.stringify(runtime));
+  const states: string[] = [], containers: string[] = [];
+  let firstReport: any;
+  const cli = async (name: string, args: string[]) => JSON.parse(await docker(['exec', '-e', 'OPENCLAW_GATEWAY_PASSWORD=synthetic-phase1-password-32-characters', name, 'openclaw', ...args]));
+  const launch = async (suffix: string) => {
+    const name = `${prefix}-${suffix}`, state = `${name}-state`, setup = `${name}-setup`;
+    containers.push(name); states.push(state);
+    await docker(['volume', 'create', state]);
+    await docker(['create', '--name', setup, '--user', 'root', '--entrypoint', 'sh', '-v', `${state}:/s`, '-v', `${bucket}:/b`, 'a3-phase1:local', '-c', 'chown -R node:node /s /b']);
+    try { await docker(['start', '-a', setup]); await docker(['cp', runtimeFile, `${setup}:/s/runtime.json`]); }
+    finally { await docker(['rm', '-f', setup]); }
+    await docker(['run', '-d', '--name', name, '--memory=2g', '--cpus=1', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=256', '--add-host', 'host.docker.internal:host-gateway', '-v', `${state}:/home/node/.openclaw`, '-v', `${bucket}:/mnt/agent-state`, '-e', 'RUNTIME_CONFIG=/home/node/.openclaw/runtime.json', '-e', 'GATEWAY_PASSWORD=synthetic-phase1-password-32-characters', '-e', 'A3_LOCAL_TEST=1', '-e', 'STUB_BASE_URL=http://host.docker.internal:18912/v1', '-e', `BOOT_ID=${suffix}`, 'a3-phase1:local']);
+    for (let i = 0; i < 150; i++) {
+      const state = JSON.parse(await docker(['inspect', name]))[0].State;
+      if (!state.Running) throw new Error(`${suffix} boot exited; inspect scratch/phase1/system-${suffix}.log`);
+      const ready = await docker(['exec', name, 'node', '-e', "fetch('http://127.0.0.1:8080/startupz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]).then(() => true).catch(() => false);
+      if (ready) return name;
+      await new Promise(r => setTimeout(r, 2000));
+    }
+    throw new Error('Production image readiness timeout');
+  };
+  try {
+    await docker(['volume', 'create', bucket]);
+    const first = await launch('first');
+    if (stub.requests.length !== 0) throw new Error('Startup made an unexpected model turn');
+    firstReport = JSON.parse(await docker(['exec', first, 'cat', '/mnt/agent-state/isolation/startup-first.json']));
+    const imageId = (await docker(['image', 'inspect', 'a3-phase1:local', '--format', '{{.Id}}'])).trim();
+    await mkdir(join(root, 'evidence/isolation'), { recursive: true });
+    await writeFile(join(root, 'evidence/isolation/startup-report-local.json'), JSON.stringify({ ...firstReport, environment: 'local-docker', production_image: 'a3-phase1:local', image_id: imageId, real_model_probe: false }, null, 2) + '\n');
+    const jobs = await cli(first, ['automations', 'list', '--json']);
+    if (jobs.jobs.length !== 2) throw new Error('Expected snapshot and logexport jobs only');
+    const marker = 'PHASE1_PERSIST_MARKER';
+    await cli(first, ['agent', '--agent', 'main', '--message', marker, '--json']);
+    await docker(['exec', first, 'node', '-e', "require('fs').writeFileSync('/mnt/agent-state/workspace/USER.md','# USER\\nLearned: synthetic preference\\n')"]);
+    const stopRequested = new Date().toISOString();
+    await docker(['stop', '--time', '45', first]);
+    const receipt = JSON.parse(await docker(['run', '--rm', '--entrypoint', 'cat', '-v', `${bucket}:/b:ro`, 'a3-phase1:local', '/b/logs/first/shutdown.json']));
+    if (receipt.event !== 'shutdown_complete' || receipt.ts < stopRequested) throw new Error('Missing SIGTERM flush receipt');
+    await writeFile(join(root, 'evidence/checks/boot-local.txt'), 'Environment: production image in local Docker\nFresh boot: healthy\nRuntime: UID 1000, 1 CPU, 2 GiB, all capabilities dropped\nActive jobs: snapshot and logexport only\nGraceful SIGTERM: snapshot and log receipt produced\nFresh-state restore is checked separately\nPASS\n');
+    const second = await launch('second');
+    const history = await cli(second, ['gateway', 'call', 'chat.history', '--params', '{"sessionKey":"agent:main:main","limit":20}', '--json']);
+    if (!JSON.stringify(history).includes(marker)) throw new Error('SQLite session did not survive fresh-state restore');
+    const user = await docker(['exec', second, 'cat', '/mnt/agent-state/workspace/USER.md']);
+    if (!user.includes('synthetic preference')) throw new Error('Workspace preference did not persist');
+    const lifecycle = await docker(['exec', second, 'cat', '/mnt/agent-state/logs/second/lifecycle.jsonl']);
+    if (!lifecycle.includes('"restored":true')) throw new Error('Second boot did not restore a snapshot');
+    await docker(['stop', '--time', '45', second]);
+    const output = 'Environment: local Docker, production image, synthetic stub only\nNon-root startup and readiness gate: PASS\nActive jobs: snapshot, logexport (no background model jobs)\nSIGTERM: graceful shutdown, snapshot and log export receipt verified\nFresh local state volume: SQLite chat history restored\nBucket workspace: learned fixture retained\nBoot IDs: first and second preserved separately\nCloud deployment and real OAuth/Tailscale: NOT RUN\nPASS\n';
+    await mkdir(join(root, 'evidence/persistence'), { recursive: true });
+    await writeFile(join(root, 'evidence/persistence/snapshot-restore-local.txt'), output);
+    process.stdout.write(output);
+  } catch (error) {
+    await mkdir(join(root, 'evidence/persistence'), { recursive: true });
+    await writeFile(join(root, 'evidence/persistence/snapshot-restore-local.txt'), 'Environment: local Docker, production image, synthetic stub\nFresh-state restart did not reach healthy state\nInspect scratch/phase1/system-first.log and system-second.log\nFAIL\n');
+    throw error;
+  } finally {
+    for (const name of containers) {
+      await writeFile(join(scratch, `system-${name.endsWith('first') ? 'first' : 'second'}.log`), await docker(['logs', name]).catch(() => 'not started'));
+      await docker(['rm', '-f', name]).catch(() => {});
+    }
+    for (const volume of [...states, bucket]) await docker(['volume', 'rm', volume]).catch(() => {});
+    await stub.close();
+  }
+}
+async function gate() {
+  const local = ['evidence/checks/core.txt', 'evidence/checks/contracts.txt', 'evidence/checks/config.txt', 'evidence/checks/plugin-load.txt', 'evidence/checks/boot-local.txt', 'evidence/isolation/startup-report-local.json', 'evidence/persistence/snapshot-restore-local.txt', 'evidence/checks/telegram-sink.txt', 'evidence/checks/cloud.txt'];
+  const cloud = ['evidence/isolation/startup-report-cloud.json', 'evidence/routing/first-gemma-call.json', 'evidence/persistence/bucket-config.txt'];
+  const lines = [];
+  let localPass = true, attended = false;
+  for (const path of [...local, ...cloud]) {
+    try {
+      const data = readFileSync(join(root, path), 'utf8');
+      const passed = path.endsWith('.json') ? JSON.parse(data).passed === true : data.trimEnd().endsWith('PASS');
+      lines.push(`${passed ? 'PASS' : 'FAIL'} ${path}`);
+      if (!passed && local.includes(path)) localPass = false;
+      if (!passed && cloud.includes(path)) attended = true;
+    } catch {
+      lines.push(`${cloud.includes(path) ? 'ATTENDED' : 'MISSING'} ${path}`);
+      if (local.includes(path)) localPass = false; else attended = true;
+    }
+  }
+  lines.push(`LOCAL_GATE=${localPass ? 'PASS' : 'FAIL'}`, `PHASE_GATE=${!localPass ? 'FAIL' : attended ? 'ATTENDED' : 'PASS'}`);
+  const output = lines.join('\n') + '\n';
+  await writeFile(join(root, 'evidence/checks/phase1-gate.txt'), output); process.stdout.write(output);
+  process.exitCode = !localPass ? 1 : attended ? 2 : 0;
+}
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv[2] !== 'plugin') throw new Error('Usage: node deploy/local/phase1.ts plugin');
-  await plugin();
+  if (process.argv[2] === 'plugin') await plugin();
+  else if (process.argv[2] === 'system') await system();
+  else if (process.argv[2] === 'gate') await gate();
+  else throw new Error('Usage: node deploy/local/phase1.ts plugin|system|gate');
 }

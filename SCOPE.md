@@ -55,7 +55,7 @@ Gate: `evidence/checks/core.txt`, `contracts.txt`, `evidence/isolation/startup-r
 | P1-1 | Stack, check runner, enums, clock, JSONL store, file contracts | Docs | 4.5, 4.6, 4.10, 6.9 | `evidence/checks/core.txt`, `contracts.txt` | done | no |
 | P1-2 | OpenClaw config template and static validator; runtime config loader; `.env.example` | Security | 8.2, 8.3, 8.8, 9.2 | `evidence/checks/config.txt` | done | no |
 | P1-3 | Plugin skeleton with stub tools and commands | Skills | 10.2, 10.3 | `evidence/checks/plugin-load.txt` | done | no |
-| P1-4 | Image and boot script | Security | 4.7, 4.9, 4.10 | `evidence/checks/boot-local.txt` | not started | no |
+| P1-4 | Image and boot script | Security | 4.7, 4.9, 4.10 | `evidence/checks/boot-local.txt` | done | no |
 | P1-5 | Boot self-check and startup isolation report | Security | 8.1, 8.2 | `evidence/isolation/startup-report-local.json` | not started | no |
 | P1-6 | SQLite snapshot and restore; boot-ID log export; SIGTERM flush | Memory, Routing | 4.6, 12.3 | `evidence/persistence/snapshot-restore-local.txt` | not started | no |
 | P1-7 | Telegram sender with a file sink for tests | Proactive | 4.4 | `evidence/checks/telegram-sink.txt` | done | no |

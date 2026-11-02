@@ -1,0 +1,223 @@
+import { spawn, execFile, type ChildProcess } from 'node:child_process';
+import { promisify } from 'node:util';
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, writeFile, appendFile, copyFile, readdir, cp, rm, lstat } from 'node:fs/promises';
+import { createServer, request } from 'node:http';
+import { createConnection } from 'node:net';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { clock } from '../pipeline/src/core/clock.ts';
+import { loadRuntime, renderConfig, validateOpenClaw } from './config.ts';
+import { startForwarder } from './forwarder.ts';
+import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolationReport } from './selfcheck.ts';
+import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
+import { createTelegramSink } from '../pipeline/src/adapters/telegram.ts';
+
+const exec = promisify(execFile);
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+export async function createGate(port: number, gatewayPort: number) {
+  let ready = false;
+  const upgrades = new Set<ReturnType<typeof createConnection>>();
+  const server = createServer((req, res) => {
+    if (['/startupz', '/healthz', '/readyz'].includes(req.url ?? '')) {
+      if (!ready) { res.writeHead(503); res.end('starting'); return; }
+      let answered = false;
+      const reply = (healthy: boolean) => {
+        if (answered || res.destroyed) return;
+        answered = true;
+        clearTimeout(timer);
+        const ok = ready && healthy;
+        res.writeHead(ok ? 200 : 503); res.end(ok ? 'ready' : 'unavailable');
+      };
+      const health = request({ host: '127.0.0.1', port: gatewayPort, path: '/healthz', method: 'GET', agent: false }, response => {
+        response.resume();
+        reply(response.statusCode === 200);
+      });
+      const timer = setTimeout(() => { reply(false); health.destroy(); }, 2000);
+      health.on('error', () => reply(false));
+      res.once('close', () => { clearTimeout(timer); health.destroy(); });
+      health.end(); return;
+    }
+    if (!ready) { res.writeHead(503); res.end('starting'); return; }
+    const upstream = request({ host: '127.0.0.1', port: gatewayPort, path: req.url, method: req.method, headers: req.headers }, incoming => { res.writeHead(incoming.statusCode ?? 502, incoming.headers); incoming.pipe(res); });
+    upstream.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); }); req.pipe(upstream);
+  });
+  server.on('upgrade', (req, socket, head) => {
+    if (!ready) { socket.end('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n'); return; }
+    const upstream = createConnection({ host: '127.0.0.1', port: gatewayPort });
+    upgrades.add(socket as ReturnType<typeof createConnection>); upgrades.add(upstream);
+    upstream.on('connect', () => {
+      upstream.write(`${req.method} ${req.url} HTTP/${req.httpVersion}\r\n` + req.rawHeaders.reduce((lines, value, i) => lines + (i % 2 === 0 ? value + ': ' : value + '\r\n'), '') + '\r\n');
+      if (head.length) upstream.write(head); socket.pipe(upstream); upstream.pipe(socket);
+    });
+    upstream.on('error', () => socket.destroy()); socket.on('error', () => upstream.destroy());
+    socket.on('close', () => { upgrades.delete(socket as ReturnType<typeof createConnection>); upstream.destroy(); });
+    upstream.on('close', () => { upgrades.delete(upstream); socket.destroy(); });
+  });
+  await new Promise<void>((ok, fail) => { server.once('error', fail); server.listen(port, '0.0.0.0', ok); });
+  return { server, setReady(value: boolean) { ready = value; }, close: () => new Promise<void>(done => { ready = false; for (const socket of upgrades) socket.destroy(); server.closeAllConnections(); server.close(() => done()); }) };
+}
+
+async function stop(child?: ChildProcess): Promise<boolean> {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return true;
+  const ended = new Promise<void>(r => child.once('exit', () => r()));
+  child.kill('SIGTERM');
+  let timer: ReturnType<typeof setTimeout>;
+  const graceful = await Promise.race([ended.then(() => true), new Promise<boolean>(r => { timer = setTimeout(() => r(false), 15000); })]);
+  clearTimeout(timer!);
+  if (!graceful) { child.kill('SIGKILL'); await ended; }
+  return graceful;
+}
+
+export async function runBoot(env = process.env) {
+  const runtime = loadRuntime(env.RUNTIME_CONFIG);
+  const { stateDir, bucketDir, workspaceDir } = runtime.paths;
+  const bootId = env.BOOT_ID ?? randomUUID();
+  const time = clock(runtime.paths.clockFile ?? undefined);
+  const local = env.A3_LOCAL_TEST === '1';
+  const lifecycle = join(bucketDir, 'logs', bootId, 'lifecycle.jsonl');
+  await mkdir(dirname(lifecycle), { recursive: true, mode: 0o700 });
+  const event = async (name: string, extra = {}) => {
+    const line = JSON.stringify({ v: 1, ts: time.now().toISOString(), boot_id: bootId, event: name, ...extra }) + '\n';
+    process.stdout.write(line); await appendFile(lifecycle, line, { mode: 0o600 });
+  };
+  const gate = await createGate(Number(env.PORT ?? 8080), 18789);
+  let gateway: ChildProcess | undefined, tailscaled: ChildProcess | undefined;
+  let forwarder: Awaited<ReturnType<typeof startForwarder>> | undefined;
+  let closing: Promise<void> | undefined;
+  let cancelled = false;
+  const checkpoint = () => { if (cancelled) throw new Error('Startup cancelled'); };
+  const childEnv = { ...env, OPENCLAW_STATE_DIR: stateDir, OPENCLAW_CONFIG_PATH: join(stateDir, 'openclaw.json'), OPENCLAW_GATEWAY_PASSWORD: env.GATEWAY_PASSWORD, BOOT_ID: bootId, CLOCK_FILE: runtime.paths.clockFile ?? '', XDG_CONFIG_HOME: join(stateDir, 'config'), GOG_KEYRING_BACKEND: 'file' };
+  const cli = async (args: string[]) => {
+    const { stdout } = await exec('openclaw', args, { env: childEnv, timeout: 60000, maxBuffer: 4 * 1024 * 1024 });
+    return JSON.parse(stdout);
+  };
+  const flush = async () => {
+    const saved = await snapshot({ stateDir, bucketDir, bootId });
+    const logs = await exportLogs({ logDir: '/tmp/openclaw', bucketDir, bootId });
+    const receipt = { v: 1, event: 'shutdown_complete', boot_id: bootId, ts: time.now().toISOString(), snapshot_path: relative(bucketDir, saved.path), logs_path: relative(bucketDir, logs.path) };
+    await writeFile(join(bucketDir, 'logs', bootId, 'shutdown.json'), JSON.stringify(receipt) + '\n', { mode: 0o600 });
+    await event('shutdown_complete');
+  };
+  const shutdown = (code: number, save = true) => {
+    if (closing) return closing;
+    cancelled = true;
+    closing = (async () => {
+      gate.setReady(false);
+      const graceful = await stop(gateway);
+      try { if (save && gateway && graceful) await flush(); else await event('shutdown_without_snapshot', { graceful }); }
+      catch { code = 1; await event('flush_failed'); }
+      await forwarder?.close(); await stop(tailscaled); await gate.close();
+      process.exitCode = code;
+    })();
+    return closing;
+  };
+  process.once('SIGTERM', () => void shutdown(0));
+  process.once('SIGINT', () => void shutdown(0));
+  try {
+    await mkdir(stateDir, { recursive: true, mode: 0o700 });
+    const restored = await restoreLatest({ stateDir, bucketDir });
+    checkpoint();
+    await event('state_restored', { restored: restored.restored });
+    await mkdir(workspaceDir, { recursive: true });
+    const seed = resolve(fileURLToPath(new URL('../workspace-seed', import.meta.url)));
+    const source = await readdir(seed).catch(() => []);
+    for (const name of source) if (/^(SOUL|USER|IDENTITY)\.md$/.test(name)) {
+      try { await copyFile(join(seed, name), join(workspaceDir, name), 1); } catch (error: any) { if (error.code !== 'EEXIST') throw error; }
+    }
+    if (env.GOG_KEYRING_DIR) {
+      const keyring = join(stateDir, 'config/gogcli/keyring');
+      await mkdir(dirname(keyring), { recursive: true, mode: 0o700 });
+      await cp(env.GOG_KEYRING_DIR, keyring, { recursive: true, errorOnExist: true, force: false });
+    }
+    let config = renderConfig(runtime, { ...env, PORT: '18789', PLUGIN_PATH: '/opt/a3/plugin' });
+    config.gateway.bind = 'loopback';
+    if (local) {
+      if (!env.STUB_BASE_URL || !/^http:\/\/(host\.docker\.internal|127\.0\.0\.1):\d+\/v1$/.test(env.STUB_BASE_URL)) throw new Error('Local test requires a local stub');
+      config.channels.telegram.enabled = false;
+      config.agents.defaults.model = { primary: 'stub/stub-1' };
+      config.models.providers.stub = { baseUrl: env.STUB_BASE_URL, apiKey: 'synthetic-key', api: 'openai-completions', models: [{ id: 'stub-1', name: 'Stub', reasoning: false, input: ['text'], contextWindow: 32000, maxTokens: 4096 }] };
+    } else if (!env.TAILSCALE_AUTHKEY || !env.OLLAMA_TAILNET_HOST || !env.TELEGRAM_BOT_TOKEN) throw new Error('Cloud boot requires Tailscale, Ollama target and Telegram credentials');
+    await writeFile(childEnv.OPENCLAW_CONFIG_PATH, JSON.stringify(config), { mode: 0o600 });
+    checkpoint();
+    if (!local) {
+      if (!restored.restored && !env.OPENAI_AUTH_FILE) throw new Error('First boot requires an OpenAI OAuth seed');
+      if (!restored.restored) {
+        const seed = join(stateDir, 'agents/main/agent/auth-profiles.json');
+        await mkdir(dirname(seed), { recursive: true, mode: 0o700 });
+        await writeFile(seed, await readFile(env.OPENAI_AUTH_FILE!), { mode: 0o600 });
+        await exec('openclaw', ['doctor', '--fix', '--non-interactive', '--no-workspace-suggestions'], { env: childEnv, timeout: 120000, maxBuffer: 4 * 1024 * 1024 });
+        await rm(seed, { force: true });
+        checkpoint();
+      }
+    }
+    if (!local) {
+      const socket = join(stateDir, 'tailscale/tailscaled.sock');
+      await mkdir(dirname(socket), { recursive: true, mode: 0o700 });
+      await rm(socket, { force: true });
+      checkpoint();
+      tailscaled = spawn('tailscaled', ['--tun=userspace-networking', '--socks5-server=127.0.0.1:1055', '--state=mem:', `--socket=${socket}`], { env: childEnv, stdio: 'inherit' });
+      tailscaled.on('error', () => void shutdown(1, false));
+      tailscaled.once('exit', () => { if (!closing) void shutdown(1, false); });
+      let daemonReady = false;
+      for (let i = 0; i < 100; i++) {
+        checkpoint();
+        if (await lstat(socket).then(s => s.isSocket()).catch(() => false)) { daemonReady = true; break; }
+        await sleep(100);
+      }
+      if (!daemonReady) throw new Error('Tailscale daemon startup timed out');
+      await exec('tailscale', [`--socket=${socket}`, 'up', `--authkey=${env.TAILSCALE_AUTHKEY}`, '--hostname=a3-agent'], { env: childEnv, timeout: 60000 });
+      checkpoint();
+      forwarder = await startForwarder({ targetHost: env.OLLAMA_TAILNET_HOST! });
+      checkpoint();
+    }
+    config = JSON.parse(await readFile(childEnv.OPENCLAW_CONFIG_PATH, 'utf8'));
+    validateOpenClaw(config, runtime);
+    await cli(['config', 'validate', '--json']);
+    checkpoint();
+    gateway = spawn('openclaw', ['gateway', 'run'], { env: childEnv, stdio: 'inherit' });
+    gateway.on('error', () => void shutdown(1, false));
+    gateway.once('exit', () => { if (!closing) void shutdown(1, false); });
+    let ready = false;
+    for (let i = 0; i < 120; i++) {
+      if (closing) throw new Error('Gateway stopped during startup');
+      const response = await fetch('http://127.0.0.1:18789/healthz', { signal: AbortSignal.timeout(2000) }).catch(() => undefined);
+      if (response?.ok) { ready = true; break; } await sleep(2000);
+    }
+    if (!ready) throw new Error('Gateway startup timed out');
+    assertNoBackgroundJobs(await cli(['automations', 'list', '--json']));
+    await cli(['gateway', 'call', 'sessions.create', '--params', '{"key":"agent:main:main","agentId":"main"}', '--json']);
+    checkpoint();
+    const effective = await cli(['gateway', 'call', 'tools.effective', '--params', '{"sessionKey":"agent:main:main"}', '--json']);
+    assertEffectiveTools(effective);
+    if (!local) {
+      const auth = await cli(['gateway', 'call', 'models.probe', '--params', '{"provider":"openai","agentId":"main","timeoutMs":20000}', '--json']);
+      assertOpenAIProbe(auth);
+    }
+    for (const job of ['snapshot', 'logexport']) await cli(['cron', 'add', '--name', job, '--declaration-key', `a3:${job}`, '--every', '1h', '--command-argv', JSON.stringify([process.execPath, '/opt/a3/deploy/boot.ts', job]), '--no-deliver', '--json']);
+    const report = await isolationReport({ effective, config, runtime, bootId });
+    await mkdir(join(bucketDir, 'isolation'), { recursive: true });
+    await writeFile(join(bucketDir, 'isolation', `startup-${bootId}.json`), JSON.stringify(report, null, 2) + '\n');
+    await event('healthy', { local_test: local });
+    checkpoint();
+    gate.setReady(true);
+    return { bootId, shutdown, gate };
+  } catch (error) {
+    await event('boot_failed', { error: error instanceof Error && error.message.startsWith('Effective tool') ? 'effective_tool_mismatch' : 'startup_check_failed' });
+    if (!local && !cancelled && env.TELEGRAM_BOT_TOKEN) await createTelegramSink({ token: env.TELEGRAM_BOT_TOKEN, chatId: runtime.approverIds[0] }).send(`Assistant boot ${bootId} failed its startup checks. Inspect lifecycle logs.`, `boot-failed:${bootId}`).catch(() => {});
+    await shutdown(1, false);
+    throw new Error('Boot failed; inspect lifecycle events and gateway logs');
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const job = process.argv[2];
+  if (job === 'snapshot' || job === 'logexport') {
+    const { paths } = loadRuntime();
+    if (!process.env.BOOT_ID) throw new Error('BOOT_ID is required');
+    if (job === 'snapshot') await snapshot({ ...paths, bootId: process.env.BOOT_ID });
+    else await exportLogs({ logDir: '/tmp/openclaw', bucketDir: paths.bucketDir, bootId: process.env.BOOT_ID });
+    process.stdout.write(`${job}: complete\n`);
+  } else await runBoot();
+}

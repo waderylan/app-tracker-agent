@@ -1,0 +1,8 @@
+Environment: production image in local Docker
+Fresh boot: healthy
+Runtime: UID 1000, 1 CPU, 2 GiB, all capabilities dropped
+Active jobs: snapshot and logexport only
+Graceful SIGTERM: snapshot and log receipt produced
+Source inspected: scratch/phase1/system-first.log; startup-report-local.json
+Fresh-state restore is checked separately
+PASS

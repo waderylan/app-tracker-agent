@@ -1,0 +1,38 @@
+Suite: forwarder
+Node: v22.23.2
+TAP version 13
+# Subtest: forwarder uses SOCKS for the target, preserves payload, and closes both connections
+ok 1 - forwarder uses SOCKS for the target, preserves payload, and closes both connections
+  ---
+  duration_ms: 23.8632
+  type: 'test'
+  ...
+# Subtest: failed SOCKS negotiation rejects instead of opening a direct fallback connection
+ok 2 - failed SOCKS negotiation rejects instead of opening a direct fallback connection
+  ---
+  duration_ms: 3.2797
+  type: 'test'
+  ...
+# Subtest: a client reset during SOCKS negotiation closes the late target connection
+ok 3 - a client reset during SOCKS negotiation closes the late target connection
+  ---
+  duration_ms: 4.286
+  type: 'test'
+  ...
+# Subtest: shutdown cancels unfinished SOCKS negotiation
+ok 4 - shutdown cancels unfinished SOCKS negotiation
+  ---
+  duration_ms: 3.3829
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.518
+
+PASS

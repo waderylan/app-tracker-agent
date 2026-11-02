@@ -14,6 +14,9 @@ export function assertNoBackgroundJobs(result: any): void {
   if (!Array.isArray(jobs)) throw new Error('Missing automation inventory');
   for (const job of jobs) if (job.enabled !== false && /heartbeat|dreaming|proactive check/i.test(JSON.stringify({ name: job.name, kind: job.kind, payload: job.payload }))) throw new Error('Unexpected background model job');
 }
+export function assertOpenAIProbe(result: any): void {
+  if (result?.provider !== 'openai' || result?.status !== 'ok' || !result.results?.some((row: any) => row.status === 'ok')) throw new Error('OpenAI inference probe failed');
+}
 export async function isolationReport({ effective, config, runtime, bootId }: { effective: any; config: any; runtime: any; bootId: string }) {
   validateOpenClaw(config, runtime, config.plugins.load.paths[0]);
   const tools = assertEffectiveTools(effective);

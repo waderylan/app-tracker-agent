@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!deploy/
+!deploy/*.ts
+!deploy/*.json
+!plugin/
+!plugin/**
+!pipeline/
+!pipeline/**
+!workspace/
+!workspace/**
+deploy/.env*
+deploy/local/
+**/node_modules/

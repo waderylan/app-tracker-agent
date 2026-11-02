@@ -69,6 +69,7 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   require(config.plugins?.entries?.[PLUGIN_ID]?.enabled === true, 'plugin enabled');
   require(Object.keys(config.plugins?.entries ?? {}).every(id => [PLUGIN_ID, 'memory-core'].includes(id)), 'extra plugin');
   require(config.plugins?.entries?.['memory-core']?.config?.dreaming?.enabled === false && config.agents?.defaults?.compaction?.memoryFlush?.enabled === false && config.hooks?.internal?.entries?.['session-memory']?.enabled === false, 'background writers');
+  require(config.agents?.defaults?.heartbeat?.every === '0m', 'heartbeat cadence');
   require(config.gateway?.auth?.mode === 'password' && config.gateway.auth.password?.length >= 32, 'gateway authentication');
   require(config.gateway?.terminal?.enabled === false && config.gateway?.tls?.enabled === false, 'terminal/TLS');
   const origin = new URL(config.gateway?.publicOrigin);

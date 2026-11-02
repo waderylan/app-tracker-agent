@@ -1,0 +1,63 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { createConnection } from 'node:net';
+import { createGate } from '../../deploy/boot.ts';
+
+test('gateway is inaccessible until startup checks finish; health and forwarding track readiness', async () => {
+  let healthy = true;
+  const backend = createServer((req, res) => { res.writeHead(req.url === '/healthz' ? (healthy ? 200 : 503) : 401); res.end('gateway auth'); });
+  backend.listen(0, '127.0.0.1'); await once(backend, 'listening');
+  const gate = await createGate(0, (backend.address() as any).port);
+  const url = `http://127.0.0.1:${(gate.server.address() as any).port}`;
+  try {
+    assert.equal((await fetch(url + '/startupz')).status, 503);
+    assert.equal((await fetch(url + '/')).status, 503);
+    gate.setReady(true);
+    assert.equal((await fetch(url + '/startupz')).status, 200);
+    assert.equal((await fetch(url + '/')).status, 401);
+    healthy = false;
+    assert.equal((await fetch(url + '/healthz')).status, 503);
+    healthy = true;
+    assert.equal((await fetch(url + '/healthz')).status, 200);
+    gate.setReady(false);
+    assert.equal((await fetch(url + '/healthz')).status, 503);
+  } finally { await gate.close(); await new Promise<void>(r => backend.close(() => r())); }
+});
+
+test('liveness fails within a bounded timeout when the gateway stops responding', async () => {
+  const backend = createServer(() => {});
+  backend.listen(0, '127.0.0.1'); await once(backend, 'listening');
+  const gate = await createGate(0, (backend.address() as any).port);
+  const url = `http://127.0.0.1:${(gate.server.address() as any).port}`;
+  try {
+    gate.setReady(true);
+    const start = Date.now();
+    const response = await fetch(url + '/healthz', { signal: AbortSignal.timeout(5000) });
+    assert.equal(response.status, 503);
+    assert.ok(Date.now() - start < 4500);
+  } finally { await gate.close(); backend.closeAllConnections(); await new Promise<void>(r => backend.close(() => r())); }
+});
+
+test('closing the gate closes established websocket tunnels', { timeout: 5000 }, async () => {
+  const backend = createServer();
+  const backendSockets = new Set<any>();
+  backend.on('upgrade', (_req, socket) => {
+    backendSockets.add(socket); socket.on('error', () => {}); socket.on('close', () => backendSockets.delete(socket));
+    socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n');
+  });
+  backend.listen(0, '127.0.0.1'); await once(backend, 'listening');
+  const gate = await createGate(0, (backend.address() as any).port);
+  gate.setReady(true);
+  const client = createConnection({ host: '127.0.0.1', port: (gate.server.address() as any).port });
+  client.on('error', () => {});
+  try {
+    await once(client, 'connect');
+    client.write('GET /socket HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n');
+    const [response] = await once(client, 'data');
+    assert.match(response.toString(), /101 Switching/);
+    const closed = new Promise<void>(done => client.once('close', () => done()));
+    await gate.close(); await closed;
+  } finally { client.destroy(); await gate.close(); for (const socket of backendSockets) socket.destroy(); await new Promise<void>(r => backend.close(() => r())); }
+});

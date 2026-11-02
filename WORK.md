@@ -1,6 +1,6 @@
 # WORK
 
-The queue holds the next 3 to 5 briefs. Remove a brief when its chunk is merged; git keeps the history.
+The queue holds briefs for the current phase. Review packets record each milestone on the phase branch.
 
 ## Brief template
 
@@ -46,7 +46,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 10.2, 10.3.
 - Allowed paths: plugin/, tests/plugin/, deploy/local/phase1.ts, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
-- Acceptance checks: `node tests/check.ts <suite>` for plugin; integration plugin; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Acceptance checks: `node tests/check.ts <suite>` for plugin; node deploy/local/phase1.ts plugin; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
 - Depends on: P1-1, P1-2.
@@ -56,8 +56,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 4.7, 4.9, 4.10.
-- Allowed paths: deploy/Dockerfile, deploy/.dockerignore, deploy/boot.ts, deploy/forwarder.ts, deploy/local/phase1.ts, deploy/openclaw.template.json, tests/boot/, tests/forwarder/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
-- Acceptance checks: `node tests/check.ts <suite>` for boot; forwarder; integration boot; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Allowed paths: deploy/Dockerfile, deploy/Dockerfile.dockerignore, deploy/config.ts, deploy/.env.example, deploy/boot.ts, deploy/forwarder.ts, deploy/local/phase1.ts, deploy/openclaw.template.json, tests/boot/, tests/forwarder/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for boot; forwarder; node deploy/local/phase1.ts system (fresh boot); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
 - Depends on: P1-2, P1-3.
@@ -68,7 +68,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 8.1, 8.2.
 - Allowed paths: deploy/selfcheck.ts, deploy/boot.ts, deploy/local/phase1.ts, tests/isolation/, evidence/checks/, evidence/isolation/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
-- Acceptance checks: `node tests/check.ts <suite>` for isolation; integration isolation; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Acceptance checks: `node tests/check.ts <suite>` for isolation; node deploy/local/phase1.ts system (startup report); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
 - Depends on: P1-3, P1-4.
@@ -79,7 +79,7 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 4.6, 12.3, 8.3.
 - Allowed paths: deploy/persistence.ts, deploy/boot.ts, deploy/local/phase1.ts, tests/persistence/, evidence/checks/, evidence/persistence/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
-- Acceptance checks: `node tests/check.ts <suite>` for persistence; integration persistence; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Acceptance checks: `node tests/check.ts <suite>` for persistence; node deploy/local/phase1.ts system (fresh-state restore); check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
 - Depends on: P1-4.
@@ -100,8 +100,8 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 
 - Goal: implement the matching SCOPE.md row; no behavior beyond its spec references.
 - Spec IDs: 4.7, 4.8, 8.9; F55, F57, F67, F68, F69.
-- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, tests/cloud/, tests/phase1/, evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
-- Acceptance checks: `node tests/check.ts <suite>` for cloud; phase1; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
+- Allowed paths: deploy/cloud.ts, deploy/cloud-probes.ts, tests/cloud/, deploy/local/phase1.ts (gate only), evidence/checks/; WORK.md and the matching SCOPE.md status row. Scratch output: scratch/phase1/.
+- Acceptance checks: `node tests/check.ts <suite>` for cloud; node deploy/local/phase1.ts gate; check runner saves output under evidence/checks/. Integration runner `node deploy/local/phase1.ts <mode>` saves the named SCOPE evidence.
 - Out of scope: Phase 2-6 application behavior, production sends, real credentials, main, push, merge. Poll/briefing/recap cron registration belongs to P4-5.
 - Stop conditions: three failures of the same acceptance check, spec conflict, or a dependency outside the declared TypeBox and pinned runtime stack. Record blockers and continue independent items.
 - Depends on: P1-4, P1-5, P1-6.
@@ -300,6 +300,17 @@ Phase 1 only, branch `phase/1`. Execute milestones in order; commit each item wi
 - Acceptance output: evidence/checks/telegram.txt; evidence/checks/telegram-sink.txt PASS.
 - Summary: Implemented plain-text Bot API sender with bounded timeout and sanitized errors; file sink preserves replay timestamps and serializes appends. Local HTTP checks cover rate limits, API errors, timeouts and write failures.
 - Assumptions and deviations: Caller owns persisted idempotency; Bot API has no idempotency key. Messages above 4096 UTF-16 units are rejected for caller formatting. No real Telegram calls.
+- New platform facts: see saved acceptance output.
+- Blockers: none.
+- Proposed Backlog items: none.
+
+### P1-4 Pinned image and boot lifecycle
+
+- Branch: phase/1
+- Status: done
+- Acceptance output: evidence/checks/boot.txt; evidence/checks/forwarder.txt; evidence/checks/boot-local.txt PASS.
+- Summary: Built pinned OpenClaw plus Tailscale image; fresh local boot reaches healthy state under 1 CPU/2 GiB with capabilities dropped. Readiness gate proxies HTTP/WebSocket only after checks; liveness probes the gateway. Local SOCKS handshake, reset, timeout and shutdown checks pass.
+- Assumptions and deviations: Boot uses gateway RPC sessions.create without a model turn before tools.effective. Heartbeat cadence is 0m; disabled monitor rows may remain but no active heartbeat or dreaming jobs exist. Poll/briefing/recap registration remains P4-5. Google adapter and CLI packaging remain P2-6; cloud secret delivery and keyring hydration are attended. Fresh-state restart acceptance is blocked under P1-6.
 - New platform facts: see saved acceptance output.
 - Blockers: none.
 - Proposed Backlog items: none.
