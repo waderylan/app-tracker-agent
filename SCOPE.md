@@ -84,7 +84,7 @@ Gate: `evidence/checks/approval-gate.txt`, `security.txt`, `evidence/isolation/s
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
 | P3-1 | `jobs_list`, `jobs_get`, `jobs_stats` | Skills | 10.3 | `evidence/checks/tools-jobs.txt` | done | no |
-| P3-2 | `email_list`, `email_get` | Skills, Security | 3.6, 10.3, 10.4 | `evidence/checks/tools-email-read.txt` | not started | no |
+| P3-2 | `email_list`, `email_get` | Skills, Security | 3.6, 10.3, 10.4 | `evidence/checks/tools-email-read.txt` | done | no |
 | P3-3 | `email_draft` | Skills, Security | 3.6, 7.2, 8.4 | `evidence/checks/tools-email-draft.txt` | not started | no |
 | P3-4 | `/approve`, `/reject`, `/pending` | Security | 8.4 | `evidence/checks/approval-gate.txt` | not started | no |
 | P3-5 | `calendar_list`, `calendar_propose`, approve-create | Skills | 3.7 | `evidence/checks/tools-calendar.txt` | not started | no |

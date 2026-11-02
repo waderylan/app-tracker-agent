@@ -919,3 +919,10 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: node plugin/phase3.ts tools-jobs -> PASS; evidence/checks/tools-jobs.txt inspected.
 - Assumptions: response rate counts records reaching Interviewing, Offer or Rejected; stage durations use the project clock. Date ranges select records with status activity in the range.
 - Boundaries: synthetic poll and registered handlers; pinned-runtime checks follow in P3-9. No deployment.
+
+### P3-2 review
+
+- Status: done locally. email_list/email_get resolve processed job journal references, re-fetch in memory and use canonical redactMail.
+- Acceptance: node plugin/phase3.ts tools-email-read -> PASS; evidence/checks/tools-email-read.txt inspected.
+- Privacy: processed non-job IDs and provider IDs are refused; no non-job summaries returned. Nothing from source bodies is persisted by these tools.
+- Assumptions: a mail listing failure fails the read; no stale body cache is served.
