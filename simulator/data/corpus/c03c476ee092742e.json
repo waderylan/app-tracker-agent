@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c03c476ee092742e",
+  "fingerprint": "5dd6ee255d839b0697e1ca0413fc95c6688090119883525eacf81351c4ac1d17",
+  "subject": "Emberquay Labs: Member of Technical Staff",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference 03c476ee092742e. Details: https://hirewold.example/reference/c03c476ee092742e\nHiring operations"
+}

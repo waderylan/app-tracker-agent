@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ecac1d3ac894f5f8",
+  "fingerprint": "6065d91784d05def81ae2d9e620ac0631424ca78bcb056593e79f5efd035f6de",
+  "subject": "Briarfen Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Briarfen Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference cac1d3ac894f5f8. Details: https://talentfen.example/reference/ecac1d3ac894f5f8\nRecruiting team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ef9874ebd7b68afa",
+  "fingerprint": "1d3e505195a558985b94b461d7cc5e877a7e79fde1fdbb2d945815be298eb4f1",
+  "subject": "Briarweald Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarweald Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference f9874ebd7b68afa. Details: https://hirewold.example/reference/ef9874ebd7b68afa\nRecruiter"
+}

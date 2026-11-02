@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c33676c46f37628f",
+  "fingerprint": "06e447932c044b41987c7706575941815d83569f7353a031b70e1f1e7b8dd6a6",
+  "subject": "Briarcombe Systems: Applied AI Engineer - Platform",
+  "sender_name": "Briarcombe Systems recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 33676c46f37628f. Details: https://rosterquay.example/reference/c33676c46f37628f\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

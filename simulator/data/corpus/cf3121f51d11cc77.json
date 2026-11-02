@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf3121f51d11cc77",
+  "fingerprint": "0c8faa51eb7a131786fd4a726566269b4f8742f2d48f6002e5db7456c1d207da",
+  "subject": "Ternhollow Infrastructure: Developer Relations Engineer - Platform",
+  "sender_name": "Ternhollow Infrastructure recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference f3121f51d11cc77. Details: https://stagebriar.example/reference/cf3121f51d11cc77\nCandidate support"
+}

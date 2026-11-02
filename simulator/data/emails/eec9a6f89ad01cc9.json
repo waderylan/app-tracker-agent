@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "eec9a6f89ad01cc9",
+  "fingerprint": "dba8a9de847e76fc1ae2b60720a4f2c8769916375b546d49de1267669ed560ae",
+  "subject": "Dapplequay Systems: Software Engineer - Platform",
+  "sender_name": "Dapplequay Systems recruiting",
+  "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference ec9a6f89ad01cc9. Details: https://talentfen.example/reference/eec9a6f89ad01cc9\nRecruiter"
+}

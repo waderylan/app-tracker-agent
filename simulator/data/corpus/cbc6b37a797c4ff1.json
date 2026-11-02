@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbc6b37a797c4ff1",
+  "fingerprint": "7a007d3cf50c94d3517e853f459368e1b56218457b75ea9a8567a1b24eedca2a",
+  "subject": "Cairnmere Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnmere Systems recruiting",
+  "body": "William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference bc6b37a797c4ff1. Details: https://rosterquay.example/reference/cbc6b37a797c4ff1\nHiring operations"
+}

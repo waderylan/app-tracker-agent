@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c10f64e3b39cd305",
+  "fingerprint": "6a92eb9e32ed78be5d22890fce9bf40dab5a7c56fc8ff18eed5fe8ceb76cc6e3",
+  "subject": "Briarvale Systems: Software Engineer",
+  "sender_name": "Briarvale Systems recruiting",
+  "body": "Hello William,\n\nYour next step with {{company}} is a {{round}} for the {{role}} position. Meeting time: {{event_start}} to {{event_end}}. Bring an example of a system you built and be ready to explain its failure modes. Let us know whether you can attend.\n\nReference 10f64e3b39cd305. Details: https://talentfen.example/reference/c10f64e3b39cd305\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

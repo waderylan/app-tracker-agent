@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c256a953b35a9c92",
+  "fingerprint": "a3af845a9f94af3475a207275081cf87f16700f08343f0dfeb87780174da1fe6",
+  "subject": "Ternhollow Infrastructure: Software Engineer",
+  "sender_name": "Ternhollow Infrastructure recruiting",
+  "body": "Hello,\n\nI am sorry to cancel your final interview for {{role}} at {{company}}, previously scheduled for {{event_start}} through {{event_end}}. The position has now been filled, so we are closing your candidacy and removing the invitation. There is no replacement meeting to arrange.\n\nReference 256a953b35a9c92. Details: https://stagebriar.example/reference/c256a953b35a9c92\nCandidate support"
+}

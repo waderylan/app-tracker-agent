@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c306d7eb7d21a923",
+  "fingerprint": "a9fa53b4423d009d1e780700a374b08d880c532ebfaa385fa0de2dc1e60998c2",
+  "subject": "Dapplehollow Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplehollow Systems recruiting",
+  "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 306d7eb7d21a923. Details: https://hirewold.example/reference/c306d7eb7d21a923\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

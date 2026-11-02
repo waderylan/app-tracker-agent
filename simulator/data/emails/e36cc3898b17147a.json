@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e36cc3898b17147a",
+  "fingerprint": "dac96453de7fc7fc8181de33d2a1f56a9ed2db720dda8e2a03208e6315186c9e",
+  "subject": "Ashenweald Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenweald Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 36cc3898b17147a. Details: https://talentfen.example/reference/e36cc3898b17147a\nTalent coordinator"
+}

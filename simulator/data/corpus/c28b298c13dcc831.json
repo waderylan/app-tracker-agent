@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c28b298c13dcc831",
+  "fingerprint": "1553c8cb97902610dd1206ae7ee273d252230331460ee50877349fe7a3020c63",
+  "subject": "Ashenfen Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenfen Systems recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 28b298c13dcc831. Details: https://candidateweald.example/reference/c28b298c13dcc831\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

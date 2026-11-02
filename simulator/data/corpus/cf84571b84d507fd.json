@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf84571b84d507fd",
+  "fingerprint": "fa5d3c3ac5cbc41828d0d6b743ae368a75ee06202dbeb15834601813f2a1c948",
+  "subject": "Brackenmere Cloud: Applied AI Engineer - Product",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference f84571b84d507fd. Details: https://rosterquay.example/reference/cf84571b84d507fd\nHiring operations"
+}

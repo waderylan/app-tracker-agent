@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca1245c847b736c8",
+  "fingerprint": "ec93a9e30471c8e4f11331da0ef0536d576a8ea24b9dcc0fac40dd94e9431fbb",
+  "subject": "Dapplewold Systems: Forward Deployed Engineer",
+  "sender_name": "Dapplewold Systems recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference a1245c847b736c8. Details: https://stagebriar.example/reference/ca1245c847b736c8\nCandidate support"
+}

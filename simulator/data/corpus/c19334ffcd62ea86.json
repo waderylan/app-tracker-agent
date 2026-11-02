@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c19334ffcd62ea86",
+  "fingerprint": "1da1aef8323d3357231f4449d95252616783e68376da371c3015df52b4014f40",
+  "subject": "Briarcombe Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarcombe Systems recruiting",
+  "body": "Good morning William,\n\nThanks for your interest in joining {{company}} as {{role}}. We logged your application on {{applied_date}} for the team working with {{stack}}. Reviews are ongoing and timing differs by team. This email confirms that the form arrived.\n\nReference 19334ffcd62ea86. Details: https://rosterquay.example/reference/c19334ffcd62ea86\nRecruiter"
+}

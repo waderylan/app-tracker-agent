@@ -1,0 +1,14 @@
+PASS evidence/checks/simulator.txt
+PASS evidence/checks/sim-validate-tool.txt
+PASS evidence/checks/sim-validate.txt
+PASS evidence/checks/sim-corpus.txt
+PASS evidence/checks/sim-delivery.txt
+PASS evidence/checks/sim-advance.txt
+PASS evidence/checks/sim-benchmark.txt
+PASS evidence/checks/sim-ui.txt
+PASS evidence/checks/sim-delivery-google.json
+MISSING evidence/routing/benchmark-test.json
+PENDING_MEASUREMENTS reports/performance-comparison.md
+PHASE_ITEMS=pending P5-6, P5-7
+LOCAL_GATE=PASS
+PHASE_GATE=BLOCKED

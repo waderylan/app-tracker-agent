@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfa83867ff14e5d6",
+  "fingerprint": "1a4d6fecbd26ba9982b3fd7ba7c7f909063e22b5b0c6927b7d1a88d2be62777c",
+  "subject": "Fallowmere Networks: Software Engineer",
+  "sender_name": "Fallowmere Networks recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference fa83867ff14e5d6. Details: https://ledgerfern.example/reference/cfa83867ff14e5d6\nPeople team"
+}

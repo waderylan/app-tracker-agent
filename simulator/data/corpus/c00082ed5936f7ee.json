@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c00082ed5936f7ee",
+  "fingerprint": "26239d84db6c7d58a0ec62dd535df37aee0d8c3b735b9941c52a3254fef032f4",
+  "subject": "Alderwake Systems: Forward Deployed Engineer",
+  "sender_name": "Alderwake Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 00082ed5936f7ee. Details: https://ledgerfern.example/reference/c00082ed5936f7ee\nHiring operations"
+}

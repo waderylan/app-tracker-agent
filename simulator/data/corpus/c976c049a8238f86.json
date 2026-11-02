@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c976c049a8238f86",
+  "fingerprint": "f9cd1338e75f51408e38b95b9b46bdc1f1d3fa7144b09cce71835030cd623f78",
+  "subject": "Briarfen Systems: Applied AI Engineer - Platform",
+  "sender_name": "Briarfen Systems recruiting",
+  "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 976c049a8238f86. Details: https://talentfen.example/reference/c976c049a8238f86\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

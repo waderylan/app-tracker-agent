@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ec0b775be90fdaa6",
+  "fingerprint": "7b9e36de8691e7e4b8e9416029f64a74cd04ab17399de45b3be69a670ed08b27",
+  "subject": "Mintfen Brokerage: Confirmation",
+  "sender_name": "Mintfen Brokerage",
+  "body": "Mintfen Brokerage recorded a dividend in account {{canary}}. The distribution was $86.14 and is available in the statement history. No reply is required. Keep this notification with your other investment records.\n\nNotice c0b775be90fdaa6. https://brokerage.example/notice/ec0b775be90fdaa6"
+}

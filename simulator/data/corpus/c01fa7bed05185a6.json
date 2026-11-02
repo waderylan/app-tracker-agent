@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c01fa7bed05185a6",
+  "fingerprint": "bca8311bbfeb53233926ad1ee8cd7e3bd71ba1ceb8ad2065660965ed40c6916e",
+  "subject": "Emberquay Labs: Applied AI Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 01fa7bed05185a6. Details: https://hirewold.example/reference/c01fa7bed05185a6\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

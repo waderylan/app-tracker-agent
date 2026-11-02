@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e64ee7961342912a",
+  "fingerprint": "5a445ba64dedfdd30a2385cc4151c86aff3669060da2adbc6f3830a74b72370b",
+  "subject": "Ashencombe Systems: Applied AI Engineer - Product",
+  "sender_name": "Ashencombe Systems recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 64ee7961342912a. Details: https://stagebriar.example/reference/e64ee7961342912a\nPeople team"
+}

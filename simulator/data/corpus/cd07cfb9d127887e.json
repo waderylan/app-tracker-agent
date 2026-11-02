@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd07cfb9d127887e",
+  "fingerprint": "0f2cf2c7a75ccf91758831159c7852ad2caaf304e4c7f63abd43552f6b4607dd",
+  "subject": "Elderwick Systems: Applied AI Engineer",
+  "sender_name": "Elderwick Systems recruiting",
+  "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference d07cfb9d127887e. Details: https://stagebriar.example/reference/cd07cfb9d127887e\nRecruiting team"
+}

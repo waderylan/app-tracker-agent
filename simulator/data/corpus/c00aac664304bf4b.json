@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c00aac664304bf4b",
+  "fingerprint": "88a656b5b2a25400c3f903b7b1ccb8dfd12523aa162fd9f4b87ca0f3701899e1",
+  "subject": "Vellumreach Systems: Software Engineer - Platform",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 00aac664304bf4b. Details: https://candidateweald.example/reference/c00aac664304bf4b\nTalent coordinator"
+}

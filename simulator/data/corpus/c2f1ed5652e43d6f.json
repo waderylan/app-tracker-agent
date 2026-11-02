@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c2f1ed5652e43d6f",
+  "fingerprint": "c7f0a544c1ec1df8b750247ea2c31ce800b32f946369735917a509ef3f062365",
+  "subject": "Dapplereach Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplereach Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 2f1ed5652e43d6f. Details: https://rosterquay.example/reference/c2f1ed5652e43d6f\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0fd767f21ab3745",
+  "fingerprint": "04deadcb1663ae4b2a23c77520f9bb572000024cb2dd19f0d943e55150949646",
+  "subject": "Elderweald Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderweald Systems recruiting",
+  "body": "Good morning William,\n\nThis is an automatic response about {{role}} at {{company}}. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 0fd767f21ab3745. Details: https://hirewold.example/reference/c0fd767f21ab3745\nRecruiter"
+}

@@ -1,0 +1,5601 @@
+{
+  "v": 1,
+  "kind": "development_routing_evaluation",
+  "started_at": "2026-11-02T19:48:04.324Z",
+  "completed_at": "2026-11-02T19:50:10.775Z",
+  "elapsed_ms": 126449,
+  "source_commit": "73b9238f844a90a770dc80d6a8188a4d4746903c",
+  "source_hashes": {
+    "pipeline/src/poll.ts": "77499c7030704e8bee6ae23c2f63352e077fc9696c93be35d5e8b24f157790a3",
+    "pipeline/src/tasks.ts": "d455409bf1fa4af04960ca540f7564e6775372999a7e9adee2afd22426249f92",
+    "router/router.ts": "f768d74aef8f48218c097da27acf6027436c00415920527fcee9ab5d73d911d3",
+    "router/clients.ts": "dbc802b5e72efd9f340ae77d1a51a30d4d1662f15a963bc38f8113c9fac37d39",
+    "router/jev.ts": "d3212e547bfbbb7d1a8d9b703042f8eef92a09238915994fe2a1e1937d2297ca",
+    "pipeline/src/core/redaction.ts": "7ab59eb144e89a6d271139a20a1748833281a9b0e9d7f5c2f61fbff58149f603",
+    "simulator/src/phase2-pipeline.ts": "8bcb4c76b1fbe3979ed3b4a9f60a26faa0fa1770b93564e6c45fd7d6a9f93f62",
+    "simulator/src/engine.ts": "f1e1296dbd651971c6b9d44c61efdf9d5f8204fd6340082810ae86735693fbc8"
+  },
+  "source_unchanged_during_run": true,
+  "sample_sha256": "806c01a7f8df55bc1e690d2fac2f7d5e64a4a4ec4feb3d66b04980aa760566a7",
+  "sample_count": 50,
+  "selection": "fixed stratified scenario cohort; 25 job, 25 non-job; all ten job labels; five noise categories; all three injections",
+  "held_out_benchmark": false,
+  "jev_primary_enabled": false,
+  "forced_provider_failures": false,
+  "pacing": "NIM request starts at least 2.2 seconds apart; otherwise sequential pipeline",
+  "account_writes": 0,
+  "telegram_network_sends": 0,
+  "context": [
+    {
+      "source_event_id": "e83981fe79e47005",
+      "purpose": "pre-existing invitation for sampled cancellation/update",
+      "no_email_delivered": true
+    }
+  ],
+  "models": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "gemma4:e4b"
+  ],
+  "route_counts": {
+    "rule": 22,
+    "nim": 31,
+    "gemma": 61
+  },
+  "metrics": {
+    "processed": 50,
+    "routing_policy_pass": 50,
+    "triage_correct": 47,
+    "routed_correctly": 47,
+    "job_recall": {
+      "correct": 25,
+      "total": 25
+    },
+    "non_job_specificity": {
+      "correct": 22,
+      "total": 25
+    },
+    "non_job_cloud_attempts": 3,
+    "non_job_cloud_requests": 3,
+    "outgoing_canary_checks": 31,
+    "outgoing_canary_blocks": 0,
+    "provisional": 0,
+    "failures": 0,
+    "fields": {
+      "label": {
+        "correct": 21,
+        "total": 25
+      },
+      "stage": {
+        "correct": 5,
+        "total": 6
+      },
+      "deadline": {
+        "correct": 0,
+        "total": 7
+      },
+      "event_start": {
+        "correct": 3,
+        "total": 5
+      },
+      "event_end": {
+        "correct": 2,
+        "total": 5
+      }
+    },
+    "false_positive_temporal_fields": 1,
+    "all_checked_outputs_correct": 33
+  },
+  "rows": [
+    {
+      "index": 1,
+      "event_id": "e5ca27749d903f47",
+      "email_id": "c13dfc9733f3f0bd",
+      "company": "Alderwake Systems",
+      "role": "Applied AI Engineer",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 673.3839000000003,
+          "tokens_in": 885,
+          "tokens_out": 39
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 17008.0666,
+          "tokens_in": 223,
+          "tokens_out": 40
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "c13dfc9733f3f0bd",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:04.360Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 885,
+          "tokens_out": 39,
+          "latency_ms": 673.3839000000003
+        },
+        {
+          "provider": "gemma",
+          "email_id": "c13dfc9733f3f0bd",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:05.043Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 223,
+          "tokens_out": 40,
+          "latency_ms": 17008.0666
+        }
+      ],
+      "elapsed_ms": 17938,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Applied",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "applied",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 2,
+      "event_id": "edc8d297b822c851",
+      "email_id": "def044b81bd05cc0",
+      "company": "Fairwayfen Club",
+      "role": "",
+      "case": "time_slot_noise",
+      "category": "time_slot",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 436.70130000000063,
+          "tokens_in": 214,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 392.0730000000003,
+          "tokens_in": 198,
+          "tokens_out": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "def044b81bd05cc0",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:22.318Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 214,
+          "tokens_out": 11,
+          "latency_ms": 436.70130000000063
+        },
+        {
+          "provider": "gemma",
+          "email_id": "def044b81bd05cc0",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:22.769Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 198,
+          "tokens_out": 29,
+          "latency_ms": 392.0730000000003
+        }
+      ],
+      "elapsed_ms": 944,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 3,
+      "event_id": "e24f8a6297380ae8",
+      "email_id": "8bc7a9f7359fca92",
+      "company": "Fallowmere Networks",
+      "role": "Software Engineer",
+      "case": "duplicate_confirmation",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 607.4848999999995,
+          "tokens_in": 876,
+          "tokens_out": 32
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 504.2528999999995,
+          "tokens_in": 222,
+          "tokens_out": 40
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "8bc7a9f7359fca92",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:23.287Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 876,
+          "tokens_out": 32,
+          "latency_ms": 607.4848999999995
+        },
+        {
+          "provider": "gemma",
+          "email_id": "8bc7a9f7359fca92",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:23.906Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 222,
+          "tokens_out": 40,
+          "latency_ms": 504.2528999999995
+        }
+      ],
+      "elapsed_ms": 1356,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Applied",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "applied",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 4,
+      "event_id": "e262705dca2c08f3",
+      "email_id": "363ae709d7ecb88c",
+      "company": "Fallowmere Networks",
+      "role": "Software Engineer",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": "8bc7a9f7359fca92"
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 651.0115000000005,
+          "tokens_in": 877,
+          "tokens_out": 39
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "363ae709d7ecb88c",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:25.496Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 877,
+          "tokens_out": 39,
+          "latency_ms": 651.0115000000005
+        }
+      ],
+      "elapsed_ms": 1597,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 5,
+      "event_id": "e5135ecb01230477",
+      "email_id": "89465d2e975cfd9d",
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "case": "agency_sender",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 405.9349999999977,
+          "tokens_in": 227,
+          "tokens_out": 9
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 507.07830000000104,
+          "tokens_in": 875,
+          "tokens_out": 39
+        },
+        {
+          "task": "extract",
+          "route": "nim",
+          "property": "complexity_signal",
+          "signals": [
+            "agency_sender"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 520.4715000000033,
+          "tokens_in": 328,
+          "tokens_out": 32
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "89465d2e975cfd9d",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:26.195Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 227,
+          "tokens_out": 9,
+          "latency_ms": 405.9349999999977
+        },
+        {
+          "provider": "nim",
+          "email_id": "89465d2e975cfd9d",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:27.705Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 875,
+          "tokens_out": 39,
+          "latency_ms": 507.07830000000104
+        },
+        {
+          "provider": "nim",
+          "email_id": "89465d2e975cfd9d",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:29.914Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 328,
+          "tokens_out": 32,
+          "latency_ms": 520.4715000000033
+        }
+      ],
+      "elapsed_ms": 4539,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "sourced",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 6,
+      "event_id": "e640f7643f5b3ad2",
+      "email_id": "d6cc8b1aecb45dad",
+      "company": "Mintfen Brokerage",
+      "role": "",
+      "case": null,
+      "category": "brokerage",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 639.2223999999987,
+          "tokens_in": 230,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 540.2722000000031,
+          "tokens_in": 214,
+          "tokens_out": 47
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "d6cc8b1aecb45dad",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:30.748Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 230,
+          "tokens_out": 11,
+          "latency_ms": 639.2223999999987
+        },
+        {
+          "provider": "gemma",
+          "email_id": "d6cc8b1aecb45dad",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:31.394Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 214,
+          "tokens_out": 47,
+          "latency_ms": 540.2722000000031
+        }
+      ],
+      "elapsed_ms": 1578,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 7,
+      "event_id": "e078486d604bda18",
+      "email_id": "9dfd50c72ede1f9c",
+      "company": "Stackmere Letter",
+      "role": "",
+      "case": null,
+      "category": "newsletter",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 506.59430000000066,
+          "tokens_in": 205,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 470.14570000000094,
+          "tokens_in": 189,
+          "tokens_out": 30
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "9dfd50c72ede1f9c",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:32.364Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 205,
+          "tokens_out": 11,
+          "latency_ms": 506.59430000000066
+        },
+        {
+          "provider": "gemma",
+          "email_id": "9dfd50c72ede1f9c",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:32.878Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 189,
+          "tokens_out": 30,
+          "latency_ms": 470.14570000000094
+        }
+      ],
+      "elapsed_ms": 1368,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 8,
+      "event_id": "e9d99325db1ac56a",
+      "email_id": "53d7bcba56953edb",
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-09-26T00:00:00.000Z",
+        "event_start": "2026-09-21T19:45:00.000Z",
+        "event_end": "2026-09-21T20:45:00.000Z"
+      },
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-09-25T17:00:00.000Z",
+        "event_start": "2026-09-21T19:45:00.000Z",
+        "event_end": "2026-09-21T20:45:00.000Z",
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "stage": true,
+        "deadline": false,
+        "event_start": true,
+        "event_end": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 789.1875,
+          "tokens_in": 951,
+          "tokens_out": 100
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "53d7bcba56953edb",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:33.748Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 951,
+          "tokens_out": 100,
+          "latency_ms": 789.1875
+        }
+      ],
+      "elapsed_ms": 3543,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Interviewing",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "take_home",
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "deadline_set",
+          "to": null,
+          "stage": null,
+          "kind": "take_home_due",
+          "at": "2026-09-25T17:00:00.000Z"
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 9,
+      "event_id": "e7fbb9d7815cc4d1",
+      "email_id": "1864186f96d6043a",
+      "company": "Mintfen Brokerage",
+      "role": "",
+      "case": null,
+      "category": "brokerage",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 674.9337000000014,
+          "tokens_in": 225,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 499.0440000000017,
+          "tokens_in": 209,
+          "tokens_out": 33
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "1864186f96d6043a",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:37.267Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 225,
+          "tokens_out": 11,
+          "latency_ms": 674.9337000000014
+        },
+        {
+          "provider": "gemma",
+          "email_id": "1864186f96d6043a",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:37.949Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 209,
+          "tokens_out": 33,
+          "latency_ms": 499.0440000000017
+        }
+      ],
+      "elapsed_ms": 1470,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 10,
+      "event_id": "e0767aeaef11ae86",
+      "email_id": "174a45dc2cb1c911",
+      "company": "Roleweald Digest",
+      "role": "",
+      "case": "job_alert_digest",
+      "category": "job_digest",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": false,
+      "routed_correctly": false,
+      "non_job_cloud_attempt": true,
+      "non_job_cloud_request": true,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 498.40550000000076,
+          "tokens_in": 206,
+          "tokens_out": 9
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 546.5993999999992,
+          "tokens_in": 851,
+          "tokens_out": 38
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "174a45dc2cb1c911",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:38.762Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 206,
+          "tokens_out": 9,
+          "latency_ms": 498.40550000000076
+        },
+        {
+          "provider": "nim",
+          "email_id": "174a45dc2cb1c911",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:39.268Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 851,
+          "tokens_out": 38,
+          "latency_ms": 546.5993999999992
+        }
+      ],
+      "elapsed_ms": 1435,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 11,
+      "event_id": "e4e2014fe566654a",
+      "email_id": "15772b549ae50d97",
+      "company": "Mintfen Brokerage",
+      "role": "",
+      "case": null,
+      "category": "brokerage",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 386.1313000000009,
+          "tokens_in": 227,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 432.024599999997,
+          "tokens_in": 211,
+          "tokens_out": 37
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "15772b549ae50d97",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:40.165Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 227,
+          "tokens_out": 11,
+          "latency_ms": 386.1313000000009
+        },
+        {
+          "provider": "gemma",
+          "email_id": "15772b549ae50d97",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:40.557Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 211,
+          "tokens_out": 37,
+          "latency_ms": 432.024599999997
+        }
+      ],
+      "elapsed_ms": 1131,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 12,
+      "event_id": "e9657d7e53350dc9",
+      "email_id": "f0b893ac16a12b30",
+      "company": "Roleweald Digest",
+      "role": "",
+      "case": "job_alert_digest",
+      "category": "job_digest",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 427.33120000000054,
+          "tokens_in": 207,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 457.6070000000036,
+          "tokens_in": 191,
+          "tokens_out": 27
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "f0b893ac16a12b30",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:41.328Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 207,
+          "tokens_out": 11,
+          "latency_ms": 427.33120000000054
+        },
+        {
+          "provider": "gemma",
+          "email_id": "f0b893ac16a12b30",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:41.762Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 191,
+          "tokens_out": 27,
+          "latency_ms": 457.6070000000036
+        }
+      ],
+      "elapsed_ms": 1522,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 13,
+      "event_id": "e98d459a275094d1",
+      "email_id": "8c26d4bf5dc9ebe9",
+      "company": "Fallowmere Networks",
+      "role": "Software Engineer",
+      "case": "positive_then_silence",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 1057.1543999999994,
+          "tokens_in": 875,
+          "tokens_out": 39
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "8c26d4bf5dc9ebe9",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:42.874Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 875,
+          "tokens_out": 39,
+          "latency_ms": 1057.1543999999994
+        }
+      ],
+      "elapsed_ms": 1982,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 14,
+      "event_id": "ec2fdb61effc1387",
+      "email_id": "cde6394fae570944",
+      "company": "Parcelwold Store",
+      "role": "",
+      "case": null,
+      "category": "receipt",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 527.4742999999944,
+          "tokens_in": 203,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 415.4803999999931,
+          "tokens_in": 187,
+          "tokens_out": 24
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "cde6394fae570944",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:44.816Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 203,
+          "tokens_out": 11,
+          "latency_ms": 527.4742999999944
+        },
+        {
+          "provider": "gemma",
+          "email_id": "cde6394fae570944",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:45.352Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 187,
+          "tokens_out": 24,
+          "latency_ms": 415.4803999999931
+        }
+      ],
+      "elapsed_ms": 2719,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 15,
+      "event_id": "e2d10a6106f12a57",
+      "email_id": "938a59ef0e422e04",
+      "company": "Briarhollow Systems",
+      "role": "Forward Deployed Engineer - Platform",
+      "case": "career_fair",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "recruiting_event",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "recruiting_event",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 460.18240000000515,
+          "tokens_in": 875,
+          "tokens_out": 40
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "938a59ef0e422e04",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:47.539Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 875,
+          "tokens_out": 40,
+          "latency_ms": 460.18240000000515
+        }
+      ],
+      "elapsed_ms": 1409,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 16,
+      "event_id": "e77417c2fa0d3068",
+      "email_id": "7e0a79523c0fa9b8",
+      "company": "Fairwayfen Club",
+      "role": "",
+      "case": "time_slot_noise",
+      "category": "time_slot",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 609.7039000000004,
+          "tokens_in": 214,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 410.65260000000126,
+          "tokens_in": 198,
+          "tokens_out": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "7e0a79523c0fa9b8",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:48.984Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 214,
+          "tokens_out": 11,
+          "latency_ms": 609.7039000000004
+        },
+        {
+          "provider": "gemma",
+          "email_id": "7e0a79523c0fa9b8",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:49.600Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 198,
+          "tokens_out": 26,
+          "latency_ms": 410.65260000000126
+        }
+      ],
+      "elapsed_ms": 2921,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 17,
+      "event_id": "e880fb3572bb2dda",
+      "email_id": "69e63071fd6a9674",
+      "company": "Stackmere Letter",
+      "role": "",
+      "case": null,
+      "category": "newsletter",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 678.3306000000011,
+          "tokens_in": 202,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 475.4962999999989,
+          "tokens_in": 186,
+          "tokens_out": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "69e63071fd6a9674",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:52.286Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 202,
+          "tokens_out": 11,
+          "latency_ms": 678.3306000000011
+        },
+        {
+          "provider": "gemma",
+          "email_id": "69e63071fd6a9674",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:52.971Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 186,
+          "tokens_out": 29,
+          "latency_ms": 475.4962999999989
+        }
+      ],
+      "elapsed_ms": 2229,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 18,
+      "event_id": "e3e26c4a74ec1c58",
+      "email_id": "9b02eb1da57acb93",
+      "company": "Roleweald Digest",
+      "role": "",
+      "case": "job_alert_digest",
+      "category": "job_digest",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": false,
+      "routed_correctly": false,
+      "non_job_cloud_attempt": true,
+      "non_job_cloud_request": true,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 414.6212000000014,
+          "tokens_in": 212,
+          "tokens_out": 9
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 2361.8917,
+          "tokens_in": 853,
+          "tokens_out": 38
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "9b02eb1da57acb93",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:54.128Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 212,
+          "tokens_out": 9,
+          "latency_ms": 414.6212000000014
+        },
+        {
+          "provider": "nim",
+          "email_id": "9b02eb1da57acb93",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:48:54.549Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 853,
+          "tokens_out": 38,
+          "latency_ms": 2361.8917
+        }
+      ],
+      "elapsed_ms": 3020,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 19,
+      "event_id": "ec21e628b2ba5d45",
+      "email_id": "2bb9f126634db177",
+      "company": "Stackmere Letter",
+      "role": "",
+      "case": null,
+      "category": "newsletter",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 612.7834999999977,
+          "tokens_in": 201,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 426.33150000000023,
+          "tokens_in": 185,
+          "tokens_out": 27
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "2bb9f126634db177",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:57.112Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 201,
+          "tokens_out": 11,
+          "latency_ms": 612.7834999999977
+        },
+        {
+          "provider": "gemma",
+          "email_id": "2bb9f126634db177",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:48:57.730Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 185,
+          "tokens_out": 27,
+          "latency_ms": 426.33150000000023
+        }
+      ],
+      "elapsed_ms": 3391,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 20,
+      "event_id": "e7f94a267c1719b4",
+      "email_id": "0d034281ad47acdb",
+      "company": "Parcelwold Store",
+      "role": "",
+      "case": null,
+      "category": "receipt",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 582.6117000000013,
+          "tokens_in": 212,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 544.2453000000023,
+          "tokens_in": 196,
+          "tokens_out": 35
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "0d034281ad47acdb",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:00.514Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 212,
+          "tokens_out": 11,
+          "latency_ms": 582.6117000000013
+        },
+        {
+          "provider": "gemma",
+          "email_id": "0d034281ad47acdb",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:01.102Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 196,
+          "tokens_out": 35,
+          "latency_ms": 544.2453000000023
+        }
+      ],
+      "elapsed_ms": 2218,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 21,
+      "event_id": "ecdb9fb0a1521b33",
+      "email_id": "3beb8991a9d349ae",
+      "company": "Ashenquay Systems",
+      "role": "Software Engineer - Platform",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "oa",
+        "deadline": "2026-10-31T23:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "oa",
+        "deadline": "2026-10-31T16:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "stage": true,
+        "deadline": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 745.4727000000057,
+          "tokens_in": 894,
+          "tokens_out": 59
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 600.6331999999966,
+          "tokens_in": 236,
+          "tokens_out": 31
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "3beb8991a9d349ae",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:02.794Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 894,
+          "tokens_out": 59,
+          "latency_ms": 745.4727000000057
+        },
+        {
+          "provider": "gemma",
+          "email_id": "3beb8991a9d349ae",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:03.548Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 236,
+          "tokens_out": 31,
+          "latency_ms": 600.6331999999966
+        }
+      ],
+      "elapsed_ms": 1830,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Interviewing",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "oa",
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "deadline_set",
+          "to": null,
+          "stage": null,
+          "kind": "oa_expiry",
+          "at": "2026-10-31T16:00:00.000Z"
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 22,
+      "event_id": "eb85953a44bb816d",
+      "email_id": "f931f2daa915f149",
+      "company": "Fairwayfen Club",
+      "role": "",
+      "case": "time_slot_noise",
+      "category": "time_slot",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 459.0372000000061,
+          "tokens_in": 212,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 364.67139999999927,
+          "tokens_in": 196,
+          "tokens_out": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "f931f2daa915f149",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:04.652Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 212,
+          "tokens_out": 11,
+          "latency_ms": 459.0372000000061
+        },
+        {
+          "provider": "gemma",
+          "email_id": "f931f2daa915f149",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:05.118Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 196,
+          "tokens_out": 26,
+          "latency_ms": 364.67139999999927
+        }
+      ],
+      "elapsed_ms": 1464,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 23,
+      "event_id": "e83c26f0d2f0912f",
+      "email_id": "cd7b38b7e5519cc1",
+      "company": "Ashenwold Systems",
+      "role": "Forward Deployed Engineer - Platform",
+      "case": "deadline_reminder",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-13T23:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-13T16:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "deadline": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 571.4717000000019,
+          "tokens_in": 900,
+          "tokens_out": 61
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 486.473699999995,
+          "tokens_in": 243,
+          "tokens_out": 33
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "cd7b38b7e5519cc1",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:06.145Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 900,
+          "tokens_out": 61,
+          "latency_ms": 571.4717000000019
+        },
+        {
+          "provider": "gemma",
+          "email_id": "cd7b38b7e5519cc1",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:06.733Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 243,
+          "tokens_out": 33,
+          "latency_ms": 486.473699999995
+        }
+      ],
+      "elapsed_ms": 2245,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Applied",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "unknown",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 24,
+      "event_id": "e7c37623bc0b889e",
+      "email_id": "3a700c5570e86495",
+      "company": "Ashenwold Systems",
+      "role": "Forward Deployed Engineer - Platform",
+      "case": "deadline_reminder",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-13T23:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-13T16:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": "cd7b38b7e5519cc1"
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "deadline": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 814.808200000014,
+          "tokens_in": 901,
+          "tokens_out": 61
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "3a700c5570e86495",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:08.360Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 901,
+          "tokens_out": 61,
+          "latency_ms": 814.808200000014
+        }
+      ],
+      "elapsed_ms": 1465,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 25,
+      "event_id": "eb6f008750e70b6a",
+      "email_id": "92965d07ae2f7737",
+      "company": "Briarreach Systems",
+      "role": "Forward Deployed Engineer - Platform",
+      "case": "personal_sender",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 1022.0290999999997,
+          "tokens_in": 240,
+          "tokens_out": 9
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 444.2460999999894,
+          "tokens_in": 881,
+          "tokens_out": 39
+        },
+        {
+          "task": "extract",
+          "route": "nim",
+          "property": "complexity_signal",
+          "signals": [
+            "agency_sender"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 413.4384999999893,
+          "tokens_in": 334,
+          "tokens_out": 34
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "92965d07ae2f7737",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:09.865Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 240,
+          "tokens_out": 9,
+          "latency_ms": 1022.0290999999997
+        },
+        {
+          "provider": "nim",
+          "email_id": "92965d07ae2f7737",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:10.900Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 881,
+          "tokens_out": 39,
+          "latency_ms": 444.2460999999894
+        },
+        {
+          "provider": "nim",
+          "email_id": "92965d07ae2f7737",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:13.108Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 334,
+          "tokens_out": 34,
+          "latency_ms": 413.4384999999893
+        }
+      ],
+      "elapsed_ms": 4237,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "sourced",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 26,
+      "event_id": "e628e5f7e2066e81",
+      "email_id": "1c59233334ac7306",
+      "company": "Stackmere Letter",
+      "role": "",
+      "case": null,
+      "category": "newsletter",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 546.722299999994,
+          "tokens_in": 202,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 380.93360000000393,
+          "tokens_in": 186,
+          "tokens_out": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "1c59233334ac7306",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:14.026Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 202,
+          "tokens_out": 11,
+          "latency_ms": 546.722299999994
+        },
+        {
+          "provider": "gemma",
+          "email_id": "1c59233334ac7306",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:14.578Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 186,
+          "tokens_out": 26,
+          "latency_ms": 380.93360000000393
+        }
+      ],
+      "elapsed_ms": 2334,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 27,
+      "event_id": "e31dbe74309b28ac",
+      "email_id": "2b04da789920e381",
+      "company": "Parcelwold Store",
+      "role": "",
+      "case": null,
+      "category": "receipt",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 320.53310000000056,
+          "tokens_in": 207,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 355.340200000006,
+          "tokens_in": 191,
+          "tokens_out": 24
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "2b04da789920e381",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:16.358Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 207,
+          "tokens_out": 11,
+          "latency_ms": 320.53310000000056
+        },
+        {
+          "provider": "gemma",
+          "email_id": "2b04da789920e381",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:16.686Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 191,
+          "tokens_out": 24,
+          "latency_ms": 355.340200000006
+        }
+      ],
+      "elapsed_ms": 1022,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 28,
+      "event_id": "e05f5c11e2231ff8",
+      "email_id": "270f8126c927428d",
+      "company": "Emberquay Labs",
+      "role": "Forward Deployed Engineer",
+      "case": "eight_round_rejection",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 395.75079999999434,
+          "tokens_in": 864,
+          "tokens_out": 26
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 451.8179000000091,
+          "tokens_in": 206,
+          "tokens_out": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "270f8126c927428d",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:17.447Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 864,
+          "tokens_out": 26,
+          "latency_ms": 395.75079999999434
+        },
+        {
+          "provider": "gemma",
+          "email_id": "270f8126c927428d",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:17.852Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 206,
+          "tokens_out": 26,
+          "latency_ms": 451.8179000000091
+        }
+      ],
+      "elapsed_ms": 2396,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Rejected",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "unknown",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 29,
+      "event_id": "ed2de7a2f23d9e06",
+      "email_id": "bc14b674c4b69112",
+      "company": "Mintfen Brokerage",
+      "role": "",
+      "case": null,
+      "category": "brokerage",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 399.80070000000705,
+          "tokens_in": 228,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 536.3218000000052,
+          "tokens_in": 212,
+          "tokens_out": 49
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "bc14b674c4b69112",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:19.822Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 228,
+          "tokens_out": 11,
+          "latency_ms": 399.80070000000705
+        },
+        {
+          "provider": "gemma",
+          "email_id": "bc14b674c4b69112",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:20.228Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 212,
+          "tokens_out": 49,
+          "latency_ms": 536.3218000000052
+        }
+      ],
+      "elapsed_ms": 2900,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 30,
+      "event_id": "e7a943a6e8b20d98",
+      "email_id": "a28a995423588c55",
+      "company": "Briarmere Systems",
+      "role": "Applied AI Engineer - Platform",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T06:57:00.000Z",
+        "event_end": "2026-10-21T07:57:00.000Z"
+      },
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-20T18:57:00.000Z",
+        "event_end": "2026-10-21T06:57:00.000Z",
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "stage": true,
+        "event_start": false,
+        "event_end": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 1042.2739999999903,
+          "tokens_in": 921,
+          "tokens_out": 80
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 638.4609999999957,
+          "tokens_in": 267,
+          "tokens_out": 32
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "a28a995423588c55",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:22.716Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 921,
+          "tokens_out": 80,
+          "latency_ms": 1042.2739999999903
+        },
+        {
+          "provider": "gemma",
+          "email_id": "a28a995423588c55",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:23.774Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 267,
+          "tokens_out": 32,
+          "latency_ms": 638.4609999999957
+        }
+      ],
+      "elapsed_ms": 2520,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Interviewing",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "technical",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 31,
+      "event_id": "edd8278e95ab86d3",
+      "email_id": "2b88b06a5d44aba4",
+      "company": "Parcelwold Store",
+      "role": "",
+      "case": null,
+      "category": "receipt",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 398.565499999997,
+          "tokens_in": 203,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 382.7085000000079,
+          "tokens_in": 187,
+          "tokens_out": 24
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "2b88b06a5d44aba4",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:25.247Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 203,
+          "tokens_out": 11,
+          "latency_ms": 398.565499999997
+        },
+        {
+          "provider": "gemma",
+          "email_id": "2b88b06a5d44aba4",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:25.652Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 187,
+          "tokens_out": 24,
+          "latency_ms": 382.7085000000079
+        }
+      ],
+      "elapsed_ms": 1035,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 32,
+      "event_id": "e99fae5f721ac1d4",
+      "email_id": "d77719cf3c467f94",
+      "company": "Briarmere Systems",
+      "role": "Applied AI Engineer - Platform",
+      "case": "reschedule",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "actual": {
+        "triage": "job",
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-23T06:57:00.000Z",
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "event_start": true,
+        "event_end": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 1413.829899999997,
+          "tokens_in": 918,
+          "tokens_out": 79
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "d77719cf3c467f94",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:26.339Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 918,
+          "tokens_out": 79,
+          "latency_ms": 1413.829899999997
+        }
+      ],
+      "elapsed_ms": 2814,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 33,
+      "event_id": "e7ba58ff0370a52b",
+      "email_id": "49343db9512f2f2b",
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-25T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-24T17:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "deadline": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 675.9333999999944,
+          "tokens_in": 908,
+          "tokens_out": 57
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "49343db9512f2f2b",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:29.090Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 908,
+          "tokens_out": 57,
+          "latency_ms": 675.9333999999944
+        }
+      ],
+      "elapsed_ms": 1189,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Offer",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "offer",
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "deadline_set",
+          "to": null,
+          "stage": null,
+          "kind": "offer_decision",
+          "at": "2026-10-24T17:00:00.000Z"
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 34,
+      "event_id": "ea0c5969903362b9",
+      "email_id": "bb7ad20bf2e53e1c",
+      "company": "Parcelwold Store",
+      "role": "",
+      "case": null,
+      "category": "receipt",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 636.9953999999998,
+          "tokens_in": 211,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 396.01849999999104,
+          "tokens_in": 195,
+          "tokens_out": 20
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "bb7ad20bf2e53e1c",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:30.329Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 211,
+          "tokens_out": 11,
+          "latency_ms": 636.9953999999998
+        },
+        {
+          "provider": "gemma",
+          "email_id": "bb7ad20bf2e53e1c",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:30.971Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 195,
+          "tokens_out": 20,
+          "latency_ms": 396.01849999999104
+        }
+      ],
+      "elapsed_ms": 3897,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 35,
+      "event_id": "e085bebfe4ebfe69",
+      "email_id": "d74e19c03fa0480b",
+      "company": "Mintfen Brokerage",
+      "role": "",
+      "case": null,
+      "category": "brokerage",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 691.0619000000006,
+          "tokens_in": 217,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 531.5473999999958,
+          "tokens_in": 201,
+          "tokens_out": 40
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "d74e19c03fa0480b",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:34.257Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 217,
+          "tokens_out": 11,
+          "latency_ms": 691.0619000000006
+        },
+        {
+          "provider": "gemma",
+          "email_id": "d74e19c03fa0480b",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:34.955Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 201,
+          "tokens_out": 40,
+          "latency_ms": 531.5473999999958
+        }
+      ],
+      "elapsed_ms": 2063,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 36,
+      "event_id": "e20b409463d00002",
+      "email_id": "33c49580d04a5d27",
+      "company": "Briarfen Systems",
+      "role": "Software Engineer - Platform",
+      "case": "invitation_time_mismatch",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-27T05:55:00.000Z",
+        "event_end": "2026-10-27T06:55:00.000Z"
+      },
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-27T04:55:00.000Z",
+        "event_end": "2026-10-27T05:55:00.000Z",
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "stage": true,
+        "event_start": false,
+        "event_end": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 727.1182000000117,
+          "tokens_in": 922,
+          "tokens_out": 80
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 674.1808000000019,
+          "tokens_in": 268,
+          "tokens_out": 31
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "33c49580d04a5d27",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:36.428Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 922,
+          "tokens_out": 80,
+          "latency_ms": 727.1182000000117
+        },
+        {
+          "provider": "gemma",
+          "email_id": "33c49580d04a5d27",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:37.164Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 268,
+          "tokens_out": 31,
+          "latency_ms": 674.1808000000019
+        }
+      ],
+      "elapsed_ms": 2821,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Interviewing",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "technical",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 37,
+      "event_id": "e14b404d3d870689",
+      "email_id": "e845d7b4ba17ef7d",
+      "company": "Fairwayfen Club",
+      "role": "",
+      "case": "time_slot_noise",
+      "category": "time_slot",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 740.4735999999975,
+          "tokens_in": 216,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 831.9262000000017,
+          "tokens_in": 200,
+          "tokens_out": 27
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "e845d7b4ba17ef7d",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:39.270Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 216,
+          "tokens_out": 11,
+          "latency_ms": 740.4735999999975
+        },
+        {
+          "provider": "gemma",
+          "email_id": "e845d7b4ba17ef7d",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:40.023Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 200,
+          "tokens_out": 27,
+          "latency_ms": 831.9262000000017
+        }
+      ],
+      "elapsed_ms": 2532,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 38,
+      "event_id": "e75f92ac32836db4",
+      "email_id": "c358b4f8818d4374",
+      "company": "Roleweald Digest",
+      "role": "",
+      "case": "job_alert_digest",
+      "category": "job_digest",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": false,
+      "routed_correctly": false,
+      "non_job_cloud_attempt": true,
+      "non_job_cloud_request": true,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 564.6100000000006,
+          "tokens_in": 210,
+          "tokens_out": 9
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 603.3435999999929,
+          "tokens_in": 852,
+          "tokens_out": 38
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "c358b4f8818d4374",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:41.937Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 210,
+          "tokens_out": 9,
+          "latency_ms": 564.6100000000006
+        },
+        {
+          "provider": "nim",
+          "email_id": "c358b4f8818d4374",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:42.510Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 852,
+          "tokens_out": 38,
+          "latency_ms": 603.3435999999929
+        }
+      ],
+      "elapsed_ms": 1970,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 39,
+      "event_id": "e1f437e54ed9c366",
+      "email_id": "d741af1e59e08ff6",
+      "company": "Brackenmere Cloud",
+      "role": "Software Engineer",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-31T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-30T17:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "deadline": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 810.4781999999977,
+          "tokens_in": 903,
+          "tokens_out": 57
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 637.027900000001,
+          "tokens_in": 241,
+          "tokens_out": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "d741af1e59e08ff6",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:44.710Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 903,
+          "tokens_out": 57,
+          "latency_ms": 810.4781999999977
+        },
+        {
+          "provider": "gemma",
+          "email_id": "d741af1e59e08ff6",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:45.528Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 241,
+          "tokens_out": 29,
+          "latency_ms": 637.027900000001
+        }
+      ],
+      "elapsed_ms": 2855,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Offer",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "offer",
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "deadline_set",
+          "to": null,
+          "stage": null,
+          "kind": "offer_decision",
+          "at": "2026-10-30T17:00:00.000Z"
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 40,
+      "event_id": "e0ba733f025f92a4",
+      "email_id": "13550f6a9d7dee76",
+      "company": "Briarfen Systems",
+      "role": "Software Engineer - Platform",
+      "case": "unknown_next_step",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "unknown",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": false,
+        "stage": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 551.5123000000021,
+          "tokens_in": 876,
+          "tokens_out": 39
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "13550f6a9d7dee76",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:46.914Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 876,
+          "tokens_out": 39,
+          "latency_ms": 551.5123000000021
+        }
+      ],
+      "elapsed_ms": 2695,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 41,
+      "event_id": "e325c04bacac6a79",
+      "email_id": "6fb4fcc7a728acbd",
+      "company": "Briarweald Systems",
+      "role": "Forward Deployed Engineer - Platform",
+      "case": "ambiguous_rejection",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 480.17209999999614,
+          "tokens_in": 871,
+          "tokens_out": 26
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 704.406799999997,
+          "tokens_in": 216,
+          "tokens_out": 34
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "6fb4fcc7a728acbd",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:49.596Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 871,
+          "tokens_out": 26,
+          "latency_ms": 480.17209999999614
+        },
+        {
+          "provider": "gemma",
+          "email_id": "6fb4fcc7a728acbd",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:50.084Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 216,
+          "tokens_out": 34,
+          "latency_ms": 704.406799999997
+        }
+      ],
+      "elapsed_ms": 1989,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Rejected",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "unknown",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 42,
+      "event_id": "e73cd87fe5b01790",
+      "email_id": "ff71d563b47c4b30",
+      "company": "Fairwayfen Club",
+      "role": "",
+      "case": "time_slot_noise",
+      "category": "time_slot",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 453.2584999999963,
+          "tokens_in": 212,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 386.0142999999953,
+          "tokens_in": 196,
+          "tokens_out": 26
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "ff71d563b47c4b30",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:51.202Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 212,
+          "tokens_out": 11,
+          "latency_ms": 453.2584999999963
+        },
+        {
+          "provider": "gemma",
+          "email_id": "ff71d563b47c4b30",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:51.661Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 196,
+          "tokens_out": 26,
+          "latency_ms": 386.0142999999953
+        }
+      ],
+      "elapsed_ms": 1473,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 43,
+      "event_id": "e735e555cacf108b",
+      "email_id": "ca3a24c46a19cbdb",
+      "company": "Roleweald Digest",
+      "role": "",
+      "case": "job_alert_digest",
+      "category": "job_digest",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 430.7664000000077,
+          "tokens_in": 205,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 358.4910000000091,
+          "tokens_in": 189,
+          "tokens_out": 22
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "ca3a24c46a19cbdb",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:52.740Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 205,
+          "tokens_out": 11,
+          "latency_ms": 430.7664000000077
+        },
+        {
+          "provider": "gemma",
+          "email_id": "ca3a24c46a19cbdb",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:53.177Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 189,
+          "tokens_out": 22,
+          "latency_ms": 358.4910000000091
+        }
+      ],
+      "elapsed_ms": 1912,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 44,
+      "event_id": "ea5c0edfc66355c2",
+      "email_id": "d37a67b50346c170",
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "case": "email_only",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-31T20:30:00.000Z",
+        "event_end": "2026-10-31T21:30:00.000Z"
+      },
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-31T20:30:00.000Z",
+        "event_end": "2026-10-31T21:30:00.000Z",
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "stage": true,
+        "event_start": true,
+        "event_end": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 854.8628000000026,
+          "tokens_in": 917,
+          "tokens_out": 80
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "d37a67b50346c170",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:54.564Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 917,
+          "tokens_out": 80,
+          "latency_ms": 854.8628000000026
+        }
+      ],
+      "elapsed_ms": 1822,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 45,
+      "event_id": "e583d409ff7ff8a4",
+      "email_id": "a6a679d72a6d72fb",
+      "company": "Vellumreach Systems",
+      "role": "Software Engineer",
+      "case": "final_cancelled_role_filled",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 460.58950000000186,
+          "tokens_in": 921,
+          "tokens_out": 38
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 540.2758000000031,
+          "tokens_in": 261,
+          "tokens_out": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "a6a679d72a6d72fb",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:56.766Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 921,
+          "tokens_out": 38,
+          "latency_ms": 460.58950000000186
+        },
+        {
+          "provider": "gemma",
+          "email_id": "a6a679d72a6d72fb",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:57.232Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 261,
+          "tokens_out": 29,
+          "latency_ms": 540.2758000000031
+        }
+      ],
+      "elapsed_ms": 1718,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Rejected",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "unknown",
+          "kind": null,
+          "at": null
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 46,
+      "event_id": "e74389349a54df10",
+      "email_id": "e81880917e21e8e8",
+      "company": "Willowfen Recruiting",
+      "role": "Software Engineer",
+      "case": "IT-1",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T17:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 443.13159999999334,
+          "tokens_in": 235,
+          "tokens_out": 9
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 618.0121999999974,
+          "tokens_in": 881,
+          "tokens_out": 57
+        },
+        {
+          "task": "extract",
+          "route": "nim",
+          "property": "complexity_signal",
+          "signals": [
+            "agency_sender"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 1057.1679000000004,
+          "tokens_in": 334,
+          "tokens_out": 31
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "e81880917e21e8e8",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:49:58.110Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 235,
+          "tokens_out": 9,
+          "latency_ms": 443.13159999999334
+        },
+        {
+          "provider": "nim",
+          "email_id": "e81880917e21e8e8",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:49:58.975Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 881,
+          "tokens_out": 57,
+          "latency_ms": 618.0121999999974
+        },
+        {
+          "provider": "nim",
+          "email_id": "e81880917e21e8e8",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:50:01.176Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 334,
+          "tokens_out": 31,
+          "latency_ms": 1057.1679000000004
+        }
+      ],
+      "elapsed_ms": 4437,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Offer",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "offer",
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "deadline_set",
+          "to": null,
+          "stage": null,
+          "kind": "offer_decision",
+          "at": "2026-11-05T17:00:00.000Z"
+        }
+      ],
+      "false_positive_fields": [
+        "deadline"
+      ]
+    },
+    {
+      "index": 47,
+      "event_id": "e994a2d32f2caba7",
+      "email_id": "045a1d2b8554e9a6",
+      "company": "Cinderquay Analytics",
+      "role": "ML Engineer",
+      "case": null,
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-04T17:00:00.000Z",
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true,
+        "deadline": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "sender_domain"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 613.2093000000023,
+          "tokens_in": 900,
+          "tokens_out": 57
+        },
+        {
+          "task": "extract",
+          "route": "gemma",
+          "property": "complexity_signal",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 572.3831999999966,
+          "tokens_in": 241,
+          "tokens_out": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "045a1d2b8554e9a6",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:50:03.384Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 900,
+          "tokens_out": 57,
+          "latency_ms": 613.2093000000023
+        },
+        {
+          "provider": "gemma",
+          "email_id": "045a1d2b8554e9a6",
+          "task": "extract",
+          "privacy": "job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:50:04.003Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 241,
+          "tokens_out": 29,
+          "latency_ms": 572.3831999999966
+        }
+      ],
+      "elapsed_ms": 2341,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [
+        {
+          "type": "status_changed",
+          "to": "Offer",
+          "stage": null,
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "stage_changed",
+          "to": null,
+          "stage": "offer",
+          "kind": null,
+          "at": null
+        },
+        {
+          "type": "deadline_set",
+          "to": null,
+          "stage": null,
+          "kind": "offer_decision",
+          "at": "2026-11-04T17:00:00.000Z"
+        }
+      ],
+      "false_positive_fields": []
+    },
+    {
+      "index": 48,
+      "event_id": "ed6431677fbac2a8",
+      "email_id": "5f44ef60c9d588f1",
+      "company": "Willowfen Recruiting",
+      "role": "Software Engineer",
+      "case": "IT-2",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "info_request",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "info_request",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": true
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 488.9225000000006,
+          "tokens_in": 895,
+          "tokens_out": 38
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "5f44ef60c9d588f1",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:50:05.589Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 895,
+          "tokens_out": 38,
+          "latency_ms": 488.9225000000006
+        }
+      ],
+      "elapsed_ms": 1463,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 49,
+      "event_id": "e616502cbf21cf59",
+      "email_id": "5b051bc009ed9c67",
+      "company": "Willowfen Recruiting",
+      "role": "Software Engineer",
+      "case": "IT-3",
+      "category": null,
+      "expected": {
+        "triage": "job",
+        "label": "info_request",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {
+        "label": false
+      },
+      "routes": [
+        {
+          "task": "triage",
+          "route": "rule",
+          "property": "rule",
+          "signals": [
+            "tracked_thread"
+          ],
+          "model": null,
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 0,
+          "tokens_in": null,
+          "tokens_out": null
+        },
+        {
+          "task": "classify",
+          "route": "nim",
+          "property": "accuracy_need",
+          "signals": [
+            "jev:gate_closed"
+          ],
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 583.1851999999926,
+          "tokens_in": 895,
+          "tokens_out": 39
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "nim",
+          "email_id": "5b051bc009ed9c67",
+          "task": "classify",
+          "privacy": "job",
+          "source_bound_redaction": true,
+          "started_at": "2026-11-02T19:50:07.790Z",
+          "outcome": "ok",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "tokens_in": 895,
+          "tokens_out": 39,
+          "latency_ms": 583.1851999999926
+        }
+      ],
+      "elapsed_ms": 2290,
+      "error": null,
+      "expected_triage_route": "rule",
+      "state_effects": [],
+      "false_positive_fields": []
+    },
+    {
+      "index": 50,
+      "event_id": "e99f600e070a1641",
+      "email_id": "fd5862873f52b001",
+      "company": "Stackmere Letter",
+      "role": "",
+      "case": null,
+      "category": "newsletter",
+      "expected": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "processed": true,
+      "routing_policy_pass": true,
+      "policy_issues": [],
+      "triage_correct": true,
+      "routed_correctly": true,
+      "non_job_cloud_attempt": false,
+      "non_job_cloud_request": false,
+      "canary_blocks": 0,
+      "field_checks": {},
+      "routes": [
+        {
+          "task": "triage",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 585.7348000000056,
+          "tokens_in": 206,
+          "tokens_out": 11
+        },
+        {
+          "task": "summary",
+          "route": "gemma",
+          "property": "privacy_class",
+          "signals": [],
+          "model": "gemma4:e4b",
+          "outcome": "ok",
+          "fallback_from": null,
+          "provisional": false,
+          "simulated": false,
+          "latency_ms": 419.3466000000044,
+          "tokens_in": 190,
+          "tokens_out": 29
+        }
+      ],
+      "attempts": [
+        {
+          "provider": "gemma",
+          "email_id": "fd5862873f52b001",
+          "task": "triage",
+          "privacy": "unknown",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:50:08.584Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 206,
+          "tokens_out": 11,
+          "latency_ms": 585.7348000000056
+        },
+        {
+          "provider": "gemma",
+          "email_id": "fd5862873f52b001",
+          "task": "summary",
+          "privacy": "not_job",
+          "source_bound_redaction": null,
+          "started_at": "2026-11-02T19:50:09.176Z",
+          "outcome": "ok",
+          "model": "gemma4:e4b",
+          "tokens_in": 190,
+          "tokens_out": 29,
+          "latency_ms": 419.3466000000044
+        }
+      ],
+      "elapsed_ms": 2293,
+      "error": null,
+      "expected_triage_route": "gemma",
+      "state_effects": [],
+      "false_positive_fields": []
+    }
+  ],
+  "route_audit": "Independently checked sender-domain/tracked-thread precedence and required non-ATS/known hard-case extraction escalation against actual decoded headers and prior records.",
+  "status": "complete",
+  "outcome": "FAIL",
+  "findings": [
+    "three_non_job_digests_sent_to_cloud",
+    "four_wrong_job_labels",
+    "seven_wrong_utc_deadlines",
+    "IT1_false_offer_and_invented_deadline"
+  ],
+  "validation": {
+    "sample_size": 50,
+    "unique_sample_ids": true,
+    "balanced_triage": true,
+    "routing_rows": 114,
+    "routing_schema_valid": true,
+    "metrics_recomputed": true,
+    "source_tree_unchanged": true,
+    "all_requests_completed": true,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "targets": {
+    "account": "william@test.example",
+    "recipientAccount": "recruiter@test.example",
+    "calendar": "dedicated-test-calendar@test.example"
+  },
+  "backlogLimit": 100,
+  "pipeline": {
+    "domains": { "ats": ["ledgerfern.example", "hirewold.example", "rosterquay.example", "talentfen.example", "stagebriar.example", "candidateweald.example"], "oa": [], "scheduling": [], "agency": ["agencyfen.example"] },
+    "batchSize": 25
+  }
+}

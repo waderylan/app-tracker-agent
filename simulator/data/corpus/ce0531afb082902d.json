@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ce0531afb082902d",
+  "fingerprint": "196cd6293f080d26d7da34861cddb3154641bf35770f2786800d142a29200a4b",
+  "subject": "Elderreach Systems: Forward Deployed Engineer",
+  "sender_name": "Elderreach Systems recruiting",
+  "body": "Hi,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference e0531afb082902d. Details: https://ledgerfern.example/reference/ce0531afb082902d\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

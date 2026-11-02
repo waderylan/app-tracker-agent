@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e600d8804c833776",
+  "fingerprint": "8709b5a41f6c6cdcd7f821988a8ea9cf9ff16dbda2817815770e41eb185a31c9",
+  "subject": "Re: Brackenmere Cloud: Software Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Good morning William,\n\nI have booked {{round}} with the {{company}} team for your {{role}} candidacy. It begins {{event_start}} and ends {{event_end}}. No presentation is required. Please review the project examples on your resume before the meeting.\n\nReference 600d8804c833776. Details: https://rosterquay.example/reference/e600d8804c833776\nRecruiter"
+}

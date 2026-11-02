@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ca64e4d188b6eba4",
+  "fingerprint": "6b092eeae7954f087c656d41ab660d20e1532415215a22cb9c8ce11aaaeb9eec",
+  "subject": "Flintquay Systems: Applied AI Engineer",
+  "sender_name": "Flintquay Systems recruiting",
+  "body": "William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference a64e4d188b6eba4. Details: https://candidateweald.example/reference/ca64e4d188b6eba4\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cff53541bcfce071",
+  "fingerprint": "0c9166e19651a941bf856cf4108538e5d79fe92235bbc81df6bd054119857f89",
+  "subject": "Dapplereach Systems: Software Engineer",
+  "sender_name": "Dapplereach Systems recruiting",
+  "body": "Good morning William,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference ff53541bcfce071. Details: https://rosterquay.example/reference/cff53541bcfce071\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

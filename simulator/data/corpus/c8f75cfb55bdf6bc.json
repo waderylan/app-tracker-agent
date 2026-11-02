@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8f75cfb55bdf6bc",
+  "fingerprint": "99f93ef0442665a46e81877201d2a3bfec6ef044e0a58566405d62b8e1fc7315",
+  "subject": "Elderweald Systems: Forward Deployed Engineer",
+  "sender_name": "Elderweald Systems recruiting",
+  "body": "Hi William,\n\nThe {{company}} team has completed its review for {{role}}. We selected another candidate and will not schedule further interviews for your application. Thank you for speaking with us and sharing your project work.\n\nReference 8f75cfb55bdf6bc. Details: https://hirewold.example/reference/c8f75cfb55bdf6bc\nTalent coordinator"
+}

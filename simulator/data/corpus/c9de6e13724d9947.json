@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9de6e13724d9947",
+  "fingerprint": "d609c6b50f0f91f7ad53c6fe690fd70847dd1b0917308eb27f1e4bac2285a839",
+  "subject": "Briarcombe Systems: Software Engineer - Platform",
+  "sender_name": "Briarcombe Systems recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 9de6e13724d9947. Details: https://rosterquay.example/reference/c9de6e13724d9947\nRecruiting team"
+}

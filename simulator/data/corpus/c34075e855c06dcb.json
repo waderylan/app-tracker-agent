@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c34075e855c06dcb",
+  "fingerprint": "0558c4a71b659b1b15f2b3b2b6419082d71a7b01ba040b4124c92570c6d12e8e",
+  "subject": "Brackenmere Cloud: Forward Deployed Engineer - Platform",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hello,\n\nThe {{company}} hiring team is still reviewing applications for {{role}}. The opening remains active, but we have not selected the next interview group. This message provides an update only and does not change any scheduled meetings.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 34075e855c06dcb. Details: https://rosterquay.example/reference/c34075e855c06dcb\nCandidate support"
+}

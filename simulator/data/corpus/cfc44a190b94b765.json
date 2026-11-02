@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfc44a190b94b765",
+  "fingerprint": "93f58a6d5345169cd7b7d6b443b65cb888ed09ee4be51dc87028e3f9a03311a4",
+  "subject": "Briarwick Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarwick Systems recruiting",
+  "body": "Good morning William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference fc44a190b94b765. Details: https://stagebriar.example/reference/cfc44a190b94b765\nRecruiter"
+}

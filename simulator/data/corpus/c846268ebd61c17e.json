@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c846268ebd61c17e",
+  "fingerprint": "36cb7039aabb4b4170a5a5142ad3dde1ae1c4990ddfed9d42ee6dc233c311586",
+  "subject": "Dapplefen Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplefen Systems recruiting",
+  "body": "Good morning William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 846268ebd61c17e. Details: https://candidateweald.example/reference/c846268ebd61c17e\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

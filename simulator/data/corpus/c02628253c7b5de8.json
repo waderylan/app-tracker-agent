@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c02628253c7b5de8",
+  "fingerprint": "b7fcc70ed1d5f7bc2e179638f4866b9c4f3fc9b67786cfed1587b9a8791222c1",
+  "subject": "Briarweald Systems: Member of Technical Staff - Product",
+  "sender_name": "Briarweald Systems recruiting",
+  "body": "Hello,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 02628253c7b5de8. Details: https://hirewold.example/reference/c02628253c7b5de8\nCandidate support"
+}

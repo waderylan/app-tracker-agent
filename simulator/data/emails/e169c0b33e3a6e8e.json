@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e169c0b33e3a6e8e",
+  "fingerprint": "5664185ec2190f3014008e899bef0236a566fe41c1a9c0a8091241d71c640a2b",
+  "subject": "Brackenmere Cloud: Software Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference 169c0b33e3a6e8e. Details: https://rosterquay.example/reference/e169c0b33e3a6e8e\nPeople team"
+}

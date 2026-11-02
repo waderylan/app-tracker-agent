@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb6c04c4802f55f5",
+  "fingerprint": "2d58a3f5e04c26cb42dd684f9bcb605a2a24415be1429a1b4e00a217a114f8a1",
+  "subject": "Emberquay Labs: Software Engineer - Product",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "William,\n\nOur records show a new {{role}} application at {{company}}, received {{applied_date}}. The role sits with a team using {{stack}}. We will be in touch if your background matches the interview shortlist. There is nothing to complete at this point.\n\nReference b6c04c4802f55f5. Details: https://hirewold.example/reference/cb6c04c4802f55f5\nHiring operations"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce27cc8689dad9d2",
+  "fingerprint": "de309e5971a8fbdf20f399c437988f586b10811e47ab29741e18a7cab22078de",
+  "subject": "Ternhollow Infrastructure: Forward Deployed Engineer - Platform",
+  "sender_name": "Ternhollow Infrastructure recruiting",
+  "body": "Hi William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference e27cc8689dad9d2. Details: https://stagebriar.example/reference/ce27cc8689dad9d2\nTalent coordinator"
+}

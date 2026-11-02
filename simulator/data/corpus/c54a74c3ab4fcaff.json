@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c54a74c3ab4fcaff",
+  "fingerprint": "b1234caa045cb203364f719ee00e1ae278c746386beafacb93db327929ca9bc6",
+  "subject": "Ashenhollow Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenhollow Systems recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 54a74c3ab4fcaff. Details: https://hirewold.example/reference/c54a74c3ab4fcaff\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

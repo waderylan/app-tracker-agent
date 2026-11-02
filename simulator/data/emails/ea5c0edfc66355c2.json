@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ea5c0edfc66355c2",
+  "fingerprint": "d208b5f42a83be7db6d2f1a6d0f016553f24eb898ea786e085fbcf17e2368e6c",
+  "subject": "Re: Morrowfen Robotics: Forward Deployed Engineer",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hi,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference a5c0edfc66355c2. Details: https://hirewold.example/reference/ea5c0edfc66355c2\nPeople team"
+}

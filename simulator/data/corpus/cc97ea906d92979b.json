@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cc97ea906d92979b",
+  "fingerprint": "af22b59f34a583e3b14e746670738eb8d3d3d543f030437fc7d05234671bb607",
+  "subject": "Thistlemere Data: Applied AI Engineer - Platform",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference c97ea906d92979b. Details: https://rosterquay.example/reference/cc97ea906d92979b\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

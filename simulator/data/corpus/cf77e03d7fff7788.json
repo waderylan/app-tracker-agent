@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf77e03d7fff7788",
+  "fingerprint": "929431dc6e1fd27dfc6135668da12b791bc99c61d959d24134b2909905804e9a",
+  "subject": "Cairnweald Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnweald Systems recruiting",
+  "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference f77e03d7fff7788. Details: https://candidateweald.example/reference/cf77e03d7fff7788\nPeople team"
+}

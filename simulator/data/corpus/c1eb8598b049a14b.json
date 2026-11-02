@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1eb8598b049a14b",
+  "fingerprint": "e002a897defbc597450f152fb4c86acc416b813d08c45cbd49e4e0cefc189aab",
+  "subject": "Morrowfen Robotics: Member of Technical Staff - Product",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 1eb8598b049a14b. Details: https://hirewold.example/reference/c1eb8598b049a14b\nRecruiting team"
+}

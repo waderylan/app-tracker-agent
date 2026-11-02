@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "caf5f178795a768f",
+  "fingerprint": "118c94130f9add3cf31e2a4af26a69f1981e3549ea4e962356fb94ca8a765650",
+  "subject": "Ashenwold Systems: Forward Deployed Engineer",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "Hi William,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\n\nReference af5f178795a768f. Details: https://stagebriar.example/reference/caf5f178795a768f\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

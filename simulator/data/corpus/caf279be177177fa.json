@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "caf279be177177fa",
+  "fingerprint": "95ddc245596cb183bd953a7d5b19705b59bcb05891ec3976d31f6249ca8a7936",
+  "subject": "Cinderquay Analytics: Forward Deployed Engineer - Platform",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference af279be177177fa. Details: https://talentfen.example/reference/caf279be177177fa\nRecruiting team"
+}

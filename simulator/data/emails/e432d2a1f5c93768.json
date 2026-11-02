@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e432d2a1f5c93768",
+  "fingerprint": "b388c99899912eb09e3b09ffb940f11bf9dea815ee52badb2dc772becc4b11f5",
+  "subject": "Re: Brackenmere Cloud: Software Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hi,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 432d2a1f5c93768. Details: https://rosterquay.example/reference/e432d2a1f5c93768\nPeople team"
+}

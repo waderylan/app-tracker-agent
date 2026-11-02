@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5fde7b1de16921a",
+  "fingerprint": "40c6e38f903823746a45076965dd605f5ccf0c05af09081ce8627cbda0dcccf2",
+  "subject": "Briarwick Systems: ML Engineer - Product",
+  "sender_name": "Briarwick Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 5fde7b1de16921a. Details: https://stagebriar.example/reference/c5fde7b1de16921a\nCandidate support"
+}

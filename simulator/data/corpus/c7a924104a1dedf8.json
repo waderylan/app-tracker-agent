@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7a924104a1dedf8",
+  "fingerprint": "60f3de9d718388f45bfc5ad7b9c04a58c10a61e906d42b1179330feaf8006591",
+  "subject": "Eldermere Systems: Member of Technical Staff - Product",
+  "sender_name": "Eldermere Systems recruiting",
+  "body": "Hello William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 7a924104a1dedf8. Details: https://stagebriar.example/reference/c7a924104a1dedf8\nRecruiting team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf28c3bd8033541b",
+  "fingerprint": "1036013afa906f8fdbd2eb5a86439fb84279f796fd4cff3eb553c4d509615487",
+  "subject": "Elderfen Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderfen Systems recruiting",
+  "body": "Hi,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference f28c3bd8033541b. Details: https://talentfen.example/reference/cf28c3bd8033541b\nPeople team"
+}

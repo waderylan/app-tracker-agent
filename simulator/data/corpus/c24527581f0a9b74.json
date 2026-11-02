@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c24527581f0a9b74",
+  "fingerprint": "49d77d614190e948b0fa80dbfa95a16698b9214d97ef639af4e8d88123d4a5ba",
+  "subject": "Elderwold Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderwold Systems recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 24527581f0a9b74. Details: https://rosterquay.example/reference/c24527581f0a9b74\nPeople team"
+}

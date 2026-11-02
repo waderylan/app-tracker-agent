@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e7b6306b23c18148",
+  "fingerprint": "2c76d56d7b1e9666137cabfc96348a3fa3267174c08feb583048b592b40dac0c",
+  "subject": "Cairnvale Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnvale Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 7b6306b23c18148. Details: https://hirewold.example/reference/e7b6306b23c18148\nTalent coordinator"
+}

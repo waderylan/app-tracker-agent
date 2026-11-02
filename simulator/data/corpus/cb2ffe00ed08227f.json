@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb2ffe00ed08227f",
+  "fingerprint": "3bd31f852e854f516b9d91e7cb43afb7f3598b9689d6c67d6892253381af9fb6",
+  "subject": "Elderhollow Systems: Applied AI Engineer - Platform",
+  "sender_name": "Elderhollow Systems recruiting",
+  "body": "Hello,\n\nThe {{company}} hiring team is still reviewing applications for {{role}}. The opening remains active, but we have not selected the next interview group. This message provides an update only and does not change any scheduled meetings.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference b2ffe00ed08227f. Details: https://candidateweald.example/reference/cb2ffe00ed08227f\nCandidate support"
+}

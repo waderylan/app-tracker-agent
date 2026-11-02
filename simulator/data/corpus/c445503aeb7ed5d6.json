@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c445503aeb7ed5d6",
+  "fingerprint": "95fe75ee494a4fa5a1552e67bbab9bf1ed7db99c0cd6bae90c76192804c5ae16",
+  "subject": "Emberquay Labs: Forward Deployed Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Hi,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 445503aeb7ed5d6. Details: https://hirewold.example/reference/c445503aeb7ed5d6\nPeople team"
+}

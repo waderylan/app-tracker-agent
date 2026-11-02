@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3c9735fb68ded42",
+  "fingerprint": "ec454f7b1d7104950a7f1ce517bc893e5e73703af082f81525715a67a17c6c77",
+  "subject": "Cairnquay Systems: Forward Deployed Engineer",
+  "sender_name": "Cairnquay Systems recruiting",
+  "body": "Hi,\n\nA reminder about your {{role}} process at {{company}}: the take-home submission is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 3c9735fb68ded42. Details: https://candidateweald.example/reference/c3c9735fb68ded42\nPeople team"
+}

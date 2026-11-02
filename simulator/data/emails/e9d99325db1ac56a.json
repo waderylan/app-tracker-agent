@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "e9d99325db1ac56a",
+  "fingerprint": "da8d1eb19d876c2ef5139392405f9f30187d2459f144bd3855bf9abcd2c939dc",
+  "subject": "Re: Morrowfen Robotics: Forward Deployed Engineer",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hi,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 9d99325db1ac56a. Details: https://hirewold.example/reference/e9d99325db1ac56a\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

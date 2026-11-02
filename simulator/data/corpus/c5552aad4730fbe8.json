@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c5552aad4730fbe8",
+  "fingerprint": "6ba8184038bccbb70c5ffbb95197420171aefdde45972749e3130d50e440daba",
+  "subject": "Ashenquay Systems: Software Engineer",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Good morning William,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference 5552aad4730fbe8. Details: https://talentfen.example/reference/c5552aad4730fbe8\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

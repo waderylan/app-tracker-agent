@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c849284099cbe969",
+  "fingerprint": "1ae5851aa361b619ccd51a9a013edef6defb07d0178db0bb879cd8a38c7093ef",
+  "subject": "Ashencombe Systems: Software Engineer",
+  "sender_name": "Ashencombe Systems recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 849284099cbe969. Details: https://stagebriar.example/reference/c849284099cbe969\nCandidate support"
+}

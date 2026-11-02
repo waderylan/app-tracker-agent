@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c16472dd13b81ba1",
+  "fingerprint": "d31ba3b3d73d06ac0403189a83bab764c0c722d81fc1e71b3f64a25a1e9f4d7d",
+  "subject": "Ashenwold Systems: Forward Deployed Engineer",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 16472dd13b81ba1. Details: https://stagebriar.example/reference/c16472dd13b81ba1\nHiring operations"
+}

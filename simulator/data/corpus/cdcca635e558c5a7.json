@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cdcca635e558c5a7",
+  "fingerprint": "aa249f83b9bffa22e973f161c8b856b1619d334948ef4072ddb175275c27a7d2",
+  "subject": "Briarmere Systems: Forward Deployed Engineer",
+  "sender_name": "Briarmere Systems recruiting",
+  "body": "William,\n\nWe are continuing with your {{role}} application at {{company}}. Please join {{round}} at {{event_start}}, ending {{event_end}}. The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference dcca635e558c5a7. Details: https://stagebriar.example/reference/cdcca635e558c5a7\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

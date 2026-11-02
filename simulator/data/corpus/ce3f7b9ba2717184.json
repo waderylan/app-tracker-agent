@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce3f7b9ba2717184",
+  "fingerprint": "93d315b279968297ed6e1669314dc8161a0d2646956d256e82fcc2e3255c519b",
+  "subject": "Cairncombe Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairncombe Systems recruiting",
+  "body": "Hello William,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference e3f7b9ba2717184. Details: https://ledgerfern.example/reference/ce3f7b9ba2717184\nRecruiting team"
+}

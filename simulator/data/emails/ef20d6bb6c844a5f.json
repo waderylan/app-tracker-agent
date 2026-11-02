@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ef20d6bb6c844a5f",
+  "fingerprint": "8d49c8a395469fba05c2fe60fdcc9965fda281d7ae84f6006464e41b72a84939",
+  "subject": "Elderwick Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderwick Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference f20d6bb6c844a5f. Details: https://stagebriar.example/reference/ef20d6bb6c844a5f\nCandidate support"
+}

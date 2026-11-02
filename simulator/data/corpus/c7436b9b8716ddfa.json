@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7436b9b8716ddfa",
+  "fingerprint": "bc17c8640775808acde5e609f4fdc3769febbfe8e6d8bc3e73440d8cd3a0d052",
+  "subject": "Briarquay Systems: Member of Technical Staff",
+  "sender_name": "Briarquay Systems recruiting",
+  "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference 7436b9b8716ddfa. Details: https://hirewold.example/reference/c7436b9b8716ddfa\nRecruiting team"
+}

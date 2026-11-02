@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce51bfea0b1508dc",
+  "fingerprint": "356d2c48d6a5af4d3061b94480fb3d3b0717966b6c6fd683ba1f0d563447ca92",
+  "subject": "Dapplecombe Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Dapplecombe Systems recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference e51bfea0b1508dc. Details: https://stagebriar.example/reference/ce51bfea0b1508dc\nTalent coordinator"
+}

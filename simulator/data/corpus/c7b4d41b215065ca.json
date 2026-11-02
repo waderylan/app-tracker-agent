@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7b4d41b215065ca",
+  "fingerprint": "08b9aff1c0945477befc0b64a0302d88982164f396c11a0816450c816a23bed0",
+  "subject": "Dappleweald Systems: Forward Deployed Engineer",
+  "sender_name": "Dappleweald Systems recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 7b4d41b215065ca. Details: https://talentfen.example/reference/c7b4d41b215065ca\nCandidate support"
+}

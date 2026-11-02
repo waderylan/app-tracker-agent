@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c2053978baa7bc1b",
+  "fingerprint": "a7ca86e9a89e903aeefa9db3136bba3750c20d4e07b2bae28431f772b4d80abf",
+  "subject": "Elderreach Systems: Applied AI Engineer - Platform",
+  "sender_name": "Elderreach Systems recruiting",
+  "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 2053978baa7bc1b. Details: https://ledgerfern.example/reference/c2053978baa7bc1b\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

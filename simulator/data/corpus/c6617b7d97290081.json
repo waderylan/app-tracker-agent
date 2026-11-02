@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6617b7d97290081",
+  "fingerprint": "0508fd459dd7b2ca3ab66e4a0c712faaa2b6cef47c9a274c9c8735066aa4e433",
+  "subject": "Ternhollow Infrastructure: Forward Deployed Engineer",
+  "sender_name": "Ternhollow Infrastructure recruiting",
+  "body": "Hello,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 6617b7d97290081. Details: https://stagebriar.example/reference/c6617b7d97290081\nCandidate support"
+}

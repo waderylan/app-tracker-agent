@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2ec6ac473c971fa",
+  "fingerprint": "1c9de1c1d176533b34491a24c1a22042dd28db85d0e6b26795f03ebf92be8e27",
+  "subject": "Vellumreach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Hello,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 2ec6ac473c971fa. Details: https://candidateweald.example/reference/c2ec6ac473c971fa\nCandidate support"
+}

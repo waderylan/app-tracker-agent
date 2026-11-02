@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ec5e85ff4f7c7e6e",
+  "fingerprint": "1d16cca15118692a132e8539651474d5aa239f3dee742bf5d978304fd3843b10",
+  "subject": "Re: Alderwake Systems: Applied AI Engineer",
+  "sender_name": "Alderwake Systems recruiting",
+  "body": "Good morning William,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference c5e85ff4f7c7e6e. Details: https://ledgerfern.example/reference/ec5e85ff4f7c7e6e\nRecruiter",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

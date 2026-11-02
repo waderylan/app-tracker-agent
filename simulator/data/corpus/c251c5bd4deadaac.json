@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c251c5bd4deadaac",
+  "fingerprint": "8eeb83681301756d750787a7c67ba8f88493975fb12a95427b9a7daddddc28b5",
+  "subject": "Elderwold Systems: Forward Deployed Engineer",
+  "sender_name": "Elderwold Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference 251c5bd4deadaac. Details: https://rosterquay.example/reference/c251c5bd4deadaac\nHiring operations"
+}

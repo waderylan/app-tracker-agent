@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c963daa68f0dcd33",
+  "fingerprint": "4bb2b10f83d868c1ad8c09fc86e472666b398fb0d4bcd54e3bf6d5fbdc974191",
+  "subject": "Dapplevale Systems: Applied AI Engineer - Product",
+  "sender_name": "Dapplevale Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference 963daa68f0dcd33. Details: https://candidateweald.example/reference/c963daa68f0dcd33\nHiring operations"
+}

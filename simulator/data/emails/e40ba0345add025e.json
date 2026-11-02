@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e40ba0345add025e",
+  "fingerprint": "c6cea687a77fc5ff3b4ba39427446e7df59bd11e9c75f6150302e4ccfb0ddb30",
+  "subject": "Cinderquay Analytics: ML Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hi William,\n\nYou successfully submitted an application to {{company}} for {{role}} on {{applied_date}}. The posting describes work with {{stack}}. We have attached your materials to the opening. This acknowledgement contains no hiring decision.\n\nReference 40ba0345add025e. Details: https://talentfen.example/reference/e40ba0345add025e\nTalent coordinator"
+}

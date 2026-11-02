@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbb80041b19922d7",
+  "fingerprint": "6a6fa06223b8d92152272f252f4e8e5bea90ff8cf66560e42818276815fe37e3",
+  "subject": "Cairnwick Systems: Applied AI Engineer",
+  "sender_name": "Cairnwick Systems recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference bb80041b19922d7. Details: https://rosterquay.example/reference/cbb80041b19922d7\nHiring operations"
+}

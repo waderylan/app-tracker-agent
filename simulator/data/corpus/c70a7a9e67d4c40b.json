@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c70a7a9e67d4c40b",
+  "fingerprint": "deaf57f8ec7d2a901040e777814667d24b2561765f32e330b09f89c7fed1bf04",
+  "subject": "Brackenmere Cloud: Forward Deployed Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hello William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference 70a7a9e67d4c40b. Details: https://rosterquay.example/reference/c70a7a9e67d4c40b\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

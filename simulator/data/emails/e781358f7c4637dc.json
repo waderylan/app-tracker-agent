@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e781358f7c4637dc",
+  "fingerprint": "0ce3fd317569f1fe0e244ec10a738baa7d34972b19b7a75163330f18ce1b38e3",
+  "subject": "Stackmere Letter: Your update",
+  "sender_name": "Stackmere Letter",
+  "body": "This edition of Stackmere Letter looks at database migrations, queue backlogs and practical tracing. The article roundup includes a tutorial on retry budgets and a small systems design exercise. You subscribed to a technology newsletter; no reply is needed.\n\nNotice 781358f7c4637dc. https://newsletter.example/notice/e781358f7c4637dc"
+}

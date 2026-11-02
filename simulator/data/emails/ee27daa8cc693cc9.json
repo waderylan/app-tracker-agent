@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ee27daa8cc693cc9",
+  "fingerprint": "ddf45db20e67a8466a7db15de1cdee1b22aa7e9b05b6ca0bafcf3b49937c6ca8",
+  "subject": "Vellumreach Systems: Software Engineer",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference e27daa8cc693cc9. Details: https://candidateweald.example/reference/ee27daa8cc693cc9\nRecruiter"
+}

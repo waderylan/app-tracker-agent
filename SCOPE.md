@@ -67,15 +67,15 @@ Gate: `evidence/checks/poll-fixture.txt`, `evidence/routing/ratelimit-sim.jsonl`
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P2-1 | Transition table, reducer, ghost timer | Memory | 6.1, 6.5 | `evidence/checks/transitions.txt`, `reducer.txt` | not started | no |
-| P2-2 | Regex redaction and source-bound restore | Security | 7.2 | `evidence/checks/redaction.txt` | not started | no |
-| P2-3 | Linking and dedupe | Proactive | 6.6 | `evidence/checks/linking.txt` | not started | no |
-| P2-4 | Router: model clients, routing policy, routing log, flag, canary scan | Routing | 5.1-5.8, 7.4 | `evidence/routing/ratelimit-sim.jsonl`, `evidence/checks/router.txt`, `canary-scan.txt` | not started | no |
-| P2-5 | Model tasks: triage, summary, NIM classification and deadlines, Gemma provisional fallback, extraction with escalation | Routing | 5.3-5.5 | `evidence/checks/model-tasks.txt` | not started | no |
-| P2-6 | Mail and calendar sources: fixture and `gog` adapters | Skills | 4.3, 6.9 | `evidence/checks/sources.txt` | not started | no |
-| P2-7 | `poll`: lock, ledger states, retries, summary, action and KB fold | Proactive, Memory | 4.3, 4.6, 6.8 | `evidence/checks/poll-fixture.txt` | not started | no |
-| P2-8 | Calendar snapshot, invite matching, proposals for email-only invites | Proactive | 3.7, 6.7 | `evidence/checks/calendar-match.txt` | not started | no |
-| P2-9 | Jev live path: client, escalation, calibration check, gate switch, fallback chain (cut candidate) | Routing | 5.10 | `evidence/checks/jev.txt` | not started | no |
+| P2-1 | Transition table, reducer, ghost timer | Memory | 6.1, 6.5 | `evidence/checks/transitions.txt`, `reducer.txt` | done | no |
+| P2-2 | Regex redaction and source-bound restore | Security | 7.2 | `evidence/checks/redaction.txt` | done | no |
+| P2-3 | Linking and dedupe | Proactive | 6.6 | `evidence/checks/linking.txt` | done | no |
+| P2-4 | Router: model clients, routing policy, routing log, flag, canary scan | Routing | 5.1-5.8, 7.4 | `evidence/routing/ratelimit-sim.jsonl`, `evidence/checks/router.txt`, `canary-scan.txt` | done | no |
+| P2-5 | Model tasks: triage, summary, NIM classification and deadlines, Gemma provisional fallback, extraction with escalation | Routing | 5.3-5.5 | `evidence/checks/model-tasks.txt` | done | no |
+| P2-6 | Mail and calendar sources: fixture and `gog` adapters | Skills | 4.3, 6.9 | `evidence/checks/sources.txt` | done | no |
+| P2-7 | `poll`: lock, ledger states, retries, summary, action and KB fold | Proactive, Memory | 4.3, 4.6, 6.8 | `evidence/checks/poll-fixture.txt` | done | no |
+| P2-8 | Calendar snapshot, invite matching, proposals for email-only invites | Proactive | 3.7, 6.7 | `evidence/checks/calendar-match.txt` | done | no |
+| P2-9 | Jev live path: client, escalation, calibration check, gate switch, fallback chain (cut candidate) | Routing | 5.10 | `evidence/checks/jev.txt` | done | no |
 
 ### Phase 3: Agent surface
 
@@ -111,18 +111,20 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 
 ### Phase 5: Simulator core and benchmark
 
+Combined Phase 2/5 integration results and current remaining dependencies are in WORK.md, "Phase 2 / Phase 5 integration review". Full benchmark scoring is deferred by the owner for the integration task.
+
 Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json`, routing table filled in `reports/performance-comparison.md`.
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P5-1 | Planner: world, funnel, minimums, showcase window, noise, hard cases, injection emails, canaries | Proactive, Security | SIMULATOR_SPEC 3, 4, 6-9 | `evidence/checks/simulator.txt` | not started | no |
-| P5-2 | Authoring guide, blocklist, file format, validator | Proactive | SIMULATOR_SPEC 5 | `evidence/checks/sim-validate-tool.txt` | not started | no |
-| P5-3 | Authored live-plan emails and invitation descriptions, in batches | Proactive | SIMULATOR_SPEC 5.4 | `evidence/checks/sim-validate.txt` | not started | yes (50-email review) |
-| P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | not started | no |
-| P5-5 | Delivery: Gmail import, invitations, background events, delivery log, reset guard | Proactive | SIMULATOR_SPEC 10, 13.2 | `evidence/checks/sim-delivery.txt` | not started | yes (first real run) |
-| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | not started | no |
-| P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1, 11.4 | `evidence/routing/benchmark-test.json` | not started | yes (scored runs) |
-| P5-8 | Simulator web UI (cut first) | Docs | SIMULATOR_SPEC 16 | `evidence/checks/sim-ui.txt` | not started | no |
+| P5-1 | Planner: world, funnel, minimums, showcase window, noise, hard cases, injection emails, canaries | Proactive, Security | SIMULATOR_SPEC 3, 4, 6-9 | `evidence/checks/simulator.txt` | done | no |
+| P5-2 | Authoring guide, blocklist, file format, validator | Proactive | SIMULATOR_SPEC 5 | `evidence/checks/sim-validate-tool.txt` | done | no |
+| P5-3 | Authored live-plan emails and invitation descriptions, in batches | Proactive | SIMULATOR_SPEC 5.4 | `evidence/checks/sim-validate.txt` | done | yes (50-email review) |
+| P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | done | no |
+| P5-5 | Delivery: Gmail import, invitations, background events, delivery log, reset guard | Proactive | SIMULATOR_SPEC 10, 13.2 | `evidence/checks/sim-delivery.txt`, `sim-delivery-google.json` | done | yes (first real run) |
+| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | blocked | no |
+| P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1, 11.4 | `evidence/routing/benchmark-test.json` | blocked | yes (scored runs) |
+| P5-8 | Simulator web UI (cut first) | Docs | SIMULATOR_SPEC 16 | `evidence/checks/sim-ui.txt` | done | no |
 
 ### Phase 6: Run and package
 

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cdb3360b1770aea0",
+  "fingerprint": "b9524c40130a24a67e24a051d4a27262b6b7f0ecadb1dd981d48feef8a3c33dd",
+  "subject": "Cairnquay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnquay Systems recruiting",
+  "body": "William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference db3360b1770aea0. Details: https://candidateweald.example/reference/cdb3360b1770aea0\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

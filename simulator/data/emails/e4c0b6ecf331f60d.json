@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e4c0b6ecf331f60d",
+  "fingerprint": "42e55a765307b29997da65ca3391718a3eeeb4b11e55d01afc1c4f4b1b34d9bb",
+  "subject": "Ashenvale Systems: Software Engineer - Platform",
+  "sender_name": "Ashenvale Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference 4c0b6ecf331f60d. Details: https://candidateweald.example/reference/e4c0b6ecf331f60d\nRecruiting team"
+}

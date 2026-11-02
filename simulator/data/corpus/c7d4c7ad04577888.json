@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7d4c7ad04577888",
+  "fingerprint": "17112df6195b463a001be9686d608dc0ac1bba94ef92bf066e8e798c3a51e59d",
+  "subject": "Brackenmere Cloud: Forward Deployed Engineer - Platform",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Good morning William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 7d4c7ad04577888. Details: https://rosterquay.example/reference/c7d4c7ad04577888\nRecruiter"
+}

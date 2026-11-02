@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c619c6c429e953bc",
+  "fingerprint": "9e6b06cd02e1b679ce87dc0c97e39bb3b34969a369f27e7d932e1c65e3293d0f",
+  "subject": "Cairnhollow Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnhollow Systems recruiting",
+  "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 619c6c429e953bc. Details: https://talentfen.example/reference/c619c6c429e953bc\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

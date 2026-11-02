@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5f787d7de33f975",
+  "fingerprint": "e928b1a385b81a2b0a50119b615d40566f437d83d08367c7e0771a820e9969c1",
+  "subject": "Cairnhollow Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Cairnhollow Systems recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 5f787d7de33f975. Details: https://talentfen.example/reference/c5f787d7de33f975\nRecruiter"
+}

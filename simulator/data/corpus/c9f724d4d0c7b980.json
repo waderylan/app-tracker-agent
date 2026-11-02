@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9f724d4d0c7b980",
+  "fingerprint": "449fd0c9c4ac649599c199f652d3be4a7af2b5d4953de9f57b0f0c26e475882c",
+  "subject": "Ashenwold Systems: Forward Deployed Engineer",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "Good morning William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 9f724d4d0c7b980. Details: https://stagebriar.example/reference/c9f724d4d0c7b980\nRecruiter"
+}

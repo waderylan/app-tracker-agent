@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ee82bce31a4cc493",
+  "fingerprint": "1259513795bb2b33bdcf8316931f66f64385b3aeaedff938e7e936de37717ab4",
+  "subject": "Re: Cinderquay Analytics: ML Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hi,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\n\nReference e82bce31a4cc493. Details: https://talentfen.example/reference/ee82bce31a4cc493\nPeople team"
+}

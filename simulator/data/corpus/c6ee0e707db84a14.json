@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6ee0e707db84a14",
+  "fingerprint": "45ba284ffc558d856930094304c4882e0bf66944de6cf2a12c9d5ea37aa78cd8",
+  "subject": "Elderreach Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Elderreach Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 6ee0e707db84a14. Details: https://ledgerfern.example/reference/c6ee0e707db84a14\nRecruiting team"
+}

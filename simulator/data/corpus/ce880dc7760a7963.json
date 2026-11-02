@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce880dc7760a7963",
+  "fingerprint": "93000bd1fa8f6d58dc261d248f44e364d419fd910b594f4ba44abdd9274cd381",
+  "subject": "Dapplefen Systems: Software Engineer",
+  "sender_name": "Dapplefen Systems recruiting",
+  "body": "Hi,\n\nYour interviews for {{role}} are complete, and {{company}} is extending an offer. Base compensation is $149,000 per year, plus a $7,500 signing bonus. The offer decision is due {{deadline}}. Let us know if you need clarification on any of the written terms.\n\nReference e880dc7760a7963. Details: https://candidateweald.example/reference/ce880dc7760a7963\nPeople team"
+}

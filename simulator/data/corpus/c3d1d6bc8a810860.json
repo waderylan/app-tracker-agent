@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3d1d6bc8a810860",
+  "fingerprint": "997b1bd2494954d3309044cf87efa2d2f6154d2367e26b646f344ad7c3409590",
+  "subject": "Dapplefen Systems: Applied AI Engineer - Product",
+  "sender_name": "Dapplefen Systems recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference 3d1d6bc8a810860. Details: https://candidateweald.example/reference/c3d1d6bc8a810860\nRecruiting team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c880395b75aa2b68",
+  "fingerprint": "5da3e62225bdcad551ecc47fd0c5ebd4a9ca3861e4d35fd28683bfb7c8898b51",
+  "subject": "Thistlemere Data: Applied AI Engineer",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hello,\n\nWe would like to offer you {{role}} at {{company}}, with a base salary of USD 160,000 annually. Please review the details and provide your decision no later than {{deadline}}. We are available to clarify the terms while you consider the opportunity.\n\nReference 880395b75aa2b68. Details: https://rosterquay.example/reference/c880395b75aa2b68\nCandidate support"
+}

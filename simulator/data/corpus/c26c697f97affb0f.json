@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c26c697f97affb0f",
+  "fingerprint": "8d6f41a67f963e9332bdf45515d60ccffeaec624f259672d2d9d39bbefb77d0e",
+  "subject": "Morrowfen Robotics: Member of Technical Staff",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hello,\n\n{{company}} is ready to schedule the next {{role}} conversation: {{round}}. Start {{event_start}}; finish {{event_end}}. We will focus on practical engineering decisions and leave time for your questions. Reply in this thread with any scheduling problem.\n\nReference 26c697f97affb0f. Details: https://hirewold.example/reference/c26c697f97affb0f\nCandidate support",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

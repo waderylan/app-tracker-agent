@@ -1,0 +1,16 @@
+PASS ancestry phase/2
+PASS ancestry phase/5
+PASS evidence/checks/phase2-gate.txt
+PASS evidence/checks/simulator.txt
+PASS evidence/checks/sim-validate-tool.txt
+PASS evidence/checks/sim-validate.txt
+PASS evidence/checks/sim-corpus.txt
+PASS evidence/checks/sim-delivery.txt
+PASS evidence/checks/sim-advance.txt
+PASS evidence/checks/sim-benchmark.txt
+PASS evidence/checks/sim-ui.txt
+PASS evidence/checks/sim-integration.txt
+PASS evidence/checks/phase2-5-live.json
+SCOPE=local integration, regression checks and two live-model examples; no account writes or full benchmark
+PHASE4=briefing and recap unavailable; recorded explicitly during replay
+INTEGRATION_GATE=PASS

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc01ac022a7d0ad3",
+  "fingerprint": "3396edd1fd797457f1944978878a89eb793ed37acb13115302e000fd614c2e7c",
+  "subject": "Cinderquay Analytics: Applied AI Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference c01ac022a7d0ad3. Details: https://talentfen.example/reference/cc01ac022a7d0ad3\nRecruiting team"
+}

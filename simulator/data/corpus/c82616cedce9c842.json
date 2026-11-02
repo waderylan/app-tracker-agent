@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c82616cedce9c842",
+  "fingerprint": "27d1302a57b9654885dc43f9597fb5d3db7b4597d697987d8d32fec8638defd6",
+  "subject": "Briarwold Systems: Software Engineer",
+  "sender_name": "Briarwold Systems recruiting",
+  "body": "William,\n\nI am sorry to cancel your final interview for {{role}} at {{company}}, previously scheduled for {{event_start}} through {{event_end}}. The position has now been filled, so we are closing your candidacy and removing the invitation. There is no replacement meeting to arrange.\n\nReference 82616cedce9c842. Details: https://rosterquay.example/reference/c82616cedce9c842\nHiring operations"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cd01f6d550c8f339",
+  "fingerprint": "1835f6e5490c00bad9d193b2856fa140c3ff923a5da60e9203ae260c9da66fc3",
+  "subject": "Elderwick Systems: Applied AI Engineer - Platform",
+  "sender_name": "Elderwick Systems recruiting",
+  "body": "Hi,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference d01f6d550c8f339. Details: https://stagebriar.example/reference/cd01f6d550c8f339\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

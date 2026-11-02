@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "e6853aeebdf3cc0d",
+  "fingerprint": "6be1d11f0299ccb8b980f281e8cc390d2f66ce8062afeab3812220c5451746ea",
+  "subject": "Re: Brackenmere Cloud: Software Engineer",
+  "sender_name": "Brackenmere Cloud recruiting",
+  "body": "Hi,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\n\nReference 6853aeebdf3cc0d. Details: https://rosterquay.example/reference/e6853aeebdf3cc0d\nPeople team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

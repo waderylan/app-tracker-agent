@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e550787d3adab5ec",
+  "fingerprint": "f5b2653411ca7dfbc76e856149a6184c590d6e3614b7e17cd38de7aea209131b",
+  "subject": "Dapplequay Systems: Software Engineer - Product",
+  "sender_name": "Dapplequay Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference 550787d3adab5ec. Details: https://talentfen.example/reference/e550787d3adab5ec\nHiring operations"
+}

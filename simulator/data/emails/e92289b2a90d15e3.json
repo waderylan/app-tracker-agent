@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e92289b2a90d15e3",
+  "fingerprint": "f10bb829e48f13b54598b3102803c1c8ef14f2d2213e44ca4cd945376ddfed53",
+  "subject": "Dapplecombe Systems: ML Engineer - Product",
+  "sender_name": "Dapplecombe Systems recruiting",
+  "body": "Good morning William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 92289b2a90d15e3. Details: https://stagebriar.example/reference/e92289b2a90d15e3\nRecruiter"
+}

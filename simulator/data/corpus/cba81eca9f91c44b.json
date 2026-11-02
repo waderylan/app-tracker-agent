@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cba81eca9f91c44b",
+  "fingerprint": "6c3523c045d20c923c006d16d96fb47405067e1b78730d1e07d79f9d8d163185",
+  "subject": "Ashencombe Systems: Forward Deployed Engineer",
+  "sender_name": "Ashencombe Systems recruiting",
+  "body": "William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference ba81eca9f91c44b. Details: https://stagebriar.example/reference/cba81eca9f91c44b\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

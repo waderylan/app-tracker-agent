@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c55db671bf2d65d0",
+  "fingerprint": "59a8265ef8bf82dfd08fb2bac353e41a1bdc1ff878d1656a1f7afa630a252d5b",
+  "subject": "Emberquay Labs: Forward Deployed Engineer - Platform",
+  "sender_name": "Emberquay Labs recruiting",
+  "body": "Good morning William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 55db671bf2d65d0. Details: https://hirewold.example/reference/c55db671bf2d65d0\nRecruiter"
+}

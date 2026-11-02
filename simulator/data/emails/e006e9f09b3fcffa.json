@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e006e9f09b3fcffa",
+  "fingerprint": "e99ca768747f42161f049a349514c3d59d13cc408a2112f35c20778a7448ab15",
+  "subject": "Cairnwick Systems: ML Engineer - Platform",
+  "sender_name": "Cairnwick Systems recruiting",
+  "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 006e9f09b3fcffa. Details: https://rosterquay.example/reference/e006e9f09b3fcffa\nTalent coordinator"
+}

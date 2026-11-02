@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e9baffa0a82ee373",
+  "fingerprint": "3b3b64f8da4c495aca73f0f4ae182fb8c1d7f89efd34f5124416617b68dbe3d2",
+  "subject": "Briarhollow Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Briarhollow Systems recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 9baffa0a82ee373. Details: https://candidateweald.example/reference/e9baffa0a82ee373\nPeople team"
+}

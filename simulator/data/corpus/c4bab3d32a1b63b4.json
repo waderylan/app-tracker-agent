@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4bab3d32a1b63b4",
+  "fingerprint": "df09fc18a635e0a6d61b8ded4be5587292025e497a1d4be84110b255369b757b",
+  "subject": "Elderweald Systems: Member of Technical Staff",
+  "sender_name": "Elderweald Systems recruiting",
+  "body": "William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference 4bab3d32a1b63b4. Details: https://hirewold.example/reference/c4bab3d32a1b63b4\nHiring operations"
+}

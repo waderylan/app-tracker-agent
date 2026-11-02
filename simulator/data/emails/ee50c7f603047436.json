@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ee50c7f603047436",
+  "fingerprint": "759573babe8ac54d983b902e31784b61e01e18acaad34eb3cd95045d79d3de58",
+  "subject": "Dapplewold Systems: Applied AI Engineer - Platform",
+  "sender_name": "Dapplewold Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference e50c7f603047436. Details: https://stagebriar.example/reference/ee50c7f603047436\nRecruiting team"
+}

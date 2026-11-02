@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf79a87dab366349",
+  "fingerprint": "1b81f025af7cf1f0c52cf7344bb4e2160ee719af7b3db2ce17c8b21c13224c85",
+  "subject": "Briarquay Systems: Forward Deployed Engineer",
+  "sender_name": "Briarquay Systems recruiting",
+  "body": "William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference f79a87dab366349. Details: https://hirewold.example/reference/cf79a87dab366349\nHiring operations"
+}

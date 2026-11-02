@@ -1,0 +1,26 @@
+Suite: sim-validate-tool
+Node: v22.23.2
+TAP version 13
+# Subtest: artifact validation rejects stale facts, real domains, missing bindings and hidden decisions
+ok 1 - artifact validation rejects stale facts, real domains, missing bindings and hidden decisions
+  ---
+  duration_ms: 1021.1724
+  type: 'test'
+  ...
+# Subtest: duplicate prose is detected rather than counted as separate authored coverage
+ok 2 - duplicate prose is detected rather than counted as separate authored coverage
+  ---
+  duration_ms: 920.2482
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2659.335
+
+PASS

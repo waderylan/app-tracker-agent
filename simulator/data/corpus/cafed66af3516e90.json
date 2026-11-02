@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cafed66af3516e90",
+  "fingerprint": "921f8e86849d0285aa38499afdca6e5e9775ae65f95127260bdbb081b16df875",
+  "subject": "Elderquay Systems: Software Engineer - Platform",
+  "sender_name": "Elderquay Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference afed66af3516e90. Details: https://hirewold.example/reference/cafed66af3516e90\nHiring operations"
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-02T19:31:33.415Z",
+  "integration_branch": "integration/phase-2-5",
+  "integration_pushed": false,
+  "sources": [
+    {
+      "branch": "phase/2",
+      "commit": "7fb6fa51858b97a781ce35e2bd9abd484319979e",
+      "remote_matches": true
+    },
+    {
+      "branch": "phase/5",
+      "commit": "1ff40c62f7f2783436ffc5d936dbb96422e780f1",
+      "remote_matches": true
+    }
+  ]
+}

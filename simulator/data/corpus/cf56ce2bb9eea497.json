@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf56ce2bb9eea497",
+  "fingerprint": "3e8028193f1ee686101ef5f93b1448e3a71ad55ce0a7d8dbd842c9a3c435c5b7",
+  "subject": "Vellumreach Systems: Software Engineer",
+  "sender_name": "Vellumreach Systems recruiting",
+  "body": "Good morning William,\n\nThank you for the previous conversation about {{role}}. {{company}} would now like you to attend {{round}}, {{event_start}} through {{event_end}}. Please tell us if the time conflicts with an existing commitment so we can find another slot.\n\nReference f56ce2bb9eea497. Details: https://candidateweald.example/reference/cf56ce2bb9eea497\nRecruiter"
+}

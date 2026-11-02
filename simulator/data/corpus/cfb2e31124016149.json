@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfb2e31124016149",
+  "fingerprint": "7b6af43b47981c221fe5dd2bb35e3ca7da4f833996946396c1537a04383f27d2",
+  "subject": "Ashenwold Systems: Forward Deployed Engineer",
+  "sender_name": "Ashenwold Systems recruiting",
+  "body": "Good morning William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference fb2e31124016149. Details: https://stagebriar.example/reference/cfb2e31124016149\nRecruiter"
+}

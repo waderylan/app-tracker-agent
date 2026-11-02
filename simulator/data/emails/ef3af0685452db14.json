@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ef3af0685452db14",
+  "fingerprint": "685ac964c08dde83d87604321a966a66e75273f99b1d89489ac082c6962fc6f7",
+  "subject": "Cairnweald Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Cairnweald Systems recruiting",
+  "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference f3af0685452db14. Details: https://candidateweald.example/reference/ef3af0685452db14\nTalent coordinator"
+}

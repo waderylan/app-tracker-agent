@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c657609e79d065f5",
+  "fingerprint": "12299946ff14bf46c7db2d3547ec40906f26e84ba810a675463ce97f6e9d2201",
+  "subject": "Ashenquay Systems: Applied AI Engineer - Platform",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 657609e79d065f5. Details: https://talentfen.example/reference/c657609e79d065f5\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

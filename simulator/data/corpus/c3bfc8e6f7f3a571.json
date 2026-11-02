@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3bfc8e6f7f3a571",
+  "fingerprint": "8de111ffe06aee0ed97266a3e5eb7c136c2768ef86959b913bcb32207f523587",
+  "subject": "Briarhollow Systems: Applied AI Engineer - Platform",
+  "sender_name": "Briarhollow Systems recruiting",
+  "body": "William,\n\nOur engineers have finished their initial review and are still collecting feedback on {{role}} at {{company}}. There is no decision to share today. We will contact you when we have a concrete next step; no meeting has been scheduled.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns {{role}} only.\n\nReference 3bfc8e6f7f3a571. Details: https://candidateweald.example/reference/c3bfc8e6f7f3a571\nHiring operations"
+}

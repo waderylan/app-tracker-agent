@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e3a0cf7e77f1d42b",
+  "fingerprint": "843b7f5f5932f029dff039f9bb09a81603a319c755d645265ead27d902508f9d",
+  "subject": "Eldervale Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Eldervale Systems recruiting",
+  "body": "Hi,\n\nSubmission complete: {{company}}, {{role}}, {{applied_date}}. This opening focuses on {{stack}}. Recruiting has received the information you entered and will assess it against the role requirements. Please retain the application reference below.\n\nReference 3a0cf7e77f1d42b. Details: https://talentfen.example/reference/e3a0cf7e77f1d42b\nPeople team"
+}

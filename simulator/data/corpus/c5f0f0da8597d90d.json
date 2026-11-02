@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5f0f0da8597d90d",
+  "fingerprint": "8ed095009ad501ca1518413434032529c4fc824d6a8af410e376b1fd922bd3f4",
+  "subject": "Mintfen Brokerage: For your records",
+  "sender_name": "Mintfen Brokerage",
+  "body": "Mintfen Brokerage completed the scheduled contribution to {{canary}}. We credited $125.00 to the account. The confirmation is available in the activity history. This email is an account receipt rather than a request for information.\n\nNotice 5f0f0da8597d90d. https://brokerage.example/notice/c5f0f0da8597d90d"
+}

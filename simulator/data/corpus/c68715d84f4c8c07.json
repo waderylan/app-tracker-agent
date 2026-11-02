@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c68715d84f4c8c07",
+  "fingerprint": "210f84992b5e458de2fb5eb4bb78e9a509ef1fef4a665956bfb062db99beb2b2",
+  "subject": "Dapplecombe Systems: Forward Deployed Engineer",
+  "sender_name": "Dapplecombe Systems recruiting",
+  "body": "William,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 68715d84f4c8c07. Details: https://stagebriar.example/reference/c68715d84f4c8c07\nHiring operations"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c94614d41bab11fe",
+  "fingerprint": "9351a23ff0252853086ce34a56878202d9ffad0b8c9baf4b0c12a2f6ed55430a",
+  "subject": "Ashenwick Systems: Applied AI Engineer",
+  "sender_name": "Ashenwick Systems recruiting",
+  "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 94614d41bab11fe. Details: https://ledgerfern.example/reference/c94614d41bab11fe\nTalent coordinator"
+}

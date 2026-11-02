@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ee9bdbd6a098e56b",
+  "fingerprint": "73f985043f6ea9ca207f26f12740a9e6b2db05d778ab75abff2dea1d9937ac55",
+  "subject": "Briarmere Systems: Developer Relations Engineer - Product",
+  "sender_name": "Briarmere Systems recruiting",
+  "body": "William,\n\n{{company}} has recorded your application dated {{applied_date}} for {{role}}. The advertised technical environment is {{stack}}. The team reviews applications in batches, so an update may take some time. Please keep this message for your records.\n\nReference e9bdbd6a098e56b. Details: https://stagebriar.example/reference/ee9bdbd6a098e56b\nHiring operations"
+}

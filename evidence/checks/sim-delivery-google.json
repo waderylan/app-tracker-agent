@@ -1,0 +1,21 @@
+{
+  "ts": "2026-11-02T18:35:30.875Z",
+  "fixture": false,
+  "status": "passed",
+  "checks": {
+    "message_dates": true,
+    "threading": true,
+    "unread": true,
+    "inbox": true,
+    "invitation_time": true
+  },
+  "imported_messages_retained": 2,
+  "calendar_cleaned_up": true,
+  "attempts": 3,
+  "total_probe_messages_retained": 6,
+  "corrections": [
+    "Set INBOX,UNREAD together and disable spam classification for synthetic domains",
+    "Use ordinary ASCII subject headers for matching reply threads",
+    "Compare Gmail and Calendar timestamps at the CLI second precision"
+  ]
+}

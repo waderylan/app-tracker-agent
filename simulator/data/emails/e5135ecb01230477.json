@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e5135ecb01230477",
+  "fingerprint": "48535c0e71a12e2eb049873c9a99d37edffa248b3cf4c5d0fb713e477007be13",
+  "subject": "Morrowfen Robotics: Forward Deployed Engineer",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hi,\n\nI am recruiting for {{role}} at {{company}} and thought your engineering background could be relevant. The team works with {{stack}}. Would you be interested in an initial conversation? No application submission is required to reply to this outreach.\n\nReference 5135ecb01230477. Details: https://hirewold.example/reference/e5135ecb01230477\nPeople team"
+}

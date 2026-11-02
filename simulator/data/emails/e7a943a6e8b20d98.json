@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "e7a943a6e8b20d98",
+  "fingerprint": "dd2a5f7e2662c45c21891d895c6d208c13e6113318f113e36175fd243b81fe8e",
+  "subject": "Re: Briarmere Systems: Applied AI Engineer - Platform",
+  "sender_name": "Briarmere Systems recruiting",
+  "body": "Hi William,\n\nWe would like to move your {{role}} application at {{company}} forward. The next meeting is {{round}}, beginning {{event_start}} and ending {{event_end}}. Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 7a943a6e8b20d98. Details: https://stagebriar.example/reference/e7a943a6e8b20d98\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

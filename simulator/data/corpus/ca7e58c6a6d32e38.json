@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca7e58c6a6d32e38",
+  "fingerprint": "602cb95ea040ef2e289af9194b5f5e48ca9f578a7c5492a7499228cc467ba1b3",
+  "subject": "Ashenquay Systems: ML Engineer - Product",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference a7e58c6a6d32e38. Details: https://talentfen.example/reference/ca7e58c6a6d32e38\nTalent coordinator"
+}

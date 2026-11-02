@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c619559b7a0cfe8f",
+  "fingerprint": "c2662b506daffb64f3a904c252e5fde91dc5e3070cec04ec01f1b2fd05d2f2fe",
+  "subject": "Morrowfen Robotics: Applied AI Engineer - Platform",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hello William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference 619559b7a0cfe8f. Details: https://hirewold.example/reference/c619559b7a0cfe8f\nRecruiting team",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

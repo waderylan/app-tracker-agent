@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e3d5a3d0634ccdc5",
+  "fingerprint": "ec679c5663bdd464c695946818d25ebf6d8e5e7f441094b05fbc903410039dd6",
+  "subject": "Thistlemere Data: Software Engineer",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Hi William,\n\nThank you for applying to {{company}}. Your {{role}} application was submitted on {{applied_date}}. The position involves {{stack}}. This receipt confirms submission only; it does not schedule an interview or require a reply.\n\nReference 3d5a3d0634ccdc5. Details: https://rosterquay.example/reference/e3d5a3d0634ccdc5\nTalent coordinator"
+}

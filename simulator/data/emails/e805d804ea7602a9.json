@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "e805d804ea7602a9",
+  "fingerprint": "5ebf7032c4e6e94fff93481473d106e581ebe6844f889fa6cd1f5f1239dc66c7",
+  "subject": "Re: Cinderquay Analytics: ML Engineer",
+  "sender_name": "Cinderquay Analytics recruiting",
+  "body": "Hi William,\n\nFollowing the feedback from the team, we are arranging {{round}} at {{company}} for {{role}}. The proposed slot runs from {{event_start}} to {{event_end}}. This is an interview invitation, not a hiring decision. Please confirm your availability.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 805d804ea7602a9. Details: https://talentfen.example/reference/e805d804ea7602a9\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

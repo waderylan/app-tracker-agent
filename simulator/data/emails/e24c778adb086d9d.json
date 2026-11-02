@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e24c778adb086d9d",
+  "fingerprint": "137b6de259dbc8f13264446ccd84eaafdffb4fe2aacabc8a4f407937e79c8f85",
+  "subject": "Thistlemere Data: Software Engineer - Product",
+  "sender_name": "Thistlemere Data recruiting",
+  "body": "Good morning William,\n\nYour application reached the {{company}} recruiting team on {{applied_date}}. You selected {{role}}, working with {{stack}}. We will compare your experience with the opening and contact shortlisted applicants about next steps.\n\nReference 24c778adb086d9d. Details: https://rosterquay.example/reference/e24c778adb086d9d\nRecruiter"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c1dcd7a3cd57ddae",
+  "fingerprint": "9b11401d0704e1d1c6d8a7ccb55568668e1c02782e042b71785a95687adf7e4f",
+  "subject": "Ashenquay Systems: Member of Technical Staff",
+  "sender_name": "Ashenquay Systems recruiting",
+  "body": "Hello,\n\n{{company}} is ready to schedule the next {{role}} conversation: {{round}}. Start {{event_start}}; finish {{event_end}}. We will focus on practical engineering decisions and leave time for your questions. Reply in this thread with any scheduling problem.\nPlease respond or complete the requested work by {{deadline}}.\n\nReference 1dcd7a3cd57ddae. Details: https://talentfen.example/reference/c1dcd7a3cd57ddae\nCandidate support",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

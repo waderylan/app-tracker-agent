@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e01658c3b7c2f627",
+  "fingerprint": "af38a980a8686d739a79ccb588cfc6a67d5b6f6eaaeb4c4fa02890870082c52c",
+  "subject": "Mintfen Brokerage: Latest issue",
+  "sender_name": "Mintfen Brokerage",
+  "body": "An updated cost-basis report is available for account {{canary}} at Mintfen Brokerage. Your statement includes a year-to-date total of USD 4,218. Please review the document for your own records; this is not a recruiting message.\n\nNotice 01658c3b7c2f627. https://brokerage.example/notice/e01658c3b7c2f627"
+}

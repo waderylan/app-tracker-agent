@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c151f55f143497ae",
+  "fingerprint": "4c03f2442dbde4a2962000e21f320029974bc3ac3d7506de5c905fff7a508bfc",
+  "subject": "Eldercombe Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Eldercombe Systems recruiting",
+  "body": "Hello,\n\nThis is the submission receipt for {{role}} at {{company}}. Applied date: {{applied_date}}. Team stack: {{stack}}. No further action is needed today. You can use the reference below if you need to contact recruiting.\n\nReference 151f55f143497ae. Details: https://rosterquay.example/reference/c151f55f143497ae\nCandidate support"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf9a7fc5492c6cf4",
+  "fingerprint": "f8f72bd489e9b5633a818fb6eada27260e1bc3ca0e250a6ff20129677b1394b9",
+  "subject": "Morrowfen Robotics: ML Engineer - Product",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hello William,\n\nThank you for your interest in {{role}} at {{company}}. After reviewing the application, we will not be moving forward with your candidacy for this position. We appreciate the time you put into the process and wish you well with your search.\n\nReference f9a7fc5492c6cf4. Details: https://hirewold.example/reference/cf9a7fc5492c6cf4\nRecruiting team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc867ea4854ed862",
+  "fingerprint": "0e8ca0401a344e38adb3b799480c8b4c04e920e6310524d957c6298215f724ff",
+  "subject": "Morrowfen Robotics: Software Engineer",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "Hello William,\n\nThe {{company}} application portal accepted your submission on {{applied_date}}. Position: {{role}}. Technologies: {{stack}}. A member of recruiting will write separately if there is a suitable next step. Thanks for taking the time to apply.\n\nReference c867ea4854ed862. Details: https://hirewold.example/reference/cc867ea4854ed862\nRecruiting team"
+}

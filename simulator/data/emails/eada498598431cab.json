@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "eada498598431cab",
+  "fingerprint": "e775f0398e41ceaa9aa61b7ab33406477e5a90395f28383073ba830471748535",
+  "subject": "Ashenwick Systems: Software Engineer - Product",
+  "sender_name": "Ashenwick Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference ada498598431cab. Details: https://ledgerfern.example/reference/eada498598431cab\nRecruiting team"
+}

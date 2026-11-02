@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "e70cd4c4a3764eac",
+  "fingerprint": "583083772f949e689f737b4dfa30667d04e844929391018e1e964a6922365c84",
+  "subject": "Ashenvale Systems: Software Engineer - Product",
+  "sender_name": "Ashenvale Systems recruiting",
+  "body": "Hi,\n\nWe have your details for the {{role}} opening. {{company}} received the application on {{applied_date}}; the team uses {{stack}}. A hiring-team review comes next. This automated message is not an invitation to an assessment.\n\nReference 70cd4c4a3764eac. Details: https://candidateweald.example/reference/e70cd4c4a3764eac\nPeople team"
+}
