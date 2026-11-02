@@ -184,6 +184,11 @@ export async function runBoot(env = process.env) {
     for (const name of source) if (/^(SOUL|USER|IDENTITY)\.md$/.test(name)) {
       try { await copyFile(join(seed, name), join(workspaceDir, name), 1); } catch (error: any) { if (error.code !== 'EEXIST') throw error; }
     }
+    const skillsSeed = resolve(fileURLToPath(new URL('../skills-seed', import.meta.url)));
+    for (const name of await readdir(skillsSeed).catch(() => [])) {
+      await mkdir(join(workspaceDir, 'skills', name), { recursive: true });
+      await copyFile(join(skillsSeed, name, 'SKILL.md'), join(workspaceDir, 'skills', name, 'SKILL.md'));
+    }
     if (env.GOG_KEYRING_DIR) {
       const keyring = join(stateDir, 'config/gogcli/keyring');
       await mkdir(dirname(keyring), { recursive: true, mode: 0o700 });

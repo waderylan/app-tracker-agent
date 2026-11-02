@@ -10,6 +10,7 @@ COPY --chown=node:node deploy ./deploy
 COPY --chown=node:node plugin ./plugin
 COPY --chown=node:node pipeline ./pipeline
 COPY --chown=node:node workspace ./workspace-seed
+COPY --chown=node:node skills ./skills-seed
 RUN chmod -R go-w /opt/a3 && mkdir -p /mnt/agent-state && chown node:node /mnt/agent-state
 USER node
 ENV NODE_ENV=production GOG_KEYRING_BACKEND=file OPENCLAW_DEBUG_MODEL_TRANSPORT=1

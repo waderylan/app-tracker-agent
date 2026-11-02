@@ -964,3 +964,11 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Search budget reserves before HTTP and counts uncertain requests; local budget cache is reconciled against both search streams. Blocked raw queries are logged as [blocked], preserving the no-email-content log requirement. No automatic retry or page fetch exists.
 - Weather returns Celsius, explicit source/license, and one to seven forecast days; failure is surfaced without invented weather. HTTP transport is replaceable for synthetic tests.
 - Boundary: synthetic HTTP responses only; no paid or live search call made.
+
+### P3-8 review
+
+- Status: done locally. Five project skills and synthetic SOUL.md/USER.md/IDENTITY.md are complete. Image inputs and boot copy project skill files into workspace/skills; no deployed instance was changed.
+- Acceptance: node plugin/phase3.ts demo -> PASS; evidence/demo/local-tool-transcript.md inspected. The transcript exercises processed mail, every tool, draft rejection/approval/replay, calendar creation, KB fold/forget and status correction through registered handlers.
+- Personalization: the actual poll writes a changed sign-off into USER.md Learned; the demonstration draft author then applies that guidance. This verifies data flow, not language-model adherence.
+- Fallback: SOUL.md and detailed tool descriptions carry privacy/approval/preference rules when skills_read is denied, as Phase 0 found. Workspace content remains fictional.
+- Pinned OpenClaw loading and agent tool-loop checks follow in P3-9.
