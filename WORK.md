@@ -2,6 +2,13 @@
 
 ## Phase 4 briefs
 
+### P4-3 review
+
+- Status: done locally. Ten ordered briefing sections use current source metadata/calendar state, bounded preferences, shared weather and NIM job-only narrative. Non-job summaries are templated after model writing and never enter its request.
+- Acceptance: node tests/check.ts briefing -> PASS; evidence/checks/briefing.txt and evidence/demo/replay-briefing.txt inspected. Tests exercise the actual poll, structured writer/router, file Telegram sink, source-time follow-ups, weather/NIM fallback and interrupted multi-message delivery.
+- Delivery: a per-day sent-marker stops completed duplicates. Local prepared-message receipts retain acknowledged chunks so an ordinary retry does not resend them or regenerate its narrative. An ambiguous remote acknowledgement or loss of unsnapshotted local receipts can still duplicate a partial message after a crash; no exactly-once API claim is made.
+- Assumptions: without any recap marker, the new-mail window is the preceding 24 hours. Short detail lowers bounded list sizes but retains all ten sections. Source outages do not invent weather, calendar entries or follow-up dates.
+
 ### P4-2 review
 
 - Status: done locally. Shared views provide Los Angeles day boundaries, snapshot conflicts, weekday gaps, the largest free block and a usable preparation window before the nearest target. Job tools and later recaps share one statistics implementation.

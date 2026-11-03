@@ -1,0 +1,34 @@
+Local actual briefing; synthetic poll/model responses and Telegram file sink.
+Morning briefing — 2026-11-10
+
+1. Weather
+- Los Angeles: 12–22 °C; 10% precipitation; clear. Source: Open-Meteo.
+
+2. Today's schedule
+- None.
+
+3. Free time
+- Nov 10, 09:00 PST to Nov 10, 18:00 PST.
+- Prep for Fable oa_expiry: Nov 10, 09:00 PST to Nov 10, 18:00 PST.
+
+4. Deadlines in the next 7 days
+- Fable, AI Engineer: oa_expiry, Nov 11, 10:00 PST.
+
+5. Job update
+- Fable has an assessment deadline tomorrow.
+
+6. Follow-ups due
+- Fable, AI Engineer (rx02hdb); last inbound Nov 02, 04:00 PST.
+
+7. Inbound outreach
+- None.
+
+8. Other mail
+- PRIVATE_SUMMARY_ONLY: statement available.
+
+9. Pending approvals
+- None.
+
+10. New job emails
+- None.
+PASS
