@@ -130,6 +130,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L47 | `/jobstatus` correction command | 3.1 |
 | L48 | Simulator response hours and overlapping timelines | SIMULATOR_SPEC 4.2, 4.5 |
 | L49 | Simulator offer target and hiring-process setbacks | SIMULATOR_SPEC 4.3, 7 |
+| L50 | Source-grounded time extraction and code-owned UTC conversion | 5.10, 6.9 |
 
 ## 1. Overview
 
@@ -482,7 +483,7 @@ Parameters are tuned on the dev split and frozen before the test split is scored
 ### 5.4 Triage order and queueing
 
 1. Rules: known ATS, OA, and scheduling sender domains, and replies in tracked threads, are job-related with no model call (logged `route: rule`).
-2. Gemma triages the rest.
+2. Gemma triages the rest. A local subscription check keeps job-board recommendations and digests non-job even if Gemma returns job; log that exclusion before any cloud request.
 3. Gemma unreachable: undecided and non-job summary work is marked pending. Nothing goes to a cloud model.
 4. The domain list contains ATS, OA, and scheduling vendors only, never job boards.
 5. Pending items are retried in batches each run (batch size set in config). Pending items older than 24 hours raise a health alert.
@@ -562,6 +563,7 @@ Agent-turn routing (OpenAI versus Ollama):
 
 - Role: Jev (TypeSafe, through the Vercel AI Gateway on the owner's credits) is the primary classifier for `{label, stage}` on redacted job emails. It is a decision model: the label set and stage set (section 6.1) are its choice lists. It cannot generate free text.
 - NIM extracts `deadline` only when the label requires one (`invite` with stage `oa` or `take_home`, `deadline_reminder`, `offer`) and `event_start` and `event_end` for `invite` and `scheduling_update`, which L44 matching needs (A7). The classification output shape is in section 6.9.
+- L50: models identify the date/time text and timezone written in the email; application code resolves dates and converts to UTC. Explicit UTC/offset timestamps retain their instant. IANA timezone conversion uses the event date, including daylight-saving changes. Source text supports every accepted time; missing, contradictory or ambiguous times are withheld and flagged for review. Existing calendar matching remains strict. Internal source spans stay in memory; journal timestamps retain the section 6.9 UTC contract.
 - Escalation: if Jev's top-choice probability is below the threshold, the email also goes to NIM, NIM's answer wins, and both are logged (`confidence`, `escalated` in the routing log).
 - Threshold: initial 0.80, set before the benchmark. A calibration check on the dev split compares stated probability with observed accuracy in bins. If observed accuracy is more than 10 points below stated, escalation reverts to the structural signals (section 5.3).
 - Fallback chain: Jev, NIM, Gemma provisional, queue. Each step is logged with its reason (section 5.8).
@@ -707,6 +709,8 @@ Other streams:
 - No schema has a field that can hold an email body, and the validators reject the keys `raw`, `html`, `email_body`, and `content`. Draft text is redacted text in `draft_text`.
 
 Runtime configuration (one validated file plus secrets): allowlist, approver IDs, `allowFrom` IDs, ATS, OA, scheduling and agency domain lists, the A5 thresholds, the canary list path, search limits (maximum query length, per-call and daily caps), the Jev threshold and gate result, and paths for the state directory, clock file, and flag file.
+
+Classification time strings are transient source phrases under L50 (section 5.10). Only code-resolved UTC instants enter the journal; uncertain fields are null and raise a review notice.
 
 Interfaces (each with a fixture implementation for tests):
 
