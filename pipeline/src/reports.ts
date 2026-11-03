@@ -12,7 +12,7 @@ import { createRouter } from '../../router/router.ts';
 import { ModelError,type ModelClient } from '../../router/clients.ts';
 import { SourceError,type MailSource,type CalendarSource } from './adapters/sources.ts';
 import type { TelegramSink } from './adapters/telegram.ts';
-import { dayRange,effectiveEmails,preferences,roleFamily,followupsDue,scheduleView,jobStats } from './views.ts';
+import { dayRange,effectiveEmails,preferences,roleFamily,followupsDue,scheduleView,jobStats,openDeadlines } from './views.ts';
 import { pendingWork } from './alerts.ts';
 import { writeJob,writingSchemas } from './writing.ts';
 
@@ -53,8 +53,8 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
   const since=recaps.at(-1)?.ts ?? new Date(now.getTime()-86400000).toISOString();
   const incoming=effectiveEmails(state.journal).filter(row=>Date.parse(row.ts)>Date.parse(since)&&Date.parse(row.ts)<=now.getTime());
   const jobs=incoming.filter(row=>row.triage==='job'&&!row.duplicate_of);
-  const deadlines=records.flatMap(r=>Object.entries(r.deadlines).filter(([kind])=>['oa_expiry','take_home_due','offer_decision'].includes(kind)).map(([kind,d]:[string,any])=>({...d,kind,company:r.company,role:r.role,record_id:r.id}))).filter(d=>Date.parse(d.at)>now.getTime()&&Date.parse(d.at)<=now.getTime()+7*86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
-  const targets=[...deadlines.map(d=>({at:d.at,description:`${d.company} ${d.kind}`})),...records.flatMap(r=>r.events.map(e=>({at:e.event_start,description:`${r.company} ${r.stage}`})))];
+  const deadlines=records.flatMap(r=>openDeadlines(r).filter(([kind])=>['oa_expiry','take_home_due','offer_decision'].includes(kind)).map(([kind,d])=>({...d,kind,company:r.company,role:r.role,record_id:r.id}))).filter(d=>Date.parse(d.at)>now.getTime()&&Date.parse(d.at)<=now.getTime()+7*86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  const targets=[...deadlines.map(d=>({at:d.at,description:`${d.company} ${d.kind}`})),...records.flatMap(r=>r.events.map(e=>({at:e.event_start,description:`${r.company} ${r.stage}`})))].filter(target=>Date.parse(target.at)>now.getTime());
   const schedule=scheduleView(state.events,today.since,today.until,targets),linked=new Set(records.flatMap(r=>r.events.map(e=>e.calendar_event_id)));
   let weather='Weather unavailable.';
   try {const row=(await options.weather.forecast(1)).forecast[0];weather=`Los Angeles: ${row.low}–${row.high} °C; ${row.precipitation_chance}% precipitation; ${row.condition}. Source: Open-Meteo.`;}catch{}
@@ -80,7 +80,7 @@ async function recapText(options:ReportOptions,store:ReturnType<typeof jsonl>,ro
   const state=await loadReportState(options,store,now),today=dayRange(now),tomorrow=dayRange(now,1),records=[...state.records.values()];
   const inDay=(row:any)=>Date.parse(row.ts)>=Date.parse(today.since)&&Date.parse(row.ts)<=now.getTime();
   const emails=effectiveEmails(state.journal).filter(inDay),jobs=emails.filter(e=>e.triage==='job'&&!e.duplicate_of);
-  const deadlines=records.flatMap(r=>Object.entries(r.deadlines).map(([kind,d]:[string,any])=>({...d,kind,company:r.company,role:r.role}))).filter(d=>Date.parse(d.at)>=Date.parse(tomorrow.since)&&Date.parse(d.at)<Date.parse(tomorrow.until)).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  const deadlines=records.flatMap(r=>openDeadlines(r).map(([kind,d])=>({...d,kind,company:r.company,role:r.role}))).filter(d=>Date.parse(d.at)>=Date.parse(tomorrow.since)&&Date.parse(d.at)<Date.parse(tomorrow.until)).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   const schedule=scheduleView(state.events,tomorrow.since,tomorrow.until),stats=jobStats(records,now);
   const ledger=await store.readAll(['ledger']),pending=pendingWork(ledger);
   const summaries=[...new Map(state.journal.filter(row=>row.type==='poll_summary'&&inDay(row)).map(row=>[row.run_id,row])).values()],latest=summaries.at(-1);

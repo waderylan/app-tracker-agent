@@ -3,31 +3,31 @@ TAP version 13
 # Subtest: calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
 ok 1 - calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
   ---
-  duration_ms: 212.7906
+  duration_ms: 249.5272
   type: 'test'
   ...
 # Subtest: pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
 ok 2 - pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
   ---
-  duration_ms: 160.8013
+  duration_ms: 193.2529
   type: 'test'
   ...
 # Subtest: weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
 ok 3 - weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
   ---
-  duration_ms: 2.7488
+  duration_ms: 2.8414
   type: 'test'
   ...
 # Subtest: production calendar adapter uses pinned creation command without attendees or updates
 ok 4 - production calendar adapter uses pinned creation command without attendees or updates
   ---
-  duration_ms: 0.7492
+  duration_ms: 0.6044
   type: 'test'
   ...
 # Subtest: job records reconcile deleted and rescheduled linked events without changing historical journal entries
 ok 5 - job records reconcile deleted and rescheduled linked events without changing historical journal entries
   ---
-  duration_ms: 78.5736
+  duration_ms: 89.2677
   type: 'test'
   ...
 1..5
@@ -38,6 +38,6 @@ ok 5 - job records reconcile deleted and rescheduled linked events without chang
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1372.0521
+# duration_ms 1570.883
 
 PASS

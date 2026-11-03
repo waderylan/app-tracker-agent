@@ -4,31 +4,31 @@ TAP version 13
 # Subtest: fixtures filter by source time and return isolated memory copies
 ok 1 - fixtures filter by source time and return isolated memory copies
   ---
-  duration_ms: 3.1649
+  duration_ms: 2.6814
   type: 'test'
   ...
 # Subtest: gog normalizes RFC headers and MIME without writing or logging bodies
 ok 2 - gog normalizes RFC headers and MIME without writing or logging bodies
   ---
-  duration_ms: 27.5061
+  duration_ms: 22.2919
   type: 'test'
   ...
 # Subtest: message and calendar pagination preserve all results and detect repeated tokens
 ok 3 - message and calendar pagination preserve all results and detect repeated tokens
   ---
-  duration_ms: 2.7254
+  duration_ms: 2.0806
   type: 'test'
   ...
 # Subtest: the process executor rejects mutation commands before spawning gog
 ok 4 - the process executor rejects mutation commands before spawning gog
   ---
-  duration_ms: 0.6809
+  duration_ms: 0.5625
   type: 'test'
   ...
 # Subtest: read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
 ok 5 - read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
   ---
-  duration_ms: 1.063
+  duration_ms: 0.8767
   type: 'test'
   ...
 1..5
@@ -39,6 +39,6 @@ ok 5 - read-only linked-event lookup normalizes reschedules, missing/cancelled e
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 239.3759
+# duration_ms 196.8799
 
 PASS

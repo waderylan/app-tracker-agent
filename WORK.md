@@ -1,6 +1,24 @@
 # WORK
 
+## Phase 4 final review
+
+- Branch/worktree: phase/4 in ../hw3-wt/phase-4, from synchronized main/origin/main 806d3b4. Main was clean and remote was already current before creating this worktree; no existing work needed merging.
+- P4-1 through P4-9 are done with inspected local evidence. Commands: node pipeline/phase4.ts verify; node pipeline/phase4.ts runtime; node pipeline/phase4.ts gate. Required replay-day, briefing and recap artifacts exist. LOCAL_GATE=PASS and PHASE4_GATE=PASS.
+- Regression checks: node simulator/integration.ts verify; node plugin/phase3.ts verify, runtime and container. The actual Phase 3 tool loop and approval controls still pass with current source. Its gate retains local PASS / full-phase BLOCKED, expected exit 2, for inherited IT-1. No classifier tuning or benchmark qualification occurred.
+- Runtime: actual pinned OpenClaw command jobs, built-image CLI as UID 1000 with network disabled, five-job boot inventory, effective tool isolation, graceful snapshot and fresh-state restore pass. Morning/evening delivery and alerts are verified through recording sinks, not real Telegram. Current cloud deployment remains the documented Phase 3 instance.
+- Review: executable missing-artifact negative control, complete-base whitespace inspection, changed-file credential scan, allowed-path inspection and protected-file comparison pass. Original specs, persona, simulator corpus, failed live evaluation, main/origin/main and PROCESS_LOG.md are unchanged. No cloud changes, real Google writes, paid model/search calls, push or merge occurred during Phase 4 implementation.
+- Handoff: README.md and pipeline/README.md document verification, job entry points and future deployment inputs. Scheduled production jobs require the configured canary file and existing account/model/Telegram setup before deployment. No Phase 4 item requires an attended local check. Proposed Backlog items: none.
+
 ## Phase 4 briefs
+
+### P4-6 review
+
+- Status: done locally. The built-in simulator adapter invokes the actual poll, briefing and recap, uses the replay clock and delivered RFC822/calendar files, and receives no plan truth. Search uses the shared client; the existing env-file loader now includes the Tavily key for prep.
+- Acceptance: node tests/check.ts replay-day -> PASS; evidence/checks/replay-day.txt and evidence/demo/replay-briefing.txt / replay-recap.txt. A complete synthetic day and a second run after reset exercise actual native HTTP model clients, privacy scans, cached prep, one linked-interview alert and one daily report of each kind.
+- Reset removes report markers and prepared delivery receipts as well as journal/actions/routing state. Search credit reservations remain intact so playback reset cannot erase already spent budget. Custom adapters can still report missing jobs explicitly.
+- Regression corrections: failed Telegram alert delivery is left retryable without discarding processed work; recovered rejection and review notices each send once. Closed applications and completed assessment stages do not generate stale deadline alerts. Past interviews do not become briefing prep targets. Provisional correction cannot leave header links to removed records or reuse prep for a prior stage/time; corrected outreach/application origins agree with the final label.
+- Verification: Phase 4 behavioral checks, pinned scheduler, built-image job CLI, startup/isolation/snapshot/restore, Phase 1/2 and simulator integration, Phase 3 local controls and built-image registration pass. Required gate artifacts exist; evidence/checks/phase4-gate.txt records LOCAL_GATE=PASS and PHASE4_GATE=PASS. Removing replay-day evidence fails the gate; restoring the original bytes restores PASS.
+- Boundaries: synthetic/scripted fixtures establish control flow and integration. No live provider accuracy, Telegram delivery, Google writes, paid search, deployment or full benchmark claim. Inherited failed evaluation files and Jev qualification remain unchanged. Proposed Backlog items: none.
 
 ### P4-9 review
 
@@ -24,13 +42,14 @@
 - Cache identity is derived from the journal's latest source before the cache entry, so new source/stage/time revisions invalidate notes without adding shared fields. Current linked-event times govern future/past checks; deleted events are not prepared.
 - Seeding keeps prep/search off; the first live poll prepares only still-future interviews. No paid search/model calls or account effects were made.
 
-### P4-5 implementation review
+### P4-5 review
 
-- Status: CLI/declaration checks pass; actual pinned scheduler execution is reserved for the final runtime check before marking done.
-- Acceptance so far: node tests/check.ts cron-boot and node tests/check.ts boot -> PASS. Real CLI subprocesses load only explicit synthetic fixtures under local-test mode and write actual journal/sent markers through recording sinks.
+- Status: done locally. CLI/declaration checks and actual pinned OpenClaw scheduler execution pass.
+- Acceptance: node tests/check.ts cron-boot and node tests/check.ts boot -> PASS. node pipeline/phase4.ts runtime -> PASS; phase4-runtime.json, phase4-container.json and phase4-boot.txt inspected. Actual cron run executes poll/report commands through explicit synthetic fixtures and recording sinks; repeated registrations converge to five jobs and repeated report executions leave one daily marker each. No additional agent model turns are made by command jobs.
 - Scheduler: five stable command declarations, no model-turn payloads or announce delivery. One cron expression cannot express each report's three nonuniform times as one job, so each report declaration has six quarter-hour candidate ticks; the command admits exactly the three specified Los Angeles times. Other ticks exit before report generation. The completed daily marker still prevents duplicate catch-up delivery.
 - Production runner: uses the existing pipeline grant, native model clients, configured canary file, shared search/weather and Telegram sink. It has no approved-write adapter. Missing canary configuration fails closed; that file must exist before future deployment enables live polling.
 - Regression integration: the production-image restart harness now expects the five named command jobs, retaining its non-root/isolation/restore checks. Deployment remains unchanged.
+- Runtime-rig diagnosis: the first isolation read needed a session; a local stub creates that session. A symlinked /opt/a3 path made the CLI's direct-entry check skip execution; the rig now copies the app to its actual production path. Journal/Telegram assertions caught the no-op despite a successful scheduler exit. The real production image also executes its CLI with networking disabled.
 
 ### P4-4 review
 
@@ -64,7 +83,7 @@
 - Branch: phase/4 in ../hw3-wt/phase-4, based on main/origin/main 806d3b4. All worktrees were clean; remote main was already current. No uncommitted work needed merging.
 - Shared boundaries: no deployment, real Google/Telegram writes, credential reads, paid model/search calls, Git push/merge after branch creation, classifier prompt tuning, benchmark corpus edits or PROCESS_LOG.md changes. Preserve the inherited quality failures and closed Jev qualification gate.
 - Network: locked npm install; cached pinned local Docker images; loopback synthetic model/HTTP servers only. Local fixtures and recording sinks verify effects. Current deployment remains the Phase 3 instance described in docs/DEPLOYMENT.md.
-- Allowed paths: pipeline/, router/clients.ts (connectivity probe only), deploy/gateway.ts, deploy/jobs.ts, deploy/boot.ts, deploy/local/phase1.ts, plugin/state.ts and plugin/service.ts (shared projection integration only), simulator/src/phase2-pipeline.ts and simulator UI status text, tests/, evidence/checks/, evidence/demo/, evidence/routing/ratelimit-sim.jsonl, evidence/isolation/startup-report-local.json, evidence/persistence/snapshot-restore-local.txt, README.md, SCOPE.md (P4 statuses), and WORK.md. Owning specs remain unchanged. One-off diagnostics stay in scratch/phase4/.
+- Allowed paths: pipeline/, router/clients.ts (connectivity probe only), deploy/gateway.ts, deploy/jobs.ts, deploy/boot.ts, deploy/local/phase1.ts, plugin/state.ts and plugin/service.ts (shared projection integration only), simulator/src/phase2-pipeline.ts, simulator/src/phase2-models.ts (existing env-file search-key pass-through), simulator/integration.ts and simulator/README.md (remove obsolete Phase 4 availability claims), simulator UI status text, tests/, evidence/checks/, evidence/demo/, evidence/routing/ratelimit-sim.jsonl, evidence/isolation/startup-report-local.json, evidence/persistence/snapshot-restore-local.txt, README.md, SCOPE.md (P4 statuses), and WORK.md. Owning specs remain unchanged. One-off diagnostics stay in scratch/phase4/.
 - Shared acceptance: node pipeline/phase4.ts verify; node pipeline/phase4.ts runtime; node simulator/integration.ts verify; Phase 3 local checks; node pipeline/phase4.ts gate. Inspect evidence before marking done. Local model fixtures do not qualify provider accuracy or establish live deployment health.
 
 ### P4-1 Alerts

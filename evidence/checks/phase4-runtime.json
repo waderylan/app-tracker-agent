@@ -1,0 +1,24 @@
+{
+  "environment": "pinned-openclaw-local-docker",
+  "version": "2026.10.9",
+  "scheduler": "actual command jobs, manually forced through cron run",
+  "stable_jobs": [
+    "briefing",
+    "logexport",
+    "poll",
+    "recap",
+    "snapshot"
+  ],
+  "command_only": true,
+  "background_model_jobs": false,
+  "effective_tools": 11,
+  "processed_emails": 1,
+  "poll_runs": 2,
+  "briefing_markers": 1,
+  "recap_markers": 1,
+  "duplicate_reports": 0,
+  "models": "explicit synthetic fixture clients",
+  "external_writes": 0,
+  "telegram_network_sends": 0,
+  "status": "PASS"
+}

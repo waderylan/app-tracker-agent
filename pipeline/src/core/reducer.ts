@@ -15,6 +15,12 @@ export function effectiveEmails(journal:any[]) {
   }
   return [...rows.values()];
 }
+export function prepMatches(cache:any,row:any,journal:any[]) {
+  if(!cache||!row)return false;
+  const index=journal.indexOf(cache);if(index<0)return false;
+  const previous=effectiveEmails(journal.slice(0,index)).filter(e=>e.record_id===row.record_id&&['invite','scheduling_update'].includes(e.label)&&!e.duplicate_of).at(-1);
+  return !!previous&&['email_id','label','stage','event_start','event_end'].every(key=>previous[key]===row[key]);
+}
 function replayJournal(journal:any[]) {
   const latest=new Map(effectiveEmails(journal).map(row=>[row.email_id,row])),first=new Map<string,any>();
   const revised=new Set<string>();
@@ -34,7 +40,7 @@ function replayJournal(journal:any[]) {
       if(row.type==='record_created') {
         if(!recordsWithApplications.has(row.record_id))continue;
         const source=latest.get(row.email_id);
-        rows.push(source?.label==='outreach'?{...row,origin:'sourced',applied_date:null}:row);continue;
+        rows.push({...row,origin:source?.label==='outreach'?'sourced':'applied',applied_date:source?.label==='outreach'?null:row.applied_date});continue;
       }
       if(row.type==='event_recorded'&&row.source!=='proposal'&&![...latest.values()].some(source=>source.record_id===row.record_id&&['invite','scheduling_update'].includes(source.label)&&source.event_start&&Math.abs(Date.parse(source.event_start)-Date.parse(row.event_start))<=300000))continue;
     }
@@ -92,7 +98,11 @@ export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map
     const cancelled=action.type==='calendar_proposed'&&journal.some(row=>row.type==='alert_sent'&&row.kind==='calendar_cancel'&&row.record_id===id&&Date.parse(row.ts)>=Date.parse(action.ts));
     if(['draft_created','calendar_proposed'].includes(action.type) && records.has(id) && !closed.has(action.action_id)&&!replaced&&!cancelled)records.get(id)!.pending.push(action.action_id);
   }
-  for(const record of records.values())record.provisional=(provisional.get(record.id)?.size ?? 0)>0;
+  const invites=new Map(effectiveEmails(journal).filter(e=>e.triage==='job'&&!e.duplicate_of&&['invite','scheduling_update'].includes(e.label)).map(e=>[e.record_id,e]));
+  for(const record of records.values()) {
+    record.provisional=(provisional.get(record.id)?.size ?? 0)>0;
+    if(record.prep&&!prepMatches(record.prep,invites.get(record.id),journal))record.prep=null;
+  }
   return records;
 }
 

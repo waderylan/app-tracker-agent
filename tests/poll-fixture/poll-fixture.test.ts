@@ -113,7 +113,8 @@ test('notification failure retries its saved intent next run and source auth fai
  try{
   const result=await f.run({telegram:{async send(){throw new TelegramSendError(503);}}});assert.equal(result.summary.pending_backlog,1);
   const calls=f.nim.requests.length;assert.equal((await f.run()).summary.pending_backlog,0);assert.equal(f.nim.requests.length,calls);
-  const notices=(await readFile(f.telegramPath,'utf8')).trim().split('\n');assert.equal(notices.length,1);
+  const notices=(await readFile(f.telegramPath,'utf8')).trim().split('\n').map(line=>JSON.parse(line));assert.equal(notices.length,2);
+  assert.equal(notices.filter(row=>row.text.startsWith('Review ')).length,1);assert.equal(notices.filter(row=>row.text.startsWith('rejection:')).length,1);
   const failed=await f.run({mail:{async list(){throw new SourceError('auth');},async get(){throw Error('must not fetch');}}});
   assert.ok(failed.summary.active_flags.includes('mail_auth_failure'));
  }finally{await f.close();}

@@ -96,7 +96,7 @@ export async function poll(options:PollOptions):Promise<any> {
       }
     } catch(error) {if(!(error instanceof SourceError))throw error;sourceFailed=true;flags.add(error.kind==='auth'?'mail_auth_failure':'mail_source_failure');}
     const processed=()=>new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
-    const messages=():LinkMessage[]=>[...processed().values()].filter(row=>row.triage==='job'&&metadata.has(row.email_id)).map(row=>{const mail=metadata.get(row.email_id)!;return {emailId:row.email_id,recordId:row.record_id,messageId:mail.messageId,threadId:mail.threadId,subject:mail.subject,label:row.label,receivedAt:mail.receivedAt,duplicateOf:row.duplicate_of};});
+    const messages=():LinkMessage[]=>{const records=reduceRecords(journal,actions,metadata);return [...processed().values()].filter(row=>row.triage==='job'&&metadata.has(row.email_id)&&records.has(row.record_id)).map(row=>{const mail=metadata.get(row.email_id)!;return {emailId:row.email_id,recordId:row.record_id,messageId:mail.messageId,threadId:mail.threadId,subject:mail.subject,label:row.label,receivedAt:mail.receivedAt,duplicateOf:row.duplicate_of};});};
     const catalog=[...metadata.entries()].sort((a,b)=>Date.parse(a[1].receivedAt)-Date.parse(b[1].receivedAt));
     const recheckFlags=await recheckProvisional({journal,actions,now,tasks,runId,batchSize:options.recheckBatchSize ?? 5,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
     recheckFlags.forEach(flag=>flags.add(flag));
@@ -167,7 +167,9 @@ export async function poll(options:PollOptions):Promise<any> {
     const projected=currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot);
     const pending=[...activeDrafts(orderedActions(actions),journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>!actions.some(row=>row.action_id===a.action_id&&row.type==='calendar_approved'))];
     for(const record of projected.values())record.pending=pending.filter(a=>a.record_id===record.id||record.message_ids.includes(a.source_email_id)).map(a=>a.action_id);
-    await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
+    try {
+      await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
+    }catch(error){if(!(error instanceof TelegramSendError))throw error;flags.add('alert_notice_pending');summary.active_flags=[...flags].sort();await write('journal',summary);}
     return {skipped:false,run_id:runId,summary,records:projected,calendarSnapshot:snapshot,router};
   } catch(error) {if(reportFailure)await reportFailure().catch(()=>{});throw error;}
   finally {await lock.release();}

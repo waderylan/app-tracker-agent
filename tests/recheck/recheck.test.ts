@@ -6,6 +6,7 @@ import { cloudText,ModelError } from '../../router/clients.ts';
 import { reduceRecords } from '../../pipeline/src/core/reducer.ts';
 import { pendingCalendarProposals } from '../../pipeline/src/calendar.ts';
 import { createService } from '../../plugin/service.ts';
+import { createFixtureSources } from '../../pipeline/src/adapters/sources.ts';
 
 async function outage(value:any,count=1) {
  const replies=Array.from({length:count},(_,i)=>({...fixtureMail,id:'reply'+i,messageId:`<provisional-${i}@ats.example>`,subject:'Update '+i,receivedAt:`2026-11-02T${String(13+i).padStart(2,'0')}:00:00Z`,body:'PROVISIONAL_REPLY'}));
@@ -16,6 +17,19 @@ async function outage(value:any,count=1) {
  return {...f,outageGemma:gemma};
 }
 const offer={...classification,label:'offer',deadline:'2026-11-09T18:00:00Z'};
+
+test('new mail cannot header-link to a record removed by a provisional correction',async()=>{
+ const f=await pollFixture();try{
+  const nimDown=scriptedClient(()=>{throw new ModelError('429');}),gemma=scriptedClient(req=>req.task==='extract'?extraction:offer);
+  const first=await f.run({clients:{gemma,nim:nimDown},seeding:true}),old=[...first.records.keys()][0];assert.ok(old);
+  const next={...fixtureMail,id:'new-invite',messageId:'<new-invite@ats.example>',inReplyTo:fixtureMail.messageId,receivedAt:'2026-11-02T18:00:00Z',body:'VALID_INVITE'};
+  f.time.value=new Date('2026-11-02T18:01:00Z');
+  const nim=scriptedClient(req=>cloudText(req).includes('VALID_INVITE')?{...classification,label:'invite',stage:'technical',event_start:'2026-11-05T18:00:00Z',event_end:'2026-11-05T19:00:00Z'}:{...classification,label:'other_job'});
+  const result=await f.run({...createFixtureSources([fixtureMail,next]),clients:{...f.options.clients,nim},seeding:true});
+  assert.equal(result.records.size,1);assert.equal(result.records.has(old),false);
+  const record=[...result.records.values()][0];assert.equal(record.status,'Interviewing');assert.equal(record.needs_review,true);assert.equal(result.summary.pending_backlog,0);
+ }finally{await f.close();}
+});
 test('NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal',async()=>{
  const f=await outage(offer);try{
   const before=await f.store.readAll(['journal']);assert.equal([...reduceRecords(before).values()][0].status,'Offer');
@@ -29,15 +43,28 @@ test('NIM-only disagreement removes the provisional offer/deadline, deduplicates
 });
 test('stage/time corrections invalidate the old poll proposal while retaining later human status corrections',async()=>{
  const f=await outage({...classification,label:'invite',stage:'unknown',event_start:'2026-11-05T18:00:00Z',event_end:'2026-11-05T19:00:00Z'});try{
+  const initial=(await f.store.readAll(['journal'])).find(e=>e.type==='record_created');
+  await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'prep_cached',record_id:initial.record_id,queries:['Python interview','system design'],notes:'Old-round prep',generated_at:f.time.now().toISOString()});
+  assert.equal(reduceRecords(await f.store.readAll(['journal'])).get(initial.record_id).prep.notes,'Old-round prep');
   // Live reconciliation creates the original proposal without another successful model call.
   const oldNim=scriptedClient(()=>{throw new ModelError('429');});await f.run({clients:{...f.options.clients,nim:oldNim}});
   const original=(await f.store.readAll(['actions-poll'])).find(r=>r.type==='calendar_proposed');assert.ok(original);
   const nim=scriptedClient(()=>({...classification,label:'invite',stage:'recruiter_screen',event_start:'2026-11-05T20:00:00Z',event_end:'2026-11-05T21:00:00Z'}));
   const result=await f.run({clients:{...f.options.clients,nim}});const record=[...result.records.values()][0];assert.equal(record.stage,'recruiter_screen');
+  assert.equal(record.prep,null,'A revised interview must not reuse prep for its prior stage/time');
   const journal=await f.store.readAll(['journal']),actions=await f.store.readAll(['actions-poll','actions-gw']);
   assert.equal(pendingCalendarProposals(actions,journal,f.time.now()).some(a=>a.action_id===original.action_id),false);
   await f.store.append('actions-gw',{v:1,ts:'2026-11-02T18:00:01Z',type:'status_corrected',action_id:'g12345',record_id:record.id,to:'Withdrawn'});
   f.time.value=new Date('2026-11-02T18:00:02Z');const corrected=await f.run({clients:{...f.options.clients,nim}});assert.equal(corrected.records.get(record.id).status,'Withdrawn');
+ }finally{await f.close();}
+});
+
+test('rechecking a provisional outreach as an application corrects its origin',async()=>{
+ const f=await pollFixture();try{
+  const gemma=scriptedClient(req=>req.task==='extract'?extraction:{...classification,label:'outreach'}),down=scriptedClient(()=>{throw new ModelError('429');});
+  assert.equal([...(await f.run({clients:{gemma,nim:down},seeding:true})).records.values()][0].origin,'sourced');
+  const nim=scriptedClient(()=>classification),record=[...(await f.run({clients:{gemma,nim},seeding:true})).records.values()][0];
+  assert.equal(record.origin,'applied');assert.equal(record.provisional,false);
  }finally{await f.close();}
 });
 test('a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls',async()=>{

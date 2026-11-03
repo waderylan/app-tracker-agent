@@ -4,14 +4,14 @@ TAP version 13
 # Subtest: real writes require exact targets; RFC822 preserves source headers and synthetic body
 ok 1 - real writes require exact targets; RFC822 preserves source headers and synthetic body
   ---
-  duration_ms: 748.6091
+  duration_ms: 1174.5577
   type: 'test'
   ...
 # FIXTURE_ONLY; this suite performs no real writes; actual account check is in sim-delivery-google.json
 # Subtest: calendar receipt survives interrupted mail delivery; retries and reset remain scoped
 ok 2 - calendar receipt survives interrupted mail delivery; retries and reset remain scoped
   ---
-  duration_ms: 722.4776
+  duration_ms: 1137.8248
   type: 'test'
   ...
 1..2
@@ -22,6 +22,6 @@ ok 2 - calendar receipt survives interrupted mail delivery; retries and reset re
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1698.69
+# duration_ms 2581.2658
 
 PASS

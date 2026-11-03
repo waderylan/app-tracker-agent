@@ -75,3 +75,19 @@ Qualification counts are `job`, `not_job`, `rejection`, `offer`, `invite`, `dead
 `node pipeline/phase2.ts models <ignored-env-file>` runs live synthetic shape probes and writes `models-live.json` plus metadata-only `phase2-model-probes.jsonl`. It keeps Jev primary closed and does not measure accuracy. Explicit timestamp offsets from model responses canonicalize to UTC before schema validation; missing zones and invalid dates fail. Model HTTP clients refuse redirects.
 
 Run `node pipeline/phase2.ts verify`, then `node pipeline/phase2.ts gate`. Verify executes every Phase 2 suite and local Phase 1 regressions; gate checks saved PASS outputs and the actual simulated-routing lines. It makes no deployment or scored-benchmark claim. Live account probes are separate commands. CLI poll accepts an optional qualification file after the runtime and environment file arguments.
+
+## Phase 4 jobs
+
+`node pipeline/run.ts poll|briefing|recap` uses `RUNTIME_CONFIG`, the source clock, existing Google pipeline grant, native Gemma/NIM clients, shared weather/search clients and owner Telegram sink. `--seeding` suppresses proactive effects. `--scheduled` applies report-time guards; poll still runs every ten minutes. Direct calls can run a report at any time, with the same daily completion marker.
+
+Boot declares five stable command jobs: poll, briefing, recap, snapshot and logexport. Briefing runs at 07:30 with 07:45/08:15 catch-ups; recap runs at 18:30 with 18:45/19:15 catch-ups, America/Los_Angeles. Each report's cron expression generates candidate ticks; the CLI admits only those three slots. Command jobs do not invoke an agent turn. Completed daily reports are not resent at catch-up slots.
+
+Reports share the poll/approval lock, fresh source metadata, current calendar state, free-block calculation and application statistics. Only redacted job facts enter NIM narrative writing; local non-job summaries are appended afterward. Weather or narrative failures retain factual template output. Prepared report chunks and acknowledged deliveries are saved locally; daily completion markers are journal streams. Ambiguous remote acknowledgements or loss of local partial-delivery receipts can duplicate a partial report after a crash.
+
+Live polling evaluates durable alerts, prepares future interviews through bounded technology search, creates at most three follow-up drafts per Los Angeles day and rechecks at most five provisional sources through NIM. Corrected projections retain original journal entries, later emails and human corrections. Drafts use the unchanged Phase 3 source-bound approval gate. Scheduled jobs cannot send email or create calendar events.
+
+Before a future deployment enables these jobs, provision the configured canary JSON file (an array of synthetic canary strings), existing Google account/calendar inputs, NIM/Gemma connectivity and owner Telegram configuration. Tavily is required for fresh prep search. Missing canary configuration fails closed. This implementation does not change the running deployment; see the root deployment pointer for its actual state.
+
+Local checks use `A3_LOCAL_TEST=1` plus an explicit `A3_PHASE4_FIXTURE` JSON file. The file supplies messages, events, task-keyed scripted responses and optional weather/search HTTP responses. Local mode records Telegram messages under the state directory and exposes no approved-write adapter. The runtime checker creates these fixtures without reading account secrets.
+
+Run `node pipeline/phase4.ts verify` for behavioral checks, `node pipeline/phase4.ts runtime` after the README image build, and `node pipeline/phase4.ts gate` to inspect saved evidence. The day replay uses the actual simulator and HTTP model clients against a loopback scripted server. These checks do not establish live provider quality, Telegram delivery or full benchmark qualification.

@@ -11,6 +11,10 @@ export function dayRange(value:Date|string,offset=0) {
   return {date:day,since:zonedMidnight(day),until:zonedMidnight(next)};
 }
 export { effectiveEmails } from './core/reducer.ts';
+export function openDeadlines(record:JobRecord) {
+  if(!['Applied','Interviewing','Offer'].includes(record.status!))return [];
+  return Object.entries(record.deadlines).filter(([kind])=>kind==='oa_expiry'?record.stage==='oa':kind==='take_home_due'?record.stage==='take_home':kind==='offer_decision'?record.status==='Offer':true);
+}
 export function preferences(user:string,journal:any[]) {
   const values:any={tone:'concise',signoff:'Best, William',briefing_detail:'standard',role_focus:[]};
   const seed=user.split(/^## Learned[ \t]*$/m)[0];

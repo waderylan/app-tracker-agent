@@ -14,6 +14,7 @@ test('actual briefing has ten ordered sections, source-time followups, private s
   // Recent receipt of this summary is synthetic; its contents stay outside the writer request.
   await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'email_processed',email_id:'0123456789abcdef',triage:'not_job',triage_route:'gemma',summary:'PRIVATE_SUMMARY_ONLY: statement available.'});
   const records=(await f.run({seeding:true})).records,record=[...records.values()][0];
+  await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'stage_changed',record_id:record.id,stage:'oa',email_id:record.message_ids[0]});
   await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'deadline_set',record_id:record.id,kind:'oa_expiry',at:'2026-11-11T18:00:00Z',email_id:record.message_ids[0]});
   const nim=scriptedClient(req=>{assert.equal(req.task,'brief_job');assert.doesNotMatch(cloudText(req),/PRIVATE|statement|Bank/);return {text:'Fable has an assessment deadline tomorrow.'};});
   const options={...f.options,clients:{...f.options.clients,nim},weather};
@@ -30,6 +31,7 @@ test('weather and NIM failures use truthful fallback; partial delivery resumes w
  const f=await pollFixture();try{
   await f.run({seeding:true});f.time.value=new Date('2026-11-03T15:30:00Z');
   const record=[...(await f.run({seeding:true})).records.values()][0];
+  await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'stage_changed',record_id:record.id,stage:'oa',email_id:record.message_ids[0]});
   await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'deadline_set',record_id:record.id,kind:'oa_expiry',at:'2026-11-04T18:00:00Z',email_id:record.message_ids[0]});
   for(let i=0;i<5;i++)await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'email_processed',email_id:i.toString(16).padStart(16,'0'),triage:'not_job',triage_route:'gemma',summary:'x'.repeat(500)});
   for(let i=0;i<3;i++)await f.options.calendar.create({title:'Synthetic long event '+i+' '+ 'y'.repeat(600),description:'',start:'2026-11-03T20:00:00Z',end:'2026-11-03T21:00:00Z'});

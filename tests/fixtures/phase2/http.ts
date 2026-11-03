@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 export async function modelServer(handler: (path: string, payload: any) => { status?: number; body?: any; delay?: number }) {
   const requests: {path:string; payload:any}[]=[];
   const server=createServer(async (req,res)=>{
+    if(req.method==='GET'&&req.url==='/api/tags'){res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({models:[{name:'gemma4:e4b'}]}));return;}
     let text=''; for await (const part of req) text+=part;
     const payload=JSON.parse(text); requests.push({path:req.url!,payload});
     const result=handler(req.url!,payload);

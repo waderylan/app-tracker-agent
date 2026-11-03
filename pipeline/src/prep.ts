@@ -1,4 +1,4 @@
-import type { JobRecord } from './core/reducer.ts';
+import {prepMatches,type JobRecord} from './core/reducer.ts';
 import { redactMail } from './core/redaction.ts';
 import { effectiveEmails } from './views.ts';
 import { writeJob,writingSchemas } from './writing.ts';
@@ -7,13 +7,6 @@ import type { Router } from '../../router/router.ts';
 import { SourceError } from './adapters/sources.ts';
 import type { Mail } from './core/linking.ts';
 export type SearchClient={searchMany(queries:string[],recordId?:string|null):Promise<any[][]>};
-function sameSource(cache:any,row:any,journal:any[]) {
-  if(!cache)return false;
-  const index=journal.indexOf(cache);
-  if(index<0)return false;
-  const previous=effectiveEmails(journal.slice(0,index)).filter(e=>e.record_id===row.record_id&&['invite','scheduling_update'].includes(e.label)&&!e.duplicate_of).at(-1);
-  return previous&&['email_id','label','stage','event_start','event_end'].every(key=>previous[key]===row[key]);
-}
 export async function prepareInterviews(options:{journal:any[];records:Map<string,JobRecord>;now:Date;seeding:boolean;router:Router;search:SearchClient;getMail:(id:string)=>Promise<Mail|null>;append:(row:any)=>Promise<void>;runId:string}) {
   if(options.seeding)return [];
   const flags:string[]=[],latest=new Map<string,any>();
@@ -23,7 +16,7 @@ export async function prepareInterviews(options:{journal:any[];records:Map<strin
     if(!record||!row.event_start||record.status!=='Interviewing')continue;
     const link=options.journal.filter(e=>e.type==='event_recorded'&&e.record_id===recordId&&Math.abs(Date.parse(e.event_start)-Date.parse(row.event_start))<=300000).at(-1);
     const event=link?record.events.find(e=>e.calendar_event_id===link.calendar_event_id):null;
-    if(link&&!event||Date.parse(event?.event_start ?? row.event_start)<=options.now.getTime()||sameSource(record.prep,row,options.journal))continue;
+    if(link&&!event||Date.parse(event?.event_start ?? row.event_start)<=options.now.getTime()||prepMatches(record.prep,row,options.journal))continue;
     try {
       const mail=await options.getMail(row.email_id);
       if(!mail){flags.push('prep_source_unavailable');continue;}

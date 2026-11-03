@@ -34,7 +34,7 @@ export async function withRig(run: (rig: { name: string; cli: (args: string[]) =
     await docker(['create', '--name', helper, '--user', 'root', '--entrypoint', 'sh', '-v', `${name}:/s`, '-v', `${name}-bucket:/mnt/agent-state`, image, '-c', 'mkdir -p /s/app /mnt/agent-state/workspace && chown -R node:node /s /mnt/agent-state']);
     await docker(['start', '-a', helper]);
     await docker(['cp', join(scratch, 'openclaw.json'), `${helper}:/s/openclaw.json`]);
-    for (const dir of ['plugin', 'deploy', 'pipeline', 'node_modules']) await docker(['cp', join(root, dir), `${helper}:/s/app/`]);
+    for (const dir of ['plugin', 'deploy', 'pipeline', 'router', 'node_modules']) await docker(['cp', join(root, dir), `${helper}:/s/app/`]);
     await extra.prepare?.(helper);
     await docker(['rm', helper]);
     await docker(['run', '--rm', '--user', 'root', '--entrypoint', 'sh', '-v', `${name}:/s`, '-v', `${name}-bucket:/b`, image, '-c', 'chmod -R go-w /s /b && chown -R node:node /s /b']);

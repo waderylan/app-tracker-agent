@@ -1,15 +1,16 @@
-Local actual recap; synthetic poll/model responses and Telegram file sink.
-Evening recap — 2026-11-02
+Simulator day; actual pipeline/HTTP model clients; synthetic model responses and file Telegram sink.
+Evening recap — 2026-09-17
 
 1. What happened today
-- offer: 1
-- Other emails processed: 0.
-- Status changes recorded: 1.
+- application_received: 1
+- invite: 1
+- Other emails processed: 1.
+- Status changes recorded: 2.
 - Applications created: 1.
-- Fable sent an offer today.
+- Alderwake Systems has a recruiter screen today.
 
 2. Rejections and offers
-- offer: Fable, AI Engineer.
+- None.
 
 3. Provisional records
 - None.
@@ -18,17 +19,16 @@ Evening recap — 2026-11-02
 - None.
 
 5. Tomorrow
-- Nov 03, 10:00 PST Tomorrow study block.
-- Largest free block: Nov 03, 11:00 PST to Nov 03, 18:00 PST.
+- Largest free block: Sep 18, 09:00 PDT to Sep 18, 18:00 PDT.
 
 6. Application statistics
 - Applications: 1; active: 1; response rate: 100%; ghosted: 0.
-- Stage funnel: offer 1.
+- Stage funnel: applied 1, recruiter_screen 1.
 
 7. Knowledge Base changes
-- Learned tone: "warm" (k12345).
+- None.
 
 8. Pipeline health
-- Pending backlog at the latest poll: 0; waiting for laptop: 1; skipped polls today: 0.
+- Pending backlog at the latest poll: 0; waiting for laptop: 0; skipped polls today: 0.
 - Last local-model check succeeded.
 PASS

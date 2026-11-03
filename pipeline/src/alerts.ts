@@ -1,6 +1,7 @@
 import { effectiveEmails,type JobRecord } from './core/reducer.ts';
 import type { Mail } from './core/linking.ts';
 import type { TelegramSink } from './adapters/telegram.ts';
+import { openDeadlines } from './views.ts';
 
 type Row = Record<string, any>;
 type Alert = { key: string; kind: string; record_id: string | null; threshold: number | null; text: string; superseded?: boolean };
@@ -19,7 +20,7 @@ export function alertCandidates(options: { journal: Row[]; records: Map<string, 
   const { journal, records, now, thresholds } = options, result: Alert[] = [];
   const sent = new Set(journal.filter(row => row.type === 'alert_sent').map(row => row.key));
   for (const record of records.values()) {
-    for (const [kind, deadline] of Object.entries(record.deadlines)) {
+    for (const [kind, deadline] of openDeadlines(record)) {
       if (!['oa_expiry', 'take_home_due', 'offer_decision'].includes(kind)) continue;
       const hours = (Date.parse(deadline.at) - now.getTime()) / 3600000;
       const crossed = [...new Set<number>(thresholds.deadlineHours)].filter(h => hours > 0 && hours <= h).sort((a, b) => a - b);

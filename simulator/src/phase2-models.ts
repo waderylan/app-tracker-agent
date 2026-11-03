@@ -11,7 +11,7 @@ export async function modelEnvironment(envFile?: string) {
   if (envFile) {
     for (const line of (await readFile(envFile, 'utf8')).split(/\r?\n/)) {
       const match = line.match(/^([A-Z][A-Z0-9_]*)=(.*)$/);
-      if (match && /^(NVIDIA_|AI_GATEWAY_|GOG_)/.test(match[1])) values[match[1]] = match[2].trim().replace(/^(['"])(.*)\1$/, '$2');
+      if (match && /^(NVIDIA_|AI_GATEWAY_|GOG_|TAVILY_API_KEY$)/.test(match[1])) values[match[1]] = match[2].trim().replace(/^(['"])(.*)\1$/, '$2');
     }
   }
   return values;

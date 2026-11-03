@@ -1,34 +1,35 @@
-Local actual briefing; synthetic poll/model responses and Telegram file sink.
-Morning briefing — 2026-11-10
+Simulator day; actual pipeline/HTTP model clients; synthetic model responses and file Telegram sink.
+Morning briefing — 2026-09-17
 
 1. Weather
-- Los Angeles: 12–22 °C; 10% precipitation; clear. Source: Open-Meteo.
+- Los Angeles: 16–25 °C; 0% precipitation; clear. Source: Open-Meteo.
 
 2. Today's schedule
-- None.
+- Sep 17, 13:30 PDT recruiter screen interview: Alderwake Systems (Applied AI Engineer) [interview/assessment]
 
 3. Free time
-- Nov 10, 09:00 PST to Nov 10, 18:00 PST.
-- Prep for Fable oa_expiry: Nov 10, 09:00 PST to Nov 10, 18:00 PST.
+- Sep 17, 09:00 PDT to Sep 17, 13:30 PDT.
+- Prep for Alderwake Systems recruiter_screen: Sep 17, 09:00 PDT to Sep 17, 13:30 PDT.
 
 4. Deadlines in the next 7 days
-- Fable, AI Engineer: oa_expiry, Nov 11, 10:00 PST.
+- None.
 
 5. Job update
-- Fable has an assessment deadline tomorrow.
+- Alderwake Systems has a recruiter screen today.
 
 6. Follow-ups due
-- Fable, AI Engineer (rx02hdb); last inbound Nov 02, 04:00 PST.
+- None.
 
 7. Inbound outreach
 - None.
 
 8. Other mail
-- PRIVATE_SUMMARY_ONLY: statement available.
+- PRIVATE_LOCAL_SUMMARY: brokerage statement available.
 
 9. Pending approvals
 - None.
 
 10. New job emails
-- None.
+- application_received: Alderwake Systems, Applied AI Engineer.
+- invite: Alderwake Systems, Applied AI Engineer.
 PASS

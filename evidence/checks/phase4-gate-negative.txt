@@ -1,0 +1,4 @@
+Required replay-day evidence removed temporarily: local gate rejected it with exit 1
+Restored original bytes: local gate returns PASS
+No model, account or deployment effects
+PASS

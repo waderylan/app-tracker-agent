@@ -26,7 +26,7 @@ export async function gate() {
     live = data.status === 'PASS' && data.emails === 2 && data.account_writes === 0 && data.benchmark_qualification === false && Object.values(data.checks).every(v => v === true);
   } catch {}
   passed &&= live; lines.push(`${live ? 'PASS' : 'FAIL'} evidence/checks/phase2-5-live.json`);
-  lines.push('SCOPE=local integration, regression checks and two live-model examples; no account writes or full benchmark', 'PHASE4=briefing and recap unavailable; recorded explicitly during replay', `INTEGRATION_GATE=${passed ? 'PASS' : 'FAIL'}`);
+  lines.push('SCOPE=local integration and regression checks; existing two-email live probe evidence retained; no new live calls or full benchmark', 'PHASE4=actual briefing and recap callbacks available; complete day replay is checked by pipeline/phase4.ts', `INTEGRATION_GATE=${passed ? 'PASS' : 'FAIL'}`);
   await writeFile(join(root, 'evidence/checks/phase2-5-integration.txt'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   if (!passed) process.exitCode = 1;

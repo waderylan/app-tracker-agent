@@ -6,7 +6,7 @@ import { fixtureMail } from '../fixtures/phase2/models.ts';
 import { TelegramSendError } from '../../pipeline/src/adapters/telegram.ts';
 const now=new Date('2026-11-02T18:00:00Z');
 const thresholds={deadlineHours:[72,24,6],interviewMinutes:30,healthFailures:3,backlogHours:24};
-const record:any={id:'r123456',company:'Fable',role:'Engineer',status:'Interviewing',stage:'technical',deadlines:{oa_expiry:{at:'2026-11-02T23:00:00Z'}},events:[{calendar_event_id:'linked',event_start:'2026-11-02T18:20:00Z'}],prep:{notes:'Web-derived: Python interview practice.'}};
+const record:any={id:'r123456',company:'Fable',role:'Engineer',status:'Interviewing',stage:'oa',deadlines:{oa_expiry:{at:'2026-11-02T23:00:00Z'}},events:[{calendar_event_id:'linked',event_start:'2026-11-02T18:20:00Z'}],prep:{notes:'Web-derived: Python interview practice.'}};
 
 test('tightest future threshold wins after downtime; expired deadlines and unlinked events never notify',async()=>{
  const journal:any[]=[],messages:string[]=[];
@@ -28,6 +28,13 @@ test('seed suppression, failed delivery retry and underqualified provisional not
  await assert.rejects(deliverAlerts(options));assert.equal(journal.filter(r=>r.type==='alert_sent').length,0);
  await deliverAlerts({...options,seeding:true});assert.equal(journal.at(-1).suppressed,true);assert.equal(sends,1);
  await deliverAlerts(options);assert.equal(sends,1);
+});
+
+test('closed applications and completed assessment stages do not produce stale deadline alerts',()=>{
+ for(const changed of [{status:'Rejected'},{status:'Withdrawn'},{stage:'technical'}]) {
+  const closed={...record,...changed,events:[]};
+  assert.equal(alertCandidates({journal:[],records:new Map([[closed.id,closed]]),now,thresholds}).length,0);
+ }
 });
 
 test('health alerts fire once per consecutive failure episode and pending age survives repeated claims',()=>{

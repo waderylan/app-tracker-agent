@@ -1,0 +1,66 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,writeFile,mkdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {makePlan} from '../../simulator/src/plan.ts';
+import {readArtifacts} from '../../simulator/src/artifacts.ts';
+import {engine} from '../../simulator/src/engine.ts';
+import {fixtureDelivery} from '../../simulator/src/delivery.ts';
+import {createPipelineAdapter} from '../../simulator/src/phase2-pipeline.ts';
+import {journalEntries} from '../../simulator/src/runtime.ts';
+import {readLines} from '../../simulator/src/storage.ts';
+import {jsonl} from '../../pipeline/src/core/jsonl.ts';
+import {createNimClient,createOllamaClient} from '../../router/clients.ts';
+import {canaryGuard} from '../../router/canary.ts';
+import {modelServer} from '../fixtures/phase2/http.ts';
+
+test('a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay',async()=>{
+ const directory=await mkdtemp(join(tmpdir(),'p4-replay-')),plan=makePlan();
+ const app=plan.events.find(e=>e.app==='a0000'&&e.label==='application_received')!;
+ const invite=plan.events.find(e=>e.app==='a0000'&&e.label==='invite')!;
+ const noise=plan.events.find(e=>e.category==='brokerage')!;
+ plan.start='2026-09-17T13:00:00.000Z';plan.end='2026-09-18T03:00:00.000Z';
+ plan.events=[{...app,at:'2026-09-17T13:10:00.000Z'},{...invite,at:'2026-09-17T14:00:00.000Z'},{...noise,at:'2026-09-17T14:10:00.000Z'}];
+ const scans:any[]=[],cloudInputs:string[]=[];
+ const scan=canaryGuard(noise.canaries,row=>{scans.push(row);});
+ const server=await modelServer((path,payload)=>{
+  const schema=path==='/api/chat'?payload.format:JSON.parse(payload.messages[0].content.split('Return JSON matching this schema: ')[1]);
+  const input=payload.messages[1].content;if(path!=='/api/chat')cloudInputs.push(input);
+  let value:any;
+  if(schema.properties.triage)value={triage:'not_job'};
+  else if(schema.properties.summary)value={summary:'PRIVATE_LOCAL_SUMMARY: brokerage statement available.'};
+  else if(schema.properties.company)value={company:app.company,role:app.role,applied_date:app.applied_date};
+  else if(schema.properties.queries)value={queries:['python interview questions','system design interview preparation']};
+  else if(schema.properties.notes)value={notes:'Practice Python fundamentals and discuss system design tradeoffs.'};
+  else if(schema.properties.text)value={text:'Alderwake Systems has a recruiter screen today.'};
+  else value=input.includes(invite.round!)?{label:'invite',stage:invite.stage,deadline:null,event_start:invite.event_start,event_end:invite.event_end}:{label:'application_received',stage:null,deadline:null,event_start:null,event_end:null};
+  return {body:path==='/api/chat'?{model:'fixture-gemma',message:{content:JSON.stringify(value)}}:{model:'fixture-nim',choices:[{message:{content:JSON.stringify(value)}}]}};
+ });
+ try {
+  let searches=0;
+  const adapter=await createPipelineAdapter({directory,clockFile:join(directory,'clock'),mode:'fixture',clients:{gemma:createOllamaClient({baseUrl:server.baseUrl}),nim:createNimClient({apiKey:'synthetic',baseUrl:server.baseUrl,scan})},weather:{async forecast(){return {forecast:[{low:16,high:25,precipitation_chance:0,condition:'clear'}]};}},search:{async searchMany(queries){searches++;assert.equal(queries.length,2);return queries.map(query=>[{title:query,url:'https://docs.example/interview',snippet:'Synthetic technology interview reference.'}]);}}});
+  const core=engine({directory,plan,artifacts:await readArtifacts('simulator/data/emails'),delivery:fixtureDelivery(join(directory,'sink'),{account:'william@test.example',calendar:'calendar@test.example',recipientAccount:'recruiter@test.example'}),pipeline:adapter,clockFile:join(directory,'clock'),mode:'fixture'});
+  await core.advance('2026-09-18T02:00:00.000Z');
+  const journal=await journalEntries(adapter.journalDir),store=jsonl(adapter.journalDir);
+  assert.equal(journal.filter(r=>r.type==='email_processed').length,3);
+  assert.equal(journal.filter(r=>r.type==='prep_cached').length,1);assert.equal(searches,1);
+  const alerts=journal.filter(r=>r.type==='alert_sent'&&r.kind==='interview');assert.equal(alerts.length,1);assert.equal(alerts[0].suppressed,false);
+  assert.equal((await store.readAll(['briefing'])).length,1);assert.equal((await store.readAll(['recap'])).length,1);
+  let messages=await readLines(join(directory,'assistant/telegram.jsonl'));
+  const briefing=messages.filter(r=>r.text.includes('Morning briefing')),recap=messages.filter(r=>r.text.includes('Evening recap'));
+  assert.equal(briefing.length,1);assert.equal(recap.length,1);assert.match(briefing[0].text,/PRIVATE_LOCAL_SUMMARY/);
+  assert.match(messages.find(r=>r.key?.startsWith('interview:'))?.text ?? messages.map(r=>r.text).join('\n'),/Practice Python/);
+  assert.ok(scans.length>0&&scans.every(r=>!r.hit));assert.ok(cloudInputs.every(input=>!input.includes('PRIVATE_LOCAL_SUMMARY')&&!noise.canaries.some(c=>input.includes(c))));
+  await adapter.briefing('2026-09-18T02:00:00Z');await adapter.recap('2026-09-18T02:00:00Z');
+  assert.equal((await readLines(join(directory,'assistant/telegram.jsonl'))).length,messages.length);
+  await mkdir('evidence/demo',{recursive:true});
+  for(const [name,rows] of [['briefing',briefing],['recap',recap]] as const)await writeFile(`evidence/demo/replay-${name}.txt`,'Simulator day; actual pipeline/HTTP model clients; synthetic model responses and file Telegram sink.\n'+rows.map(r=>r.text).join('\n')+'\nPASS\n');
+  await core.reset(true);assert.equal((await journalEntries(adapter.journalDir)).length,0);assert.equal((await store.readAll(['briefing','recap'])).length,0);
+  await core.advance('2026-09-18T02:00:00.000Z');
+  messages=await readLines(join(directory,'assistant/telegram.jsonl'));
+  assert.equal(messages.filter(r=>r.text.includes('Morning briefing')).length,1);assert.equal(messages.filter(r=>r.text.includes('Evening recap')).length,1);
+  assert.equal((await store.readAll(['briefing','recap'])).length,2);
+  console.log('DAY_REPLAY=PASS; real engine → fixture mail/calendar → native HTTP clients → poll/prep/alert → briefing/recap; repeated ticks and reset checked; no external account writes');
+ }finally{await server.close();await rm(directory,{recursive:true,force:true});}
+});

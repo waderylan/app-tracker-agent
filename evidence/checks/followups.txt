@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: actual scheduled draft respects source time, tokenless output, signoff, approval compatibility and one follow-up per inbound
 ok 1 - actual scheduled draft respects source time, tokenless output, signoff, approval compatibility and one follow-up per inbound
   ---
-  duration_ms: 194.9406
+  duration_ms: 218.638
   type: 'test'
   ...
 # Subtest: daily cap and failed notice recovery preserve existing intents; seed mode creates no follow-ups
 ok 2 - daily cap and failed notice recovery preserve existing intents; seed mode creates no follow-ups
   ---
-  duration_ms: 253.5563
+  duration_ms: 296.4813
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - daily cap and failed notice recovery preserve existing intents; seed mode
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1372.4897
+# duration_ms 1927.719
 
 PASS

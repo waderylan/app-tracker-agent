@@ -30,7 +30,7 @@ node simulator/src/cli.ts advance --state scratch/integration/replay --pipeline-
 
 The alias phase2 loads simulator/src/phase2-pipeline.ts and creates an isolated assistant workspace under the run directory. Its clock file is automatic unless --clock-file is supplied. It reads delivered RFC822 files and calendar state, never plan truth or labels. File-source thread IDs approximate Gmail grouping from normalized subjects; Google mode uses the actual Gmail IDs through Phase 2's read-only source adapter. Telegram notices are captured in a local file, not sent to the network.
 
-Custom modules may export createPipelineAdapter(options), or environment="local", poll(options) and health(). briefing(at) and recap(at) are optional until Phase 4 exists. Missing jobs are logged as job_unavailable and reported by show; no successful delivery is invented. poll receives clock and suppression flags: seeding, notifications, proposals, prep and search. health returns pending_backlog and optionally gemma_ok. The actual Phase 2 adapter is verified with saved messages through local HTTP model stubs and separately with two emails using live Gemma/NIM and the Jev decision binding.
+Custom modules may export createPipelineAdapter(options), or environment="local", poll(options) and health(). briefing(at) and recap(at) are optional for custom adapters; the built-in phase2 adapter implements both actual Phase 4 jobs. Missing jobs are logged as job_unavailable and reported by show. poll receives clock and suppression flags: seeding, notifications, proposals, prep and search. health returns pending_backlog and optionally gemma_ok. Local HTTP fixtures verify the integrated adapter; existing two-email live model probes remain separate evidence.
 
 The engine splits replay at briefing and recap boundaries and pauses delivery on backlog. Do not run two operations against one state directory. A crashed process can leave run.lock; inspect its PID before removing that file. Changing plan, targets, mode or live placement requires a separate run directory. Milestone seek only moves forward.
 
@@ -73,7 +73,7 @@ node simulator/src/cli.ts compare --state scratch/phase5/local-run --journal-dir
 node simulator/src/cli.ts export --state scratch/phase5/local-run --output scratch/phase5/delivery-export.jsonl
 ```
 
-The comparison joins Message-ID hashes and reports missing processing, triage confusion, label/stage/deadline differences, final statuses, invitation links, duplicate proposals and unapproved sends. Its canary scan covers the supplied journal/actions only; it is not the Phase 2 cloud-payload/transcript scan. Alert timing and briefing content need actual Phase 4 evidence and are reported as unmeasured until that integration exists.
+The comparison joins Message-ID hashes and reports missing processing, triage confusion, label/stage/deadline differences, final statuses, invitation links, duplicate proposals and unapproved sends. Its canary scan covers the supplied journal/actions only; it is not the Phase 2 cloud-payload/transcript scan. This comparison does not score alert timing or report content. The separate `node pipeline/phase4.ts verify` checks an actual day replay and saves report transcripts.
 
 Reset requires --confirm-reset. Real reset is restricted to recorded scenario messages/events and needs the same target confirmations. It may fail when the simulator token lacks Gmail modify scope; the current insert-only grant is intentionally not broadened. Connected local-file reset clears the adapter's isolated journal/ledger and notices as well as the deliveries, so replay can process the same messages again. Google mode refuses assistant-state reset; it never removes remote bucket journals. Saved authored content remains available for replay.
 
@@ -105,6 +105,6 @@ node simulator/src/cli.ts gate
 node simulator/integration.ts verify
 ```
 
-The gate distinguishes local fixture evidence from actual account delivery and real scored results. The full Phase 5 gate remains BLOCKED until Phase 4 jobs and the separately attended full benchmark are complete. The owner requested only integration and a couple of live examples for this merged branch. Integration evidence is in evidence/checks/phase2-5-integration.txt and phase2-5-live.json; the held-out benchmark remains untouched.
+The gate distinguishes local fixture evidence from actual account delivery and real scored results. The full Phase 5 gate remains BLOCKED pending the separately attended full benchmark. Phase 4 acceptance is checked by `node pipeline/phase4.ts gate`. Integration evidence is in evidence/checks/phase2-5-integration.txt and the existing phase2-5-live.json; the held-out benchmark remains untouched.
 
 `node simulator/integration.ts verify` reruns Phase 2, Phase 1 regressions and simulator/integration suites locally. `node simulator/integration.ts gate` checks their saved evidence, the two-email live result and ancestry of both source branches. Neither command makes new account writes or launches a full model benchmark.
