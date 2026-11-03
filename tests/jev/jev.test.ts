@@ -9,9 +9,10 @@ import { createTasks,taskSchemas,PendingWork } from '../../pipeline/src/tasks.ts
 import { ModelError } from '../../router/clients.ts';
 import { canaryGuard } from '../../router/canary.ts';
 import { modelServer } from '../fixtures/phase2/http.ts';
-import { scriptedClient,fixtureMail as mail,fixtureDomains as domains,classification } from '../fixtures/phase2/models.ts';
+import { scriptedClient,fixtureMail as mail,fixtureDomains as domains,classification,fixtureBodies } from '../fixtures/phase2/models.ts';
 
 import { qualification } from '../fixtures/phase2/qualification.ts';
+const offerMail={...mail,body:fixtureBodies.offer},inviteMail={...mail,body:fixtureBodies.technical};
 const distribution=(choices:readonly string[],selected:string)=>Object.fromEntries(choices.map(choice=>[choice,choice===selected?1:0]));
 test('typed evaluate API parses complete probabilities, exact response model and usage',async()=>{
  const server=await modelServer((path,payload)=>({body:{model:'typesafe-ai/jev-response',answers:{label:{choice:'invite',probabilities:distribution(labels,'invite')},stage:{choice:'technical',probabilities:distribution([...classifierStages,'none'],'technical')}},usage:{inputTokens:123,outputTokens:22}}}));
@@ -52,18 +53,18 @@ function setup(options:{confidence?:number;report?:any;jevFailure?:boolean;nimFa
 }
 test('high confidence avoids redundant NIM classification; temporal fields still use NIM',async()=>{
  const direct=setup();assert.equal((await direct.tasks.classify(mail)).label,'application_received');assert.equal(direct.nim.requests.length,0);
- const temporal=setup({label:'invite',stage:'technical'});const result=await temporal.tasks.classify(mail);
+ const temporal=setup({label:'invite',stage:'technical'});const result=await temporal.tasks.classify(inviteMail);
  assert.equal(result.label,'invite');assert.equal(result.event_start,'2026-11-05T18:00:00.000Z');assert.equal(temporal.nim.requests.length,1);assert.equal(temporal.nim.requests[0].schema.properties.label,undefined);
- const closed=setup({gate:false});assert.equal((await closed.tasks.classify(mail)).label,'offer');assert.equal(closed.jev.requests.length,0);
+ const closed=setup({gate:false});assert.equal((await closed.tasks.classify(offerMail)).label,'offer');assert.equal(closed.jev.requests.length,0);
 });
 test('low confidence uses NIM answer and miscalibrated confidence uses structural signals',async()=>{
- const low=setup({confidence:0.79});assert.equal((await low.tasks.classify(mail)).label,'offer');assert.equal(low.logs[0].escalated,true);assert.equal(low.logs[1].fallback_from,'jev');
+ const low=setup({confidence:0.79});assert.equal((await low.tasks.classify(offerMail)).label,'offer');assert.equal(low.logs[0].escalated,true);assert.equal(low.logs[1].fallback_from,'jev');
  const badCalibration={...qualification,calibration:{split:'dev',bins:[{count:30,meanConfidence:0.99,accuracy:0.7}]}};
- const structural=setup({report:badCalibration});assert.equal((await structural.tasks.classify({...mail,body:'Software Engineer or Data Scientist'})).label,'offer');assert.ok(structural.logs[0].signals.includes('multi_role'));assert.equal(structural.logs[0].escalated,true);
+ const structural=setup({report:badCalibration});assert.equal((await structural.tasks.classify({...mail,body:'Software Engineer or Data Scientist. '+fixtureBodies.offer})).label,'offer');assert.ok(structural.logs[0].signals.includes('multi_role'));assert.equal(structural.logs[0].escalated,true);
  const noSignal=setup({report:badCalibration,confidence:0.2});assert.equal((await noSignal.tasks.classify(mail)).label,'application_received');assert.equal(noSignal.nim.requests.length,0);
 });
 test('Jev failure falls to NIM, then provisional Gemma, then a logged queue',async()=>{
- const nim=setup({jevFailure:true});assert.equal((await nim.tasks.classify(mail)).label,'offer');assert.equal(nim.logs[1].fallback_from,'jev');
+ const nim=setup({jevFailure:true});assert.equal((await nim.tasks.classify(offerMail)).label,'offer');assert.equal(nim.logs[1].fallback_from,'jev');
  const local=setup({jevFailure:true,nimFailure:true});assert.equal((await local.tasks.classify(mail)).provisional,true);assert.deepEqual(local.logs.map(row=>row.route),['jev','nim','gemma']);
  const queued=setup({jevFailure:true,nimFailure:true,gemmaFailure:true});await assert.rejects(()=>queued.tasks.classify(mail),PendingWork);assert.deepEqual(queued.logs.map(row=>row.route),['jev','nim','gemma','queued']);
 });
