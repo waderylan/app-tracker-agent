@@ -2,6 +2,14 @@
 
 ## Phase 4 briefs
 
+### P4-5 implementation review
+
+- Status: CLI/declaration checks pass; actual pinned scheduler execution is reserved for the final runtime check before marking done.
+- Acceptance so far: node tests/check.ts cron-boot and node tests/check.ts boot -> PASS. Real CLI subprocesses load only explicit synthetic fixtures under local-test mode and write actual journal/sent markers through recording sinks.
+- Scheduler: five stable command declarations, no model-turn payloads or announce delivery. One cron expression cannot express each report's three nonuniform times as one job, so each report declaration has six quarter-hour candidate ticks; the command admits exactly the three specified Los Angeles times. Other ticks exit before report generation. The completed daily marker still prevents duplicate catch-up delivery.
+- Production runner: uses the existing pipeline grant, native model clients, configured canary file, shared search/weather and Telegram sink. It has no approved-write adapter. Missing canary configuration fails closed; that file must exist before future deployment enables live polling.
+- Regression integration: the production-image restart harness now expects the five named command jobs, retaining its non-root/isolation/restore checks. Deployment remains unchanged.
+
 ### P4-4 review
 
 - Status: done locally. Recap assembles all eight sections, local-day counts and changes, provisional work, pending expiry, tomorrow's current schedule/deadlines/gap, shared funnel statistics, KB changes and poll health. The job-only narrative uses its own routing-recap stream.

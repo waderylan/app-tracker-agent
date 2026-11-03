@@ -127,7 +127,8 @@ async function system() {
     await mkdir(join(root, 'evidence/isolation'), { recursive: true });
     await writeFile(join(root, 'evidence/isolation/startup-report-local.json'), JSON.stringify({ ...firstReport, environment: 'local-docker', production_image: 'a3-phase1:local', image_id: imageId, real_model_probe: false }, null, 2) + '\n');
     const jobs = await cli(first, ['automations', 'list', '--json']);
-    if (jobs.jobs.length !== 2) throw new Error('Expected snapshot and logexport jobs only');
+    const activeJobs=jobs.jobs.filter((job:any)=>job.enabled!==false).map((job:any)=>job.name).sort();
+    if (JSON.stringify(activeJobs)!==JSON.stringify(['briefing','logexport','poll','recap','snapshot'])) throw new Error('Expected the five declared command jobs');
     const marker = 'PHASE1_PERSIST_MARKER';
     await cli(first, ['agent', '--agent', 'main', '--message', marker, '--json']);
     await docker(['exec', first, 'node', '-e', "require('fs').writeFileSync('/mnt/agent-state/workspace/USER.md','# USER\\nLearned: synthetic preference\\n')"]);
@@ -135,7 +136,7 @@ async function system() {
     await docker(['stop', '--time', '45', first]);
     const receipt = JSON.parse(await docker(['run', '--rm', '--entrypoint', 'cat', '-v', `${bucket}:/b:ro`, 'a3-phase1:local', '/b/logs/first/shutdown.json']));
     if (receipt.event !== 'shutdown_complete' || receipt.ts < stopRequested) throw new Error('Missing SIGTERM flush receipt');
-    await writeFile(join(root, 'evidence/checks/boot-local.txt'), 'Environment: production image in local Docker\nFresh boot: healthy\nRuntime: UID 1000, 1 CPU, 2 GiB, all capabilities dropped\nActive jobs: snapshot and logexport only\nGraceful SIGTERM: snapshot and log receipt produced\nFresh-state restore is checked separately\nPASS\n');
+    await writeFile(join(root, 'evidence/checks/boot-local.txt'), 'Environment: production image in local Docker\nFresh boot: healthy\nRuntime: UID 1000, 1 CPU, 2 GiB, all capabilities dropped\nActive jobs: poll, briefing, recap, snapshot, logexport\nGraceful SIGTERM: snapshot and log receipt produced\nFresh-state restore is checked separately\nPASS\n');
     const second = await launch('second');
     const history = await cli(second, ['gateway', 'call', 'chat.history', '--params', '{"sessionKey":"agent:main:main","limit":20}', '--json']);
     if (!JSON.stringify(history).includes(marker)) throw new Error('SQLite session did not survive fresh-state restore');
@@ -144,7 +145,7 @@ async function system() {
     const lifecycle = await docker(['exec', second, 'cat', '/mnt/agent-state/logs/second/lifecycle.jsonl']);
     if (!lifecycle.includes('"restored":true')) throw new Error('Second boot did not restore a snapshot');
     await docker(['stop', '--time', '45', second]);
-    const output = 'Environment: local Docker, production image, synthetic stub only\nNon-root startup and readiness gate: PASS\nActive jobs: snapshot, logexport (no background model jobs)\nSIGTERM: graceful shutdown, snapshot and log export receipt verified\nFresh local state volume: SQLite chat history restored\nBucket workspace: learned fixture retained\nBoot IDs: first and second preserved separately\nCloud deployment and real OAuth/Tailscale: NOT RUN\nPASS\n';
+    const output = 'Environment: local Docker, production image, synthetic stub only\nNon-root startup and readiness gate: PASS\nActive jobs: poll, briefing, recap, snapshot, logexport (no background model jobs)\nSIGTERM: graceful shutdown, snapshot and log export receipt verified\nFresh local state volume: SQLite chat history restored\nBucket workspace: learned fixture retained\nBoot IDs: first and second preserved separately\nCloud deployment and real OAuth/Tailscale: NOT RUN\nPASS\n';
     await mkdir(join(root, 'evidence/persistence'), { recursive: true });
     await writeFile(join(root, 'evidence/persistence/snapshot-restore-local.txt'), output);
     process.stdout.write(output);

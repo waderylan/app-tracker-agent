@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { clock } from '../pipeline/src/core/clock.ts';
 import { loadRuntime, renderConfig, validateOpenClaw, STARTUP_TIMEOUT_MS } from './config.ts';
-import { connectGateway, GatewayRpcError, ensureMaintenanceJobs } from './gateway.ts';
+import { connectGateway, GatewayRpcError, ensureMaintenanceJobs, ensurePipelineJobs } from './gateway.ts';
 import { startForwarder } from './forwarder.ts';
 import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolationReport } from './selfcheck.ts';
 import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
@@ -276,6 +276,9 @@ export async function runBoot(env = process.env) {
     }
     await step('maintenance_jobs');
     await ensureMaintenanceJobs(rpc, { deadline: startupDeadline, signal: startup.signal, onRetry: job => event('maintenance_admission_retry', { job, detail_code: 'SQLITE_ADMISSION_TIMEOUT', retry_in_ms: 5000 }) });
+    await step('pipeline_jobs');
+    await ensurePipelineJobs(rpc, { deadline: startupDeadline, signal: startup.signal, onRetry: job => event('pipeline_admission_retry', { job, detail_code: 'SQLITE_ADMISSION_TIMEOUT', retry_in_ms: 5000 }) });
+    assertNoBackgroundJobs(await rpc.request('cron.list', { includeDisabled: true }));
     rpc.close(); rpc = undefined;
     await step('isolation_report');
     const report = await isolationReport({ effective, config, runtime, bootId });
