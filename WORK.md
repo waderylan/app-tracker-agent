@@ -2,6 +2,13 @@
 
 ## Phase 4 briefs
 
+### P4-7 review
+
+- Status: done locally. Future interview prep uses NIM queries, the shared bounded search client and NIM notes; stored notes are labeled web-derived/untrusted. Linked interview alerts reuse that cache.
+- Acceptance: node tests/check.ts prep -> PASS; evidence/checks/prep.txt. Checks cover actual poll integration, source-bound redaction, two bounded searches, refusal of company/private queries, note-model failure, no duplicate cache generation and alert reuse.
+- Cache identity is derived from the journal's latest source before the cache entry, so new source/stage/time revisions invalidate notes without adding shared fields. Current linked-event times govern future/past checks; deleted events are not prepared.
+- Seeding keeps prep/search off; the first live poll prepares only still-future interviews. No paid search/model calls or account effects were made.
+
 ### P4-5 implementation review
 
 - Status: CLI/declaration checks pass; actual pinned scheduler execution is reserved for the final runtime check before marking done.

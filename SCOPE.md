@@ -107,7 +107,7 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 | P4-4 | `recap` job | Proactive | 3.4 | `evidence/demo/replay-recap.txt` | done | no |
 | P4-5 | Cron registration; heartbeat and dreaming verified off | Memory | 4.4, 4.9 | `evidence/checks/cron-boot.txt` | not started | no |
 | P4-6 | Replay-day check | Proactive | 4.5, 11.2 | `evidence/checks/replay-day.txt` | not started | no |
-| P4-7 | Prep notes in `poll` (cut candidate) | Proactive | 10.5 | `evidence/checks/prep.txt` | not started | no |
+| P4-7 | Prep notes in `poll` (cut candidate) | Proactive | 10.5 | `evidence/checks/prep.txt` | done | no |
 | P4-8 | Scheduled follow-up drafts (cut candidate) | Proactive | 3.6 | `evidence/checks/followups.txt` | not started | no |
 | P4-9 | Provisional re-check (cut candidate) | Routing | 5.5 | `evidence/checks/recheck.txt` | not started | no |
 

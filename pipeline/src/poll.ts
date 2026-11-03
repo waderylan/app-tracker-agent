@@ -17,8 +17,9 @@ import { SourceError,type MailSource,type CalendarSource } from './adapters/sour
 import { TelegramSendError,type TelegramSink } from './adapters/telegram.ts';
 import { reconcileCalendar,currentRecordEvents,pendingCalendarProposals } from './calendar.ts';
 import { deliverAlerts,backlogOld,pendingWork } from './alerts.ts';
+import { prepareInterviews,type SearchClient } from './prep.ts';
 
-export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number};
+export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number;search?:SearchClient};
 export async function poll(options:PollOptions):Promise<any> {
   const {config}=options;validateRuntime(config);
   const time=options.clock ?? clock(config.paths.clockFile ?? undefined),now=time.now(),runId=randomUUID();
@@ -144,6 +145,10 @@ export async function poll(options:PollOptions):Promise<any> {
       const calendar=await reconcileCalendar({source:options.calendar,telegram:options.telegram,records:reduceRecords(journal,actions,metadata),journal,actions,clock:time,runId,expiryHours:config.thresholds.expiryHours,seeding:options.seeding ?? false,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
       snapshot=calendar.snapshot;calendar.flags.forEach(flag=>flags.add(flag));
     } catch(error) {if(!(error instanceof SourceError||error instanceof TelegramSendError))throw error;flags.add(error instanceof TelegramSendError?'calendar_notice_pending':'calendar_source_failure');}
+    if(options.search) {
+      const prepFlags=await prepareInterviews({journal,records:currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot),now,seeding:options.seeding ?? false,router,search:options.search,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
+      prepFlags.forEach(flag=>flags.add(flag));
+    }
     const currentStates=latest();
     const backlog=[...new Set([...metadata.keys(),...currentStates.keys()])].filter(id=>currentStates.get(id)?.state!=='done').length;
     if([...currentStates.values()].some(row=>row.state==='pending'&&row.reason==='gemma_unreachable'))flags.add('pending_for_laptop');
