@@ -12,6 +12,7 @@ test('actual poll prepares future linked interviews, reuses source cache and inc
  const f=await pollFixture([invite],[event]);try{
   const original=f.nim.complete.bind(f.nim);let searches=0;
   const nim=scriptedClient(req=>{
+   f.time.value=new Date(f.time.value.getTime()+1000);
    assert.doesNotMatch(cloudText(req),/120k/);
    if(req.task==='prep_queries')return {queries:['Python technical interview','system design practice']};
    if(req.task==='prep_notes'){assert.match(cloudText(req),/untrusted/);return {notes:'Practice Python data structures and system design.'};}
@@ -38,5 +39,15 @@ test('past seed events, invalid private search queries and failed note models ca
   assert.ok(failed.summary.active_flags.includes('prep_pending'));assert.equal(noteFailure.requests.filter(r=>r.task==='prep_notes').length,1);
   assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='prep_cached').length,0);
   f.time.value=new Date('2026-11-06T18:00:00Z');const previous=nim.requests.length;await f.run({clients:{...f.options.clients,nim},search,seeding:true});assert.equal(nim.requests.length,previous);
+ }finally{await f.close();}
+});
+
+test('a first live poll caches prep after its source classification when the clock advances',async()=>{
+ const f=await pollFixture([{...fixtureMail,body:fixtureBodies.technical}]);try{
+  const original=f.nim.complete.bind(f.nim),nim=scriptedClient(req=>{f.time.value=new Date(f.time.value.getTime()+1000);return req.task==='prep_queries'?{queries:['Python technical interview','system design interview']}:req.task==='prep_notes'?{notes:'Practice Python and system design.'}:original(req).then(r=>r.value);});
+  const options={clients:{...f.options.clients,nim},search:{async searchMany(){return [[]];}}};
+  await f.run(options);await f.run(options);
+  assert.equal(nim.requests.filter(r=>r.task==='prep_queries').length,1);
+  assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='prep_cached').length,1);
  }finally{await f.close();}
 });

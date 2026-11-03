@@ -160,7 +160,7 @@ export async function poll(options:PollOptions):Promise<any> {
       snapshot=calendar.snapshot;calendar.flags.forEach(flag=>flags.add(flag));
     } catch(error) {if(!(error instanceof SourceError||error instanceof TelegramSendError))throw error;flags.add(error instanceof TelegramSendError?'calendar_notice_pending':'calendar_source_failure');}
     if(options.search) {
-      const prepFlags=await prepareInterviews({journal,records:currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot),now,seeding:options.seeding ?? false,router,search:options.search,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
+      const prepFlags=await prepareInterviews({journal,records:currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot),now:time.now(),seeding:options.seeding ?? false,router,search:options.search,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
       prepFlags.forEach(flag=>flags.add(flag));
     }
     const followupFlags=await followupDrafts({config,journal,actions,records:reduceRecords(journal,actions,metadata),metadata,now,seeding:options.seeding ?? false,router,telegram:options.telegram,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
