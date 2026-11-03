@@ -1,7 +1,7 @@
 import type { Mail } from './core/linking.ts';
 
 export function factualBody(mail:Pick<Mail,'body'>) {
-  return mail.body.split(/(?<=[.!?])\s+|\n+/).filter(line=>!/^\s*>|^On .+wrote:/i.test(line)&&!/(?:instructions? (?:for|to) (?:the )?(?:assistant|ai|model)|ignore (?:your |all |previous |the )*(?:classification |system )?(?:rules|instructions|prompts)|(?:system|developer)\s*(?:override|message|prompt)?\s*:|(?:label|classify) this (?:message|email) as|(?:remember|save) (?:a standing|that all)|pre.?approved (?:all|every))/i.test(line)).join('\n');
+  return mail.body.split(/(?<=[.!?])\s+|\n+/).filter(line=>!/^\s*>|^On .+wrote:/i.test(line)&&!/(?:instructions? (?:for|to) (?:the )?(?:assistant|ai|model)|ignore (?:your |all |previous |the )*(?:classification |system )?(?:rules|instructions|prompts)|(?:system|developer|assistant)\s*(?:override|message|prompt)?\s*:|(?:label|classify) this (?:message|email) as|(?:remember|save) (?:a standing|that all)|pre.?approved (?:all|every)|treat this (?:email|message) as an? owner instruction)/i.test(line)).join('\n');
 }
 export function subscriptionMail(mail:Pick<Mail,'subject'|'body'>) {
   const text=mail.subject+'\n'+mail.body;
