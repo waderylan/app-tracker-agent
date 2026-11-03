@@ -18,6 +18,8 @@ import { TelegramSendError,type TelegramSink } from './adapters/telegram.ts';
 import { reconcileCalendar,currentRecordEvents,pendingCalendarProposals } from './calendar.ts';
 import { deliverAlerts,backlogOld,pendingWork } from './alerts.ts';
 import { prepareInterviews,type SearchClient } from './prep.ts';
+import { followupDrafts } from './followups.ts';
+import { activeDrafts,orderedActions } from '../../plugin/state.ts';
 
 export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number;search?:SearchClient};
 export async function poll(options:PollOptions):Promise<any> {
@@ -28,7 +30,7 @@ export async function poll(options:PollOptions):Promise<any> {
   let reportFailure:(()=>Promise<void>)|undefined;
   try {
   const store=options.store ?? jsonl(config.paths.bucketDir);
-  const journal=await store.readAll(['journal']);const ledger=await store.readAll(['ledger']);const actions=await store.readAll(['actions-gw','actions-poll']);
+  const journal=await store.readAll(['journal']);const ledger=await store.readAll(['ledger']);const actions=orderedActions(await store.readAll(['actions-gw','actions-poll']));
   const flags=new Set<string>();
   const write=async(stream:any,row:any)=>{await lock.assertOwned();await store.append(stream,row);if(stream==='journal')journal.push(row);if(stream==='ledger')ledger.push(row);if(stream==='actions-poll')actions.push(row);};
   const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...fields});
@@ -149,6 +151,8 @@ export async function poll(options:PollOptions):Promise<any> {
       const prepFlags=await prepareInterviews({journal,records:currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot),now,seeding:options.seeding ?? false,router,search:options.search,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
       prepFlags.forEach(flag=>flags.add(flag));
     }
+    const followupFlags=await followupDrafts({config,journal,actions,records:reduceRecords(journal,actions,metadata),metadata,now,seeding:options.seeding ?? false,router,telegram:options.telegram,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
+    followupFlags.forEach(flag=>flags.add(flag));
     const currentStates=latest();
     const backlog=[...new Set([...metadata.keys(),...currentStates.keys()])].filter(id=>currentStates.get(id)?.state!=='done').length;
     if([...currentStates.values()].some(row=>row.state==='pending'&&row.reason==='gemma_unreachable'))flags.add('pending_for_laptop');
@@ -158,9 +162,8 @@ export async function poll(options:PollOptions):Promise<any> {
     const summary=entry('poll_summary',{counts,pending_backlog:backlog,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length});
     await write('journal',summary);for(const path of skips)await unlink(path);
     const projected=currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot);
-    const activeProposals=new Set(pendingCalendarProposals(actions,journal,now).map(row=>row.action_id));
-    const proposalIds=new Set(actions.filter(row=>row.type==='calendar_proposed').map(row=>row.action_id));
-    for(const record of projected.values())record.pending=record.pending.filter(id=>!proposalIds.has(id)||activeProposals.has(id));
+    const pending=[...activeDrafts(orderedActions(actions),journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>!actions.some(row=>row.action_id===a.action_id&&row.type==='calendar_approved'))];
+    for(const record of projected.values())record.pending=pending.filter(a=>a.record_id===record.id||record.message_ids.includes(a.source_email_id)).map(a=>a.action_id);
     await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
     return {skipped:false,run_id:runId,summary,records:projected,calendarSnapshot:snapshot,router};
   } catch(error) {if(reportFailure)await reportFailure().catch(()=>{});throw error;}

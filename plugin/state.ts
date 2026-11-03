@@ -14,10 +14,13 @@ export function activeDrafts(actions:any[],journal:any[],now:Date) {
   for(const a of actions)if(a.type==='draft_created')latest.set(records.get(a.source_email_id) ?? a.source_email_id,a);
   return [...latest.values()].filter(a=>unexpired(a,now)&&!actions.some(e=>e.action_id===a.action_id&&['draft_approved','draft_rejected','draft_expired','draft_superseded'].includes(e.type)));
 }
+export function orderedActions(actions:any[]) {
+  return actions.sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts)||Number(a.action_id.startsWith('g'))-Number(b.action_id.startsWith('g')));
+}
 export async function readState(store:ReturnType<typeof jsonl>,now:Date,mail?:MailSource) {
   const journal=await store.readAll(['journal']),actions=await store.readAll(['actions-gw','actions-poll']);
   // At an identical replay timestamp, the explicit gateway proposal wins the tie.
-  actions.sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts)||Number(a.action_id.startsWith('g'))-Number(b.action_id.startsWith('g')));
+  orderedActions(actions);
   const created=new Set();
   for(const a of actions.filter(e=>['draft_created','calendar_proposed'].includes(e.type))) {
     if(created.has(a.action_id))throw new Error('Duplicate action identity');

@@ -2,6 +2,13 @@
 
 ## Phase 4 briefs
 
+### P4-8 review
+
+- Status: done locally. Poll creates at most three tokenless follow-up drafts per Los Angeles day for eligible applied records with seven days of silence. NIM sees redacted structured job facts and tone; code applies the bounded learned sign-off.
+- Acceptance: node tests/check.ts followups -> PASS; evidence/checks/followups.txt. Actual poll-created p drafts pass the unchanged Phase 3 approval hash/restoration path through recording sinks. Tests cover daily cap, seed suppression, source timing and failed-notice recovery without regenerating drafts.
+- Assumptions: one automated follow-up per latest inbound source, including consumed/uncertain actions; a new inbound message starts a new eligibility interval. Pending manual drafts, provisional records and records needing review are not displaced. Non-allowlisted source senders produce no draft or model request.
+- Integration: gateway/poll action ordering now shares the existing explicit-gateway tie rule. Poll's returned pending IDs use the same unexpired/handled selectors as the plugin. Draft notices retry their existing durable action; scheduled code holds no send/create adapter.
+
 ### P4-7 review
 
 - Status: done locally. Future interview prep uses NIM queries, the shared bounded search client and NIM notes; stored notes are labeled web-derived/untrusted. Linked interview alerts reuse that cache.
