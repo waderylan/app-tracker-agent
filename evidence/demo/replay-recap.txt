@@ -1,0 +1,34 @@
+Local actual recap; synthetic poll/model responses and Telegram file sink.
+Evening recap — 2026-11-02
+
+1. What happened today
+- offer: 1
+- Other emails processed: 0.
+- Status changes recorded: 1.
+- Applications created: 1.
+- Fable sent an offer today.
+
+2. Rejections and offers
+- offer: Fable, AI Engineer.
+
+3. Provisional records
+- None.
+
+4. Pending approvals
+- None.
+
+5. Tomorrow
+- Nov 03, 10:00 PST Tomorrow study block.
+- Largest free block: Nov 03, 11:00 PST to Nov 03, 18:00 PST.
+
+6. Application statistics
+- Applications: 1; active: 1; response rate: 100%; ghosted: 0.
+- Stage funnel: offer 1.
+
+7. Knowledge Base changes
+- Learned tone: "warm" (k12345).
+
+8. Pipeline health
+- Pending backlog at the latest poll: 0; waiting for laptop: 1; skipped polls today: 0.
+- Last local-model check succeeded.
+PASS

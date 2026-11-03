@@ -2,7 +2,7 @@ import { jsonl } from '../pipeline/src/core/jsonl.ts';
 import { reduceRecords } from '../pipeline/src/core/reducer.ts';
 import { pendingCalendarProposals } from '../pipeline/src/calendar.ts';
 import { emailId } from '../pipeline/src/core/ids.ts';
-import type { MailSource } from '../pipeline/src/adapters/sources.ts';
+import { SourceError,type MailSource } from '../pipeline/src/adapters/sources.ts';
 
 export function unexpired(action:any,now:Date) {
   const age=now.getTime()-Date.parse(action.ts);
@@ -34,7 +34,7 @@ export async function readState(store:ReturnType<typeof jsonl>,now:Date,mail?:Ma
         if(metadata.size===required.size)break;
       }
     }
-    if(metadata.size!==required.size)throw new Error('Job source metadata unavailable');
+    if(metadata.size!==required.size)throw new SourceError('unavailable');
   }
   const records=reduceRecords(journal,actions,metadata);
   const pending=[...activeDrafts(actions,journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>unexpired(a,now)&&!actions.some(e=>e.action_id===a.action_id&&e.type==='calendar_approved'))];

@@ -2,6 +2,13 @@
 
 ## Phase 4 briefs
 
+### P4-4 review
+
+- Status: done locally. Recap assembles all eight sections, local-day counts and changes, provisional work, pending expiry, tomorrow's current schedule/deadlines/gap, shared funnel statistics, KB changes and poll health. The job-only narrative uses its own routing-recap stream.
+- Acceptance: node tests/check.ts recap -> PASS; evidence/checks/recap.txt and evidence/demo/replay-recap.txt inspected. Briefing regression passes after adding the shared runner path.
+- Checks: concurrent/repeated recap calls produce one completed daily marker; the next briefing excludes emails covered by that recap; seed jobs produce no messages or markers. Pending-for-laptop counts come from the current ledger, and duplicate failure summaries count once per run.
+- Integration: missing source metadata now raises SourceError consistently. Job tools still refuse it; reports can keep other truthful sections while withholding follow-up timing. No external calls or account effects.
+
 ### P4-3 review
 
 - Status: done locally. Ten ordered briefing sections use current source metadata/calendar state, bounded preferences, shared weather and NIM job-only narrative. Non-job summaries are templated after model writing and never enter its request.

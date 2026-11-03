@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
 ok 1 - actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
   ---
-  duration_ms: 188.8225
+  duration_ms: 180.5946
   type: 'test'
   ...
 # Subtest: weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
 ok 2 - weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
   ---
-  duration_ms: 130.6972
+  duration_ms: 105.539
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - weather and NIM failures use truthful fallback; partial delivery resumes 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1315.1127
+# duration_ms 1351.8244
 
 PASS

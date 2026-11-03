@@ -51,9 +51,9 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
   const state=await loadReportState(options,store,now),today=dayRange(now),records=[...state.records.values()];
   const recaps=(await store.readAll(['recap'])).filter(row=>Date.parse(row.ts)<=now.getTime());
   const since=recaps.at(-1)?.ts ?? new Date(now.getTime()-86400000).toISOString();
-  const incoming=effectiveEmails(state.journal).filter(row=>Date.parse(row.ts)>=Date.parse(since)&&Date.parse(row.ts)<=now.getTime());
+  const incoming=effectiveEmails(state.journal).filter(row=>Date.parse(row.ts)>Date.parse(since)&&Date.parse(row.ts)<=now.getTime());
   const jobs=incoming.filter(row=>row.triage==='job'&&!row.duplicate_of);
-  const deadlines=records.flatMap(r=>Object.entries(r.deadlines).map(([kind,d]:[string,any])=>({...d,kind,company:r.company,role:r.role,record_id:r.id}))).filter(d=>Date.parse(d.at)>now.getTime()&&Date.parse(d.at)<=now.getTime()+7*86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  const deadlines=records.flatMap(r=>Object.entries(r.deadlines).filter(([kind])=>['oa_expiry','take_home_due','offer_decision'].includes(kind)).map(([kind,d]:[string,any])=>({...d,kind,company:r.company,role:r.role,record_id:r.id}))).filter(d=>Date.parse(d.at)>now.getTime()&&Date.parse(d.at)<=now.getTime()+7*86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   const targets=[...deadlines.map(d=>({at:d.at,description:`${d.company} ${d.kind}`})),...records.flatMap(r=>r.events.map(e=>({at:e.event_start,description:`${r.company} ${r.stage}`})))];
   const schedule=scheduleView(state.events,today.since,today.until,targets),linked=new Set(records.flatMap(r=>r.events.map(e=>e.calendar_event_id)));
   let weather='Weather unavailable.';
@@ -76,6 +76,30 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
     section('10. New job emails',jobs.slice(-8).map(e=>`${e.label}: ${state.records.get(e.record_id)?.company ?? 'Unlinked'}, ${state.records.get(e.record_id)?.role ?? 'review message'}${e.provisional?' [provisional]':''}.`)),
   ].join('\n\n');
 }
+async function recapText(options:ReportOptions,store:ReturnType<typeof jsonl>,router:ReturnType<typeof createRouter>,now:Date) {
+  const state=await loadReportState(options,store,now),today=dayRange(now),tomorrow=dayRange(now,1),records=[...state.records.values()];
+  const inDay=(row:any)=>Date.parse(row.ts)>=Date.parse(today.since)&&Date.parse(row.ts)<=now.getTime();
+  const emails=effectiveEmails(state.journal).filter(inDay),jobs=emails.filter(e=>e.triage==='job'&&!e.duplicate_of);
+  const deadlines=records.flatMap(r=>Object.entries(r.deadlines).map(([kind,d]:[string,any])=>({...d,kind,company:r.company,role:r.role}))).filter(d=>Date.parse(d.at)>=Date.parse(tomorrow.since)&&Date.parse(d.at)<Date.parse(tomorrow.until)).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  const schedule=scheduleView(state.events,tomorrow.since,tomorrow.until),stats=jobStats(records,now);
+  const ledger=await store.readAll(['ledger']),pending=pendingWork(ledger);
+  const summaries=[...new Map(state.journal.filter(row=>row.type==='poll_summary'&&inDay(row)).map(row=>[row.run_id,row])).values()],latest=summaries.at(-1);
+  const happened=labels.map(label=>`${label}: ${jobs.filter(e=>e.label===label).length}`).filter(line=>!line.endsWith(': 0'));
+  happened.push(`Other emails processed: ${emails.filter(e=>e.triage==='not_job').length}.`,`Status changes recorded: ${state.journal.filter(e=>e.type==='status_changed'&&inDay(e)).length}.`,`Applications created: ${state.journal.filter(e=>e.type==='record_created'&&inDay(e)).length}.`,await narrative(router,jobs,state.records,deadlines));
+  const important=jobs.filter(e=>['offer','rejection'].includes(e.label)).map(e=>`${e.provisional?'Provisional ':''}${e.label}: ${state.records.get(e.record_id)?.company ?? 'Unlinked'}, ${state.records.get(e.record_id)?.role ?? 'review message'}.`);
+  const provisional=records.filter(r=>r.provisional).map(r=>`${r.company}, ${r.role} (${r.id}).`);
+  const rechecks=state.journal.filter(e=>e.type==='provisional_recheck'&&inDay(e));
+  if(rechecks.length)provisional.push(`Rechecks completed: ${rechecks.length}; disagreements: ${rechecks.filter(e=>!e.agreed).length}.`);
+  const preview=state.calendarAvailable?schedule.events.map(e=>`${localTime(e.start)} ${e.title}.`):['Calendar unavailable.'];
+  preview.push(...deadlines.map(d=>`${d.company}: ${d.kind} at ${localTime(d.at)}.`));
+  preview.push(state.calendarAvailable?(schedule.largest_free_block?`Largest free block: ${localTime(schedule.largest_free_block.start)} to ${localTime(schedule.largest_free_block.end)}.`:'No free weekday block of at least 60 minutes.'):'Free blocks unavailable.');
+  return [`Evening recap — ${today.date}`,section('1. What happened today',happened),section('2. Rejections and offers',important),section('3. Provisional records',provisional),
+    section('4. Pending approvals',state.pending.map(a=>`/approve ${a.action_id}; expires ${localTime(a.expires_at)}.`)),section('5. Tomorrow',preview),
+    section('6. Application statistics',[`Applications: ${stats.applications}; active: ${stats.active}; response rate: ${(stats.response_rate*100).toFixed(0)}%; ghosted: ${stats.ghosted}.`,`Stage funnel: ${Object.entries(stats.funnel).filter(([,count])=>count).map(([stage,count])=>`${stage} ${count}`).join(', ')||'none'}.`]),
+    section('7. Knowledge Base changes',state.journal.filter(e=>['kb_written','kb_removed'].includes(e.type)&&inDay(e)).map(e=>`${e.type==='kb_written'?'Learned':'Removed'} ${e.key}: ${JSON.stringify(e.value)} (${e.kb_id}).`)),
+    section('8. Pipeline health',[`Pending backlog at the latest poll: ${latest?.pending_backlog ?? pending.size}; waiting for laptop: ${[...pending.values()].filter(e=>e.reason==='gemma_unreachable').length}; skipped polls today: ${summaries.reduce((sum,s)=>sum+s.skipped_runs,0)}.`,latest?(latest.gemma_ok?'Last local-model check succeeded.':'Local model unavailable or not yet checked.'):'No poll has completed today.']),
+  ].join('\n\n');
+}
 export async function report(kind:'briefing'|'recap',options:ReportOptions) {
   const time=options.clock ?? clock(options.config.paths.clockFile ?? undefined),now=time.now(),date=localDate(now),runId=randomUUID();
   if(options.seeding)return {skipped:true,reason:'seeding'};
@@ -91,8 +115,7 @@ export async function report(kind:'briefing'|'recap',options:ReportOptions) {
     const save=async()=>{await mkdir(receiptDir,{recursive:true});const temporary=file+'.tmp';await writeFile(temporary,JSON.stringify(receipt),{mode:0o600});await rename(temporary,file);};
     if(!receipt) {
       const router=createRouter({clients:options.clients,clock:time,runId,flagFile:options.config.paths.flagFile,append:row=>store.append(`routing-${kind}`,row)});
-      if(kind!=='briefing')throw Error('Recap assembly is not implemented');
-      receipt={date,runId,chunks:chunks(await briefingText(options,store,router,now)),ids:[]};await save();
+      receipt={date,runId,chunks:chunks(await (kind==='briefing'?briefingText:recapText)(options,store,router,now)),ids:[]};await save();
     }
     if(receipt.date!==date||!Array.isArray(receipt.chunks)||!receipt.chunks.length||!receipt.chunks.every((text:any)=>typeof text==='string'&&text.length>0&&text.length<=3900)||!Array.isArray(receipt.ids)||receipt.ids.length>receipt.chunks.length)throw Error('Invalid report delivery receipt');
     for(let index=receipt.ids.length;index<receipt.chunks.length;index++) {
@@ -103,3 +126,4 @@ export async function report(kind:'briefing'|'recap',options:ReportOptions) {
   } finally {await lock.release();}
 }
 export const briefing=(options:ReportOptions)=>report('briefing',options);
+export const recap=(options:ReportOptions)=>report('recap',options);
