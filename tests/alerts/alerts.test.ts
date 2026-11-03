@@ -6,7 +6,7 @@ import { fixtureMail } from '../fixtures/phase2/models.ts';
 import { TelegramSendError } from '../../pipeline/src/adapters/telegram.ts';
 const now=new Date('2026-11-02T18:00:00Z');
 const thresholds={deadlineHours:[72,24,6],interviewMinutes:30,healthFailures:3,backlogHours:24};
-const record:any={id:'r123456',company:'Fable',role:'Engineer',stage:'technical',deadlines:{oa_expiry:{at:'2026-11-02T23:00:00Z'}},events:[{calendar_event_id:'linked',event_start:'2026-11-02T18:20:00Z'}],prep:{notes:'Web-derived: Python interview practice.'}};
+const record:any={id:'r123456',company:'Fable',role:'Engineer',status:'Interviewing',stage:'technical',deadlines:{oa_expiry:{at:'2026-11-02T23:00:00Z'}},events:[{calendar_event_id:'linked',event_start:'2026-11-02T18:20:00Z'}],prep:{notes:'Web-derived: Python interview practice.'}};
 
 test('tightest future threshold wins after downtime; expired deadlines and unlinked events never notify',async()=>{
  const journal:any[]=[],messages:string[]=[];

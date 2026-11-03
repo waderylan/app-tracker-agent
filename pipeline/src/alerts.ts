@@ -1,4 +1,4 @@
-import type { JobRecord } from './core/reducer.ts';
+import { effectiveEmails,type JobRecord } from './core/reducer.ts';
 import type { Mail } from './core/linking.ts';
 import type { TelegramSink } from './adapters/telegram.ts';
 
@@ -15,9 +15,6 @@ export function pendingWork(ledger: Row[]) {
 export function backlogOld(ledger: Row[], now: Date, hours: number) {
   return [...pendingWork(ledger).values()].some(row => now.getTime() - Date.parse(row.since) >= hours * 3600000);
 }
-function latestEmails(journal: Row[]) {
-  return [...new Map(journal.filter(row => row.type === 'email_processed').map(row => [row.email_id, row])).values()];
-}
 export function alertCandidates(options: { journal: Row[]; records: Map<string, JobRecord>; now: Date; thresholds: any; fallbackAccuracy?: number }): Alert[] {
   const { journal, records, now, thresholds } = options, result: Alert[] = [];
   const sent = new Set(journal.filter(row => row.type === 'alert_sent').map(row => row.key));
@@ -28,13 +25,13 @@ export function alertCandidates(options: { journal: Row[]; records: Map<string, 
       const crossed = [...new Set<number>(thresholds.deadlineHours)].filter(h => hours > 0 && hours <= h).sort((a, b) => a - b);
       for (const threshold of crossed) result.push({ key: `deadline:${record.id}:${kind}:${deadline.at}:${threshold}`, kind: 'deadline', record_id: record.id, threshold, superseded: threshold !== crossed[0], text: `${record.company}, ${record.role}: ${kind} at ${deadline.at} (${hours.toFixed(1)} hours left).` });
     }
-    for (const event of record.events) {
+    for (const event of record.status==='Interviewing'?record.events:[]) {
       const minutes = (Date.parse(event.event_start) - now.getTime()) / 60000;
       if (minutes <= 0 || minutes > thresholds.interviewMinutes) continue;
       result.push({ key: `interview:${record.id}:${event.calendar_event_id}:${event.event_start}:${thresholds.interviewMinutes}`, kind: 'interview', record_id: record.id, threshold: thresholds.interviewMinutes, text: `${record.company}, ${record.role}: ${record.stage} at ${event.event_start}.\n${record.prep?.notes ?? 'Interview prep is not cached.'}` });
     }
   }
-  for (const row of latestEmails(journal)) {
+  for (const row of effectiveEmails(journal)) {
     if (row.triage !== 'job' || row.duplicate_of || !records.has(row.record_id)) continue;
     const record = records.get(row.record_id)!;
     if (!['rejection', 'offer', 'info_request'].includes(row.label)) continue;

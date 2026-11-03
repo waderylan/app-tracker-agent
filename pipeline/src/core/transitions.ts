@@ -1,5 +1,12 @@
 import { classifierStages } from './enums.ts';
 
+export function deadlineKind(label:string,stage:string|null,currentStage?:string|null):string|null {
+  if(label==='offer')return 'offer_decision';
+  if(label==='info_request')return 'respond_by';
+  const target=label==='deadline_reminder'?currentStage:label==='invite'?stage:null;
+  return target==='oa'?'oa_expiry':target==='take_home'?'take_home_due':target==='offer'?'offer_decision':null;
+}
+
 export function statusBeforeGhost(history: { from?: string | null; to: string }[]): string | null {
   for (let i = history.length - 1; i >= 0; i--) {
     if (history[i].to === 'Ghosted') return history[i].from ?? history.slice(0, i).reverse().find(row => row.to !== 'Ghosted')?.to ?? null;

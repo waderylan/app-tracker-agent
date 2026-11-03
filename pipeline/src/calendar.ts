@@ -1,6 +1,6 @@
 import { actionId } from './core/ids.ts';
 import { normalizeCompany,type Mail } from './core/linking.ts';
-import type { JobRecord } from './core/reducer.ts';
+import { effectiveEmails,type JobRecord } from './core/reducer.ts';
 import type { CalendarEvent,CalendarSource } from './adapters/sources.ts';
 import type { TelegramSink } from './adapters/telegram.ts';
 
@@ -19,9 +19,16 @@ export function calendarConflicts(start:string,end:string,events:CalendarEvent[]
   return events.filter(event=>!event.transparent && Date.parse(event.start)<Date.parse(end)&&Date.parse(event.end)>Date.parse(start));
 }
 export function pendingCalendarProposals(actions:any[],journal:any[],now:Date):any[] {
+  const current=new Map(effectiveEmails(journal).map(row=>[row.email_id,row]));
+  const obsolete=journal.filter(row=>{
+    if(row.type!=='email_processed'||!row.provisional||!row.event_start)return false;
+    const latest=current.get(row.email_id);
+    return !latest||!['invite','scheduling_update'].includes(latest.label)||!latest.event_start||Math.abs(Date.parse(latest.event_start)-Date.parse(row.event_start))>300000;
+  });
+  const invalidated=(action:any)=>action.action_id.startsWith('p')&&obsolete.some(row=>row.record_id===action.record_id&&Math.abs(Date.parse(row.event_start)-Date.parse(action.start))<=300000);
   const latest=new Map<string,any>();
   for(const action of actions.filter(row=>row.type==='calendar_proposed').sort((a,b)=>Date.parse(a.ts)-Date.parse(b.ts)))latest.set(action.record_id,action);
-  return [...latest.values()].filter(action=>Date.parse(action.expires_at)>now.getTime() && !actions.some(row=>row.action_id===action.action_id&&['calendar_rejected','calendar_created'].includes(row.type)) && !journal.some(row=>row.type==='alert_sent'&&row.kind==='calendar_cancel'&&row.record_id===action.record_id&&Date.parse(row.ts)>=Date.parse(action.ts)));
+  return [...latest.values()].filter(action=>!invalidated(action)&&Date.parse(action.expires_at)>now.getTime() && !actions.some(row=>row.action_id===action.action_id&&['calendar_rejected','calendar_created'].includes(row.type)) && !journal.some(row=>row.type==='alert_sent'&&row.kind==='calendar_cancel'&&row.record_id===action.record_id&&Date.parse(row.ts)>=Date.parse(action.ts)));
 }
 export function currentRecordEvents(records:Map<string,JobRecord>,snapshot:CalendarEvent[]):Map<string,JobRecord> {
   const current=new Map(snapshot.map(event=>[event.id,event]));
@@ -36,7 +43,7 @@ export function currentRecordEvents(records:Map<string,JobRecord>,snapshot:Calen
 }
 export async function reconcileCalendar(options:{source:CalendarSource;telegram:TelegramSink;records:Map<string,JobRecord>;journal:any[];actions:any[];clock:{now():Date};runId:string;expiryHours:number;seeding:boolean;getMail:(id:string)=>Promise<Mail|null>;append:(stream:'journal'|'actions-poll',row:any)=>Promise<void>}):Promise<{snapshot:CalendarEvent[];flags:string[]}> {
   const {journal,actions,records}=options,now=options.clock.now(),flags:string[]=[];
-  const emails=journal.filter(row=>row.type==='email_processed'&&row.triage==='job'&&!row.duplicate_of&&row.record_id&&['invite','scheduling_update'].includes(row.label));
+  const emails=effectiveEmails(journal).filter(row=>row.triage==='job'&&!row.duplicate_of&&row.record_id&&['invite','scheduling_update'].includes(row.label));
   const starts=emails.map(row=>Date.parse(row.event_start)).filter(Number.isFinite),ends=emails.map(row=>Date.parse(row.event_end)).filter(Number.isFinite);
   const from=new Date(Math.min(now.getTime()-86400000,...starts)-300000).toISOString(),until=new Date(Math.max(now.getTime()+30*86400000,...ends,...starts)+300000).toISOString();
   const snapshot=await options.source.list(from,until);

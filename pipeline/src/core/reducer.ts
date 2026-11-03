@@ -1,4 +1,4 @@
-import { transition } from './transitions.ts';
+import { transition,deadlineKind } from './transitions.ts';
 
 export type JobRecord = {
   id: string; origin: string; company: string; role: string; applied_date: string | null;
@@ -7,11 +7,48 @@ export type JobRecord = {
   last_inbound_at: string | null; provisional: boolean; needs_review: boolean; prep: any; pending: string[];
 };
 
+export function effectiveEmails(journal:any[]) {
+  const rows=new Map<string,any>();
+  for(const row of journal)if(row.type==='email_processed') {
+    const first=rows.get(row.email_id);
+    rows.set(row.email_id,first?{...row,ts:first.ts,run_id:first.run_id}:row);
+  }
+  return [...rows.values()];
+}
+function replayJournal(journal:any[]) {
+  const latest=new Map(effectiveEmails(journal).map(row=>[row.email_id,row])),first=new Map<string,any>();
+  const revised=new Set<string>();
+  for(const row of journal)if(row.type==='email_processed'&&!first.has(row.email_id)) {
+    first.set(row.email_id,row);
+    if(row.triage==='job'&&row.provisional&&!latest.get(row.email_id).provisional&&row.record_id)revised.add(row.record_id);
+  }
+  const seen=new Set<string>(),recordsWithApplications=new Set([...latest.values()].filter(row=>row.triage==='job'&&!row.duplicate_of&&!['other_job','recruiting_event'].includes(row.label)).map(row=>row.record_id));
+  const rows=[];
+  for(const row of journal) {
+    if(row.type==='email_processed') {
+      if(seen.has(row.email_id))continue;
+      seen.add(row.email_id);rows.push(latest.get(row.email_id));continue;
+    }
+    if(revised.has(row.record_id)) {
+      if(row.type==='status_changed'&&row.reason==='label'||row.type==='stage_changed'||row.type==='deadline_set')continue;
+      if(row.type==='record_created') {
+        if(!recordsWithApplications.has(row.record_id))continue;
+        const source=latest.get(row.email_id);
+        rows.push(source?.label==='outreach'?{...row,origin:'sourced',applied_date:null}:row);continue;
+      }
+      if(row.type==='event_recorded'&&row.source!=='proposal'&&![...latest.values()].some(source=>source.record_id===row.record_id&&['invite','scheduling_update'].includes(source.label)&&source.event_start&&Math.abs(Date.parse(source.event_start)-Date.parse(row.event_start))<=300000))continue;
+    }
+    rows.push(row);
+  }
+  return {rows,revised};
+}
+
 export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map<string,{threadId:string;receivedAt:string}> = new Map()): Map<string, JobRecord> {
   const records = new Map<string, JobRecord>();
   const folded = new Set(journal.filter(e => e.type === 'action_folded').map(e => `${e.action_id}:${e.action_type}`));
   const seen = new Set<string>();
-  const entries = [...journal, ...actions.filter(e => e.type!=='status_corrected' || !folded.has(`${e.action_id}:${e.type}`))].sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
+  const replay=replayJournal(journal);
+  const entries = [...replay.rows, ...actions.filter(e => e.type!=='status_corrected' || !folded.has(`${e.action_id}:${e.type}`))].sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
   const provisional = new Map<string,Set<string>>();
   for (const e of entries) {
     if (e.type === 'record_created' && !records.has(e.record_id)) records.set(e.record_id, {
@@ -22,6 +59,7 @@ export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map
     const r = records.get(e.record_id);
     if (!r) continue;
     if (e.type === 'status_changed' || e.type === 'status_corrected') {
+      if(e.reason==='ghost_timer'&&!['Applied','Interviewing'].includes(r.status!))continue;
       r.status_history.push({ from: r.status, to: e.to, ts: e.ts }); r.status = e.to;
     } else if (e.type === 'stage_changed') {
       const key = `${r.id}:${e.stage}:${e.email_id}`;
@@ -29,6 +67,13 @@ export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map
     } else if (e.type === 'deadline_set') r.deadlines[e.kind] = { at: e.at, email_id: e.email_id };
     else if (e.type === 'event_recorded' && !r.events.some(event => event.calendar_event_id === e.calendar_event_id && event.event_start === e.event_start)) r.events.push(e);
     else if (e.type === 'email_processed' && e.triage === 'job' && !e.duplicate_of) {
+      if(replay.revised.has(r.id)) {
+        const result=transition({label:e.label,stage:e.stage,status:r.status,currentStage:r.stage,hasTrackedThread:r.message_ids.length>0,history:r.status_history});
+        if(result.status!==r.status){r.status_history.push({from:r.status,to:result.status,ts:e.ts});r.status=result.status;}
+        if(result.status&&(result.effects.includes('stage')||r.stage===null)){r.stage=result.stage ?? (r.origin==='sourced'?'sourced':'applied');r.stage_history.push({stage:r.stage,ts:e.ts,email_id:e.email_id});}
+        const kind=deadlineKind(e.label,e.stage,r.stage);
+        if(e.deadline&&kind)r.deadlines[kind]={at:e.deadline,email_id:e.email_id};
+      }
       if (!r.message_ids.includes(e.email_id)) r.message_ids.push(e.email_id);
       const source=metadata.get(e.email_id);
       if(source?.threadId && !r.thread_ids.includes(source.threadId))r.thread_ids.push(source.threadId);

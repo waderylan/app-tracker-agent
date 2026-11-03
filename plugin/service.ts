@@ -9,7 +9,7 @@ import { command } from './commands.ts';
 import { propose } from './calendar.ts';
 import { freeBlocks } from '../pipeline/src/adapters/schedule.ts';
 import { currentRecordEvents } from '../pipeline/src/calendar.ts';
-import { jobStats } from '../pipeline/src/views.ts';
+import { jobStats,effectiveEmails } from '../pipeline/src/views.ts';
 
 export function createService(options:any) {
   const {config}=options,time=options.clock ?? clock(config.paths.clockFile ?? undefined),store=options.store ?? jsonl(config.paths.bucketDir);
@@ -61,7 +61,7 @@ export function createService(options:any) {
       if(name==='email_list') {
         if(input.label&&!labels.includes(input.label))throw new Error('Invalid label');
         if(input.since&&!Number.isFinite(Date.parse(input.since)))throw new Error('Invalid since');
-        const rows=s.journal.filter(e=>e.type==='email_processed'&&e.triage==='job'&&(!input.label||e.label===input.label)&&(!input.record_id||e.record_id===input.record_id));
+        const rows=effectiveEmails(s.journal).filter(e=>e.triage==='job'&&(!input.label||e.label===input.label)&&(!input.record_id||e.record_id===input.record_id));
         const result=[];
         for(const row of rows) {
           const m=await sourceMail(options.mail,row.email_id);

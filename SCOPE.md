@@ -109,7 +109,7 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 | P4-6 | Replay-day check | Proactive | 4.5, 11.2 | `evidence/checks/replay-day.txt` | not started | no |
 | P4-7 | Prep notes in `poll` (cut candidate) | Proactive | 10.5 | `evidence/checks/prep.txt` | done | no |
 | P4-8 | Scheduled follow-up drafts (cut candidate) | Proactive | 3.6 | `evidence/checks/followups.txt` | done | no |
-| P4-9 | Provisional re-check (cut candidate) | Routing | 5.5 | `evidence/checks/recheck.txt` | not started | no |
+| P4-9 | Provisional re-check (cut candidate) | Routing | 5.5 | `evidence/checks/recheck.txt` | done | no |
 
 ### Phase 5: Simulator core and benchmark
 

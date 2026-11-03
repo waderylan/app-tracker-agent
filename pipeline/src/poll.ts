@@ -20,8 +20,9 @@ import { deliverAlerts,backlogOld,pendingWork } from './alerts.ts';
 import { prepareInterviews,type SearchClient } from './prep.ts';
 import { followupDrafts } from './followups.ts';
 import { activeDrafts,orderedActions } from '../../plugin/state.ts';
+import { recheckProvisional } from './recheck.ts';
 
-export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number;search?:SearchClient};
+export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number;search?:SearchClient;recheckBatchSize?:number};
 export async function poll(options:PollOptions):Promise<any> {
   const {config}=options;validateRuntime(config);
   const time=options.clock ?? clock(config.paths.clockFile ?? undefined),now=time.now(),runId=randomUUID();
@@ -97,6 +98,8 @@ export async function poll(options:PollOptions):Promise<any> {
     const processed=()=>new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
     const messages=():LinkMessage[]=>[...processed().values()].filter(row=>row.triage==='job'&&metadata.has(row.email_id)).map(row=>{const mail=metadata.get(row.email_id)!;return {emailId:row.email_id,recordId:row.record_id,messageId:mail.messageId,threadId:mail.threadId,subject:mail.subject,label:row.label,receivedAt:mail.receivedAt,duplicateOf:row.duplicate_of};});
     const catalog=[...metadata.entries()].sort((a,b)=>Date.parse(a[1].receivedAt)-Date.parse(b[1].receivedAt));
+    const recheckFlags=await recheckProvisional({journal,actions,now,tasks,runId,batchSize:options.recheckBatchSize ?? 5,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
+    recheckFlags.forEach(flag=>flags.add(flag));
     const states=latest();
     const candidates=(sourceFailed?[]:catalog).filter(([id])=>{
       const state=states.get(id);return !state || state.state!=='done' && (state.state!=='claimed'||now.getTime()-Date.parse(state.ts)>=config.thresholds.lockMinutes*60000);

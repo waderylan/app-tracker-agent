@@ -2,6 +2,14 @@
 
 ## Phase 4 briefs
 
+### P4-9 review
+
+- Status: done locally. Existing provisional records are rechecked by NIM only, at most five source emails per poll by default. Failures retain the provisional state and stop repeated provider attempts; Jev and Gemma are not used to qualify their own fallback output.
+- Acceptance: node tests/check.ts recheck -> PASS; evidence/checks/recheck.txt. Reducer, alert and calendar regression checks also pass.
+- Durability: append a new version of the existing email_processed contract, then the provisional_recheck audit. Readers use the newest classification at the original processing position; original rows remain unchanged. An interrupted audit completes next run without another NIM call. Agreement means label agreement; revised stage/time fields remain inspectable in the email revision.
+- Projection: replay label-derived effects only for affected records, retain later real mail and human corrections, remove invalidated provisional deadlines/events/proposals and omit records created solely by a corrected non-application label. Shared readers collapse revisions; one email is not counted twice.
+- Boundaries: classifier instructions, acceptance thresholds, saved failed live evaluation and corpus remain unchanged. These scripted recovery checks do not resolve or qualify the inherited IT-1/T1/timezone failures.
+
 ### P4-8 review
 
 - Status: done locally. Poll creates at most three tokenless follow-up drafts per Los Angeles day for eligible applied records with seven days of silence. NIM sees redacted structured job facts and tone; code applies the bounded learned sign-off.

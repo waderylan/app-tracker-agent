@@ -41,12 +41,7 @@ export function structuralSignals(mail: Mail, domains: Domains, tokenCap = 1500)
   if (/^\s*>{2,}/m.test(mail.body) || (mail.body.match(/^\s*On .+wrote:/gm) ?? []).length>=2) signals.push('reply_chain');
   return signals;
 }
-export function deadlineKind(label: string, stage: string | null, currentStage?: string | null): string | null {
-  if (label==='offer') return 'offer_decision';
-  if (label==='info_request') return 'respond_by';
-  const target=label==='deadline_reminder' ? currentStage : label==='invite' ? stage : null;
-  return target==='oa' ? 'oa_expiry' : target==='take_home' ? 'take_home_due' : target==='offer' ? 'offer_decision' : null;
-}
+export { deadlineKind } from './core/transitions.ts';
 export function needsTimes(label: string): boolean {
   return ['scheduling_update','deadline_reminder','offer','info_request','invite'].includes(label);
 }
@@ -84,6 +79,10 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
   }
   return {
     request, call,policy,
+    async classifyNim(mail:Mail) {
+      const result=await call('nim',request(mail,'classify','job',classificationInstruction),{property:'accuracy_need',signals:['provisional_recheck']});
+      return classificationFields(result.value,false);
+    },
     async triage(mail: Mail, trackedThread=false): Promise<{triage:'job'|'not_job';route:'rule'|'gemma'}> {
       if (deterministicTriage(mail,trackedThread,domains)) {
         await router.log({task:'triage',emailId:emailId(mail.messageId)},'rule','rule',{signals:[trackedThread?'tracked_thread':'sender_domain']});

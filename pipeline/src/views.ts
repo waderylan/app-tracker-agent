@@ -10,9 +10,7 @@ export function dayRange(value:Date|string,offset=0) {
   const next=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10);
   return {date:day,since:zonedMidnight(day),until:zonedMidnight(next)};
 }
-export function effectiveEmails(journal:any[]) {
-  return [...new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row])).values()];
-}
+export { effectiveEmails } from './core/reducer.ts';
 export function preferences(user:string,journal:any[]) {
   const values:any={tone:'concise',signoff:'Best, William',briefing_detail:'standard',role_focus:[]};
   const seed=user.split(/^## Learned[ \t]*$/m)[0];
