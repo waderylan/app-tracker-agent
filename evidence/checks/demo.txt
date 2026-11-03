@@ -3,7 +3,7 @@ TAP version 13
 # Subtest: processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
 ok 1 - processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
   ---
-  duration_ms: 479.3014
+  duration_ms: 876.6856
   type: 'test'
   ...
 1..1
@@ -14,6 +14,6 @@ ok 1 - processed synthetic mail flows through actual registry, notices, commands
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1679.904
+# duration_ms 2557.833
 
 PASS

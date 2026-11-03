@@ -3,13 +3,13 @@ TAP version 13
 # Subtest: Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
 ok 1 - Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
   ---
-  duration_ms: 64.4107
+  duration_ms: 99.0836
   type: 'test'
   ...
 # Subtest: fresh workspaces and the original heading-only USER placeholder receive the seed profile
 ok 2 - fresh workspaces and the original heading-only USER placeholder receive the seed profile
   ---
-  duration_ms: 37.6885
+  duration_ms: 54.5164
   type: 'test'
   ...
 1..2
@@ -20,6 +20,6 @@ ok 2 - fresh workspaces and the original heading-only USER placeholder receive t
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 247.6198
+# duration_ms 390.3824
 
 PASS

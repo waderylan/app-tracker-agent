@@ -4,61 +4,61 @@ TAP version 13
 # Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
 ok 1 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
   ---
-  duration_ms: 388.9978
+  duration_ms: 549.7989
   type: 'test'
   ...
 # Subtest: pending private work retries in bounded batches after local recovery
 ok 2 - pending private work retries in bounded batches after local recovery
   ---
-  duration_ms: 67.9448
+  duration_ms: 89.5183
   type: 'test'
   ...
 # Subtest: interrupted offer commits recover missing effects without another model call
 ok 3 - interrupted offer commits recover missing effects without another model call
   ---
-  duration_ms: 528.3886
+  duration_ms: 782.3934
   type: 'test'
   ...
 # Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
 ok 4 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
   ---
-  duration_ms: 114.8854
+  duration_ms: 200.211
   type: 'test'
   ...
 # Subtest: overlap skips writes and stale dead-process lock is recovered
 ok 5 - overlap skips writes and stale dead-process lock is recovered
   ---
-  duration_ms: 72.8113
+  duration_ms: 116.4498
   type: 'test'
   ...
 # Subtest: actions and bounded knowledge fold once while preserving other USER sections
 ok 6 - actions and bounded knowledge fold once while preserving other USER sections
   ---
-  duration_ms: 133.0108
+  duration_ms: 212.8094
   type: 'test'
   ...
 # Subtest: notification failure retries its saved intent next run and source auth failure skips
 ok 7 - notification failure retries its saved intent next run and source auth failure skips
   ---
-  duration_ms: 83.3206
+  duration_ms: 124.8367
   type: 'test'
   ...
 # Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
 ok 8 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
   ---
-  duration_ms: 465.3804
+  duration_ms: 636.7358
   type: 'test'
   ...
 # Subtest: two processes racing to recover a stale lock retain exactly one writer
 ok 9 - two processes racing to recover a stale lock retain exactly one writer
   ---
-  duration_ms: 193.8615
+  duration_ms: 246.9109
   type: 'test'
   ...
 # Subtest: a malformed fetched source enters failed state and retries successfully after repair
 ok 10 - a malformed fetched source enters failed state and retries successfully after repair
   ---
-  duration_ms: 77.2261
+  duration_ms: 107.9433
   type: 'test'
   ...
 1..10
@@ -69,6 +69,6 @@ ok 10 - a malformed fetched source enters failed state and retries successfully 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3445.6756
+# duration_ms 4954.0047
 
 PASS

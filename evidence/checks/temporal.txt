@@ -4,55 +4,55 @@ TAP version 13
 # Subtest: explicit UTC/offset source instants override wrong model conversions
 ok 1 - explicit UTC/offset source instants override wrong model conversions
   ---
-  duration_ms: 338.5869
+  duration_ms: 1408.4128
   type: 'test'
   ...
 # Subtest: Pacific conversion follows event-date daylight saving rather than the email date or a fixed offset
 ok 2 - Pacific conversion follows event-date daylight saving rather than the email date or a fixed offset
   ---
-  duration_ms: 13.0485
+  duration_ms: 56.8214
   type: 'test'
   ...
 # Subtest: 12 AM and 12 PM remain distinct without inventing an end time
 ok 3 - 12 AM and 12 PM remain distinct without inventing an end time
   ---
-  duration_ms: 2.6993
+  duration_ms: 11.7732
   type: 'test'
   ...
 # Subtest: relative dates use the source receipt date while conversion uses the future event timezone
 ok 4 - relative dates use the source receipt date while conversion uses the future event timezone
   ---
-  duration_ms: 1.8411
+  duration_ms: 7.9967
   type: 'test'
   ...
 # Subtest: separate interview range and work deadline remain distinct and cross UTC midnight correctly
 ok 5 - separate interview range and work deadline remain distinct and cross UTC midnight correctly
   ---
-  duration_ms: 2.7322
+  duration_ms: 12.418
   type: 'test'
   ...
 # Subtest: ambiguous DST fold, missing timezone, alternate slots and invented model dates are withheld for review
 ok 6 - ambiguous DST fold, missing timezone, alternate slots and invented model dates are withheld for review
   ---
-  duration_ms: 5.6151
+  duration_ms: 26.7012
   type: 'test'
   ...
 # Subtest: source instructions cannot support an offer/deadline; subscription recommendations remain local
 ok 7 - source instructions cannot support an offer/deadline; subscription recommendations remain local
   ---
-  duration_ms: 2.1344
+  duration_ms: 8.4184
   type: 'test'
   ...
 # Subtest: explicitly canceled or rejected interviews do not become new appointments
 ok 8 - explicitly canceled or rejected interviews do not become new appointments
   ---
-  duration_ms: 3.3349
+  duration_ms: 18.1341
   type: 'test'
   ...
 # Subtest: ambiguous source slots create one review notice and no calendar proposal in an actual poll
 ok 9 - ambiguous source slots create one review notice and no calendar proposal in an actual poll
   ---
-  duration_ms: 184.6738
+  duration_ms: 606.4206
   type: 'test'
   ...
 1..9
@@ -63,6 +63,6 @@ ok 9 - ambiguous source slots create one review notice and no calendar proposal 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2383.7601
+# duration_ms 7083.4125
 
 PASS

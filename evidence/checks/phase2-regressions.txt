@@ -3,253 +3,253 @@ TAP version 13
 # Subtest: proxy attribution uses its socket peer and fixed origin, never incoming identity claims
 ok 1 - proxy attribution uses its socket peer and fixed origin, never incoming identity claims
   ---
-  duration_ms: 10.99
+  duration_ms: 7.6605
   type: 'test'
   ...
 # Subtest: OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
 ok 2 - OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
   ---
-  duration_ms: 3.0784
+  duration_ms: 2.9146
   type: 'test'
   ...
 # Subtest: gateway is inaccessible until startup checks finish; health and forwarding track readiness
 ok 3 - gateway is inaccessible until startup checks finish; health and forwarding track readiness
   ---
-  duration_ms: 328.7053
+  duration_ms: 331.1516
   type: 'test'
   ...
 # Subtest: restored startup waits for inspection and readiness even while liveness is already healthy
 ok 4 - restored startup waits for inspection and readiness even while liveness is already healthy
   ---
-  duration_ms: 2070.9029
+  duration_ms: 2084.2371
   type: 'test'
   ...
 # Subtest: liveness fails within a bounded timeout when the gateway stops responding
 ok 5 - liveness fails within a bounded timeout when the gateway stops responding
   ---
-  duration_ms: 2013.0576
+  duration_ms: 2018.2102
   type: 'test'
   ...
 # Subtest: application watchdog resets on recovery and stops an unhealthy gateway once
 ok 6 - application watchdog resets on recovery and stops an unhealthy gateway once
   ---
-  duration_ms: 103.6771
+  duration_ms: 103.0134
   type: 'test'
   ...
 # Subtest: closing the gate closes established websocket tunnels
 ok 7 - closing the gate closes established websocket tunnels
   ---
-  duration_ms: 6.5267
+  duration_ms: 13.7349
   type: 'test'
   ...
 # Subtest: maintenance registration retries a rolled-back admission with the same declaration key
 ok 8 - maintenance registration retries a rolled-back admission with the same declaration key
   ---
-  duration_ms: 5017.0865
+  duration_ms: 5012.8593
   type: 'test'
   ...
 # Subtest: maintenance registration does not retry generic unavailability, denial, or explicit refusal
 ok 9 - maintenance registration does not retry generic unavailability, denial, or explicit refusal
   ---
-  duration_ms: 2.043
+  duration_ms: 2.254
   type: 'test'
   ...
 # Subtest: maintenance admission retry stops at the startup deadline and cancellation
 ok 10 - maintenance admission retry stops at the startup deadline and cancellation
   ---
-  duration_ms: 36.4979
+  duration_ms: 36.5511
   type: 'test'
   ...
 # Subtest: login helper opens only the official OAuth flow with the expected local callback
 ok 11 - login helper opens only the official OAuth flow with the expected local callback
   ---
-  duration_ms: 4.3786
+  duration_ms: 3.4437
   type: 'test'
   ...
 # Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
 ok 12 - instance manifest binds secret references and rejects public inference targets and mismatched origins
   ---
-  duration_ms: 15.8182
+  duration_ms: 12.774
   type: 'test'
   ...
 # Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
 ok 13 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
   ---
-  duration_ms: 9.6954
+  duration_ms: 8.2023
   type: 'test'
   ...
 # Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
 ok 14 - append probe checks new writer process visibility after each append and removes only its synthetic file
   ---
-  duration_ms: 535.1123
+  duration_ms: 537.5791
   type: 'test'
   ...
 # Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
 ok 15 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
   ---
-  duration_ms: 178.0997
+  duration_ms: 155.7308
   type: 'test'
   ...
 # Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
 ok 16 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
   ---
-  duration_ms: 64.1569
+  duration_ms: 69.1896
   type: 'test'
   ...
 # Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
 ok 17 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
   ---
-  duration_ms: 45.6462
+  duration_ms: 47.1284
   type: 'test'
   ...
 # Subtest: runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
 ok 18 - runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
   ---
-  duration_ms: 52.894
+  duration_ms: 32.9778
   type: 'test'
   ...
 # Subtest: rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
 ok 19 - rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
   ---
-  duration_ms: 24.2394
+  duration_ms: 16.1774
   type: 'test'
   ...
 # Subtest: stream contracts accept typed fixtures and reject raw-body fields and malformed entries
 ok 20 - stream contracts accept typed fixtures and reject raw-body fields and malformed entries
   ---
-  duration_ms: 90.724
+  duration_ms: 55.2214
   type: 'test'
   ...
 # Subtest: Message-ID normalization is stable and generated IDs fit stream contracts
 ok 21 - Message-ID normalization is stable and generated IDs fit stream contracts
   ---
-  duration_ms: 6.1332
+  duration_ms: 3.625
   type: 'test'
   ...
 # Subtest: replay time, invalid clock and Los Angeles midnight across daylight saving
 ok 22 - replay time, invalid clock and Los Angeles midnight across daylight saving
   ---
-  duration_ms: 164.03
+  duration_ms: 148.3976
   type: 'test'
   ...
 # Subtest: concurrent appends preserve order; streams and days merge by time; corrupt input fails closed
 ok 23 - concurrent appends preserve order; streams and days merge by time; corrupt input fails closed
   ---
-  duration_ms: 853.603
+  duration_ms: 779.9406
   type: 'test'
   ...
 # Subtest: forwarder uses SOCKS for the target, preserves payload, and closes both connections
 ok 24 - forwarder uses SOCKS for the target, preserves payload, and closes both connections
   ---
-  duration_ms: 113.2134
+  duration_ms: 116.54
   type: 'test'
   ...
 # Subtest: failed SOCKS negotiation rejects instead of opening a direct fallback connection
 ok 25 - failed SOCKS negotiation rejects instead of opening a direct fallback connection
   ---
-  duration_ms: 16.7357
+  duration_ms: 15.0942
   type: 'test'
   ...
 # Subtest: a client reset during SOCKS negotiation closes the late target connection
 ok 26 - a client reset during SOCKS negotiation closes the late target connection
   ---
-  duration_ms: 22.1528
+  duration_ms: 25.0523
   type: 'test'
   ...
 # Subtest: shutdown cancels unfinished SOCKS negotiation
 ok 27 - shutdown cancels unfinished SOCKS negotiation
   ---
-  duration_ms: 20.685
+  duration_ms: 18.0442
   type: 'test'
   ...
 # Subtest: self-check rejects missing, extra, duplicate and forbidden tools
 ok 28 - self-check rejects missing, extra, duplicate and forbidden tools
   ---
-  duration_ms: 8.8279
+  duration_ms: 4.9679
   type: 'test'
   ...
 # Subtest: active heartbeat and dreaming jobs fail startup; disabled monitors cannot run
 ok 29 - active heartbeat and dreaming jobs fail startup; disabled monitors cannot run
   ---
-  duration_ms: 2.7916
+  duration_ms: 1.5855
   type: 'test'
   ...
 # Subtest: OAuth readiness requires successful inference instead of a named credential
 ok 30 - OAuth readiness requires successful inference instead of a named credential
   ---
-  duration_ms: 1.6347
+  duration_ms: 0.6542
   type: 'test'
   ...
 # Subtest: online backup captures committed WAL data, removes other credentials, and restores after loss
 ok 31 - online backup captures committed WAL data, removes other credentials, and restores after loss
   ---
-  duration_ms: 414.314
+  duration_ms: 412.7068
   type: 'test'
   ...
 # Subtest: global state is backed up with its secret-table and machine-state exclusions
 ok 32 - global state is backed up with its secret-table and machine-state exclusions
   ---
-  duration_ms: 425.7415
+  duration_ms: 385.8367
   type: 'test'
   ...
 # Subtest: incomplete snapshots are ignored, completed corruption and unsafe paths are refused
 ok 33 - incomplete snapshots are ignored, completed corruption and unsafe paths are refused
   ---
-  duration_ms: 347.8656
+  duration_ms: 341.8125
   type: 'test'
   ...
 # Subtest: unknown credential storage fails before any complete snapshot is published
 ok 34 - unknown credential storage fails before any complete snapshot is published
   ---
-  duration_ms: 160.51
+  duration_ms: 160.2612
   type: 'test'
   ...
 # Subtest: complete markers cannot hide missing files or unrecognized auth stores
 ok 35 - complete markers cannot hide missing files or unrecognized auth stores
   ---
-  duration_ms: 307.5088
+  duration_ms: 299.4925
   type: 'test'
   ...
 # Subtest: snapshot refuses directory junctions rather than following another state tree
 ok 36 - snapshot refuses directory junctions rather than following another state tree
   ---
-  duration_ms: 87.8874
+  duration_ms: 83.4535
   type: 'test'
   ...
 # Subtest: restore refuses a destination junction before replacing state
 ok 37 - restore refuses a destination junction before replacing state
   ---
-  duration_ms: 253.48
+  duration_ms: 233.9777
   type: 'test'
   ...
 # Subtest: log exports are boot-scoped and never overwrite previous exports
 ok 38 - log exports are boot-scoped and never overwrite previous exports
   ---
-  duration_ms: 64.2699
+  duration_ms: 99.444
   type: 'test'
   ...
 # Subtest: registry has intended tools and malformed calls fail closed
 ok 39 - registry has intended tools and malformed calls fail closed
   ---
-  duration_ms: 20.6211
+  duration_ms: 21.1536
   type: 'test'
   ...
 # Subtest: file sink serializes concurrent messages, preserves replay time, and reports failed writes for retry
 ok 40 - file sink serializes concurrent messages, preserves replay time, and reports failed writes for retry
   ---
-  duration_ms: 249.4256
+  duration_ms: 253.5949
   type: 'test'
   ...
 # Subtest: Bot API sends plain text; rate limits and API failures remain retryable with no success cache
 ok 41 - Bot API sends plain text; rate limits and API failures remain retryable with no success cache
   ---
-  duration_ms: 278.2824
+  duration_ms: 254.1508
   type: 'test'
   ...
 # Subtest: network timeout is bounded and never exposes a token-bearing URL
 ok 42 - network timeout is bounded and never exposes a token-bearing URL
   ---
-  duration_ms: 51.9201
+  duration_ms: 60.9599
   type: 'test'
   ...
 1..42
@@ -260,6 +260,6 @@ ok 42 - network timeout is bounded and never exposes a token-bearing URL
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 7806.938
+# duration_ms 7659.4244
 
 PASS

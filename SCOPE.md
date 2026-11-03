@@ -91,9 +91,9 @@ Gate: `evidence/checks/approval-gate.txt`, `security.txt`, `evidence/isolation/s
 | P3-6 | `kb_propose`, `/forget`, `/jobstatus` | Memory | 9.3 | `evidence/checks/tools-kb.txt` | done | no |
 | P3-7 | `weather_forecast` and `research_search` with their clients | Skills, Proactive | 10.5, 10.6 | `evidence/checks/tools-weather.txt`, `tools-search.txt` | done | no |
 | P3-8 | Five SKILL.md files; workspace files | Skills, Memory | 9.1, 10.1 | `evidence/demo/local-tool-transcript.md` | done | no |
-| P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | blocked | no |
+| P3-9 | Security suite | Security | 8.7, 11.3 | `evidence/checks/security.txt`, `evidence/isolation/selfcheck-negative.txt` | done | no |
 
-P3-9 local controls and runtime checks pass. Full acceptance is blocked by the inherited IT-1 classifier failure in reports/routing-eval-50.md; the owner deferred that Phase 2 fix. The Phase 3 gate records local PASS and full-phase BLOCKED separately.
+P3-9 controls, pinned runtime and the source-matched IT-1 follow-up pass. The original failure remains in reports/routing-eval-50.md; its fixed development regression is reports/routing-eval-50-fixed.md. The Phase 3 gate now passes. Full held-out model qualification and attended real-account approval/write checks remain separate.
 
 ### Phase 4: Proactive
 

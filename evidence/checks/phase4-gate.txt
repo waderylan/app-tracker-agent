@@ -1,3 +1,4 @@
+PASS evidence/checks/temporal.txt
 PASS evidence/checks/alerts.txt
 PASS evidence/checks/gaps.txt
 PASS evidence/checks/briefing.txt
@@ -16,7 +17,7 @@ PASS evidence/checks/phase2-5-integration.txt
 PASS evidence/checks/phase4-boot.txt
 PASS Startup isolation and CLI evidence use the same built image
 PASS Phase 3 local regression gate
-Evidence uses local fixtures and scripted models; provider accuracy and live Telegram delivery are not qualified.
-Inherited routing, temporal and IT-1 failures remain unchanged; full system acceptance remains blocked.
+This gate checks local implementation/runtime evidence. Live account and deployed checks are recorded separately.
+Current frozen 50-email routing/time/injection regression: PASS; full held-out qualification remains separate.
 LOCAL_GATE=PASS
 PHASE4_GATE=PASS

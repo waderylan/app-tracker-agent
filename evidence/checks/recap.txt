@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
 ok 1 - actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
   ---
-  duration_ms: 196.3983
+  duration_ms: 402.3457
   type: 'test'
   ...
 # Subtest: seeding cannot send a briefing or recap or create a daily sent marker
 ok 2 - seeding cannot send a briefing or recap or create a daily sent marker
   ---
-  duration_ms: 5.5247
+  duration_ms: 12.6212
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - seeding cannot send a briefing or recap or create a daily sent marker
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1545.6295
+# duration_ms 2566.7905
 
 PASS
