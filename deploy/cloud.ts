@@ -25,10 +25,10 @@ export function instanceManifest(options: CloudOptions, connection: { publicOrig
           ...Object.entries(secretEnv).map(([name, secret]) => ({ name, valueFrom: { secretKeyRef: { name: secret, key: 'latest' } } })),
           ...Object.entries({ RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', GOOGLE_PIPELINE_FILE: '/run/secrets/google/pipeline.json', PUBLIC_ORIGIN: connection.publicOrigin, OLLAMA_TAILNET_HOST: connection.ollamaHost, GOG_KEYRING_BACKEND: 'file', NVIDIA_MODEL_ID: 'nvidia/nemotron-3.5-lightning-30b-a3b', NVIDIA_BACKUP_MODEL_ID: 'nvidia/nemotron-3.5-super-vl-120b-a12b', PHASE1_PROBES: '1' }).map(([name, value]) => ({ name, value })),
         ],
-        volumeMounts: [{ name: 'state', mountPath: '/mnt/agent-state' }, { name: 'runtime', mountPath: '/run/secrets/runtime' }, { name: 'openai', mountPath: '/run/secrets/openai' }, { name: 'google', mountPath: '/run/secrets/google' }],
+        volumeMounts: [{ name: 'state', mountPath: '/mnt/agent-state' }, { name: 'runtime', mountPath: '/run/secrets/runtime' }, { name: 'openai', mountPath: '/run/secrets/openai' }, { name: 'google', mountPath: '/run/secrets/google' }, { name: 'canaries', mountPath: '/run/secrets/canaries' }],
         startupProbe: { httpGet: { path: '/startupz', port: 8080 }, timeoutSeconds: 3, periodSeconds: 5, failureThreshold: STARTUP_TIMEOUT_MS / 5000 },
       }],
-      volumes: [{ name: 'state', csi: { driver: 'gcsfuse.run.googleapis.com', readOnly: false, volumeAttributes: { bucketName: options.bucket, mountOptions: 'uid=1000,gid=1000,file-mode=600,dir-mode=700' } } }, secretFile('runtime', 'a3-runtime', 'config.json'), secretFile('openai', 'a3-openai-auth', 'auth.json'), secretFile('google', 'a3-google-pipeline', 'pipeline.json')],
+      volumes: [{ name: 'state', csi: { driver: 'gcsfuse.run.googleapis.com', readOnly: false, volumeAttributes: { bucketName: options.bucket, mountOptions: 'uid=1000,gid=1000,file-mode=600,dir-mode=700' } } }, secretFile('runtime', 'a3-runtime', 'config.json'), secretFile('openai', 'a3-openai-auth', 'auth.json'), secretFile('google', 'a3-google-pipeline', 'pipeline.json'),secretFile('canaries','a3-canaries','list.json')],
     },
   };
 }
@@ -64,7 +64,7 @@ export function deploymentPlan(options: CloudOptions) {
     ],
     secretBindings: {
       environment: ['GATEWAY_PASSWORD', 'TELEGRAM_BOT_TOKEN', 'TAILSCALE_AUTHKEY', 'GOG_KEYRING_PASSWORD', 'NVIDIA_API_KEY', 'TAVILY_API_KEY', 'AI_GATEWAY_API_KEY'],
-      files: { RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', GOOGLE_PIPELINE_FILE: '/run/secrets/google/pipeline.json' },
+      files: { RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', GOOGLE_PIPELINE_FILE: '/run/secrets/google/pipeline.json',CANARIES:'/run/secrets/canaries/list.json' },
       valuesPrinted: false,
       deliveryMechanism: 'Secret Manager environment references and file volumes; F69',
       bootstrap: 'First boot seeds OpenAI OAuth through the provider-auth SDK; restored boots retain the refreshed profile. The mounted pipeline Google grant is imported into the local encrypted gog keyring at boot.',

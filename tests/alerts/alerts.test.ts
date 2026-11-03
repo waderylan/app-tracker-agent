@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { alertCandidates,deliverAlerts,backlogOld } from '../../pipeline/src/alerts.ts';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
-import { fixtureMail } from '../fixtures/phase2/models.ts';
+import { fixtureMail, fixtureBodies} from '../fixtures/phase2/models.ts';
 import { TelegramSendError } from '../../pipeline/src/adapters/telegram.ts';
 const now=new Date('2026-11-02T18:00:00Z');
 const thresholds={deadlineHours:[72,24,6],interviewMinutes:30,healthFailures:3,backlogHours:24};
@@ -37,6 +37,15 @@ test('closed applications and completed assessment stages do not produce stale d
  }
 });
 
+test('an explicit cancellation suppresses stale calendar reminders until a new invitation',()=>{
+ const current={...record,deadlines:{}},cancel='0123456789abcdef';
+ const journal:any[]=[{type:'email_processed',triage:'job',record_id:record.id,email_id:cancel,label:'scheduling_update'},{type:'alert_sent',kind:'calendar_cancel',record_id:record.id,key:`calendar_cancel:${record.id}:${cancel}`}];
+ const options={journal,records:new Map([[record.id,current]]),now,thresholds};
+ assert.equal(alertCandidates(options).length,0);
+ journal.push({type:'email_processed',triage:'job',record_id:record.id,email_id:'fedcba9876543210',label:'invite'});
+ assert.equal(alertCandidates(options).filter(row=>row.kind==='interview').length,1);
+});
+
 test('health alerts fire once per consecutive failure episode and pending age survives repeated claims',()=>{
  const journal:any[]=[];
  const candidates=()=>alertCandidates({journal,records:new Map(),now,thresholds});
@@ -51,7 +60,7 @@ test('health alerts fire once per consecutive failure episode and pending age su
 });
 
 test('actual poll persists important alerts, suppresses seed history and records fatal-run health failures',async()=>{
- const f=await pollFixture([{...fixtureMail,body:'OFFER_DECISION'}]);
+ const f=await pollFixture([{...fixtureMail,body:fixtureBodies.offer}]);
  try {
   await f.run({seeding:true});assert.ok((await f.store.readAll(['journal'])).some(r=>r.type==='alert_sent'&&r.kind==='offer'&&r.suppressed));
   let probes=0;f.options.clients.gemma.probe=async()=>{probes++;return false;};

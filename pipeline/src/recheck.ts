@@ -20,7 +20,8 @@ export async function recheckProvisional(options:{journal:any[];actions:any[];no
       try {
         const mail=await options.getMail(id);if(!mail)throw new SourceError('unavailable');
         if(emailId(mail.messageId)!==id)throw new SourceError('invalid');
-        const result=await options.tasks.classifyNim(mail);
+        const {review,...result}=await options.tasks.classifyNim(mail);
+        if(review?.length)flags.add('temporal_review');
         const prior=reduceRecords(journal.slice(0,journal.indexOf(original)),options.actions).get(original.record_id);
         current={...original,...result,ts:options.now.toISOString(),run_id:options.runId,deadline_kind:deadlineKind(result.label,result.stage,prior?.stage),provisional:false};
         await options.append(current);

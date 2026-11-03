@@ -8,8 +8,9 @@ import { pendingCalendarProposals } from '../../pipeline/src/calendar.ts';
 import { createService } from '../../plugin/service.ts';
 import { createFixtureSources } from '../../pipeline/src/adapters/sources.ts';
 
-async function outage(value:any,count=1) {
- const replies=Array.from({length:count},(_,i)=>({...fixtureMail,id:'reply'+i,messageId:`<provisional-${i}@ats.example>`,subject:'Update '+i,receivedAt:`2026-11-02T${String(13+i).padStart(2,'0')}:00:00Z`,body:'PROVISIONAL_REPLY'}));
+async function outage(value:any,count=1,source=value) {
+ const body=source.label==='invite'?`Fable invites you to an interview. Starts ${source.event_start} and ends ${source.event_end} UTC.`:`Fable is pleased to offer you the AI Engineer position. Decision deadline ${source.deadline} UTC.`;
+ const replies=Array.from({length:count},(_,i)=>({...fixtureMail,id:'reply'+i,messageId:`<provisional-${i}@ats.example>`,subject:'Update '+i,receivedAt:`2026-11-02T${String(13+i).padStart(2,'0')}:00:00Z`,body:'PROVISIONAL_REPLY '+body}));
  const f=await pollFixture([fixtureMail,...replies]);
  const gemma=scriptedClient(req=>req.task==='extract'?extraction:value);
  const nim=scriptedClient(req=>{if(cloudText(req).includes('PROVISIONAL_REPLY'))throw new ModelError('429');return req.task==='extract'?extraction:classification;});
@@ -19,10 +20,10 @@ async function outage(value:any,count=1) {
 const offer={...classification,label:'offer',deadline:'2026-11-09T18:00:00Z'};
 
 test('new mail cannot header-link to a record removed by a provisional correction',async()=>{
- const f=await pollFixture();try{
+ const f=await pollFixture([{...fixtureMail,body:'Fable is pleased to offer you the AI Engineer position. Decision deadline 2026-11-09T18:00:00Z UTC.'}]);try{
   const nimDown=scriptedClient(()=>{throw new ModelError('429');}),gemma=scriptedClient(req=>req.task==='extract'?extraction:offer);
   const first=await f.run({clients:{gemma,nim:nimDown},seeding:true}),old=[...first.records.keys()][0];assert.ok(old);
-  const next={...fixtureMail,id:'new-invite',messageId:'<new-invite@ats.example>',inReplyTo:fixtureMail.messageId,receivedAt:'2026-11-02T18:00:00Z',body:'VALID_INVITE'};
+  const next={...fixtureMail,id:'new-invite',messageId:'<new-invite@ats.example>',inReplyTo:fixtureMail.messageId,receivedAt:'2026-11-02T18:00:00Z',body:'VALID_INVITE Fable invites you to an interview. Starts 2026-11-05T18:00:00Z and ends 2026-11-05T19:00:00Z UTC.'};
   f.time.value=new Date('2026-11-02T18:01:00Z');
   const nim=scriptedClient(req=>cloudText(req).includes('VALID_INVITE')?{...classification,label:'invite',stage:'technical',event_start:'2026-11-05T18:00:00Z',event_end:'2026-11-05T19:00:00Z'}:{...classification,label:'other_job'});
   const result=await f.run({...createFixtureSources([fixtureMail,next]),clients:{...f.options.clients,nim},seeding:true});
@@ -42,7 +43,9 @@ test('NIM-only disagreement removes the provisional offer/deadline, deduplicates
  }finally{await f.close();}
 });
 test('stage/time corrections invalidate the old poll proposal while retaining later human status corrections',async()=>{
- const f=await outage({...classification,label:'invite',stage:'unknown',event_start:'2026-11-05T18:00:00Z',event_end:'2026-11-05T19:00:00Z'});try{
+ const f=await outage({...classification,label:'invite',stage:'unknown',event_start:'2026-11-05T18:00:00Z',event_end:'2026-11-05T19:00:00Z'},1,{label:'invite',event_start:'2026-11-05T20:00:00Z',event_end:'2026-11-05T21:00:00Z'});try{
+  const legacy=(await f.store.readAll(['journal'])).find(e=>e.type==='email_processed'&&e.provisional);
+  await f.store.append('journal',{...legacy,event_start:'2026-11-05T18:00:00.000Z',event_end:'2026-11-05T19:00:00.000Z'});
   const initial=(await f.store.readAll(['journal'])).find(e=>e.type==='record_created');
   await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'prep_cached',record_id:initial.record_id,queries:['Python interview','system design'],notes:'Old-round prep',generated_at:f.time.now().toISOString()});
   assert.equal(reduceRecords(await f.store.readAll(['journal'])).get(initial.record_id).prep.notes,'Old-round prep');

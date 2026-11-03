@@ -6,5 +6,5 @@
   "thresholds": { "followupDays": 7, "ghostDays": 21, "urgentHours": 48, "expiryHours": 24, "dailySends": 10, "dailyFollowups": 3, "dailyKb": 5, "healthFailures": 3, "backlogHours": 24, "lockMinutes": 15, "deadlineHours": [72, 24, 6], "interviewMinutes": 30 },
   "search": { "maxQueryLength": 200, "perCall": 3, "perPrep": 4, "daily": 60 },
   "jev": { "threshold": 0.8, "gatePassed": false },
-  "paths": { "stateDir": "/home/node/.openclaw", "bucketDir": "/mnt/agent-state", "workspaceDir": "/mnt/agent-state/workspace", "canaryFile": "/run/secrets/canaries.json", "clockFile": null, "flagFile": "/home/node/.openclaw/simulate-429" }
+  "paths": { "stateDir": "/home/node/.openclaw", "bucketDir": "/mnt/agent-state", "workspaceDir": "/mnt/agent-state/workspace", "canaryFile": "/run/secrets/canaries/list.json", "clockFile": null, "flagFile": "/home/node/.openclaw/simulate-429" }
 }

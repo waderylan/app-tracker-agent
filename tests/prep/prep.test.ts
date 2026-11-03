@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
-import { fixtureMail,scriptedClient } from '../fixtures/phase2/models.ts';
+import { fixtureMail,scriptedClient, fixtureBodies} from '../fixtures/phase2/models.ts';
 import { createSearchClient } from '../../pipeline/src/adapters/research.ts';
 import { cloudText,ModelError } from '../../router/clients.ts';
 
 test('actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert',async()=>{
- const invite={...fixtureMail,body:'TECHNICAL_INVITE Compensation $120k. Python technical interview.'};
+ const invite={...fixtureMail,body:fixtureBodies.technical+" Compensation $120k. Python technical interview."};
  const event={id:'linked',title:'Fable interview',description:'',start:'2026-11-05T18:00:00Z',end:'2026-11-05T19:00:00Z'};
  const f=await pollFixture([invite],[event]);try{
   const original=f.nim.complete.bind(f.nim);let searches=0;
@@ -28,7 +28,7 @@ test('actual poll prepares future linked interviews, reuses source cache and inc
  }finally{await f.close();}
 });
 test('past seed events, invalid private search queries and failed note models cannot produce fake prep',async()=>{
- const f=await pollFixture([{...fixtureMail,body:'TECHNICAL_INVITE'}]);try{
+ const f=await pollFixture([{...fixtureMail,body:fixtureBodies.technical}]);try{
   const base=f.nim.complete.bind(f.nim);let calls=0;
   const nim=scriptedClient(req=>req.task==='prep_queries'?{queries:['Fable interview','Python practice']}:req.task==='prep_notes'?Promise.reject(new ModelError('429')):base(req).then(r=>r.value));
   const search=createSearchClient({config:f.config,clock:f.time,caller:'poll',apiKey:'synthetic',fetch:(async()=>{calls++;return new Response('{}');}) as any});

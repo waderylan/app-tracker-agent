@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readFile,mkdir,writeFile } from 'node:fs/promises';
 import { recap,briefing } from '../../pipeline/src/reports.ts';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
-import { fixtureMail,scriptedClient } from '../fixtures/phase2/models.ts';
+import { fixtureMail,scriptedClient, fixtureBodies} from '../fixtures/phase2/models.ts';
 import { cloudText } from '../../router/clients.ts';
 const weather={async forecast(){return {forecast:[{low:12,high:22,precipitation_chance:10,condition:'clear'}]};}};
 test('actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text',async()=>{
- const f=await pollFixture([{...fixtureMail,body:'OFFER_DECISION'}]);try{
+ const f=await pollFixture([{...fixtureMail,body:fixtureBodies.offer}]);try{
   await f.run({seeding:true});
   f.time.value=new Date('2026-11-03T02:30:00Z');
   await f.store.append('journal',{v:1,ts:'2026-11-02T23:00:00Z',type:'kb_written',kb_id:'k12345',key:'tone',value:'warm'});

@@ -17,6 +17,8 @@ test('instance manifest binds secret references and rejects public inference tar
   assert.ok(env.some(entry => entry.name === 'GATEWAY_PASSWORD' && 'valueFrom' in entry));
   assert.ok(env.some(entry => entry.name === 'GOOGLE_PIPELINE_FILE' && entry.value === '/run/secrets/google/pipeline.json'));
   assert.ok(manifest.spec.volumes.some(volume => volume.name === 'google' && 'secret' in volume && volume.secret.secretName === 'a3-google-pipeline'));
+  assert.ok(manifest.spec.volumes.some(volume => volume.name === 'canaries' && 'secret' in volume && volume.secret.secretName === 'a3-canaries'));
+  assert.ok(manifest.spec.containers[0].volumeMounts.some(mount=>mount.name==='canaries'&&mount.mountPath==='/run/secrets/canaries'));
   assert.ok(env.every(entry => entry.name !== 'TAILSCALE_API_KEY'));
   assert.equal('livenessProbe' in manifest.spec.containers[0], false);
   assert.equal(manifest.spec.containers[0].startupProbe.httpGet.path, '/startupz');

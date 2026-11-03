@@ -5,8 +5,9 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {runtimeCheck} from './runtime-check.ts';
 import {containerCheck} from './container-check.ts';
+import {fixedEvaluation} from './eval-gate.ts';
 
-const run=promisify(execFile),suites=['alerts','gaps','briefing','recap','cron-boot','prep','followups','recheck','replay-day'];
+const run=promisify(execFile),suites=['temporal','alerts','gaps','briefing','recap','cron-boot','prep','followups','recheck','replay-day'];
 export async function gate() {
  let passed=true;const lines:string[]=[];
  const check=(name:string,ok:boolean)=>{passed&&=ok;lines.push(`${ok?'PASS':'FAIL'} ${name}`);};
@@ -33,7 +34,7 @@ export async function gate() {
  check('Startup isolation and CLI evidence use the same built image',sameImage);
  let phase3=false;try{phase3=(await readFile('evidence/checks/phase3-gate.txt','utf8')).includes('LOCAL_GATE=PASS');}catch{}
  check('Phase 3 local regression gate',phase3);
- lines.push('Evidence uses local fixtures and scripted models; provider accuracy and live Telegram delivery are not qualified.', 'Inherited routing, temporal and IT-1 failures remain unchanged; full system acceptance remains blocked.',`LOCAL_GATE=${passed?'PASS':'FAIL'}`,`PHASE4_GATE=${passed?'PASS':'FAIL'}`);
+ lines.push('This gate checks local implementation/runtime evidence. Live account and deployed checks are recorded separately.',await fixedEvaluation()?'Current frozen 50-email routing/time/injection regression: PASS; full held-out qualification remains separate.':'Current frozen-sample source-matched follow-up is missing or failing; inherited model failures remain unresolved.',`LOCAL_GATE=${passed?'PASS':'FAIL'}`,`PHASE4_GATE=${passed?'PASS':'FAIL'}`);
  await mkdir('evidence/checks',{recursive:true});await writeFile('evidence/checks/phase4-gate.txt',lines.join('\n')+'\n');
  console.log(lines.join('\n'));if(!passed)throw Error('Phase 4 local gate failed');
 }

@@ -1,5 +1,14 @@
 # WORK
 
+## Phase 4 final fixes and deployment brief
+
+- Owner request: fix the agreed timestamp path and remaining routing/injection failures; commit completed fixes, test locally, deploy, then test the deployed version. This supersedes earlier deferral of those fixes. Branch remains phase/4; no Git merge/push is requested.
+- Approved design record: PRODUCT_SPEC L50 / 5.10. Existing P2 triage/classification, P3 Security and P4 acceptance items own the fixes; no new feature row is added. Source spans are transient; public UTC fields remain compatible. Resolve uncertainty through review, not relaxed matching or guessed offsets.
+- Allowed paths: pipeline/, router/, plugin/ (shared validation/gate compatibility only), deploy/, tests/, package.json/package-lock.json (bounded date parsing and timezone conversion dependencies), docs/PRODUCT_SPEC.md (approved L50 and affected references), docs/DEPLOYMENT.md (verified rollout), security/AUDIT.md, README.md, SCOPE.md (affected statuses), WORK.md, reports/ (new follow-up evaluation; preserve original failed report), evidence/ (current checks plus new follow-up/live/deployment evidence), ignored scratch/phase4-finish/. Preserve PROCESS_LOG.md, persona, canonical simulator corpus and original routing-eval-50 artifacts.
+- Targets: existing project csci-599-hw3/us-west1 instance job-assistant, its registry/bucket/named secrets and runtime identity; existing Google test account/calendar and owner Telegram; native laptop Gemma, NIM, Tavily, Open-Meteo; official dependency registries/docs. Read only required credentials. User-approved test-message retention persists; test-only calendar setup/cleanup may be repeated. No outbound email or attendee invitations.
+- Sequence: implement and run targeted development checks; commit the fixes once complete; then run full local gates, fixed frozen 50-email evaluation plus date/DST/injection cases and local live checks. Deploy only after those results support it. Publish an immutable image, preserve/verify shutdown snapshot, enable required canary/job inputs, verify actual running digest and test actual deployed jobs/providers/Google/Telegram. Commit verification/handoff after testing; no code change is deployed without a preceding fix commit.
+- Acceptance: automatic correct email-to-calendar matching and one interview reminder with cached prep, exact deadline conversion, no non-job cloud routing in the frozen sample, refused planted false offer/deadline, honest ambiguity handling, unchanged approval isolation, five converged scheduled jobs, restart recovery, actual cloud model/tool/job checks and owner Telegram acknowledgements. Record measured failures rather than changing labels/truth or weakening thresholds. Jev remains closed unless independently qualified.
+
 ## Phase 4 local live verification brief
 
 - Owner request: verify Phase 4 against live accounts locally. Branch remains phase/4; deployment and main are unchanged.

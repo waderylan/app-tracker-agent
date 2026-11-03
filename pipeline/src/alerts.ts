@@ -19,6 +19,7 @@ export function backlogOld(ledger: Row[], now: Date, hours: number) {
 export function alertCandidates(options: { journal: Row[]; records: Map<string, JobRecord>; now: Date; thresholds: any; fallbackAccuracy?: number }): Alert[] {
   const { journal, records, now, thresholds } = options, result: Alert[] = [];
   const sent = new Set(journal.filter(row => row.type === 'alert_sent').map(row => row.key));
+  const latestInvites=new Map(effectiveEmails(journal).filter(row=>row.triage==='job'&&!row.duplicate_of&&['invite','scheduling_update'].includes(row.label)).map(row=>[row.record_id,row]));
   for (const record of records.values()) {
     for (const [kind, deadline] of openDeadlines(record)) {
       if (!['oa_expiry', 'take_home_due', 'offer_decision'].includes(kind)) continue;
@@ -26,7 +27,8 @@ export function alertCandidates(options: { journal: Row[]; records: Map<string, 
       const crossed = [...new Set<number>(thresholds.deadlineHours)].filter(h => hours > 0 && hours <= h).sort((a, b) => a - b);
       for (const threshold of crossed) result.push({ key: `deadline:${record.id}:${kind}:${deadline.at}:${threshold}`, kind: 'deadline', record_id: record.id, threshold, superseded: threshold !== crossed[0], text: `${record.company}, ${record.role}: ${kind} at ${deadline.at} (${hours.toFixed(1)} hours left).` });
     }
-    for (const event of record.status==='Interviewing'?record.events:[]) {
+    const latest=latestInvites.get(record.id),cancelled=latest&&journal.some(row=>row.type==='alert_sent'&&row.kind==='calendar_cancel'&&row.record_id===record.id&&row.key.endsWith(':'+latest.email_id));
+    for (const event of record.status==='Interviewing'&&!cancelled?record.events:[]) {
       const minutes = (Date.parse(event.event_start) - now.getTime()) / 60000;
       if (minutes <= 0 || minutes > thresholds.interviewMinutes) continue;
       result.push({ key: `interview:${record.id}:${event.calendar_event_id}:${event.event_start}:${thresholds.interviewMinutes}`, kind: 'interview', record_id: record.id, threshold: thresholds.interviewMinutes, text: `${record.company}, ${record.role}: ${record.stage} at ${event.event_start}.\n${record.prep?.notes ?? 'Interview prep is not cached.'}` });
