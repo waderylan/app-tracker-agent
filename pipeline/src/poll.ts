@@ -16,13 +16,15 @@ import type { ModelClient } from '../../router/clients.ts';
 import { SourceError,type MailSource,type CalendarSource } from './adapters/sources.ts';
 import { TelegramSendError,type TelegramSink } from './adapters/telegram.ts';
 import { reconcileCalendar,currentRecordEvents,pendingCalendarProposals } from './calendar.ts';
+import { deliverAlerts,backlogOld,pendingWork } from './alerts.ts';
 
-export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown};
+export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number};
 export async function poll(options:PollOptions):Promise<any> {
   const {config}=options;validateRuntime(config);
   const time=options.clock ?? clock(config.paths.clockFile ?? undefined),now=time.now(),runId=randomUUID();
   const lock=await acquirePollLock(config.paths.stateDir,now,config.thresholds.lockMinutes);
   if(!lock){await recordSkippedRun(config.paths.stateDir,runId);return {skipped:true,run_id:runId};}
+  let reportFailure:(()=>Promise<void>)|undefined;
   try {
   const store=options.store ?? jsonl(config.paths.bucketDir);
   const journal=await store.readAll(['journal']);const ledger=await store.readAll(['ledger']);const actions=await store.readAll(['actions-gw','actions-poll']);
@@ -30,10 +32,21 @@ export async function poll(options:PollOptions):Promise<any> {
   const write=async(stream:any,row:any)=>{await lock.assertOwned();await store.append(stream,row);if(stream==='journal')journal.push(row);if(stream==='ledger')ledger.push(row);if(stream==='actions-poll')actions.push(row);};
   const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...fields});
   const priorHealth=journal.filter(row=>row.type==='poll_summary').at(-1);
-  const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>write('routing-poll',row)});
+  let gemmaChecked=false;
+  const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>{if(row.route==='gemma')gemmaChecked=true;return write('routing-poll',row);}});
   const tasks=createTasks({router,domains:config.domains,jev:{...config.jev,qualification:options.jevQualification}});
   const counts=Object.fromEntries(labels.map(label=>[label,0]));
   const skips=await skippedRuns(config.paths.stateDir);
+  function healthFlags() {
+    if(gemmaChecked&&!router.health.gemma_ok)flags.add('gemma_unreachable');else flags.delete('gemma_unreachable');
+    if(backlogOld(ledger,now,config.thresholds.backlogHours))flags.add('backlog_old');
+  }
+  reportFailure=async()=>{
+    flags.add('poll_failed');healthFlags();
+    await write('journal',entry('poll_summary',{counts,pending_backlog:pendingWork(ledger).size,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length}));
+    await deliverAlerts({journal,records:new Map(),now,thresholds:config.thresholds,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId});
+  };
+  if(options.clients.gemma.probe) {gemmaChecked=true;router.health.gemma_ok=await options.clients.gemma.probe().catch(()=>false);}
   const latest=()=>new Map(ledger.map(row=>[row.email_id,row]));
   const semantic=(row:any)=>JSON.stringify(Object.fromEntries(Object.entries(row).filter(([key])=>!['ts','run_id','v'].includes(key))));
   async function once(row:any) {if(!journal.some(existing=>semantic(existing)===semantic(row)))await write('journal',row);}
@@ -134,6 +147,8 @@ export async function poll(options:PollOptions):Promise<any> {
     const currentStates=latest();
     const backlog=[...new Set([...metadata.keys(),...currentStates.keys()])].filter(id=>currentStates.get(id)?.state!=='done').length;
     if([...currentStates.values()].some(row=>row.state==='pending'&&row.reason==='gemma_unreachable'))flags.add('pending_for_laptop');
+    if(flags.has('mail_auth_failure')||flags.has('mail_source_failure')||flags.has('calendar_source_failure'))flags.add('poll_failed');
+    healthFlags();
     for(const flag of await router.flags())flags.add(`simulate_429:${flag}`);
     const summary=entry('poll_summary',{counts,pending_backlog:backlog,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length});
     await write('journal',summary);for(const path of skips)await unlink(path);
@@ -141,6 +156,8 @@ export async function poll(options:PollOptions):Promise<any> {
     const activeProposals=new Set(pendingCalendarProposals(actions,journal,now).map(row=>row.action_id));
     const proposalIds=new Set(actions.filter(row=>row.type==='calendar_proposed').map(row=>row.action_id));
     for(const record of projected.values())record.pending=record.pending.filter(id=>!proposalIds.has(id)||activeProposals.has(id));
+    await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
     return {skipped:false,run_id:runId,summary,records:projected,calendarSnapshot:snapshot,router};
-  } finally {await lock.release();}
+  } catch(error) {if(reportFailure)await reportFailure().catch(()=>{});throw error;}
+  finally {await lock.release();}
 }

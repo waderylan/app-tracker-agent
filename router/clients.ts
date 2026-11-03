@@ -5,7 +5,7 @@ import { isRedacted, type Redacted } from '../pipeline/src/core/redaction.ts';
 export type ModelRequest = { task: string; instruction: string; input: string | Redacted; privacy: 'unknown' | 'not_job' | 'job'; schema: any; emailId: string | null; validateValue?: (value: any) => void };
 export type Attempt = { model: string | null; outcome: 'ok' | 'invalid_json' | '429' | 'timeout'; latency_ms: number; tokens_in: number | null; tokens_out: number | null; signals?: string[] };
 export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[] };
-export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply> }
+export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply>; probe?(): Promise<boolean> }
 export class ModelError extends Error {
   outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[];
   constructor(outcome: Attempt['outcome'], options: { status?: number; simulated?: boolean; attempts?: Attempt[] } = {}) {
@@ -52,7 +52,14 @@ export function modelIdentity(body: any): string {
   return body.model;
 }
 export function createOllamaClient(options: { model?: string; baseUrl?: string; timeoutMs?: number; fetcher?: typeof fetch } = {}): ModelClient {
-  return { async complete(request) {
+  return { async probe() {
+    try {
+      const response = await (options.fetcher ?? fetch)(endpoint(options.baseUrl ?? 'http://127.0.0.1:11434','/api/tags'), { redirect:'error', signal:AbortSignal.timeout(5000) });
+      if (!response.ok) { await response.body?.cancel(); return false; }
+      const body = await response.json();
+      return Array.isArray(body.models) && body.models.some((row:any) => (row.name ?? row.model) === (options.model ?? 'gemma4:e4b'));
+    } catch { return false; }
+  }, async complete(request) {
     const start = performance.now();
     const body = await postJson(endpoint(options.baseUrl ?? 'http://127.0.0.1:11434','/api/chat'), {
       model:options.model ?? 'gemma4:e4b', stream:false, think:false, keep_alive:'10m', format:request.schema,

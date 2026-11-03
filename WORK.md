@@ -2,6 +2,13 @@
 
 ## Phase 4 briefs
 
+### P4-1 review
+
+- Status: done locally. Real poll emits durable deadline/interview/important-mail/health alerts. Deadline versions and calendar IDs/times distinguish changed targets; only the tightest crossed threshold sends after downtime. Seeding records suppression; unsuccessful delivery leaves the key retryable.
+- Acceptance: node tests/check.ts alerts -> PASS; evidence/checks/alerts.txt inspected. Actual poll and source/model fixtures exercise historical suppression, native-client probe integration, fatal-run health counters and recovery keys.
+- Assumptions: native Ollama reachability uses a bounded tags request, not a synthetic inference. Only observed local-model failures count; idle fixture clients retain their last known health. An optional measured fallback accuracy below 80% suppresses provisional important notices; absent a measurement, the specified marked-provisional behavior remains.
+- Boundaries: no live provider, Telegram or account calls. Provider accuracy and inherited classifier failures are unchanged.
+
 - Owner request: implement all of Phase 4 cleanly, in a worktree from synchronized main, and verify the integrated implementation.
 - Branch: phase/4 in ../hw3-wt/phase-4, based on main/origin/main 806d3b4. All worktrees were clean; remote main was already current. No uncommitted work needed merging.
 - Shared boundaries: no deployment, real Google/Telegram writes, credential reads, paid model/search calls, Git push/merge after branch creation, classifier prompt tuning, benchmark corpus edits or PROCESS_LOG.md changes. Preserve the inherited quality failures and closed Jev qualification gate.
