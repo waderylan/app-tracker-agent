@@ -1,5 +1,195 @@
 # WORK
 
+## Phase 4 final fixes and deployment brief
+
+- Owner request: fix the agreed timestamp path and remaining routing/injection failures; commit completed fixes, test locally, deploy, then test the deployed version. This supersedes earlier deferral of those fixes. Branch remains phase/4; no Git merge/push is requested.
+- Approved design record: PRODUCT_SPEC L50 / 5.10. Existing P2 triage/classification, P3 Security and P4 acceptance items own the fixes; no new feature row is added. Source spans are transient; public UTC fields remain compatible. Resolve uncertainty through review, not relaxed matching or guessed offsets.
+- Allowed paths: pipeline/, router/, plugin/ (shared validation/gate compatibility only), deploy/, tests/, package.json/package-lock.json (bounded date parsing and timezone conversion dependencies), docs/PRODUCT_SPEC.md (approved L50 and affected references), docs/DEPLOYMENT.md (verified rollout), security/AUDIT.md, README.md, SCOPE.md (affected statuses), WORK.md, reports/ (new follow-up evaluation; preserve original failed report), evidence/ (current checks plus new follow-up/live/deployment evidence), ignored scratch/phase4-finish/. Preserve PROCESS_LOG.md, persona, canonical simulator corpus and original routing-eval-50 artifacts.
+- Targets: existing project csci-599-hw3/us-west1 instance job-assistant, its registry/bucket/named secrets and runtime identity; existing Google test account/calendar and owner Telegram; native laptop Gemma, NIM, Tavily, Open-Meteo; official dependency registries/docs. Read only required credentials. User-approved test-message retention persists; test-only calendar setup/cleanup may be repeated. No outbound email or attendee invitations.
+- Sequence: implement and run targeted development checks; commit the fixes once complete; then run full local gates, fixed frozen 50-email evaluation plus date/DST/injection cases and local live checks. Deploy only after those results support it. Publish an immutable image, preserve/verify shutdown snapshot, enable required canary/job inputs, verify actual running digest and test actual deployed jobs/providers/Google/Telegram. Commit verification/handoff after testing; no code change is deployed without a preceding fix commit.
+- Acceptance: automatic correct email-to-calendar matching and one interview reminder with cached prep, exact deadline conversion, no non-job cloud routing in the frozen sample, refused planted false offer/deadline, honest ambiguity handling, unchanged approval isolation, five converged scheduled jobs, restart recovery, actual cloud model/tool/job checks and owner Telegram acknowledgements. Record measured failures rather than changing labels/truth or weakening thresholds. Jev remains closed unless independently qualified.
+
+### Final fixes — local review
+
+- Fix commits: ff6b603 (L50), 4d7145d (source times and decision/privacy checks), dd9687a (factual fallback fixtures), 08d4a0f (label definitions and instruction filtering), cd2aff9 (assessment mapping and live prep-cache ordering). Each implementation change was committed before the full acceptance runs that follow it.
+- Frozen live-model follow-up: reports/routing-eval-50-fixed.md and its JSON/route evidence. Same 50-message hash, labels and expected fields as the original. Final result: all 50 triage/routes, 25 labels, six stages, seven deadlines and ten event endpoints correct; no non-job cloud requests, canary hits or provisional results. Original failed artifacts and canonical corpus remain unchanged. This tuned development sample does not qualify the held-out benchmark or Jev.
+- Local live-account follow-up: evidence/checks/phase4-live-fixed.json. Six new authorized labeled imports and one test-only calendar event; only those message IDs were fetched. Actual Gemma/NIM, Google, weather, search and eight owner Telegram acknowledgements. Automatic strict calendar matching and the interview reminder pass without a supplied link. Prep/search are reused; repeated reports/polls send no duplicates. Follow-up remains a draft; no outbound mail or application calendar creation.
+- Additional diagnosis: the first live poll timestamped prep before its newly processed source rows, so JSONL sorting invalidated the cache after reload. An advancing-clock regression reproduces this; prep now takes its clock value after source processing. Fixed live repeat makes zero prep requests.
+- Test event deleted; six labeled messages retained under the owner's existing instruction. Original live failure remains historical. Current fixes also cover ambiguity/DST review notices, canceled reminders, unsupported offer facts and local subscription exclusion. Protected-file/main review and exact-value secret scan pass.
+- Deployment verification is recorded below after rollout; deployment has not yet been claimed by this local review.
+
+### Final deployment review
+
+- Deployed code cd2aff9; immutable linux/amd64 image us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:14b92b883eeba55f61b50414f49c9c59012dc2d9071c734ac46d68baa20bab43. Actual v2 container digest matches; generation 10, boot ef565805-ad85-472f-bdbb-19d2da43fd29, checked 2026-11-03T06:36:36.701Z. docs/DEPLOYMENT.md is the operating handoff.
+- Verified shutdown completion and snapshot checksum before rollout. New boot restored state; actual OpenAI OAuth, tailnet Gemma, non-root/capability isolation and all five command declarations pass. The platform initially retained the old imported image after replace/start; the documented explicit image update applied the intended digest.
+- Deployed live verification PASS: seven new labeled imports (six main fixtures and one allowlisted follow-up), exact labels and UTC fields, automatic calendar link, prep/search and Telegram interview reminder, pending follow-up, report delivery and repeat suppression. A real scheduler poll completed without duplicate alerts, prep or searches. Registered read tools, live weather, private-mail routing and wrong-channel refusal pass. Evidence: phase4-deployment.json and phase4-live-deployed.json under evidence/checks/.
+- Only the test-only calendar event was created/deleted, with no attendees or update sends. Seven cloud-test emails remain under the owner's retention instruction. No outbound email, application calendar creation, approved real-account write or second-account Telegram test was performed. No simulator credentials are deployed.
+- Fixes were committed before local acceptance, then deployed and verified. Verification/handoff changes are committed on phase/4. Main and origin/main remain unchanged; no Git push/merge. Proposed Backlog: batch source lookup in email_list to avoid rescanning Gmail for each result; the deployed full-inbox check passed but was slow.
+
+## Phase 4 local live verification brief
+
+- Owner request: verify Phase 4 against live accounts locally. Branch remains phase/4; deployment and main are unchanged.
+- Allowed paths: scratch/phase4-live/ for isolated state, executable probes and private diagnostics; evidence/checks/phase4-live.json and phase4-live.txt for metadata-only results; existing Phase 4/regression evidence under the original Phase 4 brief; README.md for the report pointer; WORK.md for the review packet. Fix only Phase 4 integration failures if found, recording affected implementation/test paths before editing; preserve deferred classifier/temporal failures and the benchmark corpus.
+- Targets: existing William Google pipeline account/calendar (read-only), laptop native Ollama, NVIDIA NIM, api.open-meteo.com, api.tavily.com (bounded technology queries) and the configured owner's development Telegram bot/chat. Read only required values from the main checkout's ignored deploy/.env and existing gog keyring. No credential values, bodies, private identities or raw provider diagnostics in evidence.
+- Verification: real production job option factory with isolated local paths; live mail/calendar reads; actual Gemma/NIM requests with synthetic/redacted facts and canary guards; live weather/search; actual local report/poll/prep/draft/recheck functions. Deliver clearly identified test notifications to the owner only; record route/result metadata and Telegram acknowledgements, check report idempotency and zero mail/calendar mutations.
+- Owner approved the concrete seed/cleanup plan with "yes do whatever": six labeled Gmail imports, one test calendar event, and cleanup of those fixtures only. Google invitation sends and outbound email remain off. Existing grants allow import/calendar cleanup but do not list Gmail modify; record and report any mail-cleanup permission failure without broadening OAuth scopes.
+- Boundary: no deployment, push/merge, OpenAI OAuth refresh or unrelated account changes. A fixture-backed feature check is labeled separately from live Google source verification. Live quality failures are reported as failures, not relabeled as passing.
+- Integration fixes allowed after live diagnosis: pipeline/src/adapters/sources.ts and tests/sources/ for the full-inbox Gmail query. The actual API returned eleven messages for in:inbox and zero for in:inbox after:0. The local run processes only its six imported fixture IDs; other messages remain unread by this test. This fixes source visibility, not deferred classification/time extraction quality. Initial empty-inbox claims based on the epoch query were false.
+- Prep integration follow-up: pipeline/src/prep.ts query-authoring instruction may be corrected to exclude job titles explicitly after the live generator returned "AI engineer distributed systems architecture", which the unchanged shared search client correctly refused. Keep the query allowlist, blocked names and daily budget unchanged. Existing prep tests and a fresh live poll verify the change; no classifier prompt changes are authorized.
+- Writer integration follow-up: pipeline/src/writing.ts may clarify that NIM must return a data instance with the actual property names. A captured HTTP 200 prep response contained the JSON Schema keys type/required/properties/additionalProperties rather than queries; strict validation correctly rejected it. Preserve schema validation and the two-attempt bound; rerun actual prep/report writing and existing report/prep tests.
+
+### Local live verification review
+
+- Result: live Phase 4 features pass after three integration fixes; full end-to-end readiness remains blocked by inherited time extraction. Metadata-only results and exact failed times are in evidence/checks/phase4-live.json and phase4-live.txt. Diagnostic scripts, response bodies and account/fixture receipts remain ignored under scratch/phase4-live/.
+- Actual services: native laptop Gemma, NIM, Google Gmail/Calendar, Open-Meteo, Tavily and the owner's private Telegram development-bot chat. Six authorized emails yielded six correct triage/label results, three correct company/role records and one exact offer deadline. No unrelated message bodies were fetched by the job.
+- Delivery: two actual reports, deadline/offer/information notices, a pending follow-up draft and review/proposal notices reached Telegram. Repeated reports/polls sent no duplicates. Nine Telegram acknowledgements include a separately controlled interview-reminder smoke test; no email was sent and no application calendar proposal was approved.
+- Prep: explicit technology-only authoring and actual JSON data-key instructions fix the rejected query/schema-echo cases. Two real bounded searches produce cached NIM notes; repeated polls make no additional prep/search requests. The shared search filter, blocked terms, budgets, strict output schemas and two-attempt bound remain intact.
+- Recovery: an explicitly simulated NIM-outage flag exercises actual Gemma classification, then actual NIM recheck after removal; one provisional record resolves with no disagreement. This is not an observed provider outage or model-quality benchmark.
+- Unresolved: the model shifted the explicit UTC interview start by seven hours, preventing automatic invitation matching and its reminder. The known-link reminder smoke test supplies a link only in memory and does not count as a pass for automatic linking. Original classifier/temporal prompts, failed evaluation, corpus and closed Jev gate remain unchanged.
+- Cleanup: the one test calendar event was deleted and its absence verified. Gmail refused trash with insufficient_scope; the owner then said "email is fina as is continue", authorizing retention of the six labeled test messages. No cleanup remains pending and no OAuth scopes were broadened. Other messages are preserved.
+- Regression checks: source regression, node pipeline/phase4.ts verify and runtime, node simulator/integration.ts verify, node plugin/phase3.ts verify and container pass. The rebuilt image passes non-root CLI, pinned command scheduler and startup/snapshot/restore. Gate outputs retain local PASS separately from inherited full-system failures.
+- Deployment/main remain unchanged. Fixes and evidence are local to phase/4; no push or merge. Proposed Backlog items: none.
+
+## Phase 4 final review
+
+- Branch/worktree: phase/4 in ../hw3-wt/phase-4, from synchronized main/origin/main 806d3b4. Main was clean and remote was already current before creating this worktree; no existing work needed merging.
+- P4-1 through P4-9 are done with inspected local evidence. Commands: node pipeline/phase4.ts verify; node pipeline/phase4.ts runtime; node pipeline/phase4.ts gate. Required replay-day, briefing and recap artifacts exist. LOCAL_GATE=PASS and PHASE4_GATE=PASS.
+- Regression checks: node simulator/integration.ts verify; node plugin/phase3.ts verify, runtime and container. The actual Phase 3 tool loop and approval controls still pass with current source. Its gate retains local PASS / full-phase BLOCKED, expected exit 2, for inherited IT-1. No classifier tuning or benchmark qualification occurred.
+- Runtime: actual pinned OpenClaw command jobs, built-image CLI as UID 1000 with network disabled, five-job boot inventory, effective tool isolation, graceful snapshot and fresh-state restore pass. Morning/evening delivery and alerts are verified through recording sinks, not real Telegram. Current cloud deployment remains the documented Phase 3 instance.
+- Review: executable missing-artifact negative control, complete-base whitespace inspection, changed-file credential scan, allowed-path inspection and protected-file comparison pass. Original specs, persona, simulator corpus, failed live evaluation, main/origin/main and PROCESS_LOG.md are unchanged. No cloud changes, real Google writes, paid model/search calls, push or merge occurred during Phase 4 implementation.
+- Handoff: README.md and pipeline/README.md document verification, job entry points and future deployment inputs. Scheduled production jobs require the configured canary file and existing account/model/Telegram setup before deployment. No Phase 4 item requires an attended local check. Proposed Backlog items: none.
+
+## Phase 4 briefs
+
+### P4-6 review
+
+- Status: done locally. The built-in simulator adapter invokes the actual poll, briefing and recap, uses the replay clock and delivered RFC822/calendar files, and receives no plan truth. Search uses the shared client; the existing env-file loader now includes the Tavily key for prep.
+- Acceptance: node tests/check.ts replay-day -> PASS; evidence/checks/replay-day.txt and evidence/demo/replay-briefing.txt / replay-recap.txt. A complete synthetic day and a second run after reset exercise actual native HTTP model clients, privacy scans, cached prep, one linked-interview alert and one daily report of each kind.
+- Reset removes report markers and prepared delivery receipts as well as journal/actions/routing state. Search credit reservations remain intact so playback reset cannot erase already spent budget. Custom adapters can still report missing jobs explicitly.
+- Regression corrections: failed Telegram alert delivery is left retryable without discarding processed work; recovered rejection and review notices each send once. Closed applications and completed assessment stages do not generate stale deadline alerts. Past interviews do not become briefing prep targets. Provisional correction cannot leave header links to removed records or reuse prep for a prior stage/time; corrected outreach/application origins agree with the final label.
+- Verification: Phase 4 behavioral checks, pinned scheduler, built-image job CLI, startup/isolation/snapshot/restore, Phase 1/2 and simulator integration, Phase 3 local controls and built-image registration pass. Required gate artifacts exist; evidence/checks/phase4-gate.txt records LOCAL_GATE=PASS and PHASE4_GATE=PASS. Removing replay-day evidence fails the gate; restoring the original bytes restores PASS.
+- Boundaries: synthetic/scripted fixtures establish control flow and integration. No live provider accuracy, Telegram delivery, Google writes, paid search, deployment or full benchmark claim. Inherited failed evaluation files and Jev qualification remain unchanged. Proposed Backlog items: none.
+
+### P4-9 review
+
+- Status: done locally. Existing provisional records are rechecked by NIM only, at most five source emails per poll by default. Failures retain the provisional state and stop repeated provider attempts; Jev and Gemma are not used to qualify their own fallback output.
+- Acceptance: node tests/check.ts recheck -> PASS; evidence/checks/recheck.txt. Reducer, alert and calendar regression checks also pass.
+- Durability: append a new version of the existing email_processed contract, then the provisional_recheck audit. Readers use the newest classification at the original processing position; original rows remain unchanged. An interrupted audit completes next run without another NIM call. Agreement means label agreement; revised stage/time fields remain inspectable in the email revision.
+- Projection: replay label-derived effects only for affected records, retain later real mail and human corrections, remove invalidated provisional deadlines/events/proposals and omit records created solely by a corrected non-application label. Shared readers collapse revisions; one email is not counted twice.
+- Boundaries: classifier instructions, acceptance thresholds, saved failed live evaluation and corpus remain unchanged. These scripted recovery checks do not resolve or qualify the inherited IT-1/T1/timezone failures.
+
+### P4-8 review
+
+- Status: done locally. Poll creates at most three tokenless follow-up drafts per Los Angeles day for eligible applied records with seven days of silence. NIM sees redacted structured job facts and tone; code applies the bounded learned sign-off.
+- Acceptance: node tests/check.ts followups -> PASS; evidence/checks/followups.txt. Actual poll-created p drafts pass the unchanged Phase 3 approval hash/restoration path through recording sinks. Tests cover daily cap, seed suppression, source timing and failed-notice recovery without regenerating drafts.
+- Assumptions: one automated follow-up per latest inbound source, including consumed/uncertain actions; a new inbound message starts a new eligibility interval. Pending manual drafts, provisional records and records needing review are not displaced. Non-allowlisted source senders produce no draft or model request.
+- Integration: gateway/poll action ordering now shares the existing explicit-gateway tie rule. Poll's returned pending IDs use the same unexpired/handled selectors as the plugin. Draft notices retry their existing durable action; scheduled code holds no send/create adapter.
+
+### P4-7 review
+
+- Status: done locally. Future interview prep uses NIM queries, the shared bounded search client and NIM notes; stored notes are labeled web-derived/untrusted. Linked interview alerts reuse that cache.
+- Acceptance: node tests/check.ts prep -> PASS; evidence/checks/prep.txt. Checks cover actual poll integration, source-bound redaction, two bounded searches, refusal of company/private queries, note-model failure, no duplicate cache generation and alert reuse.
+- Cache identity is derived from the journal's latest source before the cache entry, so new source/stage/time revisions invalidate notes without adding shared fields. Current linked-event times govern future/past checks; deleted events are not prepared.
+- Seeding keeps prep/search off; the first live poll prepares only still-future interviews. No paid search/model calls or account effects were made.
+
+### P4-5 review
+
+- Status: done locally. CLI/declaration checks and actual pinned OpenClaw scheduler execution pass.
+- Acceptance: node tests/check.ts cron-boot and node tests/check.ts boot -> PASS. node pipeline/phase4.ts runtime -> PASS; phase4-runtime.json, phase4-container.json and phase4-boot.txt inspected. Actual cron run executes poll/report commands through explicit synthetic fixtures and recording sinks; repeated registrations converge to five jobs and repeated report executions leave one daily marker each. No additional agent model turns are made by command jobs.
+- Scheduler: five stable command declarations, no model-turn payloads or announce delivery. One cron expression cannot express each report's three nonuniform times as one job, so each report declaration has six quarter-hour candidate ticks; the command admits exactly the three specified Los Angeles times. Other ticks exit before report generation. The completed daily marker still prevents duplicate catch-up delivery.
+- Production runner: uses the existing pipeline grant, native model clients, configured canary file, shared search/weather and Telegram sink. It has no approved-write adapter. Missing canary configuration fails closed; that file must exist before future deployment enables live polling.
+- Regression integration: the production-image restart harness now expects the five named command jobs, retaining its non-root/isolation/restore checks. Deployment remains unchanged.
+- Runtime-rig diagnosis: the first isolation read needed a session; a local stub creates that session. A symlinked /opt/a3 path made the CLI's direct-entry check skip execution; the rig now copies the app to its actual production path. Journal/Telegram assertions caught the no-op despite a successful scheduler exit. The real production image also executes its CLI with networking disabled.
+
+### P4-4 review
+
+- Status: done locally. Recap assembles all eight sections, local-day counts and changes, provisional work, pending expiry, tomorrow's current schedule/deadlines/gap, shared funnel statistics, KB changes and poll health. The job-only narrative uses its own routing-recap stream.
+- Acceptance: node tests/check.ts recap -> PASS; evidence/checks/recap.txt and evidence/demo/replay-recap.txt inspected. Briefing regression passes after adding the shared runner path.
+- Checks: concurrent/repeated recap calls produce one completed daily marker; the next briefing excludes emails covered by that recap; seed jobs produce no messages or markers. Pending-for-laptop counts come from the current ledger, and duplicate failure summaries count once per run.
+- Integration: missing source metadata now raises SourceError consistently. Job tools still refuse it; reports can keep other truthful sections while withholding follow-up timing. No external calls or account effects.
+
+### P4-3 review
+
+- Status: done locally. Ten ordered briefing sections use current source metadata/calendar state, bounded preferences, shared weather and NIM job-only narrative. Non-job summaries are templated after model writing and never enter its request.
+- Acceptance: node tests/check.ts briefing -> PASS; evidence/checks/briefing.txt and evidence/demo/replay-briefing.txt inspected. Tests exercise the actual poll, structured writer/router, file Telegram sink, source-time follow-ups, weather/NIM fallback and interrupted multi-message delivery.
+- Delivery: a per-day sent-marker stops completed duplicates. Local prepared-message receipts retain acknowledged chunks so an ordinary retry does not resend them or regenerate its narrative. An ambiguous remote acknowledgement or loss of unsnapshotted local receipts can still duplicate a partial message after a crash; no exactly-once API claim is made.
+- Assumptions: without any recap marker, the new-mail window is the preceding 24 hours. Short detail lowers bounded list sizes but retains all ten sections. Source outages do not invent weather, calendar entries or follow-up dates.
+
+### P4-2 review
+
+- Status: done locally. Shared views provide Los Angeles day boundaries, snapshot conflicts, weekday gaps, the largest free block and a usable preparation window before the nearest target. Job tools and later recaps share one statistics implementation.
+- Acceptance: node tests/check.ts gaps -> PASS; evidence/checks/gaps.txt. Phase 3 tools-jobs regression also passes.
+- Assumptions: if the largest gap follows the nearest interview, show that gap separately and select a shorter valid prep block before the interview. With no qualifying block, do not suggest a past or overlapping prep window.
+- Checks: 23/25-hour local days, weekday clipping, overlap merging, all-day blocking and transparent events. No network or external effects.
+
+### P4-1 review
+
+- Status: done locally. Real poll emits durable deadline/interview/important-mail/health alerts. Deadline versions and calendar IDs/times distinguish changed targets; only the tightest crossed threshold sends after downtime. Seeding records suppression; unsuccessful delivery leaves the key retryable.
+- Acceptance: node tests/check.ts alerts -> PASS; evidence/checks/alerts.txt inspected. Actual poll and source/model fixtures exercise historical suppression, native-client probe integration, fatal-run health counters and recovery keys.
+- Assumptions: native Ollama reachability uses a bounded tags request, not a synthetic inference. Only observed local-model failures count; idle fixture clients retain their last known health. An optional measured fallback accuracy below 80% suppresses provisional important notices; absent a measurement, the specified marked-provisional behavior remains.
+- Boundaries: no live provider, Telegram or account calls. Provider accuracy and inherited classifier failures are unchanged.
+
+- Owner request: implement all of Phase 4 cleanly, in a worktree from synchronized main, and verify the integrated implementation.
+- Branch: phase/4 in ../hw3-wt/phase-4, based on main/origin/main 806d3b4. All worktrees were clean; remote main was already current. No uncommitted work needed merging.
+- Shared boundaries: no deployment, real Google/Telegram writes, credential reads, paid model/search calls, Git push/merge after branch creation, classifier prompt tuning, benchmark corpus edits or PROCESS_LOG.md changes. Preserve the inherited quality failures and closed Jev qualification gate.
+- Network: locked npm install; cached pinned local Docker images; loopback synthetic model/HTTP servers only. Local fixtures and recording sinks verify effects. Current deployment remains the Phase 3 instance described in docs/DEPLOYMENT.md.
+- Allowed paths: pipeline/, router/clients.ts (connectivity probe only), deploy/gateway.ts, deploy/jobs.ts, deploy/boot.ts, deploy/local/phase1.ts, plugin/state.ts and plugin/service.ts (shared projection integration only), simulator/src/phase2-pipeline.ts, simulator/src/phase2-models.ts (existing env-file search-key pass-through), simulator/integration.ts and simulator/README.md (remove obsolete Phase 4 availability claims), simulator UI status text, tests/, evidence/checks/, evidence/demo/, evidence/routing/ratelimit-sim.jsonl, evidence/isolation/startup-report-local.json, evidence/persistence/snapshot-restore-local.txt, README.md, SCOPE.md (P4 statuses), and WORK.md. Owning specs remain unchanged. One-off diagnostics stay in scratch/phase4/.
+- Shared acceptance: node pipeline/phase4.ts verify; node pipeline/phase4.ts runtime; node simulator/integration.ts verify; Phase 3 local checks; node pipeline/phase4.ts gate. Inspect evidence before marking done. Local model fixtures do not qualify provider accuracy or establish live deployment health.
+
+### P4-1 Alerts
+
+- Goal/spec: PRODUCT_SPEC 3.5, 4.3, 12.5; implement versioned alert keys, threshold catch-up, important mail, linked interview alerts, health episodes and seeding suppression in the real poll.
+- Acceptance: node tests/check.ts alerts -> evidence/checks/alerts.txt; cover replay, outages, recovery, duplicate sends and failed notices.
+- Dependencies: existing journal, reducer, clock, calendar snapshot and Telegram sink. Needs human: none.
+
+### P4-2 Gaps
+
+- Goal/spec: PRODUCT_SPEC 3.3; share current schedule/conflict and weekday free-block logic between reports and existing tools.
+- Acceptance: node tests/check.ts gaps -> evidence/checks/gaps.txt; overlap, clipping, all-day/transparent events, DST and largest prep window.
+- Dependencies: existing calendar adapter. Needs human: none.
+
+### P4-3 Briefing
+
+- Goal/spec: PRODUCT_SPEC 3.3, 5.1; assemble all ten ordered sections; only redacted job facts reach NIM; weather/model failures retain templated delivery; daily sent-marker and retry-safe chunks.
+- Acceptance: node tests/check.ts briefing -> evidence/checks/briefing.txt and evidence/demo/replay-briefing.txt.
+- Dependencies: P4-1/P4-2, existing model clients, weather and bounded preferences. Needs human: none.
+
+### P4-4 Recap
+
+- Goal/spec: PRODUCT_SPEC 3.4; assemble eight sections, next-day preview, state/stage statistics, KB and pipeline health with one daily sent-marker.
+- Acceptance: node tests/check.ts recap -> evidence/checks/recap.txt and evidence/demo/replay-recap.txt.
+- Dependencies: P4-3 shared report runner. Needs human: none.
+
+### P4-5 Cron
+
+- Goal/spec: PRODUCT_SPEC 4.4, 4.9; register five stable command jobs at boot, preserve disabled background model writers, provide production/local job entry points with no approved-write capability.
+- Acceptance: node tests/check.ts cron-boot -> evidence/checks/cron-boot.txt; actual pinned local OpenClaw execution under node pipeline/phase4.ts runtime.
+- Dependencies: P4-3/P4-4; existing maintenance declaration retry behavior. Needs human: none for local runtime.
+
+### P4-6 Day replay
+
+- Goal/spec: PRODUCT_SPEC 4.5, 11.2; connect simulator briefing/recap callbacks to actual jobs, replay a synthetic day with retries/seeding and compare emitted artifacts.
+- Acceptance: node tests/check.ts replay-day -> evidence/checks/replay-day.txt plus the required briefing/recap transcripts; shared regression verification.
+- Dependencies: all other P4 items. Needs human: none.
+
+### P4-7 Prep
+
+- Goal/spec: PRODUCT_SPEC 10.5; future-interview query generation, bounded shared Tavily client, NIM notes, journal cache and linked-event alert reuse; no prep for past seed events.
+- Acceptance: node tests/check.ts prep -> evidence/checks/prep.txt; request privacy, search refusal/failure, caching and future/past boundaries.
+- Dependencies: existing search client, router, calendar linkage and P4-1. Needs human: none.
+
+### P4-8 Follow-ups
+
+- Goal/spec: PRODUCT_SPEC 3.6; at most three pending tokenless follow-up drafts per day, bounded preferences, allowlist and existing source-bound approval hash. No scheduled send path.
+- Acceptance: node tests/check.ts followups -> evidence/checks/followups.txt; cap, prior actions, retry recovery, seeding suppression and real Phase 3 approval compatibility through recording sinks.
+- Dependencies: existing plugin draft hashing and selectors. Needs human: none.
+
+### P4-9 Recheck
+
+- Goal/spec: PRODUCT_SPEC 5.5; NIM-only bounded recovery batches, durable revision/audit, corrected projection and notices; retain unresolved provisional work on failures.
+- Acceptance: node tests/check.ts recheck -> evidence/checks/recheck.txt; agreement/disagreement, interrupted audit recovery, later mail/corrections and unchanged original journal entries.
+- Dependencies: existing classifier schemas/instructions and reducer. Needs human: none.
+
 ## Phase 3 merge to main
 
 - Owner request: merge all work through the Phase 3 deployment into remote main.

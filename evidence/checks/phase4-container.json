@@ -1,0 +1,10 @@
+{
+  "uid": 1000,
+  "production_cli": true,
+  "processed_emails": 1,
+  "briefing_markers": 1,
+  "recap_markers": 1,
+  "external_writes": 0,
+  "status": "PASS",
+  "image": "sha256:3cfcd08fc7895f13be46074e74f576c34d25e5110c95769e88cb7829eb8c5087"
+}

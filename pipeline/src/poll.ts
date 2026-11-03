@@ -16,24 +16,42 @@ import type { ModelClient } from '../../router/clients.ts';
 import { SourceError,type MailSource,type CalendarSource } from './adapters/sources.ts';
 import { TelegramSendError,type TelegramSink } from './adapters/telegram.ts';
 import { reconcileCalendar,currentRecordEvents,pendingCalendarProposals } from './calendar.ts';
+import { deliverAlerts,backlogOld,pendingWork } from './alerts.ts';
+import { prepareInterviews,type SearchClient } from './prep.ts';
+import { followupDrafts } from './followups.ts';
+import { activeDrafts,orderedActions } from '../../plugin/state.ts';
+import { recheckProvisional } from './recheck.ts';
+import { sourceTimes } from './temporal.ts';
 
-export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown};
+export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number;search?:SearchClient;recheckBatchSize?:number};
 export async function poll(options:PollOptions):Promise<any> {
   const {config}=options;validateRuntime(config);
   const time=options.clock ?? clock(config.paths.clockFile ?? undefined),now=time.now(),runId=randomUUID();
   const lock=await acquirePollLock(config.paths.stateDir,now,config.thresholds.lockMinutes);
   if(!lock){await recordSkippedRun(config.paths.stateDir,runId);return {skipped:true,run_id:runId};}
+  let reportFailure:(()=>Promise<void>)|undefined;
   try {
   const store=options.store ?? jsonl(config.paths.bucketDir);
-  const journal=await store.readAll(['journal']);const ledger=await store.readAll(['ledger']);const actions=await store.readAll(['actions-gw','actions-poll']);
+  const journal=await store.readAll(['journal']);const ledger=await store.readAll(['ledger']);const actions=orderedActions(await store.readAll(['actions-gw','actions-poll']));
   const flags=new Set<string>();
   const write=async(stream:any,row:any)=>{await lock.assertOwned();await store.append(stream,row);if(stream==='journal')journal.push(row);if(stream==='ledger')ledger.push(row);if(stream==='actions-poll')actions.push(row);};
   const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...fields});
   const priorHealth=journal.filter(row=>row.type==='poll_summary').at(-1);
-  const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>write('routing-poll',row)});
+  let gemmaChecked=false;
+  const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>{if(row.route==='gemma')gemmaChecked=true;return write('routing-poll',row);}});
   const tasks=createTasks({router,domains:config.domains,jev:{...config.jev,qualification:options.jevQualification}});
   const counts=Object.fromEntries(labels.map(label=>[label,0]));
   const skips=await skippedRuns(config.paths.stateDir);
+  function healthFlags() {
+    if(gemmaChecked&&!router.health.gemma_ok)flags.add('gemma_unreachable');else flags.delete('gemma_unreachable');
+    if(backlogOld(ledger,now,config.thresholds.backlogHours))flags.add('backlog_old');
+  }
+  reportFailure=async()=>{
+    flags.add('poll_failed');healthFlags();
+    await write('journal',entry('poll_summary',{counts,pending_backlog:pendingWork(ledger).size,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length}));
+    await deliverAlerts({journal,records:new Map(),now,thresholds:config.thresholds,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId});
+  };
+  if(options.clients.gemma.probe) {gemmaChecked=true;router.health.gemma_ok=await options.clients.gemma.probe().catch(()=>false);}
   const latest=()=>new Map(ledger.map(row=>[row.email_id,row]));
   const semantic=(row:any)=>JSON.stringify(Object.fromEntries(Object.entries(row).filter(([key])=>!['ts','run_id','v'].includes(key))));
   async function once(row:any) {if(!journal.some(existing=>semantic(existing)===semantic(row)))await write('journal',row);}
@@ -72,15 +90,19 @@ export async function poll(options:PollOptions):Promise<any> {
   }
     await foldActions();
     const metadata=new Map<string,Omit<Mail,'body'>>();
+    const timeReviews=new Map<string,string[]>(),priorEmails=new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
     let sourceFailed=false;
     try {
       for(const id of await options.mail.list('1970-01-01T00:00:00.000Z')) {
-        const {body,...mail}=await options.mail.get(id); if(Date.parse(mail.receivedAt)<=now.getTime())metadata.set(emailId(mail.messageId),mail);
+        const source=await options.mail.get(id),{body,...mail}=source,key=emailId(mail.messageId);
+        if(Date.parse(mail.receivedAt)<=now.getTime()){metadata.set(key,mail);const prior=priorEmails.get(key);if(prior?.triage==='job'){const review=sourceTimes(source,prior).review;if(review?.length)timeReviews.set(key,review);}}
       }
     } catch(error) {if(!(error instanceof SourceError))throw error;sourceFailed=true;flags.add(error.kind==='auth'?'mail_auth_failure':'mail_source_failure');}
     const processed=()=>new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
-    const messages=():LinkMessage[]=>[...processed().values()].filter(row=>row.triage==='job'&&metadata.has(row.email_id)).map(row=>{const mail=metadata.get(row.email_id)!;return {emailId:row.email_id,recordId:row.record_id,messageId:mail.messageId,threadId:mail.threadId,subject:mail.subject,label:row.label,receivedAt:mail.receivedAt,duplicateOf:row.duplicate_of};});
+    const messages=():LinkMessage[]=>{const records=reduceRecords(journal,actions,metadata);return [...processed().values()].filter(row=>row.triage==='job'&&metadata.has(row.email_id)&&records.has(row.record_id)).map(row=>{const mail=metadata.get(row.email_id)!;return {emailId:row.email_id,recordId:row.record_id,messageId:mail.messageId,threadId:mail.threadId,subject:mail.subject,label:row.label,receivedAt:mail.receivedAt,duplicateOf:row.duplicate_of};});};
     const catalog=[...metadata.entries()].sort((a,b)=>Date.parse(a[1].receivedAt)-Date.parse(b[1].receivedAt));
+    const recheckFlags=await recheckProvisional({journal,actions,now,tasks,runId,batchSize:options.recheckBatchSize ?? 5,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
+    recheckFlags.forEach(flag=>flags.add(flag));
     const states=latest();
     const candidates=(sourceFailed?[]:catalog).filter(([id])=>{
       const state=states.get(id);return !state || state.state!=='done' && (state.state!=='claimed'||now.getTime()-Date.parse(state.ts)>=config.thresholds.lockMinutes*60000);
@@ -100,6 +122,7 @@ export async function poll(options:PollOptions):Promise<any> {
           await write('journal',row);await finish(row);continue;
         }
         const classified=await tasks.classify(mail);
+        if(classified.review?.length)timeReviews.set(id,classified.review);
         const duplicate=duplicateMail(mail,classified.label,existingMessages);
         let link=headerLink, fields:any;
         let records=reduceRecords(journal);
@@ -125,22 +148,38 @@ export async function poll(options:PollOptions):Promise<any> {
       }
     }
     const records=reduceRecords(journal,actions,metadata);
+    for(const row of processed().values()) {
+      if(row.triage!=='job'||row.duplicate_of||!records.has(row.record_id)||!metadata.has(row.email_id)||!['invite','scheduling_update','deadline_reminder','offer','info_request'].includes(row.label))continue;
+      const review=timeReviews.get(row.email_id);
+      if(review?.length){flags.add('temporal_review');const record=records.get(row.record_id)!;await notice(`temporal_review:${row.email_id}`,`Review time details for ${record.company}, ${record.role}: the source is missing or ambiguous. Uncertain times were withheld.`,record.id);}
+    }
     for(const row of ghostEntries(records.values(),now,config.thresholds.ghostDays))await write('journal',{...row,run_id:runId});
     let snapshot:any[]=[];
     try {
       const calendar=await reconcileCalendar({source:options.calendar,telegram:options.telegram,records:reduceRecords(journal,actions,metadata),journal,actions,clock:time,runId,expiryHours:config.thresholds.expiryHours,seeding:options.seeding ?? false,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
       snapshot=calendar.snapshot;calendar.flags.forEach(flag=>flags.add(flag));
     } catch(error) {if(!(error instanceof SourceError||error instanceof TelegramSendError))throw error;flags.add(error instanceof TelegramSendError?'calendar_notice_pending':'calendar_source_failure');}
+    if(options.search) {
+      const prepFlags=await prepareInterviews({journal,records:currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot),now:time.now(),seeding:options.seeding ?? false,router,search:options.search,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
+      prepFlags.forEach(flag=>flags.add(flag));
+    }
+    const followupFlags=await followupDrafts({config,journal,actions,records:reduceRecords(journal,actions,metadata),metadata,now,seeding:options.seeding ?? false,router,telegram:options.telegram,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
+    followupFlags.forEach(flag=>flags.add(flag));
     const currentStates=latest();
     const backlog=[...new Set([...metadata.keys(),...currentStates.keys()])].filter(id=>currentStates.get(id)?.state!=='done').length;
     if([...currentStates.values()].some(row=>row.state==='pending'&&row.reason==='gemma_unreachable'))flags.add('pending_for_laptop');
+    if(flags.has('mail_auth_failure')||flags.has('mail_source_failure')||flags.has('calendar_source_failure'))flags.add('poll_failed');
+    healthFlags();
     for(const flag of await router.flags())flags.add(`simulate_429:${flag}`);
     const summary=entry('poll_summary',{counts,pending_backlog:backlog,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length});
     await write('journal',summary);for(const path of skips)await unlink(path);
     const projected=currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot);
-    const activeProposals=new Set(pendingCalendarProposals(actions,journal,now).map(row=>row.action_id));
-    const proposalIds=new Set(actions.filter(row=>row.type==='calendar_proposed').map(row=>row.action_id));
-    for(const record of projected.values())record.pending=record.pending.filter(id=>!proposalIds.has(id)||activeProposals.has(id));
+    const pending=[...activeDrafts(orderedActions(actions),journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>!actions.some(row=>row.action_id===a.action_id&&row.type==='calendar_approved'))];
+    for(const record of projected.values())record.pending=pending.filter(a=>a.record_id===record.id||record.message_ids.includes(a.source_email_id)).map(a=>a.action_id);
+    try {
+      await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
+    }catch(error){if(!(error instanceof TelegramSendError))throw error;flags.add('alert_notice_pending');summary.active_flags=[...flags].sort();await write('journal',summary);}
     return {skipped:false,run_id:runId,summary,records:projected,calendarSnapshot:snapshot,router};
-  } finally {await lock.release();}
+  } catch(error) {if(reportFailure)await reportFailure().catch(()=>{});throw error;}
+  finally {await lock.release();}
 }

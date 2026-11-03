@@ -1,6 +1,10 @@
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { poll as runPoll } from '../../pipeline/src/poll.ts';
+import { briefing, recap } from '../../pipeline/src/reports.ts';
+import { createWeatherClient } from '../../pipeline/src/adapters/weather.ts';
+import { createSearchClient } from '../../pipeline/src/adapters/research.ts';
+import { reduceRecords } from '../../pipeline/src/core/reducer.ts';
 import { createFixtureSources, createGogSources, gogExecutor } from '../../pipeline/src/adapters/sources.ts';
 import { createFileTelegramSink } from '../../pipeline/src/adapters/telegram.ts';
 import { jsonl } from '../../pipeline/src/core/jsonl.ts';
@@ -30,7 +34,7 @@ export function decodeFixtureMail(id: string, text: string) {
   const threadId = `fixture-${digest(subject.replace(/^(?:re:\s*)+/i, '').toLowerCase()).slice(0, 16)}`;
   return { id, messageId, threadId, from: headers.get('from') ?? '', subject, receivedAt: new Date(headers.get('date') ?? '').toISOString(), body: Buffer.from(text.slice(split + 4).replace(/\s/g, ''), 'base64').toString('utf8'), inReplyTo: headers.get('in-reply-to'), references };
 }
-export async function createPipelineAdapter(options: { directory: string; clockFile: string; mode: 'fixture' | 'google'; targets?: any; config?: any; envFile?: string; canaries?: string[]; clients?: { gemma: ModelClient; nim: ModelClient; jev?: ModelClient } }) {
+export async function createPipelineAdapter(options: { directory: string; clockFile: string; mode: 'fixture' | 'google'; targets?: any; config?: any; envFile?: string; canaries?: string[]; clients?: { gemma: ModelClient; nim: ModelClient; jev?: ModelClient }; weather?: {forecast(days:number):Promise<any>}; search?: {searchMany(queries:string[],recordId?:string|null):Promise<any>} }) {
   if (!options.clockFile) throw new Error('Phase 2 replay adapter needs an explicit local clock file');
   const directory = resolve(options.directory);
   const output = join(directory, 'assistant');
@@ -52,6 +56,10 @@ export async function createPipelineAdapter(options: { directory: string; clockF
   let latest: any = null;
   const time = { now: () => { if (!latest) throw new Error('No replay clock'); return new Date(latest); } };
   const telegram = createFileTelegramSink(join(output, 'telegram.jsonl'), { clock: time });
+  const weather = options.weather ?? createWeatherClient({stateDir:state,clock:time});
+  const search = options.search ?? createSearchClient({config,clock:time,caller:'poll',apiKey:env.TAVILY_API_KEY ?? '',blockedTerms:async()=>['William','Ryan',...[...reduceRecords(await store.readAll(['journal'])).values()].map(record=>record.company)]});
+  function setTime(at:string) {if(!Number.isFinite(Date.parse(at)))throw new Error('Invalid replay time');latest=at;}
+  async function report(job:typeof briefing,at:string) {setTime(at);await job({config,...await sources(),clients,clock:time,telegram,store,weather});}
   async function sources() {
     if (options.mode === 'google') return createGogSources({ run: gogExecutor({ account: options.targets.account, client: 'pipeline', env: { ...process.env, ...Object.fromEntries(Object.entries(env).filter(([key]) => key.startsWith('GOG_'))) } }), calendarId: options.targets.calendar });
     const sinkDir = join(directory, 'sink');
@@ -66,10 +74,11 @@ export async function createPipelineAdapter(options: { directory: string; clockF
   return {
     environment: 'local', journalDir,
     async poll(flags: { clock: string; seeding: boolean }) {
-      if (!Number.isFinite(Date.parse(flags.clock))) throw new Error('Invalid replay time');
-      latest = flags.clock;
-      return runPoll({ config, ...await sources(), clients, clock: time, telegram, store, seeding: flags.seeding, batchSize: options.config?.batchSize ?? 25 });
+      setTime(flags.clock);
+      return runPoll({ config, ...await sources(), clients, clock: time, telegram, store, search, seeding: flags.seeding, batchSize: options.config?.batchSize ?? 25 });
     },
+    briefing: (at:string)=>report(briefing,at),
+    recap: (at:string)=>report(recap,at),
     async health() {
       const summary = (await store.readAll(['journal'])).filter(r => r.type === 'poll_summary').at(-1);
       return summary ? { pending_backlog: summary.pending_backlog, gemma_ok: summary.gemma_ok } : { pending_backlog: 0 };
@@ -77,8 +86,11 @@ export async function createPipelineAdapter(options: { directory: string; clockF
     async reset() {
       if (options.mode !== 'fixture') throw new Error('Assistant state reset is only supported for the local fixture run');
       for (const dir of [journalDir, state]) for (const name of await readdir(dir)) {
-        if (!/^(?:(?:journal|ledger|routing-poll|actions-(?:gw|poll))-\d{4}-\d{2}-\d{2}\.jsonl|poll-lock\.sqlite(?:-wal|-shm)?)$/.test(name)) continue;
+        if (!/^(?:(?:journal|ledger|routing-(?:poll|briefing|recap)|briefing|recap|actions-(?:gw|poll))-\d{4}-\d{2}-\d{2}\.jsonl|poll-lock\.sqlite(?:-wal|-shm)?)$/.test(name)) continue;
         await unlink(join(dir, name));
+      }
+      for(const name of await readdir(join(state,'report-delivery')).catch(error=>{if(error.code==='ENOENT')return [];throw error;})) {
+        if(/^(?:briefing|recap)-\d{4}-\d{2}-\d{2}\.json$/.test(name))await unlink(join(state,'report-delivery',name));
       }
       for (const name of ['telegram.jsonl', 'cloud-scans.jsonl']) try { await unlink(join(output, name)); } catch (error: any) { if (error.code !== 'ENOENT') throw error; }
       latest = null;

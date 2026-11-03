@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-02 21:32 UTC**. The Instance reports Running, generation 6, with the Phase 3 image below. Public `/startupz` and `/readyz` return 200; WebSocket upgrade, authenticated tool inventory, Google reads, registered read tools, weather, workspace migration, OpenAI OAuth and Gemma inference passed. No real email send or calendar write was performed. Evidence: [deployment](../evidence/checks/phase3-deployment.json), [live tools](../evidence/checks/phase3-live-tools.json).
+Last live check: **2026-11-03T06:36:36.701Z**. The Instance reports Running, generation 10, with the Phase 4 image below. Public readiness and WebSocket transport, actual OpenAI OAuth and Gemma inference, eleven effective tools, five command jobs, live Google sources, automatic interview matching/reminder, cached prep/search, reports, weather, privacy routing and scheduler idempotency passed. No outbound mail or application calendar creation occurred. Evidence: [deployment](../evidence/checks/phase4-deployment.json), [live jobs/tools](../evidence/checks/phase4-live-deployed.json).
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-02 21:32 UTC**. The Instance reports Running, generat
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main` includes Phase 3 and its verified deployment. The running image was built from deployment packaging `b583457`, following reviewed Phase 3 fixes `cbdb5ea`; deployment evidence was committed at `35ae94e`. |
-| Latest verified healthy boot | `5db06900-77db-4b6c-b4b1-64a95565d8b1` |
+| Implementation checkout | `main` includes Phase 4 and its verified deployment. The running image was built from code `cd2aff9`; deployment verification was committed at `dc30b9d`. |
+| Latest verified healthy boot | `ef565805-ad85-472f-bdbb-19d2da43fd29` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a459d9a437a86afe4b11055303777d686429a4dc63a77385ceec0318c9943c80
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:14b92b883eeba55f61b50414f49c9c59012dc2d9071c734ac46d68baa20bab43
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -46,9 +46,13 @@ The instance runs continuously, including idle time. Google describes its CPU al
 
 The eleven project tools and `/approve`, `/reject`, `/pending`, `/jobstatus`, `/forget` commands are implemented. Drafts and calendar proposals remain pending until an authenticated approver command. Google reads use William's existing pipeline grant; the read adapter remains read-only. Five skills and the synthetic persona are installed, and existing placeholder workspace files upgrade while retaining Learned entries and owner edits.
 
-The deployment check ran one seeding-mode poll against the empty test inbox, then exercised job statistics, job/email/calendar lists and weather through registered handlers. There were zero application records and zero upcoming calendar events. The only scheduled jobs remain `snapshot` and `logexport`: poll, briefing and recap registration is Phase 4 work. This deployment does not start automatic inbox processing or proactive messages.
+The deployment check processed six main labeled test emails and one additional allowlisted follow-up receipt through the production job factory and persistent state. Source times matched exactly; the calendar invitation linked automatically and produced a Telegram reminder with cached prep. Follow-up stayed a pending draft. Actual morning/evening reports reached Telegram; repeats and a real scheduler poll produced no duplicate alerts, prep or search requests. Registered job/email/calendar/weather tools and wrong-channel approval refusal passed. The test-only no-attendee calendar event was removed; labeled test messages remain under the owner's instruction.
 
-Real approver/non-approver Telegram checks and approved Google writes remain attended and unperformed. The full Phase 3 gate remains blocked by inherited IT-1; the routing and temporal failures in [the evaluation](../reports/routing-eval-50.md) are unchanged.
+Five automatic command jobs are active: poll every ten minutes, briefing, recap, hourly snapshot and hourly logexport. Briefing attempts are 07:30, 07:45 and 08:15 Los Angeles time; recap attempts are 18:30, 18:45 and 19:15. A successful daily marker suppresses repeats. Scheduler candidate ticks outside those report slots exit without generating a report. Drafts and calendar proposals still require approval.
+
+Actual second-account Telegram approver checks and approved Google writes remain attended and unperformed. The Phase 3 executable gate now passes following the [fixed frozen development regression](../reports/routing-eval-50-fixed.md); the original failed evaluation remains unchanged. This does not qualify the full held-out benchmark, unseen-email accuracy or Jev; Jev remains closed.
+
+Full-inbox `email_list` currently rescans Gmail for each returned row. The deployed check passed but was slow; the review packet records batching as a proposed follow-up.
 
 ## Credentials and local dependencies
 
@@ -58,6 +62,7 @@ Real approver/non-approver Telegram checks and approved Google writes remain att
 - On initial boot, [auth.ts](../deploy/auth.ts) writes the OpenAI profile through OpenClaw's public provider-auth SDK into canonical local SQLite. Restored boots use the profile retained in the snapshot.
 - The image includes checksum-pinned `gog` v0.47.1 and the Phase 2 pipeline/router modules. `a3-google-pipeline` mounts at `/run/secrets/google/pipeline.json` through `GOOGLE_PIPELINE_FILE`. It holds only the existing pipeline OAuth client/token and test account/calendar configuration; no simulator grant is deployed. The runtime identity has accessor permission on that named secret.
 - [google.ts](../deploy/google.ts) imports that grant into the local encrypted file keyring at boot and removes its temporary plaintext import files. `GOG_KEYRING_PASSWORD` remains a separate secret environment reference. Test account/calendar values are supplied to the gateway process in memory. Google credentials stay outside the bucket and snapshots.
+- `a3-canaries` mounts its 48 synthetic privacy markers at `/run/secrets/canaries/list.json`. The runtime configuration points to that file; scheduled live jobs fail closed if the file is missing. It includes the corpus and authorized live-test markers.
 - The cloud receives a tagged Tailscale auth key. The Tailscale administration API token stays on the laptop.
 - Laptop Tailscale and Ollama remain running and the laptop remains awake for Gemma access. Use the tailnet target in the account registry and runtime configuration; changing physical Wi-Fi does not require changing that target.
 
@@ -89,7 +94,7 @@ The tailnet policy permits the cloud agent tag to the laptop's Ollama TCP port. 
 - The managed startup probe and supervisor allow ten minutes. Individual cold gateway RPC waits are bounded at up to 120 seconds within the startup budget. Cold startup takes several minutes.
 - The supervisor validates static policy and starts the gateway, which performs native config validation. It uses one authenticated protocol-4 loopback connection to inspect jobs, ensure the main session, inspect effective tools and perform real OpenAI OAuth inference.
 - Effective tools must equal the eleven named plugin tools in the template. Minimal profile, explicit tool names and denied runtime/filesystem/web tools remain enforced. Heartbeat, dreaming and background memory writers are disabled. Disabled monitor rows may exist.
-- The supervisor converges two active hourly command jobs: `snapshot` and `logexport`. Stable declaration keys prevent duplicate maintenance jobs.
+- The supervisor converges all five active command jobs. Stable declaration keys prevent duplicates; poll, briefing and recap execute the packaged pipeline CLI without agent-model turns.
 - Initial read-only admission retries eligible transient unavailability within the startup deadline. Maintenance registration retries the recognized SQLite admission rollback with its declaration key. Other mutation and permission errors fail the check.
 - The supervisor writes an isolation report, emits `healthy`, opens the gate and monitors loopback `/healthz` every 30 seconds. Three consecutive failures with a five-second request timeout stop the process nonzero for `OnFailure` recovery.
 - Automatic cloud checks then test bucket append visibility and actual Gemma inference. `cloud_probes_complete` records their completion. Public readiness alone does not prove current Gemma availability.
@@ -228,7 +233,7 @@ These are two ordered operations. Inspect the receipt between them. After start,
 
 1. Read the account registry and current live readback. Preserve the bucket, secrets and runtime identity.
 2. Install locked local dependencies with `npm ci --ignore-scripts`, then run checks relevant to the change. The integration commands are `node deploy/local/phase1.ts plugin` and `node deploy/local/phase1.ts system`; these use local fixtures. The system check uses the `a3-phase1:local` image.
-3. Build and publish the image to the repository in the resource table. Resolve its `linux/amd64` manifest digest with `docker buildx imagetools inspect --raw IMAGE`; use that immutable platform digest. Use [cloud.ts](../deploy/cloud.ts) to render `instanceManifest` with the current origin and private Ollama target. Its planner prints commands and executes no deployment. Preserve the existing environment bindings, SSH setting, bucket and identity; provision the named Google secret and its accessor binding before mounting it.
+3. Build and publish the image to the repository in the resource table. Resolve its `linux/amd64` manifest digest with `docker buildx imagetools inspect --raw IMAGE`; use that immutable platform digest. Use [cloud.ts](../deploy/cloud.ts) to render `instanceManifest` with the current origin and private Ollama target. Its planner prints commands and executes no deployment. Preserve the existing environment bindings, SSH setting, bucket and identity; provision any new named secrets and their accessor bindings before mounting them. Preserve the Google pipeline grant; supply the canary file before enabling scheduled live polling.
 4. Keep rendered manifests and build output in ignored `scratch/`. Quote comma-delimited CLI flags in PowerShell, or use the JSON manifest.
 5. Apply the reviewed manifest with explicit project and region:
 
@@ -250,9 +255,16 @@ If a fresh Instance is needed, first obtain a verified snapshot and save its con
 
 ## Evidence and maintenance
 
-- [phase3-deployment.json](../evidence/checks/phase3-deployment.json): current image readback, preserved identity/resources, snapshot and model/startup checks.
+- [phase4-deployment.json](../evidence/checks/phase4-deployment.json): current digest/readback, preserved resources, verified shutdown snapshot and restored boot.
+- [phase4-live-deployed.json](../evidence/checks/phase4-live-deployed.json): actual production jobs, live sources/providers, owner Telegram, tools, automatic linking and repeat guards.
+- [phase4-startup-cloud.json](../evidence/isolation/phase4-startup-cloud.json), [phase4-gemma-cloud.json](../evidence/routing/phase4-gemma-cloud.json), [phase4-gateway-cloud.json](../evidence/checks/phase4-gateway-cloud.json): current boot isolation, tailnet inference and public transport.
+- [phase4-live-fixed.json](../evidence/checks/phase4-live-fixed.json): pre-deployment local live verification.
+
+Earlier named runs remain historical:
+
+- [phase3-deployment.json](../evidence/checks/phase3-deployment.json): Phase 3 image readback, preserved identity/resources, snapshot and model/startup checks.
 - [phase3-live-tools.json](../evidence/checks/phase3-live-tools.json): authenticated inventory, Google reads, empty-inbox poll, registered read tools, weather, wrong-channel approval refusal and migrated workspace.
-- [phase3-startup-cloud.json](../evidence/isolation/phase3-startup-cloud.json), [phase3-gemma-cloud.json](../evidence/routing/phase3-gemma-cloud.json), [phase3-gateway-cloud.json](../evidence/checks/phase3-gateway-cloud.json): current boot isolation, actual local inference and public transport.
+- [phase3-startup-cloud.json](../evidence/isolation/phase3-startup-cloud.json), [phase3-gemma-cloud.json](../evidence/routing/phase3-gemma-cloud.json), [phase3-gateway-cloud.json](../evidence/checks/phase3-gateway-cloud.json): Phase 3 boot isolation, actual local inference and public transport.
 
 - [cloud-deployment.json](../evidence/checks/cloud-deployment.json): full acceptance readback and immutable image.
 - [cloud-oauth-probe.json](../evidence/checks/cloud-oauth-probe.json): actual OAuth inference.

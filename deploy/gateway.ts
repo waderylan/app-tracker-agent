@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { pipelineJobs } from './jobs.ts';
 
 export class GatewayRpcError extends Error {
   code: string;
@@ -15,21 +16,28 @@ export class GatewayRpcError extends Error {
   }
 }
 
-export async function ensureMaintenanceJobs(rpc: { request: (method: string, params: any) => Promise<any> }, options: { deadline: number; signal: AbortSignal; onRetry: (job: string) => Promise<void> }) {
-  for (const job of ['snapshot', 'logexport']) {
+type RegistrationOptions={deadline:number;signal:AbortSignal;onRetry:(job:string)=>Promise<void>};
+async function ensureJobs(rpc: { request: (method: string, params: any) => Promise<any> }, jobs:{name:string;schedule:any;argv:string[]}[], options:RegistrationOptions) {
+  for (const job of jobs) {
     while (true) {
       options.signal.throwIfAborted();
       if (Date.now() >= options.deadline) throw new Error('Maintenance registration timed out');
       try {
-        await rpc.request('cron.add', { name: job, declarationKey: `a3:${job}`, schedule: { kind: 'every', everyMs: 3600000 }, sessionTarget: 'isolated', wakeMode: 'now', payload: { kind: 'command', argv: [process.execPath, '/opt/a3/deploy/boot.ts', job] }, delivery: { mode: 'none' } });
+        await rpc.request('cron.add', { name: job.name, declarationKey: `a3:${job.name}`, schedule:job.schedule, sessionTarget: 'isolated', wakeMode: 'now', payload: { kind: 'command', argv:job.argv }, delivery: { mode: 'none' } });
         break;
       } catch (error) {
         if (!(error instanceof GatewayRpcError) || error.detailCode !== 'SQLITE_ADMISSION_TIMEOUT' || error.retryable === false) throw error;
-        await options.onRetry(job);
+        await options.onRetry(job.name);
         await sleep(Math.min(5000, Math.max(0, options.deadline - Date.now())), undefined, { signal: options.signal });
       }
     }
   }
+}
+export function ensureMaintenanceJobs(rpc:{request:(method:string,params:any)=>Promise<any>},options:RegistrationOptions) {
+  return ensureJobs(rpc,['snapshot','logexport'].map(name=>({name,schedule:{kind:'every',everyMs:3600000},argv:[process.execPath,'/opt/a3/deploy/boot.ts',name]})),options);
+}
+export function ensurePipelineJobs(rpc:{request:(method:string,params:any)=>Promise<any>},options:RegistrationOptions) {
+  return ensureJobs(rpc,pipelineJobs.map(job=>({...job,argv:[process.execPath,'/opt/a3/pipeline/run.ts',job.name,'--scheduled']})),options);
 }
 
 export async function connectGateway(password: string, url = 'ws://127.0.0.1:18789', timeoutMs = 120000) {

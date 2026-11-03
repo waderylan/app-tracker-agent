@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture } from './fixture.ts';
-import { fixtureMail } from '../fixtures/phase2/models.ts';
+import { fixtureMail, fixtureBodies} from '../fixtures/phase2/models.ts';
 import { freeBlocks } from '../../pipeline/src/adapters/schedule.ts';
 import { approvedWrites } from '../../plugin/writes.ts';
 const times={start:'2026-11-05T18:00:00.000Z',end:'2026-11-05T19:00:00.000Z'};
@@ -23,7 +23,7 @@ test('calendar proposals, fresh conflict check, approval and repeated/concurrent
  }finally{await f.close();}
 });
 test('pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe',async()=>{
- const invite={...fixtureMail,body:'TECHNICAL_INVITE'};
+ const invite={...fixtureMail,body:fixtureBodies.technical};
  const f=await fixture([invite]);try{
   let a=(await f.store.readAll(['actions-poll'])).find(e=>e.type==='calendar_proposed');assert.ok(a);
   assert.match(await f.command('pending'),new RegExp(a.action_id));
@@ -49,7 +49,7 @@ test('production calendar adapter uses pinned creation command without attendees
 });
 test('job records reconcile deleted and rescheduled linked events without changing historical journal entries',async()=>{
  const original={id:'linked-invite',title:'Fable interview',description:'',...times};
- const f=await fixture([{...fixtureMail,body:'TECHNICAL_INVITE'}],[original]);try{
+ const f=await fixture([{...fixtureMail,body:fixtureBodies.technical}],[original]);try{
   const [r]=await f.tool('jobs_list'),journalBefore=JSON.stringify(await f.store.readAll(['journal']));
   assert.equal(r.events[0].calendar_event_id,original.id);
   let current:any={...original,start:'2027-03-10T18:00:00.000Z',end:'2027-03-10T19:00:00.000Z'},reads=0;

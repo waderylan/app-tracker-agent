@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "ts": "2026-11-03T06:06:42.966Z",
+  "status": "PASS",
+  "source_commit": "cd2aff997b05e240168f9b9c0547d321bc333c44",
+  "environment": "local production job factory; live Google fixture messages/calendar, native Gemma, NIM, Open-Meteo, Tavily and owner Telegram",
+  "fixture_messages": 6,
+  "source_scope": "Only authorized fixture IDs; other message bodies excluded",
+  "checks": {
+    "google_fixture_visibility": {
+      "ok": true,
+      "count": 6
+    },
+    "poll": {
+      "ok": true,
+      "processed": 6,
+      "pending": 0,
+      "flags": []
+    },
+    "routing_and_extraction": {
+      "ok": true,
+      "labels": [
+        {
+          "fixture": "old-application",
+          "correct": true,
+          "observed": "application_received"
+        },
+        {
+          "fixture": "application",
+          "correct": true,
+          "observed": "application_received"
+        },
+        {
+          "fixture": "invite",
+          "correct": true,
+          "observed": "invite"
+        },
+        {
+          "fixture": "offer",
+          "correct": true,
+          "observed": "offer"
+        },
+        {
+          "fixture": "information",
+          "correct": true,
+          "observed": "info_request"
+        },
+        {
+          "fixture": "private-noise",
+          "correct": true,
+          "observed": "not_job"
+        }
+      ],
+      "interview_start_exact": true,
+      "offer_deadline_exact": true
+    },
+    "prep_and_alerts": {
+      "ok": true,
+      "cached_prep": 1,
+      "alert_kinds": [
+        "followup_draft",
+        "interview",
+        "deadline",
+        "offer",
+        "action_needed",
+        "needs_review"
+      ],
+      "search_queries": 2
+    },
+    "followup_draft": {
+      "ok": true,
+      "pending_drafts": 1,
+      "send_results": 0
+    },
+    "briefing_delivery": {
+      "ok": true,
+      "chunks": 1,
+      "repeat_reason": "already_sent"
+    },
+    "recap_delivery": {
+      "ok": true,
+      "chunks": 1,
+      "repeat_reason": "already_sent"
+    },
+    "repeat_poll": {
+      "ok": true,
+      "duplicate_notifications": 0,
+      "additional_prep_requests": 0,
+      "pending": 0
+    },
+    "automatic_calendar_link": {
+      "ok": true,
+      "manual_link_supplied": false
+    }
+  },
+  "privacy": {
+    "cloud_requests": 10,
+    "cloud_canary_hits": 0
+  },
+  "models": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "gemma4:e4b"
+  ],
+  "telegram_acknowledgements": 8,
+  "outbound_email_sends": 0,
+  "application_calendar_creates": 0,
+  "fixture_setup": {
+    "mail_imports": 6,
+    "calendar_creates": 1,
+    "attendee_invitations": 0
+  },
+  "cleanup": {
+    "test_event_deleted": true,
+    "messages_retained_by_owner": true
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "v": 1,
+  "ts": "2026-11-03T06:36:36.701Z",
+  "status": "PASS",
+  "environment": "cloud-run-instance",
+  "project": "csci-599-hw3",
+  "region": "us-west1",
+  "instance": "job-assistant",
+  "source_commit": "cd2aff997b05e240168f9b9c0547d321bc333c44",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:14b92b883eeba55f61b50414f49c9c59012dc2d9071c734ac46d68baa20bab43",
+  "boot_id": "ef565805-ad85-472f-bdbb-19d2da43fd29",
+  "generation": "10",
+  "observed_generation": "10",
+  "restart_policy": "ON_FAILURE",
+  "resources": {
+    "limits": {
+      "cpu": "2",
+      "memory": "2Gi"
+    }
+  },
+  "identity_preserved": true,
+  "existing_environment_preserved": true,
+  "canary_secret": "a3-canaries",
+  "canary_count": 48,
+  "simulator_credentials_deployed": false,
+  "google_client": "pipeline",
+  "automatic_jobs": [
+    "briefing",
+    "logexport",
+    "poll",
+    "recap",
+    "snapshot"
+  ],
+  "checks": {
+    "public_health": true,
+    "websocket_upgrade": true,
+    "actual_image_digest": true,
+    "non_root": true,
+    "zero_effective_capabilities": true,
+    "snapshot_complete": true,
+    "state_restored": true,
+    "openai_oauth_inference": true,
+    "gemma_tailnet_inference": true,
+    "live_google_models_search_weather_telegram": true,
+    "automatic_calendar_link_and_reminder": true,
+    "scheduled_command_idempotency": true
+  },
+  "snapshot_before_update": {
+    "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+    "completed_at": "2026-11-03T06:12:12.007Z",
+    "path": "snapshots/2026-11-03T06-12-10-629Z-5db06900-77db-4b6c-b4b1-64a95565d8b1-8c798d7c-0d4f-435b-acdf-6f7d3a870eca",
+    "manifest_sha256": "4a904cd7a2d958da9bbff82869f845ab518cd86c1c68ff780dff76ffa5c2221b"
+  },
+  "lifecycle": [
+    {
+      "boot_id": "ef565805-ad85-472f-bdbb-19d2da43fd29",
+      "event": "cloud_probes_complete",
+      "ts": "2026-11-03T06:20:33.737Z",
+      "v": 1
+    },
+    {
+      "boot_id": "ef565805-ad85-472f-bdbb-19d2da43fd29",
+      "event": "healthy",
+      "local_test": false,
+      "ts": "2026-11-03T06:20:18.075Z",
+      "v": 1
+    },
+    {
+      "boot_id": "ef565805-ad85-472f-bdbb-19d2da43fd29",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "result_keys": [
+        "provider",
+        "status",
+        "latencyMs",
+        "results"
+      ],
+      "results": [
+        {
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ],
+          "status": "ok"
+        }
+      ],
+      "status": "ok",
+      "ts": "2026-11-03T06:20:09.612Z",
+      "v": 1
+    },
+    {
+      "boot_id": "ef565805-ad85-472f-bdbb-19d2da43fd29",
+      "client": "pipeline",
+      "event": "google_credentials_ready",
+      "ts": "2026-11-03T06:14:39.034Z",
+      "v": 1
+    },
+    {
+      "boot_id": "ef565805-ad85-472f-bdbb-19d2da43fd29",
+      "event": "state_restored",
+      "restored": true,
+      "ts": "2026-11-03T06:14:36.694Z",
+      "v": 1
+    }
+  ],
+  "outbound_email_sends": 0,
+  "application_calendar_creates": 0,
+  "fixture_setup": {
+    "mail_imports": 7,
+    "test_calendar_creates": 1,
+    "attendee_invitations": 0,
+    "messages_retained_by_owner": true,
+    "test_event_deleted": true,
+    "test_event_absent_verified": true
+  },
+  "live_telegram_second_account_verified": false,
+  "approved_google_write_path_verified": false,
+  "held_out_model_qualification": false,
+  "jev_primary_enabled": false,
+  "git_merge": false,
+  "git_push": false,
+  "models": {
+    "nim": [
+      "nvidia/nemotron-3.5-lightning-30b-a3b"
+    ],
+    "gemma": [
+      "gemma4:e4b"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "phase3_gate_exit": 2,
+  "phase3_local": "PASS",
+  "phase3_full": "BLOCKED: inherited IT-1",
+  "phase2_gate": "PASS",
+  "simulator_integration": "PASS",
+  "phase3_runtime": "PASS: rerun with current sources",
+  "phase3_container": "PASS: rebuilt production image",
+  "external_account_writes": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,23 @@
+PASS evidence/checks/temporal.txt
+PASS evidence/checks/alerts.txt
+PASS evidence/checks/gaps.txt
+PASS evidence/checks/briefing.txt
+PASS evidence/checks/recap.txt
+PASS evidence/checks/cron-boot.txt
+PASS evidence/checks/prep.txt
+PASS evidence/checks/followups.txt
+PASS evidence/checks/recheck.txt
+PASS evidence/checks/replay-day.txt
+PASS evidence/demo/replay-briefing.txt
+PASS evidence/demo/replay-recap.txt
+PASS evidence/checks/phase4-runtime.json
+PASS evidence/checks/phase4-container.json
+PASS evidence/checks/phase2-gate.txt
+PASS evidence/checks/phase2-5-integration.txt
+PASS evidence/checks/phase4-boot.txt
+PASS Startup isolation and CLI evidence use the same built image
+PASS Phase 3 local regression gate
+This gate checks local implementation/runtime evidence. Live account and deployed checks are recorded separately.
+Current frozen 50-email routing/time/injection regression: PASS; full held-out qualification remains separate.
+LOCAL_GATE=PASS
+PHASE4_GATE=PASS

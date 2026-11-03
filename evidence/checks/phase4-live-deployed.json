@@ -1,0 +1,88 @@
+{
+  "v": 1,
+  "ts": "2026-11-03T06:20:51.692Z",
+  "status": "PASS",
+  "source_commit": "cd2aff997b05e240168f9b9c0547d321bc333c44",
+  "environment": "actual Cloud Run instance, production config/state and live providers",
+  "uid": 1000,
+  "fixture_messages": 6,
+  "checks": {
+    "inventory": {
+      "ok": true,
+      "jobs": 5,
+      "effective_tools": 11,
+      "command_only": true
+    },
+    "poll": {
+      "ok": true,
+      "pending": 0
+    },
+    "routing_and_times": {
+      "ok": true,
+      "labels": 6,
+      "exact_start": true,
+      "exact_end": true,
+      "exact_deadline": true
+    },
+    "automatic_link_prep_reminder": {
+      "ok": true,
+      "automatic_link": true,
+      "cached_prep": true,
+      "telegram_reminder_acknowledged": true,
+      "live_search": true
+    },
+    "privacy": {
+      "ok": true,
+      "non_job_cloud_requests": 0
+    },
+    "draft_only": {
+      "ok": true,
+      "unallowlisted_fixture_blocked": true,
+      "source_allowlisted": true,
+      "allowlist_changed": false,
+      "pending_followup": true,
+      "telegram_draft_acknowledged": true,
+      "mail_sends": 0,
+      "application_calendar_creates": 0,
+      "repeat_duplicates": 0
+    },
+    "reports": {
+      "ok": true,
+      "briefing_acknowledged": true,
+      "recap_acknowledged": true,
+      "repeats_suppressed": true
+    },
+    "scheduler_and_idempotency": {
+      "ok": true,
+      "actual_scheduler_command_succeeded": true,
+      "duplicate_alerts": 0,
+      "duplicate_prep": 0
+    },
+    "registered_tools": {
+      "ok": true,
+      "read_tools": true,
+      "live_weather": true,
+      "wrong_channel_approval_refused": true
+    }
+  },
+  "outbound_email_sends": 0,
+  "application_calendar_creates": 0,
+  "manual_calendar_links": 0,
+  "jobs": [
+    "briefing",
+    "logexport",
+    "poll",
+    "recap",
+    "snapshot"
+  ],
+  "invite_record_id": "ry4rkpz",
+  "completed_at": "2026-11-03T06:35:11.261Z",
+  "probe_adjustments": [
+    {
+      "check": "draft_only",
+      "initial_result": "No draft for a fictional sender outside the production allowlist",
+      "action": "Added one labeled receipt using an already approved sender, then verified actual draft creation and repeat suppression; production policy unchanged"
+    }
+  ],
+  "additional_followup_fixture_messages": 1
+}

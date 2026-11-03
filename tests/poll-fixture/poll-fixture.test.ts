@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile,writeFile,access,mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
-import { fixtureMail as mail,classification } from '../fixtures/phase2/models.ts';
+import { fixtureMail as mail,classification, fixtureBodies} from '../fixtures/phase2/models.ts';
 import { scriptedClient } from '../fixtures/phase2/models.ts';
 import { ModelError,createOllamaClient,createNimClient } from '../../router/clients.ts';
 import { canaryGuard } from '../../router/canary.ts';
@@ -19,7 +19,7 @@ import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 const later={...mail,id:'gmail-b',messageId:'<fixture-b@ats.example>',receivedAt:'2026-11-02T13:00:00.000Z',subject:'Re: Application for AI Engineer'};
 test('complete fixture path keeps privacy, links replies, deduplicates and replays without work',async()=>{
- const invite={...later,id:'invite',messageId:'<invite@ats.example>',subject:'Technical interview',inReplyTo:mail.messageId,body:'TECHNICAL_INVITE'};
+ const invite={...later,id:'invite',messageId:'<invite@ats.example>',subject:'Technical interview',inReplyTo:mail.messageId,body:fixtureBodies.technical};
  const noise={...mail,id:'noise',messageId:'<noise@bank.example>',threadId:'noise',from:'bank@bank.example',body:'PRIVATE_FIXTURE_CANARY raw non-job body',subject:'Synthetic statement'};
  const f=await pollFixture([mail,later,invite,noise]);
  try{
@@ -49,7 +49,7 @@ test('interrupted offer commits recover missing effects without another model ca
   const f=await pollFixture();
   try{
    await f.run();
-   const offer={...later,id:'offer',messageId:'<offer@ats.example>',subject:'Offer',body:'OFFER_DECISION',inReplyTo:mail.messageId};
+   const offer={...later,id:'offer',messageId:'<offer@ats.example>',subject:'Offer',body:fixtureBodies.offer,inReplyTo:mail.messageId};
    f.options.mail=createFixtureSources([mail,offer]).mail;
    let crashed=false;
    const failing={...f.store,async append(stream:any,row:any){await f.store.append(stream,row);if(!crashed&&row.type===crashType&&(crashType!=='ledger'||row.state==='done')){crashed=true;throw new Error('Injected storage interruption');}}};
@@ -109,11 +109,12 @@ test('actions and bounded knowledge fold once while preserving other USER sectio
  }finally{await f.close();}
 });
 test('notification failure retries its saved intent next run and source auth failure skips',async()=>{
- const orphan={...mail,subject:'Outcome',body:'REJECTED_APPLICATION'};const f=await pollFixture([orphan]);
+ const orphan={...mail,subject:'Outcome',body:fixtureBodies.rejection};const f=await pollFixture([orphan]);
  try{
   const result=await f.run({telegram:{async send(){throw new TelegramSendError(503);}}});assert.equal(result.summary.pending_backlog,1);
   const calls=f.nim.requests.length;assert.equal((await f.run()).summary.pending_backlog,0);assert.equal(f.nim.requests.length,calls);
-  const notices=(await readFile(f.telegramPath,'utf8')).trim().split('\n');assert.equal(notices.length,1);
+  const notices=(await readFile(f.telegramPath,'utf8')).trim().split('\n').map(line=>JSON.parse(line));assert.equal(notices.length,2);
+  assert.equal(notices.filter(row=>row.text.startsWith('Review ')).length,1);assert.equal(notices.filter(row=>row.text.startsWith('rejection:')).length,1);
   const failed=await f.run({mail:{async list(){throw new SourceError('auth');},async get(){throw Error('must not fetch');}}});
   assert.ok(failed.summary.active_flags.includes('mail_auth_failure'));
  }finally{await f.close();}

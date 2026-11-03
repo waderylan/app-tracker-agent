@@ -109,7 +109,8 @@ export function createGogSources(options:{run:GogExecutor;calendarId:string}) {
   const mail:MailSource={
     async list(since) {
       const epoch=Math.max(0,Math.floor(Date.parse(instant(since))/1000)-1);
-      const rows=await pages(options.run,['gmail','messages','search',`in:inbox after:${epoch}`,'--max','100'],'messages');
+      const query=epoch===0?'in:inbox':`in:inbox after:${epoch}`;
+      const rows=await pages(options.run,['gmail','messages','search',query,'--max','100'],'messages');
       if (rows.some(row=>typeof row.id!=='string'||!row.id)) throw new SourceError('invalid');
       return [...new Set(rows.map(row=>row.id))];
     },

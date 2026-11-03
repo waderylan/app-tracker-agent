@@ -4,43 +4,43 @@ TAP version 13
 # Subtest: five-minute/company matching refuses unrelated background events and substring collisions
 ok 1 - five-minute/company matching refuses unrelated background events and substring collisions
   ---
-  duration_ms: 1.4861
+  duration_ms: 4.4325
   type: 'test'
   ...
 # Subtest: existing invitation links once and replay creates no proposal or extra event
 ok 2 - existing invitation links once and replay creates no proposal or extra event
   ---
-  duration_ms: 142.0465
+  duration_ms: 1210.534
   type: 'test'
   ...
 # Subtest: email-only invite proposes once with conflicts and failed notices retry; confirmation links an event
 ok 3 - email-only invite proposes once with conflicts and failed notices retry; confirmation links an event
   ---
-  duration_ms: 144.098
+  duration_ms: 275.7853
   type: 'test'
   ...
 # Subtest: seeding suppresses proposals/notices, then live reconciliation handles future email-only invitations
 ok 4 - seeding suppresses proposals/notices, then live reconciliation handles future email-only invitations
   ---
-  duration_ms: 86.1033
+  duration_ms: 127.354
   type: 'test'
   ...
 # Subtest: rescheduled invitation snapshots replace current times and cancellation removes the linked view
 ok 5 - rescheduled invitation snapshots replace current times and cancellation removes the linked view
   ---
-  duration_ms: 138.2098
+  duration_ms: 202.4694
   type: 'test'
   ...
 # Subtest: email-only reschedule replaces the active proposal without external creation
 ok 6 - email-only reschedule replaces the active proposal without external creation
   ---
-  duration_ms: 117.1496
+  duration_ms: 171.5581
   type: 'test'
   ...
 # Subtest: snapshot-only changes retain event identity and never recreate deleted invitations
 ok 7 - snapshot-only changes retain event identity and never recreate deleted invitations
   ---
-  duration_ms: 97.3049
+  duration_ms: 149.5608
   type: 'test'
   ...
 1..7
@@ -51,6 +51,6 @@ ok 7 - snapshot-only changes retain event identity and never recreate deleted in
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1740.5526
+# duration_ms 4791.0085
 
 PASS

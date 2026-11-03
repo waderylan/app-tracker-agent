@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
-import { fixtureMail as mail,classification,extraction,scriptedClient } from '../fixtures/phase2/models.ts';
+import { fixtureMail as mail,classification,extraction,scriptedClient, fixtureBodies} from '../fixtures/phase2/models.ts';
 import { createFixtureSources } from '../../pipeline/src/adapters/sources.ts';
 import { matchInvitation,pendingCalendarProposals } from '../../pipeline/src/calendar.ts';
 import { TelegramSendError } from '../../pipeline/src/adapters/telegram.ts';
 const start='2026-11-05T18:00:00.000Z',end='2026-11-05T19:00:00.000Z';
-const invite={...mail,id:'invite',messageId:'<invite@ats.example>',subject:'Interview',body:'TECHNICAL_INVITE',receivedAt:'2026-11-02T13:00:00.000Z',inReplyTo:mail.messageId};
+const invite={...mail,id:'invite',messageId:'<invite@ats.example>',subject:'Interview',body:fixtureBodies.technical,receivedAt:'2026-11-02T13:00:00.000Z',inReplyTo:mail.messageId};
 const event={id:'invitation',title:'Technical interview: Fable (AI Engineer)',description:'Synthetic technical interview',start,end};
 test('five-minute/company matching refuses unrelated background events and substring collisions',()=>{
  const boundary={...event,start:'2026-11-05T18:05:00.000Z'};
@@ -65,7 +65,7 @@ test('email-only reschedule replaces the active proposal without external creati
  const f=await pollFixture([mail,invite]);
  try{
   await f.run();
-  const update={...invite,id:'updated',messageId:'<updated@ats.example>',subject:'Rescheduled',body:'New interview time.',receivedAt:'2026-11-02T15:00:00.000Z'};
+  const update={...invite,id:'updated',messageId:'<updated@ats.example>',subject:'Rescheduled',body:'New interview time: starts 2026-11-06T18:00:00Z and ends 2026-11-06T19:00:00Z UTC.',receivedAt:'2026-11-02T15:00:00.000Z'};
   f.options.mail=createFixtureSources([mail,invite,update]).mail;
   const nim=scriptedClient(()=>({...classification,label:'scheduling_update',event_start:'2026-11-06T18:00:00.000Z',event_end:'2026-11-06T19:00:00.000Z'}));
   const result=await f.run({clients:{gemma:f.gemma,nim}}),actions=await f.store.readAll(['actions-poll']),journal=await f.store.readAll(['journal']);

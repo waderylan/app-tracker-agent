@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp,writeFile,rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { makePlan } from '../../simulator/src/plan.ts';
@@ -14,6 +14,14 @@ import { modelServer } from '../fixtures/phase2/http.ts';
 import { journalEntries, runtime } from '../../simulator/src/runtime.ts';
 import { readLines } from '../../simulator/src/storage.ts';
 import { compare } from '../../simulator/src/compare.ts';
+import { modelEnvironment } from '../../simulator/src/phase2-models.ts';
+
+test('the replay env file makes the prep search key available without importing unrelated file credentials',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'p4-env-'));try{
+  const file=join(dir,'fixture.env');await writeFile(file,'TAVILY_API_KEY="synthetic-search-key"\nP4_UNRELATED_FILE_SECRET=synthetic-unrelated\n');
+  const env=await modelEnvironment(file);assert.equal(env.TAVILY_API_KEY,'synthetic-search-key');assert.notEqual(env.P4_UNRELATED_FILE_SECRET,'synthetic-unrelated');
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
 
 test('saved messages pass through real Phase 2 HTTP clients, poll, journal and comparison without truth input', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'p2-p5-integration-'));
@@ -71,7 +79,7 @@ test('saved messages pass through real Phase 2 HTTP clients, poll, journal and c
     assert.equal((await batched.health()).pending_backlog, 0);
     const seededJournal = await journalEntries(batched.journalDir);
     assert.equal(seededJournal.filter(r => r.type === 'email_processed').length, 3);
-    assert.ok(!seededJournal.some(r => r.type === 'alert_sent' || r.type === 'calendar_proposed'));
+    assert.ok(!seededJournal.some(r => r.type === 'alert_sent' && r.telegram_message_id !== null || r.type === 'calendar_proposed'));
     await core.reset(true);
     assert.equal((await journalEntries(adapter.journalDir)).length, 0);
     await core.step(invite.at);
@@ -87,11 +95,11 @@ async function readdirRouting(directory: string) {
   return rows;
 }
 
-test('built-in adapter loads through the CLI runtime and records missing Phase 4 jobs explicitly', async () => {
+test('built-in adapter loads through the CLI runtime with the actual Phase 4 jobs', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'p2-p5-runtime-'));
   const app = await runtime({ state: dir, 'pipeline-adapter': 'phase2' });
   assert.ok(app.journalDir.endsWith(join('assistant', 'journal')));
-  assert.deepEqual((await app.core.show()).unavailable_jobs, ['briefing', 'recap']);
+  assert.deepEqual((await app.core.show()).unavailable_jobs, []);
   assert.equal((await app.pipeline.health()).pending_backlog, 0);
   console.log('CLI_ADAPTER_FACTORY=PASS; no model inference or account mutation in this check');
 });

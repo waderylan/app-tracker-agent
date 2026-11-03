@@ -4,21 +4,21 @@ TAP version 13
 # Subtest: local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
 ok 1 - local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
   ---
-  duration_ms: 3422.3294
+  duration_ms: 4816.0301
   type: 'test'
   ...
 # Replay/seed contract checked with fixture callbacks; actual Phase 2 wiring is checked in sim-integration
 # Subtest: seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
 ok 2 - seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
   ---
-  duration_ms: 1977.9821
+  duration_ms: 2504.7451
   type: 'test'
   ...
 # FULL_SCENARIO=501 events delivered once to file fixtures; actual assistant processing not claimed
 # Subtest: the complete saved scenario delivers once and calendar cancellations and reschedules persist
 ok 3 - the complete saved scenario delivers once and calendar cancellations and reschedules persist
   ---
-  duration_ms: 7266.316
+  duration_ms: 10894.4905
   type: 'test'
   ...
 1..3
@@ -29,6 +29,6 @@ ok 3 - the complete saved scenario delivers once and calendar cancellations and 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 13035.059
+# duration_ms 18968.0719
 
 PASS

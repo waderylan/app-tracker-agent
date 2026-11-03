@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture } from './fixture.ts';
-import { fixtureMail } from '../fixtures/phase2/models.ts';
+import { fixtureMail, fixtureBodies} from '../fixtures/phase2/models.ts';
 test('registered job handlers use actual poll projection and filter/history statistics',async()=>{
  const f=await fixture();try{
   const rows=await f.tool('jobs_list');assert.equal(rows.length,1);const r=rows[0];
@@ -16,7 +16,7 @@ test('registered job handlers use actual poll projection and filter/history stat
  }finally{await f.close();}
 });
 test('funnel counts each reached stage once and measures response and elapsed stage time',async()=>{
- const invite={...fixtureMail,id:'invite',messageId:'<stats-invite@ats.example>',body:'TECHNICAL_INVITE',receivedAt:'2026-11-02T13:00:00Z'};
+ const invite={...fixtureMail,id:'invite',messageId:'<stats-invite@ats.example>',body:fixtureBodies.technical,receivedAt:'2026-11-02T13:00:00Z'};
  const f=await fixture([fixtureMail,invite]);try{
   f.time.value=new Date('2026-11-02T20:00:00Z');
   const stats=await f.tool('jobs_stats'),r=(await f.tool('jobs_list'))[0];
