@@ -1,5 +1,68 @@
 # WORK
 
+## Phase 4 briefs
+
+- Owner request: implement all of Phase 4 cleanly, in a worktree from synchronized main, and verify the integrated implementation.
+- Branch: phase/4 in ../hw3-wt/phase-4, based on main/origin/main 806d3b4. All worktrees were clean; remote main was already current. No uncommitted work needed merging.
+- Shared boundaries: no deployment, real Google/Telegram writes, credential reads, paid model/search calls, Git push/merge after branch creation, classifier prompt tuning, benchmark corpus edits or PROCESS_LOG.md changes. Preserve the inherited quality failures and closed Jev qualification gate.
+- Network: locked npm install; cached pinned local Docker images; loopback synthetic model/HTTP servers only. Local fixtures and recording sinks verify effects. Current deployment remains the Phase 3 instance described in docs/DEPLOYMENT.md.
+- Allowed paths: pipeline/, router/clients.ts (connectivity probe only), deploy/gateway.ts, deploy/jobs.ts, deploy/boot.ts, deploy/local/phase1.ts, plugin/state.ts and plugin/service.ts (shared projection integration only), simulator/src/phase2-pipeline.ts and simulator UI status text, tests/, evidence/checks/, evidence/demo/, evidence/routing/ratelimit-sim.jsonl, evidence/isolation/startup-report-local.json, evidence/persistence/snapshot-restore-local.txt, README.md, SCOPE.md (P4 statuses), and WORK.md. Owning specs remain unchanged. One-off diagnostics stay in scratch/phase4/.
+- Shared acceptance: node pipeline/phase4.ts verify; node pipeline/phase4.ts runtime; node simulator/integration.ts verify; Phase 3 local checks; node pipeline/phase4.ts gate. Inspect evidence before marking done. Local model fixtures do not qualify provider accuracy or establish live deployment health.
+
+### P4-1 Alerts
+
+- Goal/spec: PRODUCT_SPEC 3.5, 4.3, 12.5; implement versioned alert keys, threshold catch-up, important mail, linked interview alerts, health episodes and seeding suppression in the real poll.
+- Acceptance: node tests/check.ts alerts -> evidence/checks/alerts.txt; cover replay, outages, recovery, duplicate sends and failed notices.
+- Dependencies: existing journal, reducer, clock, calendar snapshot and Telegram sink. Needs human: none.
+
+### P4-2 Gaps
+
+- Goal/spec: PRODUCT_SPEC 3.3; share current schedule/conflict and weekday free-block logic between reports and existing tools.
+- Acceptance: node tests/check.ts gaps -> evidence/checks/gaps.txt; overlap, clipping, all-day/transparent events, DST and largest prep window.
+- Dependencies: existing calendar adapter. Needs human: none.
+
+### P4-3 Briefing
+
+- Goal/spec: PRODUCT_SPEC 3.3, 5.1; assemble all ten ordered sections; only redacted job facts reach NIM; weather/model failures retain templated delivery; daily sent-marker and retry-safe chunks.
+- Acceptance: node tests/check.ts briefing -> evidence/checks/briefing.txt and evidence/demo/replay-briefing.txt.
+- Dependencies: P4-1/P4-2, existing model clients, weather and bounded preferences. Needs human: none.
+
+### P4-4 Recap
+
+- Goal/spec: PRODUCT_SPEC 3.4; assemble eight sections, next-day preview, state/stage statistics, KB and pipeline health with one daily sent-marker.
+- Acceptance: node tests/check.ts recap -> evidence/checks/recap.txt and evidence/demo/replay-recap.txt.
+- Dependencies: P4-3 shared report runner. Needs human: none.
+
+### P4-5 Cron
+
+- Goal/spec: PRODUCT_SPEC 4.4, 4.9; register five stable command jobs at boot, preserve disabled background model writers, provide production/local job entry points with no approved-write capability.
+- Acceptance: node tests/check.ts cron-boot -> evidence/checks/cron-boot.txt; actual pinned local OpenClaw execution under node pipeline/phase4.ts runtime.
+- Dependencies: P4-3/P4-4; existing maintenance declaration retry behavior. Needs human: none for local runtime.
+
+### P4-6 Day replay
+
+- Goal/spec: PRODUCT_SPEC 4.5, 11.2; connect simulator briefing/recap callbacks to actual jobs, replay a synthetic day with retries/seeding and compare emitted artifacts.
+- Acceptance: node tests/check.ts replay-day -> evidence/checks/replay-day.txt plus the required briefing/recap transcripts; shared regression verification.
+- Dependencies: all other P4 items. Needs human: none.
+
+### P4-7 Prep
+
+- Goal/spec: PRODUCT_SPEC 10.5; future-interview query generation, bounded shared Tavily client, NIM notes, journal cache and linked-event alert reuse; no prep for past seed events.
+- Acceptance: node tests/check.ts prep -> evidence/checks/prep.txt; request privacy, search refusal/failure, caching and future/past boundaries.
+- Dependencies: existing search client, router, calendar linkage and P4-1. Needs human: none.
+
+### P4-8 Follow-ups
+
+- Goal/spec: PRODUCT_SPEC 3.6; at most three pending tokenless follow-up drafts per day, bounded preferences, allowlist and existing source-bound approval hash. No scheduled send path.
+- Acceptance: node tests/check.ts followups -> evidence/checks/followups.txt; cap, prior actions, retry recovery, seeding suppression and real Phase 3 approval compatibility through recording sinks.
+- Dependencies: existing plugin draft hashing and selectors. Needs human: none.
+
+### P4-9 Recheck
+
+- Goal/spec: PRODUCT_SPEC 5.5; NIM-only bounded recovery batches, durable revision/audit, corrected projection and notices; retain unresolved provisional work on failures.
+- Acceptance: node tests/check.ts recheck -> evidence/checks/recheck.txt; agreement/disagreement, interrupted audit recovery, later mail/corrections and unchanged original journal entries.
+- Dependencies: existing classifier schemas/instructions and reducer. Needs human: none.
+
 ## Phase 3 merge to main
 
 - Owner request: merge all work through the Phase 3 deployment into remote main.
