@@ -2,6 +2,13 @@
 
 ## Phase 4 briefs
 
+### P4-2 review
+
+- Status: done locally. Shared views provide Los Angeles day boundaries, snapshot conflicts, weekday gaps, the largest free block and a usable preparation window before the nearest target. Job tools and later recaps share one statistics implementation.
+- Acceptance: node tests/check.ts gaps -> PASS; evidence/checks/gaps.txt. Phase 3 tools-jobs regression also passes.
+- Assumptions: if the largest gap follows the nearest interview, show that gap separately and select a shorter valid prep block before the interview. With no qualifying block, do not suggest a past or overlapping prep window.
+- Checks: 23/25-hour local days, weekday clipping, overlap merging, all-day blocking and transparent events. No network or external effects.
+
 ### P4-1 review
 
 - Status: done locally. Real poll emits durable deadline/interview/important-mail/health alerts. Deadline versions and calendar IDs/times distinguish changed targets; only the tightest crossed threshold sends after downtime. Seeding records suppression; unsuccessful delivery leaves the key retryable.
