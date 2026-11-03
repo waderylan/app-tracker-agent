@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "status": "PASS",
+  "stop_requested_at": "2026-11-03T06:11:57.2470126Z",
+  "event": "shutdown_complete",
+  "boot_id": "5db06900-77db-4b6c-b4b1-64a95565d8b1",
+  "ts": "2026-11-03T06:12:12.007Z",
+  "snapshot_path": "snapshots/2026-11-03T06-12-10-629Z-5db06900-77db-4b6c-b4b1-64a95565d8b1-8c798d7c-0d4f-435b-acdf-6f7d3a870eca",
+  "logs_path": "logs/5db06900-77db-4b6c-b4b1-64a95565d8b1/2026-11-03T06-12-11-663Z-5228ffb3-1cb7-4224-a316-9265b2f6fc48",
+  "manifest_sha256": "4a904cd7a2d958da9bbff82869f845ab518cd86c1c68ff780dff76ffa5c2221b",
+  "snapshot_files": 2
+}

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "ts": "2026-11-03T06:37:41.481Z",
+  "status": "PASS",
+  "environment": "cloud-run-instance",
+  "nim_fixture_classifications": 5,
+  "private_noise_summary_local": true,
+  "private_noise_cloud_requests": 0,
+  "jev_primary": false,
+  "models": {
+    "nim": [
+      "nvidia/nemotron-3.5-lightning-30b-a3b"
+    ],
+    "gemma": [
+      "gemma4:e4b"
+    ]
+  }
+}

@@ -18,6 +18,14 @@
 - Test event deleted; six labeled messages retained under the owner's existing instruction. Original live failure remains historical. Current fixes also cover ambiguity/DST review notices, canceled reminders, unsupported offer facts and local subscription exclusion. Protected-file/main review and exact-value secret scan pass.
 - Deployment verification is recorded below after rollout; deployment has not yet been claimed by this local review.
 
+### Final deployment review
+
+- Deployed code cd2aff9; immutable linux/amd64 image us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:14b92b883eeba55f61b50414f49c9c59012dc2d9071c734ac46d68baa20bab43. Actual v2 container digest matches; generation 10, boot ef565805-ad85-472f-bdbb-19d2da43fd29, checked 2026-11-03T06:36:36.701Z. docs/DEPLOYMENT.md is the operating handoff.
+- Verified shutdown completion and snapshot checksum before rollout. New boot restored state; actual OpenAI OAuth, tailnet Gemma, non-root/capability isolation and all five command declarations pass. The platform initially retained the old imported image after replace/start; the documented explicit image update applied the intended digest.
+- Deployed live verification PASS: seven new labeled imports (six main fixtures and one allowlisted follow-up), exact labels and UTC fields, automatic calendar link, prep/search and Telegram interview reminder, pending follow-up, report delivery and repeat suppression. A real scheduler poll completed without duplicate alerts, prep or searches. Registered read tools, live weather, private-mail routing and wrong-channel refusal pass. Evidence: phase4-deployment.json and phase4-live-deployed.json under evidence/checks/.
+- Only the test-only calendar event was created/deleted, with no attendees or update sends. Seven cloud-test emails remain under the owner's retention instruction. No outbound email, application calendar creation, approved real-account write or second-account Telegram test was performed. No simulator credentials are deployed.
+- Fixes were committed before local acceptance, then deployed and verified. Verification/handoff changes are committed on phase/4. Main and origin/main remain unchanged; no Git push/merge. Proposed Backlog: batch source lookup in email_list to avoid rescanning Gmail for each result; the deployed full-inbox check passed but was slow.
+
 ## Phase 4 local live verification brief
 
 - Owner request: verify Phase 4 against live accounts locally. Branch remains phase/4; deployment and main are unchanged.
