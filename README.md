@@ -18,6 +18,8 @@ node pipeline/phase4.ts gate
 
 The runtime check uses local Docker and port 18912, scripted models and recording sinks. It executes the pinned OpenClaw command jobs, runs the built-image CLI without network access and checks startup, snapshot and restore. Phase 3 local gate evidence is also required by the Phase 4 gate; the inherited classifier failure remains documented separately.
 
+Local live-account verification results: [phase4-live.txt](evidence/checks/phase4-live.txt).
+
 ## Deploy
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the current instance, access, health and failure-log commands, restart procedure, and deployment workflow.

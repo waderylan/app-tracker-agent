@@ -1,12 +1,12 @@
 {
   "base": "806d3b4de6f78397746ff3979a135875e5c429bc",
   "branch": "phase/4",
-  "changed_files": 102,
+  "changed_files": 106,
   "allowed_paths": true,
   "credential_scan": {
     "patterns": 4,
     "suspicious_files": 0,
-    "scope": "changed files, including untracked additions; no credential files read"
+    "scope": "changed files only, including untracked additions; credential stores excluded from this scan"
   },
   "specs_corpus_failed_eval_and_process_log_unchanged": true,
   "classifier_instruction": "unchanged; inspected tasks.ts diff",

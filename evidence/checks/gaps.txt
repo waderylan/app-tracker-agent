@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: local calendar boundaries handle both DST transitions without assuming a 24-hour day
 ok 1 - local calendar boundaries handle both DST transitions without assuming a 24-hour day
   ---
-  duration_ms: 42.5741
+  duration_ms: 28.2999
   type: 'test'
   ...
 # Subtest: shared schedule clips work hours, merges conflicts, ignores transparent blocks and selects prep before its target
 ok 2 - shared schedule clips work hours, merges conflicts, ignores transparent blocks and selects prep before its target
   ---
-  duration_ms: 5.2084
+  duration_ms: 3.3057
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - shared schedule clips work hours, merges conflicts, ignores transparent b
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 299.9805
+# duration_ms 215.0051
 
 PASS

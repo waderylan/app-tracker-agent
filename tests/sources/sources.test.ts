@@ -43,6 +43,13 @@ test('the process executor rejects mutation commands before spawning gog',async(
  await assert.rejects(()=>run(['gmail','send']),(e:any)=>e.kind==='read_only');
  await assert.rejects(()=>run(['calendar','create']),(e:any)=>e.kind==='read_only');
 });
+
+test('a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound',async()=>{
+ const queries:string[]=[],source=createGogSources({calendarId:'fixture',run:async args=>{queries.push(args[3]);return {messages:args[3]==='in:inbox'?[{id:'existing-mail'}]:[]};}});
+ assert.deepEqual(await source.mail.list('1970-01-01T00:00:00Z'),['existing-mail']);
+ await source.mail.list('2026-11-01T00:00:00Z');
+ assert.deepEqual(queries,['in:inbox','in:inbox after:1793491199']);
+});
 test('read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures',async()=>{
  const calls:string[][]=[];
  let response:any={event:{id:'linked-event',summary:'Fable rescheduled',start:{dateTime:'2027-03-10T10:00:00-08:00'},end:{dateTime:'2027-03-10T11:00:00-08:00'}}};

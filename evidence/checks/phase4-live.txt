@@ -1,0 +1,33 @@
+Phase 4 local live verification — 2026-11-03T05:10:06.026Z
+
+RESULT: BLOCKED for full unattended end-to-end use. Local Phase 4 fixture gate remains separate.
+
+Live targets: existing Google test inbox/calendar, native laptop Gemma, NIM, Open-Meteo, Tavily, and the owner private Telegram chat.
+Owner authorized six labeled synthetic messages and one test interview event. Only those six message IDs were processed; other inbox messages were not fetched by the job.
+
+PASS:
+- Actual Google message reads and poll: six processed, zero pending; all six triage/label expectations correct; three company/role extractions correct.
+- Offer deadline extracted exactly; offer/deadline/information notices and one pending follow-up draft delivered.
+- Actual morning briefing and evening recap delivered to Telegram; repeat calls did not resend them.
+- Live Tavily generated two bounded prep searches, NIM wrote notes, and repeated polls reused the cache with no new prep calls.
+- Actual Gemma fallback and actual NIM provisional recheck passed with a simulated provider-outage flag. This does not claim an actual provider outage.
+- Controlled interview reminder reached Telegram with an explicit known link supplied in memory. Cached live prep notes render correctly. This does not count as a pass for automatic calendar linking.
+- Telegram acknowledgements: 9; repeat-poll duplicates: 0; real outbound emails: 0; unattended application calendar creates: 0.
+- Main cloud payload canary hits: 0; negative control was blocked before any provider request. One noise example does not qualify general routing privacy.
+
+LIVE FAILURES AND FIXES:
+- Fixed full-inbox query: Gmail in:inbox returned eleven messages; in:inbox after:0 returned zero. An epoch-zero scan now omits after:0. Initial preflight empty-inbox reporting was incorrect.
+- Fixed writer instruction: NIM returned the schema definition rather than data. Actual property names and validation feedback now distinguish the data instance; schemas and retry bounds remain strict.
+- Fixed prep query instruction: generated job-title words were rejected. Technology/interview-only examples now pass the unchanged search guard.
+- UNRESOLVED: expected interview 2026-11-03T05:10:00.000Z; model returned 2026-11-03T12:10:00.000Z, a 7-hour shift. Automatic matching and its reminder failed. Earlier chat estimated eight hours; this run measured seven. The owner-deferred classifier/time prompts and original failed evaluation are unchanged.
+
+CLEANUP:
+- Calendar event deleted and absence verified: true.
+- Owner approved retaining all six labeled test messages as-is. No mail cleanup remains pending. Existing Google grant refused trash; OAuth scopes were not broadened.
+
+No deployment, push, merge, real email send, Google attendee invitation or credential payload in evidence. Detailed local diagnostics and fixture receipts remain in ignored scratch/phase4-live/.
+No full benchmark, Jev qualification, live Telegram approval/write test or resolution of the earlier injection failure is claimed.
+
+LIVE_END_TO_END=FAIL
+LOCAL_FEATURE_CHECKS=PASS
+DEPLOYMENT_READINESS=BLOCKED

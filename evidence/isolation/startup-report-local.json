@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "ts": "2026-11-03T04:23:14.782Z",
+  "ts": "2026-11-03T05:04:51.861Z",
   "boot_id": "first",
   "runtime": {
     "uid": 1000,
@@ -42,6 +42,6 @@
   "passed": true,
   "environment": "local-docker",
   "production_image": "a3-phase1:local",
-  "image_id": "sha256:f9f70c8f4da4d2aa92c6d9426ab70a827eac86d069b1ac276b916365046bc3dc",
+  "image_id": "sha256:7af9dbf0636e2f12e0024038b22c8d5921e342098bd7375169ef62714d0b6bb3",
   "real_model_probe": false
 }

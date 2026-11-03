@@ -1,0 +1,193 @@
+{
+  "checked_at": "2026-11-03T05:10:06.026Z",
+  "branch": "phase/4",
+  "base": "dad5a00",
+  "execution": "local; production job-option factory and actual job functions; no cloud deployment changes",
+  "fixtures": {
+    "authorized": true,
+    "emails": 6,
+    "job_emails": 5,
+    "non_job_emails": 1,
+    "calendar_events_created": 1,
+    "unrelated_messages_processed": 0
+  },
+  "providers": {
+    "gemma": "native local gemma4:e4b",
+    "nim": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "weather": "live Open-Meteo",
+    "search": "live Tavily",
+    "google": "live existing William test account/calendar; exact fixture IDs only",
+    "telegram": "live owner private chat; development bot"
+  },
+  "checks": {
+    "source_visibility": {
+      "ok": true,
+      "count": 6
+    },
+    "poll": {
+      "ok": true,
+      "processed": 6,
+      "pending": 0,
+      "flags": [
+        "prep_search_unavailable"
+      ]
+    },
+    "labels": {
+      "correct": 6,
+      "total": 6
+    },
+    "company_role_extraction": {
+      "correct": 3,
+      "total": 3
+    },
+    "offer_deadline_exact": true,
+    "automatic_interview_time": {
+      "ok": false,
+      "expected": "2026-11-03T05:10:00.000Z",
+      "observed": "2026-11-03T12:10:00.000Z",
+      "shift_hours": 7
+    },
+    "automatic_calendar_link_and_interview_reminder": {
+      "ok": false,
+      "reason": "wrong extracted UTC time; existing invitation does not match; pending proposal left unapproved"
+    },
+    "followup_draft": {
+      "ok": true,
+      "pending_drafts": 1,
+      "send_results": 0
+    },
+    "briefing": {
+      "ok": true,
+      "chunks": 1,
+      "repeat_reason": "already_sent"
+    },
+    "recap": {
+      "ok": true,
+      "chunks": 1,
+      "repeat_reason": "already_sent"
+    },
+    "repeat_poll": {
+      "ok": true,
+      "duplicate_notifications": 0,
+      "pending": 0
+    },
+    "live_prep": {
+      "ok": true,
+      "notes_characters": 1233,
+      "successful_searches": 2,
+      "additional_prep_model_calls": 0
+    },
+    "cached_notes_rendering": {
+      "ok": true,
+      "mode": "explicit known link in memory; no additional Telegram send; automatic source-time extraction remains failed"
+    },
+    "controlled_interview_delivery": {
+      "ok": true,
+      "mode": "explicit known link supplied in memory; live Calendar time and owner Telegram; automatic extraction/linking remains FAIL",
+      "notifications": 1,
+      "cached_notes": false
+    },
+    "real_model_recovery": {
+      "ok": true,
+      "mode": "simulated NIM outage flag; actual native Gemma and actual NIM recovery",
+      "provisional_records": 1,
+      "rechecks": 1,
+      "disagreements": 0,
+      "notifications": 0
+    },
+    "report_writer_after_fix": {
+      "ok": true,
+      "characters": 97
+    },
+    "followup_writer_after_fix": {
+      "ok": true,
+      "body_characters": 189,
+      "mode": "shape check only; no new action, send or owner notice"
+    },
+    "weather": {
+      "ok": true,
+      "source": "Open-Meteo",
+      "date": "2026-11-02",
+      "temperature_unit": "C"
+    },
+    "tavily": {
+      "ok": true,
+      "queries": 1,
+      "results": 5,
+      "untrusted": true
+    },
+    "canary_negative_control": {
+      "ok": true,
+      "outbound_requests": 0
+    }
+  },
+  "notifications": {
+    "acknowledged": 9,
+    "distinct_acknowledgements": 9,
+    "main_run": 8,
+    "controlled_interview_smoke_test": 1,
+    "duplicates_in_repeat_poll": 0,
+    "report_repeat_sends": 0
+  },
+  "privacy": {
+    "main_cloud_payloads_checked": 11,
+    "main_cloud_canary_hits": 0,
+    "non_job_classified_locally": true,
+    "scope": "one planted private-noise email; this is not benchmark qualification",
+    "exact_value_scan": {
+      "changed_files": 106,
+      "secret_values_checked": 3,
+      "private_identities_checked": 3,
+      "hits": 0,
+      "status": "PASS"
+    }
+  },
+  "fixes": [
+    {
+      "path": "pipeline/src/adapters/sources.ts",
+      "problem": "Gmail after:0 returned zero despite eleven inbox messages",
+      "change": "omit epoch-zero after constraint; preserve incremental bounds",
+      "verified": "source regression and actual six-fixture Google scan"
+    },
+    {
+      "path": "pipeline/src/prep.ts",
+      "problem": "NIM included a job title in a technology query; shared search refused it",
+      "change": "explicitly exclude job-title words; keep shared filter and budget unchanged",
+      "verified": "two real searches and cached prep notes"
+    },
+    {
+      "path": "pipeline/src/writing.ts",
+      "problem": "NIM returned JSON Schema instead of query/report data",
+      "change": "require actual data keys and clarify validation retry; keep strict schemas and retry bound",
+      "verified": "real query, notes, report and follow-up writer responses pass"
+    }
+  ],
+  "effects": {
+    "outbound_emails": 0,
+    "application_calendar_creates": 0,
+    "seed_calendar_creates": 1,
+    "seed_calendar_deletes": 1,
+    "invitation_sends": 0,
+    "deployment_changes": 0,
+    "oauth_scope_changes": 0
+  },
+  "cleanup": {
+    "checked_at": "2026-11-03T05:04:10.679Z",
+    "messages_total": 6,
+    "messages_in_trash": 0,
+    "messages_remaining": 6,
+    "calendar_fixture_absent": true,
+    "mail_cleanup_requires_owner": false,
+    "owner_choice": "keep",
+    "messages_retained_by_owner": 6
+  },
+  "qualification": {
+    "local_phase4_gate": "PASS; separate artifact",
+    "live_end_to_end": "FAIL: inherited interview-time extraction",
+    "live_phase4_features": "PASS after integration fixes, with explicit known-link smoke test separated",
+    "benchmark": false,
+    "jev_primary": "closed",
+    "inherited_classifier_security_failures": "unchanged; not retested or fixed here"
+  },
+  "status": "BLOCKED"
+}

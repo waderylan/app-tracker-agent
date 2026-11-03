@@ -3,37 +3,37 @@ TAP version 13
 # Subtest: only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
 ok 1 - only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
   ---
-  duration_ms: 196.2539
+  duration_ms: 185.1461
   type: 'test'
   ...
 # Subtest: reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
 ok 2 - reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
   ---
-  duration_ms: 221.6018
+  duration_ms: 215.7077
   type: 'test'
   ...
 # Subtest: failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
 ok 3 - failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
   ---
-  duration_ms: 155.0598
+  duration_ms: 150.9914
   type: 'test'
   ...
 # Subtest: production writer uses constrained argv and stdin, no shell or extra recipients
 ok 4 - production writer uses constrained argv and stdin, no shell or extra recipients
   ---
-  duration_ms: 1.6897
+  duration_ms: 1.6324
   type: 'test'
   ...
 # Subtest: changing stored draft text without its source-bound hash blocks a real approval attempt
 ok 5 - changing stored draft text without its source-bound hash blocks a real approval attempt
   ---
-  duration_ms: 78.1674
+  duration_ms: 73.3089
   type: 'test'
   ...
 # Subtest: an action expiring while its source is fetched cannot reach the writer
 ok 6 - an action expiring while its source is fetched cannot reach the writer
   ---
-  duration_ms: 71.2365
+  duration_ms: 72.4096
   type: 'test'
   ...
 1..6
@@ -44,6 +44,6 @@ ok 6 - an action expiring while its source is fetched cannot reach the writer
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1967.0906
+# duration_ms 1721.8879
 
 PASS
