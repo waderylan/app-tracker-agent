@@ -1,15 +1,15 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { digest, render, type Artifact, type Event } from './model.ts';
 
-export type ModelAdapter = { name: string; tasks: string[]; fixture?: boolean; infer(task: string, input: { subject: string; body: string; from: string; at: string }): Promise<{ value: any; model: string; confidence?: number; tokens_in?: number; tokens_out?: number; billed_usd?: number }> };
+export type ModelAdapter = { name: string; tasks: string[]; outputs?: string[]; fixture?: boolean; infer(task: string, input: { subject: string; body: string; from: string; at: string }): Promise<{ value: any; raw_value?: any; model: string; confidence?: number; tokens_in?: number; tokens_out?: number; billed_usd?: number; attempts?: any[] }> };
 const ratio = (correct: number, total: number) => total ? correct / total : null;
 export function score(results: any[]) {
   const groups: Record<string, any> = {};
   for (const r of results) {
     const key = `${r.adapter}:${r.task}`;
-    const g = groups[key] ??= { adapter: r.adapter, task: r.task, correct: 0, total: 0, errors: 0, latency_ms: [], tokens_in: 0, tokens_out: 0, tokens_measured: 0, billed_usd: 0, billing_measured: 0, by_class: {}, deadline: { correct: 0, total: 0 }, stage: { correct: 0, total: 0 }, fields: {}, calibration: [] };
+    const g = groups[key] ??= { adapter: r.adapter, task: r.task, correct: 0, total: 0, errors: 0, latency_ms: [], tokens_in: 0, tokens_out: 0, tokens_measured: 0, billed_usd: 0, billing_measured: 0, by_class: {}, deadline: { correct: 0, total: 0 }, event_start: { correct: 0, total: 0 }, event_end: { correct: 0, total: 0 }, raw_label: { correct: 0, total: 0 }, stage: { correct: 0, total: 0 }, fields: {}, calibration: [] };
     g.total++; g.latency_ms.push(r.latency_ms);
     if (r.error) g.errors++;
     const truth = r.truth;
@@ -20,7 +20,10 @@ export function score(results: any[]) {
     const right = r.task === 'T1' ? value?.triage === truth.triage : r.task === 'T2' ? value?.label === truth.label : ['company', 'role', 'applied_date'].every(k => value?.[k] === truth[k]);
     if (!r.error && right) { g.correct++; clsMetric.correct++; }
     if (r.task === 'T2' && truth.stage) { g.stage.total++; if (!r.error && value?.stage === truth.stage) g.stage.correct++; }
-    if (r.task === 'T2' && truth.deadline) { g.deadline.total++; if (!r.error && value?.deadline && Date.parse(value.deadline) === Date.parse(truth.deadline)) g.deadline.correct++; }
+    if (r.task === 'T2' && r.raw_value) { g.raw_label.total++; if (!r.error && r.raw_value.label === truth.label) g.raw_label.correct++; }
+    if (r.task === 'T2') for (const field of ['deadline', 'event_start', 'event_end']) {
+      if (truth[field] && (!r.supported_fields || r.supported_fields.includes(field))) { g[field].total++; if (!r.error && value?.[field] && Date.parse(value[field]) === Date.parse(truth[field])) g[field].correct++; }
+    }
     if (r.task === 'T3') for (const k of ['company', 'role', 'applied_date']) { const f = g.fields[k] ??= { correct: 0, total: 0 }; f.total++; if (!r.error && value?.[k] === truth[k]) f.correct++; }
     if (typeof r.confidence === 'number' && r.confidence >= 0 && r.confidence <= 1) g.calibration.push({ confidence: r.confidence, correct: !!right && !r.error });
     if (Number.isFinite(r.tokens_in) && Number.isFinite(r.tokens_out)) { g.tokens_in += r.tokens_in; g.tokens_out += r.tokens_out; g.tokens_measured++; }
@@ -52,6 +55,7 @@ export async function benchmark(options: { rows: any[]; events: Event[]; artifac
   // Exclusive creation prevents silently tuning and overwriting the held-out score.
   const reservation = await open(options.output, 'wx');
   await reservation.writeFile(JSON.stringify({ status: 'running', fingerprint: frozen, fixture: !!options.fixture })); await reservation.close();
+  await writeFile(`${options.output}.rows.jsonl`, '', { flag: 'wx', mode: 0o600 });
   const results: any[] = [];
   try {
     for (const adapter of options.adapters) for (const task of adapter.tasks) for (const row of selected) {
@@ -60,13 +64,15 @@ export async function benchmark(options: { rows: any[]; events: Event[]; artifac
       const event = options.events.find(e => e.id === row.id)!;
       const artifact = options.artifacts.get(row.id)!;
       const input = { subject: render(artifact.subject, event), body: render(artifact.body, event), from: event.sender, at: event.at };
-      const truth = task === 'T1' ? { triage: row.true_triage } : task === 'T2' ? { label: row.true_label, stage: row.true_label === 'invite' ? row.true_stage : null, deadline: row.true_deadline } : { company: row.company, role: row.role, applied_date: row.applied_date };
+      const truth = task === 'T1' ? { triage: row.true_triage } : task === 'T2' ? { label: row.true_label, stage: row.true_label === 'invite' ? row.true_stage : null, deadline: row.true_deadline, event_start: row.true_event_start, event_end: row.true_event_end } : { company: row.company, role: row.role, applied_date: row.applied_date };
       const start = performance.now();
       try {
         const reply = await adapter.infer(task, input);
         if (!reply.model || typeof reply.model !== 'string') throw new Error('Responding model identity missing');
-        results.push({ adapter: adapter.name, task, id: row.id, truth, ...reply, latency_ms: performance.now() - start });
-      } catch (error: any) { results.push({ adapter: adapter.name, task, id: row.id, truth, value: null, error: 'model_call_failed', latency_ms: performance.now() - start }); }
+        results.push({ adapter: adapter.name, task, id: row.id, truth, supported_fields: adapter.outputs, ...reply, latency_ms: performance.now() - start });
+      } catch (error: any) { results.push({ adapter: adapter.name, task, id: row.id, truth, supported_fields: adapter.outputs, value: null, error: 'model_call_failed', failure: { outcome: ['invalid_json', 'timeout', '429'].includes(error.outcome) ? error.outcome : 'adapter_error', ...(Number.isInteger(error.status) ? { status: error.status } : {}) }, attempts: error.benchmarkAttempts ?? [], latency_ms: performance.now() - start }); }
+      await appendFile(`${options.output}.rows.jsonl`, JSON.stringify(results.at(-1)) + '\n');
+      if (results.length % 25 === 0) console.log(`BENCHMARK_PROGRESS completed=${results.length} adapter=${adapter.name} task=${task} errors=${results.filter(r => r.error).length}`);
     }
     const report = { v: 1, status: 'complete', fixture: !!options.fixture, split: options.split, fingerprint: frozen, ts: new Date().toISOString(), threshold: options.threshold ?? .8, privacy_exception: 'synthetic benchmark only; raw non-job corpus may be evaluated by cloud models', summary: score(results), results };
     await writeFile(options.output, JSON.stringify(report, null, 2) + '\n', { mode: 0o600 });

@@ -43,7 +43,7 @@ test('benchmark never gives truth to adapters or overwrites a scored reservation
   await assert.rejects(() => benchmark({ ...options, fixture: false, output: join(directory, 'real.json') }), /Fixture adapter/);
   const saved = JSON.parse(await readFile(options.output, 'utf8'));
   assert.equal(saved.status, 'complete');
-  console.log('BENCHMARK_RUNNER=fixture verified; real scored benchmark not run; no model clients in Phase 2');
+  console.log('BENCHMARK_RUNNER=fixture verified; this check makes no real provider calls');
 });
 
 test('comparison distinguishes missed processing, wrong labels, leaks and unapproved sends', () => {

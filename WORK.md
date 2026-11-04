@@ -1,5 +1,13 @@
 # WORK
 
+## P5-7 development evaluation — 2026-11-03
+
+- Owner request: run the development evaluation and write results clearly enough for future agents to reproduce and diagnose. This authorizes actual laptop Ollama, NVIDIA NIM and Vercel AI Gateway calls; the held-out test split, production deployment and account writes are out of scope.
+- Branch: phase/5, advanced from its historical simulator base to main a5b405c before changes. Baseline production task/router code stays unchanged during evaluation; no tuning until results are recorded.
+- Allowed paths: simulator/ (benchmark harness and adapter integration only), tests/sim-benchmark/, reports/ (development report and performance-report pointer), evidence/checks/ (evaluation integrity and runner checks), evidence/routing/ (development results, per-call metadata and provenance), WORK.md; ignored scratch/phase5-development/ for execution helpers and private diagnostics. Preserve corpus, production pipeline/router/plugin/deploy code, original smoke-check reports, PROCESS_LOG.md and test-split outputs.
+- Method: validate runner behavior, preserve raw predictions, apply existing source-supported classification/time helpers before application-output scoring, record attempts/errors and usage coverage, pace provider calls, then score only dev rows. Report model-task results separately from deployed/end-to-end behavior. Synthetic benchmark cloud privacy exception follows PRODUCT_SPEC 7.3/11.1; do not claim production privacy from it.
+- Acceptance: complete real dev results for installed Gemma e4b, NIM and Jev supported tasks; exact eligible denominators and model identities; recomputed metrics, linked failure inventory, provenance/source hashes, explicit dataset/scorer limitations and next-agent instructions. Missing provider access yields partial evidence with no invented scores. No held-out qualification, Jev enablement, merge, push or deployment.
+
 ## Phase 4 final fixes and deployment brief
 
 - Owner request: fix the agreed timestamp path and remaining routing/injection failures; commit completed fixes, test locally, deploy, then test the deployed version. This supersedes earlier deferral of those fixes. Branch remains phase/4; no Git merge/push is requested.
