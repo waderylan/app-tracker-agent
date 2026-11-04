@@ -1,5 +1,20 @@
 # WORK
 
+## P5-7 answer-key and instruction audit review — 2026-11-03
+
+- Status: requested review complete; fixes remain for a later owner-requested pass. [reports/answer-key-instruction-audit.md](reports/answer-key-instruction-audit.md) owns the verdict and recommendations. Review recommends keeping the shared-ten other_job labels; it distinguishes missing definitions from actual model mistakes, and code/scoring failures from both.
+- Coverage: every stored mismatch reviewed against source/contract and reconstructed model input; actual client payload reconstruction proves Jev does not receive the long task instruction, key acknowledgement/absence sentences survive preprocessing, and the Gemma/NIM stage text conflicts with its allowed values. No real providers or credentials were used. The report also distinguishes correct UTC values from obedience to the source-copy instruction.
+- Evidence: evidence/routing/answer-audit.json, answer-audit-payloads.json and evidence/checks/answer-audit.txt. The executable check printed PASS for coverage, input preservation, reproduced guard/parser failures, answer/source checks and unchanged frozen source/original evaluation artifacts. Semantic verdicts are review judgments, not a new approved specification.
+- Boundaries: no code/prompt/label/split fixes, model reruns, held-out inference, account writes, deployment, merge or push. The separately requested b4b9831 runtime/documentation import follows this frozen review; simulator/pipeline/router/dependency/corpus implementation remains unchanged. Proposed Backlog items: none.
+
+## P5-7 answer-key and instruction audit brief — 2026-11-03
+
+- Owner request: check the evaluation's expected answers and actual instructions, report whether mismatches come from models or our setup, and leave fixes for a later pass.
+- Revision: phase/5 at fd39045. Use the frozen 5905789 benchmark/runtime source and saved development predictions. Do not import concurrent main changes.
+- Allowed paths: reports/answer-key-instruction-audit.md, a pointer/update in reports/development-evaluation.md, WORK.md, evidence/routing/answer-audit*.json, evidence/checks/answer-audit*.txt; ignored scratch/phase5-answer-audit/ for one-off reconstruction and verification. Preserve production/evaluator code, prompts, corpus, splits, baseline predictions/metrics, original reports and PROCESS_LOG.md.
+- Method: inspect every mismatching development case; reconstruct exact model payloads from the frozen clients with local fake transports and placeholder credentials; compare stored truth, source text, preprocessing, schema, model instructions and returned values. Reproduce existing application/scoring behavior using saved predictions only. Distinguish clear mistakes, missing definitions, scoring-contract conflicts and uncertainty. Recommendations are review findings, not approved specification changes.
+- Acceptance: executable coverage/provenance/instruction-reconstruction checks saved as evidence; case-level verdicts covering all 57 mismatch rows and plain-language report with exact counts, examples and next-pass targets. No network calls, real credentials, model reruns, fixes, relabeling, deployment, merge or push.
+
 ## P5-7 development evaluation review — 2026-11-03
 
 - Status: requested development evaluation complete; full P5-7/Phase 5 qualification remains open. Read [reports/development-evaluation.md](reports/development-evaluation.md) first. It owns the measured results, diagnoses, Jev assessment and next-agent instructions. This was a component/model-task comparison, not an executed full hybrid pipeline or deployed test.

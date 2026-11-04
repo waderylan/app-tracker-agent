@@ -1,0 +1,14 @@
+ANSWER_KEY_AND_INSTRUCTION_REVIEW
+mismatch_coverage=57/57
+unique_development_emails=28
+critical_sentences_preserved=PASS
+jev_instruction_delivery_reconstructed=PASS
+guard_and_parser_failure_reproduced=PASS
+schema_and_development_truth_shape=PASS
+receipt_answer_source_support=21/21
+frozen_source_hashes=PASS
+original_evaluation_artifacts_unchanged=PASS
+real_network_calls=0
+production_fixes=0
+label_or_split_changes=0
+PASS

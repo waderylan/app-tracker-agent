@@ -2,6 +2,7 @@
 
 ## Read this first
 
+- Follow-up: [answer key and instruction review](answer-key-instruction-audit.md) recommends keeping the shared-ten labels, identifies differences in the actual model instructions, and separates model mistakes from code/scoring faults. The measured results below are unchanged.
 - This is the first full **development-split model-task benchmark**, requested by Rylan Wade. It is not the earlier 50-email smoke check, held-out qualification, a deployed-instance test, or evidence of end-to-end privacy/routing correctness.
 - Evaluated commit: `59057895001aea6f93aefdd5a324e612dba8754a`; production baseline: `a5b405c`. Production pipeline/router/plugin/deploy code and prompts were unchanged. Only the benchmark harness was aligned with existing application time/source validation before freezing the run.
 - Scope of revision: concurrent uncommitted changes in the main worktree were observed during final review and were not imported. These results apply to the frozen revision and source hashes above, not those later edits.
