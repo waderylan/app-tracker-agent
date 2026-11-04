@@ -4,13 +4,13 @@ TAP version 13
 # Subtest: every label/stage/status pair obeys the locked transition table
 ok 1 - every label/stage/status pair obeys the locked transition table
   ---
-  duration_ms: 4.7489
+  duration_ms: 3.7795
   type: 'test'
   ...
 # Subtest: Ghosted resumes the status before the timer, including repeated cycles
 ok 2 - Ghosted resumes the status before the timer, including repeated cycles
   ---
-  duration_ms: 0.2715
+  duration_ms: 0.2358
   type: 'test'
   ...
 1..2
@@ -21,6 +21,6 @@ ok 2 - Ghosted resumes the status before the timer, including repeated cycles
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 211.4278
+# duration_ms 161.5816
 
 PASS

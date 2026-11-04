@@ -4,37 +4,37 @@ TAP version 13
 # Subtest: typed evaluate API parses complete probabilities, exact response model and usage
 ok 1 - typed evaluate API parses complete probabilities, exact response model and usage
   ---
-  duration_ms: 66.8787
+  duration_ms: 58.132
   type: 'test'
   ...
 # Subtest: malformed probability distributions fail closed and credit/rate/server failures retain status
 ok 2 - malformed probability distributions fail closed and credit/rate/server failures retain status
   ---
-  duration_ms: 34.8761
+  duration_ms: 34.0019
   type: 'test'
   ...
 # Subtest: qualification needs held-out class minimums, classification bars, frozen threshold and dev calibration
 ok 3 - qualification needs held-out class minimums, classification bars, frozen threshold and dev calibration
   ---
-  duration_ms: 5.2772
+  duration_ms: 8.8066
   type: 'test'
   ...
 # Subtest: high confidence avoids redundant NIM classification; temporal fields still use NIM
 ok 4 - high confidence avoids redundant NIM classification; temporal fields still use NIM
   ---
-  duration_ms: 297.0759
+  duration_ms: 259.2273
   type: 'test'
   ...
 # Subtest: low confidence uses NIM answer and miscalibrated confidence uses structural signals
 ok 5 - low confidence uses NIM answer and miscalibrated confidence uses structural signals
   ---
-  duration_ms: 9.2599
+  duration_ms: 7.7251
   type: 'test'
   ...
 # Subtest: Jev failure falls to NIM, then provisional Gemma, then a logged queue
 ok 6 - Jev failure falls to NIM, then provisional Gemma, then a logged queue
   ---
-  duration_ms: 8.8528
+  duration_ms: 7.2413
   type: 'test'
   ...
 1..6
@@ -45,6 +45,6 @@ ok 6 - Jev failure falls to NIM, then provisional Gemma, then a logged queue
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2334.9254
+# duration_ms 1824.5625
 
 PASS

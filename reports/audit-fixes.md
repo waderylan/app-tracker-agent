@@ -1,8 +1,8 @@
 # Audit fix implementation
 
-- Owner request: implement the reviewed fixes in one commit, commit, then stop. **Tests, evaluators, provider calls, deployment checks and phase gates were not run for this change.** Existing PASS artifacts describe earlier revisions.
+- Fixes were committed as 31f8f5e before testing, as the owner requested. The owner subsequently authorized local regression testing; its results are recorded below. No real-model evaluation or deployment was performed.
 - Baseline: `ed215f8` on `phase/5`, including the preserved instructor PDF and imported runtime safeguards. [The answer-key audit](answer-key-instruction-audit.md) owns the original findings; original corpus, labels, split files and evaluation/audit records remain unchanged.
-- Status: implementation and regression definitions prepared; behavior and model-quality improvements are unverified until the owner requests testing.
+- Status: controlled code/regression checks pass. No implementation changes were needed during validation. Real-model accuracy/instruction-adherence improvements and hosted behavior remain unmeasured for this revision.
 
 | Finding | Implementation |
 | --- | --- |
@@ -26,12 +26,25 @@
 - Family detection is a conservative automated body/sentence check, not proof of absence of every semantic similarity.
 - Archived version-1 results retain their original method and numbers. New version-2 results are not interchangeable with those application/calibration definitions; compare raw outcomes and explain the changed method.
 
-## Checks prepared for the later run
+## Regression coverage
 
 - Typed Jev payload preservation and shared criteria; qualification rejection for missing/overlapping/mismatched family proof and obsolete calibration targets.
 - Legitimate offer wording versus denied/injected offers; start/finish endpoints versus alternative slots.
 - Historical-event scoring versus active invites/cancellations; raw source phrases versus computed UTC; raw joint-decision calibration versus application guards.
 - Shared wording surviving different greetings/footers/extra paragraphs; contaminated real test calls refused before adapter inference.
-- Existing behavioral suites remain necessary. No executable check, including these new regression definitions, was run for this commit.
+- These checks and the related integration suites have now run successfully. Their saved outputs prove controlled code behavior, not new real-model accuracy.
 
-Suggested later suites: `temporal`, `jev`, `model-tasks`, `sim-benchmark`, `sim-corpus`, then the relevant pipeline/integration checks. A new development-model result and source-matched smoke regression are still needed before quality or deployment claims.
+## Completed local verification
+
+| Command/check | Result and what it establishes |
+| --- | --- |
+| `node tests/check.ts temporal`, `jev`, `model-tasks`, `sim-benchmark`, `sim-corpus` | PASS: audited offer/time cases, transmitted Jev criteria, qualification refusal, output scoring, confidence target, source-copy diagnostics and saved corpus structure. |
+| `node simulator/integration.ts verify` | PASS: pipeline and foundation regressions, simulator playback/seeding/comparison, and local pipeline integration with controlled responses. |
+| `node pipeline/phase4.ts verify` | PASS: alerts, reports, scheduling, prep, follow-ups, provisional recheck and a complete simulated day through actual jobs using local sinks and scripted HTTP models. |
+| `node tests/check.ts phase3` | PASS: registered tools, source-bound reads/drafts, approval/retry isolation, calendar proposals, bounded memory and search/weather controls using recording/fake services. |
+| Replay of original failed source messages and saved raw answers | PASS: all 16 offer/time/scoring predictions from the earlier failed cases now agree with the documented application output contract. This is recorded-answer replay, not fresh inference. |
+| Actual current-corpus guard check | PASS: detected reused wording and refused a real-test-mode benchmark before its inference callback could execute. No final-test model calls occurred. |
+
+- [Validation receipt](../evidence/checks/audit-fixes-validation.json) records the tested revision, exact commands and individual saved suite outputs. [Recorded-case replay](../evidence/checks/audit-fixes-replay.json) contains the expected/actual outputs and holdout refusal result.
+- The implementation, corpus, original predictions/audit records, dependencies and imported runtime/PDF work were unchanged during these checks. Only current local-check evidence and handoff documentation were updated.
+- A real development-model rerun is still needed to see whether the clarified prompts improve acknowledgement/out-of-office classification and date-copy adherence. A new source-matched smoke regression is still needed for the corresponding model-quality gates. No Docker image rebuild, live tool turn, hosted deployment, attended account-write test or independent held-out qualification is claimed here.
