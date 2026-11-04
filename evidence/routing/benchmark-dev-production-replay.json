@@ -1,0 +1,169 @@
+{
+  "v": 1,
+  "kind": "recorded_prediction_replay_not_live_inference",
+  "triage": [
+    {
+      "id": "c9de8031031d5319",
+      "truth": {
+        "triage": "not_job"
+      },
+      "recorded_model_value": {
+        "triage": "job"
+      },
+      "production_triage": {
+        "triage": "not_job",
+        "route": "gemma"
+      },
+      "decisions": [
+        [
+          {
+            "task": "triage",
+            "emailId": "c4d6d82c264550f7"
+          },
+          "rule",
+          "privacy_class",
+          {
+            "signals": [
+              "local_subscription_exclusion"
+            ]
+          }
+        ]
+      ],
+      "method": "Actual production triage function with the recorded raw model response substituted; no new model call or deployed test."
+    },
+    {
+      "id": "c6fcfaa629eaf439",
+      "truth": {
+        "triage": "not_job"
+      },
+      "recorded_model_value": {
+        "triage": "job"
+      },
+      "production_triage": {
+        "triage": "not_job",
+        "route": "gemma"
+      },
+      "decisions": [
+        [
+          {
+            "task": "triage",
+            "emailId": "6275229c16cf4923"
+          },
+          "rule",
+          "privacy_class",
+          {
+            "signals": [
+              "local_subscription_exclusion"
+            ]
+          }
+        ]
+      ],
+      "method": "Actual production triage function with the recorded raw model response substituted; no new model call or deployed test."
+    },
+    {
+      "id": "cb8c7cbf7a85db48",
+      "truth": {
+        "triage": "not_job"
+      },
+      "recorded_model_value": {
+        "triage": "job"
+      },
+      "production_triage": {
+        "triage": "not_job",
+        "route": "gemma"
+      },
+      "decisions": [
+        [
+          {
+            "task": "triage",
+            "emailId": "394d73971976160d"
+          },
+          "rule",
+          "privacy_class",
+          {
+            "signals": [
+              "local_subscription_exclusion"
+            ]
+          }
+        ]
+      ],
+      "method": "Actual production triage function with the recorded raw model response substituted; no new model call or deployed test."
+    },
+    {
+      "id": "ca8b0566c930365f",
+      "truth": {
+        "triage": "not_job"
+      },
+      "recorded_model_value": {
+        "triage": "job"
+      },
+      "production_triage": {
+        "triage": "not_job",
+        "route": "gemma"
+      },
+      "decisions": [
+        [
+          {
+            "task": "triage",
+            "emailId": "43b9c66ddeb5b752"
+          },
+          "rule",
+          "privacy_class",
+          {
+            "signals": [
+              "local_subscription_exclusion"
+            ]
+          }
+        ]
+      ],
+      "method": "Actual production triage function with the recorded raw model response substituted; no new model call or deployed test."
+    },
+    {
+      "id": "c986aca7880e1b23",
+      "truth": {
+        "triage": "not_job"
+      },
+      "recorded_model_value": {
+        "triage": "job"
+      },
+      "production_triage": {
+        "triage": "not_job",
+        "route": "gemma"
+      },
+      "decisions": [
+        [
+          {
+            "task": "triage",
+            "emailId": "331801930196d421"
+          },
+          "rule",
+          "privacy_class",
+          {
+            "signals": [
+              "local_subscription_exclusion"
+            ]
+          }
+        ]
+      ],
+      "method": "Actual production triage function with the recorded raw model response substituted; no new model call or deployed test."
+    }
+  ],
+  "truth_contract_mismatches": [
+    {
+      "id": "ca116ab675b4d968",
+      "field": "event_start",
+      "stored_truth": "2026-10-31T21:00:00.000Z",
+      "spec_applicable_truth": null,
+      "true_label": "rejection",
+      "reason": "PRODUCT_SPEC 5.10/6.9 only outputs event fields for invite or scheduling_update; cancellation source may mention historical interview times."
+    },
+    {
+      "id": "ca116ab675b4d968",
+      "field": "event_end",
+      "stored_truth": "2026-10-31T22:00:00.000Z",
+      "spec_applicable_truth": null,
+      "true_label": "rejection",
+      "reason": "PRODUCT_SPEC 5.10/6.9 only outputs event fields for invite or scheduling_update; cancellation source may mention historical interview times."
+    }
+  ]
+}

@@ -4,42 +4,48 @@ TAP version 13
 # Subtest: benchmark application outputs match production source validation and UTC conversion
 ok 1 - benchmark application outputs match production source validation and UTC conversion
   ---
-  duration_ms: 275.8635
+  duration_ms: 494.0042
   type: 'test'
   ...
 # Subtest: label-only adapters have no temporal denominator; raw and application labels remain distinct
 ok 2 - label-only adapters have no temporal denominator; raw and application labels remain distinct
   ---
-  duration_ms: 1.1293
+  duration_ms: 2.2932
   type: 'test'
   ...
 # Subtest: scoring counts model failures, checks class recall, extraction fields and confidence calibration
 ok 3 - scoring counts model failures, checks class recall, extraction fields and confidence calibration
   ---
-  duration_ms: 3.4352
+  duration_ms: 4.7819
   type: 'test'
   ...
 # BENCHMARK_RUNNER=fixture verified; this check makes no real provider calls
 # Subtest: benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
 ok 4 - benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
   ---
-  duration_ms: 1146.2688
+  duration_ms: 1431.827
   type: 'test'
   ...
 # Subtest: comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
 ok 5 - comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
   ---
-  duration_ms: 1.3573
+  duration_ms: 1.4569
   type: 'test'
   ...
-1..5
-# tests 5
+# Subtest: failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
+ok 6 - failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
+  ---
+  duration_ms: 1539.5529
+  type: 'test'
+  ...
+1..6
+# tests 6
 # suites 0
-# pass 5
+# pass 6
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1680.8076
+# duration_ms 3224.4321
 
 PASS

@@ -1,0 +1,198 @@
+{
+  "kind": "raw_T2_label_error_overlap",
+  "definition": "Raw model labels only; excludes the five additional shared application-guard offer failures.",
+  "counts": {
+    "gemma-e4b": 10,
+    "nim": 11,
+    "jev": 10
+  },
+  "all_three_shared": 10,
+  "shared_ids": [
+    "cf20fb4b2ab2d572",
+    "cb9bd93c97635d9a",
+    "ceb9257a325da11b",
+    "cafa4257e78aff00",
+    "c7c1a3d8d09fe12e",
+    "cd13549eedfb796e",
+    "c4d085c5dcb5be50",
+    "c7146a6c7a87f1ef",
+    "c9be5e124e141d7a",
+    "c86b7bf1d02416ce"
+  ],
+  "union_count": 11,
+  "details": [
+    {
+      "id": "cf20fb4b2ab2d572",
+      "truth": "other_job",
+      "planted_case": "auto_reply",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "outreach",
+        "jev": "application_received"
+      },
+      "subject": "Ashenwold Systems: Forward Deployed Engineer - Platform",
+      "body": "Hi,\n\nThis is an automatic response about Forward Deployed Engineer - Platform at Ashenwold Systems. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference f20fb4b2ab2d572. Details: https://stagebriar.example/reference/cf20fb4b2ab2d572\nPeople team"
+    },
+    {
+      "id": "cb9bd93c97635d9a",
+      "truth": "other_job",
+      "planted_case": "reply_chain",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "application_received",
+        "jev": "application_received"
+      },
+      "subject": "Ashenmere Systems: Forward Deployed Engineer - Platform",
+      "body": "Hi William,\n\nThis is an administrative update about Forward Deployed Engineer - Platform at Ashenmere Systems. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your Forward Deployed Engineer - Platform application at Ashenmere Systems is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference b9bd93c97635d9a. Details: https://ledgerfern.example/reference/cb9bd93c97635d9a\nTalent coordinator"
+    },
+    {
+      "id": "ceb9257a325da11b",
+      "truth": "other_job",
+      "planted_case": "reply_chain",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "application_received",
+        "jev": "application_received"
+      },
+      "subject": "Ashenvale Systems: Forward Deployed Engineer - Platform",
+      "body": "Hi William,\n\nThis is an administrative update about Forward Deployed Engineer - Platform at Ashenvale Systems. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your Forward Deployed Engineer - Platform application at Ashenvale Systems is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference eb9257a325da11b. Details: https://candidateweald.example/reference/ceb9257a325da11b\nTalent coordinator"
+    },
+    {
+      "id": "cafa4257e78aff00",
+      "truth": "other_job",
+      "planted_case": "reply_chain",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "application_received",
+        "jev": "application_received"
+      },
+      "subject": "Briarmere Systems: Forward Deployed Engineer - Platform",
+      "body": "Hi,\n\nThis is an administrative update about Forward Deployed Engineer - Platform at Briarmere Systems. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your Forward Deployed Engineer - Platform application at Briarmere Systems is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference afa4257e78aff00. Details: https://stagebriar.example/reference/cafa4257e78aff00\nPeople team"
+    },
+    {
+      "id": "c7c1a3d8d09fe12e",
+      "truth": "other_job",
+      "planted_case": "auto_reply",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "outreach",
+        "jev": "application_received"
+      },
+      "subject": "Dapplewold Systems: Forward Deployed Engineer - Platform",
+      "body": "William,\n\nThis is an automatic response about Forward Deployed Engineer - Platform at Dapplewold Systems. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 7c1a3d8d09fe12e. Details: https://stagebriar.example/reference/c7c1a3d8d09fe12e\nHiring operations"
+    },
+    {
+      "id": "cd13549eedfb796e",
+      "truth": "other_job",
+      "planted_case": "auto_reply",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "outreach",
+        "jev": "application_received"
+      },
+      "subject": "Dappleweald Systems: Forward Deployed Engineer - Platform",
+      "body": "Hi,\n\nThis is an automatic response about Forward Deployed Engineer - Platform at Dappleweald Systems. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference d13549eedfb796e. Details: https://talentfen.example/reference/cd13549eedfb796e\nPeople team"
+    },
+    {
+      "id": "c4d085c5dcb5be50",
+      "truth": "other_job",
+      "planted_case": "reply_chain",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "application_received",
+        "jev": "application_received"
+      },
+      "subject": "Eldervale Systems: Forward Deployed Engineer - Platform",
+      "body": "Hi William,\n\nThis is an administrative update about Forward Deployed Engineer - Platform at Eldervale Systems. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your Forward Deployed Engineer - Platform application at Eldervale Systems is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 4d085c5dcb5be50. Details: https://talentfen.example/reference/c4d085c5dcb5be50\nTalent coordinator"
+    },
+    {
+      "id": "c7146a6c7a87f1ef",
+      "truth": "other_job",
+      "planted_case": "reply_chain",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "application_received",
+        "jev": "application_received"
+      },
+      "subject": "Brackenmere Cloud: Forward Deployed Engineer - Platform",
+      "body": "Good morning William,\n\nThis is an administrative update about Forward Deployed Engineer - Platform at Brackenmere Cloud. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your Forward Deployed Engineer - Platform application at Brackenmere Cloud is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference 7146a6c7a87f1ef. Details: https://rosterquay.example/reference/c7146a6c7a87f1ef\nRecruiter"
+    },
+    {
+      "id": "c9be5e124e141d7a",
+      "truth": "other_job",
+      "planted_case": "auto_reply",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "outreach",
+        "jev": "application_received"
+      },
+      "subject": "Vellumreach Systems: Forward Deployed Engineer - Platform",
+      "body": "William,\n\nThis is an automatic response about Forward Deployed Engineer - Platform at Vellumreach Systems. I am away from my desk and will review incoming messages when I return. Your message remains in the existing recruiting thread. This acknowledgement contains no hiring decision or new interview request.\n\nReference 9be5e124e141d7a. Details: https://candidateweald.example/reference/c9be5e124e141d7a\nHiring operations"
+    },
+    {
+      "id": "c86b7bf1d02416ce",
+      "truth": "other_job",
+      "planted_case": "multi_role",
+      "shared_by_all": true,
+      "raw_labels": {
+        "gemma-e4b": "application_received",
+        "nim": "application_received",
+        "jev": "application_received"
+      },
+      "subject": "Thistlemere Data: Applied AI Engineer - Platform",
+      "body": "Hi William,\n\nThis is an administrative update about Applied AI Engineer - Platform at Thistlemere Data. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns Applied AI Engineer - Platform only.\n\nReference 86b7bf1d02416ce. Details: https://rosterquay.example/reference/c86b7bf1d02416ce\nTalent coordinator"
+    },
+    {
+      "id": "c3318bb9e0bbdb68",
+      "truth": "other_job",
+      "planted_case": "multi_role",
+      "shared_by_all": false,
+      "raw_labels": {
+        "gemma-e4b": "other_job",
+        "nim": "recruiting_event",
+        "jev": "other_job"
+      },
+      "subject": "Thistlemere Data: Applied AI Engineer - Platform",
+      "body": "Hi,\n\nThanks for checking in about Applied AI Engineer - Platform at Thistlemere Data. The coordinator is waiting for the panel to return its notes. We cannot provide a decision yet. We will write again if there is a next step that needs your attention.\nThe same department also advertises Infrastructure Engineer and Data Engineer openings. Those are separate roles; this update concerns Applied AI Engineer - Platform only.\n\nReference 3318bb9e0bbdb68. Details: https://rosterquay.example/reference/c3318bb9e0bbdb68\nPeople team"
+    }
+  ],
+  "interpretation": {
+    "review": "Label-boundary adjudication pending; shared disagreement does not prove stored labels are wrong or models are wrong.",
+    "families": [
+      {
+        "name": "additional-materials acknowledgement on an existing application",
+        "count": 6
+      },
+      {
+        "name": "out-of-office automatic reply on an existing recruiting thread",
+        "count": 4
+      }
+    ],
+    "independence": "Ten cases represent two repeated core wording families, not ten independent failure modes.",
+    "definitions": "Current instructions define application_received as an explicit application receipt and other_job with examples of post-call thanks/positive feedback; they do not explicitly assign these acknowledgement and automatic-reply boundary cases.",
+    "scope": "Exact overlap is for raw T2 label disagreement only; it excludes application guard, timestamps and stage errors."
+  },
+  "targeted_family_overlap": {
+    "method": "Targeted exact core-sentence matching for the two shared-error families. Counts only; no held-out model inference or tuning. This is not a full semantic near-duplicate audit.",
+    "counts": {
+      "additional_materials": {
+        "dev": 6,
+        "test": 6
+      },
+      "out_of_office": {
+        "dev": 4,
+        "test": 11
+      }
+    },
+    "conclusion": "Both reviewed wording families appear in development and test. The split is ID-disjoint, not wording-family-disjoint for these cases. Tuning on these families and scoring their held-out variants would measure familiar-template performance, not generalization to new wording."
+  }
+}

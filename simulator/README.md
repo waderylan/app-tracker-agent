@@ -79,9 +79,13 @@ Reset requires --confirm-reset. Real reset is restricted to recorded scenario me
 
 ## Benchmark
 
+Development evaluation: [results and next-agent instructions](../reports/development-evaluation.md). It scores only the 231 development emails and preserves the held-out split. The report distinguishes standalone model tasks from deployed/end-to-end behavior, raw predictions from application outputs, and corpus-answer discrepancies from application failures.
+
 The model adapter module exports adapters: an array of {name,tasks,infer}, with tasks T1, T2 and/or T3. infer(task,{subject,body,from,at}) returns {value,model,tokens_in?,tokens_out?,billed_usd?,confidence?}. model is the actual responding identity. T1 returns triage; T2 returns label, stage and supported deadline fields; T3 returns company, role and applied_date. The adapter must use Phase 2 clients and their timeouts. It receives no truth labels or corpus index.
 
 The built-in --model-adapter phase2 uses the existing Phase 2 clients and task schemas. Default bindings: gemma-e4b and NIM on T1-T3; Jev on its supported label/stage task T2. --models selects a comma-separated subset. gemma-e2b is optional and must already be installed. No model is downloaded automatically. The integration run did not execute the full benchmark or qualify Jev as primary.
+
+The adapter preserves schema-validated raw outputs and routing attempts. Gemma/NIM T2 outputs also pass through the existing application source-label validation and source-time conversion before scoring; Jev is label/stage only. NIM client calls are paced at least 2.2 seconds apart. `<output>.rows.jsonl` checkpoints each completed prediction; sanitized failures remain in accuracy denominators. The final JSON is the scored record. T2's minimum-class-count gate cannot qualify a development split with only 21 examples per class.
 
 ```powershell
 node simulator/src/cli.ts benchmark --model-adapter PATH_TO_PHASE2_ADAPTER --split dev --output scratch/phase5/benchmark-dev.json --execute --confirm-scored

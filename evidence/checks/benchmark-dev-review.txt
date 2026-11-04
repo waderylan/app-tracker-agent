@@ -1,0 +1,16 @@
+DEVELOPMENT_EVALUATION_FINAL_REVIEW
+scored_rows_and_checkpoints=PASS
+source_and_corpus_hashes=PASS
+raw_summary_recomputed=PASS
+development_ids_only=PASS
+literal_mismatch_rows=57
+contract_mismatch_rows=55
+terminal_model_call_failures=0
+production_code_and_corpus_diff=EMPTY
+instructor_pdf_matches_main=PASS
+report_file_links=PASS
+exact_provider_credential_scan=PASS
+held_out_test_results=NOT_RUN
+launcher_wrapper_exit=1; native benchmark exit not captured; complete output separately verified
+QUALITY_QUALIFICATION=NOT_CLAIMED
+PASS
