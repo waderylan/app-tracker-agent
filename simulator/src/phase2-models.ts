@@ -3,17 +3,14 @@ import { createOllamaClient, createNimClient } from '../../router/clients.ts';
 import { createJevClient } from '../../router/jev.ts';
 import { canaryGuard } from '../../router/canary.ts';
 import { createRouter } from '../../router/router.ts';
-import { createTasks, classificationInstruction } from '../../pipeline/src/tasks.ts';
+import { createTasks, classificationInstruction,classificationFields } from '../../pipeline/src/tasks.ts';
 import { digest } from './model.ts';
-import { supportedLabel } from '../../pipeline/src/evidence.ts';
-import { sourceTimes } from '../../pipeline/src/temporal.ts';
+import { decisionInstruction,triageInstruction,extractionInstruction } from '../../pipeline/src/core/classification.ts';
 import type { Mail } from '../../pipeline/src/core/linking.ts';
 
 export function applicationClassification(mail: Mail, raw: any) {
-  const label = supportedLabel(mail, raw.label) ? raw.label : 'other_job';
-  const stage = label === 'invite' ? raw.stage ?? 'unknown' : null;
-  const value = { ...raw, label, stage };
-  return { ...value, ...sourceTimes(mail, value) };
+  const {provisional,...value}=classificationFields(raw,false,mail);
+  return value;
 }
 
 export async function modelEnvironment(envFile?: string) {
@@ -51,9 +48,9 @@ export async function createModelAdapters(options: { envFile?: string; models?: 
     return nimComplete(request);
   };
   const instructions = {
-    T1: 'Decide job-related recruiting email or not_job. Job boards, newsletters, finance, sports and personal appointments are not_job. Return triage only.',
+    T1: triageInstruction,
     T2: classificationInstruction,
-    T3: 'Extract the employer company, exact role title and applied_date in YYYY-MM-DD. Use the explicit application date in the body. Do not use the ATS vendor as company.',
+    T3: extractionInstruction,
   };
   return names.map(name => {
     const route = name.startsWith('gemma-') ? 'gemma' as const : name as 'nim' | 'jev';
@@ -69,11 +66,12 @@ export async function createModelAdapters(options: { envFile?: string; models?: 
         const identity = digest(input);
         const mail = { id: identity, messageId: `<${identity}@benchmark.example>`, threadId: identity, from: input.from, subject: input.subject, receivedAt: input.at, body: input.body };
         const schema = task === 'T1' ? 'triage' : task === 'T3' ? 'extract' : name === 'jev' ? 'decision' : 'classify';
-        const request = tasks.request(mail, schema, task === 'T1' && route === 'gemma' ? 'unknown' : 'job', instructions[task as keyof typeof instructions]);
+        const request = tasks.request(mail, schema, task === 'T1' && route === 'gemma' ? 'unknown' : 'job', name==='jev'?decisionInstruction:instructions[task as keyof typeof instructions]);
         let reply;
         try { reply = await tasks.call(route, request, { property: task === 'T1' ? 'privacy_class' : 'accuracy_need' }); }
         catch (error: any) { error.benchmarkAttempts = attempts; throw error; }
-        return { value: task === 'T2' && name !== 'jev' ? applicationClassification(mail, reply.value) : reply.value, raw_value: reply.value, model: reply.model, confidence: reply.confidence, attempts, tokens_in: reply.tokens_in, tokens_out: reply.tokens_out };
+        const effective=task==='T2'?applicationClassification(mail,reply.value):reply.value;
+        return { value: name==='jev'?{label:effective.label,stage:effective.stage}:effective, raw_value: reply.value, model: reply.model, confidence: reply.confidence, attempts, tokens_in: reply.tokens_in, tokens_out: reply.tokens_out };
       },
     };
   });

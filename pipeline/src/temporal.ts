@@ -2,6 +2,7 @@ import * as chrono from 'chrono-node';
 import { Temporal } from '@js-temporal/polyfill';
 import type { Mail } from './core/linking.ts';
 import { factualBody } from './evidence.ts';
+import { classificationApplicability,cancelledWithoutReplacement } from './core/classification.ts';
 
 const zonePattern=/\b(?:UTC|GMT)[+-]\d{1,2}(?::?\d{2})?\b|\b[A-Z][A-Za-z_]+\/[A-Za-z_]+(?:\/[A-Za-z_]+)?\b|\b(?:Pacific|Eastern|Central|Mountain) (?:Standard |Daylight )?Time\b|\b(?:PT|ET|CT|MT|UTC|GMT|PST|PDT|EST|EDT|CST|CDT|MST|MDT)\b/g;
 const aliases:Record<string,string>={'Pacific Time':'America/Los_Angeles',PT:'America/Los_Angeles','Eastern Time':'America/New_York',ET:'America/New_York','Central Time':'America/Chicago',CT:'America/Chicago','Mountain Time':'America/Denver',MT:'America/Denver',UTC:'UTC',GMT:'UTC',PST:'-08:00',PDT:'-07:00',EST:'-05:00',EDT:'-04:00',CST:'-06:00',CDT:'-05:00',MST:'-07:00',MDT:'-06:00','Pacific Standard Time':'-08:00','Pacific Daylight Time':'-07:00','Eastern Standard Time':'-05:00','Eastern Daylight Time':'-04:00'};
@@ -36,9 +37,10 @@ function sourceCandidates(mail:Mail) {
 }
 export function sourceTimes(mail:Mail,value:{label:string;stage:string|null;deadline?:string|null;event_start?:string|null;event_end?:string|null}) {
   const {text,candidates}=sourceCandidates(mail),review:string[]=[];
-  const hasDeadline=['deadline_reminder','offer','info_request'].includes(value.label)||value.label==='invite'&&['oa','take_home'].includes(value.stage!);
-  const cancellation=value.label==='scheduling_update'&&/cancel(?:led|ed|lation)?/i.test(text)&&!/reschedul|replacement (?:time|meeting)|new (?:time|date)/i.test(text);
-  const hasEvent=!cancellation&&['invite','scheduling_update'].includes(value.label);
+  const applicability=classificationApplicability(value.label,value.stage);
+  const hasDeadline=applicability.deadline;
+  const cancellation=value.label==='scheduling_update'&&cancelledWithoutReplacement(text);
+  const hasEvent=!cancellation&&applicability.event;
   let deadline:string|null=null,event_start:string|null=null,event_end:string|null=null;
   if(hasDeadline) {
     let deadlines=candidates.filter(c=>c.deadline);
@@ -50,7 +52,7 @@ export function sourceTimes(mail:Mail,value:{label:string;stage:string|null;dead
   if(hasEvent) {
     const events=candidates.filter(c=>!c.deadline);
     if(events.length===1&&!events[0].invalid) {event_start=events[0].start;event_end=events[0].end;}
-    else if(events.length===2&&!/\bor\b|either|alternatively/i.test(text.slice(events[0].last,events[1].index))&&/(?:through|until|\bto\b|ends?|[–—-])/i.test(text.slice(events[0].last,events[1].index))) {
+    else if(events.length===2&&!/\bor\b|either|alternatively/i.test(text.slice(events[0].last,events[1].index))&&/(?:\b(?:through|until|to|ends?|finish(?:es|ed)?)\b|[–—-])/i.test(text.slice(events[0].last,events[1].index))) {
       const [first,second]=events;
       if(!first.invalid&&!second.invalid) {
         event_start=first.start;event_end=second.start;

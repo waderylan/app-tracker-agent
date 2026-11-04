@@ -1,5 +1,6 @@
 # Answer key and instruction review
 
+- Follow-up implementation: [audit-fixes.md](audit-fixes.md). The owner requested a single fix commit followed by a stop; testing and scored reruns for that implementation are pending. This report remains the record of the audited baseline.
 ## Verdict in plain English
 
 - **There are problems on both sides. Fix our instructions and code before deciding the models need replacing.**

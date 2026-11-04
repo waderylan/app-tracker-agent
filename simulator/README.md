@@ -79,13 +79,17 @@ Reset requires --confirm-reset. Real reset is restricted to recorded scenario me
 
 ## Benchmark
 
+The audited fix implementation is recorded in [audit-fixes.md](../reports/audit-fixes.md). Tests and scored reruns for that change are pending. New reports use version 2: all providers get shared category definitions; raw labels and application-validated results are separate, time-copy compliance is explicit, and Jev confidence is compared with raw label/stage correctness. Historical source event times are retained under source_truth but only applicable active fields are graded.
+
+Every new benchmark computes body/sentence family overlap after removing greetings, footer identifiers and bound facts. Development runs report the overlap; real test runs refuse it before inference. The existing corpus contains reused families and is retained unchanged for development/regression. Independent held-out qualification requires fresh unexposed wording; the guard does not make existing test variants independent. The phase gate also checks the integrity snapshot against the current corpus.
+
 Development evaluation: [results and next-agent instructions](../reports/development-evaluation.md). It scores only the 231 development emails and preserves the held-out split. The report distinguishes standalone model tasks from deployed/end-to-end behavior, raw predictions from application outputs, and corpus-answer discrepancies from application failures.
 
 The model adapter module exports adapters: an array of {name,tasks,infer}, with tasks T1, T2 and/or T3. infer(task,{subject,body,from,at}) returns {value,model,tokens_in?,tokens_out?,billed_usd?,confidence?}. model is the actual responding identity. T1 returns triage; T2 returns label, stage and supported deadline fields; T3 returns company, role and applied_date. The adapter must use Phase 2 clients and their timeouts. It receives no truth labels or corpus index.
 
 The built-in --model-adapter phase2 uses the existing Phase 2 clients and task schemas. Default bindings: gemma-e4b and NIM on T1-T3; Jev on its supported label/stage task T2. --models selects a comma-separated subset. gemma-e2b is optional and must already be installed. No model is downloaded automatically. The integration run did not execute the full benchmark or qualify Jev as primary.
 
-The adapter preserves schema-validated raw outputs and routing attempts. Gemma/NIM T2 outputs also pass through the existing application source-label validation and source-time conversion before scoring; Jev is label/stage only. NIM client calls are paced at least 2.2 seconds apart. `<output>.rows.jsonl` checkpoints each completed prediction; sanitized failures remain in accuracy denominators. The final JSON is the scored record. T2's minimum-class-count gate cannot qualify a development split with only 21 examples per class.
+The adapter preserves schema-validated raw outputs and routing attempts. All T2 labels/stages pass through the same application source validation; Gemma/NIM also return source time fields for application UTC conversion. Jev remains label/stage only. NIM client calls are paced at least 2.2 seconds apart. `<output>.rows.jsonl` checkpoints each completed prediction; sanitized failures remain in accuracy denominators. The final JSON is the scored record. T2's minimum-class-count gate cannot qualify a development split with only 21 examples per class.
 
 ```powershell
 node simulator/src/cli.ts benchmark --model-adapter PATH_TO_PHASE2_ADAPTER --split dev --output scratch/phase5/benchmark-dev.json --execute --confirm-scored

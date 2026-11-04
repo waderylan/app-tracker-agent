@@ -1,5 +1,15 @@
 # WORK
 
+## P2/P5 audited fixes — single-commit brief
+
+- Owner request: fix the answer/instruction audit issues, put all changes in one commit, then stop. No tests, evaluations, provider calls, deployment checks or phase gates run until the owner requests them. This overrides the normal run-before-completion workflow for this commit; implementation is unverified, not accepted evidence.
+- Baseline: phase/5 at ed215f8, preserving the imported instructor PDF and b4b9831 runtime work. Approved clarifications L53/L54 record the reviewed label/stage and benchmark contracts before implementation; no new feature or dependency.
+- Allowed paths: pipeline/src/core/classification.ts, pipeline/src/tasks.ts, pipeline/src/evidence.ts, pipeline/src/temporal.ts, router/jev.ts, router/clients.ts (reply metadata only if needed), simulator/src/phase2-models.ts, simulator/src/benchmark.ts, simulator/src/corpus-families.ts, simulator/src/gate.ts, affected tests/, docs/PRODUCT_SPEC.md, docs/SIMULATOR_SPEC.md, simulator/README.md, reports/audit-fixes.md, pointers in the existing audit report, WORK.md. Preserve corpus/index/split bytes, original evaluation/audit evidence, all other runtime/deployment implementation and PROCESS_LOG.md.
+- Implement: shared label/stage criteria and production benchmark prompts; real-offer source acceptance with existing negative/injection defenses; explicit finish endpoints; label-dependent scoring and raw/effective metrics; source-copy diagnostics and consistent calibration target; automatic family-overlap diagnostics/refusal of contaminated held-out qualification. Add regressions for the later test run without executing them.
+- Validation status: pending by owner instruction. Family-overlap prevention does not manufacture a fresh holdout: existing repeated wording remains an explicit data prerequisite. No model-quality improvement or completed qualification can be claimed before reruns.
+- Qualification proof compatibility: router/gate.ts and its control-flow fixtures are included so a legacy proof lacking family isolation or the corrected calibration target cannot accidentally enable Jev. No live qualification evidence is created.
+- Implementation handoff: reports/audit-fixes.md maps every finding to its edit and the prepared regressions. Static diff review only; no executable validation or new evidence was produced. Corpus, original results and imported runtime/PDF changes are preserved. Commit once and stop; the next owner request controls test execution.
+
 ## Phase 5 runtime integration review — 2026-11-03
 
 - Owner request: preserve main's b5e4cc4 instructor PDF and include b4b9831 runtime/documentation safeguards without replacing Phase 5 work or reimplementing simulator changes. This separately authorizes importing the named commit's paths; it does not authorize audit fixes or a deployment.
