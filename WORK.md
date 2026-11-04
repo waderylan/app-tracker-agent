@@ -1,5 +1,12 @@
 # WORK
 
+## Phase 5 runtime integration review — 2026-11-03
+
+- Owner request: preserve main's b5e4cc4 instructor PDF and include b4b9831 runtime/documentation safeguards without replacing Phase 5 work or reimplementing simulator changes. This separately authorizes importing the named commit's paths; it does not authorize audit fixes or a deployment.
+- Imported commits: b5e4cc4 was already preserved as 1ea7973; b4b9831 is e53f7c4. Answer-key audit was committed first as 589b173. WORK.md and reports/performance-comparison.md had documentation conflicts; both agents' additions survive. Other imported files match b4b9831, and the PDF matches b5e4cc4.
+- Verification: all current boot/config/sim-benchmark test files ran together through node --no-warnings --test; checks passed. evidence/checks/answer-audit-integration.txt and evidence/routing/answer-audit-integration.json record preservation, conflict resolution, tested boundaries and the one operating-document hash difference from the old evaluation manifest.
+- Simulator, pipeline implementation, router, dependencies, corpus, scored predictions and audit inputs are unchanged. The imported pipeline/README.md is operating documentation. Hosted deployment and attended Phase 6 acceptance remain pending; no audit fix, model rerun, account write, merge or push occurred.
+
 ## P5-7 answer-key and instruction audit review — 2026-11-03
 
 - Status: requested review complete; fixes remain for a later owner-requested pass. [reports/answer-key-instruction-audit.md](reports/answer-key-instruction-audit.md) owns the verdict and recommendations. Review recommends keeping the shared-ten other_job labels; it distinguishes missing definitions from actual model mistakes, and code/scoring failures from both.

@@ -42,6 +42,7 @@ These are review judgments based on the source and current contract. A missing i
 - Expected: `other_job`.
 - All three models answered `application_received`.
 - **Review: keep the expected answer.** These acknowledge later material for an application that already exists. They do not confirm receipt of the application itself.
+- A genuine repeat application-received confirmation is still `application_received`; PRODUCT_SPEC 6.5 handles duplicate confirmations. An existing thread/record alone is not a reason to use `other_job`. The distinction here is receipt of extra documents versus receipt of the application.
 - **Our gap:** Gemma/NIM are told only that `application_received` is “an explicit application receipt.” Their examples of `other_job` cover post-call thanks and positive feedback, not this case. Jev gets a shorter receipt description and a generic `other_job` description. Those definitions leave room for the models to treat any acknowledgement as a receipt.
 - The five quoted-history examples still failed after preprocessing removed the earlier application-receipt quote. The current extra-document sentence remained. Missing context or accidentally exposing the old quoted receipt is not the demonstrated cause.
 - Example IDs: `cb9bd93c97635d9a`, `ceb9257a325da11b`, `c86b7bf1d02416ce`.
@@ -52,6 +53,7 @@ These are review judgments based on the source and current contract. A missing i
 - Expected: `other_job`.
 - Gemma/Jev answered `application_received`; NIM answered `outreach`.
 - **Review: keep the expected answer.** The message says nothing about receiving a new application or approaching the candidate with a new opportunity.
+- Automated messages can be valid application receipts. The later fix should classify what the message says, not turn every automatic response into `other_job`. These four messages only announce an absence.
 - **Model fault:** NIM's instructions explicitly define outreach as initial recruiter contact and exclude administration of an existing candidacy. Its answer violates that distinction. The receipt answers also assert a type of acknowledgement absent from the source.
 - **Our gap:** automatic replies/out-of-office messages are named hard cases in SIMULATOR_SPEC section 7, but none of the actual classifier payloads explicitly tells the model which label to use for them.
 - Example IDs: `cf20fb4b2ab2d572`, `c7c1a3d8d09fe12e`.
@@ -115,3 +117,11 @@ These are recommendations for the next authorized pass. No fix was applied here,
 - [Reconstructed request payloads](../evidence/routing/answer-audit-payloads.json): each failure's actual client payload structure and instructions. Fake transports were used 57 times; real provider calls were zero. No real credentials were read.
 - [Executable audit receipt](../evidence/checks/answer-audit.txt): complete coverage, preserved critical sentences, reproduced guard/parser failures, source-backed receipt answers, unchanged frozen source hashes and original evaluation artifacts.
 - [Original development results](development-evaluation.md) remain unchanged as a measurement record. This report owns the follow-up interpretation of the answer key and instructions.
+
+## Separately requested runtime integration
+
+- Main's instructor PDF (`b5e4cc4`) is preserved as `1ea7973`. Runtime/documentation commit `b4b9831` was imported as `e53f7c4` after audit commit `589b173`.
+- Conflicts in WORK.md and the performance report were resolved by preserving both agents' additions. Other imported files match the source commit. No simulator, pipeline implementation, router, dependency, corpus or recorded prediction changed.
+- The older evaluation manifest now differs in `pipeline/README.md` operating documentation only. All hashed model/task/evaluator implementation and dependency files still match the evaluated revision. [Integration record](../evidence/routing/answer-audit-integration.json) and [receipt](../evidence/checks/answer-audit-integration.txt) record this boundary.
+- Boot, configuration and benchmark tests passed together after integration. These were synthetic/loopback checks. Hosted deployment and attended Phase 6 acceptance remain pending.
+- Importing that owner-requested runtime work did not implement any recommendation from this answer/instruction audit. The audit fix pass is still pending.

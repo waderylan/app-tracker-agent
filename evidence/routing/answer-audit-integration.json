@@ -1,0 +1,34 @@
+{
+  "kind": "owner_requested_runtime_documentation_integration",
+  "source_main_commits": [
+    "b5e4cc4",
+    "b4b9831"
+  ],
+  "phase_commits": [
+    "1ea7973",
+    "e53f7c4"
+  ],
+  "audit_commit": "589b173",
+  "nonconflicting_files_match_source_commit": true,
+  "resolved_documentation_conflicts": [
+    "WORK.md",
+    "reports/performance-comparison.md"
+  ],
+  "both_agents_content_preserved": true,
+  "instructor_pdf_matches_source": true,
+  "simulator_pipeline_router_dependencies_corpus_unchanged": true,
+  "original_scored_results_and_audit_inputs_unchanged": true,
+  "changed_files_in_old_benchmark_manifest": [
+    "pipeline/README.md"
+  ],
+  "note": "pipeline/README.md operating documentation changed; all hashed pipeline/router/simulator implementation and dependency files still match the evaluated revision. No evaluation rerun or audit fix is implied.",
+  "local_verification": {
+    "command": "node --no-warnings --test <all test files under tests/boot, tests/config, tests/sim-benchmark>",
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "boundary": "Synthetic assertions and loopback HTTP only; no hosted deployment, provider inference or attended Phase 6 acceptance."
+  },
+  "deployment": "pending",
+  "attended_phase6_acceptance": "pending"
+}
