@@ -2,11 +2,21 @@
 
 ## Platform
 
+- OpenClaw 2026.10.9 in one Google Cloud Run Instance, Telegram interface, synthetic William Ryan persona.
+- Local development requires Node >=22.18, npm and Docker. The digest-pinned container uses Node 24.22.1; dependencies are locked in package-lock.json.
+- Assignment sources: [description](docs/assignment/Assignment_3_Description.md), [deployment reference](docs/assignment/Deployment_Reference.pdf), and [setup recommendations](docs/assignment/Assignment_3_Setup_Recommendations.pdf). The setup guide adds no requirements.
+
 ## Models
+
+- Conversational agent: OpenAI OAuth through OpenClaw, with native Ollama fallback. Laptop and cloud have independent logins.
+- Pipeline: NVIDIA NIM for redacted job work; laptop Gemma for private triage/summaries, extraction and provisional fallback. Jev stays disabled until its held-out gate passes.
+- Exact deployed model IDs, authentication and network configuration live in [DEPLOYMENT.md](docs/DEPLOYMENT.md#model-and-network-configuration). Full Gemma tool-turn context and cold/warm latency remain P6-4 acceptance.
 
 ## Run locally
 
-Phase 4 jobs and verification are in [pipeline/README.md](pipeline/README.md). The simulator's built-in `phase2` adapter now runs the real poll, briefing and recap jobs against its local sinks and clock.
+Install locked dependencies with `npm ci --ignore-scripts`. Account identities and secret locations are in the main checkout's ignored registry; never copy it into commits or build inputs. See [the pipeline guide](pipeline/README.md) for fixture and live entry points.
+
+Phase 4 jobs and verification are in [pipeline/README.md](pipeline/README.md). The simulator's built-in `phase2` adapter runs the real poll, briefing and recap jobs against its local sinks and clock.
 
 ~~~powershell
 node pipeline/phase4.ts verify
@@ -21,6 +31,8 @@ The runtime check uses local Docker and port 18912, scripted models and recordin
 Local live-account verification: [original failed time extraction](evidence/checks/phase4-live.txt), [fixed automatic linking, reminders, prep and reports](evidence/checks/phase4-live-fixed.json). Routing/time/injection regression: [frozen 50-email follow-up](reports/routing-eval-50-fixed.md).
 
 ## Deploy
+
+The runtime validates its durable mount, repairs confirmed local-network failures and requests explicit native context/thinking. Deployed acceptance for these controls remains P6-3/P6-4; local checks do not establish cloud behavior.
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the current instance, access, health and failure-log commands, restart procedure, and deployment workflow.
 
@@ -49,3 +61,7 @@ Individual acceptance commands are in the P3 briefs in WORK.md. See [the local t
 ## Attribution
 
 Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Celsius and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.
+
+## Remaining acceptance
+
+[SCOPE.md](SCOPE.md) owns status. Phase 5 held-out scoring and Phase 6 attended checks, recovery rehearsal, preliminary soak, exact 48-hour window and final packaging remain open. [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines admission, restart and export acceptance. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.

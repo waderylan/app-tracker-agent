@@ -34,6 +34,11 @@ The image digest identifies deployed code. A local Git commit, image tag or succ
 
 The instance runs continuously, including idle time. Google describes its CPU allocation as shared capacity with bursting; configured CPU count does not measure continuously available dedicated cores. See [CPU allocation](https://docs.cloud.google.com/run/docs/configuring/instances/cpu) and the **Instances** section of [pricing](https://cloud.google.com/run/pricing).
 
+## Runtime verification
+
+- Runtime code validates the durable GCS FUSE mount, repairs confirmed Tailscale/forwarder transport failures and sets native Gemma context/thinking explicitly. Cloud verification of these controls remains P6-3/P6-4; the image and named checks above define deployed evidence.
+- Deployment uses the procedure below. PRODUCT_SPEC sections 12.2-12.4 define run admission and recovery acceptance. Snapshot restore clears device pairing; required external devices need approval before the window.
+
 ## Available interfaces
 
 | Interface | How to use it |
@@ -71,7 +76,7 @@ Full-inbox `email_list` currently rescans Gmail for each returned row. The deplo
 | Route | Active configuration |
 | --- | --- |
 | Primary | `openai/gpt-5.6-sol`, ChatGPT OAuth transport, OpenClaw agent runtime |
-| Local fallback | `ollama/gemma4:e4b`, native Ollama API, 29,000-token context |
+| Local fallback | `ollama/gemma4:e4b`, native Ollama API; pipeline explicitly requests 29,000 tokens; deployed full agent-turn context remains unverified |
 | OpenAI endpoint | `https://chatgpt.com/backend-api/codex`, adapter `openai-chatgpt-responses` |
 | Gateway-facing Ollama endpoint | `http://127.0.0.1:11435` |
 
@@ -218,7 +223,7 @@ A password authenticates the connection; approved device identity supplies the r
 | Startup reports | Bucket `isolation/startup-<boot-id>.json` |
 | Cloud probes | Bucket `checks/<boot-id>/` |
 
-Snapshots use consistent SQLite backup, a file manifest and completion checksums. Restore selects a complete validated snapshot. The retained OpenAI OAuth profile is the explicit credential exception; device pairing and other credential classes are filtered. Workspace files persist in the bucket.
+Operational snapshots are private and must not enter shared evidence or the submission ZIP. They use consistent SQLite backup, a file manifest and completion checksums. Restore selects a complete validated snapshot. The retained OpenAI OAuth profile is the explicit credential exception; device pairing and other credential classes are filtered. Workspace files persist in the bucket.
 
 For an authorized restart, capture the UTC request time, stop, wait for Stopped and inspect the shutdown receipt before starting. Check `logs/<boot-id>/shutdown.json` and its referenced completed snapshot. The tested flush completes in about 7.5 seconds after a stop request; a configurable 60-second grace value is not verified in API readback.
 

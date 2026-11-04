@@ -17,6 +17,8 @@ import { createTelegramSink } from '../pipeline/src/adapters/telegram.ts';
 import { probeBucketAppend, probeGemma } from './cloud-probes.ts';
 import { bootstrapWorkspace } from './workspace.ts';
 import { bootstrapGoogle } from './google.ts';
+import { verifyBucketMount } from './mount.ts';
+import { createNetworkRecovery, inspectOllama } from './recovery.ts';
 
 const exec = promisify(execFile);
 
@@ -126,6 +128,7 @@ export async function runBoot(env = process.env) {
   const startupDeadline = Date.now() + STARTUP_TIMEOUT_MS;
   const time = clock(runtime.paths.clockFile ?? undefined);
   const local = env.A3_LOCAL_TEST === '1';
+  await verifyBucketMount(bucketDir, local);
   const lifecycle = join(bucketDir, 'logs', bootId, 'lifecycle.jsonl');
   await mkdir(dirname(lifecycle), { recursive: true, mode: 0o700 });
   const event = async (name: string, extra = {}) => {
@@ -137,6 +140,8 @@ export async function runBoot(env = process.env) {
   let forwarder: Awaited<ReturnType<typeof startForwarder>> | undefined;
   let closing: Promise<void> | undefined;
   let stopMonitoring: (() => void) | undefined;
+  let networkTimer: ReturnType<typeof setInterval> | undefined;
+  let networkCheck: Promise<void> | undefined;
   let rpc: Awaited<ReturnType<typeof connectGateway>> | undefined;
   let cancelled = false;
   let stage = 'restore';
@@ -162,6 +167,8 @@ export async function runBoot(env = process.env) {
     closing = (async () => {
       gate.setReady(false);
       stopMonitoring?.();
+      clearInterval(networkTimer);
+      await networkCheck;
       rpc?.close();
       const graceful = await stop(gateway);
       try { if (save && gateway && graceful) await flush(); else await event('shutdown_without_snapshot', { graceful }); }
@@ -173,6 +180,26 @@ export async function runBoot(env = process.env) {
   };
   process.once('SIGTERM', () => void shutdown(0));
   process.once('SIGINT', () => void shutdown(0));
+  const socket = join(stateDir, 'tailscale/tailscaled.sock');
+  const startNetwork = async () => {
+    checkpoint();
+    await mkdir(dirname(socket), { recursive: true, mode: 0o700 });
+    await rm(socket, { force: true });
+    tailscaled = spawn('tailscaled', ['--tun=userspace-networking', '--socks5-server=127.0.0.1:1055', `--state=${join(stateDir, 'tailscale/tailscaled.state')}`, `--socket=${socket}`], { env: childEnv, stdio: 'inherit' });
+    let failed = false;
+    tailscaled.on('error', () => { failed = true; });
+    let ready = false;
+    for (let i = 0; i < 100; i++) {
+      checkpoint();
+      if (failed || tailscaled.exitCode !== null || tailscaled.signalCode !== null) throw new Error('Tailscale daemon exited');
+      if (await lstat(socket).then(s => s.isSocket()).catch(() => false)) { ready = true; break; }
+      await sleep(100, undefined, { signal: startup.signal });
+    }
+    if (!ready) throw new Error('Tailscale daemon startup timed out');
+    await exec('tailscale', [`--socket=${socket}`, 'up', `--authkey=${env.TAILSCALE_AUTHKEY}`, '--hostname=a3-agent'], { env: childEnv, timeout: 60000, signal: startup.signal });
+    checkpoint();
+    forwarder = await startForwarder({ targetHost: env.OLLAMA_TAILNET_HOST! });
+  };
   try {
     await mkdir(stateDir, { recursive: true, mode: 0o700 });
     const restored = await restoreLatest({ stateDir, bucketDir });
@@ -213,24 +240,7 @@ export async function runBoot(env = process.env) {
     }
     if (!local) {
       await step('tailscale');
-      const socket = join(stateDir, 'tailscale/tailscaled.sock');
-      await mkdir(dirname(socket), { recursive: true, mode: 0o700 });
-      await rm(socket, { force: true });
-      checkpoint();
-      tailscaled = spawn('tailscaled', ['--tun=userspace-networking', '--socks5-server=127.0.0.1:1055', '--state=mem:', `--socket=${socket}`], { env: childEnv, stdio: 'inherit' });
-      tailscaled.on('error', () => void shutdown(1, false));
-      tailscaled.once('exit', () => { if (!closing) void shutdown(1, false); });
-      let daemonReady = false;
-      for (let i = 0; i < 100; i++) {
-        checkpoint();
-        if (await lstat(socket).then(s => s.isSocket()).catch(() => false)) { daemonReady = true; break; }
-        await sleep(100);
-      }
-      if (!daemonReady) throw new Error('Tailscale daemon startup timed out');
-      await exec('tailscale', [`--socket=${socket}`, 'up', `--authkey=${env.TAILSCALE_AUTHKEY}`, '--hostname=a3-agent'], { env: childEnv, timeout: 60000 });
-      checkpoint();
-      forwarder = await startForwarder({ targetHost: env.OLLAMA_TAILNET_HOST! });
-      checkpoint();
+      await startNetwork();
     }
     config = JSON.parse(await readFile(childEnv.OPENCLAW_CONFIG_PATH, 'utf8'));
     await step('config_validation');
@@ -288,6 +298,35 @@ export async function runBoot(env = process.env) {
     checkpoint();
     gate.setReady(true);
     stopMonitoring = monitorHealth('http://127.0.0.1:18789/healthz', () => { void event('gateway_unhealthy'); void shutdown(1); });
+    if (!local) {
+      const checkNetwork = createNetworkRecovery({
+        signal: startup.signal,
+        inspect: () => inspectOllama('http://127.0.0.1:11435', 'gemma4:e4b', startup.signal),
+        peerOnline: async () => {
+          try {
+            const { stdout } = await exec('tailscale', [`--socket=${socket}`, 'status', '--json'], { env: childEnv, timeout: 5000, signal: startup.signal, maxBuffer: 1024 * 1024 });
+            const target = env.OLLAMA_TAILNET_HOST!.toLowerCase().replace(/\.$/, '');
+            const peer = Object.values(JSON.parse(stdout).Peer ?? {}).find((row: any) => row.TailscaleIPs?.includes(target) || row.DNSName?.toLowerCase().replace(/\.$/, '') === target) as any;
+            return typeof peer?.Online === 'boolean' ? peer.Online : undefined;
+          } catch { return undefined; }
+        },
+        repair: async () => {
+          await forwarder?.close(); forwarder = undefined;
+          await stop(tailscaled); tailscaled = undefined;
+          await startNetwork();
+        },
+        verifyInference: async () => { await probeGemma({ baseUrl: 'http://127.0.0.1:11435', model: 'gemma4:e4b', signal: startup.signal }); },
+        event,
+        restart: () => { void shutdown(1); },
+      });
+      networkTimer = setInterval(() => {
+        if (networkCheck) return;
+        const pending = checkNetwork().catch(() => { if (!cancelled) return event('network_check_failed').catch(() => {}); });
+        networkCheck = pending;
+        void pending.finally(() => { if (networkCheck === pending) networkCheck = undefined; });
+      }, 30000);
+      networkTimer.unref();
+    }
     if (!local && env.PHASE1_PROBES === '1') {
       const dir = join(bucketDir, 'checks', bootId);
       void (async () => {

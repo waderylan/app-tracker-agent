@@ -17,13 +17,13 @@ Rubric lines and weights: `docs/assignment/Assignment_3_Description.md` section 
 
 | Rubric line | Weight | Deliverable | Evidence | Status |
 | --- | --- | --- | --- | --- |
-| Hybrid LLM routing | 20% | `router/`, `pipeline/`, `deploy/`, `reports/performance-comparison.md` | `evidence/routing/` | not started |
-| Proactive features | 15% | `pipeline/` | `evidence/48h-run/`, `evidence/demo/` | not started |
-| Security implementation and audit | 15% | `security/AUDIT.md`, `plugin/`, `deploy/`, `tests/` | `evidence/isolation/`, `evidence/checks/` | not started |
-| Skill integration and agent utility | 15% | `skills/`, `plugin/` | `evidence/demo/` | not started |
-| Memory, personalization, scheduling | 15% | `workspace/`, `pipeline/`, `deploy/` | `evidence/persistence/`, `evidence/48h-run/` | not started |
-| Code quality, documentation, demo | 10% | `README.md`, `PROCESS_LOG.md` (owner), `tests/` | `evidence/checks/`, `evidence/demo/` | not started |
-| Advanced integration | 10% | `skills/job-tracker/` | `evidence/demo/` | not started |
+| Hybrid LLM routing | 20% | `router/`, `pipeline/`, `deploy/`, `reports/performance-comparison.md` | `evidence/routing/` | in progress |
+| Proactive features | 15% | `pipeline/` | `evidence/48h-run/`, `evidence/demo/` | in progress |
+| Security implementation and audit | 15% | `security/AUDIT.md`, `plugin/`, `deploy/`, `tests/` | `evidence/isolation/`, `evidence/checks/` | in progress |
+| Skill integration and agent utility | 15% | `skills/`, `plugin/` | `evidence/demo/` | in progress |
+| Memory, personalization, scheduling | 15% | `workspace/`, `pipeline/`, `deploy/` | `evidence/persistence/`, `evidence/48h-run/` | in progress |
+| Code quality, documentation, demo | 10% | `README.md`, `PROCESS_LOG.md` (owner), `tests/` | `evidence/checks/`, `evidence/demo/` | in progress |
+| Advanced integration | 10% | `skills/job-tracker/` | `evidence/demo/` | in progress |
 
 ## Minimum slice
 
@@ -113,7 +113,7 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 
 ### Phase 5: Simulator core and benchmark
 
-Combined Phase 2/5 integration results and current remaining dependencies are in WORK.md, "Phase 2 / Phase 5 integration review". Full benchmark scoring is deferred by the owner for the integration task.
+The Phase 2 adapter and actual Phase 4 jobs are integrated. P5-6 needs final live-mode acceptance; P5-7 needs attended held-out scoring and measured tables. The separate Phase 5 worktree owns that work.
 
 Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json`, routing table filled in `reports/performance-comparison.md`.
 
@@ -124,24 +124,26 @@ Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-v
 | P5-3 | Authored live-plan emails and invitation descriptions, in batches | Proactive | SIMULATOR_SPEC 5.4 | `evidence/checks/sim-validate.txt` | done | yes (50-email review) |
 | P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | done | no |
 | P5-5 | Delivery: Gmail import, invitations, background events, delivery log, reset guard | Proactive | SIMULATOR_SPEC 10, 13.2 | `evidence/checks/sim-delivery.txt`, `sim-delivery-google.json` | done | yes (first real run) |
-| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | blocked | no |
+| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | in progress | no |
 | P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1, 11.4 | `evidence/routing/benchmark-test.json` | blocked | yes (scored runs) |
 | P5-8 | Simulator web UI (cut first) | Docs | SIMULATOR_SPEC 16 | `evidence/checks/sim-ui.txt` | done | no |
 
 ### Phase 6: Run and package
 
+Acceptance follows PRODUCT_SPEC L51/L52, sections 12.2-12.4, and the instructor setup guide in docs/assignment/. Runtime cloud acceptance requires deployment and recovery rehearsal. No setup check substitutes for the official run.
+
 Gate: `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `evidence/routing/failover-record.json`, `evidence/demo/clawhub-install.txt`, `evidence/demo/demo.mp4`, `security/AUDIT.md` and `reports/performance-comparison.md` complete.
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P6-1 | Preflight script | Memory | 12.2 | `evidence/48h-run/preflight.txt` | not started | no |
-| P6-2 | Restart scheduler and coverage summarizer | Memory | 12.3, 12.4 | `evidence/48h-run/coverage.md` | not started | no |
-| P6-3 | Cloud persistence test; local seeding and upload | Memory | 9.5, 12.2 | `evidence/persistence/restart-test.txt` | not started | yes |
-| P6-4 | One-time failover run; agent-turn latency | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | not started | yes |
-| P6-5 | Cloud attack run | Security | 7.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | not started | yes |
-| P6-6 | job-tracker ClawHub package, publish, fresh install | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
-| P6-7 | 48-hour live run and export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
-| P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | not started | no |
+| P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52 | `evidence/48h-run/preflight.txt` | not started | no |
+| P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/coverage.md` | not started | no |
+| P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt` | not started | yes |
+| P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | not started | yes |
+| P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | not started | yes |
+| P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
+| P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
+| P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
 | P6-9 | Demo, PROCESS_LOG (owner), ZIP, grader credentials | Docs | 11.5, 8.9 | `evidence/demo/demo.mp4` | not started | yes |
 
 ## Human gates
@@ -153,8 +155,8 @@ Agents prepare scripts unattended. The owner runs them in these sessions.
 | H1 Accounts and probes | 0 | P0-3 to P0-6 | Test Gmail, second test account, test calendar; GCP project and OAuth clients; `gog` auth; Telegram bots and a second Telegram account; NIM, Tavily, and Vercel AI Gateway keys (auto top-up off, spend limit set); Ollama models; Tailscale; OpenAI OAuth on the laptop; ClawHub login |
 | H2 First cloud deploy | 1 | P1-8 | Bucket, secrets, service account, Tailscale key and ACL, deploy, OAuth on the instance, pairing |
 | H3 Simulator and benchmark | 5 | P5-3, P5-5, P5-7 | 50-email review, first real delivery, scored runs, Gemma size decision |
-| H4 Pre-run | 6 | P6-3 to P6-6 | OAuth re-authorization, stand-in in `allowFrom`, seeding, failover run, cloud attacks, ClawHub publish |
-| H5 48-hour run | 6 | P6-1, P6-7 | Preflight, start simulator and restart script |
+| H4 Pre-run | 6 | P6-3 to P6-6 | OAuth lifetime/refresh checks, stand-in refusal and approved test writes, seeding, full local-model turns, failover, recovery rehearsal, cloud attacks, pinned ClawHub install |
+| H5 48-hour run | 6 | P6-1, P6-7 | Passed preflight and preliminary soak; record UTC bounds; start live simulator and separate restart schedule |
 | H6 Packaging | 6 | P6-9 | Demo, PROCESS_LOG, ZIP, credentials through Brightspace |
 
 ## Cut order

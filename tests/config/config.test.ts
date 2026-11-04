@@ -13,6 +13,12 @@ test('runtime rejects path aliasing, unauthorized approvers, recipients and unkn
 test('rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings', () => {
   const env = { GATEWAY_PASSWORD: 'synthetic-password-32-characters-long', TELEGRAM_BOT_TOKEN: 'synthetic-token' };
   const baseline = renderConfig(fresh(), env);
+  const missingContext = structuredClone(baseline);
+  delete missingContext.models.providers.ollama.models[0].contextTokens;
+  assert.throws(() => validateOpenClaw(missingContext, fresh()), /local context\/thinking/);
+  const defaultThinking = structuredClone(baseline);
+  delete defaultThinking.models.providers.ollama.models[0].params;
+  assert.throws(() => validateOpenClaw(defaultThinking, fresh()), /local context\/thinking/);
   for (const mutate of [c => c.tools.alsoAllow.push('exec'), c => c.tools.deny.pop(), c => c.tools.toolSearch = true, c => c.agents.entries = [], c => c.plugins.allow.push('other'), c => c.gateway.terminal.enabled = true, c => c.channels.telegram.allowFrom.push('*'), c => c.commands.ownerAllowFrom = [], c => c.hooks.internal.entries['session-memory'].enabled = true, c => c.gateway.controlUi.allowedOrigins.push('https://evil.example')]) {
     const config = structuredClone(baseline); mutate(config); assert.throws(() => validateOpenClaw(config, fresh()));
   }

@@ -23,14 +23,14 @@ function origin(value: string, loopbackOnly = false) {
   return url;
 }
 
-export async function probeGemma(options: { baseUrl: string; model: string; timeoutMs?: number }) {
+export async function probeGemma(options: { baseUrl: string; model: string; timeoutMs?: number; signal?: AbortSignal }) {
   const base = origin(options.baseUrl, true);
   if (!/^gemma4:[a-zA-Z0-9._-]+$/.test(options.model)) throw new Error('A Gemma 4 model tag is required');
   const started = performance.now();
   const response = await fetch(new URL('/api/chat', base), {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ model: options.model, messages: [{ role: 'user', content: 'Reply with LOCAL_OK.' }], stream: false, think: false, keep_alive: '10m', options: { num_ctx: 29000, num_predict: 32 } }),
-    signal: AbortSignal.timeout(options.timeoutMs ?? 120_000), redirect: 'error',
+    signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs ?? 120_000)]) : AbortSignal.timeout(options.timeoutMs ?? 120_000), redirect: 'error',
   });
   if (!response.ok) throw new Error(`Gemma probe HTTP ${response.status}`);
   const body: any = await response.json();

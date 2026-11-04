@@ -1,0 +1,6 @@
+Environment: pinned OpenClaw 2026.10.9 in local Docker; synthetic native Ollama HTTP server
+Config validation: PASS
+Native agent request: options.num_ctx=29000; think=false; eleven tool schemas
+Completed synthetic answer: PASS
+Actual Gemma, tool execution, GPU context/residency and deployed failover: NOT RUN; P6-4 remains pending
+PASS

@@ -4,7 +4,7 @@ Phase 3 shared adapters: createWeatherClient in src/adapters/weather.ts exposes 
 
 Gateway approvals share the existing poll lock as well as the gateway action lock, preventing poll supersession while approval checks or writes run. Busy commands refuse and may be retried. Consumed approval intents must never be retried as effects. Draft hashing and source binding are exported by plugin/actions.ts for later scheduled-draft integration.
 
-Phase 2 runs locally. It does not register cron jobs or change the deployed Phase 1 instance.
+The pipeline runs locally through these entry points and on the Phase 4 instance through five command jobs. Current deployment state is owned by [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
 
 `router/clients.ts` exports native Ollama and NIM clients. Supply NIM credentials in memory from the environment. NIM retries its configured backup only on HTTP 404. Responses must identify the responding model and pass the requested schema. Transport errors expose status categories, never provider bodies.
 
@@ -86,7 +86,7 @@ Reports share the poll/approval lock, fresh source metadata, current calendar st
 
 Live polling evaluates durable alerts, prepares future interviews through bounded technology search, creates at most three follow-up drafts per Los Angeles day and rechecks at most five provisional sources through NIM. Corrected projections retain original journal entries, later emails and human corrections. Drafts use the unchanged Phase 3 source-bound approval gate. Scheduled jobs cannot send email or create calendar events.
 
-Before a future deployment enables these jobs, provision the configured canary JSON file (an array of synthetic canary strings), existing Google account/calendar inputs, NIM/Gemma connectivity and owner Telegram configuration. Tavily is required for fresh prep search. Missing canary configuration fails closed. This implementation does not change the running deployment; see the root deployment pointer for its actual state.
+The Phase 4 deployment has the configured canary file and live job inputs. Preserve those bindings on deployment. Missing canary configuration fails closed; Tavily is required for fresh prep search. DEPLOYMENT.md owns the running configuration and verified controls; PRODUCT_SPEC section 12 owns pre-run acceptance.
 
 Local checks use `A3_LOCAL_TEST=1` plus an explicit `A3_PHASE4_FIXTURE` JSON file. The file supplies messages, events, task-keyed scripted responses and optional weather/search HTTP responses. Local mode records Telegram messages under the state directory and exposes no approved-write adapter. The runtime checker creates these fixtures without reading account secrets.
 
