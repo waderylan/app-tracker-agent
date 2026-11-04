@@ -63,6 +63,8 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
   require(config.tools?.profile === 'minimal' && config.tools?.toolSearch === false, 'tool profile/search');
   require(config.agents?.defaults?.models?.['openai/gpt-5.6-sol']?.agentRuntime?.id === 'openclaw', 'OpenAI agent runtime');
+  const local = config.models?.providers?.ollama?.models?.find((model: any) => model.id === 'gemma4:e4b');
+  require(local?.contextWindow === 29000 && local?.contextTokens === 29000 && local?.params?.think === false, 'local context/thinking');
   require(equal(config.tools?.alsoAllow, TOOL_NAMES) && config.tools.allow === undefined, 'explicit tool list');
   require(DENY.every(name => config.tools?.deny?.includes(name)), 'denied core tools');
   require(!config.agents?.entries && !config.agents?.list && !config.tools?.byProvider && !config.agents?.defaults?.tools, 'tool overrides');

@@ -17,6 +17,13 @@
 - Authorized Phase 4 checks use only required credentials without printing their values. Production adapters pass credentials only to their configured service, use bounded responses and suppress raw diagnostics. The agent sees redacted job data; non-job references are refused.
 - Synthetic recording sinks run only under explicit local-test configuration. They do not make external mail/calendar/Telegram calls. The production image packages pinned gog; Google bootstrapping and named secret bindings are documented in DEPLOYMENT.md.
 
+## Durability and recovery
+
+- The runtime requires an existing private GCS FUSE mount before durable writes; an ordinary container directory is refused. Explicit local-test mode is separate. Deployment verification remains pending.
+- Local-network repair distinguishes transport loss from HTTP/model errors and known-offline peers. It confirms repeated failures, repairs the daemon/forwarder without restarting the gateway, and verifies inference. Failed transport repair requests a graceful snapshot and container recovery. Controlled cloud outage evidence remains P6-3.
+- Operational SQLite backups retain the OpenAI OAuth profile so routine restarts do not restore a stale Secret Manager seed. They filter Google credentials, tailnet state and device pairing. Treat all operational backups as private; export sanitized summaries and logs only. Backup loss after an abrupt termination can still require reauthentication.
+- Second-account Telegram identity checks, approved real-account send/create, deployed attacks and post-restart access remain attended P6-5/P6-3 acceptance. Local fixtures do not establish those results.
+
 ## Threat model
 
 | Risk | Mitigation | Remaining risk |

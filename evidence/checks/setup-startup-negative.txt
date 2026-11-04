@@ -1,0 +1,4 @@
+Environment: built production image, UID 1000, network disabled, no account credentials
+Production boot with an ordinary directory at the bucket path: refused before gateway startup
+GCS FUSE mount is required outside explicit local-test mode
+PASS

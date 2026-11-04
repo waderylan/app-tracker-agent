@@ -5,7 +5,7 @@ TAP version 13
 # Subtest: a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
 ok 1 - a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
   ---
-  duration_ms: 17968.7663
+  duration_ms: 10668.4889
   type: 'test'
   ...
 1..1
@@ -16,6 +16,6 @@ ok 1 - a simulator day drives actual HTTP routing, prep, alerts and reports; res
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 19891.2486
+# duration_ms 12103.2155
 
 PASS

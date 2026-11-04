@@ -4,37 +4,37 @@ TAP version 13
 # Subtest: tightest future threshold wins after downtime; expired deadlines and unlinked events never notify
 ok 1 - tightest future threshold wins after downtime; expired deadlines and unlinked events never notify
   ---
-  duration_ms: 11.5269
+  duration_ms: 3.5045
   type: 'test'
   ...
 # Subtest: seed suppression, failed delivery retry and underqualified provisional notices keep durable keys
 ok 2 - seed suppression, failed delivery retry and underqualified provisional notices keep durable keys
   ---
-  duration_ms: 3.4571
+  duration_ms: 1.0023
   type: 'test'
   ...
 # Subtest: closed applications and completed assessment stages do not produce stale deadline alerts
 ok 3 - closed applications and completed assessment stages do not produce stale deadline alerts
   ---
-  duration_ms: 1.2128
+  duration_ms: 0.3196
   type: 'test'
   ...
 # Subtest: an explicit cancellation suppresses stale calendar reminders until a new invitation
 ok 4 - an explicit cancellation suppresses stale calendar reminders until a new invitation
   ---
-  duration_ms: 3.5084
+  duration_ms: 0.4092
   type: 'test'
   ...
 # Subtest: health alerts fire once per consecutive failure episode and pending age survives repeated claims
 ok 5 - health alerts fire once per consecutive failure episode and pending age survives repeated claims
   ---
-  duration_ms: 1.7761
+  duration_ms: 0.5842
   type: 'test'
   ...
 # Subtest: actual poll persists important alerts, suppresses seed history and records fatal-run health failures
 ok 6 - actual poll persists important alerts, suppresses seed history and records fatal-run health failures
   ---
-  duration_ms: 1267.7521
+  duration_ms: 567.2966
   type: 'test'
   ...
 1..6
@@ -45,6 +45,6 @@ ok 6 - actual poll persists important alerts, suppresses seed history and record
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5056.863
+# duration_ms 2258.7468
 
 PASS
