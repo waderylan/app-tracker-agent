@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-11-05T18:59:45.588Z",
+  "finished_at": "2026-11-05T19:14:02.918Z",
+  "native_exit_code": 0,
+  "stderr_present": false,
+  "command": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "args": [
+      "--no-warnings",
+      "simulator/src/cli.ts",
+      "benchmark",
+      "--model-adapter",
+      "phase2",
+      "--models",
+      "nim",
+      "--env-file",
+      "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\HW3\\deploy\\.env",
+      "--split",
+      "dev",
+      "--threshold",
+      "0.8",
+      "--output",
+      "evidence/routing/benchmark-dev-nim-format.json",
+      "--report",
+      "scratch/nim-format-fix/native-report.md",
+      "--execute",
+      "--confirm-scored"
+    ]
+  }
+}

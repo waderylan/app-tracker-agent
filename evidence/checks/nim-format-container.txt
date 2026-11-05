@@ -1,0 +1,33 @@
+Image: ghcr.io/openclaw/openclaw@sha256:1a2a3ce113e435039dbeac5ae261759bb4759908563d91c81059e896b38c5d98
+Source: current frozen worktree mounted read-only
+Network: none; pull: never; no rebuilt or deployed image
+v24.22.1
+
+NATIVE_EXIT=0
+✔ domain/tracked-thread rules precede local triage; non-job summaries never reach cloud (19.392556ms)
+✔ NIM classification receives only redacted jobs; outage uses provisional local classification then queues (93.403558ms)
+✔ structural signals select NIM; invalid local extraction retries once before escalation (38.6696ms)
+✔ deadline kinds and invalid temporal output are checked before acceptance (4.905188ms)
+✔ schema-valid irrelevant model times never create job deadlines or interview fields (4.104148ms)
+✔ a local subscription exclusion prevents a model triage false positive from reaching cloud (1.508178ms)
+✔ a schema-valid injected offer and deadline cannot create unsupported status facts (1.607776ms)
+✔ benchmark and production classification send the same enforced answer schema (100.383568ms)
+✔ NIM rejects template-shaped answers and retains safe reasons and usage through retries (8.598095ms)
+{"event":"cloud_payload_scan","email_id":"0123456789abcdef","hit":false}
+✔ the production job factory configures the same strict NIM transport (29.544364ms)
+✔ NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content (2.499318ms)
+✔ format enforcement applies to temporal and production writing schemas (5.120474ms)
+✔ provider-unsupported query uniqueness remains mandatory in local validation (0.947348ms)
+✔ NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors (2.186198ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23010.713676
+
+NATIVE_EXIT=0
+
+PASS

@@ -5,14 +5,14 @@ This is a living explanation of how we develop and evaluate the assistant. Updat
 ## Current development evaluation sequence
 
 - This sequence covers component tasks on the same 231 development emails. It does not measure the full deployed assistant or qualify held-out performance. Dates below use America/Los_Angeles; evidence timestamps use UTC.
-- The current work fixes NIM's answer formatting in the shared production/evaluation client and measures NIM again. It preserves the two full evaluations and their different scoring methods.
+- The current NIM follow-up records the shared production/evaluation answer-format fix and its completed development measurement. It preserves the two full evaluations and their different scoring methods.
 
 | Step | Date | What the record contains | Source |
 | --- | --- | --- | --- |
 | First full development evaluation | November 3, 2026 | Gemma e4b, NIM and Jev; 800 predictions at 5905789. This is the pre-fix baseline. | [First evaluation](reports/development-evaluation.md) |
 | Answer/instruction audit and audited fixes | November 3–4, 2026 | Reviewed category boundaries, offer/time validation, prompt alignment and scoring; fix 31f8f5e and controlled validation at cc69928. | [Audit](reports/answer-key-instruction-audit.md), [fixes and checks](reports/audit-fixes.md) |
 | Second full development evaluation | November 5, 2026 | Gemma e4b, NIM and Jev; 800 predictions at cc69928. This record exposes the NIM answer-format failures and the separate ending-parser regression. | [Second evaluation](reports/development-evaluation-after-fixes.md) |
-| NIM diagnosis and follow-up | November 5, 2026 | The diagnosis reproduces NIM filling an answer template instead of returning the answer directly. The shared-client fix enforces the expected answer shape; the follow-up evaluates NIM T1–T3 only. | [NIM follow-up](reports/development-evaluation-nim-format.md) |
+| NIM diagnosis and follow-up | November 5, 2026 | The diagnosis reproduces NIM filling an answer template instead of returning the answer directly. The shared-client fix enforces the expected answer shape; the completed follow-up contains 295 NIM T1–T3 rows at 99bb774 and retains its remaining failures. | [NIM follow-up](reports/development-evaluation-nim-format.md) |
 
 ## Reading the measurements
 
