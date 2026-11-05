@@ -70,13 +70,18 @@ export function createOllamaClient(options: { model?: string; baseUrl?: string; 
     catch { throw new ModelError('invalid_json',{attempts:[{model,outcome:'invalid_json',latency_ms:performance.now()-start,tokens_in:tokenCount(body.prompt_eval_count),tokens_out:tokenCount(body.eval_count)}]}); }
   } };
 }
+function nimResponseSchema(value: any): any {
+  if(Array.isArray(value))return value.map(nimResponseSchema);
+  if(!value||typeof value!=='object')return value;
+  return Object.fromEntries(Object.entries(value).filter(([key])=>key!=='uniqueItems'||value.type!=='array').map(([key,child])=>[key,nimResponseSchema(child)]));
+}
 export function createNimClient(options: { apiKey: string; model?: string; backupModel?: string; baseUrl?: string; timeoutMs?: number; fetcher?: typeof fetch; scan: (payload: unknown, emailId: string | null) => Promise<void> }): ModelClient {
   const primary = options.model ?? 'nvidia/nemotron-3.5-lightning-30b-a3b';
   const backup = options.backupModel ?? 'nvidia/nemotron-3.5-super-vl-120b-a12b';
   return { async complete(request) {
     const text = cloudText(request), attempts: Attempt[] = [];
     for (const [index, requestedModel] of [primary,backup].entries()) {
-      const payload = {model:requestedModel,temperature:0,max_tokens:1200,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_schema',json_schema:{name:'task_answer',strict:true,schema:request.schema}},messages:[
+      const payload = {model:requestedModel,temperature:0,max_tokens:1200,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_schema',json_schema:{name:'task_answer',strict:true,schema:nimResponseSchema(request.schema)}},messages:[
         {role:'system',content:request.instruction + '\nReturn only the answer JSON object with the requested fields directly in it. Do not return a schema or wrap the answer in properties.'}, {role:'user',content:text},
       ]};
       await options.scan(payload,request.emailId);

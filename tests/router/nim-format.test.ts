@@ -97,7 +97,20 @@ test('format enforcement applies to temporal and production writing schemas',asy
  await nim.complete({...request,schema:taskSchemas.times});
  for(const [task,schema]of [['brief_job',writingSchemas.narrative],['prep_queries',writingSchemas.queries],['prep_notes',writingSchemas.notes],['followup_draft',writingSchemas.followup]] as const)await writeJob(router,task,emailId,{role:'Software Engineer'},schema,'Use synthetic facts only.');
  assert.equal(payloads.length,5);
- for(const [i,schema]of [taskSchemas.times,writingSchemas.narrative,writingSchemas.queries,writingSchemas.notes,writingSchemas.followup].entries())assert.deepEqual(payloads[i].response_format.json_schema.schema,JSON.parse(JSON.stringify(schema)));
+ for(const [i,schema]of [taskSchemas.times,writingSchemas.narrative,writingSchemas.queries,writingSchemas.notes,writingSchemas.followup].entries()){
+  const expected=JSON.parse(JSON.stringify(schema));if(schema===writingSchemas.queries)delete expected.properties.queries.uniqueItems;
+  assert.deepEqual(payloads[i].response_format.json_schema.schema,expected);
+ }
+ assert.equal(writingSchemas.queries.properties.queries.uniqueItems,true);
+});
+
+test('provider-unsupported query uniqueness remains mandatory in local validation',async()=>{
+ const nim=createNimClient({apiKey:'fixture-secret',scan:canaryGuard([]),fetcher:async(_url,options)=>{
+  const payload=JSON.parse(options!.body as string);assert.equal(payload.response_format.type,'json_schema');assert.equal(payload.response_format.json_schema.schema.properties.queries.uniqueItems,undefined);
+  return new Response(JSON.stringify(body({queries:['Python interview','Python interview']})));
+ }});
+ await assert.rejects(()=>nim.complete({...request,schema:writingSchemas.queries}),(error:any)=>error.reason==='output_schema_mismatch');
+ assert.equal(writingSchemas.queries.properties.queries.uniqueItems,true);
 });
 
 test('NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors',async()=>{
