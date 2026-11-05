@@ -7,9 +7,9 @@ export type Attempt = { model: string | null; outcome: 'ok' | 'invalid_json' | '
 export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[] };
 export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply>; probe?(): Promise<boolean> }
 export class ModelError extends Error {
-  outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[];
-  constructor(outcome: Attempt['outcome'], options: { status?: number; simulated?: boolean; attempts?: Attempt[] } = {}) {
-    super(`Model request failed: ${outcome}`); this.outcome = outcome; this.status = options.status; this.simulated = options.simulated ?? false; this.attempts = options.attempts ?? [];
+  outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[]; reason?: 'invalid_response_json'|'invalid_json_text'|'output_schema_mismatch'|'invalid_date'|'missing_model_identity';
+  constructor(outcome: Attempt['outcome'], options: { status?: number; simulated?: boolean; attempts?: Attempt[]; reason?: ModelError['reason'] } = {}) {
+    super(`Model request failed: ${outcome}`); this.outcome = outcome; this.status = options.status; this.simulated = options.simulated ?? false; this.attempts = options.attempts ?? []; this.reason = options.reason;
   }
 }
 export function cloudText(request: ModelRequest): string {
@@ -27,28 +27,28 @@ export async function postJson(url: string, payload: any, headers: Record<string
   try { response = await fetcher(url, { method:'POST', redirect:'error', headers:{'content-type':'application/json',...headers}, body:JSON.stringify(payload), signal:AbortSignal.timeout(timeoutMs) }); }
   catch { throw new ModelError('timeout'); }
   if (!response.ok) { await response.body?.cancel(); throw new ModelError(response.status === 429 ? '429' : 'timeout',{status:response.status}); }
-  try { return await response.json(); } catch { throw new ModelError('invalid_json'); }
+  try { return await response.json(); } catch { throw new ModelError('invalid_json',{reason:'invalid_response_json'}); }
 }
 export function decoded(value: unknown, schema: any): any {
   let data: any;
-  try { data = typeof value === 'string' ? JSON.parse(value) : value; } catch { throw new ModelError('invalid_json'); }
+  try { data = typeof value === 'string' ? JSON.parse(value) : value; } catch { throw new ModelError('invalid_json',{reason:'invalid_json_text'}); }
   if(data && typeof data==='object' && !Array.isArray(data)) {
     data={...data};
     for(const key of ['deadline','event_start','event_end']) {
       const date=data[key];
       if(typeof date==='string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(date)) {
         const parsed=new Date(date), day=new Date(date.slice(0,10)+'T00:00:00Z');
-        if(!Number.isFinite(parsed.getTime())||!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==date.slice(0,10))throw new ModelError('invalid_json');
+        if(!Number.isFinite(parsed.getTime())||!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==date.slice(0,10))throw new ModelError('invalid_json',{reason:'invalid_date'});
         data[key]=parsed.toISOString();
       }
     }
   }
-  if (!Check(schema,data)) throw new ModelError('invalid_json');
+  if (!Check(schema,data)) throw new ModelError('invalid_json',{reason:'output_schema_mismatch'});
   return data;
 }
 export const tokenCount = (value: any) => Number.isSafeInteger(value) && value >= 0 ? value : null;
 export function modelIdentity(body: any): string {
-  if (typeof body?.model !== 'string' || body.model.length>200 || !/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(body.model)) throw new ModelError('invalid_json');
+  if (typeof body?.model !== 'string' || body.model.length>200 || !/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(body.model)) throw new ModelError('invalid_json',{reason:'missing_model_identity'});
   return body.model;
 }
 export function createOllamaClient(options: { model?: string; baseUrl?: string; timeoutMs?: number; fetcher?: typeof fetch } = {}): ModelClient {
@@ -76,21 +76,26 @@ export function createNimClient(options: { apiKey: string; model?: string; backu
   return { async complete(request) {
     const text = cloudText(request), attempts: Attempt[] = [];
     for (const [index, requestedModel] of [primary,backup].entries()) {
-      const payload = {model:requestedModel,temperature:0,max_tokens:1200,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_object'},messages:[
-        {role:'system',content:request.instruction + '\nReturn JSON matching this schema: ' + JSON.stringify(request.schema)}, {role:'user',content:text},
+      const payload = {model:requestedModel,temperature:0,max_tokens:1200,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_schema',json_schema:{name:'task_answer',strict:true,schema:request.schema}},messages:[
+        {role:'system',content:request.instruction + '\nReturn only the answer JSON object with the requested fields directly in it. Do not return a schema or wrap the answer in properties.'}, {role:'user',content:text},
       ]};
       await options.scan(payload,request.emailId);
       const start = performance.now();
       let model: string | null = null;
+      let tokens_in: number | null = null, tokens_out: number | null = null;
+      const signals: string[] = [];
       try {
         const body = await postJson(endpoint(options.baseUrl ?? 'https://integrate.api.nvidia.com/v1','/chat/completions'),payload,{Authorization:`Bearer ${options.apiKey}`},options.timeoutMs ?? 60000, options.fetcher);
+        tokens_in=tokenCount(body?.usage?.prompt_tokens); tokens_out=tokenCount(body?.usage?.completion_tokens);
+        const finish=body?.choices?.[0]?.finish_reason;
+        if(['stop','length','content_filter','tool_calls'].includes(finish))signals.push(`finish_reason:${finish}`);
         model = modelIdentity(body);
-        return {value:decoded(body.choices?.[0]?.message?.content,request.schema),model,latency_ms:performance.now()-start,tokens_in:tokenCount(body.usage?.prompt_tokens),tokens_out:tokenCount(body.usage?.completion_tokens),attempts};
+        return {value:decoded(body.choices?.[0]?.message?.content,request.schema),model,latency_ms:performance.now()-start,tokens_in,tokens_out,attempts};
       } catch (error) {
         const failure = error instanceof ModelError ? error : new ModelError('timeout');
-        attempts.push({model,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in:null,tokens_out:null,signals:failure.status ? [`http_${failure.status}`] : []});
+        attempts.push({model,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in,tokens_out,signals:[...signals,...(failure.reason?[failure.reason]:[]),...(failure.status?[`http_${failure.status}`]:[])]});
         if (failure.status === 404 && index === 0 && backup !== primary) continue;
-        throw new ModelError(failure.outcome,{status:failure.status,attempts});
+        throw new ModelError(failure.outcome,{status:failure.status,reason:failure.reason,attempts});
       }
     }
     throw new ModelError('timeout',{attempts});

@@ -1,5 +1,13 @@
 # WORK
 
+## P2/P5 NIM answer format and follow-up evaluation — brief
+
+- Owner request: fix the reproduced NIM answer-template confusion in the shared evaluation/production path, document the issue and evaluation sequence in present tense, commit the changes, then rerun NIM development evaluations. Baseline: phase/5 at 4cb6730. Existing inference authorization covers the NIM endpoint and ignored provider credentials; no held-out inference or production rollout is requested.
+- Approved behavior: PRODUCT_SPEC L55 / 5.2. Enforce the expected answer through NVIDIA's response-format control, request answer values directly, retain strict application/source/privacy checks, and record safe rejection reasons/usage without response text. Keep model identities, category rules, corpus, expected answers, scoring and threshold unchanged for the rerun.
+- Allowed paths: router/clients.ts; directly affected tests/ for router, task, simulator and production job verification; docs/PRODUCT_SPEC.md; EVALUATION.md; WORK.md; new reports/development-evaluation-nim-format.md and evidence/routing/benchmark-dev-nim-format*; new evidence/checks/nim-format*; ignored scratch/nim-format-fix/. Preserve all previous evaluation/audit/check artifacts. No dependencies, unrelated parser/label fixes, deployment configuration, PROCESS_LOG.md, merge or push.
+- Verification: actual shared-client requests from the benchmark and production task entrypoint, exact response-format/schema transmission, refusal of schema-shaped answers, safe failure reasons and retained usage, 404 fallback/429/privacy/date checks, production writing/time schemas. Commit the tested fix before inference; freeze source/settings/hashes and rerun only NIM T1-T3 on the 231 dev emails (295 eligible rows), with unique coverage/checkpoints/native exit verification and comparison to both prior NIM runs.
+- Documentation: EVALUATION.md indexes the original November 3 evaluation, audited fixes, the November 5 second evaluation, the answer-format diagnosis and this NIM-only follow-up. Reports retain their own measurements. Shared production source is verified locally; the current running cloud image is not changed or claimed verified by this work.
+
 ## P5-7 development rerun after audited fixes — review
 
 - Status: requested real development measurement complete at evaluated commit cc69928 (full SHA in the manifest); native Node exit 0. Integrity PASS covers 800 unique eligible rows, 231 development emails, checkpoint equivalence, recomputed metrics, application normalization and preserved source/corpus/original artifacts. This is a component benchmark; it does not close P5-7 or qualify the deployed assistant.

@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-03: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-05: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -135,6 +135,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L52 | Pre-run acceptance, soak, window bounds and private export boundary | 12.2-12.4 |
 | L53 | Reviewed label meanings and shared model instructions | 6.1, 5.10 |
 | L54 | Benchmark output contracts and wording-family isolation | 11.1; SIMULATOR_SPEC 15 |
+| L55 | Shared NIM answer-format enforcement and safe rejection diagnostics | 5.2 |
 
 ## 1. Overview
 
@@ -470,6 +471,8 @@ A failure at steps 6, 8 stops the boot with a nonzero exit and attempts an owner
 
 - Agent: OpenAI OAuth through `openclaw models auth login --provider openai`, model ref `openai/<id>` (V; Codex refs are `openai/...`, `openai-codex/...` is legacy). Fallback: `ollama/<gemma tag>` in `agents.defaults.model.fallbacks` (documented ref format; use in the primary fallbacks list is U). The laptop and the instance have separate sign-ins (assignment 3.1).
 - Pipeline cloud: NVIDIA NIM through the OpenAI-compatible endpoint, model ID from the current catalog, plus a backup model for HTTP 404.
+- L55: evaluation adapters and production jobs use the same NIM client. It sends each task's exact JSON schema through the provider's strict `json_schema` response format and requests the answer object directly. It retains local schema/date/source validation, retry limits, redaction and the HTTP-404 backup rule. Provider-enforced formatting is verified on the configured primary endpoint (F76, P); production rollout is separate from local source verification.
+- NIM failure records distinguish unreadable response text, the wrong answer shape and invalid dates with fixed reason codes. They retain supplied token usage and allowlisted completion reasons, never raw response text, arbitrary model-returned keys, credentials or email content. An unsupported response format fails the existing call/fallback path; it does not silently switch to arbitrary-JSON mode.
 - Pipeline local: Gemma through Ollama's native API with `think: false` and a JSON schema in `format`. Prompts are short.
 - Jev: TypeSafe Jev through the Vercel AI Gateway evaluate API. Request shape, probabilities and dated usage/pricing are verified (F70); rate limits and exhausted-credit billing remain U (F71). Its primary-classifier gate remains closed without held-out qualification.
 
@@ -1291,3 +1294,4 @@ Priority order.
 | F73 | ownerAllowFrom silently drops tested non-owner native diagnostics; plugin commands require their own sender checks | evidence/checks/s0-3-telegram.txt | P (single-account test); U (real second account) |
 | F74 | Cloud Run Instances rejects container `livenessProbe`; use the startup probe and application supervisor | Phase 1 API rejection, `evidence/checks/cloud-platform.txt` | V |
 | F75 | Native Ollama requests use params.num_ctx or model contextTokens; contextWindow alone is metadata. params.think controls native thinking | Pinned image /app/docs/providers/ollama/advanced.md; assignment/Assignment_3_Setup_Recommendations.pdf section 4.2 | V (pinned documentation and evidence/checks/native-ollama-config.txt); U (deployed full tool-turn context measurement) |
+| F76 | NIM's `json_object` mode permits any valid JSON; exact answer fields require a supplied schema. The configured primary endpoint accepts strict `response_format.type=json_schema`; isolated live probes enforce a field value against a conflicting written instruction. | NVIDIA structured-generation documentation; reports/development-evaluation-nim-format.md | P (primary endpoint diagnostic probes; full rerun, all production schemas and hosted rollout not yet verified) |
