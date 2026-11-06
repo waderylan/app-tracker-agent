@@ -13,18 +13,18 @@
 ## Verify and redeploy
 
 - Inspect current image, health, credentials, Telegram and cloud-to-laptop Gemma access. Build the reviewed source, deploy its immutable image and verify the running digest.
-- Result: first rollout PASS at 22a5865; actual running digest matches the published image. Local plugin, image startup/snapshot/restore and recovery checks pass. The pre-deployment shutdown snapshot manifest checksum passes. A verification fix found during the live fault test awaits rollout.
+- Result: PASS. Source a561e3b runs at the verified immutable image in docs/DEPLOYMENT.md. Startup OAuth, tool access and actual Gemma inference pass. Local plugin, image startup/snapshot/restore and recovery checks pass. The pre-deployment shutdown snapshot manifest checksum passes.
 
 ## Gemma reliability
 
 - Fix the reported local-model outage; verify automatic connection repair and processing of queued private work.
-- Result: two controlled outages queue private emails, restore traffic and finish the work locally; backlog returns to zero. Both fail supervisor confirmation. Logs identify a timing error: the supervisor checks before Tailscale finishes reconnecting, then mislabels that failure as inference. The repair now waits a bounded time before requiring an actual completed Gemma answer. Separate checks also prevent socket reuse and acceptance of incomplete/wrong-model replies. A third live fault test remains pending.
+- Result: two controlled outages queue private emails, restore traffic and finish the work locally; backlog returns to zero. Both fail supervisor confirmation. Logs identify a timing error: the supervisor checks before Tailscale finishes reconnecting, then mislabels that failure as inference. The repair now waits a bounded time before requiring an actual completed Gemma answer. Separate checks also prevent socket reuse and acceptance of incomplete/wrong-model replies. The third live fault test PASSES: the supervisor certifies a completed Gemma answer, the private email completes locally and backlog returns to zero. Repair takes 6.7 seconds once triggered. Evidence: evidence/checks/phase6-gemma-recovery.json; both earlier failures remain preserved.
 - Laptop: plugged-in idle sleep changes from 60 minutes to never. Battery idle sleep remains 10 minutes; lid settings remain unchanged. This prevents plugged-in idle sleep from making Gemma unavailable.
 
 ## Real Gmail scenario
 
 - Deliver a small fictional application receipt, interview invitation, deadline reminder, genuine offer, rejection and administrative acknowledgement. Inspect Gmail, Telegram and saved job records.
-- Result: Google read access PASS. One private recovery email is imported and processed. Eight job-scenario messages remain prepared for import.
+- Result: Google read access PASS. Three private recovery emails are imported and processed across the fault tests. Eight job-scenario messages and one no-attendee calendar fixture are now imported; production processing is running.
 
 ## Real Calendar scenario
 

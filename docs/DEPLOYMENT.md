@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-03T06:36:36.701Z**. The Instance reports Running, generation 10, with the Phase 4 image below. Public readiness and WebSocket transport, actual OpenAI OAuth and Gemma inference, eleven effective tools, five command jobs, live Google sources, automatic interview matching/reminder, cached prep/search, reports, weather, privacy routing and scheduler idempotency passed. No outbound mail or application calendar creation occurred. Evidence: [deployment](../evidence/checks/phase4-deployment.json), [live jobs/tools](../evidence/checks/phase4-live-deployed.json).
+Last live check: **2026-11-06T04:34:28.827Z**. The instance runs source `a561e3b` at the immutable image below. Startup verifies cloud OAuth, effective tools and actual Gemma inference. A controlled cloud-connection outage queues private work, repairs the connection automatically and finishes that work locally. The official 48-hour window has not started. Evidence: [deployment](../evidence/checks/phase6-deployment.json), [Gemma recovery](../evidence/checks/phase6-gemma-recovery.json). The broader [live walkthrough](../reports/phase6-live-walkthrough.md) records each separate result.
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-03T06:36:36.701Z**. The Instance reports Running, gen
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main` includes Phase 4 and its verified deployment. The running image was built from code `cd2aff9`; deployment verification was committed at `dc30b9d`. |
-| Latest verified healthy boot | `ef565805-ad85-472f-bdbb-19d2da43fd29` |
+| Implementation checkout | `main` includes the Phase 5 closeout and Gemma repair. The running image is built from `a561e3b`; the worktree is `phase/6`. |
+| Latest verified healthy boot | `f47d7c85-efb0-4a65-a3d8-fb467dfc4b24` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:14b92b883eeba55f61b50414f49c9c59012dc2d9071c734ac46d68baa20bab43
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:7e0718c1e0dabfd794ad67554036da6e188c75d07fd5407331a8264ef8ae211a
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -36,8 +36,15 @@ The instance runs continuously, including idle time. Google describes its CPU al
 
 ## Runtime verification
 
-- Runtime code validates the durable GCS FUSE mount, repairs confirmed Tailscale/forwarder transport failures and sets native Gemma context/thinking explicitly. Cloud verification of these controls remains P6-3/P6-4; the image and named checks above define deployed evidence.
+- Runtime code validates the durable GCS FUSE mount, repairs confirmed Tailscale/forwarder transport failures and sets native Gemma context/thinking explicitly. The controlled Gemma recovery check verifies transport repair and queued local processing. Full P6-3/P6-4 acceptance, including the complete tool/failover and restart checks, remains separate.
 - Deployment uses the procedure below. PRODUCT_SPEC sections 12.2-12.4 define run admission and recovery acceptance. Snapshot restore clears device pairing; required external devices need approval before the window.
+
+## Gemma operating requirements
+
+- Keep the laptop powered, awake and connected. Plugged-in idle sleep is disabled; battery idle sleep remains ten minutes and lid behavior is unchanged. A powered-off or disconnected laptop cannot serve Gemma.
+- The former deployed image lacks the source repair supervisor. The new image checks the cloud connection and restarts its network components after confirmed transport failures.
+- Tailscale can take several seconds to reconnect. Recovery waits for readiness with at most twelve checks, then requires a completed answer from `gemma4:e4b` over a fresh connection. Shutdown cancels the wait. Repeated repair is limited by the existing three-hour cooldown.
+- Private work remains queued locally during an outage. A real private email completes after the controlled repair with no NIM/Jev route. The earlier failed confirmation checks remain preserved in the walkthrough evidence. Historical notices do not identify the cause of every past outage.
 
 ## Available interfaces
 
@@ -51,7 +58,7 @@ The instance runs continuously, including idle time. Google describes its CPU al
 
 The eleven project tools and `/approve`, `/reject`, `/pending`, `/jobstatus`, `/forget` commands are implemented. Drafts and calendar proposals remain pending until an authenticated approver command. Google reads use William's existing pipeline grant; the read adapter remains read-only. Five skills and the synthetic persona are installed, and existing placeholder workspace files upgrade while retaining Learned entries and owner edits.
 
-The deployment check processed six main labeled test emails and one additional allowlisted follow-up receipt through the production job factory and persistent state. Source times matched exactly; the calendar invitation linked automatically and produced a Telegram reminder with cached prep. Follow-up stayed a pending draft. Actual morning/evening reports reached Telegram; repeats and a real scheduler poll produced no duplicate alerts, prep or search requests. Registered job/email/calendar/weather tools and wrong-channel approval refusal passed. The test-only no-attendee calendar event was removed; labeled test messages remain under the owner's instruction.
+The earlier Phase 4 deployment check processed six main labeled test emails and one additional allowlisted follow-up receipt through the production job factory and persistent state. Source times matched exactly; the calendar invitation linked automatically and produced a Telegram reminder with cached prep. Follow-up stayed a pending draft. Actual morning/evening reports reached Telegram; repeats and a real scheduler poll produced no duplicate alerts, prep or search requests. Registered job/email/calendar/weather tools and wrong-channel approval refusal passed. The test-only no-attendee calendar event was removed; labeled test messages remain under the owner's instruction.
 
 Five automatic command jobs are active: poll every ten minutes, briefing, recap, hourly snapshot and hourly logexport. Briefing attempts are 07:30, 07:45 and 08:15 Los Angeles time; recap attempts are 18:30, 18:45 and 19:15. A successful daily marker suppresses repeats. Scheduler candidate ticks outside those report slots exit without generating a report. Drafts and calendar proposals still require approval.
 

@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "status": "in_progress",
+  "at": "2026-11-06T04:34:28.827Z",
+  "source_revision": "a561e3b",
+  "worktree": "phase-6",
+  "checks": {
+    "merge_push": {
+      "status": "PASS",
+      "remote_main": "22a5865378821b11cae93e26698f24a8b6bcb6d3"
+    },
+    "local_plugin": {
+      "status": "PASS"
+    },
+    "local_image_startup_restore": {
+      "status": "PASS"
+    },
+    "local_recovery_checks": {
+      "status": "PASS"
+    },
+    "pre_deploy_snapshot_manifest": {
+      "status": "PASS"
+    },
+    "deployment": {
+      "status": "PASS",
+      "evidence": "evidence/checks/phase6-deployment.json",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:7e0718c1e0dabfd794ad67554036da6e188c75d07fd5407331a8264ef8ae211a",
+      "boot_id": "f47d7c85-efb0-4a65-a3d8-fb467dfc4b24"
+    },
+    "gemma_recovery": {
+      "status": "PASS",
+      "evidence": "evidence/checks/phase6-gemma-recovery.json",
+      "initial_failures_preserved": true,
+      "private_cloud_routes": 0,
+      "backlog_after": 0
+    },
+    "laptop_power": {
+      "status": "PASS",
+      "ac_idle_sleep_before_seconds": 3600,
+      "ac_idle_sleep_after_seconds": 0,
+      "battery_idle_sleep_seconds": 600,
+      "lid_policy_changed": false
+    },
+    "second_account": {
+      "status": "DEFERRED",
+      "reason": "Owner reports instructor has not decided how to handle a second Telegram account; not a pass or waiver"
+    },
+    "gmail_scenario": {
+      "status": "pending",
+      "planned_job_messages": 8,
+      "planned_private_messages": 1
+    },
+    "calendar_scenario": {
+      "status": "pending"
+    },
+    "human_approval": {
+      "status": "pending"
+    },
+    "proactive_delivery": {
+      "status": "pending"
+    },
+    "controlled_restart": {
+      "status": "pending"
+    }
+  },
+  "boundaries": {
+    "nim_benchmark_retries": false,
+    "jev_enabled": false,
+    "official_48h_run_started": false,
+    "new_accounts_created": false
+  }
+}
