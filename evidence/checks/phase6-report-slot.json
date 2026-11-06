@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "at": "2026-11-06T07:21:25.086Z",
+  "job": "briefing",
+  "job_argv": [
+    "/usr/local/bin/node",
+    "/opt/a3/pipeline/run.ts",
+    "briefing",
+    "--scheduled"
+  ],
+  "native_exit": 0,
+  "status": "ok",
+  "completed": true,
+  "outside_report_slot_observed": true,
+  "fresh_delivery": false,
+  "boundary": "Operator invokes the real scheduler declaration; the actual scheduled command skips outside its slot. Earlier daily delivery markers are preserved."
+}

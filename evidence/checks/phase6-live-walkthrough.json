@@ -1,8 +1,8 @@
 {
   "v": 1,
-  "status": "in_progress",
-  "at": "2026-11-06T04:34:28.827Z",
-  "source_revision": "a561e3b",
+  "status": "completed_with_failures",
+  "at": "2026-11-06T07:13:12.072Z",
+  "source_revision": "8e53c84",
   "worktree": "phase-6",
   "checks": {
     "merge_push": {
@@ -23,9 +23,7 @@
     },
     "deployment": {
       "status": "PASS",
-      "evidence": "evidence/checks/phase6-deployment.json",
-      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:7e0718c1e0dabfd794ad67554036da6e188c75d07fd5407331a8264ef8ae211a",
-      "boot_id": "f47d7c85-efb0-4a65-a3d8-fb467dfc4b24"
+      "evidence": "evidence/checks/phase6-deployment.json"
     },
     "gemma_recovery": {
       "status": "PASS",
@@ -46,21 +44,55 @@
       "reason": "Owner reports instructor has not decided how to handle a second Telegram account; not a pass or waiver"
     },
     "gmail_scenario": {
-      "status": "pending",
-      "planned_job_messages": 8,
-      "planned_private_messages": 1
+      "status": "PARTIAL",
+      "raw_labels_correct": 8,
+      "application_labels_correct": 7,
+      "total": 8,
+      "evidence": "evidence/checks/phase6-gmail-calendar.json"
     },
     "calendar_scenario": {
-      "status": "pending"
+      "status": "PASS",
+      "evidence": "evidence/checks/phase6-approved-state.json"
     },
     "human_approval": {
-      "status": "pending"
+      "status": "PASS",
+      "evidence": "evidence/checks/phase6-human-approved-writes.json",
+      "initial_failure": "evidence/checks/phase6-approval-initial.json"
     },
     "proactive_delivery": {
-      "status": "pending"
+      "status": "PASS",
+      "evidence": "evidence/checks/phase6-proactive.json",
+      "scope": "Fresh automatic information-request alert; initial scenario alerts use an operator-invoked poll."
     },
     "controlled_restart": {
-      "status": "pending"
+      "status": "PASS_WITH_RECORDED_CLI_FAILURE",
+      "evidence": "evidence/persistence/phase6-restart.json",
+      "failed_cli": "evidence/persistence/phase6-cli-start-failure.json",
+      "verified_method": "v2 Instance:start"
+    },
+    "fresh_daily_report": {
+      "status": "DEFERRED",
+      "reason": "Outside the new-image report slot; earlier daily markers remain intact.",
+      "slot_guard": "evidence/checks/phase6-report-slot.json"
+    },
+    "gemma_agent_turns": {
+      "status": "PASS",
+      "evidence": "evidence/checks/phase6-agent-turns.json",
+      "cold_load": "not measured",
+      "automatic_OpenAI_failover": "not induced"
+    },
+    "nim_availability": {
+      "status": "PARTIAL",
+      "successful_attempts": 23,
+      "http_429": 9,
+      "invalid_json": 1,
+      "evidence": "evidence/routing/phase6-provider-results.json"
+    },
+    "prep": {
+      "status": "PARTIAL",
+      "cached_record": "rpq13g0",
+      "uncached_record": "r6nkfce",
+      "evidence": "evidence/checks/phase6-prep-observed.json"
     }
   },
   "boundaries": {
@@ -68,5 +100,17 @@
     "jev_enabled": false,
     "official_48h_run_started": false,
     "new_accounts_created": false
-  }
+  },
+  "routing_window": {
+    "start": "2026-11-06T03:58:41.000Z",
+    "end": "2026-11-06T07:15:29.141Z"
+  },
+  "remaining_errors": [
+    "Correct offer changed to other_job and decision deadline removed",
+    "Relative today wording uses the wrong day for Pacific time",
+    "Mossfen prep remains uncached after blocked search attempts"
+  ],
+  "failure_inventory": "evidence/checks/phase6-failure-inventory.json",
+  "billing": "unmeasured",
+  "phase6_complete": false
 }

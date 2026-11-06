@@ -1,6 +1,6 @@
 # Evaluation
 
-## Current result: Phase 5 remains open
+## Phase 5 result: final measurement is partial
 
 - P5-6 simulator acceptance passes. P5-7 has complete Gemma and Jev measurements; NIM stops at the owner request after provider refusals. The full Phase 5 gate remains blocked.
 - The fresh test set has 561 emails. The run records 1,707 unique predictions out of 1,946 planned. The remaining 239 NIM predictions have no completed result. [Run protocol](reports/phase5-closeout.md), [measured tables](reports/performance-comparison.md), [validation](evidence/checks/phase5-final-validation.json).
@@ -18,6 +18,11 @@
 - Jev returns raw decisions quickly: median 204 ms. Its raw label/stage decision is correct on 507/510; the frozen 0.8 threshold retains 506/510, all jointly correct. Small lower-confidence bins exceed the overconfidence limit. Shared application errors still fail the rare-class bars, so Jev remains disabled in production.
 - Actual billing is unmeasured, not $0. Captured usage and the dated Jev list-price equivalent remain separate.
 
+## Phase 6 live checks
+
+- Gemma connection repair, real agent tool calls, owner-approved Gmail/Calendar writes and restored state pass. The live scenario also reproduces the application offer error; local-day wording and one uncached interview-prep record remain wrong. NIM still refuses some calls. [Complete walkthrough and results](reports/phase6-live-walkthrough.md).
+- These operational checks include repairs. They do not rescore the frozen component results above or establish the official 48-hour run. Additional-account testing remains deferred under the instructor question recorded in the walkthrough.
+
 ## Evaluation sequence
 
 Dates use America/Los_Angeles; evidence timestamps use UTC. This is assistant development, not model-weight training.
@@ -29,6 +34,7 @@ Dates use America/Los_Angeles; evidence timestamps use UTC. This is assistant de
 | Second full development evaluation | November 5, 2026 | 800 predictions at cc69928; NIM answer-format failures and a separate time-parser regression | [Second evaluation](reports/development-evaluation-after-fixes.md) |
 | NIM diagnosis and development follow-up | November 5, 2026 | Shared production/evaluation answer-format fix; 295 NIM predictions at 99bb774 | [NIM follow-up](reports/development-evaluation-nim-format.md) |
 | Fresh held-out component measurement | November 5, 2026 | Frozen dda738f; Gemma/Jev complete, NIM partial and deferred; no post-score fixes | [Phase 5 closeout](reports/phase5-closeout.md) |
+| Production walkthrough | November 5, 2026 | Real dedicated accounts; Gemma recovery, agent turns, human approvals and restart; failures and repairs retained | [Live results](reports/phase6-live-walkthrough.md) |
 
 ## Reading and preserving the evidence
 

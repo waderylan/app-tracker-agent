@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "ts": "2026-11-06T03:33:06.776Z",
+  "boot_id": "first",
+  "runtime": {
+    "uid": 1000,
+    "gid": 1000,
+    "node": "v24.22.1",
+    "capabilities": {
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000"
+    }
+  },
+  "limits": {
+    "memory": "2147483648",
+    "cpu": "100000 100000"
+  },
+  "state_dir": "/home/node/.openclaw",
+  "bucket_dir": "/mnt/agent-state",
+  "effective_tools": [
+    "calendar_list",
+    "calendar_propose",
+    "email_draft",
+    "email_get",
+    "email_list",
+    "jobs_get",
+    "jobs_list",
+    "jobs_stats",
+    "kb_propose",
+    "research_search",
+    "weather_forecast"
+  ],
+  "policy": {
+    "profile": "minimal",
+    "tool_search": false,
+    "terminal": false,
+    "background_writers": false
+  },
+  "passed": true,
+  "environment": "local-docker",
+  "production_image": "a3-phase1:local",
+  "image_id": "sha256:5e2c20aac6413b6ecbb7e9733412d3a89c19b9ffa83c7f2940b4930af6883188",
+  "real_model_probe": false
+}

@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "status": "PASS",
+  "stop_requested_at": "2026-11-06T06:57:46.577Z",
+  "shutdown_completed_at": "2026-11-06T06:58:00.877Z",
+  "old_boot_id": "b043f896-7fe8-44f7-880b-b69ec0ca6ccd",
+  "snapshot_path": "snapshots/2026-11-06T06-57-59-661Z-b043f896-7fe8-44f7-880b-b69ec0ca6ccd-4ec11ae3-7bc1-4546-9588-2337a6935ca4",
+  "logs_path": "logs/b043f896-7fe8-44f7-880b-b69ec0ca6ccd/2026-11-06T06-58-00-699Z-aa0c38ef-f77a-4558-988b-356a837ccb4a",
+  "manifest_sha256": "5d7a176123a5d2d67ebca7d6fbdc5ed945450f4959854f438b655df26d13ff00",
+  "database_count": 2,
+  "full_database_readback": "Outside this pre-start check; see the final restart evidence."
+}

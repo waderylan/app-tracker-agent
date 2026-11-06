@@ -60,7 +60,7 @@ export function deploymentPlan(options: CloudOptions) {
       },
       { id: 'inspect', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'describe', instance, ...scope, '--format=json'], effect: 'reads instance configuration; attended', verifiedLocally: false },
       { id: 'stop-for-flush-probe', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'stop', instance, ...scope], effect: 'stops instance; attended after pre-stop timestamp capture', verifiedLocally: false },
-      { id: 'start-for-restore-probe', executable: 'gcloud', argv: ['beta', 'run', 'instances', 'start', instance, ...scope], effect: 'starts instance; attended after successful stop', verifiedLocally: false },
+      { id: 'start-for-restore-probe', request: { method: 'POST', url: `https://run.googleapis.com/v2/projects/${project}/locations/${region}/instances/${instance}:start`, body: {} }, effect: 'starts instance through v2 after shutdown inspection; follow docs/DEPLOYMENT.md and verify a new healthy boot', executed: false },
     ],
     secretBindings: {
       environment: ['GATEWAY_PASSWORD', 'TELEGRAM_BOT_TOKEN', 'TAILSCALE_AUTHKEY', 'GOG_KEYRING_PASSWORD', 'NVIDIA_API_KEY', 'TAVILY_API_KEY', 'AI_GATEWAY_API_KEY'],

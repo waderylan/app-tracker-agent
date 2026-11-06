@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 1 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 2.8444
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 2 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 1.8447
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 3 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 266.5498
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 4 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 37.9233
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 5 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 28.6864
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 6 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 35.5575
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2510.3367

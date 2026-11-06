@@ -1,0 +1,140 @@
+{
+  "v": 1,
+  "status": "PASS",
+  "observed_at": "2026-11-06T04:45:36.300Z",
+  "source_message_id": "<p6-6b4c3de0-proactive-request@walkthrough.example>",
+  "email_id": "c749b5de9ea3d428",
+  "decision": {
+    "v": 1,
+    "ts": "2026-11-06T04:41:30.089Z",
+    "run_id": "7d3a289a-947d-4bfa-a913-78badf72dd0a",
+    "type": "email_processed",
+    "email_id": "c749b5de9ea3d428",
+    "triage": "job",
+    "triage_route": "rule",
+    "label": "info_request",
+    "stage": null,
+    "deadline": "2026-11-06T08:38:56.197Z",
+    "deadline_kind": "respond_by",
+    "event_start": null,
+    "event_end": null,
+    "record_id": "rpq13g0",
+    "provisional": true,
+    "duplicate_of": null
+  },
+  "poll": {
+    "v": 1,
+    "ts": "2026-11-06T04:41:31.804Z",
+    "run_id": "7d3a289a-947d-4bfa-a913-78badf72dd0a",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 1,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": false,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "prep_pending"
+    ],
+    "skipped_runs": 0
+  },
+  "routes": [
+    {
+      "v": 1,
+      "ts": "2026-11-06T04:41:28.393Z",
+      "run_id": "7d3a289a-947d-4bfa-a913-78badf72dd0a",
+      "type": "routing",
+      "email_id": "c749b5de9ea3d428",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "property": "rule",
+      "signals": [
+        "tracked_thread"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-06T04:41:28.644Z",
+      "run_id": "7d3a289a-947d-4bfa-a913-78badf72dd0a",
+      "type": "routing",
+      "email_id": "c749b5de9ea3d428",
+      "task": "classify",
+      "route": "nim",
+      "model": null,
+      "property": "accuracy_need",
+      "signals": [
+        "jev:gate_closed",
+        "http_429"
+      ],
+      "fallback_from": null,
+      "outcome": "429",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 23.2783000000054,
+      "tokens_in": null,
+      "tokens_out": null
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-06T04:41:29.788Z",
+      "run_id": "7d3a289a-947d-4bfa-a913-78badf72dd0a",
+      "type": "routing",
+      "email_id": "c749b5de9ea3d428",
+      "task": "classify",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "property": "availability",
+      "signals": [],
+      "fallback_from": "nim",
+      "outcome": "ok",
+      "provisional": true,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 997.1662450000003,
+      "tokens_in": 860,
+      "tokens_out": 69
+    }
+  ],
+  "alerts": [
+    {
+      "v": 1,
+      "ts": "2026-11-06T04:40:20.290Z",
+      "run_id": "7d3a289a-947d-4bfa-a913-78badf72dd0a",
+      "type": "alert_sent",
+      "key": "action_needed:rpq13g0:c749b5de9ea3d428:0",
+      "kind": "action_needed",
+      "record_id": "rpq13g0",
+      "threshold": null,
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "102"
+    }
+  ],
+  "owner_confirms_received": true,
+  "initial_operator_poll_run_id": "92bdfef6-0666-40aa-b816-ad3d7a3c5f17",
+  "boundary": "Fresh request arrives after the operator scenario poll. No operator poll is invoked between import and this automatic run. Fresh daily report delivery on the new image remains unmeasured."
+}

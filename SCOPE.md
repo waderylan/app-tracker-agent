@@ -146,6 +146,8 @@ Gate: `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
 | P6-9 | Demo, PROCESS_LOG (owner), ZIP, grader credentials | Docs | 11.5, 8.9 | `evidence/demo/demo.mp4` | not started | yes |
 
+Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-live-walkthrough.md). They do not complete the full Phase 6 gate or start the 48-hour window.
+
 ## Human gates
 
 Agents prepare scripts unattended. The owner runs them in these sessions.

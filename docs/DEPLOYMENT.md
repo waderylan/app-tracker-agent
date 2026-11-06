@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-06T04:34:28.827Z**. The instance runs source `a561e3b` at the immutable image below. Startup verifies cloud OAuth, effective tools and actual Gemma inference. A controlled cloud-connection outage queues private work, repairs the connection automatically and finishes that work locally. The official 48-hour window has not started. Evidence: [deployment](../evidence/checks/phase6-deployment.json), [Gemma recovery](../evidence/checks/phase6-gemma-recovery.json). The broader [live walkthrough](../reports/phase6-live-walkthrough.md) records each separate result.
+Last live check: **2026-11-06T07:13:12.072Z**. Source `8e53c84` runs at the immutable image below. Startup OAuth, eleven allowed tools and real Gemma inference pass. Owner-approved Gmail/Calendar writes, snapshot restore and repeat-processing checks pass. The official 48-hour window has not started. [Deployment](../evidence/checks/phase6-deployment.json), [restart](../evidence/persistence/phase6-restart.json), [walkthrough and remaining failures](../reports/phase6-live-walkthrough.md).
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-06T04:34:28.827Z**. The instance runs source `a561e3b
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main` includes the Phase 5 closeout and Gemma repair. The running image is built from `a561e3b`; the worktree is `phase/6`. |
-| Latest verified healthy boot | `f47d7c85-efb0-4a65-a3d8-fb467dfc4b24` |
+| Implementation checkout | `main` includes the Phase 5 closeout and Gemma repair. The running image is built from `8e53c84`; the worktree is `phase/6`. |
+| Latest verified healthy boot | `9d91529c-65c6-46cf-868c-33a09d71d77b` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:7e0718c1e0dabfd794ad67554036da6e188c75d07fd5407331a8264ef8ae211a
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:f86e1b4fc24cfe993f0dc2cac11fb33b44c8bf4be0caab8e7bdbe6d0fe48b18d
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -56,13 +56,15 @@ The instance runs continuously, including idle time. Google describes its CPU al
 | External administrative CLI | Use a signed device identity and obtain host approval for the requested operator scopes. |
 | Read-only public checks | GET `/startupz` and `/readyz`; the transport probe below also checks WebSocket upgrade. |
 
+The agent catalog includes the configured Gemma fallback; an omitted fallback fails configuration validation. Project `/jobapprove` and `/jobreject` avoid OpenClaw's native approval handler.
+
 The eleven project tools and `/jobapprove`, `/jobreject`, `/pending`, `/jobstatus`, `/forget` commands are implemented. Drafts and calendar proposals remain pending until an authenticated approver command. Google reads use William's existing pipeline grant; the read adapter remains read-only. Five skills and the synthetic persona are installed, and existing placeholder workspace files upgrade while retaining Learned entries and owner edits.
 
 The earlier Phase 4 deployment check processed six main labeled test emails and one additional allowlisted follow-up receipt through the production job factory and persistent state. Source times matched exactly; the calendar invitation linked automatically and produced a Telegram reminder with cached prep. Follow-up stayed a pending draft. Actual morning/evening reports reached Telegram; repeats and a real scheduler poll produced no duplicate alerts, prep or search requests. Registered job/email/calendar/weather tools and wrong-channel approval refusal passed. The test-only no-attendee calendar event was removed; labeled test messages remain under the owner's instruction.
 
 Five automatic command jobs are active: poll every ten minutes, briefing, recap, hourly snapshot and hourly logexport. Briefing attempts are 07:30, 07:45 and 08:15 Los Angeles time; recap attempts are 18:30, 18:45 and 19:15. A successful daily marker suppresses repeats. Scheduler candidate ticks outside those report slots exit without generating a report. Drafts and calendar proposals still require approval.
 
-Actual second-account Telegram approver checks and approved Google writes remain attended and unperformed. The Phase 3 executable gate now passes following the [fixed frozen development regression](../reports/routing-eval-50-fixed.md); the original failed evaluation remains unchanged. This does not qualify the full held-out benchmark, unseen-email accuracy or Jev; Jev remains closed.
+Owner-approved Google writes pass in the [live walkthrough](../reports/phase6-live-walkthrough.md). Additional-account checks remain deferred pending the instructor question recorded there. The earlier Phase 3 gate passes its [fixed development regression](../reports/routing-eval-50-fixed.md); it does not qualify unseen-email accuracy or Jev. Jev remains closed.
 
 Full-inbox `email_list` currently rescans Gmail for each returned row. The deployed check passed but was slow; the review packet records batching as a proposed follow-up.
 
@@ -232,14 +234,25 @@ A password authenticates the connection; approved device identity supplies the r
 
 Operational snapshots are private and must not enter shared evidence or the submission ZIP. They use consistent SQLite backup, a file manifest and completion checksums. Restore selects a complete validated snapshot. The retained OpenAI OAuth profile is the explicit credential exception; device pairing and other credential classes are filtered. Workspace files persist in the bucket.
 
-For an authorized restart, capture the UTC request time, stop, wait for Stopped and inspect the shutdown receipt before starting. Check `logs/<boot-id>/shutdown.json` and its referenced completed snapshot. The tested flush completes in about 7.5 seconds after a stop request; a configurable 60-second grace value is not verified in API readback.
+For an authorized restart, capture the UTC request time, stop, wait for Stopped and inspect the shutdown receipt before starting. Check `logs/<boot-id>/shutdown.json` and its referenced completed snapshot. The Phase 6 flush completes 14.3 seconds after the recorded request; a configurable 60-second grace value is not verified in API readback.
 
 ```powershell
 gcloud beta run instances stop job-assistant --project=csci-599-hw3 --region=us-west1 --quiet
-gcloud beta run instances start job-assistant --project=csci-599-hw3 --region=us-west1 --quiet
 ```
 
-These are two ordered operations. Inspect the receipt between them. After start, check the new boot ID, `state_restored`, `healthy`, public readiness and model probes. Approve devices again when recovery clears their pairing.
+After checking the completed receipt and snapshot, start through the [documented v2 API](https://docs.cloud.google.com/run/docs/instances/create-and-manage-instances#start_or_restart_an_instance):
+
+```powershell
+$restartToken = gcloud auth print-access-token --project=csci-599-hw3
+try {
+    $restartOperation = Invoke-RestMethod -Method Post -Uri 'https://run.googleapis.com/v2/projects/csci-599-hw3/locations/us-west1/instances/job-assistant:start' -Headers @{ Authorization = "Bearer $restartToken" } -ContentType 'application/json' -Body '{}'
+    $restartOperation | Select-Object name,done
+} finally {
+    Remove-Variable restartToken
+}
+```
+
+Stop and start are ordered operations. SDK 587.0.0 uses v1 for its start command; in this rehearsal it returns exit 0 while the instance remains stopped. The v2 request initiates a new boot. The [failed CLI start](../evidence/persistence/phase6-cli-start-failure.json) remains preserved. HTTP 200 acknowledges the request; it does not prove readiness. Require the expected actual image, a new boot ID, `state_restored`, `healthy`, public readiness and model probes within the ten-minute startup allowance. Approve devices again when recovery clears their pairing.
 
 ## Deploy a change
 
@@ -267,12 +280,17 @@ If a fresh Instance is needed, first obtain a verified snapshot and save its con
 
 ## Evidence and maintenance
 
-- [phase4-deployment.json](../evidence/checks/phase4-deployment.json): current digest/readback, preserved resources, verified shutdown snapshot and restored boot.
-- [phase4-live-deployed.json](../evidence/checks/phase4-live-deployed.json): actual production jobs, live sources/providers, owner Telegram, tools, automatic linking and repeat guards.
-- [phase4-startup-cloud.json](../evidence/isolation/phase4-startup-cloud.json), [phase4-gemma-cloud.json](../evidence/routing/phase4-gemma-cloud.json), [phase4-gateway-cloud.json](../evidence/checks/phase4-gateway-cloud.json): current boot isolation, tailnet inference and public transport.
-- [phase4-live-fixed.json](../evidence/checks/phase4-live-fixed.json): pre-deployment local live verification.
+- [phase6-deployment.json](../evidence/checks/phase6-deployment.json): current image/readback and preserved resource bindings.
+- [phase6-restart.json](../evidence/persistence/phase6-restart.json): database checksums, restored state, model inference and duplicate prevention; the failed CLI start remains separately preserved.
+- [phase6-startup-cloud.json](../evidence/checks/phase6-startup-cloud.json), [phase6-gemma-startup-cloud.json](../evidence/checks/phase6-gemma-startup-cloud.json), [phase6-final-gateway.json](../evidence/checks/phase6-final-gateway.json): current boot isolation, local inference and public transport.
+- [phase6-live-walkthrough.md](../reports/phase6-live-walkthrough.md): real-account results, provider refusals and deferred acceptance.
 
 Earlier named runs remain historical:
+
+- [phase4-deployment.json](../evidence/checks/phase4-deployment.json): Phase 4 digest/readback, preserved resources, shutdown snapshot and restored boot.
+- [phase4-live-deployed.json](../evidence/checks/phase4-live-deployed.json): actual production jobs, live sources/providers, owner Telegram, tools, automatic linking and repeat guards.
+- [phase4-startup-cloud.json](../evidence/isolation/phase4-startup-cloud.json), [phase4-gemma-cloud.json](../evidence/routing/phase4-gemma-cloud.json), [phase4-gateway-cloud.json](../evidence/checks/phase4-gateway-cloud.json): Phase 4 isolation, tailnet inference and public transport.
+- [phase4-live-fixed.json](../evidence/checks/phase4-live-fixed.json): pre-deployment local live verification.
 
 - [phase3-deployment.json](../evidence/checks/phase3-deployment.json): Phase 3 image readback, preserved identity/resources, snapshot and model/startup checks.
 - [phase3-live-tools.json](../evidence/checks/phase3-live-tools.json): authenticated inventory, Google reads, empty-inbox poll, registered read tools, weather, wrong-channel approval refusal and migrated workspace.

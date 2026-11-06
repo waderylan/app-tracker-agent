@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "at": "2026-11-06T06:52:51.298Z",
+  "status": "PASS",
+  "checks": {
+    "exactly_one_sent": true,
+    "exactly_one_calendar": true,
+    "start": true,
+    "end": true,
+    "no_attendees": true,
+    "subject": true,
+    "body": true,
+    "designated_recipient": true,
+    "sent_label": true
+  },
+  "gmail_id": "1a1af9db0dc40f8b",
+  "calendar_event_id": "o8f92pcfsjfvn09u0vinidfbc0",
+  "start": "2026-11-06T10:00:00-08:00",
+  "end": "2026-11-06T10:30:00-08:00",
+  "source": "Actual Google reads after the owner sends /jobapprove gpex3y and /jobapprove p3x25k in Telegram."
+}
