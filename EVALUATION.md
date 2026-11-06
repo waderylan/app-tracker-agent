@@ -1,6 +1,21 @@
 # Evaluation
 
-## Phase 5 result: final measurement is partial
+## November 6 NIM retry: complete; provider refusals return
+
+- Both NIM runs complete with unique coverage and native exit 0 at frozen revision f74add6. Code, prompts, models, settings, expected answers and both datasets remain unchanged. This measures service recovery and component accuracy; it does not retrain a model or test the deployed assistant.
+
+| Dataset | Predictions | Screening correct | Raw categories correct | Application categories correct | Complete extraction | Failed calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| Development: 231 emails | 295/295 | 62/64 | 195/210 (92.9%) | 195/210 (92.9%) | 21/21 | 8: seven cutoffs, one timeout |
+| Final set: 561 emails | 718/718 | 134/157 | 454/510 (89.0%) | 429/510 (84.1%) | 5/51 | 75: 63 refusals, ten cutoffs, two timeouts |
+
+- **NIM is not fully reliable.** NVIDIA starts returning HTTP 429 near the end of the final run, after about 1,000 recorded inference attempts in this session. It refuses 17 classifications and 46 extraction calls. The exact limit and reset time remain unmeasured. All five returned extraction answers are correct; refused calls have no model answer.
+- Development raw classification falls from the previous 201/210 to 195/210 as failed calls rise from two to eight. Accuracy among usable replies stays almost unchanged. On the same 80 final-set classifications that return usable answers yesterday, today's raw correctness stays 78/80; the much larger full score primarily reflects better response coverage.
+- Model and application problems remain separate: NIM misses 23 job emails during final-set screening and returns 27 readable wrong categories. The application changes 27 correct category decisions into wrong ones and repairs two wrong decisions. It discards 13 of NIM's 51 correct offer labels.
+- [Development report](reports/development-evaluation-nim-retry-2026-11-06.md) and [final-set report](reports/final-evaluation-nim-retry-2026-11-06.md) own per-class, stage/time, source-copy, latency/usage, refused-case CSVs and failure inventories. [Evidence validation passes](evidence/checks/nim-retry-2026-11-06-final-validation.json). A separate 21-prediction attempt stops at the owner-requested pause and stays preserved; the resumed native run starts fresh.
+- P5-7 now has complete NIM retry coverage, but service failures and category-recall failures still prevent acceptance. Gemma/Jev are not rerun; Jev remains disabled. Billing is unmeasured. Yesterday's partial results remain intact, and no fix pass follows this measurement.
+
+## November 5 Phase 5 result: final measurement is partial
 
 - P5-6 simulator acceptance passes. P5-7 has complete Gemma and Jev measurements; NIM stops at the owner request after provider refusals. The full Phase 5 gate remains blocked.
 - The fresh test set has 561 emails. The run records 1,707 unique predictions out of 1,946 planned. The remaining 239 NIM predictions have no completed result. [Run protocol](reports/phase5-closeout.md), [measured tables](reports/performance-comparison.md), [validation](evidence/checks/phase5-final-validation.json).
@@ -35,6 +50,7 @@ Dates use America/Los_Angeles; evidence timestamps use UTC. This is assistant de
 | NIM diagnosis and development follow-up | November 5, 2026 | Shared production/evaluation answer-format fix; 295 NIM predictions at 99bb774 | [NIM follow-up](reports/development-evaluation-nim-format.md) |
 | Fresh held-out component measurement | November 5, 2026 | Frozen dda738f; Gemma/Jev complete, NIM partial and deferred; no post-score fixes | [Phase 5 closeout](reports/phase5-closeout.md) |
 | Production walkthrough | November 5, 2026 | Real dedicated accounts; Gemma recovery, agent turns, human approvals and restart; failures and repairs retained | [Live results](reports/phase6-live-walkthrough.md) |
+| NIM development and final-set retries | November 6, 2026 | Unchanged source at f74add6; 295 development and 718 final predictions complete; 63 late provider refusals; paused attempt stays separate | [Development](reports/development-evaluation-nim-retry-2026-11-06.md), [final set](reports/final-evaluation-nim-retry-2026-11-06.md) |
 
 ## Reading and preserving the evidence
 

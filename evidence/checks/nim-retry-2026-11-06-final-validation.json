@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-06T19:31:02.639Z",
+  "evaluated_revision": "f74add61da4c9b11a8a969245a454b956eb9a3bb",
+  "checks": {
+    "development_complete": true,
+    "final_complete": true,
+    "development_native_exit": true,
+    "final_native_exit": true,
+    "development_checkpoint_unchanged": true,
+    "final_checkpoint_matches": true,
+    "paused_checkpoint_preserved": true,
+    "paused_native_reservation_preserved": true,
+    "source_corpus_unchanged": true,
+    "prior_tracked_evaluation_artifacts_unchanged": true,
+    "development_metrics_recompute": true,
+    "final_metrics_recompute": true,
+    "development_integrity_passes": true,
+    "final_integrity_passes": true,
+    "refused_cases_match": true,
+    "refusals_task_totals_match": true,
+    "no_active_evaluators": true,
+    "credential_scan_passes": true
+  },
+  "credential_scan": {
+    "key_names": [
+      "NVIDIA_API_KEY"
+    ],
+    "files_scanned": 35,
+    "matches": 0
+  },
+  "changed_frozen_paths": [],
+  "limits": "Integrity PASS is not model-quality, service reliability, deployment or Phase 5 acceptance. Existing code tests are not repeated because implementation is unchanged. Actual billing and provider limit/reset remain unmeasured."
+}

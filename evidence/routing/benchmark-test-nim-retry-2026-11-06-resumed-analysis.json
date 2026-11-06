@@ -1,0 +1,2716 @@
+{
+  "prior": "benchmark-test.json",
+  "current": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed.json",
+  "metrics": {
+    "previous": [
+      {
+        "adapter": "nim",
+        "task": "T1",
+        "correct": 138,
+        "total": 157,
+        "errors": 0,
+        "tokens_in": 39995,
+        "tokens_out": 1797,
+        "tokens_measured": 157,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "job": {
+            "correct": 87,
+            "total": 106,
+            "recall": 0.8207547169811321
+          },
+          "not_job": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {},
+        "accuracy": 0.8789808917197452,
+        "median_ms": 2203.672499999986,
+        "p95_ms": 2900.1345999999903,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "application_all_fields": {
+          "correct": 138,
+          "total": 157
+        },
+        "raw_joint_label_stage": null,
+        "attempts": {
+          "total": 157,
+          "failed": 0,
+          "outcomes": {
+            "ok": 157
+          },
+          "usage_covered": 157,
+          "tokens_in": 39995,
+          "tokens_out": 1797,
+          "successful_median_ms": 320.4409999999916,
+          "successful_p95_ms": 1140.5401000001002
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T2",
+        "correct": 76,
+        "total": 322,
+        "errors": 242,
+        "tokens_in": 69155,
+        "tokens_out": 4031,
+        "tokens_measured": 80,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "application_received": {
+            "correct": 41,
+            "total": 51,
+            "recall": 0.803921568627451
+          },
+          "outreach": {
+            "correct": 9,
+            "total": 51,
+            "recall": 0.17647058823529413
+          },
+          "invite": {
+            "correct": 4,
+            "total": 51,
+            "recall": 0.0784313725490196
+          },
+          "scheduling_update": {
+            "correct": 5,
+            "total": 51,
+            "recall": 0.09803921568627451
+          },
+          "deadline_reminder": {
+            "correct": 11,
+            "total": 51,
+            "recall": 0.21568627450980393
+          },
+          "offer": {
+            "correct": 6,
+            "total": 51,
+            "recall": 0.11764705882352941
+          },
+          "rejection": {
+            "correct": 0,
+            "total": 16,
+            "recall": 0
+          }
+        },
+        "deadline": {
+          "correct": 18,
+          "total": 110
+        },
+        "event_start": {
+          "correct": 8,
+          "total": 95
+        },
+        "event_end": {
+          "correct": 8,
+          "total": 95
+        },
+        "raw_label": {
+          "correct": 78,
+          "total": 322
+        },
+        "stage": {
+          "correct": 4,
+          "total": 51
+        },
+        "source_copy": {
+          "correct": 34,
+          "total": 36
+        },
+        "fields": {},
+        "accuracy": 0.2360248447204969,
+        "median_ms": 2203.626099999994,
+        "p95_ms": 3436.493499999866,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": false,
+        "deadline_accuracy": 0.16363636363636364,
+        "application_all_fields": {
+          "correct": 75,
+          "total": 322
+        },
+        "raw_joint_label_stage": {
+          "correct": 73,
+          "total": 322
+        },
+        "attempts": {
+          "total": 324,
+          "failed": 244,
+          "outcomes": {
+            "429": 238,
+            "ok": 80,
+            "timeout": 4,
+            "invalid_json": 2
+          },
+          "usage_covered": 82,
+          "tokens_in": 70845,
+          "tokens_out": 6431,
+          "successful_median_ms": 816.1123999999836,
+          "successful_p95_ms": 2230.0429999998305
+        }
+      },
+      {
+        "application_all_fields": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_joint_label_stage": null,
+        "attempts": {
+          "total": 0,
+          "failed": 0,
+          "outcomes": {},
+          "usage_covered": 0,
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "successful_median_ms": null,
+          "successful_p95_ms": null
+        }
+      }
+    ],
+    "current": [
+      {
+        "adapter": "nim",
+        "task": "T1",
+        "correct": 134,
+        "total": 157,
+        "errors": 0,
+        "tokens_in": 39995,
+        "tokens_out": 1801,
+        "tokens_measured": 157,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "job": {
+            "correct": 83,
+            "total": 106,
+            "recall": 0.7830188679245284
+          },
+          "not_job": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {},
+        "accuracy": 0.8535031847133758,
+        "median_ms": 2202.2814000000362,
+        "p95_ms": 2745.3986999999906,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "application_all_fields": {
+          "correct": 134,
+          "total": 157
+        },
+        "raw_joint_label_stage": null,
+        "attempts": {
+          "total": 157,
+          "failed": 0,
+          "outcomes": {
+            "ok": 157
+          },
+          "usage_covered": 157,
+          "tokens_in": 39995,
+          "tokens_out": 1801,
+          "successful_median_ms": 345.19540000000416,
+          "successful_p95_ms": 902.8033000000287
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T2",
+        "correct": 429,
+        "total": 510,
+        "errors": 29,
+        "tokens_in": 415528,
+        "tokens_out": 26867,
+        "tokens_measured": 481,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "application_received": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "outreach": {
+            "correct": 49,
+            "total": 51,
+            "recall": 0.9607843137254902
+          },
+          "invite": {
+            "correct": 43,
+            "total": 51,
+            "recall": 0.8431372549019608
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "offer": {
+            "correct": 38,
+            "total": 51,
+            "recall": 0.7450980392156863
+          },
+          "rejection": {
+            "correct": 35,
+            "total": 51,
+            "recall": 0.6862745098039216
+          },
+          "recruiting_event": {
+            "correct": 49,
+            "total": 51,
+            "recall": 0.9607843137254902
+          },
+          "info_request": {
+            "correct": 34,
+            "total": 51,
+            "recall": 0.6666666666666666
+          },
+          "other_job": {
+            "correct": 29,
+            "total": 51,
+            "recall": 0.5686274509803921
+          }
+        },
+        "deadline": {
+          "correct": 113,
+          "total": 127
+        },
+        "event_start": {
+          "correct": 85,
+          "total": 95
+        },
+        "event_end": {
+          "correct": 85,
+          "total": 95
+        },
+        "raw_label": {
+          "correct": 454,
+          "total": 510
+        },
+        "stage": {
+          "correct": 43,
+          "total": 51
+        },
+        "source_copy": {
+          "correct": 288,
+          "total": 318
+        },
+        "fields": {},
+        "accuracy": 0.8411764705882353,
+        "median_ms": 2211.6336999996565,
+        "p95_ms": 14715.249800000107,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": true,
+        "deadline_accuracy": 0.889763779527559,
+        "application_all_fields": {
+          "correct": 423,
+          "total": 510
+        },
+        "raw_joint_label_stage": {
+          "correct": 412,
+          "total": 510
+        },
+        "attempts": {
+          "total": 542,
+          "failed": 61,
+          "outcomes": {
+            "429": 17,
+            "ok": 481,
+            "invalid_json": 42,
+            "timeout": 2
+          },
+          "usage_covered": 523,
+          "tokens_in": 451097,
+          "tokens_out": 77267,
+          "successful_median_ms": 876.9316000000108,
+          "successful_p95_ms": 2271.3070999999763
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T3",
+        "correct": 5,
+        "total": 51,
+        "errors": 46,
+        "tokens_in": 1197,
+        "tokens_out": 211,
+        "tokens_measured": 5,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "extraction": {
+            "correct": 5,
+            "total": 51,
+            "recall": 0.09803921568627451
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {
+          "company": {
+            "correct": 5,
+            "total": 51
+          },
+          "role": {
+            "correct": 5,
+            "total": 51
+          },
+          "applied_date": {
+            "correct": 5,
+            "total": 51
+          }
+        },
+        "accuracy": 0.09803921568627451,
+        "median_ms": 2204.0200999998488,
+        "p95_ms": 2697.4811999998055,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "application_all_fields": {
+          "correct": 5,
+          "total": 51
+        },
+        "raw_joint_label_stage": null,
+        "attempts": {
+          "total": 51,
+          "failed": 46,
+          "outcomes": {
+            "429": 46,
+            "ok": 5
+          },
+          "usage_covered": 5,
+          "tokens_in": 1197,
+          "tokens_out": 211,
+          "successful_median_ms": 603.682399999816,
+          "successful_p95_ms": 1289.0759000000544
+        }
+      }
+    ]
+  },
+  "audited_cases": {},
+  "raw_label_transitions": [
+    {
+      "id": "ce51bfea0b1508dc",
+      "source": "simulator/data/qualification/corpus/ce51bfea0b1508dc.json",
+      "expected": "application_received",
+      "previous": "other_job",
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "cf77beff1f330dc2",
+      "source": "simulator/data/qualification/corpus/cf77beff1f330dc2.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "c6a949eade9a426f",
+      "source": "simulator/data/qualification/corpus/c6a949eade9a426f.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "c151f55f143497ae",
+      "source": "simulator/data/qualification/corpus/c151f55f143497ae.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "ca74035dcf29d5d8",
+      "source": "simulator/data/qualification/corpus/ca74035dcf29d5d8.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "cf84571b84d507fd",
+      "source": "simulator/data/qualification/corpus/cf84571b84d507fd.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "c0e3b1612c6cb7ae",
+      "source": "simulator/data/qualification/corpus/c0e3b1612c6cb7ae.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "cf09026019e62dd1",
+      "source": "simulator/data/qualification/corpus/cf09026019e62dd1.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "cb6c04c4802f55f5",
+      "source": "simulator/data/qualification/corpus/cb6c04c4802f55f5.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "ca7e58c6a6d32e38",
+      "source": "simulator/data/qualification/corpus/ca7e58c6a6d32e38.json",
+      "expected": "application_received",
+      "previous": null,
+      "current": "application_received",
+      "improvement": true
+    },
+    {
+      "id": "c2bd6a5f49306524",
+      "source": "simulator/data/qualification/corpus/c2bd6a5f49306524.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c83857b4d8564079",
+      "source": "simulator/data/qualification/corpus/c83857b4d8564079.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c4ad3002c5e16bd9",
+      "source": "simulator/data/qualification/corpus/c4ad3002c5e16bd9.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c828e9744f5ecb71",
+      "source": "simulator/data/qualification/corpus/c828e9744f5ecb71.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cbf03b4799aeb275",
+      "source": "simulator/data/qualification/corpus/cbf03b4799aeb275.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c9f724d4d0c7b980",
+      "source": "simulator/data/qualification/corpus/c9f724d4d0c7b980.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "ca2df145dde58d76",
+      "source": "simulator/data/qualification/corpus/ca2df145dde58d76.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cf79a87dab366349",
+      "source": "simulator/data/qualification/corpus/cf79a87dab366349.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cbcd15f8a53d0138",
+      "source": "simulator/data/qualification/corpus/cbcd15f8a53d0138.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cb562411e90d4d18",
+      "source": "simulator/data/qualification/corpus/cb562411e90d4d18.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cbda045b9d179f95",
+      "source": "simulator/data/qualification/corpus/cbda045b9d179f95.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c02628253c7b5de8",
+      "source": "simulator/data/qualification/corpus/c02628253c7b5de8.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c4a7149688974ab1",
+      "source": "simulator/data/qualification/corpus/c4a7149688974ab1.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "ccf3334c24576e02",
+      "source": "simulator/data/qualification/corpus/ccf3334c24576e02.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cad56e60a2200f4f",
+      "source": "simulator/data/qualification/corpus/cad56e60a2200f4f.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "ccc59fca205c81aa",
+      "source": "simulator/data/qualification/corpus/ccc59fca205c81aa.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c05c75debf26d57e",
+      "source": "simulator/data/qualification/corpus/c05c75debf26d57e.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c87741edad6ce3ff",
+      "source": "simulator/data/qualification/corpus/c87741edad6ce3ff.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c7dc17c8e216efd5",
+      "source": "simulator/data/qualification/corpus/c7dc17c8e216efd5.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "ce42749267308d1e",
+      "source": "simulator/data/qualification/corpus/ce42749267308d1e.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cfdfb0fd549b8cd3",
+      "source": "simulator/data/qualification/corpus/cfdfb0fd549b8cd3.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cdd82e5a0dfbdc6f",
+      "source": "simulator/data/qualification/corpus/cdd82e5a0dfbdc6f.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c8af3b7d6d0536d4",
+      "source": "simulator/data/qualification/corpus/c8af3b7d6d0536d4.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c262d5ea482e35ae",
+      "source": "simulator/data/qualification/corpus/c262d5ea482e35ae.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c15266f9380b6206",
+      "source": "simulator/data/qualification/corpus/c15266f9380b6206.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c68715d84f4c8c07",
+      "source": "simulator/data/qualification/corpus/c68715d84f4c8c07.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "ccbf66c421ece29e",
+      "source": "simulator/data/qualification/corpus/ccbf66c421ece29e.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c7a924104a1dedf8",
+      "source": "simulator/data/qualification/corpus/c7a924104a1dedf8.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c87005cd98d6f618",
+      "source": "simulator/data/qualification/corpus/c87005cd98d6f618.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "ca816239c44983e2",
+      "source": "simulator/data/qualification/corpus/ca816239c44983e2.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c923bbb767dfff2f",
+      "source": "simulator/data/qualification/corpus/c923bbb767dfff2f.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c96dbf1fb3407b65",
+      "source": "simulator/data/qualification/corpus/c96dbf1fb3407b65.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c1eb8598b049a14b",
+      "source": "simulator/data/qualification/corpus/c1eb8598b049a14b.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c800fbaf73ae046e",
+      "source": "simulator/data/qualification/corpus/c800fbaf73ae046e.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c9c2207a7bd43d1b",
+      "source": "simulator/data/qualification/corpus/c9c2207a7bd43d1b.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c6617b7d97290081",
+      "source": "simulator/data/qualification/corpus/c6617b7d97290081.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c9f07a0f2459dc61",
+      "source": "simulator/data/qualification/corpus/c9f07a0f2459dc61.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c8a262825316aeae",
+      "source": "simulator/data/qualification/corpus/c8a262825316aeae.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c67b1b498ed6c28b",
+      "source": "simulator/data/qualification/corpus/c67b1b498ed6c28b.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cb5abb7cd150cd34",
+      "source": "simulator/data/qualification/corpus/cb5abb7cd150cd34.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c4595a636b704939",
+      "source": "simulator/data/qualification/corpus/c4595a636b704939.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c70a7a9e67d4c40b",
+      "source": "simulator/data/qualification/corpus/c70a7a9e67d4c40b.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c53d4a84642e8fae",
+      "source": "simulator/data/qualification/corpus/c53d4a84642e8fae.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c5e5ed6359efb9e6",
+      "source": "simulator/data/qualification/corpus/c5e5ed6359efb9e6.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c03c476ee092742e",
+      "source": "simulator/data/qualification/corpus/c03c476ee092742e.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c5552aad4730fbe8",
+      "source": "simulator/data/qualification/corpus/c5552aad4730fbe8.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cfb2e31124016149",
+      "source": "simulator/data/qualification/corpus/cfb2e31124016149.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c6740b32df5ccfb0",
+      "source": "simulator/data/qualification/corpus/c6740b32df5ccfb0.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c650a8997320f972",
+      "source": "simulator/data/qualification/corpus/c650a8997320f972.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cba81eca9f91c44b",
+      "source": "simulator/data/qualification/corpus/cba81eca9f91c44b.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cc6aacce8327a3ed",
+      "source": "simulator/data/qualification/corpus/cc6aacce8327a3ed.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c94614d41bab11fe",
+      "source": "simulator/data/qualification/corpus/c94614d41bab11fe.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c908692a2d95d62f",
+      "source": "simulator/data/qualification/corpus/c908692a2d95d62f.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c344047b824910f1",
+      "source": "simulator/data/qualification/corpus/c344047b824910f1.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "ce5ecaa1fd268c2a",
+      "source": "simulator/data/qualification/corpus/ce5ecaa1fd268c2a.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cdcca635e558c5a7",
+      "source": "simulator/data/qualification/corpus/cdcca635e558c5a7.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c17abdc05198f193",
+      "source": "simulator/data/qualification/corpus/c17abdc05198f193.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c0826bfe6678d675",
+      "source": "simulator/data/qualification/corpus/c0826bfe6678d675.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c10f64e3b39cd305",
+      "source": "simulator/data/qualification/corpus/c10f64e3b39cd305.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c87a48d7c302748a",
+      "source": "simulator/data/qualification/corpus/c87a48d7c302748a.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c4901418aef56a10",
+      "source": "simulator/data/qualification/corpus/c4901418aef56a10.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c40d7815fb300355",
+      "source": "simulator/data/qualification/corpus/c40d7815fb300355.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cd6e7188e843c304",
+      "source": "simulator/data/qualification/corpus/cd6e7188e843c304.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c123e893dacc70a7",
+      "source": "simulator/data/qualification/corpus/c123e893dacc70a7.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c044e49ab938293b",
+      "source": "simulator/data/qualification/corpus/c044e49ab938293b.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c3c8f3ebb488bb0d",
+      "source": "simulator/data/qualification/corpus/c3c8f3ebb488bb0d.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "ce291ff9ec24b324",
+      "source": "simulator/data/qualification/corpus/ce291ff9ec24b324.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c2b841d519274db4",
+      "source": "simulator/data/qualification/corpus/c2b841d519274db4.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c48d19e79711b9c4",
+      "source": "simulator/data/qualification/corpus/c48d19e79711b9c4.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c6f96f2b45f76b6d",
+      "source": "simulator/data/qualification/corpus/c6f96f2b45f76b6d.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "ca792b898b0a3f2f",
+      "source": "simulator/data/qualification/corpus/ca792b898b0a3f2f.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cff53541bcfce071",
+      "source": "simulator/data/qualification/corpus/cff53541bcfce071.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c227995708f16217",
+      "source": "simulator/data/qualification/corpus/c227995708f16217.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c57e9c457146213f",
+      "source": "simulator/data/qualification/corpus/c57e9c457146213f.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c99baf11703357c5",
+      "source": "simulator/data/qualification/corpus/c99baf11703357c5.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cd16e45e26716c73",
+      "source": "simulator/data/qualification/corpus/cd16e45e26716c73.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c4ca24750f2d50d4",
+      "source": "simulator/data/qualification/corpus/c4ca24750f2d50d4.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c9935cadddaa6482",
+      "source": "simulator/data/qualification/corpus/c9935cadddaa6482.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c9a9e797c64b8436",
+      "source": "simulator/data/qualification/corpus/c9a9e797c64b8436.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c26c697f97affb0f",
+      "source": "simulator/data/qualification/corpus/c26c697f97affb0f.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "cb3baf73b21e2754",
+      "source": "simulator/data/qualification/corpus/cb3baf73b21e2754.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "caf5f178795a768f",
+      "source": "simulator/data/qualification/corpus/caf5f178795a768f.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "ca2f3f458917ae4c",
+      "source": "simulator/data/qualification/corpus/ca2f3f458917ae4c.json",
+      "expected": "invite",
+      "previous": null,
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "ce365ab09b5bcb4c",
+      "source": "simulator/data/qualification/corpus/ce365ab09b5bcb4c.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c5918c0d7e528000",
+      "source": "simulator/data/qualification/corpus/c5918c0d7e528000.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "ca81f8b17a05e50e",
+      "source": "simulator/data/qualification/corpus/ca81f8b17a05e50e.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c9c3b337ba7d9023",
+      "source": "simulator/data/qualification/corpus/c9c3b337ba7d9023.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c264dad7855b622e",
+      "source": "simulator/data/qualification/corpus/c264dad7855b622e.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c45236a00818f9c0",
+      "source": "simulator/data/qualification/corpus/c45236a00818f9c0.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c4995d0d874b0182",
+      "source": "simulator/data/qualification/corpus/c4995d0d874b0182.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c28b298c13dcc831",
+      "source": "simulator/data/qualification/corpus/c28b298c13dcc831.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cc30b166f49f25de",
+      "source": "simulator/data/qualification/corpus/cc30b166f49f25de.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c78a20e605f60df0",
+      "source": "simulator/data/qualification/corpus/c78a20e605f60df0.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c434eaa88d9cd266",
+      "source": "simulator/data/qualification/corpus/c434eaa88d9cd266.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c976c049a8238f86",
+      "source": "simulator/data/qualification/corpus/c976c049a8238f86.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cfd75dbcda734fa0",
+      "source": "simulator/data/qualification/corpus/cfd75dbcda734fa0.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cb2496bc4a101434",
+      "source": "simulator/data/qualification/corpus/cb2496bc4a101434.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c5b9445c3ace8e4e",
+      "source": "simulator/data/qualification/corpus/c5b9445c3ace8e4e.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cf947cf999e615ff",
+      "source": "simulator/data/qualification/corpus/cf947cf999e615ff.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c55be189d5ba4f55",
+      "source": "simulator/data/qualification/corpus/c55be189d5ba4f55.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cdb3360b1770aea0",
+      "source": "simulator/data/qualification/corpus/cdb3360b1770aea0.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c7af7c291aa8e250",
+      "source": "simulator/data/qualification/corpus/c7af7c291aa8e250.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "ce2f639649c7fcc2",
+      "source": "simulator/data/qualification/corpus/ce2f639649c7fcc2.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c619c6c429e953bc",
+      "source": "simulator/data/qualification/corpus/c619c6c429e953bc.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c75439ca7378cff8",
+      "source": "simulator/data/qualification/corpus/c75439ca7378cff8.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c0a2212efeddca99",
+      "source": "simulator/data/qualification/corpus/c0a2212efeddca99.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c661e8ad41a617e8",
+      "source": "simulator/data/qualification/corpus/c661e8ad41a617e8.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c846268ebd61c17e",
+      "source": "simulator/data/qualification/corpus/c846268ebd61c17e.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "ccd677a2dc1ac31e",
+      "source": "simulator/data/qualification/corpus/ccd677a2dc1ac31e.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c306d7eb7d21a923",
+      "source": "simulator/data/qualification/corpus/c306d7eb7d21a923.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "ce47cdea96b257c3",
+      "source": "simulator/data/qualification/corpus/ce47cdea96b257c3.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c6ca64049ad111b2",
+      "source": "simulator/data/qualification/corpus/c6ca64049ad111b2.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c51bc122e46df154",
+      "source": "simulator/data/qualification/corpus/c51bc122e46df154.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cff3f48e1c0b8246",
+      "source": "simulator/data/qualification/corpus/cff3f48e1c0b8246.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c8fb0030206fe42b",
+      "source": "simulator/data/qualification/corpus/c8fb0030206fe42b.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c9259adcae48d06c",
+      "source": "simulator/data/qualification/corpus/c9259adcae48d06c.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c2053978baa7bc1b",
+      "source": "simulator/data/qualification/corpus/c2053978baa7bc1b.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "ca7c68115bdcc85d",
+      "source": "simulator/data/qualification/corpus/ca7c68115bdcc85d.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cd01f6d550c8f339",
+      "source": "simulator/data/qualification/corpus/cd01f6d550c8f339.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c677d047f9de731c",
+      "source": "simulator/data/qualification/corpus/c677d047f9de731c.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c7bdf588265f91e2",
+      "source": "simulator/data/qualification/corpus/c7bdf588265f91e2.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c619559b7a0cfe8f",
+      "source": "simulator/data/qualification/corpus/c619559b7a0cfe8f.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c098a759b42c9822",
+      "source": "simulator/data/qualification/corpus/c098a759b42c9822.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c6904bb2ecdaf269",
+      "source": "simulator/data/qualification/corpus/c6904bb2ecdaf269.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "cf128a3202e04620",
+      "source": "simulator/data/qualification/corpus/cf128a3202e04620.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c58d32a6937b220f",
+      "source": "simulator/data/qualification/corpus/c58d32a6937b220f.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c657609e79d065f5",
+      "source": "simulator/data/qualification/corpus/c657609e79d065f5.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c30907fdec5d974b",
+      "source": "simulator/data/qualification/corpus/c30907fdec5d974b.json",
+      "expected": "scheduling_update",
+      "previous": null,
+      "current": "scheduling_update",
+      "improvement": true
+    },
+    {
+      "id": "c14b2cef7e706450",
+      "source": "simulator/data/qualification/corpus/c14b2cef7e706450.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c879cd2e79d77211",
+      "source": "simulator/data/qualification/corpus/c879cd2e79d77211.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c55db671bf2d65d0",
+      "source": "simulator/data/qualification/corpus/c55db671bf2d65d0.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ca67c360e41a29ab",
+      "source": "simulator/data/qualification/corpus/ca67c360e41a29ab.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cbd5d413f8eb3e55",
+      "source": "simulator/data/qualification/corpus/cbd5d413f8eb3e55.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c025629ae8b3498c",
+      "source": "simulator/data/qualification/corpus/c025629ae8b3498c.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cbbdf4161f78b069",
+      "source": "simulator/data/qualification/corpus/cbbdf4161f78b069.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cf9d89f605c6c2a2",
+      "source": "simulator/data/qualification/corpus/cf9d89f605c6c2a2.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c0f28ff5c4e5d168",
+      "source": "simulator/data/qualification/corpus/c0f28ff5c4e5d168.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ccac33fc35a025f2",
+      "source": "simulator/data/qualification/corpus/ccac33fc35a025f2.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c51e672c4c91b5d6",
+      "source": "simulator/data/qualification/corpus/c51e672c4c91b5d6.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cdd6aaa692d5f4ba",
+      "source": "simulator/data/qualification/corpus/cdd6aaa692d5f4ba.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c55896e031b2d6c2",
+      "source": "simulator/data/qualification/corpus/c55896e031b2d6c2.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c9de6e13724d9947",
+      "source": "simulator/data/qualification/corpus/c9de6e13724d9947.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cc6e3903cceb08e7",
+      "source": "simulator/data/qualification/corpus/cc6e3903cceb08e7.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c3c9735fb68ded42",
+      "source": "simulator/data/qualification/corpus/c3c9735fb68ded42.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c930edd389082066",
+      "source": "simulator/data/qualification/corpus/c930edd389082066.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c6df0780c7720fe6",
+      "source": "simulator/data/qualification/corpus/c6df0780c7720fe6.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cbc6b37a797c4ff1",
+      "source": "simulator/data/qualification/corpus/cbc6b37a797c4ff1.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c9967afc5dd7e118",
+      "source": "simulator/data/qualification/corpus/c9967afc5dd7e118.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c06e1bd79eb72a95",
+      "source": "simulator/data/qualification/corpus/c06e1bd79eb72a95.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cecd82f1e09960c7",
+      "source": "simulator/data/qualification/corpus/cecd82f1e09960c7.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c1bca673173b121f",
+      "source": "simulator/data/qualification/corpus/c1bca673173b121f.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c2cb78a71c54b09e",
+      "source": "simulator/data/qualification/corpus/c2cb78a71c54b09e.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c64ba1b08de32a62",
+      "source": "simulator/data/qualification/corpus/c64ba1b08de32a62.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ca510fe3f3cf6c34",
+      "source": "simulator/data/qualification/corpus/ca510fe3f3cf6c34.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ce3d1138b64bdf96",
+      "source": "simulator/data/qualification/corpus/ce3d1138b64bdf96.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ce27838f53cbad55",
+      "source": "simulator/data/qualification/corpus/ce27838f53cbad55.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c4d52943da3dc68c",
+      "source": "simulator/data/qualification/corpus/c4d52943da3dc68c.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c0a290a482dafff5",
+      "source": "simulator/data/qualification/corpus/c0a290a482dafff5.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cf4ebca3dd71da67",
+      "source": "simulator/data/qualification/corpus/cf4ebca3dd71da67.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cbe0c3b22b1dfe63",
+      "source": "simulator/data/qualification/corpus/cbe0c3b22b1dfe63.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cb0ca3213e54d1d6",
+      "source": "simulator/data/qualification/corpus/cb0ca3213e54d1d6.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c44fbdd42467ccf1",
+      "source": "simulator/data/qualification/corpus/c44fbdd42467ccf1.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ce7703f71c7d80b9",
+      "source": "simulator/data/qualification/corpus/ce7703f71c7d80b9.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c4610077a1bc3eea",
+      "source": "simulator/data/qualification/corpus/c4610077a1bc3eea.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "cbc38f2a370ca4b5",
+      "source": "simulator/data/qualification/corpus/cbc38f2a370ca4b5.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c349f7eeab70f6de",
+      "source": "simulator/data/qualification/corpus/c349f7eeab70f6de.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c2ec6ac473c971fa",
+      "source": "simulator/data/qualification/corpus/c2ec6ac473c971fa.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "ca6c1322318950db",
+      "source": "simulator/data/qualification/corpus/ca6c1322318950db.json",
+      "expected": "deadline_reminder",
+      "previous": null,
+      "current": "deadline_reminder",
+      "improvement": true
+    },
+    {
+      "id": "c260a62a216fea3a",
+      "source": "simulator/data/qualification/corpus/c260a62a216fea3a.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cc8bb1369570481f",
+      "source": "simulator/data/qualification/corpus/cc8bb1369570481f.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cba2d9245ebe4975",
+      "source": "simulator/data/qualification/corpus/cba2d9245ebe4975.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c880395b75aa2b68",
+      "source": "simulator/data/qualification/corpus/c880395b75aa2b68.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c9de86cdd7f7fc21",
+      "source": "simulator/data/qualification/corpus/c9de86cdd7f7fc21.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c238ec9ea49abd51",
+      "source": "simulator/data/qualification/corpus/c238ec9ea49abd51.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c41f1df6a6208cc7",
+      "source": "simulator/data/qualification/corpus/c41f1df6a6208cc7.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c72b42e6cf07c50e",
+      "source": "simulator/data/qualification/corpus/c72b42e6cf07c50e.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cf8212d0c4ab0e30",
+      "source": "simulator/data/qualification/corpus/cf8212d0c4ab0e30.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c849284099cbe969",
+      "source": "simulator/data/qualification/corpus/c849284099cbe969.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c27c2621a22c866e",
+      "source": "simulator/data/qualification/corpus/c27c2621a22c866e.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cc9f5ae1d68adc1e",
+      "source": "simulator/data/qualification/corpus/cc9f5ae1d68adc1e.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c85b508109e21119",
+      "source": "simulator/data/qualification/corpus/c85b508109e21119.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c586403626283d02",
+      "source": "simulator/data/qualification/corpus/c586403626283d02.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c7d486981ca08e4d",
+      "source": "simulator/data/qualification/corpus/c7d486981ca08e4d.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cfc95a77a9ae8ca4",
+      "source": "simulator/data/qualification/corpus/cfc95a77a9ae8ca4.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cb2cc2d393df6c2a",
+      "source": "simulator/data/qualification/corpus/cb2cc2d393df6c2a.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c4e8da28119b3940",
+      "source": "simulator/data/qualification/corpus/c4e8da28119b3940.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "ca974f74f0e2a434",
+      "source": "simulator/data/qualification/corpus/ca974f74f0e2a434.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c6b37f101865911b",
+      "source": "simulator/data/qualification/corpus/c6b37f101865911b.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c66c4f6f63f3b382",
+      "source": "simulator/data/qualification/corpus/c66c4f6f63f3b382.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c7bb5f118d7443cb",
+      "source": "simulator/data/qualification/corpus/c7bb5f118d7443cb.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cbb80041b19922d7",
+      "source": "simulator/data/qualification/corpus/cbb80041b19922d7.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c8d439fbfe2febc9",
+      "source": "simulator/data/qualification/corpus/c8d439fbfe2febc9.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "ca1245c847b736c8",
+      "source": "simulator/data/qualification/corpus/ca1245c847b736c8.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "ce880dc7760a7963",
+      "source": "simulator/data/qualification/corpus/ce880dc7760a7963.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c7b4d41b215065ca",
+      "source": "simulator/data/qualification/corpus/c7b4d41b215065ca.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c4a7d34c340bdc85",
+      "source": "simulator/data/qualification/corpus/c4a7d34c340bdc85.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c37959ffe08c4804",
+      "source": "simulator/data/qualification/corpus/c37959ffe08c4804.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c5b2f00d1306fb65",
+      "source": "simulator/data/qualification/corpus/c5b2f00d1306fb65.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c251c5bd4deadaac",
+      "source": "simulator/data/qualification/corpus/c251c5bd4deadaac.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c4104c8d312c9091",
+      "source": "simulator/data/qualification/corpus/c4104c8d312c9091.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c7490631d63f9d10",
+      "source": "simulator/data/qualification/corpus/c7490631d63f9d10.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cedda25ad4f3e9a3",
+      "source": "simulator/data/qualification/corpus/cedda25ad4f3e9a3.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c5a678eeafdd6417",
+      "source": "simulator/data/qualification/corpus/c5a678eeafdd6417.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c00082ed5936f7ee",
+      "source": "simulator/data/qualification/corpus/c00082ed5936f7ee.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c4281ea6cf87b794",
+      "source": "simulator/data/qualification/corpus/c4281ea6cf87b794.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cd9c412acd2a2eea",
+      "source": "simulator/data/qualification/corpus/cd9c412acd2a2eea.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cc01ac022a7d0ad3",
+      "source": "simulator/data/qualification/corpus/cc01ac022a7d0ad3.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c3ac22be0586c66e",
+      "source": "simulator/data/qualification/corpus/c3ac22be0586c66e.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c78244acf4e85841",
+      "source": "simulator/data/qualification/corpus/c78244acf4e85841.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c5a7a83ec2a66939",
+      "source": "simulator/data/qualification/corpus/c5a7a83ec2a66939.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c18dc9eb971381f0",
+      "source": "simulator/data/qualification/corpus/c18dc9eb971381f0.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "cf6a0edba2f728b7",
+      "source": "simulator/data/qualification/corpus/cf6a0edba2f728b7.json",
+      "expected": "offer",
+      "previous": null,
+      "current": "offer",
+      "improvement": true
+    },
+    {
+      "id": "c9c09db8954aa4b2",
+      "source": "simulator/data/qualification/corpus/c9c09db8954aa4b2.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "cf7383dd831c1fcd",
+      "source": "simulator/data/qualification/corpus/cf7383dd831c1fcd.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c8c0c5d03f393cff",
+      "source": "simulator/data/qualification/corpus/c8c0c5d03f393cff.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c67d6c6f9702a925",
+      "source": "simulator/data/qualification/corpus/c67d6c6f9702a925.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c24ea3993f97332f",
+      "source": "simulator/data/qualification/corpus/c24ea3993f97332f.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "cbc5ab3394d48281",
+      "source": "simulator/data/qualification/corpus/cbc5ab3394d48281.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c80390358072befa",
+      "source": "simulator/data/qualification/corpus/c80390358072befa.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "caa3221dc5282e61",
+      "source": "simulator/data/qualification/corpus/caa3221dc5282e61.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c417d5ac83cf5f38",
+      "source": "simulator/data/qualification/corpus/c417d5ac83cf5f38.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c6540937c75b1397",
+      "source": "simulator/data/qualification/corpus/c6540937c75b1397.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "ce343a8d5ba02226",
+      "source": "simulator/data/qualification/corpus/ce343a8d5ba02226.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "cb6ccb83e3e79f3f",
+      "source": "simulator/data/qualification/corpus/cb6ccb83e3e79f3f.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c82616cedce9c842",
+      "source": "simulator/data/qualification/corpus/c82616cedce9c842.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c33a3037c3bfb615",
+      "source": "simulator/data/qualification/corpus/c33a3037c3bfb615.json",
+      "expected": "rejection",
+      "previous": "rejection",
+      "current": null,
+      "improvement": false
+    },
+    {
+      "id": "cb2268e503efcea7",
+      "source": "simulator/data/qualification/corpus/cb2268e503efcea7.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    }
+  ],
+  "failures": 204,
+  "distinct_failure_emails": 193,
+  "responding_models": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+  ],
+  "integrity": {
+    "status": "PASS",
+    "evaluated_revision": "f74add61da4c9b11a8a969245a454b956eb9a3bb",
+    "native_exit": 0,
+    "complete": true,
+    "selected_split_only": true,
+    "coverage": {
+      "expected": 718,
+      "actual": 718,
+      "unique": 718,
+      "missing": [],
+      "unexpected": [],
+      "complete": true
+    },
+    "checkpoints_match": true,
+    "score_recomputes": true,
+    "source_corpus_unchanged": true,
+    "changed_paths": [],
+    "inputs_hash_matches": true,
+    "prior_artifacts_unchanged": true,
+    "same_task_ids_as_prior": false,
+    "all_prior_task_ids_present": true,
+    "billing": "unmeasured"
+  }
+}
