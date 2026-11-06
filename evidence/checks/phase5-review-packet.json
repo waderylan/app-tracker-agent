@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-06T03:11:54.913Z",
+  "status": "passed",
+  "checks": {
+    "credentials_absent": true,
+    "local_links_resolve": true,
+    "original_evaluations_and_corpus_preserved": true,
+    "unavailable_inventory_counts": true,
+    "unavailable_inventory_unique": true,
+    "csv_inventory_matches": true,
+    "phase_gate_explicitly_blocked": true
+  },
+  "inspected_files": 24,
+  "secret_hit_files": [],
+  "broken_links": [],
+  "changed_historical_files": []
+}

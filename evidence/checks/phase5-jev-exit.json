@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-06T03:02:04.727Z",
+  "finished_at": "2026-11-06T03:03:59.838Z",
+  "native_exit_code": 0,
+  "signal": null,
+  "evaluated_revision": "dda738f2e81e65897adb9b8826800dd2bcb80098",
+  "reason": "Independent Jev completion after owner defers rate-limited NIM; same frozen source, corpus, settings and threshold",
+  "command": "node --no-warnings simulator/src/cli.ts benchmark --model-adapter phase2 --models jev --env-file [private existing env file] --corpus-dir simulator/data/qualification --split test --threshold 0.8 --output evidence/routing/benchmark-test-jev.json --report scratch/phase5-closeout/benchmark-test-jev-generated.md --execute --confirm-scored"
+}

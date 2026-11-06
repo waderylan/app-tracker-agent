@@ -115,6 +115,6 @@ node simulator/src/cli.ts gate
 node simulator/integration.ts verify
 ```
 
-The gate distinguishes local fixture evidence from actual account delivery and real scored results. The full Phase 5 gate remains BLOCKED pending the separately attended full benchmark. Phase 4 acceptance is checked by `node pipeline/phase4.ts gate`. Integration evidence is in evidence/checks/phase2-5-integration.txt and the existing phase2-5-live.json; the held-out benchmark remains untouched.
+The gate distinguishes local fixture evidence from actual account delivery and complete real scored results. [EVALUATION.md](../EVALUATION.md) records current coverage and blockers. The stopped benchmark retains its native reservation/checkpoints and an explicitly partial snapshot; independent Jev completion is separate. A combined observed record is analysis, not complete three-model evidence. Phase 4 acceptance is checked by `node pipeline/phase4.ts gate`. Historical integration probes remain in evidence/checks/phase2-5-integration.txt and phase2-5-live.json.
 
 `node simulator/integration.ts verify` reruns Phase 2, Phase 1 regressions and simulator/integration suites locally. `node simulator/integration.ts gate` checks their saved evidence, the two-email live result and ancestry of both source branches. Neither command makes new account writes or launches a full model benchmark.

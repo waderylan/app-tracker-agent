@@ -1,0 +1,44 @@
+{
+  "startup_capture": {
+    "at": "2026-11-06T02:20:37.606Z",
+    "models": [
+      {
+        "name": "gemma4:e4b",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "size": 395061492,
+        "size_vram": 395061492,
+        "context_length": 29000
+      }
+    ]
+  },
+  "during_inference": {
+    "at": "2026-11-06T02:21:27.619Z",
+    "api": {
+      "models": [
+        {
+          "name": "gemma4:e4b",
+          "model": "gemma4:e4b",
+          "size": 395061492,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma4",
+            "families": [
+              "gemma4"
+            ],
+            "parameter_size": "7.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-05T18:31:27.1973479-08:00",
+          "size_vram": 395061492,
+          "context_length": 29000,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "ollama_ps": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:e4b    dc35e8d9c606    395 MB    100% GPU     29000      llamacpp    9 minutes from now    \n",
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192 MiB, 5165 MiB, 20 %\r\n",
+    "scope": "Laptop direct component calls; no full deployed agent/tool-turn claim"
+  }
+}

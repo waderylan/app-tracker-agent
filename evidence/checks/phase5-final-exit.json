@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-11-06T02:20:18.094Z",
+  "finished_at": "2026-11-06T03:01:34.111Z",
+  "native_exit_code": 4294967295,
+  "signal": null,
+  "evaluated_revision": "dda738f2e81e65897adb9b8826800dd2bcb80098",
+  "command": "node --no-warnings simulator/src/cli.ts benchmark --model-adapter phase2 --models gemma-e4b,nim,jev --env-file [existing private env file] --corpus-dir simulator/data/qualification --split test --threshold 0.8 --output evidence/routing/benchmark-test.json --report scratch/phase5-closeout/benchmark-test-generated.md --execute --confirm-scored"
+}

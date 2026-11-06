@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-06T02:42:49.289Z",
+  "request": "Authenticated GET /v1/models; no inference or held-out input",
+  "status": 200,
+  "limit_headers": {},
+  "interpretation": "Scored inference receives HTTP429. This read-only availability response does not establish account quota or reset time."
+}
