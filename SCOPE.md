@@ -113,7 +113,7 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 
 ### Phase 5: Simulator core and benchmark
 
-The Phase 2 adapter and actual Phase 4 jobs are integrated. P5-6 needs final live-mode acceptance; P5-7 needs attended held-out scoring and measured tables. The separate Phase 5 worktree owns that work.
+The Phase 2 adapter, Phase 4 jobs and local real-clock delivery checks pass. P5-7 needs fresh held-out scoring and measured tables. The Phase 5 closeout worktree owns that work.
 
 Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json`, routing table filled in `reports/performance-comparison.md`.
 
@@ -124,7 +124,7 @@ Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-v
 | P5-3 | Authored live-plan emails and invitation descriptions, in batches | Proactive | SIMULATOR_SPEC 5.4 | `evidence/checks/sim-validate.txt` | done | yes (50-email review) |
 | P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | done | no |
 | P5-5 | Delivery: Gmail import, invitations, background events, delivery log, reset guard | Proactive | SIMULATOR_SPEC 10, 13.2 | `evidence/checks/sim-delivery.txt`, `sim-delivery-google.json` | done | yes (first real run) |
-| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | in progress | no |
+| P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | done | no |
 | P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1, 11.4 | `evidence/routing/benchmark-test.json` | blocked | yes (scored runs) |
 | P5-8 | Simulator web UI (cut first) | Docs | SIMULATOR_SPEC 16 | `evidence/checks/sim-ui.txt` | done | no |
 

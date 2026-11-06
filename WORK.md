@@ -1367,3 +1367,21 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - node plugin/phase3.ts verify and node simulator/integration.ts verify -> PASS. The rebuilt-image check confirms workspace migration and Learned preservation, actual SDK registration and five skills as UID 1000. The runtime check additionally requires the actual agent tool loop to return source receipt/thread metadata.
 - Evidence: tools-calendar.txt, sources.txt, workspace-upgrade.txt, phase3-container.json, phase3-runtime.json, updated local-tool-transcript.md and the phase3 gate/review artifacts.
 - Full Phase 3 acceptance remains blocked by inherited IT-1. Real Google operations, Telegram identity checks, deployment and the gog/account deployment prerequisites remain outside this local verification.
+
+### Phase 5 closeout brief (November 5, 2026)
+
+- Owner request: finish P5-6 and P5-7 from remote main; update EVALUATION.md with concise results. Separate blind email authors and reviewer are authorized.
+- Base: origin/main 3245cfe. Branch phase/5-closeout uses its own worktree because phase/5 remains attached to the earlier evaluation worktree. Earlier work and evidence remain intact.
+- P5-6 acceptance: run the real-clock live CLI against a local file sink; verify seed/history guards, backlog pause/resume, due-only delivery, restart deduplication and exit. Run the existing replay/integration checks. Fixture delivery does not establish cloud cron or 48-hour acceptance.
+- P5-7 acceptance: preserve the exposed corpus; author fresh test wording from event facts without development messages or predictions; validate and independently review it; freeze source, prompts, models, threshold and corpus before the single final scoring run. Retain checkpoint/attempt evidence, native exit status, model identities, hashes, failure inventory and measured comparison tables. Do not tune on final answers.
+- Allowed paths: simulator/, tests/sim-advance/, tests/sim-benchmark/, evidence/checks/, evidence/routing/, reports/performance-comparison.md, reports/phase5-closeout.md, EVALUATION.md, WORK.md, and Phase 5 status in SCOPE.md. Scratch: scratch/phase5-closeout/.
+- Existing application code and model instructions remain fixed. Known development failures remain measurable. No model downloads, production Jev enablement, deployment, account writes, production seeding/upload, merge or push.
+- Network: local Ollama, NVIDIA NIM and Vercel AI Gateway for the authorized component benchmark. Existing credentials remain private. The final Phase 6 deployment and run remain separate.
+- Review packet: pending acceptance and final measurements.
+
+### P5-6 closeout review
+
+- Result: done. evidence/checks/sim-advance.txt records native exit 0 and PASS for real-clock live CLI delivery, missing-history refusal, replay-clock refusal, backlog pause/resume, due-only delivery and restart deduplication. Existing checks cover replay job boundaries, seed suppression, 501-event delivery and calendar changes.
+- evidence/checks/sim-integration.txt records native exit 0 and PASS through actual Phase 2 clients, poll, journal and comparison with scripted HTTP replies; the built-in adapter loads actual Phase 4 jobs. These checks measure integration behavior, not model accuracy.
+- Boundary: delivery uses local files and scripted health. No Google writes, deployment, production seeding, cloud cron or 48-hour run occurs. Those remain Phase 6 acceptance.
+- Changes: one live CLI regression check; application code remains unchanged. Assumptions: the existing P5-6 brief's local acceptance boundary applies. Proposed Backlog items: none.
