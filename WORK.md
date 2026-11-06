@@ -1,5 +1,17 @@
 # WORK
 
+## P5 NIM retry: November 6, 2026
+
+- Owner request: retry yesterday's failing NIM evaluation, begin with development data, complete that run and report whether NIM works. The 19:12 Pacific commit 815a711 records a different, partial 561-email final test; scope clarification is offered before any final-test call.
+- Default scope: NIM only, split dev, 231 emails and 295 eligible predictions (64 triage, 210 classification, 21 extraction). No final-test call occurs under this development brief. A later explicit answer selecting the stopped final run updates the brief before its inference.
+- Worktree: hw3-wt/phase-5-nim-retry; branch phase/5-nim-retry, based on origin/main 8c65b6a. Existing phase/5 and closeout worktrees stay intact. The suffix avoids replacing their branches. Model client, task instructions, scorer and adapter match dda738f.
+- Allowed paths: WORK.md, EVALUATION.md, reports/development-evaluation-nim-retry-2026-11-06.md, evidence/checks/nim-retry-*, evidence/routing/benchmark-dev-nim-retry-2026-11-06*, and ignored scratch/nim-retry/. No implementation, prompts, corpus, expected answers, model settings or threshold changes.
+- Network: NVIDIA NIM model-list and inference endpoints using the existing ignored credentials. Locked dependencies restore from the local npm cache. No Gemma/Jev inference, model downloads, deployment, account writes, merge or push.
+- Preflight: verify source/model settings, corpus hashes and eligible IDs; inspect authenticated model availability and real development-task responses. If the service refuses every preflight task, preserve those failures and report the external block instead of submitting an unchanged sweep of refused requests.
+- Run: fresh NIM-only benchmark filenames, split dev, threshold 0.8, existing 2.2-second request spacing and bounded client retries. Retain native exit status, checkpoints and attempts. Missing billing stays unmeasured.
+- Acceptance: complete unique task coverage; checkpoint/final equality; unchanged evaluated inputs and source; raw-versus-application comparison against the last development follow-up; explicit provider failures, timing/usage and case references. Existing code checks need no repeat because implementation is unchanged.
+- Review packet: pending.
+
 ## P2/P5 NIM answer format and follow-up evaluation — review
 
 - Status: requested shared-source fix and NIM development follow-up are complete. Fix ede81f4 replaces arbitrary-JSON mode with provider-enforced answer fields; compatibility commit 99bb774 keeps provider-unsupported array uniqueness in local validation. Both commits name the answer-template problem. EVALUATION.md is the present-tense guide to the first evaluation, audited fixes, second full evaluation and this NIM-only follow-up.
