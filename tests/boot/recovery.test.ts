@@ -53,6 +53,7 @@ function rig() {
     repair: async () => { repairs++; health = 'ok'; },
     verifyInference: async () => { inference++; },
     restart: () => { restarts++; }, event: async (name: string) => { events.push(name); }, now: () => now,
+    pause: async () => {},
   };
   return { options, events, setHealth(value: LocalHealth) { health = value; }, setOnline(value: boolean | undefined) { online = value; }, advance() { now += 3 * 3600000; }, counts: () => ({ repairs, inference, restarts }) };
 }
@@ -75,6 +76,38 @@ test('offline peers, model errors and a successful fresh confirmation do not tri
   let calls = 0;
   await tick(createNetworkRecovery({ ...r.options, inspect: async () => ++calls < 4 ? 'transport' : 'ok' }));
   assert.equal(r.counts().repairs, 0);
+});
+
+test('recovery waits for the restarted connection before certifying real inference', async () => {
+  const r = rig();
+  let repaired = false, checks = 0, waits = 0;
+  await tick(createNetworkRecovery({ ...r.options,
+    repair: async () => { repaired = true; },
+    inspect: async () => repaired && ++checks >= 4 ? 'ok' : 'transport',
+    pause: async () => { waits++; },
+  }));
+  assert.equal(waits, 3);
+  assert.equal(r.counts().inference, 1);
+  assert.deepEqual(r.events, ['network_repair_started', 'network_repair_complete']);
+});
+
+test('a connection that never returns exhausts a bounded wait and requests one restart', async () => {
+  const r = rig(); let waits = 0;
+  await tick(createNetworkRecovery({ ...r.options, repair: async () => {}, pause: async () => { waits++; } }), 8);
+  assert.equal(waits, 11);
+  assert.equal(r.counts().inference, 0);
+  assert.equal(r.counts().restarts, 1);
+  assert.deepEqual(r.events, ['network_repair_started', 'network_repair_failed']);
+});
+
+test('shutdown cancels the reconnect wait without certifying or restarting', async () => {
+  const r = rig(), abort = new AbortController();
+  await tick(createNetworkRecovery({ ...r.options, signal: abort.signal,
+    repair: async () => {}, pause: async () => { abort.abort(); },
+  }));
+  assert.equal(r.counts().inference, 0);
+  assert.equal(r.counts().restarts, 0);
+  assert.deepEqual(r.events, ['network_repair_started']);
 });
 
 test('failed transport repair requests one graceful fallback; inference errors alone do not', async () => {
