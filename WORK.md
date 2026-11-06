@@ -1,5 +1,11 @@
 # WORK
 
+## P5 NIM free-tier limits research: November 6, 2026
+
+- Owner request: note the free NVIDIA NIM plan and research the limit behind the refused requests. Scope: public NVIDIA documentation/catalog/forum guidance and existing attempt evidence; no new inference, code, settings, credential, deployment or account changes.
+- Allowed paths: WORK.md, EVALUATION.md, reports/final-evaluation-nim-retry-2026-11-06.md, evidence/checks/nim-retry-2026-11-06-free-tier-research.json and ignored scratch/nim-retry/. Keep published limits separate from the account's unmeasured enforced limit/reset. Preserve native evaluation evidence. Commit documentation locally; no merge or push.
+- Review: complete. The [final-set report](reports/final-evaluation-nim-retry-2026-11-06.md#free-tier-limit-research) owns the sourced note; EVALUATION.md links it. NVIDIA confirms an upper free-tier ceiling of 40 requests/minute and model/demand-dependent enforcement. Public catalog page data contains 10,000/day wording, but the account's daily allowance, any hourly allowance and reset time remain unverified. Official troubleshooting names our exact Lightning model as susceptible to demand-related 429/503/timeouts. Observed refusals after 1,001 recorded attempts do not establish a 1,000/day rule. [Research evidence](evidence/checks/nim-retry-2026-11-06-free-tier-research.json) retains the source URLs and public-page hash. Documentation only; frozen outputs stay unchanged. No inference or credential access occurs.
+
 ## P5 NIM retry: November 6, 2026
 
 - Owner request: retry yesterday's failing NIM evaluation, begin with development data, complete that run and report whether NIM works. The 19:12 Pacific commit 815a711 records a different, partial 561-email final test; scope clarification is offered before any final-test call.

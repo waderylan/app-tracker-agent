@@ -15,6 +15,15 @@
 - Only five extraction calls return answers; all five are correct. The other 46 are refused. A 5/51 extraction score therefore measures missing service responses, not 46 wrong company/role/date answers.
 - Both runs finish, but NIM remains unreliable for sustained calls and the application still mishandles valid email wording. No fix pass follows this measurement.
 
+## Free-tier limit research
+
+- Account plan: free NVIDIA NIM, confirmed by the owner. Research date: November 6, 2026. No new inference occurs for this research.
+- Published ceiling: up to **40 requests per minute** for personal free-tier accounts. Enforcement can be lower depending on the model and shared demand. [NVIDIA moderator guidance](https://forums.developer.nvidia.com/t/request-for-nvidia-nim-api-rate-limit-increase-40-200-rpm/369798), [free-tier notice](https://forums.developer.nvidia.com/t/api-rate-limit-increase-is-not-granted-by-requesting-it-here/368420).
+- Daily wording: the [public catalog](https://build.nvidia.com/) embeds a `rateLimits.requestsPerDay` value of **10,000 requests per day** in its page data. This is generic UI copy, not an inspected account allowance. No account-specific daily cap, numeric hourly cap or reset time is confirmed. The observed 1,001-attempt boundary does not prove a 1,000-per-day limit.
+- Our model has a separate availability warning: NVIDIA documents that shared demand for Nemotron 3.5 Lightning can cause HTTP 429/503 and timeouts. Thus a refusal can reflect model capacity even below a published request ceiling. [Official model-specific troubleshooting](https://docs.nvidia.com/aiq-blueprint/2.2.0/resources/troubleshooting.html#nemotron-hosted-endpoint-availability).
+- The benchmark spaces requests 2.2 seconds apart, about 27 per minute. That setting alone cannot identify the cause: other callers may share the account, and model limits can be lower. The [NVIDIA FAQ](https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317) directs users to the signed-in Build account menu for their limits; the public account page requires login and is not inspected here.
+- [Research evidence](../evidence/checks/nim-retry-2026-11-06-free-tier-research.json) records source URLs, the public-page hash and the boundary between published wording and unverified account limits. Frozen evaluation evidence remains unchanged.
+
 ## Frozen run
 
 - Revision: `f74add61da4c9b11a8a969245a454b956eb9a3bb`. Window: 2026-11-06T18:46:13.308Z to 2026-11-06T19:26:44.223Z (UTC). Node v22.23.2.
