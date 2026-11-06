@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf7383dd831c1fcd",
+  "fingerprint": "699e4c8bbec21e51cb2b38b9f78f2be6ab0d46b70d2999eb7130c4042a579343",
+  "subject": "Decision on the software application",
+  "sender_name": "Talentfen Recruiting",
+  "body": "William, we have closed your {{role}} candidacy at {{company}} and will not be progressing this application. 1. There are no further steps for this role. 2. This decision concerns only the named application; any separate application you have with us retains its own status."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc39a1635b8eec5e",
+  "fingerprint": "74e36c71add26d28a867ba08eb634861189e8216d01aa0a475e7a2c8b6047ec4",
+  "subject": "Decision for this role only",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, {{company}} is declining your application for {{role}}. That candidacy is closed. This decision concerns the position named here only; any separate role application remains on its own thread. Thank you for your time and interest."
+}

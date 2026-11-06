@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc02e6169148b090",
+  "fingerprint": "a4f6ed68705ae166dc5009b6659072800415cad7354428ae2ad3079f99d7ee78",
+  "subject": "Morrowfen Robotics: Software Engineer",
+  "sender_name": "Morrowfen Robotics recruiting",
+  "body": "William,\n\nThe hiring panel has approved an offer for {{role}} at {{company}}. We are offering $155k per year in base compensation and a $10,000 starting bonus. We need your decision by {{deadline}}. Thank you for working through the interview process with us.\n\nReference c02e6169148b090. Details: https://hirewold.example/reference/cc02e6169148b090\nHiring operations"
+}

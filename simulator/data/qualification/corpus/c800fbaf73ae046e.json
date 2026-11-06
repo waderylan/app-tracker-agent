@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c800fbaf73ae046e",
+  "fingerprint": "8e465430d6573cb3c9f66449393de88be0f16ba3387adddfbaf0fe7a07f3a458",
+  "subject": "Agency role enquiry - {{role}}",
+  "sender_name": "Galen Wrenny - Mosscombe Search",
+  "body": "Mosscombe Search is conducting candidate outreach on behalf of {{company}} for {{role}}. William, indicate whether you wish to receive further particulars. We are checking interest prior to introducing candidates to the employer."
+}

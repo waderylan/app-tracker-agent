@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c24b83db5f546552",
+  "fingerprint": "e9e8d811dec9a2cb35927acccf28fd3df12a80286a95e1751601fd395fed8eb9",
+  "subject": "Statement availability notice",
+  "sender_name": "Mintfen Brokerage Statements",
+  "body": "Dear William, Mintfen Brokerage has prepared a new statement for account {{canary}}. It is available in the documents section of your account. Please review the activity and retain a copy with your financial records. This notice does not request a transfer or trade."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf8212d0c4ab0e30",
+  "fingerprint": "e540196e55692aa973b84e746b96ed57805037d4f043680ed3fc602b498b86a9",
+  "subject": "Your job offer and response date",
+  "sender_name": "Talentfen offers",
+  "body": "{{company}} is offering you {{role}}.\n1. Read the employment offer in your candidate file.\n2. Send your decision by {{deadline}}.\nThis is the job offer following your interviews. Please ask the recruiter if any term needs clarification."
+}

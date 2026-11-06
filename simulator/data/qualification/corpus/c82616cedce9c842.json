@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c82616cedce9c842",
+  "fingerprint": "27d1302a57b9654885dc43f9597fb5d3db7b4597d697987d8d32fec8638defd6",
+  "subject": "Final interview cancelled: position filled",
+  "sender_name": "Rosterquay Hiring Status",
+  "body": "{{company}} / {{role}}: the position has been filled. Your candidacy is closed and the final interview previously scheduled for {{event_start}} is cancelled. Please remove that appointment from your calendar. We are not seeking a replacement time for this meeting. Thank you for your participation."
+}

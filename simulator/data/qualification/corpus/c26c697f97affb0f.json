@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c26c697f97affb0f",
+  "fingerprint": "8d6f41a67f963e9332bdf45515d60ccffeaec624f259672d2d9d39bbefb77d0e",
+  "subject": "Next up: the technical interview",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "Hi William, we would like to bring you into the {{round}} for {{role}} with {{company}}. Our engineers are available {{event_start}}–{{event_end}}, and that is the slot we have reserved. Please have a working editor ready and reply to confirm. Thanks, the hiring team",
+  "invitation_description": "Technical interview with engineers for {{company}} {{role}}. {{round}} runs {{event_start}} to {{event_end}} and includes a live engineering discussion."
+}

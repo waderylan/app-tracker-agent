@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce24c08e91c44bb2",
+  "fingerprint": "b2d0183139ccde6544b751cfef74d774d926ed93a32ae2d101a0c08187b7215c",
+  "subject": "Your assessment link expires soon",
+  "sender_name": "Hirewold Candidate Team",
+  "body": "Hi William, a quick reminder about the online assessment already sent for {{role}} at {{company}}. Its access window closes at {{deadline}}. If you still need to complete it, please use the original link and submit before then.\nThanks,\nThe candidate team"
+}

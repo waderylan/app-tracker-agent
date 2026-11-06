@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c75ecef90828377c",
+  "fingerprint": "bfaf3cafb1e9568503281f71e1bdfa932709bde88b22b78f6cc32efd8932ddba",
+  "subject": "This week in systems reading",
+  "sender_name": "Stackmere Letter editors",
+  "body": "Hello readers, Stackmere Letter this week looks at retry storms, a small storage-engine experiment, and what makes an error message useful. We have also added reader notes on tracing slow requests. Browse the technology newsletter at stories.stackmere.example."
+}

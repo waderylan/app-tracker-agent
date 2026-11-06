@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6a949eade9a426f",
+  "fingerprint": "05387d14f51bfece2077622d3719cba44ac58618348fa436b9a99d084eb96626",
+  "subject": "Platform engineering intake complete",
+  "sender_name": "Nella Fen, Scheduling Desk",
+  "body": "William, this is confirmation of intake for {{company}}, {{role}}. The submission date is {{applied_date}}; the stated stack is {{stack}}. Your documents are visible to recruiting. Any invitation will come in a later message with its own logistics."
+}

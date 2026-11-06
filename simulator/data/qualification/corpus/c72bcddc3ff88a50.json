@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c72bcddc3ff88a50",
+  "fingerprint": "001780ad42293dba352414c5184502cbc1ecf887c2e479dbe9c123307af823ca",
+  "subject": "Thanks for putting your name forward",
+  "sender_name": "Hirewold recruiting team",
+  "body": "Hi William, thanks for applying to {{company}}! Your {{role}} application is in our queue, dated {{applied_date}}, with {{stack}} listed as your stack. We look forward to reading about your work.\nThe hiring team"
+}

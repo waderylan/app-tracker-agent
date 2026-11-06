@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbc38f2a370ca4b5",
+  "fingerprint": "55386174592a41b0f62206eca755fa149be54b1423d89979d6354ec4fd935ebe",
+  "subject": "Take-home reminder / record LT-72",
+  "sender_name": "Ledgerfern task service",
+  "body": "Record LT-72: your existing take-home exercise for {{role}} at {{company}} is due {{deadline}}. Please send the completed work before that deadline. This notice follows up on the assigned exercise; it does not introduce a new task."
+}

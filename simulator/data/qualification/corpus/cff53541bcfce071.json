@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cff53541bcfce071",
+  "fingerprint": "0c9166e19651a941bf856cf4108538e5d79fe92235bbc81df6bd054119857f89",
+  "subject": "Final interview reserved",
+  "sender_name": "Rosterquay scheduling",
+  "body": "{{company}} / {{role}}\n{{round}} confirmed: {{event_start}} to {{event_end}}. This final onsite interview closes the interview sequence. Please use the arrival instructions in your candidate portal and contact the coordinator with access questions.",
+  "invitation_description": "{{round}} for {{role}} at {{company}}, beginning {{event_start}} and ending {{event_end}}. Final onsite meeting in the current interview process."
+}

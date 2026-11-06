@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc37964039b75e0f",
+  "fingerprint": "9ce76671914f78226c782aadacf6e6fee5b1c15ffa6c6ce92104fbd38027a593",
+  "subject": "Closing the loop on {{role}}",
+  "sender_name": "Stagebriar coordination",
+  "body": "William, I am writing with an update from {{company}}. The team has decided not to continue your {{role}} candidacy. I have closed the application in our schedule, so no further round will be arranged. Thank you for working with us through the process."
+}

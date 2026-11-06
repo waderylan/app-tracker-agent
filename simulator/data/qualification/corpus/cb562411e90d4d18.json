@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb562411e90d4d18",
+  "fingerprint": "542eaa3023a0f4739a1a0c08a19e677c63356d60f550d03a97686c60e28f61e7",
+  "subject": "May I introduce the team?",
+  "sender_name": "Lena Corren",
+  "body": "Hi William, I'm coordinating a search on behalf of {{company}} for {{role}}. I'm with Briarpost Talent, an outside agency. I came across your technical work and wanted to ask whether I should send the position outline. A short yes or no is enough."
+}

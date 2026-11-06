@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7d486981ca08e4d",
+  "fingerprint": "25fb69a9891c6ab180abbdd53f9abfba0cb1d3260dae742ddc0070f8d2274c0d",
+  "subject": "Offer paperwork and response timing",
+  "sender_name": "Nella Fen, Candidate Coordination",
+  "body": "Hi William, I have the good news that {{company}} is offering you the {{role}} position. Your offer paperwork is ready. Please send your decision by {{deadline}}; I can coordinate a conversation about any questions on the terms before then."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c759dd873ac2896d",
+  "fingerprint": "04c6f2bc5d50b5716fec28e9aa3e4237811069cdafbc640189450bb8ce9a631b",
+  "subject": "Outcome for the Platform FDE opening",
+  "sender_name": "Ledgerfern Hiring Operations",
+  "body": "{{company}} has decided not to proceed with you for {{role}}. Your current candidacy for this opening has ended. Please consider the application closed, with no outstanding interview steps. We appreciate the time you gave to the process."
+}

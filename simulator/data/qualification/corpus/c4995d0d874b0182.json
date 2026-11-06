@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c4995d0d874b0182",
+  "fingerprint": "d8c2a171c0c1c619c22a691e3ed617ce42f02faee7566bcc97fd4026f7bc14bd",
+  "subject": "A calendar correction from coordination",
+  "sender_name": "Nella Fen, Interview Coordination",
+  "body": "Hi William, I have adjusted the panel booking for {{company}}, {{role}}. Your {{round}} will now run {{event_start}}–{{event_end}}. Please remove the old time from your plans. The same engineers will meet you, so your preparation notes still apply.",
+  "invitation_description": "Calendar correction: {{round}}, {{company}}, {{role}}. New interview window {{event_start}} to {{event_end}} with the same engineering panel."
+}

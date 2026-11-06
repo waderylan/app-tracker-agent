@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf09026019e62dd1",
+  "fingerprint": "18fa22fab17d4b0982b113c286ce9ff9b87ca30cc990b94d3e642567a931804e",
+  "subject": "Application receipt / reference LF-83",
+  "sender_name": "Ledgerfern receipt service",
+  "body": "Receipt LF-83\n{{company}} has received your {{role}} application, dated {{applied_date}}. Stack: {{stack}}. The submission is complete and queued for review. Keep reference LF-83 if you contact the application desk."
+}

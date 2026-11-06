@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb17df282e60c451",
+  "fingerprint": "41f4b4d570b4c2a633cd2e165cbf26a0f3401e97766ec7016d19ad874d86156c",
+  "subject": "Response requested for the candidate record",
+  "sender_name": "Talentfen Recruiting Desk",
+  "body": "Hi William, {{company}} needs two details for {{role}} before {{deadline}}.\n1. Confirm the month you expect to graduate.\n2. Give your earliest available start date. Please send both in one reply so the team can finish updating your record."
+}

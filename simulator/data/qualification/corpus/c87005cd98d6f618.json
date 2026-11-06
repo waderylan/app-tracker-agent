@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c87005cd98d6f618",
+  "fingerprint": "4e13226bdc3261c918d4a6743d144593964d5d611419b0fe9fb75aa132d5ccc3",
+  "subject": "Enquiry concerning an ML position",
+  "sender_name": "Dara Mere, Marshlane Talent",
+  "body": "Dear William, on behalf of {{company}}, Marshlane Talent is approaching candidates about {{role}}. We would be pleased to provide the specification if you wish to consider it. We have made no submission in your name and await your indication of interest."
+}

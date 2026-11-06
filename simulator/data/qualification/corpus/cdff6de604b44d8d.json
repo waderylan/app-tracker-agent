@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cdff6de604b44d8d",
+  "fingerprint": "1a88ce2ccd9339fc94867501f4fdf1ed0d6ae151fc4e5dd7ffc06115accef3bf",
+  "subject": "Career fair guide: {{company}}",
+  "sender_name": "Talentfen recruiting events",
+  "body": "Come meet {{company}} at the career fair.\n1. Talk to recruiters about {{role}}.\n2. Learn where to find the role description and submit an application.\nThe stand is open to fair attendees; this is an event invitation rather than a hiring decision."
+}

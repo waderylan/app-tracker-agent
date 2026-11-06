@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c507c2c7bf5785c6",
+  "fingerprint": "d1a42c7c8f95d9be8bca918a541054ba55f88cfcc7d12303a52b235b70b5c02d",
+  "subject": "Automatic reply from recruiting",
+  "sender_name": "Ledgerfern Mail Desk",
+  "body": "This is an automatic reply concerning {{role}} at {{company}}. Your message reached the recruiting mailbox. The coordinator is away from the desk and will read it on return. This reply confirms mailbox receipt only and carries no hiring decision or new interview arrangement."
+}

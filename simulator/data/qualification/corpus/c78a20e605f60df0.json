@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c78a20e605f60df0",
+  "fingerprint": "37986fc9576e1cf7da2a9f6faf8f068c7c522b6887f4bce684fb9aa37aafb8fb",
+  "subject": "Amended interview arrangement",
+  "sender_name": "Candidateweald hiring administration",
+  "body": "William,\nThe interview office has revised your {{company}} appointment for {{role}}. {{round}} is now scheduled {{event_start}} to {{event_end}}. Please disregard the earlier time and retain the existing preparation instructions.",
+  "invitation_description": "Amended interview for {{role}} at {{company}}: {{round}}, starting {{event_start}} and concluding {{event_end}}. Existing session moved to this interval."
+}

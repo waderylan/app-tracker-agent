@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c19334ffcd62ea86",
+  "fingerprint": "1da1aef8323d3357231f4449d95252616783e68376da371c3015df52b4014f40",
+  "subject": "Application record opened",
+  "sender_name": "Rosterquay Status",
+  "body": "Record opened: {{company}}, {{role}}. We received the application on {{applied_date}}. Stack recorded: {{stack}}. Review is pending. Please retain this message as confirmation that the submission completed."
+}

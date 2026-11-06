@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c75ca538304ffe34",
+  "fingerprint": "5302ba17b7d575c11be1d4a77babc67e58f85d0e9d8309360e843d6e48baf84a",
+  "subject": "Keeping the role records separate",
+  "sender_name": "Rosterquay Candidate Notices",
+  "body": "William, this note belongs to {{role}} at {{company}}. We have kept its correspondence separate from your other application with the company. There is no stage or decision change to report for this role; the message simply clarifies which record this thread refers to."
+}

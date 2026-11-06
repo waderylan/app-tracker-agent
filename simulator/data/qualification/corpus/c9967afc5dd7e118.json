@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9967afc5dd7e118",
+  "fingerprint": "7a360c81fb00beb17863f39f760fecd7275f69a0054f262a2b4069597ac65131",
+  "subject": "Assessment cutoff on your current task",
+  "sender_name": "Nella Fen, Recruiting Desk",
+  "body": "Hi William, a small scheduling reminder from {{company}}: your current online assessment for {{role}} must be submitted by {{deadline}}. The cutoff is the one previously communicated. I am sending this so it does not get lost among the interview emails."
+}

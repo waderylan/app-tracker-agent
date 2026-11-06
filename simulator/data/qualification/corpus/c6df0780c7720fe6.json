@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6df0780c7720fe6",
+  "fingerprint": "95fe23cc883e3b2b0b5b5fee5020b3996725d330b36d170f81f5bb512885b893",
+  "subject": "Before your assessment link expires",
+  "sender_name": "Hirewold recruiting team",
+  "body": "Hello William, just a nudge about the assessment in progress for {{role}} at {{company}}. The online exercise expires {{deadline}}. If you are still working on it, please submit through the same portal before that time.\nThanks from the hiring team"
+}

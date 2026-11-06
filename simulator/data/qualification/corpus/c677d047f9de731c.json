@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c677d047f9de731c",
+  "fingerprint": "2aed71f039c6d68bdcb6501aa6c896618d94d5ca2e98d64b454df9ca2b510480",
+  "subject": "Notice of rescheduling",
+  "sender_name": "Candidateweald hiring office",
+  "body": "William,\nPlease note that {{company}} has rescheduled {{round}} for the {{role}} vacancy. The interview now begins {{event_start}} and ends {{event_end}}. The earlier appointment time is cancelled in favor of this replacement.",
+  "invitation_description": "Notice of revised {{round}} timing for {{role}} at {{company}}. Attend {{event_start}} to {{event_end}}; prior booking time no longer applies."
+}

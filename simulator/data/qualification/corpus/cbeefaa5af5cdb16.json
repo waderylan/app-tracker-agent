@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbeefaa5af5cdb16",
+  "fingerprint": "ffb97cfba55230bcbb84fbd32dd5e76a1662a6822207f148eeff8f2ecde4c7f6",
+  "subject": "Thanks for considering our platform team",
+  "sender_name": "Hirewold Hiring Team",
+  "body": "Hi William, your application for {{role}} at {{company}} reached us on {{applied_date}}. We can see your background in {{stack}} in the submitted profile. We appreciate the care you put into it and will get in touch if there is a next step. The hiring team"
+}

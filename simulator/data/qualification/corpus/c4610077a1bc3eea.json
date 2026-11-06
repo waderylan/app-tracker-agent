@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4610077a1bc3eea",
+  "fingerprint": "46a28614c42356b8a38f42c3efa0233672767667f9f3931ac043c5d3725de671",
+  "subject": "Assessment completion notice",
+  "sender_name": "Candidateweald Candidate Services",
+  "body": "Dear William, please be reminded of the {{deadline}} deadline for the online assessment in your {{company}} {{role}} application. We are referring to the exercise already issued to you. No separate interview or further assessment is being requested in this message."
+}

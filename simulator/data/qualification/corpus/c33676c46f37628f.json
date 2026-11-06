@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c33676c46f37628f",
+  "fingerprint": "06e447932c044b41987c7706575941815d83569f7353a031b70e1f1e7b8dd6a6",
+  "subject": "Schedule revision / {{role}}",
+  "sender_name": "Rosterquay candidate notices",
+  "body": "{{company}} appointment update for {{role}}.\n{{round}}: revised to {{event_start}} - {{event_end}}.\nThis is a change to the booked interview rather than an additional session. All prior timing information for this appointment has been replaced.",
+  "invitation_description": "Schedule revision for {{role}} at {{company}}. {{round}} now takes place from {{event_start}} to {{event_end}} as a replacement for the former appointment."
+}

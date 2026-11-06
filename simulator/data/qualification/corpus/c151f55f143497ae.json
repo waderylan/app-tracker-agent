@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c151f55f143497ae",
+  "fingerprint": "4c03f2442dbde4a2962000e21f320029974bc3ac3d7506de5c905fff7a508bfc",
+  "subject": "Receipt status for {{role}}",
+  "sender_name": "Rosterquay Candidate Status",
+  "body": "RECEIVED — {{company}}\nRole: {{role}}\nApplication: {{applied_date}}\nStack: {{stack}}\nThe record is available to the hiring team. This notice confirms receipt and does not set an interview time."
+}

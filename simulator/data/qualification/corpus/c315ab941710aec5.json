@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c315ab941710aec5",
+  "fingerprint": "c8ea2393e5d5e747fa9ecb6bb6d6c10a5b498bb1535e2847954f14c9a600adbc",
+  "subject": "Job offer ready for your decision",
+  "sender_name": "Rosterquay Candidate Desk",
+  "body": "Offer issued: {{company}}, {{role}}. We are offering you this position following the completed interviews. Review the terms in your candidate documents and respond with your decision by {{deadline}}. The response deadline applies to this employment offer."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c123e893dacc70a7",
+  "fingerprint": "83709777345cb5638742c8942d9ea64f253a38499cc181de87cbf80eb59ff90e",
+  "subject": "Online assessment is available",
+  "sender_name": "Talentfen assessments",
+  "body": "{{company}} invites you to {{round}} for {{role}}.\n1. Open the assessment in your candidate portal.\n2. Submit your answers by {{deadline}}.\nThis is an asynchronous assessment; you may choose when to work before the deadline."
+}

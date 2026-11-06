@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c7bdf588265f91e2",
+  "fingerprint": "d4bcb2ff504cf3ee7af80169cbed6518a1628d89faceb844d86ca2c5b271c38f",
+  "subject": "Rebooking confirmed",
+  "sender_name": "Ledgerfern Appointment Desk",
+  "body": "The {{round}} in your {{company}} process for {{role}} has been rebooked. Use {{event_start}} to {{event_end}} for this meeting. This correction belongs to the interview already arranged; there is no extra round to attend.",
+  "invitation_description": "Rebooked {{round}} regarding {{role}} with {{company}}. Current time {{event_start}} to {{event_end}}; do not use the prior slot."
+}

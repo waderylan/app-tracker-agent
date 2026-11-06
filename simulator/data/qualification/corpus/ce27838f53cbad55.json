@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce27838f53cbad55",
+  "fingerprint": "20235ec59c020fc2b861cdc69b69168fe622d0e177f5cf10457a297e063b2946",
+  "subject": "Task status: deadline approaching",
+  "sender_name": "Rosterquay task notices",
+  "body": "{{company}} / {{role}}: online assessment reminder. The pending task has a submission cutoff of {{deadline}}. Use your current assessment entry to finish. This status notice does not revise the deadline or schedule a live interview."
+}

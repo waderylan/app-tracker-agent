@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c30907fdec5d974b",
+  "fingerprint": "677c5ea827b91e07b540eeb788a55508bc6cb52850d4590dc69873b0a0d57713",
+  "subject": "Moved your interview in the diary",
+  "sender_name": "Stagebriar interview coordination",
+  "body": "Hi William, I have finished updating the {{company}} diary for {{role}}. Your {{round}} now runs from {{event_start}} until {{event_end}}. Please set aside that replacement slot. Thanks for your patience while we sorted out the schedule.",
+  "invitation_description": "Coordinator update for {{company}} {{role}}: {{round}} moved to {{event_start}} through {{event_end}}. This is the revised time for the same interview."
+}

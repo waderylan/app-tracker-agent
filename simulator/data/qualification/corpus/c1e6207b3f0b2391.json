@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1e6207b3f0b2391",
+  "fingerprint": "ec2028671298296fc5495a1a4db1dc960240c00fc4b32a4175462e598b750107",
+  "subject": "LF-3619: application delivered",
+  "sender_name": "Ledgerfern Receipt Desk",
+  "body": "Received {{applied_date}}: William Ryan, {{role}}, {{company}}. Your application includes {{stack}}. Reference LF-3619 is the identifier for this submission. Please retain it when asking our team about missing documents."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c00082ed5936f7ee",
+  "fingerprint": "26239d84db6c7d58a0ec62dd535df37aee0d8c3b735b9941c52a3254fef032f4",
+  "subject": "Written job offer / reference LO-18",
+  "sender_name": "Ledgerfern offer records",
+  "body": "Reference LO-18 confirms a job offer from {{company}} for {{role}}. We are offering you this position under the written terms provided. Please send your decision by {{deadline}}. The offer record will remain pending until you respond."
+}

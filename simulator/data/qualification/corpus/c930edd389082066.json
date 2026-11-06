@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c930edd389082066",
+  "fingerprint": "061903a380c15eee5bd73738d7debb03e0eaec6196ef4b4424c1f6203b49a560",
+  "subject": "Reminder to submit the assessment",
+  "sender_name": "Ledgerfern Candidate Notices",
+  "body": "Our records show the online assessment window for {{role}} at {{company}} ends at {{deadline}}. Please complete the final submit step before access expires. Retain your original instructions; this is a reminder of the same assessment rather than a new stage."
+}

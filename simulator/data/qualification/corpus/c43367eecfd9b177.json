@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c43367eecfd9b177",
+  "fingerprint": "8ceee2dffb6ff6880c7764bc9eacc0c3a8aea8e04f690909e570d3ae936c5f96",
+  "subject": "One reminder before assessment access expires",
+  "sender_name": "Talentfen Assessment Support",
+  "body": "{{company}} / {{role}} assessment reminder. 1) Finish the online questions using your current access. 2) Submit no later than {{deadline}}. This refers to the assessment previously assigned, with the same expiry time and no additional round."
+}

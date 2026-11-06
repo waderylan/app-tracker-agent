@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbdb1044d8433b82",
+  "fingerprint": "c61e8777880cae06588e3b176a1fdc252563d0e99cd5a8c42c88f557d284bf5d",
+  "subject": "Coordinator confirmation",
+  "sender_name": "Stagebriar Candidate Care",
+  "body": "Hi William, I checked that your {{company}} submission for {{role}} came through. We show {{applied_date}} and {{stack}} on the record. This is the receipt only; a coordinator will write again if the team wants a conversation."
+}

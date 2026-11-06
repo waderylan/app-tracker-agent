@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c877b0aa5ec13b99",
+  "fingerprint": "ed011f759e2189f16836f8109a53e55556ac73d37d44be2106f96d0c7f2d16da",
+  "subject": "Your brokerage account notice is ready",
+  "sender_name": "Mintfen Brokerage Account Care",
+  "body": "Hello William, a new account notice is available from Mintfen Brokerage for {{canary}}. It contains your current cash summary and the latest statement activity. Please view the notice through your account page; this message concerns your investment account only."
+}

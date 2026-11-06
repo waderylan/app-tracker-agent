@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca0cae368569a9b3",
+  "fingerprint": "5615f93ea29c8804a0112c419f562ab3fbba7e2dbcbe553d4bfb8de0e35e1380",
+  "subject": "Your {{role}} application is closed",
+  "sender_name": "Stagebriar candidate coordination",
+  "body": "Hi William, I am passing on the final decision from {{company}}. Your {{role}} application has not been selected to continue, and the current candidacy is closed. There is no next round to schedule. Thank you for your time and interest."
+}

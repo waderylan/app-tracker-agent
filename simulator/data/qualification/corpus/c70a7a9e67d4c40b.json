@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c70a7a9e67d4c40b",
+  "fingerprint": "deaf57f8ec7d2a901040e777814667d24b2561765f32e330b09f89c7fed1bf04",
+  "subject": "Round one: recruiter conversation confirmed",
+  "sender_name": "Rosterquay Scheduling",
+  "body": "{{company}} / {{role}}\n{{round}}: recruiter screening conversation. Confirmed window: {{event_start}} to {{event_end}}. We will cover your search and give an overview of the position. Please reply if the confirmed time presents a conflict.",
+  "invitation_description": "Recruiter screening for {{company}} {{role}}, {{round}}, from {{event_start}} until {{event_end}}. Discuss background and role expectations."
+}

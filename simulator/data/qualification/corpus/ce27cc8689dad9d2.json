@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce27cc8689dad9d2",
+  "fingerprint": "de309e5971a8fbdf20f399c437988f586b10811e47ab29741e18a7cab22078de",
+  "subject": "Assessment window reminder",
+  "sender_name": "Stagebriar Coordination Desk",
+  "body": "A reminder for {{company}}, {{role}}: the online assessment link already issued expires {{deadline}}. I'm checking outstanding tasks before the window closes. This is the same exercise as before; the notice doesn't add a meeting or alter the cutoff."
+}

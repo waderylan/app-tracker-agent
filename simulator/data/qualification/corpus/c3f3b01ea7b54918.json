@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3f3b01ea7b54918",
+  "fingerprint": "2b30a63c5e2837ae4a36c5c59ce66089c0ebfc28fccc5c57ed5ff215b1a11e31",
+  "subject": "Invitation to consider a position",
+  "sender_name": "Dalen Vey - Fieldquay Search",
+  "body": "Dear William,\nFieldquay Search is representing {{company}} in its recruitment for {{role}}. We are contacting prospective candidates to gauge interest. Please advise whether you would like information about the position and its hiring process.\nDalen Vey"
+}

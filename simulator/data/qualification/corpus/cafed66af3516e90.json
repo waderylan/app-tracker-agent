@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cafed66af3516e90",
+  "fingerprint": "921f8e86849d0285aa38499afdca6e5e9775ae65f95127260bdbb081b16df875",
+  "subject": "Thanks, William — application received",
+  "sender_name": "Hirewold Recruiting Team",
+  "body": "Your interest in {{role}} at {{company}} is appreciated. We received the application on {{applied_date}} and have your {{stack}} experience on file. The team will read the materials before deciding whom to contact. Thank you, the recruiting team"
+}

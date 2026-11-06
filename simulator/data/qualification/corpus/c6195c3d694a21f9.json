@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6195c3d694a21f9",
+  "fingerprint": "93b591e6c3c4d636f1e868c96cc0c31d5c63ff8fa6b0bbe060d471fbb44206f1",
+  "subject": "Stackmere Letter: a systems reading list",
+  "sender_name": "Stackmere Letter Editorial Desk",
+  "body": "A short reading list from Stackmere Letter: 1) Debugging slow message consumers. 2) Understanding memory pressure in inference servers. 3) Choosing useful failure examples for evaluations. This is your subscribed technology newsletter, with the full issue available at letter.stackmere.example."
+}

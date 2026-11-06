@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1349329ef16c99e",
+  "fingerprint": "fcb73f7fe20c7c67967e80db3a825d4c6aa7fc65470c3467ff99b74a4fefab41",
+  "subject": "A chance to ask the recruiting team",
+  "sender_name": "Stagebriar events coordination",
+  "body": "Hello William, {{company}} is joining the career fair, and we would be happy to meet you at the stand. The recruiters can tell you about {{role}} and explain the application steps. This is a general fair invitation, so there is no individual interview attached."
+}

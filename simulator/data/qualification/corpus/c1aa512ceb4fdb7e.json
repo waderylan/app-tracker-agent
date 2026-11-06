@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1aa512ceb4fdb7e",
+  "fingerprint": "370a75eb8cf8640d0722ffa05520d598afe8aa586b31cb3faebc8b65a550459b",
+  "subject": "Two short questions from recruiting",
+  "sender_name": "Talentfen Hiring Desk",
+  "body": "William, for {{role}} at {{company}}, could you answer these in a reply? 1) When do you expect to finish your degree? 2) What is your preferred full-time start window? Please send the information by {{deadline}}. We will review the details before selecting a next step."
+}

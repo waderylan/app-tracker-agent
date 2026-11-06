@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c251c5bd4deadaac",
+  "fingerprint": "8eeb83681301756d750787a7c67ba8f88493975fb12a95427b9a7daddddc28b5",
+  "subject": "Decision requested on employment offer",
+  "sender_name": "Rosterquay candidate notices",
+  "body": "{{role}} at {{company}}: you have been offered the position. The employment offer is now available for review. A response accepting or declining the offer is required by {{deadline}}. Please direct questions about the terms to recruiting."
+}

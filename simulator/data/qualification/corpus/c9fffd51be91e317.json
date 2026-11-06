@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9fffd51be91e317",
+  "fingerprint": "30129821877a210b844b86188d81a37b33d137a1ca84d4b6942fa2c5b8bddb27",
+  "subject": "Security notice for your brokerage account",
+  "sender_name": "Mintfen Brokerage Account Desk",
+  "body": "William, your contact-information review is available for Mintfen Brokerage account {{canary}}. Sign in through account.mintfen.example to check the account profile. This routine account notice concerns your brokerage settings and contains no recruiting or application update."
+}

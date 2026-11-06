@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbcd15f8a53d0138",
+  "fingerprint": "d7e73149fb32a4da71c50f4e37daedfdc184bf397119dcafba10cce86f3ecd93",
+  "subject": "Sourcing enquiry",
+  "sender_name": "Talentfen search desk",
+  "body": "William - Talentfen is sourcing for {{company}}: {{role}}.\n1. Tell us whether you would like a role summary.\n2. If it looks relevant, we can introduce the hiring contact.\nThere is no application file to complete in this message."
+}

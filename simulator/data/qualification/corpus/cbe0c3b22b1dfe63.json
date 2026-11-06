@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbe0c3b22b1dfe63",
+  "fingerprint": "fcaad844565b302d2977abab01445b5b656fbe41ef9a3c8b7ee0cd2b1d96e17f",
+  "subject": "Keep the assessment cutoff in view",
+  "sender_name": "Ledgerfern Recruiting Desk",
+  "body": "The {{company}} online assessment for {{role}} is approaching its expiration: {{deadline}}. Please submit the exercise already assigned before access ends. If you have the original message, it contains all the instructions needed to continue."
+}

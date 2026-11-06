@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca510fe3f3cf6c34",
+  "fingerprint": "ab230943c81f1551366a05d69015daf2ba41dd169d2dbaf83b66f8df3a10eb32",
+  "subject": "Your assessment deadline is approaching",
+  "sender_name": "Talentfen Candidate Desk",
+  "body": "William, please check the outstanding online assessment in your {{company}} {{role}} process. 1. Return to the task already assigned. 2. Submit it by {{deadline}}. There is no additional assessment attached to this notice, and the deadline has not been extended."
+}

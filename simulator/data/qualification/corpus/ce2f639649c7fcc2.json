@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ce2f639649c7fcc2",
+  "fingerprint": "3e2d5dd97ba5ed20f47e1054b33557bff69874a696053bebc0a4b77a9d83df19",
+  "subject": "Existing technical appointment updated",
+  "sender_name": "Rosterquay Scheduling",
+  "body": "Change notice for {{role}} at {{company}}. {{round}}: new start {{event_start}}; new end {{event_end}}. The old slot is released. Use this notice to update the appointment already in your calendar and reply if the revision is unsuitable.",
+  "invitation_description": "Existing {{round}} appointment updated for {{company}}, {{role}}. New start {{event_start}}, new end {{event_end}}; old slot released."
+}

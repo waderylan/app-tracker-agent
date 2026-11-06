@@ -4,78 +4,90 @@ TAP version 13
 # Subtest: benchmark application outputs match production source validation and UTC conversion
 ok 1 - benchmark application outputs match production source validation and UTC conversion
   ---
-  duration_ms: 451.2016
+  duration_ms: 294.4763
   type: 'test'
   ...
 # Subtest: label-only adapters have no temporal denominator; raw and application labels remain distinct
 ok 2 - label-only adapters have no temporal denominator; raw and application labels remain distinct
   ---
-  duration_ms: 1.5093
+  duration_ms: 0.9077
   type: 'test'
   ...
 # Subtest: scoring asks for active output fields rather than historical source timestamps
 ok 3 - scoring asks for active output fields rather than historical source timestamps
   ---
-  duration_ms: 5.045
+  duration_ms: 4.8695
   type: 'test'
   ...
 # Subtest: copy compliance distinguishes correct UTC arithmetic from copied source text
 ok 4 - copy compliance distinguishes correct UTC arithmetic from copied source text
   ---
-  duration_ms: 0.8178
+  duration_ms: 0.7271
   type: 'test'
   ...
 # Subtest: confidence calibration uses the raw label/stage decision and does not blame source guards
 ok 5 - confidence calibration uses the raw label/stage decision and does not blame source guards
   ---
-  duration_ms: 1.8326
+  duration_ms: 1.7878
   type: 'test'
   ...
 # Subtest: greeting/footer changes and an extra paragraph cannot hide a shared wording family
 ok 6 - greeting/footer changes and an extra paragraph cannot hide a shared wording family
   ---
-  duration_ms: 5.1335
+  duration_ms: 4.2805
   type: 'test'
   ...
 # Subtest: a contaminated real test split is refused before any adapter inference
 ok 7 - a contaminated real test split is refused before any adapter inference
   ---
-  duration_ms: 12.4679
+  duration_ms: 9.9898
   type: 'test'
   ...
 # Subtest: scoring counts model failures, checks class recall, extraction fields and confidence calibration
 ok 8 - scoring counts model failures, checks class recall, extraction fields and confidence calibration
   ---
-  duration_ms: 5.8652
+  duration_ms: 4.9799
   type: 'test'
   ...
 # BENCHMARK_RUNNER=fixture verified; this check makes no real provider calls
 # Subtest: benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
 ok 9 - benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
   ---
-  duration_ms: 2387.2774
+  duration_ms: 1153.899
   type: 'test'
   ...
 # Subtest: comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
 ok 10 - comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
   ---
-  duration_ms: 2.6257
+  duration_ms: 1.8362
   type: 'test'
   ...
 # Subtest: failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
 ok 11 - failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
   ---
-  duration_ms: 1452.4851
+  duration_ms: 945.9863
   type: 'test'
   ...
-1..11
-# tests 11
+# Subtest: coverage rejects missing, duplicate and unexpected model/task predictions
+ok 12 - coverage rejects missing, duplicate and unexpected model/task predictions
+  ---
+  duration_ms: 1.1605
+  type: 'test'
+  ...
+# Subtest: phase gate verifies selected corpus, complete bindings and frozen integrity while retaining failed calls
+ok 13 - phase gate verifies selected corpus, complete bindings and frozen integrity while retaining failed calls
+  ---
+  duration_ms: 2016.4993
+  type: 'test'
+  ...
+1..13
+# tests 13
 # suites 0
-# pass 11
+# pass 13
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4178.9826
+# duration_ms 2360.4135
 
 PASS

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfbae7587b00f1d5",
+  "fingerprint": "4ee16c0dd6195bb7c0fb843b7711ab24a7a8538e6681434d5f51f6b462bdac56",
+  "subject": "Review complete: application outcome",
+  "sender_name": "Rosterquay Notices",
+  "body": "Review complete — {{company}}, {{role}}.\nWilliam, you were not selected to continue. We have closed your candidacy for this position. We appreciate the materials and time you provided, and wish you success with your ongoing search."
+}

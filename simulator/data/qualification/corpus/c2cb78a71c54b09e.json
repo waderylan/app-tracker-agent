@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2cb78a71c54b09e",
+  "fingerprint": "0a986065b2ddbb7a7ab08c9cb65d0cce9e74aab4f3b3ef5e58cd643f532992b0",
+  "subject": "Assessment record LA-91 / reminder",
+  "sender_name": "Ledgerfern assessment notices",
+  "body": "Record LA-91: the online assessment for {{company}}, {{role}}, is due {{deadline}}. This reminder refers to the task already issued. Submit before the recorded expiry; no extra assessment has been added to your file."
+}

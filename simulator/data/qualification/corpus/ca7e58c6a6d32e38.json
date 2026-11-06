@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca7e58c6a6d32e38",
+  "fingerprint": "602cb95ea040ef2e289af9194b5f5e48ca9f578a7c5492a7499228cc467ba1b3",
+  "subject": "ML Product intake / what happens next",
+  "sender_name": "Talentfen Intake Team",
+  "body": "Your {{role}} application to {{company}} was accepted into the review queue on {{applied_date}}. Skills recorded: {{stack}}. 1) Hold onto this receipt. 2) Contact support only if your submission is incomplete. 3) Watch for a separate recruiting message."
+}

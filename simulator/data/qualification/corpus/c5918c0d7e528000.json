@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c5918c0d7e528000",
+  "fingerprint": "0228a42b2be2dbf4cb9cdd861dda21d6a3626904622d056f2bc740cd4852a549",
+  "subject": "New time for your technical conversation",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "Hi William, we need to move the {{round}} for {{role}} at {{company}}. The replacement time is {{event_start}} to {{event_end}}; please use this in place of the earlier booking. The interview format is unchanged. Thanks for accommodating the move, the hiring team",
+  "invitation_description": "Rescheduled {{round}} for {{company}} {{role}}. Replace the previous booking with {{event_start}}–{{event_end}}; technical interview format is unchanged."
+}

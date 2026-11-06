@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c6ca64049ad111b2",
+  "fingerprint": "8c880831bdc7bc5e8a50aee2194e5bb9263fc792c9105eb156d4a777b0bb506c",
+  "subject": "Reissue of interview timing",
+  "sender_name": "Candidateweald candidate scheduling",
+  "body": "Dear William,\nThe confirmed time for {{round}} at {{company}}, concerning {{role}}, has been amended. Please attend from {{event_start}} through {{event_end}}. This reissue supersedes the timing in the original confirmation.\nCandidate Scheduling",
+  "invitation_description": "Reissued timing for {{company}} {{role}}: {{round}}, {{event_start}} to {{event_end}}. The original session has been moved, with no new round added."
+}

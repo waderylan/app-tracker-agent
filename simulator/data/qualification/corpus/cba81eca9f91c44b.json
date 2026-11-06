@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cba81eca9f91c44b",
+  "fingerprint": "6c3523c045d20c923c006d16d96fb47405067e1b78730d1e07d79f9d8d163185",
+  "subject": "Round three logistics",
+  "sender_name": "Nella Fen, Interview Coordination",
+  "body": "William, I have booked {{round}} for the {{role}} position with {{company}}. This is the technical debugging conversation, starting {{event_start}} and ending {{event_end}}. Bring questions about the exercise; the engineers will supply the problem during the meeting.",
+  "invitation_description": "Technical debugging interview, {{round}}, for {{role}} at {{company}}. Scheduled {{event_start}} to {{event_end}} with the engineering panel."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6bbd60d8bae5b1e",
+  "fingerprint": "a6e29fe0f81c02d62d71d3a5f87a06fd673ab4eb66584081a34dfbd53300adb7",
+  "subject": "Follow-up question on your background",
+  "sender_name": "Talentfen Hiring Team",
+  "body": "William, could you add a little context to the systems project in your {{company}} {{role}} application? 1) Describe the problem. 2) Name the portion you owned. Please reply by {{deadline}}. A short explanation is enough; there is no additional exercise to complete."
+}

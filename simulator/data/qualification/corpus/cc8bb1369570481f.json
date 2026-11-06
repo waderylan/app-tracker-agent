@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc8bb1369570481f",
+  "fingerprint": "e5455d30b828890a7763d67fcce9bd90b0115ca7591930d36d7568cfd58ac58f",
+  "subject": "An offer from {{company}}",
+  "sender_name": "Stagebriar offer coordination",
+  "body": "Hi William, I am delighted to confirm that {{company}} is offering you the {{role}} position. Your written employment offer is ready to review. Please give us your acceptance or decline by {{deadline}}. We can discuss a suitable start date after your decision."
+}

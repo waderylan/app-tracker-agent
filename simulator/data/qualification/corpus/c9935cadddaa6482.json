@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c9935cadddaa6482",
+  "fingerprint": "5b8378ff7775655d71de36997d5862cd5fb572bc525e6d2b14978a20fd97cffe",
+  "subject": "Technical meeting details enclosed",
+  "sender_name": "Stagebriar coordination",
+  "body": "Hi William, here are the confirmed details for {{company}}, {{role}}. Your {{round}} runs {{event_start}} to {{event_end}}. The engineering panel has the slot reserved and will start with a discussion of your project experience. Thanks!",
+  "invitation_description": "{{round}} with the {{company}} engineering panel for {{role}}. Meeting time is {{event_start}} to {{event_end}}, with project discussion."
+}

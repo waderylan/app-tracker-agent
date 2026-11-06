@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0e2ea3df69974fd",
+  "fingerprint": "56c0dae6272551e11f628d63232ea3128ae0b865189dfff294be596593ee2add",
+  "subject": "Application reference DW-619",
+  "sender_name": "Ledgerfern Records",
+  "body": "Recorded for {{company}}: {{role}}.\nApplication received {{applied_date}} for the {{stack}} position. Reference DW-619.\nYour submission is complete. A separate message will carry any decision or request from the team."
+}

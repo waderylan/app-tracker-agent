@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca2ed825f627bb53",
+  "fingerprint": "f32bae9a63bf3343aa0a20ecc0814e46bb2623fa5cea8c85b1400c9dc778b580",
+  "subject": "Could we tell you about {{company}}?",
+  "sender_name": "Oren Bram",
+  "body": "William, I'm on the recruiting team at {{company}}. Our {{role}} search brought me to your background, and I'd like to share the engineering work behind the opening. If that sounds relevant, let me know and we can start with a written overview."
+}

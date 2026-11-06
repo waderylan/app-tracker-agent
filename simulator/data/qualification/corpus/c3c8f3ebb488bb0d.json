@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3c8f3ebb488bb0d",
+  "fingerprint": "55d1464ebf4b364d9769dd440cfc455ad422143ccf928da83cc5df6748a06edd",
+  "subject": "Final leadership conversation booked",
+  "sender_name": "Ledgerfern Scheduling",
+  "body": "{{company}} — {{role}}. Invitation: {{round}}, the last meeting in the onsite loop. Starts {{event_start}}; finishes {{event_end}}. The leadership panel will discuss how you approach ambiguous work. Confirm attendance by replying to this scheduling note."
+}

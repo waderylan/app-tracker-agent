@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c7547bcd0b9dcacb",
+  "fingerprint": "93138d646758e16ef581f31db34ed949a9d46db4d9039d5528e54b2482d38e20",
+  "subject": "Hiring manager technical discussion",
+  "sender_name": "Rosterquay Scheduling Desk",
+  "body": "Appointment confirmed: {{round}}, {{company}}, {{role}}. The hiring manager will lead a technical discussion of your project decisions from {{event_start}} to {{event_end}}. No presentation deck is needed. Please acknowledge the booking.",
+  "invitation_description": "Technical hiring-manager conversation for {{company}}, {{role}}, {{round}}. Scheduled {{event_start}} to {{event_end}}; discuss project design decisions."
+}

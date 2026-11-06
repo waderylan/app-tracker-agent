@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce39c563d099a180",
+  "fingerprint": "e99e958ed0d6f74be52dc9d8ce5f7c006420e9ec5ce728900f51608a59288590",
+  "subject": "Out of office — hiring correspondence",
+  "sender_name": "Candidateweald Recruitment Office",
+  "body": "Thank you for your message about {{role}} at {{company}}. This automatic reply indicates that the hiring correspondent is away from the office. Your correspondence will remain in the mailbox for review on return. No decision about your candidacy is included here."
+}

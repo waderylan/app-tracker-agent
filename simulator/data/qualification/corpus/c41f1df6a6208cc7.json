@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c41f1df6a6208cc7",
+  "fingerprint": "680483d5698bff1634140b73944379f7ee36b2cf2b441688abd9f43dd6501a94",
+  "subject": "We would like you to join us",
+  "sender_name": "Ledgerfern Hiring Team",
+  "body": "The decision is in, William: {{company}} offers you the {{role}} job. Please let us know whether you accept by {{deadline}}. We are ready to discuss the start-date arrangements once you've reviewed the offer. Congratulations on reaching this point."
+}

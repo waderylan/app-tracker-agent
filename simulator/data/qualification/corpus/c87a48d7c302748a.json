@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c87a48d7c302748a",
+  "fingerprint": "de8da19154daa876e303c7bffbeeb08b84abf30f58250ec6f795359146e1f890",
+  "subject": "Round five: system design discussion",
+  "sender_name": "Stagebriar Scheduling Desk",
+  "body": "William, here are the logistics for {{round}} at {{company}}, {{role}}: {{event_start}} until {{event_end}}. This fifth meeting is a technical system-design conversation with two engineers. You can sketch your approach as you talk; no prepared presentation is needed.",
+  "invitation_description": "Round five technical system-design interview for {{role}} at {{company}}. {{round}} runs {{event_start}}–{{event_end}}."
+}

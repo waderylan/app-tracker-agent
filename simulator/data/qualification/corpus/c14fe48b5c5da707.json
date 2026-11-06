@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c14fe48b5c5da707",
+  "fingerprint": "de765605e74b21518a79f59eb594e2a9d2b7399580bfd297ea1f63e1d83ca4aa",
+  "subject": "Feedback collection is still underway",
+  "sender_name": "Rosterquay Candidate Status",
+  "body": "{{company}} / {{role}}: the team appreciated meeting you and found the discussion helpful. We are waiting for the remaining internal feedback before writing again. There is no additional interview or task to schedule at present. Thank you for your patience."
+}

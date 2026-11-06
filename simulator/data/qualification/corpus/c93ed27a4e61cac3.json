@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c93ed27a4e61cac3",
+  "fingerprint": "96bd67022173c0c2ecb739a426ff6469656fc3c621b971647424b4843d5f2d25",
+  "subject": "Review outcome for {{role}}",
+  "sender_name": "Rosterquay Candidate Desk",
+  "body": "William, {{company}} has decided not to move you forward for {{role}}. The application is closed following the team's review. We appreciate the chance to learn about your work and wish you success in finding your next position."
+}

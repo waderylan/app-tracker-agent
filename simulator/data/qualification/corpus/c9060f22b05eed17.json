@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9060f22b05eed17",
+  "fingerprint": "812c2fc9389f480f34308cf7eaef6719ddca998f379e341c4e4bfe510cddbc6c",
+  "subject": "Candidate record closed",
+  "sender_name": "Rosterquay Status",
+  "body": "{{company}} / {{role}}: not selected.\nThe team has decided against continuing your candidacy, William. This closes the application for the named role. We appreciate your consideration of the opening and the time spent on your materials."
+}

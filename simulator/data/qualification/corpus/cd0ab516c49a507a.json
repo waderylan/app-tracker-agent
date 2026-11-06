@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd0ab516c49a507a",
+  "fingerprint": "b71132ed1ddb38c04c98eaa1b52595e27e2ebe1dad16b7ba94c1b4227778f5c8",
+  "subject": "Receipt CC-842 — application stored",
+  "sender_name": "Ledgerfern Receipt Service",
+  "body": "Your application is safely stored for {{company}} — {{role}}.\nDate submitted: {{applied_date}}. Stack: {{stack}}.\nApplication reference CC-842. The recruiting desk has the same copy of your resume that you uploaded."
+}

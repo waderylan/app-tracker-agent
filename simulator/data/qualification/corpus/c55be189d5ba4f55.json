@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c55be189d5ba4f55",
+  "fingerprint": "fea5e465e3aa5f3868284433e6ea9e923d5476240d7bff7a4bf06b82231be871",
+  "subject": "Panel time moved",
+  "sender_name": "Nella Fen, Scheduling Desk",
+  "body": "Hello William, a panel conflict means your {{company}} {{role}} {{round}} is moving. I have rebooked it for {{event_start}} until {{event_end}}. Please update the existing appointment, and let me know if the new interval creates a problem.",
+  "invitation_description": "Panel-conflict reschedule for {{company}} {{role}}, {{round}}. The existing appointment moves to {{event_start}}–{{event_end}}."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c306d7eb7d21a923",
+  "fingerprint": "a9fa53b4423d009d1e780700a374b08d880c532ebfaa385fa0de2dc1e60998c2",
+  "subject": "New time, same technical conversation",
+  "sender_name": "Hirewold recruiting team",
+  "body": "Hello William, our team at {{company}} has adjusted the diary for {{role}}. Your {{round}} is now set for {{event_start}} to {{event_end}}. Please release the earlier slot. We are looking forward to picking up the conversation at the new time.",
+  "invitation_description": "Revised booking for {{round}} in the {{role}} process at {{company}}. Meet from {{event_start}} to {{event_end}} instead of the former time."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c0826bfe6678d675",
+  "fingerprint": "41948947f534a1e24fc62f83bcc34e8e8a62734884f1a7e50eb69a417ae25835",
+  "subject": "Your onsite visit is arranged",
+  "sender_name": "Mira Vale, Candidate Team",
+  "body": "William, we are looking forward to your {{round}} for {{role}} with {{company}}. The onsite panel has {{event_start}} to {{event_end}} reserved. Please reply to confirm attendance, and let us know if you need help with arrival arrangements. Best, the hiring team",
+  "invitation_description": "Onsite interview for {{company}} {{role}}; {{round}} scheduled from {{event_start}} to {{event_end}}. Meet the panel and discuss your technical work."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce6a683f816c7a8f",
+  "fingerprint": "c738fc35e61c9e15efba5b537d0820ca65ed0383851d45e3876c4e9db33f685e",
+  "subject": "Submission check complete",
+  "sender_name": "Stagebriar coordination",
+  "body": "William, everything came through for the {{role}} opening at {{company}}. I can confirm the application date as {{applied_date}} and the stack as {{stack}}. There is nothing else to upload at this point. Thanks!"
+}

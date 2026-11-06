@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd9c412acd2a2eea",
+  "fingerprint": "942aae44780df7f5fd263032588ff56c9c7525e931b093446bd141cccaa1b5c9",
+  "subject": "ML position / employment offer issued",
+  "sender_name": "Rosterquay Hiring Status",
+  "body": "Decision required: {{company}} offers you the {{role}} position. The employment terms are ready in your candidate documents. Reply with acceptance or decline by the stated offer deadline, {{deadline}}. Please direct questions on the terms to the recruiting team."
+}

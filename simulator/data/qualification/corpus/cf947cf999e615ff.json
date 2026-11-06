@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cf947cf999e615ff",
+  "fingerprint": "5f71cf58dbe066e5e7c23c01e57ad03cd9350fa733a9b64d5995bbe128ba15cd",
+  "subject": "Interview moved; please check the update",
+  "sender_name": "Talentfen Candidate Desk",
+  "body": "William, a panel change requires us to move the {{round}} for {{role}} at {{company}}.\n1. Revised window: {{event_start}} to {{event_end}}.\n2. The old window is released. Accept the revised appointment if this works for you.",
+  "invitation_description": "Rescheduled {{company}} {{role}} technical interview. {{round}} has moved to {{event_start}}–{{event_end}}; release the former window."
+}

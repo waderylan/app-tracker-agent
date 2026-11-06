@@ -79,9 +79,11 @@ Reset requires --confirm-reset. Real reset is restricted to recorded scenario me
 
 ## Benchmark
 
-The audited fix implementation is recorded in [audit-fixes.md](../reports/audit-fixes.md). Tests and scored reruns for that change are pending. New reports use version 2: all providers get shared category definitions; raw labels and application-validated results are separate, time-copy compliance is explicit, and Jev confidence is compared with raw label/stage correctness. Historical source event times are retained under source_truth but only applicable active fields are graded.
+The audited fixes and their checks are recorded in [audit-fixes.md](../reports/audit-fixes.md). [EVALUATION.md](../EVALUATION.md) records the evaluation sequence. Version 2 separates raw labels, application validation, source-copy compliance and Jev raw label/stage calibration. Historical source times remain in source_truth; only applicable active fields are graded.
 
 Every new benchmark computes body/sentence family overlap after removing greetings, footer identifiers and bound facts. Development runs report the overlap; real test runs refuse it before inference. The existing corpus contains reused families and is retained unchanged for development/regression. Independent held-out qualification requires fresh unexposed wording; the guard does not make existing test variants independent. The phase gate also checks the integrity snapshot against the current corpus.
+
+`--corpus-dir` selects a directory containing `corpus-plan.json`, `corpus-index.jsonl` and `corpus/`. The default remains `simulator/data`. Fresh qualification wording lives separately under `simulator/data/qualification`; its development messages retain the original text. The scored record names its selected directory. The phase gate reloads it, checks the frozen integrity hash, minimum class counts, required model/task bindings and complete unique coverage. Failed calls count as predictions and remain incorrect. Missing billing does not invalidate an otherwise measured report.
 
 Development evaluation: [results and next-agent instructions](../reports/development-evaluation.md). It scores only the 231 development emails and preserves the held-out split. The report distinguishes standalone model tasks from deployed/end-to-end behavior, raw predictions from application outputs, and corpus-answer discrepancies from application failures.
 

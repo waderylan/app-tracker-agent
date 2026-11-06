@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c963daa68f0dcd33",
+  "fingerprint": "4bb2b10f83d868c1ad8c09fc86e472666b398fb0d4bcd54e3bf6d5fbdc974191",
+  "subject": "Materials received for consideration",
+  "sender_name": "Candidateweald hiring team",
+  "body": "Dear William,\nYour application dated {{applied_date}} for the {{role}} position at {{company}} has been received. We have retained the accompanying {{stack}} profile for consideration by the hiring team. Thank you for your interest."
+}

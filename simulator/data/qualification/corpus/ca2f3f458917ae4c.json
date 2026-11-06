@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca2f3f458917ae4c",
+  "fingerprint": "fcc164e04b27be230bc79d1f2432a694613a73c10f410eb7567e3733c07a6efc",
+  "subject": "Confirmed: live debugging discussion",
+  "sender_name": "Candidateweald hiring office",
+  "body": "Dear William,\nThe {{role}} interview process at {{company}} will continue with {{round}}. Your session is reserved from {{event_start}} to {{event_end}}. Please be ready to reason through debugging an example with an engineer.\nRegards, Hiring Office"
+}

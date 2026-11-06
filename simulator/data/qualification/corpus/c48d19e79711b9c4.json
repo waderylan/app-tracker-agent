@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c48d19e79711b9c4",
+  "fingerprint": "25704089074dc93c0508087e5613846c4839fd045e91e35f3f94acfd83054f8b",
+  "subject": "Your online assessment is available",
+  "sender_name": "Talentfen Assessments",
+  "body": "William, {{company}} invites you to the {{round}} for {{role}}. 1. Open your candidate assessment page. 2. Complete the online problems. 3. Submit by {{deadline}}, when access expires. This is an asynchronous assessment, so there is no meeting time to reserve."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9c09db8954aa4b2",
+  "fingerprint": "b38eab7a73d7af0dc72c7ec3c5dde88101184a5e20a108967375700f2b727e9c",
+  "subject": "An update on the hiring decision",
+  "sender_name": "Rosterquay Recruitment",
+  "body": "William, {{company}} will not be moving forward with your candidacy for {{role}}. The team has chosen a different direction for the position. This application is now closed. Thank you for taking the time to discuss your work with us."
+}

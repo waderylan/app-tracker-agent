@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c7e9b44fa0179e8e",
+  "fingerprint": "0d4663fd69a59035a2849fc1f98713a8e3e9ec306559f9ed9d697f7cb2294e96",
+  "subject": "Recruiter call - connection details",
+  "sender_name": "Talentfen scheduling team",
+  "body": "{{company}} would like to meet about {{role}}.\n1. Round: {{round}}.\n2. Time: {{event_start}} until {{event_end}}.\nThis is the initial recruiter screen. We will explain the team and leave room for your questions.",
+  "invitation_description": "Recruiter screen for {{company}}, {{role}}. {{round}} takes place {{event_start}} to {{event_end}}, covering the role and candidate questions."
+}

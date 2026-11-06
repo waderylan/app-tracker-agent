@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c238ec9ea49abd51",
+  "fingerprint": "0dba354b6a117c0d300306a2b63af03c7a875bd93ee032c738466bdd7e9dd754",
+  "subject": "Formal employment offer: {{role}}",
+  "sender_name": "Candidateweald hiring office",
+  "body": "Dear William,\n{{company}} hereby offers you employment as {{role}}. The written terms are available for your review. We request your decision on this offer by {{deadline}}. Please return your acceptance or decline to the hiring office.\nSincerely, Hiring Office"
+}

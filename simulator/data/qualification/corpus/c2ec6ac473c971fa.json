@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2ec6ac473c971fa",
+  "fingerprint": "1c9de1c1d176533b34491a24c1a22042dd28db85d0e6b26795f03ebf92be8e27",
+  "subject": "Your pending online assessment",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, the assessment for {{role}} with {{company}} remains due at {{deadline}}. We are sending this reminder in case the original instructions were overlooked. Please use that existing task and submission route; the assessment window has not changed."
+}

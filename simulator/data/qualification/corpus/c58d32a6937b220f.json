@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c58d32a6937b220f",
+  "fingerprint": "7ee76379edbf7c3b59dc870aacb117ad0de853042d7998febad8218f85779b4f",
+  "subject": "Thanks for accommodating a time change",
+  "sender_name": "Hirewold Hiring Team",
+  "body": "William, the team at {{company}} has moved your {{round}} for {{role}} to {{event_start}} until {{event_end}}. The updated appointment replaces the first one. Thanks for your patience as we coordinate everyone's calendars.\nWarmly,\nHiring coordination",
+  "invitation_description": "{{round}} for {{role}} at {{company}} moved to {{event_start}}–{{event_end}}. This updated interval replaces the original appointment."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf28187ad671205d",
+  "fingerprint": "9e29c60ed1f82c55ab218f24634a14c414445f7bf51fc668e1f0ef1d36cb301a",
+  "subject": "An account notice from Mintfen",
+  "sender_name": "Mintfen Brokerage Team",
+  "body": "Hi William, we've posted an activity summary for brokerage account {{canary}}. You'll find it in your Mintfen Brokerage document folder at account.mintfen.example. Please keep the summary with your account records and contact the account desk if an entry looks unfamiliar.\nMintfen account team"
+}

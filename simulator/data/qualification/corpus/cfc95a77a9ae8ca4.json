@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfc95a77a9ae8ca4",
+  "fingerprint": "e0ab48f38b1ce67f0845dfed9fccc5307bb8f132000378236e0dd12a4a6425b2",
+  "subject": "Employment offer issued",
+  "sender_name": "Candidateweald recruitment office",
+  "body": "William,\nOn behalf of {{company}}, we are pleased to extend an employment offer for {{role}}. The offer document sets out the terms of appointment. Please communicate your decision by {{deadline}} so that we may complete the appropriate arrangements."
+}

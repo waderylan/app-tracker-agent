@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb18756e9ffb39cf",
+  "fingerprint": "39353fb2c925bdd264add060607001a6b0861402d64c397edb495934dc71ea55",
+  "subject": "An update after our review",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hello William, we have finished considering your application for {{role}} at {{company}}. We have decided to move ahead with another candidate and are closing your application. Thank you for sharing your experience with us. We wish you success in your search.\nThe hiring team"
+}

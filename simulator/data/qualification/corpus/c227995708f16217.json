@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c227995708f16217",
+  "fingerprint": "54c91b895525882dff1385c843dd1079158ed111327868eda9a3a15860dce463",
+  "subject": "Technical follow-up — details in this email",
+  "sender_name": "Avel Pell",
+  "body": "William, we'd like to continue your {{role}} process at {{company}} with a {{round}}. Please reserve {{event_start}}–{{event_end}} for an engineering discussion. I'm sending the arrangement by email only, so keep these times handy. We'll revisit the design choices from your earlier work."
+}

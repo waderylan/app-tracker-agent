@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c53d4a84642e8fae",
+  "fingerprint": "9c0398fd08b641d37119b181a839b0604c4e5705cfb54c05ab750b85db50ba8c",
+  "subject": "Recruiter conversation confirmed",
+  "sender_name": "Talentfen scheduling",
+  "body": "{{company}} - {{role}}\n1. Join us for {{round}}.\n2. The meeting runs {{event_start}} to {{event_end}}.\nWe will discuss your interests and the hiring process. Please reply if you need the connection details resent.",
+  "invitation_description": "{{round}} with {{company}} for {{role}}, from {{event_start}} to {{event_end}}. A recruiting conversation about background and the hiring process."
+}

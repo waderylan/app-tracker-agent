@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc155f8cc1d3d852",
+  "fingerprint": "7f01e8570d8b2189df9a5120b20ae1ede0abdf69f3a757b4133c303ae3ab913a",
+  "subject": "Availability information needed",
+  "sender_name": "Ledgerfern Hiring Support",
+  "body": "William, the {{company}} hiring team needs your earliest possible employment start date for {{role}}. Please provide that information by {{deadline}}. This is a request to complete your candidate record, with no interview appointment being made in this message."
+}

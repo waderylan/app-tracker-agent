@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c976c049a8238f86",
+  "fingerprint": "f9cd1338e75f51408e38b95b9b46bdc1f1d3fa7144b09cce71835030cd623f78",
+  "subject": "Please use the revised interview time",
+  "sender_name": "Talentfen Coordination",
+  "body": "William, the {{round}} for {{role}} at {{company}} has changed. 1. Disregard the original slot. 2. Reserve {{event_start}} to {{event_end}} instead. 3. Reply to confirm. The technical agenda stays the same and no additional task has been added.",
+  "invitation_description": "Rescheduled technical discussion, {{round}}, for {{role}} with {{company}}. Attend {{event_start}}–{{event_end}} instead of the original slot."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c85b508109e21119",
+  "fingerprint": "17e15d9b20ca8eede834e486bf6937583a6acc20d715d2be973748d8fe8314dc",
+  "subject": "Welcome to the offer stage",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, we enjoyed meeting you and are excited to offer you employment with {{company}} as {{role}}. Please take a look at the offer terms and reply with your decision before {{deadline}}. We look forward to hearing from you.\nThe hiring team"
+}

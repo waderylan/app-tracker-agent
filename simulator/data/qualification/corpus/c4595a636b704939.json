@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c4595a636b704939",
+  "fingerprint": "83b723b3abf4647ed2860c21a7f269e3f0afcb57c5ec382a43216d6df114864a",
+  "subject": "Recruiter screen arranged",
+  "sender_name": "Ledgerfern Scheduling",
+  "body": "William, {{company}} invites you to the {{round}} for {{role}}. The recruiter conversation runs {{event_start}} to {{event_end}}. We'll cover your background and what you're looking for. Please reply if you cannot make the slot.",
+  "invitation_description": "Recruiter screening conversation for {{company}}, {{role}}. {{round}}: {{event_start}} through {{event_end}}. Discuss background and role interests."
+}

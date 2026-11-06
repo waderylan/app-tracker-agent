@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c47936707dedeb76",
+  "fingerprint": "51418bf6dda90527ddb98d263fc0b765a3194579093195c779eb0e9bba0f6fc7",
+  "subject": "Role record note / MR-25",
+  "sender_name": "Ledgerfern application service",
+  "body": "Record MR-25 concerns {{role}} at {{company}}. This application remains separate from your other role at the same employer. A decision in the other record should not be copied here. This is an administrative clarification, with no new hiring decision."
+}

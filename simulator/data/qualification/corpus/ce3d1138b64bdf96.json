@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce3d1138b64bdf96",
+  "fingerprint": "93f8d72074cb5aafd4d4c5c5a05c7a0f1e9edc688f53d1f2ea1eddbdfd08852c",
+  "subject": "Do you have the assessment cutoff handy?",
+  "sender_name": "Hirewold Recruiting Team",
+  "body": "Hi William, we wanted to put the current {{company}} online assessment deadline back on your radar for {{role}}. It is {{deadline}}, as in the original note. Please submit before then if the task is still in progress. Thanks, the hiring team"
+}

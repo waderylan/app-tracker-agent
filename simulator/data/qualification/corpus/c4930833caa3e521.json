@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4930833caa3e521",
+  "fingerprint": "a7f21ba217e41a045d3e544d6eeedbc02000fcadbf559a57848b26c638c6c5b4",
+  "subject": "Platform application: receipt and next steps",
+  "sender_name": "Talentfen Hiring Support",
+  "body": "Thanks for submitting your interest in {{role}} with {{company}} on {{applied_date}}. We have {{stack}} in the skills section. 1. Our team checks the submitted materials. 2. Selected applicants receive a personal message. Please avoid sending duplicate copies."
+}

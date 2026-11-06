@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c07eb19f5676e262",
+  "fingerprint": "9588e306d804a35ed44de19ba8a94e0f6508c4653cf8b5e1b52d6a3fc1235235",
+  "subject": "Cairnwold Systems: Applied AI Engineer - Product",
+  "sender_name": "Cairnwold Systems recruiting",
+  "body": "Hello William,\n\nWe received your application for {{role}} at {{company}} on {{applied_date}}. This team works with {{stack}}. Your materials are now with the hiring team. If we select you for an initial conversation, a recruiter will contact you directly.\n\nReference 07eb19f5676e262. Details: https://ledgerfern.example/reference/c07eb19f5676e262\nRecruiting team"
+}

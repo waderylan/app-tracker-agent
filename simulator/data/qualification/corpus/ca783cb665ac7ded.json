@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca783cb665ac7ded",
+  "fingerprint": "56f7ad923148cadd622641a26e2791b3b3486de32b95b2ac6eb0bb7e37eaf320",
+  "subject": "Please confirm your graduation timing",
+  "sender_name": "Ledgerfern Recruiting Desk",
+  "body": "{{company}} needs your expected graduation date and earliest full-time start date for the {{role}} application. Please reply with those details by {{deadline}}. We are collecting information for the file before deciding the next recruiting action."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4104c8d312c9091",
+  "fingerprint": "d7c621c73b9d1e15f2eeef0c1098c1ada0fb90c74789dea35135dca81f58c8ad",
+  "subject": "Your offer: next steps",
+  "sender_name": "Talentfen Offer Coordination",
+  "body": "Hi William, we have an employment offer for you: {{role}} at {{company}}.\n1. Read through the offer terms.\n2. Please return your decision by {{deadline}}. The team is offering you the job now; no further interview is required before you consider it."
+}

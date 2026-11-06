@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8f7c689ccb7cc80",
+  "fingerprint": "77264574ee47a93148d29bba038c5d061726f0f09c9ae027fed8462cc88e4b38",
+  "subject": "Meet {{company}} at the fair",
+  "sender_name": "Talentfen Event Support",
+  "body": "William, here are the career-fair details:\n1. {{company}} will host a recruiting booth about {{role}} work.\n2. You can ask questions and pick up a team brief. It's an open campus event for prospective candidates, with no individual interview booked."
+}

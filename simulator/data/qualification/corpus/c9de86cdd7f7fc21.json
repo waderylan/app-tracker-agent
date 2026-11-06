@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9de86cdd7f7fc21",
+  "fingerprint": "1f2d4ce4ae369c7ae1efb35d70d2ecaa09ae5a0d6558be3feb0afd7c9db69481",
+  "subject": "We are offering you the staff position",
+  "sender_name": "Talentfen Hiring Team",
+  "body": "William, we are pleased to offer you the {{role}} job with {{company}}. 1. Review the employment terms. 2. Send your acceptance or decline by {{deadline}}. 3. We will arrange start-date details after receiving your decision. Congratulations on completing the process."
+}

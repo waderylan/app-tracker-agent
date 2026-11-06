@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c574b7f41b35b350",
+  "fingerprint": "c6a572e3453b387c24c2786ca541261088d3abf3929bfebda4b2a46d77cc8aea",
+  "subject": "Career fair introduction",
+  "sender_name": "Candidateweald Recruiting Team",
+  "body": "Dear William, {{company}} is participating in a campus recruiting fair and will present opportunities such as {{role}}. We welcome you to the open booth for an introduction to the team. Attendance does not constitute an interview appointment in your hiring process."
+}

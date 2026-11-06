@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c20dfbefdd20b625",
+  "fingerprint": "7f10e1ae0cbef92db83da6a4deeeda180171a0b48fa90cbeca2660cca1e73c34",
+  "subject": "Career fair information for prospective candidates",
+  "sender_name": "Candidateweald recruiting team",
+  "body": "William,\n{{company}} will participate in the upcoming career fair. Our representatives can provide information about {{role}} and the application process. We invite interested attendees to stop by the recruiting stand for a general conversation.\nRecruiting Team"
+}

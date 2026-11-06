@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce74f670d0de0f43",
+  "fingerprint": "261ce0cfd62981d7b85c1e2b7ea5a05047196870999f60343df4fbdf2b704a1c",
+  "subject": "Saved successfully - {{role}}",
+  "sender_name": "Talentfen submissions",
+  "body": "Your {{company}} application is saved.\n1. Position: {{role}}.\n2. Applied: {{applied_date}}.\n3. Stack supplied: {{stack}}.\nThe hiring team has access to the complete file; you do not need to submit another copy."
+}

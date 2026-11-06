@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf4bbccfd235f4cf",
+  "fingerprint": "55e6483ef785de968852ebe0a1b10ef71b806dc9c88f5a8b60057cb7612486e0",
+  "subject": "Re: your note about the team",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, thanks for sending that note about {{role}} at {{company}}. We have added the context to the thread and will be in touch when there is a substantive update.\nThe hiring team\n\n> William: Thank you for explaining how the engineering group works."
+}

@@ -64,7 +64,7 @@ export function score(results: any[]) {
   });
 }
 
-export async function benchmark(options: { rows: any[]; events: Event[]; artifacts: Map<string, Artifact>; adapters: ModelAdapter[]; split: 'dev' | 'test'; output: string; execute: boolean; fixture?: boolean; threshold?: number }) {
+export async function benchmark(options: { rows: any[]; events: Event[]; artifacts: Map<string, Artifact>; corpusDirectory?: string; adapters: ModelAdapter[]; split: 'dev' | 'test'; output: string; execute: boolean; fixture?: boolean; threshold?: number }) {
   if (!options.execute) throw new Error('Scored calls require --execute after reviewing the corpus and adapter');
   if (!options.adapters.length) throw new Error('No Phase 2 model adapter is available');
   if (options.adapters.some(a => !a.fixture) && options.fixture) throw new Error('A fixture run cannot call a real adapter');
@@ -98,7 +98,7 @@ export async function benchmark(options: { rows: any[]; events: Event[]; artifac
       await appendFile(`${options.output}.rows.jsonl`, JSON.stringify(results.at(-1)) + '\n');
       if (results.length % 25 === 0) console.log(`BENCHMARK_PROGRESS completed=${results.length} adapter=${adapter.name} task=${task} errors=${results.filter(r => r.error).length}`);
     }
-    const report = { v: 2, status: 'complete', fixture: !!options.fixture, split: options.split, fingerprint: frozen, corpus_integrity:corpusIntegrity, calibration_target:'raw_label_and_stage', ts: new Date().toISOString(), threshold: options.threshold ?? .8, privacy_exception: 'synthetic benchmark only; raw non-job corpus may be evaluated by cloud models', summary: score(results), results };
+    const report = { v: 2, status: 'complete', fixture: !!options.fixture, split: options.split, fingerprint: frozen, corpus_directory: options.corpusDirectory ?? 'simulator/data', adapters: options.adapters.map(({ name, tasks, outputs }) => ({ name, tasks, outputs })), corpus_integrity:corpusIntegrity, calibration_target:'raw_label_and_stage', ts: new Date().toISOString(), threshold: options.threshold ?? .8, privacy_exception: 'synthetic benchmark only; raw non-job corpus may be evaluated by cloud models', summary: score(results), results };
     await writeFile(options.output, JSON.stringify(report, null, 2) + '\n', { mode: 0o600 });
     return report;
   } catch (error) { await writeFile(options.output, JSON.stringify({ status: 'interrupted', fingerprint: frozen, fixture: !!options.fixture, results }, null, 2)); throw error; }

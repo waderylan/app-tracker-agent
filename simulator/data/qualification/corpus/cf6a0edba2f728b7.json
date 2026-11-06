@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf6a0edba2f728b7",
+  "fingerprint": "47b347c0e9db2d915e013c216c37720c4a0e947f54e0d447aab93098f6a2ac89",
+  "subject": "Letter of employment offer",
+  "sender_name": "Candidateweald hiring administration",
+  "body": "Dear William,\nThe hiring committee at {{company}} has authorized an offer of employment to you as {{role}}. Please review the accompanying terms of employment and provide your decision no later than {{deadline}}.\nRegards, Hiring Administration"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5fde7b1de16921a",
+  "fingerprint": "40c6e38f903823746a45076965dd605f5ccf0c05af09081ce8627cbda0dcccf2",
+  "subject": "Your application reached the team",
+  "sender_name": "Stagebriar candidate coordination",
+  "body": "Hi William, your {{role}} materials are now with {{company}} for review. Our record shows submission on {{applied_date}}; the stack field reads {{stack}}. Please keep this message as confirmation that the transfer completed."
+}

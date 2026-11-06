@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c99baf11703357c5",
+  "fingerprint": "d69c0f522a37e0ffeccd650a4c55423632e574ec9d0a77405fac2a201ff97633",
+  "subject": "A time for our first recruiting call",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, we are happy to arrange {{round}} for {{role}} at {{company}}. The call is booked from {{event_start}} until {{event_end}}. We will cover the position, your interests and questions about the team.\nSee you then, the hiring team",
+  "invitation_description": "{{company}} {{role}} recruiting screen: {{round}}, from {{event_start}} through {{event_end}}. Introductory conversation with recruiting."
+}

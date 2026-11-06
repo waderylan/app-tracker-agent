@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "caf5f178795a768f",
+  "fingerprint": "118c94130f9add3cf31e2a4af26a69f1981e3549ea4e962356fb94ca8a765650",
+  "subject": "Round four engineering panel",
+  "sender_name": "Nella Fen, Candidate Coordination",
+  "body": "William, the {{company}} panel is ready for {{round}} of the {{role}} process. The technical interview is booked for {{event_start}} to {{event_end}}. We will discuss service design and implementation choices. A reply confirming attendance will finish the scheduling.",
+  "invitation_description": "Technical panel for {{company}} {{role}}, {{round}}. Session from {{event_start}} until {{event_end}} covering service design and implementation choices."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c903116ca97d34cb",
+  "fingerprint": "8e66f435c03d158e7b7fda064c857538d3af0c15ec0e5b24a7057ef1de1accc4",
+  "subject": "Say hello at the career fair",
+  "sender_name": "Hirewold Campus Recruiting",
+  "body": "Hi William, the {{company}} team will be at the campus career fair, talking with students about {{role}} opportunities. We'd love to see you at the booth and answer questions. This is an open recruiting event, so there's no individual interview to prepare for.\nCampus team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c81cfe91821244a2",
+  "fingerprint": "37e32a82073f137baed775003764f919f76183e11b1a986bc9c5e9729efd974e",
+  "subject": "One item missing from your application",
+  "sender_name": "Ledgerfern Candidate Operations",
+  "body": "For your {{role}} application at {{company}}, please clarify your expected degree completion date. Send the answer by {{deadline}} so we can complete the recruiting file. We do not need a transcript attached; a reply stating the date is sufficient."
+}

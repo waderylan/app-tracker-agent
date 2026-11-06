@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c610a1ca81d89d0a",
+  "fingerprint": "57e95619ec3c40c9f2a8b42c4e91c052af33c02b83cc3507e0810a4789431090",
+  "subject": "Update from the interview coordinator",
+  "sender_name": "Stagebriar interview coordination",
+  "body": "Hi William, the hiring team at {{company}} asked me to let you know that we are unable to proceed with your {{role}} candidacy. There will not be another interview for this application. Thank you for making time for the process and for your thoughtful questions."
+}

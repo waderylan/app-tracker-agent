@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2b9584debdd4490",
+  "fingerprint": "ebafdf65b3b302be93dc1c99a364700284d2e03416bbe301a65664f4ab90e445",
+  "subject": "Request to complete the experience section",
+  "sender_name": "Ledgerfern Recruiting Operations",
+  "body": "Your {{company}} application for {{role}} needs a brief clarification of your project responsibilities. Please identify the components you implemented yourself and send the explanation by {{deadline}}. No new application is needed; we will add the reply to your existing file."
+}

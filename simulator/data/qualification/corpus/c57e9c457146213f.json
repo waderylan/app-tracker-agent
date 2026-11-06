@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c57e9c457146213f",
+  "fingerprint": "947389f7c68c3e1901a2c83b4a5bdca0a45027524e77db17be8e8b9bc3c00f4c",
+  "subject": "Recruiter screen invitation",
+  "sender_name": "Ledgerfern Candidate Desk",
+  "body": "Please join {{round}} for {{role}} at {{company}}. Time reserved: {{event_start}}–{{event_end}}. This recruiter screen covers your experience, availability and questions about the role. Reply to confirm the time; no technical preparation is requested.",
+  "invitation_description": "Recruiter screening interview for {{company}} {{role}}, {{round}}. Reserved from {{event_start}} to {{event_end}} to discuss background and availability."
+}

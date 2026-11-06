@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c94b0bd8f6928f80",
+  "fingerprint": "7e0226aaaffa460c6dcb51b659d20a241a5505953caeb6319181872fb90838ad",
+  "subject": "Information needed before review",
+  "sender_name": "Talentfen candidate records",
+  "body": "{{company}} needs your graduation timing and a short outline of your project responsibilities for {{role}}.\n1. Confirm those details in a reply.\n2. Send them by {{deadline}}.\nThe hiring team will add your response to the existing application file."
+}

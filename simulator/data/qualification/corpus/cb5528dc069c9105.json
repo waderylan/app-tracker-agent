@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb5528dc069c9105",
+  "fingerprint": "0982393ff9ed7ff9b7a0ff8b4e0d330e283b5b9b346a24565368a003b37ff129",
+  "subject": "Recruiting stand announcement",
+  "sender_name": "Rosterquay events notices",
+  "body": "{{company}} will be represented at the career fair. The stand covers engineering opportunities, including {{role}}. Prospective candidates may ask about the work and recruitment process. No individual assessment or interview is scheduled by this announcement."
+}

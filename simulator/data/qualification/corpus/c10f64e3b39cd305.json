@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c10f64e3b39cd305",
+  "fingerprint": "6a92eb9e32ed78be5d22890fce9bf40dab5a7c56fc8ff18eed5fe8ceb76cc6e3",
+  "subject": "System design round / confirmed",
+  "sender_name": "Talentfen interview coordination",
+  "body": "For {{company}}, {{role}}:\n1. Attend {{round}} at {{event_start}}.\n2. Reserve time through {{event_end}}.\nThe session is a live system design interview. A diagramming surface will be provided; no prepared presentation is requested.",
+  "invitation_description": "{{round}} for {{role}} at {{company}}, {{event_start}} to {{event_end}}. Live architecture discussion with space for questions."
+}

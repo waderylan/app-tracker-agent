@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8baec7b0fc39bdf",
+  "fingerprint": "2e74513b1c87bfed44bd4a9a726d01c246c0b2ea77a6dd3334b4158d915dca8b",
+  "subject": "Submission receipt / Product engineering",
+  "sender_name": "Ledgerfern Applications",
+  "body": "Application receipt: {{company}} / {{role}}. Submitted on {{applied_date}}. Skills supplied: {{stack}}. Reference LF-2846. Your documents are stored with this application; the receipt does not require a response."
+}

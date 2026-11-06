@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf77e03d7fff7788",
+  "fingerprint": "929431dc6e1fd27dfc6135668da12b791bc99c61d959d24134b2909905804e9a",
+  "subject": "Acknowledgement of candidacy",
+  "sender_name": "Candidateweald hiring office",
+  "body": "Dear William,\nThe hiring team at {{company}} acknowledges receipt of your application for {{role}} on {{applied_date}}. Your submitted profile identifies {{stack}}. We will consider these materials in our review.\nRegards, Hiring Office"
+}

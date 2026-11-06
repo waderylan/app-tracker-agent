@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c881b55bd41a3e4d",
+  "fingerprint": "990b4253370cb28f474875cd525d140c74e163272b987e0634bef8023381be0e",
+  "subject": "Automatic response: recruiting contact unavailable",
+  "sender_name": "Rosterquay recruiting mailbox",
+  "body": "Automatic reply from the recruiting mailbox for {{company}}, {{role}}. The recruiter is away from the desk and cannot respond immediately. Your message remains in the correspondence queue. This automatic response contains no application decision or request for information."
+}

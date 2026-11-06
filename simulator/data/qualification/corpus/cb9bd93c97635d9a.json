@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb9bd93c97635d9a",
+  "fingerprint": "b21eb91c2e93c6eddbc55a09709dbefc35e0e677e1270de1289836f7099a9492",
+  "subject": "Ashenmere Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenmere Systems recruiting",
+  "body": "Hi William,\n\nThis is an administrative update about {{role}} at {{company}}. We have received the additional materials and attached them to the application. Please keep using the existing thread for questions. No action is needed from you today.\n\n> Previous coordinator note: Your {{role}} application at {{company}} is under review.\n>> Earlier receipt: We received the application and will contact you about any next step.\n\nReference b9bd93c97635d9a. Details: https://ledgerfern.example/reference/cb9bd93c97635d9a\nTalent coordinator"
+}

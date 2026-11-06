@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c02628253c7b5de8",
+  "fingerprint": "b7fcc70ed1d5f7bc2e179638f4866b9c4f3fc9b67786cfed1587b9a8791222c1",
+  "subject": "Open to hearing about {{company}}?",
+  "sender_name": "Nessa Corren - Birchfen Talent",
+  "body": "Hi William, I work with Birchfen Talent on the {{role}} search for {{company}}. Your project background seemed worth an introduction. Are you open to hearing what the team is building? I can share an overview so you can decide whether to pursue it."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7ea1a3d3038aa39",
+  "fingerprint": "b3f591626e1b1e05bc9dd68e71e5e928513fa751e92df48f8cff732b8a7a3ece",
+  "subject": "Stackmere Letter: database notes",
+  "sender_name": "Stackmere Letter editorial",
+  "body": "In this issue of Stackmere Letter: a practical look at database compaction, why stale cache entries linger, and a short guide to reading query plans. These are editorial technology articles for subscribers. Read the issue at letter.stackmere.example."
+}

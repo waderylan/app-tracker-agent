@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c264dad7855b622e",
+  "fingerprint": "bf52ffb29a199fd85cffeaf738355adaf844fd0c5a38614f96677fac9644282d",
+  "subject": "Appointment change confirmed",
+  "sender_name": "Rosterquay status desk",
+  "body": "{{company}} has changed the time of {{round}} for {{role}}.\nNew start: {{event_start}}.\nNew finish: {{event_end}}.\nThe earlier slot is superseded. This notice updates the appointment already arranged with you.",
+  "invitation_description": "{{company}} {{role}} appointment amendment. {{round}} now begins {{event_start}} and ends {{event_end}}; the earlier slot no longer applies."
+}

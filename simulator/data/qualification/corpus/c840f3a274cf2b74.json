@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c840f3a274cf2b74",
+  "fingerprint": "a228582d06ba82b1f334e5ea30b9063248d661abf6112096484050ef7bdbd0f1",
+  "subject": "Thanks for your note — automatic reply",
+  "sender_name": "Hirewold Candidate Care",
+  "body": "Hi William, thanks for writing about {{role}} at {{company}}. This is our automatic mailbox reply while the recruiting team is away. Your note is waiting for us, and we'll read it when we're back. There's no application update in this automated message.\nCandidate care"
+}

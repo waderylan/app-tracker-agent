@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4395cace4e121d6",
+  "fingerprint": "a25c58283ab8f7be5bd7b42c998bc063c90c839d171fbc8337667cef992b23ff",
+  "subject": "Application receipt / {{role}}",
+  "sender_name": "Ledgerfern Receipts",
+  "body": "William, your {{company}} application for {{role}} is recorded. Submitted: {{applied_date}}. Listed stack: {{stack}}.\nReceipt reference: AW-731. Keep this notice for your records; review follows separately."
+}

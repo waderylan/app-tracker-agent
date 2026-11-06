@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb7d44d34c25de91",
+  "fingerprint": "aa8e1fa7abcff6c5a4dc1ff02d2332868163532071ac2644d70261e9d124d01a",
+  "subject": "Introduction from a search partner",
+  "sender_name": "Orla Pell",
+  "body": "I'm contacting you through Wrenbank Search about {{company}}'s {{role}} opening. The team asked us to find people who have built practical ML tools. May I tell you a little more about the work and see whether there's mutual interest?"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc01ac022a7d0ad3",
+  "fingerprint": "3396edd1fd797457f1944978878a89eb793ed37acb13115302e000fd614c2e7c",
+  "subject": "Offer review: two required steps",
+  "sender_name": "Talentfen hiring decisions",
+  "body": "William, {{company}} would like to employ you as {{role}} and is extending the job offer now.\n1. Read the terms in your offer document.\n2. Reply with your decision by {{deadline}}.\nThe recruiter can answer any questions before you decide."
+}

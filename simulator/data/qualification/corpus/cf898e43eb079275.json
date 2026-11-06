@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf898e43eb079275",
+  "fingerprint": "36c438aca0ea4a22cfa61c59533bc1838b5954efba2ba83a9c1f559911d760f5",
+  "subject": "Come by our recruiting booth",
+  "sender_name": "Ledgerfern Campus Team",
+  "body": "Hello William, we hope you'll stop at {{company}}'s career-fair booth to learn about {{role}} opportunities. Recruiters will explain the team and answer students' questions. Attendance is an open recruiting event and doesn't represent a step in an individual candidacy."
+}

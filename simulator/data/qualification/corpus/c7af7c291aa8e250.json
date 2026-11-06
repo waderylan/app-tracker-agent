@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c7af7c291aa8e250",
+  "fingerprint": "0922489418c4262dd8f3d6c1e6c156f01e347e50ecc4fb14b17d5b64a95e8a11",
+  "subject": "Your conversation has a new time",
+  "sender_name": "Hirewold Coordination",
+  "body": "Hello William, we've found a new slot for your {{round}} at {{company}}, {{role}}. Please hold {{event_start}}–{{event_end}} instead of the time previously sent. Thank you for working around the team's schedule; the discussion itself is unchanged.\nRecruiting team",
+  "invitation_description": "New appointment time for {{round}} with {{company}} about {{role}}: {{event_start}} until {{event_end}}. Previous timing no longer applies."
+}

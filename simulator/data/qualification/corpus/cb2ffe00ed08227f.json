@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb2ffe00ed08227f",
+  "fingerprint": "3bd31f852e854f516b9d91e7cb43afb7f3598b9689d6c67d6892253381af9fb6",
+  "subject": "Correspondence for the named position",
+  "sender_name": "Candidateweald Hiring Office",
+  "body": "Dear William, this thread concerns {{role}} at {{company}}. Any other application you have with us is maintained separately. We are writing only to clarify the record; there is no new stage, decision, or scheduling request in this correspondence."
+}

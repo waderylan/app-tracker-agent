@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c82dfd2e0c77f5ea",
+  "fingerprint": "bad4820aea7c7a1e3ba24ebfb95f17b44591276c2b933081d12b0669ce1a51a0",
+  "subject": "Not selected / application record",
+  "sender_name": "Ledgerfern application notices",
+  "body": "Application record LR-58, {{role}} at {{company}}: not selected. The hiring team has ended consideration of your candidacy for this opening. There are no further steps in this application. Please retain this notice as the final status update."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cb2496bc4a101434",
+  "fingerprint": "35f8c35f2e9532ee2a947c8b4aa9bc4d5cf677892749f04cc3806b57b06168eb",
+  "subject": "Corrected appointment details",
+  "sender_name": "Ledgerfern Coordination",
+  "body": "Revised booking: {{company}} / {{role}} / {{round}}.\nThe interview now begins {{event_start}} and ends {{event_end}}. This is a change to the booked interview, not an additional round. Please use the new interval when planning your day.",
+  "invitation_description": "Replacement timing for the existing {{round}} about {{role}} at {{company}}: {{event_start}} to {{event_end}}."
+}

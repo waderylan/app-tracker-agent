@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbbdf4161f78b069",
+  "fingerprint": "aab12bcda0048e3c42d98337bf7dadfe17d70c563d32758c6aadbe606eb938b4",
+  "subject": "Pending assessment / closing time",
+  "sender_name": "Rosterquay notices",
+  "body": "Your existing online assessment for {{role}} at {{company}} is still subject to the cutoff of {{deadline}}. Complete the portal submission before it expires. This is a reminder concerning the assessment already assigned to your application."
+}

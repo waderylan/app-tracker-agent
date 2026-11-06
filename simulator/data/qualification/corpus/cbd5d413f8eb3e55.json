@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbd5d413f8eb3e55",
+  "fingerprint": "a290a1f4a684df54ef2aac02bc4429aa544dd4b6c71e0d9e5c5ee5eb0efb9c81",
+  "subject": "Existing assessment deadline",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, we are writing to remind you that the online assessment for {{role}} at {{company}} remains due by {{deadline}}. Please refer to the instructions already provided. This reminder does not extend the assessment window.\nHiring team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cae5a30adc4a6ef9",
+  "fingerprint": "4dee65ed9f4c9f0679651100a68129aba54e52ac91ab8dce3c7f8b2c75d56bba",
+  "subject": "Your application has entered review",
+  "sender_name": "Talentfen Team",
+  "body": "William, thanks for the submission for {{role}} at {{company}}. Applied date: {{applied_date}}. Stack: {{stack}}.\n1. The submitted version is now on file.\n2. Any request from reviewers will arrive in this thread."
+}

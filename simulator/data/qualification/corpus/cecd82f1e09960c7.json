@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cecd82f1e09960c7",
+  "fingerprint": "17de9717408855efb2fe943b7eb08c0b777b0038224c40316a175ff4a6da7b51",
+  "subject": "Coordinator reminder on assessment access",
+  "sender_name": "Stagebriar Coordinator",
+  "body": "Hi William, I checked the assessment schedule for {{role}} at {{company}}. The online exercise already in your inbox expires {{deadline}}. Please keep that cutoff in mind if you've been planning to finish later. The original instructions still apply."
+}

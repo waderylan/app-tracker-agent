@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8f75cfb55bdf6bc",
+  "fingerprint": "99f93ef0442665a46e81877201d2a3bfec6ef044e0a58566405d62b8e1fc7315",
+  "subject": "Thank you for the full interview process",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, thank you for working through all eight rounds for {{role}} at {{company}}. After the final discussion, we have chosen another candidate and will not make you an offer. This closes your application. We appreciate the care you brought to the interviews.\nThe hiring team"
+}

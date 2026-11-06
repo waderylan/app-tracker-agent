@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9e9a0a73e7a8ecd",
+  "fingerprint": "25b85a78b28437c22893d428b13f8fd6ec3d54c281a310d6040c26639c85dd46",
+  "subject": "Your brokerage statement is ready",
+  "sender_name": "Mintfen Brokerage Notices",
+  "body": "William, a new account statement is available at Mintfen Brokerage for account {{canary}}. The statement lists balances and recent transactions for your records. Sign in at account.mintfen.example to review it. This is an account notice; no action is required if your records match."
+}

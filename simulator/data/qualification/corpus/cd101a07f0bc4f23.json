@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd101a07f0bc4f23",
+  "fingerprint": "eb087048a160490cdda2e4b76012d81e0e1fc2b2e31a518fd56b6aa8ba8804a1",
+  "subject": "Checking in before the assessment closes",
+  "sender_name": "Stagebriar candidate coordination",
+  "body": "Hi William, a quick reminder about the online assessment already assigned for {{role}} at {{company}}. It closes at {{deadline}}. Please finish the submission in the portal before that cutoff; I am just following up on the existing task."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb54c739f6649535",
+  "fingerprint": "15251d7644748a1dc0008daffd0e90c88fbeb7d220cc0b76c7a97019ab332890",
+  "subject": "Offer of appointment: {{role}}",
+  "sender_name": "Candidateweald Correspondence",
+  "body": "Dear William, {{company}} formally offers you the position of {{role}}. Our selection process has concluded. We request your acceptance or declination no later than {{deadline}}. We look forward to discussing the practical arrangements if you accept.\nThe hiring team"
+}

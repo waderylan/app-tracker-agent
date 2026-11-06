@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb2268e503efcea7",
+  "fingerprint": "c0da4aaff4e9cbec43d9addc06dfd944c3976c6f593f81f16d1937b14a65e8d8",
+  "subject": "Hiring team decision",
+  "sender_name": "Stagebriar Coordinator",
+  "body": "Hi William, I have a decision from {{company}} about {{role}}. The team is unable to proceed with your candidacy, and the process ends here. There is no next interview to arrange. Thank you for the effort you put into meeting with us."
+}

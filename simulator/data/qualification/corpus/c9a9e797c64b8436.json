@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9a9e797c64b8436",
+  "fingerprint": "9f85ad9c1d5d10eb6c8acc9105188b972b1b7cb8392c96bbb17dfcd7d53c8262",
+  "subject": "Round two engineering session",
+  "sender_name": "Stagebriar Coordination",
+  "body": "Hello William, I've arranged {{round}} for the {{role}} opening at {{company}}. It runs {{event_start}} to {{event_end}}. This second round is a technical interview focused on coding and problem solving. Please have an editor available for the shared exercise."
+}

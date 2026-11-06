@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0b161d98e706de1",
+  "fingerprint": "fe87f42ef916eb51b2e952749e2f4a17c11a6665f3d862e2dafa8a88de360df0",
+  "subject": "Application entered for consideration",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, we acknowledge receipt of your application to {{company}} for {{role}} on {{applied_date}}. The submission records experience with {{stack}}. Your materials will be considered by the hiring team, which will contact you if further information is required."
+}

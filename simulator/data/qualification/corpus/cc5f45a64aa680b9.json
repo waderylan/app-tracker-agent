@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc5f45a64aa680b9",
+  "fingerprint": "61a52ef3ea9909f9a75db5ab37da88baf3c2b0c1c01719335a4b2f3c008495a2",
+  "subject": "Product AI application recorded",
+  "sender_name": "Talentfen Applications",
+  "body": "Submission complete for {{role}} at {{company}}. Date received: {{applied_date}}. Technical background: {{stack}}. Next steps: 1) We route the materials to the product group. 2) A recruiter contacts candidates selected for a conversation. No action is due today."
+}

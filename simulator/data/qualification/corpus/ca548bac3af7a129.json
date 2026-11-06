@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca548bac3af7a129",
+  "fingerprint": "1fa2e38562df383f66588ba8e3ea925494446d515d17fd7636454eae8a0bbd2e",
+  "subject": "Application status: received",
+  "sender_name": "Rosterquay Status Desk",
+  "body": "{{company}} | {{role}}\nReceived: {{applied_date}}\nExperience supplied: {{stack}}\nStatus: application received. Your submission is available to the recruiting staff. A status change will be communicated separately."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cd01f6d550c8f339",
+  "fingerprint": "1835f6e5490c00bad9d193b2856fa140c3ff923a5da60e9203ae260c9da66fc3",
+  "subject": "An update to your confirmed interview",
+  "sender_name": "Nella Fen, Candidate Desk",
+  "body": "William, I am writing to update the {{round}} already arranged for {{role}} at {{company}}. The new interval is {{event_start}} through {{event_end}}. Please replace the earlier time with these details. I will keep the same panel and discussion plan.",
+  "invitation_description": "Updated confirmed {{round}} for {{company}} {{role}}, {{event_start}} through {{event_end}}. The technical panel and discussion plan remain in place."
+}

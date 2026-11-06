@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cc30b166f49f25de",
+  "fingerprint": "a0372cc9e0adba27aed2d8ea34dfb702a41c4a825d23f43657a51bc630862cfa",
+  "subject": "Time change on your interview",
+  "sender_name": "Nerin at Ledgerfern",
+  "body": "William, we need to adjust the {{round}} for {{role}} at {{company}}. The corrected start is {{event_start}} and the finish is {{event_end}}. Sorry for the change in plans. Your original interview slot is no longer in use.",
+  "invitation_description": "Corrected {{round}} interval for {{company}} {{role}}: {{event_start}}–{{event_end}}. This revision replaces the earlier interview time."
+}

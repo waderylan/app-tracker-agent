@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c4e93a242d747cfb",
+  "fingerprint": "d6fc01ae56869c05bf3c2c3c4203e23d54f98d1c738ece25dae1588968ec1ca9",
+  "subject": "Schedule status: updated",
+  "sender_name": "Rosterquay Candidate Status",
+  "body": "UPDATED — {{round}}, {{company}}, {{role}}.\nReplacement interval: {{event_start}} to {{event_end}}.\nThe old interval has been removed from the appointment. Please review the revised time and let the coordinator know if you cannot attend.",
+  "invitation_description": "Updated schedule for {{round}} at {{company}} for {{role}}. Current interval {{event_start}}–{{event_end}} replaces the old booking."
+}

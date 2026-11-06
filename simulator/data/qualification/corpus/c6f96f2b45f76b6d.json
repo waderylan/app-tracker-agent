@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c6f96f2b45f76b6d",
+  "fingerprint": "6f132a406584858c9f9d46ee74ef3bb52b47f1bdcd0e4972ef631503c54a0322",
+  "subject": "Technical interview invitation",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, we invite you to the {{round}} for {{role}} at {{company}}. The technical interview is reserved for {{event_start}} to {{event_end}}. You will discuss implementation choices with our engineers. Please confirm that you can attend.",
+  "invitation_description": "Technical interview, {{company}} {{role}}. {{round}} is scheduled {{event_start}} through {{event_end}}, with discussion of implementation decisions."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "caef6110bfa96ae1",
+  "fingerprint": "ad60a1bf23222bfaddb4fb76d5d302ab83a5a5bdbd20d50c6fae437624176745",
+  "subject": "Your submission is recorded",
+  "sender_name": "Talentfen applications",
+  "body": "William, your {{role}} application to {{company}} arrived on {{applied_date}}. Stack recorded: {{stack}}.\n1. Keep this receipt.\n2. We will contact you after the initial review; no task is due now."
+}

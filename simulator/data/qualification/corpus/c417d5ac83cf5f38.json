@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c417d5ac83cf5f38",
+  "fingerprint": "287c63cc23e0867d091591ef7934a7ace5e53c2babb1fc5f8323a860e03fbbcd",
+  "subject": "Decision on {{role}}",
+  "sender_name": "Rosterquay Hiring Desk",
+  "body": "{{company}} has completed review of your {{role}} candidacy. You were not selected to advance, and your application is now closed. William, thank you for the time you gave to this process and for sharing your experience with the team."
+}

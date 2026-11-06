@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c96dbf1fb3407b65",
+  "fingerprint": "c74549996b8430ea3f96373e95128707b145e07b856f9d63d4e51d175d2a1455",
+  "subject": "Introduction request from the search desk",
+  "sender_name": "Pella Vossin - Stonequay Search",
+  "body": "Hi William, I am the coordinator at Stonequay Search for {{company}}. We are reaching out about {{role}} and would welcome a short note about your interest. I can route you to the hiring contact once you have had a chance to read the role brief."
+}

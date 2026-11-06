@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c03c476ee092742e",
+  "fingerprint": "5dd6ee255d839b0697e1ca0413fc95c6688090119883525eacf81351c4ac1d17",
+  "subject": "Let us start with a recruiter screen",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "Hi William, we would like to invite you to the {{round}} for {{role}} at {{company}}. We have set aside {{event_start}} through {{event_end}} for a conversation about your background and what you are looking for. Please confirm that this time works. Best, the hiring team"
+}

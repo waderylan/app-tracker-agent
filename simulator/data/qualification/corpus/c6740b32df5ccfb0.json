@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c6740b32df5ccfb0",
+  "fingerprint": "acd4c0e03cbb1e4425dad14893fa8f3428806a7f7296d49090dad60d3d306c05",
+  "subject": "Looking forward to the technical conversation",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, the team at {{company}} would love to continue with {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. Bring a project you would enjoy discussing with the engineers.\nThanks, the hiring team",
+  "invitation_description": "Technical interview for {{role}} at {{company}}. {{round}} is scheduled from {{event_start}} to {{event_end}}, including a discussion with the engineers."
+}

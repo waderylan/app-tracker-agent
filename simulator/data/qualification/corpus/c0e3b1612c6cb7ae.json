@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0e3b1612c6cb7ae",
+  "fingerprint": "9e5aa2e648524531d75aca4367c1713b3c0cdb3ffe19e549f092a6b0ce643914",
+  "subject": "Product role receipt",
+  "sender_name": "Nella Fen, Candidate Desk",
+  "body": "A confirmation for your records, William: {{company}} has your application for {{role}}, received {{applied_date}}. The technical profile lists {{stack}}. Our reviewers can access the documents; this note simply closes the submission step."
+}

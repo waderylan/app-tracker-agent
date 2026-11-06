@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cff3f48e1c0b8246",
+  "fingerprint": "f203d0b541f75a8cc4205846aecd7423b58e0c9452fd65ebaa2f08a95a407760",
+  "subject": "We have a revised panel slot",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "Hi William, thanks for bearing with us while we adjusted the {{round}} for {{role}} at {{company}}. The panel can now meet {{event_start}} to {{event_end}}. Please treat that as the replacement for our earlier booking. Best, the hiring team",
+  "invitation_description": "Revised panel slot for {{role}} with {{company}}. {{round}} now takes place {{event_start}}–{{event_end}}, replacing the earlier technical booking."
+}

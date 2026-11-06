@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca2df145dde58d76",
+  "fingerprint": "d0880f9f6067f765882321ca91df0f72b56223617e60519832fcff8f11fdf034",
+  "subject": "Enquiry regarding {{company}}",
+  "sender_name": "Candidateweald Search Partners",
+  "body": "Dear William,\nOur search practice represents {{company}} in the recruitment of a {{role}}. We would welcome an indication of your interest in learning about the position. With your permission, we can provide an overview before discussing any formal candidacy."
+}

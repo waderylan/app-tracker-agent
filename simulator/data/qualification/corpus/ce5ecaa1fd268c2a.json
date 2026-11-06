@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ce5ecaa1fd268c2a",
+  "fingerprint": "e52f071f45308e07312c8c31529cbca416e20aa2703c51dca9ff3040d5dfc7c7",
+  "subject": "Take-home brief and kickoff",
+  "sender_name": "Talentfen Candidate Desk",
+  "body": "William, {{company}} is inviting you to the {{round}} for {{role}}.\n1. The exercise briefing is {{event_start}}–{{event_end}}.\n2. Return your take-home work by {{deadline}}. The task is a small implementation with a written explanation of your tradeoffs.",
+  "invitation_description": "Take-home exercise briefing for {{company}} {{role}}: {{round}}, {{event_start}} to {{event_end}}. Submission deadline {{deadline}}."
+}
