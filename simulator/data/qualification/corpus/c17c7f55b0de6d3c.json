@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c17c7f55b0de6d3c",
+  "fingerprint": "3f607e67a710067d1ecc7b94754f48b9c9ebaea67ae7fa12f8596f4ca5bd6eda",
+  "subject": "Glad to have your application",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hello William, we appreciate your interest in {{company}}. We received your {{role}} application on {{applied_date}}, including your experience with {{stack}}. The team will read it and get in touch if there is a next step.\nWarmly, the hiring team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca6ad197452016bb",
+  "fingerprint": "6ed1613563e8c99e5e18e3ad26245a6449040041fc7b636b4d65378c12e7d4a9",
+  "subject": "Employment offer / reply deadline",
+  "sender_name": "Rosterquay Offer Status",
+  "body": "An offer of employment has been made to you by {{company}} for {{role}}. William, the deadline for your acceptance or decline is {{deadline}}. Please review the position's terms and return a decision before that cutoff; the team has completed its selection."
+}

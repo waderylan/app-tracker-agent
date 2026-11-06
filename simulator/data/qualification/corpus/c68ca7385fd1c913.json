@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c68ca7385fd1c913",
+  "fingerprint": "1033bc40a4f8db3cc5f6fd94a2981655c9a19c8f96066b7a2e1f02a8d214f9bc",
+  "subject": "Hiring review result",
+  "sender_name": "Ledgerfern Recruiting Notices",
+  "body": "We have finished reviewing your {{role}} application at {{company}}. We will not be inviting you to continue in this hiring process. The current application is closed. Thank you for making the time to share your experience with us."
+}

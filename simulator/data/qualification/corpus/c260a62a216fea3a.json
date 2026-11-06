@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c260a62a216fea3a",
+  "fingerprint": "934a6555510a12875715bbd1bbd65c8b699384d891150708a81daa2c3c8fb4ec",
+  "subject": "Employment offer: ML engineering",
+  "sender_name": "Rosterquay Hiring Notices",
+  "body": "{{company}} is offering you the {{role}} position. Your employment offer documents are ready for review. Please communicate your acceptance or decline by {{deadline}}, the offer decision deadline. A start date will be agreed after your decision."
+}

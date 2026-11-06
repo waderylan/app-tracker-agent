@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c0a2212efeddca99",
+  "fingerprint": "30b1c2cb1c002b61491a38d8f5098ffe4f8e5bdd9aaeb67ec07d314070df2fa3",
+  "subject": "Technical interview: replacement booking",
+  "sender_name": "Ledgerfern Scheduling Desk",
+  "body": "Booking amendment for {{company}}, {{role}}. {{round}} now takes place between {{event_start}} and {{event_end}}. Cancel the earlier reservation for this interview. Preparation and participants remain as described in our previous correspondence.",
+  "invitation_description": "Booking amendment: technical interview {{round}} for {{company}} {{role}} is now {{event_start}}–{{event_end}}. Replace the earlier calendar reservation."
+}

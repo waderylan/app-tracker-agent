@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6be2f58e7069a53",
+  "fingerprint": "d05a90ae7c0813573945a409fa2760f3c957ebbc281ffdd1ff98e158759d1b78",
+  "subject": "Review complete: application closed",
+  "sender_name": "Ledgerfern Candidate Notices",
+  "body": "The review for {{role}} at {{company}} is complete. We have chosen not to move your application forward and have closed this candidacy. There are no remaining tasks to complete for the position. We appreciate your interest and time."
+}

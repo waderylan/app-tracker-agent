@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c344047b824910f1",
+  "fingerprint": "20485a93dd5884cfe70c3cd94b2f2372879875a6bb9a39719ffbc8dd2c84a494",
+  "subject": "Work trial appointment",
+  "sender_name": "Rosterquay candidate scheduling",
+  "body": "{{company}} has booked {{round}} for the {{role}} position: {{event_start}} to {{event_end}}. This is a trial of work with the team on a bounded example task. You will show how you approach the work during the session."
+}

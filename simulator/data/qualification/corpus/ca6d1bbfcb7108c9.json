@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca6d1bbfcb7108c9",
+  "fingerprint": "b6a6d3992c958deca1d7d66d52a45fe429f2688f19c719bdfe217f879dc697f8",
+  "subject": "Clarification requested for your staff application",
+  "sender_name": "Ledgerfern Recruiting",
+  "body": "{{company}} is asking for a short account of your contribution to the project listed under {{role}}. Please distinguish what you built from the wider team work and send the clarification by {{deadline}}. We will attach your response to the existing application."
+}

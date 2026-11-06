@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1e5cbda59814554",
+  "fingerprint": "aa3258c0eac2399fde68532682fa73f8b97977afef2d75123f7874c351d56e60",
+  "subject": "We have your materials",
+  "sender_name": "Stagebriar coordination",
+  "body": "Hi William, a quick confirmation from the coordinator: {{company}} received your application for {{role}} on {{applied_date}}. The submitted skills section shows {{stack}}. Your documents are together and ready for review."
+}

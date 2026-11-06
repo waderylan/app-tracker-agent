@@ -7,8 +7,9 @@ PASS evidence/checks/sim-advance.txt
 PASS evidence/checks/sim-benchmark.txt
 PASS evidence/checks/sim-ui.txt
 PASS evidence/checks/sim-delivery-google.json
+CORPUS_FAMILY_ISOLATION=PASS
 MISSING evidence/routing/benchmark-test.json
 PENDING_MEASUREMENTS reports/performance-comparison.md
-PHASE_ITEMS=pending P5-6, P5-7
+PHASE_ITEMS=pending P5-7
 LOCAL_GATE=PASS
 PHASE_GATE=BLOCKED

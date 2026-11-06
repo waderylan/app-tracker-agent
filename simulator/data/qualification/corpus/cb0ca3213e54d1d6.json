@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb0ca3213e54d1d6",
+  "fingerprint": "e7f8e0f8210d689f90fa91bd4c84a964112a0c9aef78948004dba00dbda8504f",
+  "subject": "Online assessment status reminder",
+  "sender_name": "Rosterquay Assessment Desk",
+  "body": "Open task: {{company}}, {{role}}, online assessment. Submission cutoff: {{deadline}}. This repeats your existing expiry time. Complete the task through the original assessment page; disregard the reminder if your submission has already been confirmed."
+}

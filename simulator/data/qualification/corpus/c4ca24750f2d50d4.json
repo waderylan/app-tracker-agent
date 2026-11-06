@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c4ca24750f2d50d4",
+  "fingerprint": "3fd8840d6289fdbff21de236d69eed406f7d67f8a29a16b2ac02353c8c291bce",
+  "subject": "First conversation: two preparation notes",
+  "sender_name": "Talentfen Recruiting",
+  "body": "{{company}} would like to meet you about {{role}} in a {{round}}. Time: {{event_start}} to {{event_end}}. 1) Have your resume nearby. 2) Bring questions for our recruiter. Please confirm attendance so we can hold this screening appointment.",
+  "invitation_description": "Initial recruiter screen, {{round}}, for {{role}} with {{company}}. Time {{event_start}}–{{event_end}}; review experience and role interests."
+}

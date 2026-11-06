@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc9f5ae1d68adc1e",
+  "fingerprint": "a7f7a4485d2dbfbaae5007f00adbdec0414fe81aa5c9002c25c46072c593a16d",
+  "subject": "Employment offer / staff engineering",
+  "sender_name": "Ledgerfern Recruiting",
+  "body": "{{company}} is extending an employment offer to you for {{role}}. Please examine the terms and return a signed acceptance, or let us know you decline, by {{deadline}}. The team can answer questions before that decision deadline."
+}

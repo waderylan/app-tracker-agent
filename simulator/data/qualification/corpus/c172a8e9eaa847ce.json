@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c172a8e9eaa847ce",
+  "fingerprint": "0dff715ccfe673f41c4eff3c489293395a6d69cdf30def671441b4c3597d14f4",
+  "subject": "Stackmere Letter: tools and tradeoffs",
+  "sender_name": "Stackmere Letter reading desk",
+  "body": "Welcome back to Stackmere Letter. Our technology newsletter covers a command-line debugging diary, a comparison of queue designs, and reader notes on reproducible builds. This issue is ready to read at issue.stackmere.example. Thanks for subscribing to the reading list."
+}

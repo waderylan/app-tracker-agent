@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9a194c589512e56",
+  "fingerprint": "b7073d5a382f6ee50ef499f1d7c6cd8bdb04f30fe9a169dc4fe144b1e589ed70",
+  "subject": "Your notebook purchase is confirmed",
+  "sender_name": "Parcelwold Store Customer Desk",
+  "body": "William, we've received your Parcelwold Store order for three ruled notebooks and a set of page tabs. Payment for the purchase is recorded under order PW-684. You'll receive tracking once the parcel leaves our warehouse. You can review the receipt at shop.parcelwold.example."
+}

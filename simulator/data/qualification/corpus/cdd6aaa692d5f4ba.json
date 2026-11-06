@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cdd6aaa692d5f4ba",
+  "fingerprint": "e6a0694f54cc2d7fabfc865cbe3a40026416d246d8adf17571ace3503d12abad",
+  "subject": "Existing assessment: submission due",
+  "sender_name": "Candidateweald assessment office",
+  "body": "Dear William,\nPlease remember that the online assessment previously issued for {{role}} at {{company}} must be submitted by {{deadline}}. This notice concerns the existing assignment and retains its original deadline.\nAssessment Office"
+}

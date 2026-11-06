@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c256a953b35a9c92",
+  "fingerprint": "a3af845a9f94af3475a207275081cf87f16700f08343f0dfeb87780174da1fe6",
+  "subject": "Final interview cancelled: position filled",
+  "sender_name": "Stagebriar interview coordination",
+  "body": "Hi William, {{company}} has filled the {{role}} position, so your candidacy has ended. I have cancelled the final interview that was set for {{event_start}} through {{event_end}}. Please release that time; we are closing the application rather than arranging another slot."
+}

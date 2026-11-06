@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfb2e31124016149",
+  "fingerprint": "7b6af43b47981c221fe5dd2bb35e3ca7da4f833996946396c1537a04383f27d2",
+  "subject": "Engineering discussion / round two",
+  "sender_name": "Nella Fen, Interview Coordination",
+  "body": "Hi William, your next step for {{role}} at {{company}} is {{round}}, a technical interview with engineers. The time is {{event_start}}–{{event_end}}. Please have an editor available for the coding discussion; there is no exercise to send beforehand."
+}

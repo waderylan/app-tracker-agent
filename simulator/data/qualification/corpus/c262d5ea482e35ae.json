@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c262d5ea482e35ae",
+  "fingerprint": "218b7ba476e4ae1fc4740ce07eca2e3b07da7025f4f4e1d3f587852ae94df01c",
+  "subject": "Quick introduction from {{company}}",
+  "sender_name": "Perrin Vale",
+  "body": "William, I recruit directly for {{company}} and wanted to introduce our {{role}} opening. We're speaking with people who enjoy customer-facing engineering. Are you interested in receiving the position description? I don't want to assume you're looking without asking."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cafe5208060697bd",
+  "fingerprint": "b0d256662c99cff517e1d75465b28fb75d8537785e04cea928f2a958162cf5db",
+  "subject": "Your project and our open role",
+  "sender_name": "Tavi Norr",
+  "body": "William, I lead part of the engineering group at {{company}}. We are looking for a {{role}}, and the problem described in your public project caught my attention. Would you be interested in hearing about the role before deciding whether to apply?"
+}

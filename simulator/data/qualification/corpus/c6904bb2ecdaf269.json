@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c6904bb2ecdaf269",
+  "fingerprint": "c332e962f71f3a5de516810b35d71a69c132517b9f067f06c598e1cea11e11d2",
+  "subject": "Technical interview: revised logistics",
+  "sender_name": "Talentfen Team Coordination",
+  "body": "Hi William, we have revised logistics for {{role}} at {{company}}.\n1. Your booked {{round}} moves to {{event_start}}–{{event_end}}.\n2. The earlier invitation time is superseded. Please flag any conflict so we can resolve it with the same interviewers.",
+  "invitation_description": "Revised logistics for the booked {{round}}, {{company}} {{role}}. Attend {{event_start}} through {{event_end}} instead of the earlier time."
+}

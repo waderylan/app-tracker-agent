@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c45236a00818f9c0",
+  "fingerprint": "42a42dcff59688fca639ca4e283ad98b0126df7e1c330df8a5d7beda777b299a",
+  "subject": "Please use this replacement slot",
+  "sender_name": "Talentfen Scheduling Desk",
+  "body": "For your {{role}} interview at {{company}}:\n1. The {{round}} has moved to {{event_start}}–{{event_end}}.\n2. Replace the previously arranged time with this one. It's the same conversation, simply shifted to accommodate the panel.",
+  "invitation_description": "Moved {{round}}, {{company}} {{role}}. Attend the replacement slot {{event_start}} through {{event_end}}; earlier timing is superseded."
+}

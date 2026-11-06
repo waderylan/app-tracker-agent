@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c94614d41bab11fe",
+  "fingerprint": "9351a23ff0252853086ce34a56878202d9ffad0b8c9baf4b0c12a2f6ed55430a",
+  "subject": "Onsite loop invitation",
+  "sender_name": "Maren Holt",
+  "body": "Hi William, we'd like to bring you to {{company}} for the {{round}} for {{role}}. Please hold {{event_start}} through {{event_end}} for the onsite conversations. I'll send visitor instructions in this thread. Looking forward to meeting you in person."
+}

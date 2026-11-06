@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4871e6d592d4fc9",
+  "fingerprint": "59e881facb75c672e962438dd34cefd33edfa366326a027a48679efdddb712ee",
+  "subject": "Existing exercise: submission cutoff",
+  "sender_name": "Ledgerfern Reminders",
+  "body": "Assessment reminder for {{company}} / {{role}}. Your online exercise must be submitted by {{deadline}}. The original task and access instructions remain in force. Keep this cutoff in mind; this notice does not restart the timer or issue another task."
+}

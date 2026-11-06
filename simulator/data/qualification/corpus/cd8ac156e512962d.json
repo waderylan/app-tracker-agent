@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd8ac156e512962d",
+  "fingerprint": "8ea11d54a9d514ccdc7d0c77e352002b7ffcbe9d1fb0048e825bed8534a8df4f",
+  "subject": "Your note is in the queue",
+  "sender_name": "Ledgerfern Recruiting Mailbox",
+  "body": "Automatic response for {{company}}, {{role}}: we received your email. The recruiting coordinator is not checking the mailbox at present, so your note will be reviewed on return. This message is a delivery acknowledgement and does not communicate an application outcome."
+}

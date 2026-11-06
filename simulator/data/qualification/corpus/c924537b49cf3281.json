@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c924537b49cf3281",
+  "fingerprint": "0ab89d00c637d0b14b8e501dd1f08eb424a141c1855636cdaf0fb337c8fc71bf",
+  "subject": "Employer fair participation notice",
+  "sender_name": "Rosterquay recruitment notices",
+  "body": "Fair notice: {{company}} is hosting a recruiting stand for prospective candidates. {{role}} is among the positions staff can discuss. Attendees may ask general questions about engineering work and applications. This notice does not assign a candidate interview."
+}

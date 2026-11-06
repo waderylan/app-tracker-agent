@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c908692a2d95d62f",
+  "fingerprint": "3877f0dcd79e3d3ffc8264ab01bfb4b53501f155882e45694514534cbd93464d",
+  "subject": "Take-home exercise and briefing",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "We would like to continue your {{role}} process at {{company}} with a take-home exercise, William. The {{round}} briefing runs {{event_start}} to {{event_end}}. Please send your completed exercise by {{deadline}}. The briefing explains the task; the submission deadline is later. Thanks, the hiring team",
+  "invitation_description": "Take-home exercise briefing for {{company}}, {{role}}, {{round}}. Meeting {{event_start}}–{{event_end}}; completed work due {{deadline}}."
+}

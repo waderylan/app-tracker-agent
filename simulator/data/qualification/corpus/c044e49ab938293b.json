@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c044e49ab938293b",
+  "fingerprint": "49f0860259a45791de93a78506b1638cd1f9e6785b8cfeeb3a7e275e994ceb7a",
+  "subject": "Invitation to the eighth meeting",
+  "sender_name": "Candidateweald Hiring Correspondence",
+  "body": "Dear William, {{company}} invites you to {{round}} for {{role}}, scheduled from {{event_start}} until {{event_end}}. This is the final leadership discussion in our onsite interview process. Please prepare to discuss your judgment on prior projects.\nHiring team"
+}

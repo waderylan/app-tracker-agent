@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ccf67bd811eb2472",
+  "fingerprint": "90072fb78601697e72cefaf59d35b8a20ce158db5f74c8859019fbb25973aad5",
+  "subject": "Stackmere Letter: tracing a slow service",
+  "sender_name": "Stackmere Letter Editors",
+  "body": "In this edition of Stackmere Letter, we look at how a small engineering team traced queue delays through a distributed service. Also inside: a reader's notes on useful profiling views and a comparison of backup verification methods. Read the technology newsletter at letter.stackmere.example."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c66c4f6f63f3b382",
+  "fingerprint": "01d74fdb77406c5a202214f5e896942d32cabb07ad0f43db2589cb519aff0da6",
+  "subject": "Formal offer of employment",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, {{company}} hereby offers you the position of {{role}}. Please review the employment terms supplied with your candidate documents. We request your acceptance or decline no later than {{deadline}}. Arrangements for commencement will follow your response."
+}

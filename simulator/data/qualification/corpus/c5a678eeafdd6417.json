@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5a678eeafdd6417",
+  "fingerprint": "fb162bc42c05863d8053b2277b0fc6dcd8df7859c618fa4b1f33e6b6338fac95",
+  "subject": "Offer of a staff appointment",
+  "sender_name": "Candidateweald Recruiting Office",
+  "body": "Dear William, we are pleased to extend an offer for {{role}} at {{company}}. This is an offer of employment, subject to the terms in the offer document. Kindly return an acceptance or decline by {{deadline}}. Recruiting will coordinate commencement arrangements thereafter."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce880dc7760a7963",
+  "fingerprint": "93000bd1fa8f6d58dc261d248f44e364d419fd910b594f4ba44abdd9274cd381",
+  "subject": "Employment offer from the hiring team",
+  "sender_name": "Candidateweald Hiring Correspondence",
+  "body": "Dear William, we are pleased to extend an employment offer for {{role}} at {{company}}. Please give us your decision by {{deadline}}. The team selected you following its review, and we welcome your questions while you consider the position.\nRespectfully, Hiring team"
+}

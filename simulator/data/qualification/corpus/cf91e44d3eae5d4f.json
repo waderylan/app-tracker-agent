@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf91e44d3eae5d4f",
+  "fingerprint": "80c2afe166aa9a0518357fc7ca80a4299026948661d9d31dcf5f2f12e4778a07",
+  "subject": "Please clarify the project you listed",
+  "sender_name": "Talentfen Recruiting",
+  "body": "We are reviewing your {{company}} {{role}} materials, William. 1. Identify which project best reflects your systems experience. 2. Tell us which parts you personally built. Please respond by {{deadline}} so the reviewer has the missing context before continuing."
+}

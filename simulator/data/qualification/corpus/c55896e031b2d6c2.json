@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c55896e031b2d6c2",
+  "fingerprint": "812cd09172200067fb726ab3f9f4366074a90f3f4f1db85911f97d835c634473",
+  "subject": "A nudge before the assessment closes",
+  "sender_name": "Hirewold Team",
+  "body": "Hi William, just bringing the {{role}} online assessment for {{company}} back to the top of your inbox. The original link stops accepting submissions at {{deadline}}. Please use that same exercise when you're ready; the deadline hasn't moved.\nThe recruiting team"
+}

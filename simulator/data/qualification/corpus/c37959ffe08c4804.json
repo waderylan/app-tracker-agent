@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c37959ffe08c4804",
+  "fingerprint": "9b3c19f9ec0c76bad3c5494a090ca9373c4d755042e93cff3cb8b50e1d44c59c",
+  "subject": "Invitation to join {{company}}",
+  "sender_name": "Candidateweald Recruitment Office",
+  "body": "Dear William, {{company}} offers you the job of {{role}}. This letter conveys our employment offer after completion of your candidacy review. Kindly respond with acceptance or decline by {{deadline}}, the offer's decision deadline. Start-date arrangements can follow your decision."
+}

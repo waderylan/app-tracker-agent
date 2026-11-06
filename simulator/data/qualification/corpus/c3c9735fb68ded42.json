@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3c9735fb68ded42",
+  "fingerprint": "ec454f7b1d7104950a7f1ce517bc893e5e73703af082f81525715a67a17c6c77",
+  "subject": "Reminder on the take-home work",
+  "sender_name": "Candidateweald Hiring Correspondence",
+  "body": "Dear William, your take-home exercise for {{role}} at {{company}} is due {{deadline}}. We are reminding you of the task already assigned, including the implementation and accompanying notes. Please send the completed work by the existing deadline."
+}

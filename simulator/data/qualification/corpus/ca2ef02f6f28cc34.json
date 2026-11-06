@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ca2ef02f6f28cc34",
+  "fingerprint": "79261334cc1b9cdd1bd60fc79bddcbd793683c7db500532945c957103584c9cf",
+  "subject": "Invitation to the sixth-round onsite discussion",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, you are invited to {{round}}, an onsite panel conversation for {{role}} at {{company}}. The scheduled interval is {{event_start}} to {{event_end}}. Please acknowledge this arrangement. The panel will discuss cross-team work and your approach to collaborating with engineers.",
+  "invitation_description": "Onsite panel conversation: {{company}}, {{role}}, {{round}}. The reserved interval is {{event_start}} to {{event_end}}; focus on cross-team collaboration."
+}

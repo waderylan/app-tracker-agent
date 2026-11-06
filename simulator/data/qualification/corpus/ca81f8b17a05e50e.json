@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ca81f8b17a05e50e",
+  "fingerprint": "4614b29a989e89874f29fe9bdfccc3749fff95147431c1461198b6b06087c3c9",
+  "subject": "Revised interview time",
+  "sender_name": "Rosterquay scheduling office",
+  "body": "Schedule amended: {{company}}, {{role}}. The existing {{round}} has moved to {{event_start}} through {{event_end}}. These times replace the previous appointment. The session content and interviewers remain as arranged.",
+  "invitation_description": "Updated {{round}} for {{role}} at {{company}}. Replacement meeting interval: {{event_start}} to {{event_end}}. Use this revised time for the existing interview."
+}

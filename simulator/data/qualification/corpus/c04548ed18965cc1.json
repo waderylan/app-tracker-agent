@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c04548ed18965cc1",
+  "fingerprint": "20f3176ba46aadf0fbe49fe5a57e94edfaf15c015b402d5bde75d406711fdb98",
+  "subject": "An update before we close the thread",
+  "sender_name": "Stagebriar Hiring Coordination",
+  "body": "William, the team at {{company}} has finished its review for {{role}} and decided to continue with another candidate. Your candidacy has ended, so I won't be arranging a further meeting. Thank you for working with me on the process."
+}

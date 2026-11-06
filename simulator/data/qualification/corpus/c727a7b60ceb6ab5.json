@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c727a7b60ceb6ab5",
+  "fingerprint": "629a3a623475e1f3ed878faf27757af974af1d054d29f74c8be16f691f399bbe",
+  "subject": "Mailbox acknowledgement",
+  "sender_name": "Talentfen Mail Service",
+  "body": "William, this automated response acknowledges your message about {{role}} with {{company}}.\n1. Your email is in the recruiting queue.\n2. The coordinator will read it when available. This message does not update the application status or arrange an interview."
+}

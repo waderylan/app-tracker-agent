@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8ca5cc593766275",
+  "fingerprint": "1cd9229d744f39de9f90a41673b2a67a1182f0fea17f6b8790e02db794dc0176",
+  "subject": "Information request / candidate availability",
+  "sender_name": "Talentfen Candidate Services",
+  "body": "{{company}} is seeking an availability clarification for {{role}}. 1. State your expected graduation date. 2. Give your earliest date for full-time employment. Please return these details by {{deadline}}. This request does not reserve time for an interview."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4cb7275a0790c80",
+  "fingerprint": "f024b9c4401985aa6864e9be236bf4d4e81c85486ade400ca406b29a3ed31844",
+  "subject": "Status: application received",
+  "sender_name": "Rosterquay notices",
+  "body": "{{company}} / {{role}}\nSubmission date: {{applied_date}}\nTechnical stack: {{stack}}\nStatus: received. The application has entered the review queue. A separate notice will identify any required action."
+}

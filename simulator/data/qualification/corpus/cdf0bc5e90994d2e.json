@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cdf0bc5e90994d2e",
+  "fingerprint": "0434f2faadd4825968ea524446189a526e0a2f009a3e178cff491faa2a6f4419",
+  "subject": "Update: your candidacy is closed",
+  "sender_name": "Ledgerfern Candidate Desk",
+  "body": "{{company}} is ending consideration of your application for {{role}}. Your candidacy is closed, and there will be no further stage for this opening. We appreciate the time you put into the application and wanted to communicate the outcome directly."
+}

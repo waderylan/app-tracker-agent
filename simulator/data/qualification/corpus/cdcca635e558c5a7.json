@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cdcca635e558c5a7",
+  "fingerprint": "aa249f83b9bffa22e973f161c8b856b1619d334948ef4072ddb175275c27a7d2",
+  "subject": "System design interview details",
+  "sender_name": "Nella Fen, Scheduling Desk",
+  "body": "Hello William, {{round}} in the {{company}} {{role}} process is ready to confirm. This technical system-design discussion runs from {{event_start}} until {{event_end}}. The panel will ask you to sketch an approach and explain tradeoffs; no slides are required.",
+  "invitation_description": "System-design technical discussion for {{role}} at {{company}}. {{round}} takes place {{event_start}} through {{event_end}}."
+}

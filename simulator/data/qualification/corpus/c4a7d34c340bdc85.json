@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4a7d34c340bdc85",
+  "fingerprint": "9d844cc2e5d46b67540c04754a867c64c0677bfcfc768a9cea4b5984db9b19e7",
+  "subject": "Offer paperwork and decision cutoff",
+  "sender_name": "Stagebriar offer coordination",
+  "body": "William, congratulations! {{company}} is extending you an offer for {{role}}. I am coordinating the employment paperwork. Please return your decision on the offer by {{deadline}}; that is the current acceptance deadline. Let me know if a document is missing."
+}

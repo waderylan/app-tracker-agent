@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cdb24f4251eba9f3",
+  "fingerprint": "03989e79600a455e3d35f3526b76463207f8c4f972b04a43569af1bd936d5c79",
+  "subject": "One more note about the online exercise",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, we know schedules can get busy. The existing online assessment for {{role}} at {{company}} closes {{deadline}}. Please complete the submission before that cutoff if you are still working through it.\nThanks, the hiring team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce38cf5539df77b1",
+  "fingerprint": "ed92f3fd91db2b99520f6a9f8d25360fd9cf0bc4699c0550eee9e000739fe76a",
+  "subject": "Please verify your start-date information",
+  "sender_name": "Ledgerfern Candidate Notices",
+  "body": "The {{company}} reviewer for {{role}} needs confirmation of your earliest full-time start date. Reply with that date and your expected degree completion date by {{deadline}}. These details will complete the recruiting record; we have not scheduled a meeting in this notice."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6b37f101865911b",
+  "fingerprint": "4b6360abdab3b05b2fab8d598fc6b1174d9ca73b0781908102027a7a22704559",
+  "subject": "Offer and response steps",
+  "sender_name": "Talentfen Hiring Desk",
+  "body": "William, {{company}} offers you the {{role}} position.\n1. Review the employment terms and ask any questions in this thread.\n2. Tell us whether you accept by {{deadline}}. That is the decision deadline for this job offer. We would be glad to welcome you to the team."
+}

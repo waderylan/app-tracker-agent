@@ -1367,3 +1367,51 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - node plugin/phase3.ts verify and node simulator/integration.ts verify -> PASS. The rebuilt-image check confirms workspace migration and Learned preservation, actual SDK registration and five skills as UID 1000. The runtime check additionally requires the actual agent tool loop to return source receipt/thread metadata.
 - Evidence: tools-calendar.txt, sources.txt, workspace-upgrade.txt, phase3-container.json, phase3-runtime.json, updated local-tool-transcript.md and the phase3 gate/review artifacts.
 - Full Phase 3 acceptance remains blocked by inherited IT-1. Real Google operations, Telegram identity checks, deployment and the gog/account deployment prerequisites remain outside this local verification.
+
+### Phase 5 closeout brief (November 5, 2026)
+
+- Owner request: finish P5-6 and P5-7 from remote main; update EVALUATION.md with concise results. Separate blind email authors and reviewer are authorized.
+- Base: origin/main 3245cfe. Branch phase/5-closeout uses its own worktree because phase/5 remains attached to the earlier evaluation worktree. Earlier work and evidence remain intact.
+- P5-6 acceptance: run the real-clock live CLI against a local file sink; verify seed/history guards, backlog pause/resume, due-only delivery, restart deduplication and exit. Run the existing replay/integration checks. Fixture delivery does not establish cloud cron or 48-hour acceptance.
+- P5-7 acceptance: preserve the exposed corpus; author fresh test wording from event facts without development messages or predictions; validate and independently review it; freeze source, prompts, models, threshold and corpus before the single final scoring run. Retain checkpoint/attempt evidence, native exit status, model identities, hashes, failure inventory and measured comparison tables. Do not tune on final answers.
+- Allowed paths: simulator/, tests/sim-advance/, tests/sim-benchmark/, evidence/checks/, evidence/routing/, reports/performance-comparison.md, reports/phase5-closeout.md, EVALUATION.md, WORK.md, and Phase 5 status in SCOPE.md. Scratch: scratch/phase5-closeout/.
+- Existing application code and model instructions remain fixed. Known development failures remain measurable. No model downloads, production Jev enablement, deployment, account writes, production seeding/upload, merge or push.
+- Network: local Ollama, NVIDIA NIM and Vercel AI Gateway for the authorized component benchmark. Existing credentials remain private. The final Phase 6 deployment and run remain separate.
+- Review packet: pending acceptance and final measurements.
+
+### P5-6 closeout review
+
+- Result: done. evidence/checks/sim-advance.txt records native exit 0 and PASS for real-clock live CLI delivery, missing-history refusal, replay-clock refusal, backlog pause/resume, due-only delivery and restart deduplication. Existing checks cover replay job boundaries, seed suppression, 501-event delivery and calendar changes.
+- evidence/checks/sim-integration.txt records native exit 0 and PASS through actual Phase 2 clients, poll, journal and comparison with scripted HTTP replies; the built-in adapter loads actual Phase 4 jobs. These checks measure integration behavior, not model accuracy.
+- Boundary: delivery uses local files and scripted health. No Google writes, deployment, production seeding, cloud cron or 48-hour run occurs. Those remain Phase 6 acceptance.
+- Changes: one live CLI regression check; application code remains unchanged. Assumptions: the existing P5-6 brief's local acceptance boundary applies. Proposed Backlog items: none.
+
+### P5-7 final measurement freeze
+
+- Dataset: simulator/data/qualification/ retains 231 byte-identical development messages and adds 561 freshly worded test messages. Original corpus files remain unchanged. Three blind authors receive facts; a separate reviewer derives labels/stages from rendered text without the answer key. All 561 final decisions agree after one pre-scoring stage clarification. review.json records the process and boundary.
+- Validation: 792 artifacts pass the authoring validator; 619 wording families have zero development/test overlaps. Each test class has 51 examples; 127 test emails have source deadlines. The audit detects repeated wording, not every semantic similarity.
+- Harness: --corpus-dir selects the preserved or fresh dataset. Scored metadata names that directory and model/task bindings. The phase gate checks frozen corpus integrity, class minimums and complete unique task coverage. Failed calls remain incorrect; absent billing remains unmeasured. No application code, model instructions, scoring rules, models or threshold changes.
+- Checks: evidence/checks/sim-benchmark.txt passes source validation, contamination refusal, coverage, freeze and scoring checks. The final run uses Gemma e4b and NIM T1-T3 plus Jev T2, split test only, threshold 0.8: 1,946 expected predictions. No held-out inference occurs before this freeze.
+- Access preflight: installed gemma4:e4b digest dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c; authenticated NIM model list contains configured primary and backup; Jev credentials and public model entry exist. Inference preflight evidence records exact settings, revision and hashes. No credentials enter evidence.
+
+### P5-7 closeout review: NIM deferred
+
+- Owner steering: document NIM refusals and try again another time. Further NIM calls stop. P5-7 remains blocked; P5-6 remains done. Phase 6 does not start.
+- Frozen source: dda738f; threshold 0.8; fresh test wording only. No application code, prompts, scoring, model settings, expected answers or corpus changes during inference. The earlier corpus, evaluations and audits remain intact.
+- Coverage: Gemma completes all 718 predictions; NIM records 479; Jev completes 510 independently after the stop. The 1,707 records are unique. The remaining 239 NIM tasks have no completed checkpoint; the first may be in flight or pacing at stop. They are unscored, not invented failures.
+- NIM inventory: 238 HTTP 429 refusals and four timeouts, with IDs, expected outputs, source references and sanitized attempts in evidence/routing/benchmark-test-nim-unavailable.json and .csv. Exact provider quota/reset remains unmeasured. No NIM retry occurs after owner deferral.
+- Native evidence: the first invocation records Windows exit 4294967295 after owner stop; Jev records exit 0. The original reservation and both native checkpoint files remain unchanged. benchmark-test.json is explicitly finalized as partial; benchmark-test-observed.json is derived analysis, not complete scored output.
+- Validation: evidence/checks/phase5-final-validation.json passes partial-evidence checks: exact checkpoints, recomputed summaries, complete Gemma/Jev coverage, only declared NIM work missing, unchanged source/corpus hashes. Coverage.complete remains false. sim-advance, sim-integration and sim-benchmark checks pass. The full phase gate remains BLOCKED; the local gate passes.
+- Results and limits: EVALUATION.md owns the summary and sequence; reports/performance-comparison.md owns measured tables; reports/phase5-closeout.md owns protocol and handoff. Shared application checks reject valid new wording and fail rare-class bars even when raw model labels are correct. Jev remains disabled. No post-score fix pass or deployment occurs. Billing remains unmeasured.
+- Routing rubric blocker: PRODUCT_SPEC 5.6/11.1 needs complete NIM evidence and justified routes. Provider refusals prevent a complete NIM measurement; shared application label checks also miss the locked rare-class bars. Preserve these results for review rather than replacing them with a later better score.
+- Assumptions: local P5-6 acceptance excludes cloud cron and the Phase 6 live run. The fresh corpus receives agent review; the existing P5-3 owner review is not represented as a new human review. Proposed Backlog items: none.
+
+### Phase 6 attended live walkthrough brief
+
+- Owner request: save the checklist before execution; merge/push Phase 5, redeploy and run the proposed real-account walkthrough. Record concise results under each checklist item in reports/phase6-live-walkthrough.md.
+- Spec references: P6-1, P6-3, P6-4, P6-5; PRODUCT_SPEC 4.7, 5.7, 8.4, 8.7, 11.2 and 12.2. This session covers selected pre-run checks, not full Phase 6 completion.
+- Allowed paths: reports/phase6-live-walkthrough.md; evidence/checks/phase6-*, evidence/persistence/phase6-*, evidence/routing/phase6-*, docs/DEPLOYMENT.md, WORK.md and corresponding Phase 6 status in SCOPE.md. Operational helpers and private output: scratch/phase6-live/. Deployment/test harness repairs stay within deploy/, plugin/ and pipeline/ only when required to execute this brief; record each change and relevant checks.
+- Authorized actions: merge/push the reviewed Phase 5 work; build/publish/redeploy the existing instance; dedicated-account Gmail import and designated-recipient test send; test-calendar event creation/update/cancellation; test Telegram notifications; controlled restart and planned fallback checks. Actual approval commands must come from the authenticated human accounts; do not impersonate them.
+- Acceptance: inspect current deployment before mutations; verify immutable image readback and live health; run the saved scenarios; retain case IDs, source/output references, native exit/status, explicit failures and deployment state. Complete independent work while human approval steps wait.
+- Boundaries: preserve prior evaluation/audit evidence and newer Git work. No NIM benchmark retry, production Jev enablement, held-out tuning, ClawHub publication, official 48-hour window, personal accounts or arbitrary recipients. Source pattern failures found in Phase 5 remain measured limitations, not an unrequested fix pass.
+- Review packet: pending. The checklist is saved before merge, deployment or test-account mutations.

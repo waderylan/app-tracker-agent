@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cd16e45e26716c73",
+  "fingerprint": "6cdb41c406cc1b6a9e4190046cb10de88cf3d0440736e9ffde09e49dccc60af0",
+  "subject": "First-round recruiter meeting",
+  "sender_name": "Rosterquay Scheduling",
+  "body": "{{round}} confirmed for {{company}} — {{role}}. Start: {{event_start}}. Finish: {{event_end}}. This first round is a recruiter screen about your background and role interests. Reply here if you have a scheduling conflict.",
+  "invitation_description": "Round one recruiter screening for {{company}} {{role}}. {{round}} occurs {{event_start}}–{{event_end}}; background and role discussion."
+}

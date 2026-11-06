@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc6aacce8327a3ed",
+  "fingerprint": "bcc633f80ef3f9fa07fe037b4dcef11670de6ce6e8eeae24e67ff67194fa5442",
+  "subject": "Coding round arrangements",
+  "sender_name": "Candidateweald interview office",
+  "body": "Dear William,\n{{company}} invites you to {{round}} in the {{role}} process. The confirmed session begins {{event_start}} and concludes {{event_end}}. Please have a working editor available for the live coding discussion.\nInterview Office"
+}

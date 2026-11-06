@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5f787d7de33f975",
+  "fingerprint": "e928b1a385b81a2b0a50119b615d40566f437d83d08367c7e0771a820e9969c1",
+  "subject": "Two things about your submission",
+  "sender_name": "Talentfen Candidate Desk",
+  "body": "William, we have your {{role}} application at {{company}}.\n1. The receipt date is {{applied_date}}; the listed technologies are {{stack}}.\n2. Watch this thread for a review outcome. You don't need to resubmit the documents."
+}

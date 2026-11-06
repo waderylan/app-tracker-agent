@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c8fb0030206fe42b",
+  "fingerprint": "3f8e75b7d2cc84cb6a5dec652d1808029ccd64efdf3b1bf32586519cb62d02b3",
+  "subject": "Technical appointment moved",
+  "sender_name": "Talentfen coordination",
+  "body": "Time change for {{company}} / {{role}}.\n1. Your existing {{round}} moves to {{event_start}}.\n2. Its revised end is {{event_end}}.\nPlease use these replacement details; the original booking has been released.",
+  "invitation_description": "Updated booking: {{round}} for {{role}} at {{company}}. New start {{event_start}} and end {{event_end}} replace the original appointment details."
+}

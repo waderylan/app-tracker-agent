@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb3201d6e7ad47e4",
+  "fingerprint": "ff250977a7ab3ffe087f3bd83dd70f25d29fb1d3e69a5fa9a364a5cc1f46be37",
+  "subject": "Receipt available in your application record",
+  "sender_name": "Rosterquay status desk",
+  "body": "Application record updated. Employer: {{company}}. Position: {{role}}. Received on {{applied_date}} with {{stack}} in the skills summary. Current status is awaiting review. No interview has been scheduled."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c7758ab79385ee20",
+  "fingerprint": "3399ecc2a755d78cb9f2784c2b184a45929888e504ad3b36b8250d663cde625f",
+  "subject": "Schedule correction for {{role}}",
+  "sender_name": "Stagebriar Coordination",
+  "body": "Hi William, one of our interviewers at {{company}} has a conflict. I've moved your existing {{round}} for {{role}} to {{event_start}}, ending {{event_end}}. The attached appointment has been updated. Please discard the former time from your notes.",
+  "invitation_description": "Updated technical interview for {{role}} at {{company}}. {{round}} is now {{event_start}} to {{event_end}}, replacing its old slot."
+}

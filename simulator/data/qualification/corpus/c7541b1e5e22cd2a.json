@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7541b1e5e22cd2a",
+  "fingerprint": "75f71a412cb90d3d1ac1eba73c8561ddb7a8df837da713717fcb19d3aefd2d13",
+  "subject": "Keep this assessment cutoff in view",
+  "sender_name": "Talentfen assessments",
+  "body": "{{company}} has a pending online assessment for your {{role}} candidacy.\n1. Continue in the existing task.\n2. Submit before {{deadline}}.\nWe are sending this reminder so the closing time is available in your inbox."
+}

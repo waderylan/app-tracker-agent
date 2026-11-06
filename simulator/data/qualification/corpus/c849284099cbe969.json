@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c849284099cbe969",
+  "fingerprint": "1ae5851aa361b619ccd51a9a013edef6defb07d0178db0bb879cd8a38c7093ef",
+  "subject": "Offer paperwork for your review",
+  "sender_name": "Stagebriar Offer Coordinator",
+  "body": "Hi William, I'm coordinating the employment offer from {{company}} for {{role}}. You are being offered the position. Please return your decision by {{deadline}}; that is the response deadline for this offer. Send any questions here and I'll connect you with the hiring team."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c33a3037c3bfb615",
+  "fingerprint": "d38b7259057efd13169076c1a902f8521d7994095ecb6a3a1c1936a8e4e77656",
+  "subject": "Application review complete",
+  "sender_name": "Talentfen candidate decisions",
+  "body": "{{company}} has decided not to advance your {{role}} application.\n1. The review is complete.\n2. This candidacy is closed; no further interview will be arranged for it.\nThank you for the time spent preparing your materials."
+}

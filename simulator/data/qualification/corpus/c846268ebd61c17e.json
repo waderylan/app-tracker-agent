@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c846268ebd61c17e",
+  "fingerprint": "36cb7039aabb4b4170a5a5142ad3dde1ae1c4990ddfed9d42ee6dc233c311586",
+  "subject": "Amended technical interview appointment",
+  "sender_name": "Candidateweald Hiring Correspondence",
+  "body": "Dear William, please note an amendment to the {{round}} for {{role}} at {{company}}. The appointment is now {{event_start}}–{{event_end}}. This supersedes the interval in our earlier correspondence. We appreciate your accommodation of the change.",
+  "invitation_description": "Amended {{round}} for {{company}} {{role}}. Revised scheduled interval: {{event_start}} through {{event_end}}, superseding the earlier time."
+}

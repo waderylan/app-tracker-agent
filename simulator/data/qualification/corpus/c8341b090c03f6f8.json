@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8341b090c03f6f8",
+  "fingerprint": "762ae85967b0929ce548aaa4f5bf894a73264e2a4e17305bd83c29b435683abd",
+  "subject": "Formal employment offer",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, on behalf of {{company}}, we are pleased to offer you employment as {{role}}. Please provide your decision by {{deadline}}. This is the offer of the position following our review, and we welcome questions about the employment terms.\nHiring team"
+}

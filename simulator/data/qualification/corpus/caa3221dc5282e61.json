@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "caa3221dc5282e61",
+  "fingerprint": "a3d3b5972793861beff52fbafc593156723b74f860c74c73850ae63bb5ed8582",
+  "subject": "Application closed / reference LR-24",
+  "sender_name": "Ledgerfern status service",
+  "body": "Reference LR-24: {{company}} has completed its review for {{role}}. Your application was not selected and is now closed. The team will not be proceeding with your candidacy for this position. Thank you for your submission."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbee7cae8ac65794",
+  "fingerprint": "bf965b64f1a0e0600fa9bea3be301e5e8ebadb81c5e3ea1b69483dd445f53498",
+  "subject": "Submission complete: next steps",
+  "sender_name": "Talentfen Recruiting Desk",
+  "body": "For your records, William: {{company}} received your {{role}} application on {{applied_date}}. The advertised stack is {{stack}}.\n1. Keep your contact details current.\n2. Allow the team to review the materials already supplied."
+}

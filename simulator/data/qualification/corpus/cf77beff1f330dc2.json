@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf77beff1f330dc2",
+  "fingerprint": "9ddca80e4f17d159d1b8aa7049eb635129c54089cdc55d87a56508c6bd03b2c5",
+  "subject": "Application received; nothing else needed",
+  "sender_name": "Talentfen Applications",
+  "body": "Hello William,\n1. Your {{role}} application at {{company}} arrived on {{applied_date}} with {{stack}} listed as the stack.\n2. No further documents are needed for the initial review. Please keep a copy of this confirmation."
+}

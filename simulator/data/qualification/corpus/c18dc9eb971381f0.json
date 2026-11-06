@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c18dc9eb971381f0",
+  "fingerprint": "d3379441c50a6d6034fce4c8b3ae3924f785c624326bfe2d39f4ac0a48dcb71e",
+  "subject": "Offer approved — please review the terms",
+  "sender_name": "Talentfen Hiring Team",
+  "body": "We are offering you the {{role}} role at {{company}}, William. Next steps: 1) Read the employment offer. 2) Send an acceptance or decline by {{deadline}}. 3) Recruiting will contact you about joining arrangements once a decision is received. Congratulations."
+}

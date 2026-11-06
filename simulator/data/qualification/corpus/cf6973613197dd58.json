@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cf6973613197dd58",
+  "fingerprint": "21e25897da6086652a50bf722818d30297cff82390825dfe76917319b9d6b57d",
+  "subject": "Technical session - amended confirmation",
+  "sender_name": "Candidateweald interview administration",
+  "body": "Dear William,\nFollowing the scheduling revision, your {{round}} for {{role}} at {{company}} is confirmed between {{event_start}} and {{event_end}}. Please treat this as the current timing for the already arranged interview.\nInterview Administration",
+  "invitation_description": "Current timing for rescheduled {{round}} at {{company}}, {{role}}. The appointment runs {{event_start}} to {{event_end}}, replacing its earlier booking."
+}

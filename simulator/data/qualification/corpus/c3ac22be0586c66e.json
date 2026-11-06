@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c3ac22be0586c66e",
+  "fingerprint": "c1acfca55d967769d40f40ade8e699bdfdeb830c976f656117c2768d12a02d60",
+  "subject": "Offer coordination — {{company}}",
+  "sender_name": "Stagebriar Hiring Coordinator",
+  "body": "William, the hiring team at {{company}} has approved an employment offer to you for {{role}}. I'm writing to confirm that you are being offered the job and to collect your decision by {{deadline}}. Please send any questions about arrangements through this thread."
+}

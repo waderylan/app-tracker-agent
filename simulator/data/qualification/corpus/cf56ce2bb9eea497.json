@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf56ce2bb9eea497",
+  "fingerprint": "3e8028193f1ee686101ef5f93b1448e3a71ad55ce0a7d8dbd842c9a3c435c5b7",
+  "subject": "Coding interview with the team",
+  "sender_name": "Candidateweald Recruiting",
+  "body": "Dear William, please join the {{round}} for {{role}} at {{company}}, from {{event_start}} to {{event_end}}. This technical stage involves solving a coding problem and explaining your approach to an engineer. We look forward to continuing the discussion."
+}

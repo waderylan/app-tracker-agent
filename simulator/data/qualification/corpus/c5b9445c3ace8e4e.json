@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c5b9445c3ace8e4e",
+  "fingerprint": "863d439538a7c48d79b4c0e610373864f3ba22758d7eda76d51c1d379db29fe2",
+  "subject": "Thanks for your flexibility on scheduling",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "William, our panel had to shift the {{round}} for {{company}} and the {{role}} opening. Could you use {{event_start}}–{{event_end}} as the new confirmed time? It supersedes our earlier invitation. We appreciate your flexibility. The hiring team",
+  "invitation_description": "Changed technical interview booking for {{company}} {{role}}. {{round}} is now {{event_start}} to {{event_end}}; earlier invitation is superseded."
+}

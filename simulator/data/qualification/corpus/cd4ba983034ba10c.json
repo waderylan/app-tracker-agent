@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cd4ba983034ba10c",
+  "fingerprint": "80080cbc1f3efbcdddd9af2da49dc4e2b35b1333f4de834ca0cc62348120021b",
+  "subject": "Cairnwick Systems: Applied AI Engineer - Platform",
+  "sender_name": "Cairnwick Systems recruiting",
+  "body": "Hi William,\n\nWe need to reschedule the {{role}} technical interview at {{company}}. The revised meeting starts {{event_start}} and ends {{event_end}}. The previous calendar time no longer applies. Please review the updated invitation and let us know about any conflict.\n\nReference d4ba983034ba10c. Details: https://rosterquay.example/reference/cd4ba983034ba10c\nTalent coordinator",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

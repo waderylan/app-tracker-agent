@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8ccf3d80fe911be",
+  "fingerprint": "346b2a877330f7bea7012d086e766cfaf8dab299257616f5244289da255216e4",
+  "subject": "Result of our consideration",
+  "sender_name": "Candidateweald Recruiting Office",
+  "body": "Dear William, thank you for your interest in {{role}} with {{company}}. You were not selected to continue in this hiring process. This ends your current candidacy for the role. We appreciate the opportunity to have considered your experience."
+}

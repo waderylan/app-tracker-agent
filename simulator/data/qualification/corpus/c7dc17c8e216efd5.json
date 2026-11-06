@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7dc17c8e216efd5",
+  "fingerprint": "57954751775408005b5dc134bdb46cc9174a91b65e97d5ffaf0d2f1806c555e0",
+  "subject": "ML Product search enquiry",
+  "sender_name": "Dara Mere, Marshlane Talent",
+  "body": "Dear William, I am an agency recruiter assisting {{company}} in its search for a {{role}}. Please let me know whether you would consider receiving the position brief. Your response will help determine whether an introduction to the employer is appropriate."
+}

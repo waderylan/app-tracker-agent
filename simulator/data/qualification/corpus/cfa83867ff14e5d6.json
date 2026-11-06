@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cfa83867ff14e5d6",
+  "fingerprint": "1a4d6fecbd26ba9982b3fd7ba7c7f909063e22b5b0c6927b7d1a88d2be62777c",
+  "subject": "Your written offer",
+  "sender_name": "Ledgerfern Hiring Desk",
+  "body": "William, {{company}} offers you employment as {{role}}. The written offer is available in your candidate documents. Please return your decision by {{deadline}}. We can discuss the start date when you have reviewed the terms; this message confirms the job offer itself."
+}

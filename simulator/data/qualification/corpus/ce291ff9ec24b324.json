@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce291ff9ec24b324",
+  "fingerprint": "f302b65b19589f5f2e86c1cf07936cf25cc6c9b69bfb87bda58030607816937d",
+  "subject": "Your assessment invitation",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, thanks for your interest in {{role}} at {{company}}. We would like you to complete {{round}} as the next step. Please send the finished assessment through the portal by {{deadline}}. Let us know if you have trouble opening it.\nThe hiring team"
+}

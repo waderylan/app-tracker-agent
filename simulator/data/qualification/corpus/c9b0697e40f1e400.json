@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9b0697e40f1e400",
+  "fingerprint": "e9ab615d8a6134e4419bc86103919a2440ab56fd808a76fc0b5dcad45a5d7d83",
+  "subject": "Meet the employer at our campus event",
+  "sender_name": "Candidateweald Campus Team",
+  "body": "Dear William, representatives of {{company}} will attend the campus careers fair to discuss opportunities including {{role}}. You are welcome to visit the stand without an appointment. The event provides general recruiting information and is separate from individual application reviews."
+}

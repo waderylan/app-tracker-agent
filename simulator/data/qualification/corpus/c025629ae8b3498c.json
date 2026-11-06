@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c025629ae8b3498c",
+  "fingerprint": "0b3eb456ebbeb0115b6927dfc4a51740ef97eb857182f8207cf733c08915ea37",
+  "subject": "Assessment reminder / existing submission window",
+  "sender_name": "Ledgerfern Assessment Notices",
+  "body": "{{company}}, {{role}}: the online assessment closes {{deadline}}. This notice repeats the deadline from your original instructions. Any work in progress must be submitted before the cutoff to be included. No new application or appointment has been created."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c661541278772670",
+  "fingerprint": "27a377edf518447476271b5ef015e23e0bc8664ca646b3a4980bc6a4441d5533",
+  "subject": "Reminder of assessment expiry",
+  "sender_name": "Candidateweald hiring administration",
+  "body": "William,\nThe assessment office reminds you that your online assessment for {{role}} at {{company}} expires at {{deadline}}. Please ensure that any completed answers are submitted before this time. The previously issued task remains the relevant assessment."
+}

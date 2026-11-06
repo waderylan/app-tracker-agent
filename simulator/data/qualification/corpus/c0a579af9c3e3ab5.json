@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0a579af9c3e3ab5",
+  "fingerprint": "0f92cd7ddfe3a8e0a24da0829500fd3f65f89f31a6a1ad50e4a9201ee0914ae2",
+  "subject": "Degree timing for your candidate file",
+  "sender_name": "Ledgerfern Candidate Desk",
+  "body": "{{company}} would like to confirm when your degree will be complete in connection with {{role}}. Please reply by {{deadline}} with the expected completion date and whether you could start full time afterward. We are requesting information rather than arranging a meeting."
+}

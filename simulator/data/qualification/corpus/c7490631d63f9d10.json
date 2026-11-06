@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7490631d63f9d10",
+  "fingerprint": "1808b327acd71b5979cecd72c1eb384c6b094217512467614f391ba117ed4ed7",
+  "subject": "Offer record LO-64",
+  "sender_name": "Ledgerfern offers service",
+  "body": "Offer LO-64: {{company}} offers you employment as {{role}}. Your decision is due {{deadline}}. Review the written employment terms and return an acceptance or decline before the cutoff. Keep this reference with your offer records."
+}

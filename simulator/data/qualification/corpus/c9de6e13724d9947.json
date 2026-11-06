@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9de6e13724d9947",
+  "fingerprint": "d609c6b50f0f91f7ad53c6fe690fd70847dd1b0917308eb27f1e4bac2285a839",
+  "subject": "Pending assessment: deadline unchanged",
+  "sender_name": "Rosterquay Candidate Status",
+  "body": "{{company}} | {{role}}\nReminder: online assessment submission due {{deadline}}. The original deadline is unchanged. Please finish through the same candidate page used to begin the exercise; this message does not open a second assessment."
+}

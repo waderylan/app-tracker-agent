@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf3121f51d11cc77",
+  "fingerprint": "0c8faa51eb7a131786fd4a726566269b4f8742f2d48f6002e5db7456c1d207da",
+  "subject": "Your materials are with the coordinator",
+  "sender_name": "Stagebriar Coordination",
+  "body": "Hello William,\nI've logged your application to {{company}} for {{role}}, dated {{applied_date}}. The stack on your submission is {{stack}}. Our coordinator will contact you if we need scheduling details. No meeting is arranged by this message."
+}

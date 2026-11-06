@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c710b3e035c88dc1",
+  "fingerprint": "10248faa81e4b329bb3d8b0a233766e0ff59b4187b6ab56acf86d392864c3bca",
+  "subject": "Outcome of your Product application",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, we have concluded our consideration of your application for {{role}} at {{company}}. We will not advance it to a further stage. Your application for this position is closed. Thank you for sharing your background and for your interest in the team."
+}

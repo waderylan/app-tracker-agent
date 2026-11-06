@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc02cd5010638985",
+  "fingerprint": "0adf97ee71ca2939cfa2eb7b0a6de7465c3de8335d7da3a6d2da4b8d542516b4",
+  "subject": "Meet us at the campus career fair",
+  "sender_name": "Ledgerfern Events",
+  "body": "William, {{company}} will have a table at the campus career fair. Come hear about {{role}} work and meet our recruiting team in an open group setting. This is a recruiting event for interested students, with no individual interview arranged. Event information: events.alderwake.example."
+}

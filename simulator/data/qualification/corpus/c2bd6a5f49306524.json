@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2bd6a5f49306524",
+  "fingerprint": "461816843afafcee1d4f609afb10422c5e56ece5a1fc4d1bb5c4e8ea2950d71d",
+  "subject": "Agency introduction: {{company}}",
+  "sender_name": "Maren Dovell - Fenbridge Search",
+  "body": "William, I represent Fenbridge Search, which is sourcing candidates for {{company}}. The opening is {{role}}. Your technical interests may be relevant. May I send you the position summary for an initial look? This is an introduction to the search."
+}

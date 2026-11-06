@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1c38498b26485cc",
+  "fingerprint": "69f620d1cb635a6fb40a83c5f6b15a4fdc31187fb20e257c8df95242f1c3eacf",
+  "subject": "A new investment-account summary is available",
+  "sender_name": "Mintfen Brokerage Service Desk",
+  "body": "Hi William, Mintfen Brokerage has added a statement summary for {{canary}} to your account documents. It covers recent account activity and the cash balance shown in your statement. Please use the account page to read it. Thank you, the account service team"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cdb3360b1770aea0",
+  "fingerprint": "b9524c40130a24a67e24a051d4a27262b6b7f0ecadb1dd981d48feef8a3c33dd",
+  "subject": "Updated confirmation for the same interview",
+  "sender_name": "Candidateweald recruitment office",
+  "body": "Dear William,\nWe write to confirm the rescheduling of {{round}} in your {{company}} application for {{role}}. The replacement interval is {{event_start}} to {{event_end}}. There is no additional interview required by this amendment.",
+  "invitation_description": "{{round}} appointment revised for the {{role}} candidacy at {{company}}. Start {{event_start}}, end {{event_end}}. This entry replaces the old session time."
+}

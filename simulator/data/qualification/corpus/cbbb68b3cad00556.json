@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbbb68b3cad00556",
+  "fingerprint": "7820c522c26c5a18fcb89458bf1050adfae55f2c95a67e42ff5146a6640c6cd9",
+  "subject": "Cash summary for your account",
+  "sender_name": "Mintfen Brokerage Account Notices",
+  "body": "Mintfen Brokerage has posted a cash activity summary for account {{canary}}. Review the document in your account library for the statement entries. This is a financial account notification for your records, with no response requested by email."
+}

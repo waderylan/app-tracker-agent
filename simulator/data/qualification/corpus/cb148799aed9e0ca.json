@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb148799aed9e0ca",
+  "fingerprint": "4f831b1aaa838f7c60e087520997082143e36e5f2e5c3fc66708eb62526755cc",
+  "subject": "Thanks for the conversation",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, the team at {{company}} enjoyed talking with you about {{role}}. Your examples gave us a good sense of how you approach a problem. We are collecting feedback and hope to have an update soon. Thanks again for making the time.\nThe hiring team"
+}

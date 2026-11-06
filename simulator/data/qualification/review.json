@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "at": "2026-11-06T02:19:33.898Z",
+  "status": "passed",
+  "reviewed": 561,
+  "unique": 561,
+  "disagreements": [],
+  "review_method": "Separate reviewer derives labels/stages from randomized rendered subject/body only, without answer key, development emails, prompts, code, predictions or reports.",
+  "author_method": "Three separate blind authors;187 emails each; event facts, story and authoring guide only.",
+  "human_review": "Existing P5-3 owner review covers the live-plan sample. This fresh corpus receives a separate agent review; no new owner review is claimed.",
+  "first_pass": {
+    "labels_matching": 561,
+    "stages_matching": 560,
+    "ambiguities": [
+      {
+        "id": "c4901418aef56a10",
+        "label": "invite",
+        "stage": "unknown",
+        "issue": "Cross-team discussion of engineering tradeoffs does not specify a technical evaluation format or an onsite/collaboration panel; invite is clear, but the stage category is ambiguous."
+      }
+    ]
+  },
+  "clarification": {
+    "id": "c4901418aef56a10",
+    "change": "Author makes the technical interview format explicit before any scoring; reviewer reclassifies independently and clears the issue.",
+    "final_decision": {
+      "id": "c4901418aef56a10",
+      "label": "invite",
+      "stage": "technical",
+      "issue": null
+    }
+  },
+  "development_files_byte_identical": 231,
+  "review_input_sha256": "87b248979940bfc00e2ac7aa935aedb1ccb8d7b7eec82d805d351f7cda1f6d8c",
+  "review_decisions_sha256": "4faff9582bbb11645b9b66bdfa5b688b22ab86d28f96aec264341cbeb46b452d"
+}

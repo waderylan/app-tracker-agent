@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ce0531afb082902d",
+  "fingerprint": "196cd6293f080d26d7da34861cddb3154641bf35770f2786800d142a29200a4b",
+  "subject": "Your take-home exercise",
+  "sender_name": "Ledgerfern Candidate Desk",
+  "body": "{{company}} invites you to the {{round}} for {{role}}. We'll introduce the take-home task at {{event_start}} and finish the briefing at {{event_end}}. Submit your implementation and notes by {{deadline}}. Keep the scope small enough to explain your choices clearly.",
+  "invitation_description": "{{round}} for {{company}} {{role}}. Take-home briefing {{event_start}} to {{event_end}}; completed exercise due {{deadline}}."
+}

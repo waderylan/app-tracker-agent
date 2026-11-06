@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c2b841d519274db4",
+  "fingerprint": "a85c5e3841d3a0ab4f031ea92598d3cb5bd85f9a6b2061423bb9dc696b72e980",
+  "subject": "Online assessment access",
+  "sender_name": "Rosterquay Assessment Notice",
+  "body": "{{company}} invites you to complete the {{round}} for {{role}}. This is an online assessment you can take independently. Submit it before access expires at {{deadline}}. Use assessment.cairnwick.example to open the exercise; no live meeting is scheduled."
+}

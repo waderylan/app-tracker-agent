@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca52cf250176c700",
+  "fingerprint": "e165e22532f7b6e50ad97f6f52dec48afcb188c5bc837398cdfd59398d4df7b5",
+  "subject": "Ashenhollow Systems: Forward Deployed Engineer - Platform",
+  "sender_name": "Ashenhollow Systems recruiting",
+  "body": "Hello,\n\n{{company}} invites you to an engineering recruiting event covering our {{role}} opportunities. This is a group careers session, not an individual application decision. Recruiting staff will discuss the team and explain how the interview process works.\n\nReference a52cf250176c700. Details: https://hirewold.example/reference/ca52cf250176c700\nCandidate support"
+}

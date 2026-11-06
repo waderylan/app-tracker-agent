@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7bb1bcd1e06deab",
+  "fingerprint": "a46471c5753b287de4a40e7fde0a42c3ec5a4065cc78cdaa3e11c37e28b6b267",
+  "subject": "Candidate status: received",
+  "sender_name": "Rosterquay Notices",
+  "body": "{{company}} / {{role}}\nApplication date: {{applied_date}}\nTechnology stack: {{stack}}\nStatus: received and awaiting review. Your uploaded documents are attached to the candidate record. This status notice requires no reply."
+}

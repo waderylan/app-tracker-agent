@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c14b2cef7e706450",
+  "fingerprint": "547e07f2d91634216a782fe3126664228bf5c5fc02c246f710d6afe6b0580080",
+  "subject": "Assessment access closes soon",
+  "sender_name": "Talentfen Assessment Desk",
+  "body": "William, a reminder about the existing online assessment for {{role}} at {{company}}. 1. Finish any remaining questions. 2. Submit before access closes at {{deadline}}. This is the deadline already provided with your assessment, rather than an invitation to a new test."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ccd677a2dc1ac31e",
+  "fingerprint": "6e3d8597d476cf7ea818ff003b3bebb8cdfe4c7e67f2c39ca3ff8dd09b341f2a",
+  "subject": "Correction to the time previously sent",
+  "sender_name": "Ledgerfern Candidate Operations",
+  "body": "Please correct the {{round}} appointment in your calendar for {{role}} with {{company}}. The confirmed interval is now {{event_start}} to {{event_end}}. Our previous time is withdrawn. This message concerns the same technical interview, with no new round to add.",
+  "invitation_description": "Corrected interval for {{role}} at {{company}}: {{round}} from {{event_start}} until {{event_end}}. The prior time has been withdrawn."
+}

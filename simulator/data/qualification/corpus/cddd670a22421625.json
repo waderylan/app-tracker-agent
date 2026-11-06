@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cddd670a22421625",
+  "fingerprint": "f2ff82ea1b96178cf121344990501145d9f07b4c95caa2d89f10373b93dd66c8",
+  "subject": "Your Platform application has concluded",
+  "sender_name": "Rosterquay Recruiting Desk",
+  "body": "{{company}} has reached a decision on {{role}}. Your candidacy will not continue, and the application is closed. You do not need to hold time for further interviews with this hiring group. We appreciate your interest in the position."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c32ade3d0dcee32d",
+  "fingerprint": "0d5a5a0387278e75a1f33905a531b7ca9d2ca859a541eb114952181f8404cf8f",
+  "subject": "Ashenhollow Systems: Forward Deployed Engineer - Product",
+  "sender_name": "Ashenhollow Systems recruiting",
+  "body": "Hi,\n\nThe hiring review for {{role}} at {{company}} is now complete. We will not be moving forward with your application. Thank you for considering the team and for taking the time to complete the steps requested.\n\nReference 32ade3d0dcee32d. Details: https://hirewold.example/reference/c32ade3d0dcee32d\nPeople team"
+}

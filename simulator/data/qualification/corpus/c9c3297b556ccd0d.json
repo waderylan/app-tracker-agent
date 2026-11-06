@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c9c3297b556ccd0d",
+  "fingerprint": "fb08031743f6ed9442c8b948aa5c9fd47ea029581f6d08252699f356922dd600",
+  "subject": "Application file opened: {{role}}",
+  "sender_name": "Talentfen intake",
+  "body": "We have saved your application for {{role}} at {{company}}, submitted {{applied_date}}. Your technology profile lists {{stack}}.\nNext steps:\n1. The team reviews the file.\n2. Any request for more information will come separately."
+}

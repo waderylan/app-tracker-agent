@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c25d4345f0281b0e",
+  "fingerprint": "2223c40e1e64ea962af8b1ca7ebe20783b04ec737770d8f1503d163d3063ca9c",
+  "subject": "Debugging interview confirmation",
+  "sender_name": "Candidateweald recruitment office",
+  "body": "William,\nYour {{round}} for {{role}} at {{company}} is confirmed from {{event_start}} until {{event_end}}. The engineers will ask you to investigate a small failing program and explain your reasoning. Please reply with any access questions."
+}

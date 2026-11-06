@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "caf465eb580cbebe",
+  "fingerprint": "a881c85ad3caf1080cb5e44d58c6d144f57a88147113bef698abb69333ce8dbe",
+  "subject": "Application records: role distinction",
+  "sender_name": "Talentfen records desk",
+  "body": "For {{company}}, this conversation belongs to {{role}}.\n1. Keep correspondence in this role record.\n2. Handle messages about the other position separately.\nThis note corrects record organization only; it carries no new decision about either application."
+}

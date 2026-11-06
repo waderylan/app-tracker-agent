@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c3ebf821ee6ed8e5",
+  "fingerprint": "a6d531a9ef70d31cbcb13448bb7a3e2b7a736a5f478924e402d30332e53795d8",
+  "subject": "Hiring manager meeting notice",
+  "sender_name": "Rosterquay scheduling office",
+  "body": "Meeting confirmed for {{role}} at {{company}}.\nRound: {{round}}.\nBegins {{event_start}}; ends {{event_end}}.\nThe discussion covers technical project choices and the work of the team. Retain this notice with your interview details.",
+  "invitation_description": "{{company}} {{role}}: {{round}} at {{event_start}} until {{event_end}}. Discussion of engineering projects and team responsibilities."
+}

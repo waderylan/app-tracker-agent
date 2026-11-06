@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf95f797730228a2",
+  "fingerprint": "0dd86597e719a9c5ffbce17cd05424e6dde0023c86a70eebc8ae720f52253037",
+  "subject": "Stackmere Letter: smaller models, better measurements",
+  "sender_name": "Stackmere Letter Editors",
+  "body": "This edition of Stackmere Letter looks at measuring latency in local inference and why evaluation sets drift. We also have a short reader note on maintaining reproducible benchmarks. Read the full technology newsletter at letter.stackmere.example or manage your subscription in your reader profile."
+}

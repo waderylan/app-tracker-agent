@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c80390358072befa",
+  "fingerprint": "b3526c7d50238d0cd93d76ae1c767d49950957cb135df86da64e8559e113cea9",
+  "subject": "Application outcome from {{company}}",
+  "sender_name": "Rosterquay Candidate Status",
+  "body": "Outcome: not selected for {{role}} at {{company}}.\nWilliam, the hiring team will not continue this application. The record is closed, and there are no further stages arranged. Thank you for your interest and for supplying your materials."
+}

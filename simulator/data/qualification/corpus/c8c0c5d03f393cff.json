@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8c0c5d03f393cff",
+  "fingerprint": "53f99bebbce2c1459f2308b25f8a205708a6d50ff946d30aee5c630fa9227775",
+  "subject": "A decision on your application",
+  "sender_name": "Stagebriar candidate coordination",
+  "body": "Hi William, I have the decision from {{company}} for {{role}}. The team will not be moving forward with your candidacy, and this application is now closed. Thank you for the time you put into the process. I wish you well with the rest of your search."
+}

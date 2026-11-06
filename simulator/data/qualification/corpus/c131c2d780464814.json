@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c131c2d780464814",
+  "fingerprint": "716622f9ee2dce6962e57bca014e55e3c82ee7a28c0760b11cbe04e0d8e29620",
+  "subject": "An invitation to meet the recruiters",
+  "sender_name": "Candidateweald Campus Office",
+  "body": "Dear William, please consider visiting {{company}} at the campus career fair. Recruiters will explain the {{role}} opening and answer questions from students. The gathering is an open recruiting event, with no selection interview scheduled for you in this message."
+}

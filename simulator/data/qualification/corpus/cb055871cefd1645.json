@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb055871cefd1645",
+  "fingerprint": "ef8678ebdccf2fcfeffcbcdab4b97f9381194cf793680a2fbb3a710ae3847a6d",
+  "subject": "Assessment expiry reminder",
+  "sender_name": "Rosterquay Status Notices",
+  "body": "A reminder for {{role}} at {{company}}: your online assessment expires {{deadline}}. Submit the work before this existing cutoff. This notice leaves the original instructions intact and does not add a calendar appointment."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cafef9d9ddbd2676",
+  "fingerprint": "26538e35567cfd7db55c3d9d93d6c19782bc17d4f84058787cbcc66cb9fe8566",
+  "subject": "Final application status / LR-63",
+  "sender_name": "Ledgerfern candidate records",
+  "body": "LR-63: your application for {{role}} at {{company}} is unsuccessful. The review has finished and the current candidacy is closed. This is the final outcome for this position; no additional assessment or meeting is pending."
+}

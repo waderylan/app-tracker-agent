@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c011168b5f0da79b",
+  "fingerprint": "62184b7b5d12156ae18faf54be16bbec118387c701854cfc96fbe085e0701c69",
+  "subject": "Software role decision",
+  "sender_name": "Talentfen Hiring Desk",
+  "body": "William, your {{role}} application with {{company}} will not move forward. 1. We have closed this specific candidacy. 2. A separate role application, if you have one, is handled independently. Thank you for considering the software position and providing your materials."
+}

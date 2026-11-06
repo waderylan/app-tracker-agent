@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c619559b7a0cfe8f",
+  "fingerprint": "c2662b506daffb64f3a904c252e5fde91dc5e3070cec04ec01f1b2fd05d2f2fe",
+  "subject": "Can you confirm the replacement slot?",
+  "sender_name": "Mira Vale, Candidate Team",
+  "body": "Hi William, the {{company}} group has moved your {{role}} {{round}} to {{event_start}}–{{event_end}}. We are releasing the original time, so please revise that calendar entry. A quick acknowledgement would help us finish the change. Thanks, the hiring team",
+  "invitation_description": "Replacement slot for the {{company}} {{role}} {{round}}: {{event_start}} to {{event_end}}. Revise the original technical interview entry."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb6c04c4802f55f5",
+  "fingerprint": "2d58a3f5e04c26cb42dd684f9bcb605a2a24415be1429a1b4e00a217a114f8a1",
+  "subject": "Thanks for applying, William",
+  "sender_name": "Hirewold Team",
+  "body": "We're glad to have your application for {{role}} at {{company}}. It arrived on {{applied_date}}, and we've recorded the stack as {{stack}}. We'll take a look through your experience and follow up when there is news.\nThanks,\nThe hiring team"
+}

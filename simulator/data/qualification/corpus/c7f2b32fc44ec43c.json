@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7f2b32fc44ec43c",
+  "fingerprint": "ac33e43afdc6cb4f16ebd0d6f292414164632810f8a082cfd1d98ee7d0fd897a",
+  "subject": "Materials received by {{company}}",
+  "sender_name": "Candidateweald Correspondence",
+  "body": "Dear William, your submission for {{role}} has been received by {{company}}. Our record shows {{applied_date}} as the application date and {{stack}} as the position's stack. There is no additional paperwork requested at this stage.\nHiring Correspondence"
+}

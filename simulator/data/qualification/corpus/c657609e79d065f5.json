@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c657609e79d065f5",
+  "fingerprint": "12299946ff14bf46c7db2d3547ec40906f26e84ba810a675463ce97f6e9d2201",
+  "subject": "Updated slot / action to confirm",
+  "sender_name": "Talentfen Candidate Coordination",
+  "body": "{{company}} has moved the {{round}} in your {{role}} process. 1. Replace the earlier booking with {{event_start}} to {{event_end}}. 2. Confirm the revision by replying here. The interview remains a technical discussion with the previously arranged panel.",
+  "invitation_description": "Updated technical discussion slot for {{role}} at {{company}}, {{round}}. New interval {{event_start}} to {{event_end}} replaces the earlier booking."
+}

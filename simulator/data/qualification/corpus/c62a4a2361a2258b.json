@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c62a4a2361a2258b",
+  "fingerprint": "3128d310d57e5620aa3f6962362f728526ed2a0024b677b2fe9941f34a8bb5bb",
+  "subject": "See us at the student careers fair",
+  "sender_name": "Hirewold Campus Recruiting",
+  "body": "Hi William, if you are going to the campus careers fair, come say hello to {{company}}. We will have people there to talk about {{role}} and how customer projects work. It is a drop-in recruiting event for all interested students. Thanks, the campus team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd6779b8cf5f21ad",
+  "fingerprint": "e96bc30c9e948e03e6eaca4d9be92984b6a3fc2a25d0d7b6d4c7d33a264fa0c3",
+  "subject": "Thank you; our decision",
+  "sender_name": "Candidateweald Hiring Office",
+  "body": "Dear William, we appreciate your interest in {{role}} at {{company}}. We are not proceeding with your application, and your candidacy for this opening has ended. Thank you for the time and effort devoted to the process."
+}

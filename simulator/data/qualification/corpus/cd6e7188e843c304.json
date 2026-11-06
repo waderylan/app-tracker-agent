@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cd6e7188e843c304",
+  "fingerprint": "54e10b1c3a86d5b45e88e05380d6dbbda8808bbfd074c4d0248f6e93694f12bb",
+  "subject": "Round seven / onsite panel",
+  "sender_name": "Rosterquay Interview Desk",
+  "body": "{{round}} confirmed for {{role}} at {{company}}. Onsite behavioral interview: {{event_start}} to {{event_end}}. Be ready to discuss examples of collaboration and handling setbacks. Reply to this message if you cannot attend the reserved session."
+}

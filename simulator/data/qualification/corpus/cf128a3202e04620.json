@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cf128a3202e04620",
+  "fingerprint": "bc1b5c9f0259780d13525a21924a41c95e9fd11dabb3fb188d1f1896a673b4d1",
+  "subject": "Rebooking complete for your technical panel",
+  "sender_name": "Nella Fen, Scheduling Desk",
+  "body": "Hi William, I have completed the rebooking of {{round}} for {{role}} at {{company}}. The updated meeting begins {{event_start}} and ends {{event_end}}. The old appointment is superseded; please use the new interval when planning your day.",
+  "invitation_description": "Technical panel rebooking: {{company}} {{role}}, {{round}}. Updated meeting begins {{event_start}} and ends {{event_end}}, superseding the old appointment."
+}

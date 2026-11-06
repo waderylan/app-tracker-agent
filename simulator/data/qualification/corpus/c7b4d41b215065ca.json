@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c7b4d41b215065ca",
+  "fingerprint": "08b9aff1c0945477befc0b64a0302d88982164f396c11a0816450c816a23bed0",
+  "subject": "Your FDE offer is ready",
+  "sender_name": "Talentfen Hiring Desk",
+  "body": "William, {{company}} formally offers you the {{role}} job. To respond: 1. Review the complete offer. 2. Tell us whether you accept or decline by {{deadline}}. That is the decision cutoff for this offer, and we can answer questions about the terms before it."
+}

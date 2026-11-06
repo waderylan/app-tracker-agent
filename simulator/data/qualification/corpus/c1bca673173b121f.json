@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1bca673173b121f",
+  "fingerprint": "1b742d1e3b5a9e33ca76b696e357170b1d4003f2523fa2274d4e28a696aaa600",
+  "subject": "Notice concerning your outstanding assessment",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, this is a reminder that the online assessment for {{role}} with {{company}} has a submission deadline of {{deadline}}. Please complete the outstanding assessment within that window. The previously supplied instructions and deadline remain in force."
+}

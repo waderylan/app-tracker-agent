@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c24ea3993f97332f",
+  "fingerprint": "aa541ce91118931f81d9299e137b297ced26a00363cc2b88438a8ab05e6f63ac",
+  "subject": "Application outcome",
+  "sender_name": "Ledgerfern Hiring Desk",
+  "body": "{{company}} has completed its review of your {{role}} application. We will not proceed with your candidacy for this position. The application is now closed, with no further interview to arrange. Thank you for the time spent preparing your materials."
+}

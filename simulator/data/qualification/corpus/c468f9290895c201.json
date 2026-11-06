@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c468f9290895c201",
+  "fingerprint": "79a9c7cd414edd64dd0043830e85ca18bafa33b8fc7e1d27b50f0dc7094abc67",
+  "subject": "Career-fair booth logistics",
+  "sender_name": "Stagebriar Campus Coordinator",
+  "body": "Hi William, I'm coordinating {{company}}'s presence at the campus career fair. Our booth will cover opportunities such as {{role}} and introduce the engineering team. Drop by for the open recruiting event if you'd like; we haven't arranged a personal interview for you."
+}

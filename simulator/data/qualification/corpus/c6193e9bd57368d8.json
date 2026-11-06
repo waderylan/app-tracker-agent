@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6193e9bd57368d8",
+  "fingerprint": "39c8946b0f21b5f4a25dac5b91aec112e82b6f13258dde642bf0b8805652f697",
+  "subject": "Project information / record IR-43",
+  "sender_name": "Ledgerfern candidate service",
+  "body": "Request IR-43: {{company}} requires confirmation of your graduation timing and your project responsibilities for {{role}}. Please reply with these details by {{deadline}}. The response will complete the information requested for review."
+}

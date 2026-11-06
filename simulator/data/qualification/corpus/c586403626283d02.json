@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c586403626283d02",
+  "fingerprint": "f0c12745a930b490597f6ac0417c005b24835839ad0d88a2ff1c3283c72b92fb",
+  "subject": "Your job offer from {{company}}",
+  "sender_name": "Rosterquay Hiring Status",
+  "body": "Offer available — {{role}}.\nWilliam, {{company}} would like to hire you for this position. Your decision is due by {{deadline}}. This is the employment offer, so please review the terms and respond with your acceptance or decline within that window."
+}

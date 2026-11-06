@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb3cfd90d401a38c",
+  "fingerprint": "3b09e59a9d0da471c87ec146a48d1454ba53e6203d50237d83e4c39951065103",
+  "subject": "A reminder for your current task",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, we wanted to remind you of the online assessment for {{role}} at {{company}}. The due time remains {{deadline}}. Please allow time to submit your answers before then. Thanks for taking the time to work through it!\nThe hiring team"
+}

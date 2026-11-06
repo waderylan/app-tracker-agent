@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0e49a32d234dccf",
+  "fingerprint": "8cb31eb82960e6489c588e149b9e64b921908951b8ed0c538ddfc21cc508bc97",
+  "subject": "Campus recruiting event notice",
+  "sender_name": "Rosterquay Campus Desk",
+  "body": "{{company}} is participating in the campus careers fair. Our recruiting stand will have information about {{role}}. Students may attend the open session to ask about the team and application process. This is a general careers event announcement, not an interview booking."
+}

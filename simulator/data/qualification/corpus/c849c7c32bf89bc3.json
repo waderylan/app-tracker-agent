@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c849c7c32bf89bc3",
+  "fingerprint": "f6becd7643c25be483704c7d5970311b454e30e821158be91e7485b8c3d1c6d4",
+  "subject": "Post-call note",
+  "sender_name": "Ledgerfern Recruiting",
+  "body": "William, thanks for the {{role}} call with {{company}}. The conversation was well received, and your examples were helpful. We are waiting for the team to finish its notes before deciding what comes next. We will send another update when those discussions are complete."
+}

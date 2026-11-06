@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf4ebca3dd71da67",
+  "fingerprint": "aab0f6b7af4e9ab72437d97700a003380666af51c3a73e2407b32a12887948d6",
+  "subject": "Please retain the assessment due time",
+  "sender_name": "Candidateweald recruitment office",
+  "body": "Dear William,\nWe are following up on the outstanding online assessment in your {{role}} process with {{company}}. Its due time remains {{deadline}}. Please submit the existing assignment in accordance with that deadline.\nRecruitment Office"
+}

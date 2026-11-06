@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c55db671bf2d65d0",
+  "fingerprint": "59a8265ef8bf82dfd08fb2bac353e41a1bdc1ff878d1656a1f7afa630a252d5b",
+  "subject": "A nudge about your assessment",
+  "sender_name": "Hirewold Hiring Team",
+  "body": "Hi William, just checking that you saw the online assessment deadline for {{role}} at {{company}}: {{deadline}}. Please submit within the existing window if you want us to review your work. This reminder does not restart the assessment clock. Thanks, the hiring team"
+}

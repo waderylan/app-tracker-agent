@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c17abdc05198f193",
+  "fingerprint": "dea224a1b2a25330bab887996488d95d5586eeb957f5b74f005ecbbdba22ddb1",
+  "subject": "Engineering interview next",
+  "sender_name": "Iven Rook",
+  "body": "We've reviewed the earlier conversation and would like to schedule your {{round}} for {{role}} at {{company}}. The slot is {{event_start}} to {{event_end}}. We'll use a practical debugging problem; please be prepared to explain how you narrow down a failure."
+}

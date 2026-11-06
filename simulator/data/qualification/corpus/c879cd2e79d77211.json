@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c879cd2e79d77211",
+  "fingerprint": "252c92dbdbc1be002d711786971f438fdea46099744c24507b8a6ef7070111bb",
+  "subject": "Reminder: assessment expiration",
+  "sender_name": "Ledgerfern Assessment Desk",
+  "body": "{{company}} — {{role}}\nThe previously issued online assessment expires at {{deadline}}. This notice repeats the existing cutoff; it is not a new exercise. Use your original assessment access details to finish and submit your answers."
+}

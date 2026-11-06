@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4281ea6cf87b794",
+  "fingerprint": "3c90b2f635e8f40612f9ffc56e4b187eeff6950ebab83a6a39d40209f3fc4c80",
+  "subject": "We'd love to welcome you to the team",
+  "sender_name": "Hirewold Hiring Team",
+  "body": "Hi William, we're happy to offer you the {{role}} job at {{company}}! The team enjoyed meeting you and is ready for you to join. Please let us know your decision by {{deadline}}. We can work through start-date details as you review the terms.\nThe hiring team"
+}

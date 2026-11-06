@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4c19ee626202bf5",
+  "fingerprint": "3bf632ef55f3b7e0c11efb9fddfaa79cd7e0366a4a83f0f918aca74efcc903c9",
+  "subject": "Invitation to our campus recruiting event",
+  "sender_name": "Candidateweald Campus Hiring",
+  "body": "Dear William, {{company}} invites you to visit our career-fair booth to discuss opportunities including {{role}}. This is an open recruiting event intended to introduce students to the team. No individual interview has been arranged through this invitation."
+}

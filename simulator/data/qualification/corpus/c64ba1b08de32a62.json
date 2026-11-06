@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c64ba1b08de32a62",
+  "fingerprint": "e36e8a0cae77434cc6ec32755281e47e96b496a34da5dc2ab408a8781c3491c1",
+  "subject": "Before your assessment window ends",
+  "sender_name": "Hirewold Candidate Care",
+  "body": "William, hope your week is going well. Your {{company}} assessment for {{role}} is still due by {{deadline}}. This is the online exercise we sent earlier, with the same access link and cutoff. Please submit any remaining answers in that window.\nCandidate team"
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cacc35ab8c459385",
+  "fingerprint": "815c14b5bcf8b8a1acb443964b3b4bcef3baaa7b9eec9edd7410f419cf5a548e",
+  "subject": "Appointment offer for Applied AI Engineer",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, following completion of the selection process, {{company}} offers you employment in the role of {{role}}. The written terms are ready for your consideration. Please provide your decision by {{deadline}} so that we may arrange the subsequent employment paperwork."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c75439ca7378cff8",
+  "fingerprint": "5671355c2afc150c0f61c2184b15c0230869d0b87b956cc40d9a4e3b30a1e565",
+  "subject": "Coordinator update: revised window",
+  "sender_name": "Stagebriar Appointments",
+  "body": "William — I'm updating the scheduled {{round}} for {{role}} with {{company}}. Our new window is {{event_start}} through {{event_end}}. I've kept the same meeting record and replaced its old time. Please reply if the revision creates a conflict.",
+  "invitation_description": "Coordinator revision for {{company}} {{role}}. Existing {{round}} now occurs {{event_start}} to {{event_end}}."
+}

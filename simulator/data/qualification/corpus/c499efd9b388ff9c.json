@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c499efd9b388ff9c",
+  "fingerprint": "ede6028668e554ad4ced0618fc86a0dcc48ae7e3b117dbf3ab75b8f64737ecab",
+  "subject": "Your Product submission is with recruiting",
+  "sender_name": "Nella Fen, Recruiting Coordinator",
+  "body": "Hi William, a quick administrative note: the {{role}} application you sent to {{company}} on {{applied_date}} is now in our queue. The attached profile lists {{stack}}. I handle scheduling once reviews finish, so there is nothing to book from this receipt."
+}

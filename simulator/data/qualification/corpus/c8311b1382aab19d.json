@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8311b1382aab19d",
+  "fingerprint": "350a74a10282382a0e4e899a6b60aa38f87e1c7abb3e9fe10f7b83f9c7c0217f",
+  "subject": "Meet our FDE team at the careers fair",
+  "sender_name": "Hirewold Campus Team",
+  "body": "Hi William, {{company}} will be at the campus careers fair with information about {{role}}. Stop by our stand if you would like to hear about customer-facing engineering work. This is an open recruiting event for students, with no individual interview attached. Best, the campus team"
+}

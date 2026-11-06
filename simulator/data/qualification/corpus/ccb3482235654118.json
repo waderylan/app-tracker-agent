@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ccb3482235654118",
+  "fingerprint": "a106d108c251dafc973dd5ef9729cece235a1e6b09a810df0fb5d5bfb87226c9",
+  "subject": "Assessment follow-up notice",
+  "sender_name": "Candidateweald candidate office",
+  "body": "Dear William,\nThis follow-up concerns the online assessment already assigned for {{role}} at {{company}}. The submission deadline is {{deadline}}. Please use the current portal task to submit your work by that time.\nCandidate Office"
+}

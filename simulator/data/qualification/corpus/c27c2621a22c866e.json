@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c27c2621a22c866e",
+  "fingerprint": "f7fed46bde6b3607fcc2faa77d3eb9898a110b1c4d7dae8e5b6403b2aa36a10a",
+  "subject": "Position offered / action required",
+  "sender_name": "Talentfen offer desk",
+  "body": "We are pleased to offer you the {{role}} position at {{company}}.\n1. Review the written terms.\n2. Confirm acceptance or decline no later than {{deadline}}.\nYour response date is the deadline for deciding on this employment offer."
+}

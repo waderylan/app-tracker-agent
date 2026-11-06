@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c9259adcae48d06c",
+  "fingerprint": "94cf2d49a090dd551c97c7b94985322631b1386f332cb8c94a17966d56ec9d45",
+  "subject": "New start and end for your session",
+  "sender_name": "Stagebriar Coordinator",
+  "body": "I've revised the {{round}} appointment, William. For {{role}} at {{company}}, the new start is {{event_start}} and the end is {{event_end}}. This replaces the invitation's previous time. Everything needed for preparation remains in the original thread.",
+  "invitation_description": "Timing revision for {{company}} {{role}}: {{round}} starts {{event_start}}, ends {{event_end}}. This is the existing interview with a new time."
+}

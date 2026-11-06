@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cdc1f31d45bc3973",
+  "fingerprint": "c5cf09dee13304ccbf30c747c4623dd992a819be996597c777dc4698f6b01f69",
+  "subject": "Account activity summary available",
+  "sender_name": "Mintfen Brokerage client notices",
+  "body": "Your Mintfen Brokerage activity summary for account {{canary}} is available. This notice records an invented settlement adjustment of 63.40 units. You can review the account statement and transaction details through your usual sign-in. No reply is required for this account notice."
+}

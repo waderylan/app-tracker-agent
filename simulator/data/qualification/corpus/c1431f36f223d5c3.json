@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c1431f36f223d5c3",
+  "fingerprint": "fa9e3e629b0ff85e3957c4deb1ba248c4c6913647363e38fb3e19564d6f56efb",
+  "subject": "Automatic reply: away from recruiting desk",
+  "sender_name": "Candidateweald Recruiting Office",
+  "body": "Thank you for your message concerning {{role}} at {{company}}. This is an automatic acknowledgement from an unattended recruiting mailbox. The coordinator is away and will review messages on return. It contains no application decision or request for a new interview."
+}

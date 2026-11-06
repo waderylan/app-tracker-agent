@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb2598e7c71c6342",
+  "fingerprint": "f808d533594329319bb37bb8e7551f670c6b77c227127d77a317d9e9bccd5d41",
+  "subject": "Campus recruiting invitation",
+  "sender_name": "Ledgerfern Event Coordination",
+  "body": "{{company}} invites interested students to our career-fair table, where we'll discuss the {{role}} opening. William, feel free to come hear the team overview. This general recruiting session is open to attendees and is separate from individual candidate interviews."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c06e1bd79eb72a95",
+  "fingerprint": "605a95e18daeb4eacf1980f2af18dc0f24f8e0c967da9854d0f9305a9de1ae1b",
+  "subject": "Reminder: finish the existing online exercise",
+  "sender_name": "Talentfen candidate tasks",
+  "body": "For {{role}} at {{company}}:\n1. Return to the assessment assigned earlier.\n2. Finish and submit by {{deadline}}.\nThis follow-up refers to your current online exercise, with the same expiration time as before."
+}

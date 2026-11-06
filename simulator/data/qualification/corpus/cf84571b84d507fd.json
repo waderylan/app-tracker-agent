@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf84571b84d507fd",
+  "fingerprint": "fa5d3c3ac5cbc41828d0d6b743ae368a75ee06202dbeb15834601813f2a1c948",
+  "subject": "Submission status notice",
+  "sender_name": "Rosterquay candidate records",
+  "body": "Received: {{role}} application for {{company}}.\nDate filed: {{applied_date}}.\nStack on record: {{stack}}.\nYour materials are pending assessment by the team. Please retain this status notice for your records."
+}

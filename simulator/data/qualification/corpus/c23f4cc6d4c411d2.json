@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c23f4cc6d4c411d2",
+  "fingerprint": "06e4fca27e14c19b8d72c9ac42754ac63139b54f1c9a05a6a798e20d819caa39",
+  "subject": "Recruiting event notice",
+  "sender_name": "Rosterquay Campus Status",
+  "body": "Event type: campus career fair.\nEmployer: {{company}}.\nFeatured role: {{role}}.\nWilliam, visit the open recruiting booth if you want to learn about the team. This notice advertises the general careers event and does not schedule an interview for your candidacy."
+}

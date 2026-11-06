@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c44aae5eb166db87",
+  "fingerprint": "df7007e9289eff5e6b3b67fa62c4a21cf347c891c0b98e1b416a82353c1ed46c",
+  "subject": "Career fair: meet {{company}}",
+  "sender_name": "Rosterquay recruiting events",
+  "body": "{{company}} will have a recruiting stand at the career fair. Visitors interested in {{role}} can speak with the team about its work and hiring process. This is an open recruiting event, with no individual interview arranged through this notice."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4d52943da3dc68c",
+  "fingerprint": "1c237323bab16134218ee68667282412de1ebb5a817578275804a9a65bcefaa0",
+  "subject": "Assessment reminder — two points",
+  "sender_name": "Talentfen Candidate Support",
+  "body": "William, regarding the {{role}} process at {{company}}:\n1. Finish the existing online assessment before {{deadline}}.\n2. Use the access details from our earlier message. This reminder has no new questions or revised deadline attached."
+}

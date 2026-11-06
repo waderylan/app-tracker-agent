@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbb80041b19922d7",
+  "fingerprint": "6a6fa06223b8d92152272f252f4e8e5bea90ff8cf66560e42818276815fe37e3",
+  "subject": "Offer status confirmed",
+  "sender_name": "Rosterquay Recruitment",
+  "body": "{{company}} confirms an offer of employment to you as {{role}}. William, please communicate acceptance or decline by {{deadline}}. The interview process has ended with an offer; the remaining step is your decision on joining the team."
+}

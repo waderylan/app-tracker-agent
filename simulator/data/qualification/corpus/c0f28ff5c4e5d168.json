@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0f28ff5c4e5d168",
+  "fingerprint": "41c8207e6bb369d4f57733eca58ce2b4150310458a47303efe68f9011829919a",
+  "subject": "Checking the assessment deadline reached you",
+  "sender_name": "Nella Fen, Candidate Coordination",
+  "body": "William, I am following up on the online assessment for {{role}} with {{company}}. The submission cutoff remains {{deadline}}. Please use the assessment details we already sent; this email is only a reminder about that outstanding task."
+}

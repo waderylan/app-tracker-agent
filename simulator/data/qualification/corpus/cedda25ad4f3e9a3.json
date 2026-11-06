@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cedda25ad4f3e9a3",
+  "fingerprint": "b0aa76c34e767fdc004ca420f1fcf5c5db4b9f22125ad04734cefe34b2b0a30d",
+  "subject": "Decision needed on your offer",
+  "sender_name": "Rosterquay Offer Notices",
+  "body": "William, {{company}} is offering you the {{role}} position. The offer is open for your review, and acceptance or decline is due {{deadline}}. Please send your response in this thread so the hiring team can record your decision."
+}

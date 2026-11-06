@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c44fbdd42467ccf1",
+  "fingerprint": "0e08873d22e2a3e825547dd8688db559df9292a86924d9271a922bb975c8c4e4",
+  "subject": "Current assessment needs submission",
+  "sender_name": "Talentfen reminders",
+  "body": "Action reminder for {{company}}, {{role}}:\n1. Review your outstanding online assessment.\n2. Submit it no later than {{deadline}}.\nThe assessment is the one sent previously; this message is only a reminder of its closing time."
+}

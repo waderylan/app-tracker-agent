@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cb3797a0248916a6",
+  "fingerprint": "a93399a93eff3e86434864df3626b8846f695868d94a9b5fb15ccde103592f2c",
+  "subject": "Find our team at the fair",
+  "sender_name": "Ledgerfern Recruiting Events",
+  "body": "William, watch for {{company}} at the campus career fair. We're hosting a recruiting booth with information about {{role}}. Anyone exploring engineering roles can stop by for a team introduction. This invitation is for the group event, not a candidate interview."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5b2f00d1306fb65",
+  "fingerprint": "37464b601b5a6e7e100a89cd1470e1b2b4f5a68991dbfa716ce0e0a296c2db9c",
+  "subject": "Good news after the final conversation",
+  "sender_name": "Hirewold Hiring Team",
+  "body": "Hi William, we have finished the process and are pleased to offer you the {{role}} position at {{company}}. Please take time to read the offer terms and send us your decision by {{deadline}}. We are excited about the prospect of working together. The hiring team"
+}

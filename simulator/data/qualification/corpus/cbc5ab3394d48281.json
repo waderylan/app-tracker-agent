@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbc5ab3394d48281",
+  "fingerprint": "a502fdaed403265ff41703aa19fe350250ba66188e28b1269b870a122676c01d",
+  "subject": "Thank you for getting to know us",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, thank you for your interest in {{role}} at {{company}}. After reviewing the candidates, we have decided to continue with another candidate. Your application is now closed. We appreciate the effort you gave the process.\nThe hiring team"
+}

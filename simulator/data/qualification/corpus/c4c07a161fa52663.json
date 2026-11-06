@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4c07a161fa52663",
+  "fingerprint": "95050cf7741120454aab4f30a93e8109fce2bf8de6eee305125e859a9c685a72",
+  "subject": "Recruiting mailbox: automatic response",
+  "sender_name": "Rosterquay Mailbox",
+  "body": "Automatic reply — {{company}}, {{role}}.\nThe recruiting desk has received your email and is currently away from the mailbox. A coordinator will review it when available. This acknowledgement contains no decision, request, or appointment change."
+}

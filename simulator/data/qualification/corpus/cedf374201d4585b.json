@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cedf374201d4585b",
+  "fingerprint": "8d9ef7ca301da94317bc1a5443e24651ebdd20763baef677cf02131ad0d9d878",
+  "subject": "Assessment logistics for {{role}}",
+  "sender_name": "Stagebriar candidate coordination",
+  "body": "Hi William, I have opened {{round}} in the {{company}} process for {{role}}. The submission deadline is {{deadline}}. You can complete it on your own schedule before then; there is no live meeting attached to this assessment."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca67c360e41a29ab",
+  "fingerprint": "dfb9d91c21a997ff4556102c9b0cf4c11bb8e54871ee7ce4f55937b176befc89",
+  "subject": "Assessment deadline reminder",
+  "sender_name": "Talentfen assessment desk",
+  "body": "{{company}} / {{role}}\n1. Complete the online assessment already in your portal.\n2. Submit by {{deadline}}.\nThe existing deadline is approaching. This reminder does not issue another assessment or change the cutoff."
+}

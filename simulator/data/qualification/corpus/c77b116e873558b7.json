@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c77b116e873558b7",
+  "fingerprint": "a09d5ed1f0b176b9fb3f21b36503970b533afe0a2394511bca8b9c6e6c2bb38a",
+  "subject": "A few details before we continue",
+  "sender_name": "Talentfen Candidate Team",
+  "body": "William, we need two details for your {{role}} application at {{company}}. 1) What is your expected graduation date? 2) When could you begin full-time work? Please send both answers by {{deadline}}. This is an information request; no interview time is being set here."
+}

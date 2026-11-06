@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4dc5a0b376fb706",
+  "fingerprint": "35d7ad5f92cbb91ef2cf5ac4d21b22b9c7ded8fe9da221246674645ba1ef8b09",
+  "subject": "We received your Product engineering application",
+  "sender_name": "Hirewold Candidate Care",
+  "body": "William, thank you for applying to {{company}}. Your {{role}} submission is dated {{applied_date}}, and the skills field contains {{stack}}. We are reading applications now. If the team wants to continue, a recruiter will write directly. Best, the hiring team"
+}

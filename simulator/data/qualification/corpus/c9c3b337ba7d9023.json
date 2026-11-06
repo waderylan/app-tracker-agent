@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c9c3b337ba7d9023",
+  "fingerprint": "135e54984727ddbe6d684d4a660744ab8d2716dea6db800d09fb6d284dd2164b",
+  "subject": "Interview booking amended",
+  "sender_name": "Ledgerfern Scheduling",
+  "body": "{{company}} / {{role}}: the existing {{round}} has moved. Revised start {{event_start}}, revised finish {{event_end}}. This replaces the prior appointment rather than adding another round. Confirm receipt of this amendment with a reply.",
+  "invitation_description": "Updated technical appointment for {{role}} at {{company}}. {{round}} now runs {{event_start}} to {{event_end}}, superseding the earlier reservation."
+}

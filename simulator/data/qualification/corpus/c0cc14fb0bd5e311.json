@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0cc14fb0bd5e311",
+  "fingerprint": "2f11c38b11bf4cd9f76e2bea7f1b37ff99b6163c54bd3b16f2155d801beb220f",
+  "subject": "Initial contact about {{role}}",
+  "sender_name": "Oren Wessel - Reedquay Recruiting",
+  "body": "Hello William, I help coordinate hiring introductions at Reedquay Recruiting. {{company}} asked us to identify people for {{role}}, and your background caught my eye. If you are exploring roles, I would be glad to pass along the description."
+}

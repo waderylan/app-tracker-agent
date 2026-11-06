@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c8d439fbfe2febc9",
+  "fingerprint": "85e065b21cbef8655a9b9504570850e9d3bf4187cac8b794df8569897dfe29b3",
+  "subject": "Staff role: offer and next steps",
+  "sender_name": "Talentfen Candidate Services",
+  "body": "An employment offer has been approved for you as {{role}} with {{company}}. 1) Read the written terms. 2) Return your decision by {{deadline}}. 3) Discuss a start date with recruiting after accepting. Please contact us if any part of the offer needs clarification."
+}

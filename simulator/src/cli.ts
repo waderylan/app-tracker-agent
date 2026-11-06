@@ -48,15 +48,15 @@ export async function main(values = process.argv.slice(2)) {
   }
   if (command === 'benchmark') {
     const { benchmark, reportMarkdown } = await import('./benchmark.ts');
+    const { benchmarkCorpus } = await import('./benchmark-corpus.ts');
     if (!args['model-adapter']) throw new Error('Phase 2 model adapter missing; scored benchmark not available');
     if (!args['confirm-scored']) throw new Error('Scored run requires --confirm-scored and owner attendance');
     const mod = await moduleFrom(args['model-adapter'] === 'phase2' ? join(root, 'simulator/src/phase2-models.ts') : args['model-adapter']);
     const adapters = mod.createModelAdapters ? await mod.createModelAdapters({ envFile: args['env-file'], models: args.models?.split(',') }) : mod.adapters;
-    const events = JSON.parse(await readFile(join(root, 'simulator/data/corpus-plan.json'), 'utf8'));
-    const artifacts = await loadValidated(events, join(root, 'simulator/data/corpus'), join(root, 'simulator/authoring/blocklist.txt'));
+    const corpus = await benchmarkCorpus(args['corpus-dir']);
     if (!['dev', 'test'].includes(args.split) || !args.output) throw new Error('benchmark requires --split dev|test and --output');
     if (args.fixture && args.report && resolve(args.report) === join(root, 'reports/performance-comparison.md')) throw new Error('Fixture output cannot replace the provider comparison report');
-    const report = await benchmark({ events, artifacts, rows: await readLines(join(root, 'simulator/data/corpus-index.jsonl')), adapters, split: args.split, output: args.output, execute: !!args.execute, fixture: !!args.fixture, threshold: Number(args.threshold ?? .8) });
+    const report = await benchmark({ ...corpus, adapters, split: args.split, output: args.output, execute: !!args.execute, fixture: !!args.fixture, threshold: Number(args.threshold ?? .8) });
     if (args.report) await writeFile(args.report, reportMarkdown(report));
     console.log(JSON.stringify({ status: report.status, fixture: report.fixture, summary: report.summary })); return;
   }

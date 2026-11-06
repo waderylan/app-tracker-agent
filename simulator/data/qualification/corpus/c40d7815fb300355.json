@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c40d7815fb300355",
+  "fingerprint": "82f9de5545130ca2533221e6dfecd4154c046f55b804c2cc39f12aeab4c35bee",
+  "subject": "Your onsite behavioral conversation",
+  "sender_name": "Hirewold Team Coordination",
+  "body": "Hi William, we'd love to continue with the {{round}} for {{role}} at {{company}}. This is part of the onsite loop, from {{event_start}} to {{event_end}}. The panel will ask about collaboration and decisions from past projects.\nSee you then,\nThe recruiting team",
+  "invitation_description": "Onsite behavioral conversation: {{company}} {{role}}, {{round}}. Reserved interval {{event_start}} to {{event_end}}."
+}

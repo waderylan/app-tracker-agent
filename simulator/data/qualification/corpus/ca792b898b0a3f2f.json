@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca792b898b0a3f2f",
+  "fingerprint": "ddcd5da4098f1c1472d984865d74c1a579fb2ad5781231ef268a814e9c2f994b",
+  "subject": "We would like to take the next step",
+  "sender_name": "Mira Vale, Hiring Team",
+  "body": "Hi William, the {{company}} team would like to invite you to the next step for {{role}}. We are still putting the details together and will send them shortly. For now, please let us know whether you remain interested. Thanks, the hiring team"
+}

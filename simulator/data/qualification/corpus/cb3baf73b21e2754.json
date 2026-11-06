@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cb3baf73b21e2754",
+  "fingerprint": "c01e1a7be5fa0b0ab6bae897de193f0c7a694ae32360454ac6efca70e6c2c02d",
+  "subject": "Round three is on the calendar",
+  "sender_name": "Stagebriar interview coordination",
+  "body": "William, we have you down for {{round}} with {{company}} for {{role}}. Please reserve {{event_start}} through {{event_end}} for a technical discussion with the engineers. They will cover implementation choices and how you investigate failures.",
+  "invitation_description": "{{round}}: technical engineering discussion for {{role}} at {{company}}. Scheduled {{event_start}} to {{event_end}} with implementation and debugging questions."
+}

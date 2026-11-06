@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc867ea4854ed862",
+  "fingerprint": "0e8ca0401a344e38adb3b799480c8b4c04e920e6310524d957c6298215f724ff",
+  "subject": "A copy of your application receipt",
+  "sender_name": "Hirewold Candidate Team",
+  "body": "Hi William, here is another copy of the receipt for your {{role}} application at {{company}}, submitted {{applied_date}}. Your recorded skills are {{stack}}. This confirmation refers to the same submission; you do not need to apply again. Thanks, the hiring team."
+}

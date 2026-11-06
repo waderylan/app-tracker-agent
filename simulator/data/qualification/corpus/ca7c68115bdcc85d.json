@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ca7c68115bdcc85d",
+  "fingerprint": "741b8416dfcbb24fd5e0b52e7fe9d51b0659fc37af36c0777dcc2acb5ba335a3",
+  "subject": "Your revised booking is ready",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, we have confirmed a replacement time for {{round}} in the {{role}} process at {{company}}: {{event_start}} through {{event_end}}. Thanks for working around the change. The former appointment is no longer the one to attend.",
+  "invitation_description": "{{round}} with {{company}} for {{role}}, now booked from {{event_start}} until {{event_end}}. Replacement appointment following a schedule change."
+}

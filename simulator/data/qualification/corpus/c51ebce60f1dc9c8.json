@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c51ebce60f1dc9c8",
+  "fingerprint": "3633de92fe04cb56fed4e54db1c62a328b99c241823d0c82d9c0a1b6de6082c6",
+  "subject": "Hiring decision for {{role}}",
+  "sender_name": "Talentfen review desk",
+  "body": "William, {{company}} will not proceed with your application for {{role}}.\n1. Your file has completed review.\n2. The candidacy is closed with no further rounds.\nWe appreciate your interest and the work you put into applying."
+}

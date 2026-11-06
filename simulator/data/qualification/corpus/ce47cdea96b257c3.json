@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ce47cdea96b257c3",
+  "fingerprint": "4dc9738ef204d7366697c14273643a1220c011c32e32a2b90b6cc802cbd32a4f",
+  "subject": "Three scheduling details for the moved call",
+  "sender_name": "Talentfen Interview Desk",
+  "body": "Your {{company}} {{role}} {{round}} has been rescheduled. 1) New start: {{event_start}}. 2) New finish: {{event_end}}. 3) The previous time should be replaced. Please confirm you can attend; the technical discussion itself has not changed.",
+  "invitation_description": "Rescheduled call details for {{company}} {{role}} {{round}}. Start {{event_start}}, finish {{event_end}}; replace the prior appointment time."
+}

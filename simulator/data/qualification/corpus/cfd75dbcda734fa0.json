@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cfd75dbcda734fa0",
+  "fingerprint": "78662bb3055617009fb8848fe926733969cca44189fb7c74c271e0976c326313",
+  "subject": "Thanks for adjusting the slot",
+  "sender_name": "Stagebriar coordination",
+  "body": "Hi William, thanks for being flexible with the {{role}} process at {{company}}. I have moved {{round}} to {{event_start}} through {{event_end}}. That replaces our earlier booking, so you only need to keep the new time reserved.",
+  "invitation_description": "The existing {{company}} {{role}} {{round}} is moved to {{event_start}} until {{event_end}}. Coordinator confirmation of the replacement booking."
+}

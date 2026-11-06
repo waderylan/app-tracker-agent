@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca6c1322318950db",
+  "fingerprint": "5cb228d9bbb19daf9cb4753f7a5ea7d8d799acf0e21134b78937e85a76fa9397",
+  "subject": "Outstanding assessment notice",
+  "sender_name": "Rosterquay Candidate Notices",
+  "body": "{{company}} / {{role}}: assessment pending.\nDeadline: {{deadline}}.\nThis notice concerns the online assessment previously sent to you. Complete and submit that task before expiration. Keep the original email for access instructions; no new assessment is attached."
+}

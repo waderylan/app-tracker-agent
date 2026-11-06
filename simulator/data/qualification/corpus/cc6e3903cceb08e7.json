@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc6e3903cceb08e7",
+  "fingerprint": "a40325f1124aff57043ebd1ddf2498a283ebe8842970cd64a8f1b8dc5f63a306",
+  "subject": "Portal assessment cutoff approaching",
+  "sender_name": "Stagebriar coordination",
+  "body": "William, I am checking that you have the closing time for your {{company}} online assessment. The task for {{role}} is due {{deadline}}. You can use the assessment already available in your portal; no new invitation needs to be opened."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cccb4f38c0c62253",
+  "fingerprint": "6cf8f8e4c0c146bd643d7d17fcaf3007b9b8c2bba31427d292f11d8be9a59a9e",
+  "subject": "Revised appointment window",
+  "sender_name": "Rosterquay Status Desk",
+  "body": "Schedule update | {{company}} | {{role}}\n{{round}} has a replacement window: {{event_start}} through {{event_end}}. The former time is no longer valid. There is still only one appointment for this round; please acknowledge the revised booking.",
+  "invitation_description": "Replacement window for {{company}} {{role}} {{round}}: {{event_start}} through {{event_end}}. This updates the existing technical appointment."
+}

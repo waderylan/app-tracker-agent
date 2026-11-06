@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c619c6c429e953bc",
+  "fingerprint": "9e6b06cd02e1b679ce87dc0c97e39bb3b34969a369f27e7d932e1c65e3293d0f",
+  "subject": "Use this new interview slot",
+  "sender_name": "Talentfen scheduling team",
+  "body": "{{company}}, {{role}}:\n1. Replace the old {{round}} time.\n2. Use {{event_start}} as the new start and {{event_end}} as the end.\nThe coordinator has moved your existing appointment; preparation instructions are still current.",
+  "invitation_description": "Replacement slot for {{round}} with {{company}} about {{role}}. New interval {{event_start}} to {{event_end}}; previous timing is superseded."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c72b42e6cf07c50e",
+  "fingerprint": "c3972d4de1340f391a6566a2a76ab00e441bbd01d6505bc30af1e4b3674588b4",
+  "subject": "An offer from the AI team",
+  "sender_name": "Hirewold Hiring Team",
+  "body": "Hi William, the team at {{company}} would love you to join us as {{role}}, and we are formally offering you the job. Please review the written terms and let us know your decision by {{deadline}}. We look forward to talking through your questions. Best, the hiring team"
+}

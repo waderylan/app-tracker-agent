@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cda5c16df3c8268f",
+  "fingerprint": "81f420919b8ae3bf8ea43af265940b7cf5fa448701af903a79521642a3262642",
+  "subject": "Formal confirmation of receipt",
+  "sender_name": "Candidateweald hiring administration",
+  "body": "Dear William,\nWe confirm receipt on {{applied_date}} of your application to {{company}} for {{role}}. Your application states experience with {{stack}}. The materials will be reviewed under the current recruitment process.\nHiring Administration"
+}

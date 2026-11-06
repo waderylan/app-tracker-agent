@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "cbeae593aa08c31c",
+  "fingerprint": "a5888ff6bd5acb636e4f7966e20560740fbb138248ed8260ce502c0ea48b5d28",
+  "subject": "Dapplecombe Systems: Applied AI Engineer",
+  "sender_name": "Dapplecombe Systems recruiting",
+  "body": "William,\n\nThe team at {{company}} would like to invite you to the {{round}} for {{role}}. We have reserved {{event_start}} through {{event_end}}. The conversation will cover your project work and the technical choices behind it. Please reply if this slot does not work.\n\nReference beae593aa08c31c. Details: https://stagebriar.example/reference/cbeae593aa08c31c\nHiring operations",
+  "invitation_description": "{{company}}: {{role}}. Meeting: {{round}}. Start {{event_start}}, end {{event_end}}. Please use the recruiting email thread for any scheduling questions."
+}

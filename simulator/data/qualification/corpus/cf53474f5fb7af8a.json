@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf53474f5fb7af8a",
+  "fingerprint": "12a926025f9bff14aa655f2caaea2e5a408cb40fa0db5c64141a10cacf78bada",
+  "subject": "Outcome of our review",
+  "sender_name": "Candidateweald Recruitment",
+  "body": "Dear William, after consideration of your {{role}} application, {{company}} has selected another candidate. We will not advance your candidacy and consider this process concluded. Thank you for sharing your background with us.\nHiring office"
+}

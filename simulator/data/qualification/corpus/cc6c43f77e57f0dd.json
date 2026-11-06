@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cc6c43f77e57f0dd",
+  "fingerprint": "4d51b96b6326abf1a49d33de85b5548ec69f629f56f8e15e90a5326382292a1d",
+  "subject": "Application acknowledgement from {{company}}",
+  "sender_name": "Candidateweald recruitment office",
+  "body": "William,\nThis letter confirms that {{company}} received your {{role}} application on {{applied_date}}. The file includes your stated stack of {{stack}}. The recruitment office will write separately about the outcome of its review.\nSincerely, Recruitment Office"
+}

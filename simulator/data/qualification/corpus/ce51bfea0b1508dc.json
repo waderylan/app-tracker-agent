@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ce51bfea0b1508dc",
+  "fingerprint": "356d2c48d6a5af4d3061b94480fb3d3b0717966b6c6fd683ba1f0d563447ca92",
+  "subject": "Materials accounted for",
+  "sender_name": "Nella Fen, Candidate Coordination",
+  "body": "Hello William, I checked that your {{company}} submission for {{role}} landed successfully on {{applied_date}}. Your profile and the {{stack}} skills entry are present. Keep this message for your records; I am not requesting interview availability yet."
+}

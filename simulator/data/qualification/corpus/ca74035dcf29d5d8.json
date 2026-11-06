@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca74035dcf29d5d8",
+  "fingerprint": "df9fd260afaa5a1496bcd45b4672d155459eecf295f4ad8bc88290de11de3ae3",
+  "subject": "Received: your AI Platform application",
+  "sender_name": "Nella Fen, Recruiting Operations",
+  "body": "Hello William, your {{role}} application at {{company}} has been received, with {{applied_date}} recorded as the application date. We also received the skills entry {{stack}}. There is no missing attachment to chase up. I will write separately if we need to arrange a call."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6334fc0fc4f1121",
+  "fingerprint": "64e49a1e2fdd2ecc18ed84b1d573f17e05e4e0dd9c95d6170a861704097338dd",
+  "subject": "Reply needed: two background details",
+  "sender_name": "Talentfen candidate coordination",
+  "body": "For your {{role}} application at {{company}}:\n1. Confirm your graduation timing.\n2. Describe what you personally built on the project.\nPlease reply by {{deadline}} so the reviewers have the requested information in the application file."
+}

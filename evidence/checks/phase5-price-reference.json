@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-06T02:12:41.188Z",
+  "source": "https://ai-gateway.vercel.sh/v1/models",
+  "jev": {
+    "id": "typesafe-ai/jev-1.14.0",
+    "object": "model",
+    "created": 1755815280,
+    "released": 1792022400,
+    "owned_by": "typesafe-ai",
+    "name": "Jev 1.14.0",
+    "description": "Jev 1.14.0 is TypeSafe AI’s System One evaluation model for fast, structured decisions in software. It evaluates shared state against typed questions and returns choices, scores, and boolean probabilities, supporting classification, routing, rubric-based assessment, and automated verification. Multiple questions can be evaluated in parallel within a single request.",
+    "context_window": 32000,
+    "max_tokens": 0,
+    "type": "evaluation",
+    "zdr": "all",
+    "no_training": "all",
+    "tags": [
+      "vision"
+    ],
+    "regions": [
+      "us"
+    ],
+    "supported_specifications": [
+      "v4"
+    ],
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "pricing": {
+      "input": "0.000000042",
+      "output": "0",
+      "regional": {
+        "us": {
+          "input": "0.000000042"
+        }
+      }
+    }
+  },
+  "nim": {
+    "source": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/build",
+    "catalog_access": "free API endpoint",
+    "per_token_list_price": "unpublished for this hosted endpoint; partner prices do not establish its price"
+  },
+  "actual_billing": "unmeasured; neither provider client returns billed USD"
+}

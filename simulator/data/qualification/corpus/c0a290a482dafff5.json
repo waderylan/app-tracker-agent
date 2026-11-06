@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c0a290a482dafff5",
+  "fingerprint": "70d511d5ce8fe80add07fe552fd16905326d50074b729784ab7711cd53e05f72",
+  "subject": "Current assessment / timing reminder",
+  "sender_name": "Nella Fen, Scheduling Desk",
+  "body": "William, the assessment already assigned for {{role}} at {{company}} closes {{deadline}}. Please allow time for the final submission step before access ends. I am not scheduling a meeting here or issuing another assessment; these are the existing task details."
+}

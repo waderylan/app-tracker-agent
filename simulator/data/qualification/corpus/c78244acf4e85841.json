@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c78244acf4e85841",
+  "fingerprint": "dec2bb21ef62e29aa1155ba587ddd24efbc08b6c2d3e6150007d3481f13212f7",
+  "subject": "Your employment offer for review",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William, {{company}} is pleased to offer you the position of {{role}}. Please consider the full written terms and communicate your decision no later than {{deadline}}. We would welcome questions before that deadline and will discuss your start date following acceptance."
+}

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4cc48533280d176",
+  "fingerprint": "3feb04ee8cf5fd0f2a9d4c814f9cc9c2853e6f74810725103a8bf2a9be833f5d",
+  "subject": "Final hiring result",
+  "sender_name": "Rosterquay Hiring Status",
+  "body": "William, the decision for {{role}} at {{company}} is to move forward with another candidate. Your candidacy is now closed. Thank you for your participation in our hiring process and for the care you brought to the discussions."
+}

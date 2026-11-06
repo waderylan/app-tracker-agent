@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c28b298c13dcc831",
+  "fingerprint": "1553c8cb97902610dd1206ae7ee273d252230331460ee50877349fe7a3020c63",
+  "subject": "Replacement time for your technical session",
+  "sender_name": "Candidateweald interview office",
+  "body": "Dear William,\nPlease record a change to {{round}} for {{role}} at {{company}}. The session will now take place from {{event_start}} until {{event_end}}, replacing the previously confirmed time. We appreciate your flexibility.\nInterview Office",
+  "invitation_description": "Rescheduled {{round}} for {{company}}, {{role}}. Confirmed replacement time {{event_start}} through {{event_end}}. Original appointment time is withdrawn."
+}

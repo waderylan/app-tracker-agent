@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "ce365ab09b5bcb4c",
+  "fingerprint": "1dd414b435fadcd577e1fa10db14fe0c18f63b8111092a92a4718c7722d698d0",
+  "subject": "Revised technical interview time",
+  "sender_name": "Ledgerfern Scheduling",
+  "body": "A change to your {{company}} schedule, William: the {{round}} for {{role}} now runs {{event_start}}–{{event_end}}. This replaces the earlier slot for the same interview. The interviewer and topic stay the same; please use the revised time.",
+  "invitation_description": "Revised {{round}} for {{company}} {{role}}. New interval {{event_start}} through {{event_end}} replaces the previous appointment."
+}

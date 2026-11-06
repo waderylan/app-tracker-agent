@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf98e2b1f54d3c73",
+  "fingerprint": "bb197790d4fd65d81760eab22cb97e4f8432c77f20804116608017041cd9dcba",
+  "subject": "Submission logged for {{company}}",
+  "sender_name": "Stagebriar Desk",
+  "body": "William — the {{role}} application reached {{company}} on {{applied_date}}. We have your materials under the {{stack}} opening. You can leave the submission as it stands; I will handle any requests from the review team."
+}

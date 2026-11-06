@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cbda995e8e0b0413",
+  "fingerprint": "9c15fc7b6cf2c06bb34d843cdafadcbbb1ad1c10c9e82eeec7240fdfb1174f59",
+  "subject": "Two details needed by {{deadline}}",
+  "sender_name": "Talentfen Candidate Desk",
+  "body": "William, the {{company}} team needs a little more information for {{role}}.\n1. Please confirm your expected graduation month.\n2. Tell us your earliest available start date. Send those details by {{deadline}} so we can complete the review record."
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c2f1ed5652e43d6f",
+  "fingerprint": "c7f0a544c1ec1df8b750247ea2c31ce800b32f946369735917a509ef3f062365",
+  "subject": "Interview time amended",
+  "sender_name": "Rosterquay Notices",
+  "body": "Schedule amendment for {{company}}: {{role}}, {{round}}.\nNew start {{event_start}}; new end {{event_end}}. Replace the previous appointment time. This notice updates the current round and does not add another meeting to the process.",
+  "invitation_description": "{{company}} {{role}} appointment amended. {{round}} now begins {{event_start}} and concludes {{event_end}}; use the revised interval."
+}

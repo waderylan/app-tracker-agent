@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c51e672c4c91b5d6",
+  "fingerprint": "8764d4f49ffaa16f2e5e22f5e88b5ddde5e89f895971396fb3c688e56d12a015",
+  "subject": "Before the online assessment window ends",
+  "sender_name": "Talentfen Assessments",
+  "body": "Your {{company}} assessment for {{role}} is approaching its existing cutoff, {{deadline}}. 1) Review your answers. 2) Complete the final submission before that time. If you already submitted, no further action is needed from this reminder."
+}

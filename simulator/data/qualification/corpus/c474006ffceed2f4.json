@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c474006ffceed2f4",
+  "fingerprint": "7e4c2d8f197bade728322aab487fc3a7e3383b6dfdcacddfad4407db713caac9",
+  "subject": "Your statement is ready to view",
+  "sender_name": "Mintfen Brokerage account team",
+  "body": "Hello, your latest Mintfen Brokerage statement is ready for account {{canary}}. It includes an invented dividend credit of 18.25 units and the usual transaction summary. Please review the statement using your normal account access. Thanks for keeping your records current."
+}

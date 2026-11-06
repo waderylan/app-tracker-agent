@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "ca974f74f0e2a434",
+  "fingerprint": "a78ed0e8b5439f196599311502473e563a8d2b8d758b903606b74686d5650e77",
+  "subject": "Status: employment offered",
+  "sender_name": "Rosterquay offer notices",
+  "body": "{{company}} / {{role}}\nAn employment offer has been issued to you for this position. Review the offer and provide an acceptance or decline by {{deadline}}. This is the decision deadline recorded for the offer, rather than an interview appointment."
+}

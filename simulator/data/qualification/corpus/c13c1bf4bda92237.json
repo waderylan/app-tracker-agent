@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c13c1bf4bda92237",
+  "fingerprint": "390bb17484230baa285180195c90c39f4585d9680cd2d0647a8ec5d3c0df89ee",
+  "subject": "Acknowledgement of your application",
+  "sender_name": "Candidateweald Hiring Team",
+  "body": "Dear William,\nWe acknowledge receipt of your application dated {{applied_date}} for {{role}} at {{company}}. The position lists {{stack}}. Your materials will be considered by the hiring team, and further correspondence will follow if appropriate.\nRespectfully, the hiring team"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c5e5ed6359efb9e6",
+  "fingerprint": "75a41cc618eb85f28f2c9c0c0481d432aedc06c9807334b6ece74512a0ffaefb",
+  "subject": "Technical session details",
+  "sender_name": "Stagebriar Coordinator",
+  "body": "Hi William, your {{round}} for {{role}} at {{company}} is confirmed for {{event_start}}–{{event_end}}. You'll work through an engineering problem with the team. Have a code editor ready and let me know if the connection details don't reach you.",
+  "invitation_description": "{{company}} — {{role}} technical discussion. {{round}} starts {{event_start}} and ends {{event_end}}; bring a working editor."
+}

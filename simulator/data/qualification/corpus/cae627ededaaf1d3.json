@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cae627ededaaf1d3",
+  "fingerprint": "5a8807c6f36b409dc005bac2bce3052184284dfadbf06c294b9d5c668d631323",
+  "subject": "Your account document library has an update",
+  "sender_name": "Mintfen Brokerage Documents",
+  "body": "The document library for your Mintfen Brokerage account {{canary}} contains a new activity notice. Sign in through your account page to inspect it. Keep the summary with your investment records; this automatic message does not require an email response."
+}

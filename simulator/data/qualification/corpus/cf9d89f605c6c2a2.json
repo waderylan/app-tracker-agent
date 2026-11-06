@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "cf9d89f605c6c2a2",
+  "fingerprint": "6bf33dcf50d2fbb962c201b4889ba7eaeca974b9acaa094936e6b2214c6dbd0a",
+  "subject": "Assessment cutoff still applies",
+  "sender_name": "Talentfen Assessments",
+  "body": "William, two notes on the {{company}} {{role}} assessment:\n1. The existing submission cutoff is {{deadline}}.\n2. Reopen the original exercise if you have work left to finish. No second assessment has been assigned by this reminder."
+}

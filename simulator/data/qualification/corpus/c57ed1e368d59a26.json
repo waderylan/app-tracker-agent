@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c57ed1e368d59a26",
+  "fingerprint": "704afa2ea2443ffd68660a91352b1fc0e8abe838e2b91b1779f8bf704a8f19f9",
+  "subject": "Account document available",
+  "sender_name": "Mintfen Brokerage Service",
+  "body": "Mintfen Brokerage has added a document to your account library, William. Account identifier: {{canary}}. You can review the transaction summary in the secure account area at account.mintfen.example. Keep the document with your financial records; this email is an account notification."
+}

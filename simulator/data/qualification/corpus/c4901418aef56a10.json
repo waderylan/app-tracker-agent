@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4901418aef56a10",
+  "fingerprint": "59dd595b68f1d2b69e5bb4f027a33383f1297dc96ed664e99226b0eab5f01875",
+  "subject": "Cross-team interview slot",
+  "sender_name": "Ledgerfern scheduling",
+  "body": "Interview reference LS-28: {{company}}, {{role}}. Your {{round}} is scheduled for {{event_start}} through {{event_end}}. This is a technical interview: you will explain implementation choices and reason through engineering problems with colleagues from a partner team. Please retain these meeting details."
+}

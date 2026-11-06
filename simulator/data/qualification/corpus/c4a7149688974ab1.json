@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c4a7149688974ab1",
+  "fingerprint": "db35657d88372f07b5e773771d0b7815d7e84e403ef6f1eba044ac93a99d1b60",
+  "subject": "Recruiting enquiry — {{role}}",
+  "sender_name": "Rookfen Search Desk",
+  "body": "{{company}} has engaged our agency to help source a {{role}}. We are reaching out to see if the opening is relevant to you, William. There is no scheduled call attached; reply if you want us to pass along the role brief."
+}

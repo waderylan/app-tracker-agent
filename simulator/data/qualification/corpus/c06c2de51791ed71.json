@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c06c2de51791ed71",
+  "fingerprint": "78cc500b2eee0da7a4efbce5f8787d5ae6fff2f9c4c712adcdd596005937fcca",
+  "subject": "Fallowmere Networks: Forward Deployed Engineer - Platform",
+  "sender_name": "Fallowmere Networks recruiting",
+  "body": "Hello William,\n\nA reminder about your {{role}} process at {{company}}: the online assessment is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference 06c2de51791ed71. Details: https://ledgerfern.example/reference/c06c2de51791ed71\nRecruiting team"
+}

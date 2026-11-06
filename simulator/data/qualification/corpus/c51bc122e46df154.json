@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c51bc122e46df154",
+  "fingerprint": "d537de62428bdb71976702ad635140340c298bc7cd504e895717844161acd018",
+  "subject": "Replacement interview window",
+  "sender_name": "Ledgerfern Scheduling Desk",
+  "body": "William, please change your {{company}} {{role}} interview to {{event_start}}–{{event_end}}. The {{round}} is being rescheduled because the engineering panel's availability changed. The original slot should come off your calendar.",
+  "invitation_description": "The {{round}} for {{role}} at {{company}} has replacement timing: {{event_start}} to {{event_end}}. Original slot withdrawn."
+}

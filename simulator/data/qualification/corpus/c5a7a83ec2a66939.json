@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c5a7a83ec2a66939",
+  "fingerprint": "0c2f48e8a59b9e8ddd60af0e364c8fde9aecb6510ac6e30804c4c41e30ee47e2",
+  "subject": "Congratulations on your offer",
+  "sender_name": "Hirewold hiring team",
+  "body": "Hi William, congratulations - {{company}} is offering you the {{role}} job. We appreciated the time you spent with everyone. Please review the offer and let us have your decision by {{deadline}} so we can plan the next steps together.\nThe hiring team"
+}

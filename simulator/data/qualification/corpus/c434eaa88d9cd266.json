@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c434eaa88d9cd266",
+  "fingerprint": "b105691ad652e137ff76253e79e0690fff14b107d32c2e9d8f7296eb1224481d",
+  "subject": "A small move to the interview schedule",
+  "sender_name": "Hirewold Team",
+  "body": "Hi William, thanks for being flexible. Your existing {{round}} with {{company}} for {{role}} is moving to {{event_start}} through {{event_end}}. We've revised the invitation so you can replace the old slot. We're looking forward to the conversation.\nThe hiring team",
+  "invitation_description": "Same {{round}} for {{company}} {{role}}, rescheduled to {{event_start}} until {{event_end}}. Use this appointment instead of the old time."
+}

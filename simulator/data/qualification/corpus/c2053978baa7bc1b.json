@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "event_id": "c2053978baa7bc1b",
+  "fingerprint": "a7ca86e9a89e903aeefa9db3136bba3750c20d4e07b2bae28431f772b4d80abf",
+  "subject": "Amended technical appointment",
+  "sender_name": "Ledgerfern Appointments",
+  "body": "{{round}} for {{company}}, {{role}}, is rescheduled to {{event_start}}–{{event_end}}. The prior slot should no longer be held. No new assessment or additional interview is attached to this amendment. Please respond if you cannot make the revised time.",
+  "invitation_description": "Amended {{round}} technical appointment for {{company}} {{role}}. Attend from {{event_start}} to {{event_end}}; previous slot is no longer held."
+}

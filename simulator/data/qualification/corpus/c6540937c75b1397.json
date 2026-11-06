@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "event_id": "c6540937c75b1397",
+  "fingerprint": "564b13afa47ccfc15afcddc30ff11488dd25e1af838c82065721b0a73dd0d773",
+  "subject": "The team has completed its review",
+  "sender_name": "Nella Fen, Recruiting Coordination",
+  "body": "Hi William, the {{company}} team is not proceeding with your {{role}} application. There will be no next meeting for this candidacy. I know you put time into the process, and I wanted to pass along the decision clearly rather than leave you waiting for scheduling."
+}
