@@ -1,0 +1,128 @@
+Suite: boot
+Node: v22.23.2
+TAP version 13
+# Subtest: proxy attribution uses its socket peer and fixed origin, never incoming identity claims
+ok 1 - proxy attribution uses its socket peer and fixed origin, never incoming identity claims
+  ---
+  duration_ms: 2.3325
+  type: 'test'
+  ...
+# Subtest: OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
+ok 2 - OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
+  ---
+  duration_ms: 0.6274
+  type: 'test'
+  ...
+# Subtest: gateway is inaccessible until startup checks finish; health and forwarding track readiness
+ok 3 - gateway is inaccessible until startup checks finish; health and forwarding track readiness
+  ---
+  duration_ms: 112.9173
+  type: 'test'
+  ...
+# Subtest: restored startup waits for inspection and readiness even while liveness is already healthy
+ok 4 - restored startup waits for inspection and readiness even while liveness is already healthy
+  ---
+  duration_ms: 2051.2304
+  type: 'test'
+  ...
+# Subtest: liveness fails within a bounded timeout when the gateway stops responding
+ok 5 - liveness fails within a bounded timeout when the gateway stops responding
+  ---
+  duration_ms: 2022.6605
+  type: 'test'
+  ...
+# Subtest: application watchdog resets on recovery and stops an unhealthy gateway once
+ok 6 - application watchdog resets on recovery and stops an unhealthy gateway once
+  ---
+  duration_ms: 103.7332
+  type: 'test'
+  ...
+# Subtest: closing the gate closes established websocket tunnels
+ok 7 - closing the gate closes established websocket tunnels
+  ---
+  duration_ms: 9.3769
+  type: 'test'
+  ...
+# Subtest: Google bootstrap imports only the pipeline grant into local keyring and removes plaintext import files
+ok 8 - Google bootstrap imports only the pipeline grant into local keyring and removes plaintext import files
+  ---
+  duration_ms: 39.417
+  type: 'test'
+  ...
+# Subtest: maintenance registration retries a rolled-back admission with the same declaration key
+ok 9 - maintenance registration retries a rolled-back admission with the same declaration key
+  ---
+  duration_ms: 5014.5057
+  type: 'test'
+  ...
+# Subtest: maintenance registration does not retry generic unavailability, denial, or explicit refusal
+ok 10 - maintenance registration does not retry generic unavailability, denial, or explicit refusal
+  ---
+  duration_ms: 1.1546
+  type: 'test'
+  ...
+# Subtest: maintenance admission retry stops at the startup deadline and cancellation
+ok 11 - maintenance admission retry stops at the startup deadline and cancellation
+  ---
+  duration_ms: 36.9508
+  type: 'test'
+  ...
+# Subtest: durable mount validation rejects missing mounts, unrelated filesystems, loose permissions and read-only storage
+ok 12 - durable mount validation rejects missing mounts, unrelated filesystems, loose permissions and read-only storage
+  ---
+  duration_ms: 2.7002
+  type: 'test'
+  ...
+# Subtest: local mount probe requires an existing directory and removes its test object
+ok 13 - local mount probe requires an existing directory and removes its test object
+  ---
+  duration_ms: 18.6033
+  type: 'test'
+  ...
+# Subtest: Ollama inspection separates model/HTTP/JSON problems from transport failure
+ok 14 - Ollama inspection separates model/HTTP/JSON problems from transport failure
+  ---
+  duration_ms: 97.3546
+  type: 'test'
+  ...
+# Subtest: recovery confirms a failure, preserves service during one repair and verifies inference
+ok 15 - recovery confirms a failure, preserves service during one repair and verifies inference
+  ---
+  duration_ms: 1.3999
+  type: 'test'
+  ...
+# Subtest: offline peers, model errors and a successful fresh confirmation do not trigger repair
+ok 16 - offline peers, model errors and a successful fresh confirmation do not trigger repair
+  ---
+  duration_ms: 0.7659
+  type: 'test'
+  ...
+# Subtest: failed transport repair requests one graceful fallback; inference errors alone do not
+ok 17 - failed transport repair requests one graceful fallback; inference errors alone do not
+  ---
+  duration_ms: 0.7186
+  type: 'test'
+  ...
+# Subtest: recovery excludes overlaps and honors shutdown cancellation
+ok 18 - recovery excludes overlaps and honors shutdown cancellation
+  ---
+  duration_ms: 2.6193
+  type: 'test'
+  ...
+# Subtest: failed verification retains a safe failure reason without restarting a repaired transport
+ok 19 - failed verification retains a safe failure reason without restarting a repaired transport
+  ---
+  duration_ms: 0.8465
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5510.4538
+
+PASS

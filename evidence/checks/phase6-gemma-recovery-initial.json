@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "at": "2026-11-06T03:58:40.955Z",
+  "status": "FAIL",
+  "fault": "terminate only the cloud Tailscale SOCKS daemon",
+  "checks": {
+    "private_queued": true,
+    "transport_recovers_without_operator_restart": true,
+    "private_processed_after_recovery": true,
+    "private_ledger_done": true,
+    "local_inference_after_recovery": true,
+    "no_private_cloud_routes": true,
+    "supervisor_repair_complete": false
+  },
+  "daemon_before": 32,
+  "fault_at": "2026-11-06T03:58:41.049Z",
+  "queued_state": "pending",
+  "queued_reason": "gemma_unreachable",
+  "during_pending_backlog": 1,
+  "queued_at": "2026-11-06T03:59:33.576Z",
+  "after_pending_backlog": 0,
+  "email_id": "5d50c1570efe79bf",
+  "routes": [
+    {
+      "route": "gemma",
+      "task": "triage",
+      "model": null,
+      "outcome": "timeout",
+      "latency_ms": 4.062634000001708
+    },
+    {
+      "route": "queued",
+      "task": "triage",
+      "model": null,
+      "outcome": "queued",
+      "latency_ms": 0
+    },
+    {
+      "route": "gemma",
+      "task": "triage",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "latency_ms": 640.4292270000005
+    },
+    {
+      "route": "gemma",
+      "task": "summary",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "latency_ms": 498.7342619999981
+    }
+  ],
+  "completed_at": "2026-11-06T04:00:26.902Z",
+  "lifecycle": [
+    {
+      "ts": "2026-11-06T04:00:10.824Z",
+      "boot_id": "ef8e6e48-c24b-4249-afca-b78e564b522d",
+      "event": "network_repair_started"
+    },
+    {
+      "ts": "2026-11-06T04:00:16.244Z",
+      "boot_id": "ef8e6e48-c24b-4249-afca-b78e564b522d",
+      "event": "network_repaired_inference_failed"
+    }
+  ]
+}

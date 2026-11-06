@@ -5,6 +5,8 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { clock } from '../pipeline/src/core/clock.ts';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 
 const exec = promisify(execFile);
 const now = () => clock().now().toISOString();
@@ -23,18 +25,38 @@ function origin(value: string, loopbackOnly = false) {
   return url;
 }
 
+export class GemmaProbeError extends Error {
+  reason: 'transport' | 'http' | 'invalid_response' | 'model_identity' | 'incomplete_inference';
+  status?: number;
+  constructor(reason: GemmaProbeError['reason'], status?: number) {
+    super(`Gemma probe failed (${reason}); model identity and completed inference are required`);
+    this.reason = reason; this.status = status;
+  }
+}
+
 export async function probeGemma(options: { baseUrl: string; model: string; timeoutMs?: number; signal?: AbortSignal }) {
   const base = origin(options.baseUrl, true);
   if (!/^gemma4:[a-zA-Z0-9._-]+$/.test(options.model)) throw new Error('A Gemma 4 model tag is required');
   const started = performance.now();
-  const response = await fetch(new URL('/api/chat', base), {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ model: options.model, messages: [{ role: 'user', content: 'Reply with LOCAL_OK.' }], stream: false, think: false, keep_alive: '10m', options: { num_ctx: 29000, num_predict: 32 } }),
-    signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs ?? 120_000)]) : AbortSignal.timeout(options.timeoutMs ?? 120_000), redirect: 'error',
+  const signal = options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs ?? 120_000)]) : AbortSignal.timeout(options.timeoutMs ?? 120_000);
+  const body: any = await new Promise((resolve, reject) => {
+    const request = (base.protocol === 'https:' ? httpsRequest : httpRequest)(new URL('/api/chat', base), {
+      method: 'POST', agent: false, signal, headers: { 'content-type': 'application/json' },
+    }, response => {
+      if (!response.statusCode || response.statusCode < 200 || response.statusCode >= 300) { response.resume(); reject(new GemmaProbeError('http', response.statusCode)); return; }
+      const chunks: Buffer[] = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.once('error', () => reject(new GemmaProbeError('transport')));
+      response.once('end', () => {
+        try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
+        catch { reject(new GemmaProbeError('invalid_response')); }
+      });
+    });
+    request.once('error', () => reject(new GemmaProbeError('transport')));
+    request.end(JSON.stringify({ model: options.model, messages: [{ role: 'user', content: 'Reply with LOCAL_OK.' }], stream: false, think: false, keep_alive: '10m', options: { num_ctx: 29000, num_predict: 32, temperature: 0 } }));
   });
-  if (!response.ok) throw new Error(`Gemma probe HTTP ${response.status}`);
-  const body: any = await response.json();
-  if (typeof body.model !== 'string' || !body.model.startsWith('gemma4:') || typeof body.message?.content !== 'string' || !body.message.content.includes('LOCAL_OK')) throw new Error('Gemma response did not establish model identity and completed inference');
+  if (body.model !== options.model) throw new GemmaProbeError('model_identity');
+  if (body.done !== true || typeof body.message?.content !== 'string' || !body.message.content.includes('LOCAL_OK')) throw new GemmaProbeError('incomplete_inference');
   return { v: 1, ts: now(), probe: 'first_gemma_call', route: 'gemma', property: 'availability', outcome: 'ok', simulated: false, requested_model: options.model, model: body.model, endpoint: base.origin, latency_ms: Math.round(performance.now() - started), cloud_location: 'not attested by this probe; preserve instance boot/log context separately' };
 }
 

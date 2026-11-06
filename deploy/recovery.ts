@@ -1,3 +1,5 @@
+import { GemmaProbeError } from './cloud-probes.ts';
+
 export type LocalHealth = 'ok' | 'transport' | 'application';
 
 export async function inspectOllama(baseUrl: string, model: string, signal?: AbortSignal): Promise<LocalHealth> {
@@ -17,7 +19,7 @@ export function createNetworkRecovery(options: {
   repair: () => Promise<void>;
   verifyInference: () => Promise<void>;
   restart: () => void;
-  event: (name: string) => Promise<void>;
+  event: (name: string, detail?: { reason?: string; status?: number }) => Promise<void>;
   now?: () => number;
   signal?: AbortSignal;
 }) {
@@ -46,11 +48,11 @@ export function createNetworkRecovery(options: {
         await options.verifyInference();
         failures = 0;
         await options.event('network_repair_complete');
-      } catch {
+      } catch (error) {
         if (!options.signal?.aborted) {
           if (await options.inspect() !== 'transport') {
             failures = 0;
-            await options.event('network_repaired_inference_failed');
+            await options.event('network_repaired_inference_failed', error instanceof GemmaProbeError ? { reason: error.reason, status: error.status } : undefined);
             return;
           }
           failed = true;
