@@ -329,6 +329,7 @@ Corpus index (one JSON line per corpus email): `id`, `file` (under `simulator/da
 
 ## 15. Offline benchmark corpus
 
+- L54: qualification requires no detected wording-family overlap between development and test. Compare bodies after removing greeting/reference/footer differences and replacing bound facts; also group shared long sentences so an added paragraph does not conceal a reused core message. Development runs retain overlap diagnostics and family counts. A real test run refuses detected overlap before inference; the phase gate rejects missing, overlapping or stale corpus-integrity evidence. This automated audit detects repeated wording, not every semantic similarity. The original exposed corpus is retained as a development/regression resource; its existing test labels do not establish independent generalization. Fresh unexposed wording is required before independent held-out qualification. Do not move exposed development variants into test or silently rewrite historical results.
 - Planned by the same planner and authored by the same process (section 5), never inserted into the inbox.
 - Class-balanced, not funnel-shaped. Minimum counts in the test split: at least 50 each of `rejection`, `offer`, `invite`, job, and non-job, and at least 50 emails containing a deadline.
 - Dev split 30% for prompt and signal tuning; test split 70% used once for reported numbers.

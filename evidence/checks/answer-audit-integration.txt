@@ -1,0 +1,14 @@
+ANSWER_AUDIT_RUNTIME_INTEGRATION
+runtime_and_other_nonconflicting_imports_match_b4b9831=PASS
+instructor_pdf_matches_b5e4cc4=PASS
+both_documentation_edits_preserved=PASS
+simulator_pipeline_router_dependencies_corpus_unchanged=PASS
+scored_results_and_audit_inputs_preserved=PASS
+remaining_conflicts=NONE
+boot_config_benchmark_checks=PASS
+local_tests=26; passed=26; failed=0
+old_manifest_difference=pipeline/README.md operating documentation only
+hosted_deployment=NOT_RUN
+attended_phase6_acceptance=NOT_RUN
+audit_fixes_applied=0
+PASS

@@ -1,0 +1,4185 @@
+{
+  "kind": "nim_followup_three_run_comparison",
+  "metrics": [
+    {
+      "run": "original",
+      "task": "T1",
+      "total": 64,
+      "primary_correct": 60,
+      "terminal_failures": 0,
+      "valid": 64,
+      "raw_label_correct": null,
+      "raw_joint_correct": null,
+      "raw_class": {},
+      "application_class": {
+        "job": {
+          "correct": 40,
+          "total": 43,
+          "recall": 0.9302325581395349
+        },
+        "not_job": {
+          "correct": 20,
+          "total": 21,
+          "recall": 0.9523809523809523
+        }
+      },
+      "all_supported_correct": 60,
+      "fields": {},
+      "extraction": {},
+      "row_median_ms": 2207.091599999985,
+      "row_p95_ms": 2465.1240999999573,
+      "successful_attempt_median_ms": 269.98139999998966,
+      "successful_attempt_p95_ms": 539.0902999999817,
+      "attempts": 64,
+      "failed_attempts": 0,
+      "attempt_outcomes": {
+        "ok": 64
+      },
+      "usage_measured": 64,
+      "tokens_in": 16423,
+      "tokens_out": 479,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 0,
+        "total": 0
+      }
+    },
+    {
+      "run": "original",
+      "task": "T2",
+      "total": 210,
+      "primary_correct": 194,
+      "terminal_failures": 0,
+      "valid": 210,
+      "raw_label_correct": 199,
+      "raw_joint_correct": 182,
+      "raw_class": {
+        "application_received": {
+          "correct": 21,
+          "total": 21
+        },
+        "outreach": {
+          "correct": 21,
+          "total": 21
+        },
+        "invite": {
+          "correct": 21,
+          "total": 21
+        },
+        "scheduling_update": {
+          "correct": 21,
+          "total": 21
+        },
+        "deadline_reminder": {
+          "correct": 21,
+          "total": 21
+        },
+        "offer": {
+          "correct": 21,
+          "total": 21
+        },
+        "rejection": {
+          "correct": 21,
+          "total": 21
+        },
+        "recruiting_event": {
+          "correct": 21,
+          "total": 21
+        },
+        "info_request": {
+          "correct": 21,
+          "total": 21
+        },
+        "other_job": {
+          "correct": 10,
+          "total": 21
+        }
+      },
+      "application_class": {
+        "application_received": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "outreach": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "invite": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "scheduling_update": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "deadline_reminder": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "offer": {
+          "correct": 16,
+          "total": 21,
+          "recall": 0.7619047619047619
+        },
+        "rejection": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "recruiting_event": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "info_request": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "other_job": {
+          "correct": 10,
+          "total": 21,
+          "recall": 0.47619047619047616
+        }
+      },
+      "all_supported_correct": 192,
+      "fields": {
+        "stage": {
+          "correct": 21,
+          "total": 21
+        },
+        "deadline": {
+          "correct": 50,
+          "total": 55
+        },
+        "event_start": {
+          "correct": 39,
+          "total": 41
+        },
+        "event_end": {
+          "correct": 39,
+          "total": 41
+        }
+      },
+      "extraction": {},
+      "row_median_ms": 2198.348800000036,
+      "row_p95_ms": 3115.3555999999517,
+      "successful_attempt_median_ms": 694.5846000000602,
+      "successful_attempt_p95_ms": 1802.341400000034,
+      "attempts": 210,
+      "failed_attempts": 0,
+      "attempt_outcomes": {
+        "ok": 210
+      },
+      "usage_measured": 210,
+      "tokens_in": 188677,
+      "tokens_out": 11499,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 125,
+        "total": 137
+      }
+    },
+    {
+      "run": "original",
+      "task": "T3",
+      "total": 21,
+      "primary_correct": 21,
+      "terminal_failures": 0,
+      "valid": 21,
+      "raw_label_correct": null,
+      "raw_joint_correct": null,
+      "raw_class": {},
+      "application_class": {
+        "extraction": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        }
+      },
+      "all_supported_correct": 21,
+      "fields": {},
+      "extraction": {
+        "company": {
+          "correct": 21,
+          "total": 21
+        },
+        "role": {
+          "correct": 21,
+          "total": 21
+        },
+        "applied_date": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "row_median_ms": 2229.3777999999,
+      "row_p95_ms": 2813.293900000048,
+      "successful_attempt_median_ms": 567.9780000000028,
+      "successful_attempt_p95_ms": 1163.2643999999855,
+      "attempts": 21,
+      "failed_attempts": 0,
+      "attempt_outcomes": {
+        "ok": 21
+      },
+      "usage_measured": 21,
+      "tokens_in": 6992,
+      "tokens_out": 895,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 0,
+        "total": 0
+      }
+    },
+    {
+      "run": "second",
+      "task": "T1",
+      "total": 64,
+      "primary_correct": 49,
+      "terminal_failures": 13,
+      "valid": 51,
+      "raw_label_correct": null,
+      "raw_joint_correct": null,
+      "raw_class": {},
+      "application_class": {
+        "job": {
+          "correct": 32,
+          "total": 43,
+          "recall": 0.7441860465116279
+        },
+        "not_job": {
+          "correct": 17,
+          "total": 21,
+          "recall": 0.8095238095238095
+        }
+      },
+      "all_supported_correct": 49,
+      "fields": {},
+      "extraction": {},
+      "row_median_ms": 2262.1609999999637,
+      "row_p95_ms": 4791.931299999997,
+      "successful_attempt_median_ms": 340.670999999973,
+      "successful_attempt_p95_ms": 765.3834999999963,
+      "attempts": 84,
+      "failed_attempts": 33,
+      "attempt_outcomes": {
+        "ok": 51,
+        "invalid_json": 33
+      },
+      "usage_measured": 51,
+      "tokens_in": 15724,
+      "tokens_out": 376,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 0,
+        "total": 0
+      }
+    },
+    {
+      "run": "second",
+      "task": "T2",
+      "total": 210,
+      "primary_correct": 98,
+      "terminal_failures": 108,
+      "valid": 102,
+      "raw_label_correct": 97,
+      "raw_joint_correct": 97,
+      "raw_class": {
+        "application_received": {
+          "correct": 11,
+          "total": 21
+        },
+        "outreach": {
+          "correct": 12,
+          "total": 21
+        },
+        "invite": {
+          "correct": 2,
+          "total": 21
+        },
+        "scheduling_update": {
+          "correct": 12,
+          "total": 21
+        },
+        "deadline_reminder": {
+          "correct": 14,
+          "total": 21
+        },
+        "offer": {
+          "correct": 1,
+          "total": 21
+        },
+        "rejection": {
+          "correct": 10,
+          "total": 21
+        },
+        "recruiting_event": {
+          "correct": 13,
+          "total": 21
+        },
+        "info_request": {
+          "correct": 13,
+          "total": 21
+        },
+        "other_job": {
+          "correct": 9,
+          "total": 21
+        }
+      },
+      "application_class": {
+        "application_received": {
+          "correct": 11,
+          "total": 21,
+          "recall": 0.5238095238095238
+        },
+        "outreach": {
+          "correct": 12,
+          "total": 21,
+          "recall": 0.5714285714285714
+        },
+        "invite": {
+          "correct": 2,
+          "total": 21,
+          "recall": 0.09523809523809523
+        },
+        "scheduling_update": {
+          "correct": 12,
+          "total": 21,
+          "recall": 0.5714285714285714
+        },
+        "deadline_reminder": {
+          "correct": 14,
+          "total": 21,
+          "recall": 0.6666666666666666
+        },
+        "offer": {
+          "correct": 1,
+          "total": 21,
+          "recall": 0.047619047619047616
+        },
+        "rejection": {
+          "correct": 10,
+          "total": 21,
+          "recall": 0.47619047619047616
+        },
+        "recruiting_event": {
+          "correct": 13,
+          "total": 21,
+          "recall": 0.6190476190476191
+        },
+        "info_request": {
+          "correct": 13,
+          "total": 21,
+          "recall": 0.6190476190476191
+        },
+        "other_job": {
+          "correct": 10,
+          "total": 21,
+          "recall": 0.47619047619047616
+        }
+      },
+      "all_supported_correct": 96,
+      "fields": {
+        "stage": {
+          "correct": 2,
+          "total": 21
+        },
+        "deadline": {
+          "correct": 18,
+          "total": 55
+        },
+        "event_start": {
+          "correct": 12,
+          "total": 41
+        },
+        "event_end": {
+          "correct": 12,
+          "total": 41
+        }
+      },
+      "extraction": {},
+      "row_median_ms": 4179.469799999846,
+      "row_p95_ms": 8235.607400000095,
+      "successful_attempt_median_ms": 820.499300000025,
+      "successful_attempt_p95_ms": 1836.297499999986,
+      "attempts": 345,
+      "failed_attempts": 243,
+      "attempt_outcomes": {
+        "invalid_json": 243,
+        "ok": 102
+      },
+      "usage_measured": 102,
+      "tokens_in": 122274,
+      "tokens_out": 5105,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 46,
+        "total": 51
+      }
+    },
+    {
+      "run": "second",
+      "task": "T3",
+      "total": 21,
+      "primary_correct": 21,
+      "terminal_failures": 0,
+      "valid": 21,
+      "raw_label_correct": null,
+      "raw_joint_correct": null,
+      "raw_class": {},
+      "application_class": {
+        "extraction": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        }
+      },
+      "all_supported_correct": 21,
+      "fields": {},
+      "extraction": {
+        "company": {
+          "correct": 21,
+          "total": 21
+        },
+        "role": {
+          "correct": 21,
+          "total": 21
+        },
+        "applied_date": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "row_median_ms": 2224.0829000000376,
+      "row_p95_ms": 13697.15969999996,
+      "successful_attempt_median_ms": 780.3282999999356,
+      "successful_attempt_p95_ms": 12265.307299999986,
+      "attempts": 21,
+      "failed_attempts": 0,
+      "attempt_outcomes": {
+        "ok": 21
+      },
+      "usage_measured": 21,
+      "tokens_in": 7391,
+      "tokens_out": 895,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 0,
+        "total": 0
+      }
+    },
+    {
+      "run": "nim_format",
+      "task": "T1",
+      "total": 64,
+      "primary_correct": 62,
+      "terminal_failures": 0,
+      "valid": 64,
+      "raw_label_correct": null,
+      "raw_joint_correct": null,
+      "raw_class": {},
+      "application_class": {
+        "job": {
+          "correct": 41,
+          "total": 43,
+          "recall": 0.9534883720930233
+        },
+        "not_job": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        }
+      },
+      "all_supported_correct": 62,
+      "fields": {},
+      "extraction": {},
+      "row_median_ms": 2213.6034000000072,
+      "row_p95_ms": 4079.9553999999916,
+      "successful_attempt_median_ms": 393.6226999999999,
+      "successful_attempt_p95_ms": 2294.051999999996,
+      "attempts": 64,
+      "failed_attempts": 0,
+      "attempt_outcomes": {
+        "ok": 64
+      },
+      "usage_measured": 64,
+      "tokens_in": 18087,
+      "tokens_out": 727,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 0,
+        "total": 0
+      }
+    },
+    {
+      "run": "nim_format",
+      "task": "T2",
+      "total": 210,
+      "primary_correct": 201,
+      "terminal_failures": 2,
+      "valid": 208,
+      "raw_label_correct": 201,
+      "raw_joint_correct": 184,
+      "raw_class": {
+        "application_received": {
+          "correct": 21,
+          "total": 21
+        },
+        "outreach": {
+          "correct": 21,
+          "total": 21
+        },
+        "invite": {
+          "correct": 21,
+          "total": 21
+        },
+        "scheduling_update": {
+          "correct": 21,
+          "total": 21
+        },
+        "deadline_reminder": {
+          "correct": 21,
+          "total": 21
+        },
+        "offer": {
+          "correct": 21,
+          "total": 21
+        },
+        "rejection": {
+          "correct": 21,
+          "total": 21
+        },
+        "recruiting_event": {
+          "correct": 21,
+          "total": 21
+        },
+        "info_request": {
+          "correct": 21,
+          "total": 21
+        },
+        "other_job": {
+          "correct": 12,
+          "total": 21
+        }
+      },
+      "application_class": {
+        "application_received": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "outreach": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "invite": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "scheduling_update": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "deadline_reminder": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "offer": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "rejection": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "recruiting_event": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "info_request": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        },
+        "other_job": {
+          "correct": 12,
+          "total": 21,
+          "recall": 0.5714285714285714
+        }
+      },
+      "all_supported_correct": 197,
+      "fields": {
+        "stage": {
+          "correct": 21,
+          "total": 21
+        },
+        "deadline": {
+          "correct": 55,
+          "total": 55
+        },
+        "event_start": {
+          "correct": 37,
+          "total": 41
+        },
+        "event_end": {
+          "correct": 37,
+          "total": 41
+        }
+      },
+      "extraction": {},
+      "row_median_ms": 2244.0799000000115,
+      "row_p95_ms": 7949.698800000013,
+      "successful_attempt_median_ms": 929.163499999966,
+      "successful_attempt_p95_ms": 2317.6208000000042,
+      "attempts": 219,
+      "failed_attempts": 11,
+      "attempt_outcomes": {
+        "ok": 208,
+        "invalid_json": 11
+      },
+      "usage_measured": 219,
+      "tokens_in": 196156,
+      "tokens_out": 24798,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 109,
+        "total": 137
+      }
+    },
+    {
+      "run": "nim_format",
+      "task": "T3",
+      "total": 21,
+      "primary_correct": 21,
+      "terminal_failures": 0,
+      "valid": 21,
+      "raw_label_correct": null,
+      "raw_joint_correct": null,
+      "raw_class": {},
+      "application_class": {
+        "extraction": {
+          "correct": 21,
+          "total": 21,
+          "recall": 1
+        }
+      },
+      "all_supported_correct": 21,
+      "fields": {},
+      "extraction": {
+        "company": {
+          "correct": 21,
+          "total": 21
+        },
+        "role": {
+          "correct": 21,
+          "total": 21
+        },
+        "applied_date": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "row_median_ms": 2248.6872999999905,
+      "row_p95_ms": 2727.0448000000324,
+      "successful_attempt_median_ms": 759.9487999998964,
+      "successful_attempt_p95_ms": 1246.6463000000222,
+      "attempts": 21,
+      "failed_attempts": 0,
+      "attempt_outcomes": {
+        "ok": 21
+      },
+      "usage_measured": 21,
+      "tokens_in": 5690,
+      "tokens_out": 895,
+      "billing_measured": 0,
+      "billed_usd": null,
+      "source_copy": {
+        "correct": 0,
+        "total": 0
+      }
+    }
+  ],
+  "audited_cases": {
+    "shared_ten": [
+      {
+        "id": "cf20fb4b2ab2d572",
+        "source": "simulator/data/corpus/cf20fb4b2ab2d572.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "cb9bd93c97635d9a",
+        "source": "simulator/data/corpus/cb9bd93c97635d9a.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "ceb9257a325da11b",
+        "source": "simulator/data/corpus/ceb9257a325da11b.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "cafa4257e78aff00",
+        "source": "simulator/data/corpus/cafa4257e78aff00.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "c7c1a3d8d09fe12e",
+        "source": "simulator/data/corpus/c7c1a3d8d09fe12e.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "cd13549eedfb796e",
+        "source": "simulator/data/corpus/cd13549eedfb796e.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          }
+        }
+      },
+      {
+        "id": "c4d085c5dcb5be50",
+        "source": "simulator/data/corpus/c4d085c5dcb5be50.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "c7146a6c7a87f1ef",
+        "source": "simulator/data/corpus/c7146a6c7a87f1ef.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "c9be5e124e141d7a",
+        "source": "simulator/data/corpus/c9be5e124e141d7a.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "outreach",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      },
+      {
+        "id": "c86b7bf1d02416ce",
+        "source": "simulator/data/corpus/c86b7bf1d02416ce.json",
+        "expected": {
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "application_received",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      }
+    ],
+    "five_offers": [
+      {
+        "id": "c04e23cd4b338c59",
+        "source": "simulator/data/corpus/c04e23cd4b338c59.json",
+        "expected": {
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-11-05T01:00:00.000Z",
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          },
+          "second": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "2026-11-05T01:00:00.000Z",
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          },
+          "nim_format": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "2026-11-05T01:00:00.000Z",
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          }
+        }
+      },
+      {
+        "id": "cc374d8d57d19339",
+        "source": "simulator/data/corpus/cc374d8d57d19339.json",
+        "expected": {
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-11-05T01:00:00.000Z",
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "2026-11-05T01:00:00.000Z",
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          }
+        }
+      },
+      {
+        "id": "cb9b80b941f7d861",
+        "source": "simulator/data/corpus/cb9b80b941f7d861.json",
+        "expected": {
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-11-05T01:00:00.000Z",
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "2026-11-05T01:00:00.000Z",
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          }
+        }
+      },
+      {
+        "id": "caae9e5442b5a99e",
+        "source": "simulator/data/corpus/caae9e5442b5a99e.json",
+        "expected": {
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-10-31T00:00:00.000Z",
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Oct 30, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Oct 30, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "2026-10-31T00:00:00.000Z",
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          }
+        }
+      },
+      {
+        "id": "c61fe144e7b7d250",
+        "source": "simulator/data/corpus/c61fe144e7b7d250.json",
+        "expected": {
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-10-25T00:00:00.000Z",
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Oct 24, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "other_job",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "Oct 24, 2026, 5:00 PM (America/Los_Angeles)",
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "offer",
+              "stage": null,
+              "deadline": "2026-10-25T00:00:00.000Z",
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": true
+            }
+          }
+        }
+      }
+    ],
+    "start_finish": [
+      {
+        "id": "cfebe5bb90c26f9c",
+        "source": "simulator/data/corpus/cfebe5bb90c26f9c.json",
+        "expected": {
+          "label": "invite",
+          "stage": "recruiter_screen",
+          "deadline": null,
+          "event_start": "2026-09-18T20:30:00.000Z",
+          "event_end": "2026-09-18T21:30:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "Sep 18, 2026, 1:30 PM (America/Los_Angeles)",
+              "event_end": "Sep 18, 2026, 2:30 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "2026-09-18T20:30:00.000Z",
+              "event_end": "2026-09-18T21:30:00.000Z"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "2026-09-18T20:30:00.000Z",
+              "event_end": "2026-09-18T21:30:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": false,
+              "event_end": false
+            }
+          }
+        }
+      },
+      {
+        "id": "c1dcd7a3cd57ddae",
+        "source": "simulator/data/corpus/c1dcd7a3cd57ddae.json",
+        "expected": {
+          "label": "invite",
+          "stage": "take_home",
+          "deadline": "2026-10-02T00:00:00.000Z",
+          "event_start": "2026-09-27T21:30:00.000Z",
+          "event_end": "2026-09-27T22:30:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "take_home",
+              "deadline": "2026-10-02T00:00:00.000Z",
+              "event_start": "2026-09-27T21:30:00.000Z",
+              "event_end": "2026-09-27T22:30:00.000Z"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "take_home",
+              "deadline": "2026-10-02T00:00:00.000Z",
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": false,
+              "event_start": false,
+              "event_end": false
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "take_home",
+              "deadline": "2026-10-02T00:00:00.000Z",
+              "event_start": "2026-09-27T21:30:00.000Z",
+              "event_end": "2026-09-27T22:30:00.000Z"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "take_home",
+              "deadline": "2026-10-02T00:00:00.000Z",
+              "event_start": "2026-09-27T21:30:00.000Z",
+              "event_end": "2026-09-27T22:30:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "deadline": false,
+              "event_start": false,
+              "event_end": false
+            }
+          }
+        }
+      }
+    ],
+    "work_trial": [
+      {
+        "id": "c21dbc63e2fbcb7d",
+        "source": "simulator/data/corpus/c21dbc63e2fbcb7d.json",
+        "expected": {
+          "label": "invite",
+          "stage": "work_trial",
+          "deadline": null,
+          "event_start": "2026-09-27T21:15:00.000Z",
+          "event_end": "2026-09-27T22:15:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "work_trial",
+              "deadline": null,
+              "event_start": "Sep 27, 2026, 2:15 PM (America/Los_Angeles)",
+              "event_end": "Sep 27, 2026, 3:15 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "work_trial",
+              "deadline": null,
+              "event_start": "2026-09-27T21:15:00.000Z",
+              "event_end": "2026-09-27T22:15:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "work_trial",
+              "deadline": null,
+              "event_start": "Sep 27, 2026, 2:15 PM (America/Los_Angeles)",
+              "event_end": "Sep 27, 2026, 3:15 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "work_trial",
+              "deadline": null,
+              "event_start": "2026-09-27T21:15:00.000Z",
+              "event_end": "2026-09-27T22:15:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          }
+        }
+      }
+    ],
+    "ending_regression": [
+      {
+        "id": "cc5e97c05f02ca7b",
+        "source": "simulator/data/corpus/cc5e97c05f02ca7b.json",
+        "expected": {
+          "label": "invite",
+          "stage": "recruiter_screen",
+          "deadline": null,
+          "event_start": "2026-09-20T21:45:00.000Z",
+          "event_end": "2026-09-20T22:45:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+              "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "2026-09-20T21:45:00.000Z",
+              "event_end": "2026-09-20T22:45:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "second": {
+            "raw": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+              "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+              "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "recruiter_screen",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          }
+        }
+      },
+      {
+        "id": "c4df106516cbb8cb",
+        "source": "simulator/data/corpus/c4df106516cbb8cb.json",
+        "expected": {
+          "label": "invite",
+          "stage": "technical",
+          "deadline": null,
+          "event_start": "2026-10-27T05:55:00.000Z",
+          "event_end": "2026-10-27T06:55:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+              "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "2026-10-27T05:55:00.000Z",
+              "event_end": "2026-10-27T06:55:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "second": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+              "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+              "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          }
+        }
+      },
+      {
+        "id": "cbb9f9f06fbf516c",
+        "source": "simulator/data/corpus/cbb9f9f06fbf516c.json",
+        "expected": {
+          "label": "invite",
+          "stage": "technical",
+          "deadline": null,
+          "event_start": "2026-10-30T20:00:00.000Z",
+          "event_end": "2026-10-30T21:00:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+              "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "2026-10-30T20:00:00.000Z",
+              "event_end": "2026-10-30T21:00:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+              "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          }
+        }
+      },
+      {
+        "id": "cb36a7b021a53266",
+        "source": "simulator/data/corpus/cb36a7b021a53266.json",
+        "expected": {
+          "label": "invite",
+          "stage": "technical",
+          "deadline": null,
+          "event_start": "2026-09-23T17:30:00.000Z",
+          "event_end": "2026-09-23T18:30:00.000Z"
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+              "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "2026-09-23T17:30:00.000Z",
+              "event_end": "2026-09-23T18:30:00.000Z"
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          },
+          "second": {
+            "raw": null,
+            "effective": null,
+            "error": "model_call_failed",
+            "source_copy": null
+          },
+          "nim_format": {
+            "raw": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+              "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+            },
+            "effective": {
+              "label": "invite",
+              "stage": "technical",
+              "deadline": null,
+              "event_start": null,
+              "event_end": null,
+              "review": [
+                "event"
+              ]
+            },
+            "error": null,
+            "source_copy": {
+              "event_start": true,
+              "event_end": true
+            }
+          }
+        }
+      }
+    ],
+    "historical_rejection": [
+      {
+        "id": "ca116ab675b4d968",
+        "source": "simulator/data/corpus/ca116ab675b4d968.json",
+        "expected": {
+          "label": "rejection",
+          "stage": null,
+          "deadline": null,
+          "event_start": null,
+          "event_end": null
+        },
+        "runs": {
+          "original": {
+            "raw": {
+              "label": "rejection",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "rejection",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "second": {
+            "raw": {
+              "label": "rejection",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "rejection",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          },
+          "nim_format": {
+            "raw": {
+              "label": "rejection",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "effective": {
+              "label": "rejection",
+              "stage": null,
+              "deadline": null,
+              "event_start": null,
+              "event_end": null
+            },
+            "error": null,
+            "source_copy": {}
+          }
+        }
+      }
+    ]
+  },
+  "raw_label_transitions": [
+    {
+      "baseline": "original",
+      "rows": [
+        {
+          "id": "c4bffb18839edcd0",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c101b0d5f5e1300a",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "cf20fb4b2ab2d572",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c15afacb2f698d2e",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "cb9bd93c97635d9a",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "ceb9257a325da11b",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c4cfac6feca1b5cb",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "cafa4257e78aff00",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c0e9b7714ab9fb13",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": null,
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": true
+        },
+        {
+          "id": "c7c1a3d8d09fe12e",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "cc3022c31f1296d4",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c44a6444685e098e",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c4d085c5dcb5be50",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c7146a6c7a87f1ef",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c9be5e124e141d7a",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "c86b7bf1d02416ce",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": false,
+          "new_failure": false
+        }
+      ]
+    },
+    {
+      "baseline": "second",
+      "rows": [
+        {
+          "id": "cdf56541c8503817",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c0aa65980728c1cb",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c07eb19f5676e262",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c3d1d6bc8a810860",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cca74a7b2db2a308",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c6ee0e707db84a14",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "ca80f439b867564b",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cf8a277a84541c43",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c00aac664304bf4b",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c1eb994587886ddd",
+          "expected": "application_received",
+          "old_raw": null,
+          "new_raw": {
+            "label": "application_received",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c63dfc0e1a02fecc",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c38a71d78b534ed6",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c32bc9e91a95845e",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c14994b30062dfd1",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cd45f6d14e1141cd",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c07be34484fc54f3",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c2210c6a072ba6af",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cbe93812921d6588",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "ce7241d6e671e455",
+          "expected": "outreach",
+          "old_raw": null,
+          "new_raw": {
+            "label": "outreach",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cfebe5bb90c26f9c",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "recruiter_screen",
+            "deadline": null,
+            "event_start": "2026-09-18T20:30:00.000Z",
+            "event_end": "2026-09-18T21:30:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c9576ee164211d8f",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "take_home",
+            "deadline": "2026-09-26T00:00:00.000Z",
+            "event_start": "2026-09-21T19:45:00.000Z",
+            "event_end": "2026-09-21T20:45:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c102bdc705a10120",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "take_home",
+            "deadline": "Sep 27, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": "Sep 23, 2026, 11:45 AM (America/Los_Angeles)",
+            "event_end": "Sep 23, 2026, 12:45 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c2a75389b96725b4",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+            "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c297c814470116a0",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "2026-09-24T20:15:00.000Z",
+            "event_end": "2026-09-24T21:15:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c0cb3598f6b7ad35",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "onsite",
+            "deadline": null,
+            "event_start": "Sep 30, 2026, 11:30 AM (America/Los_Angeles)",
+            "event_end": "Sep 30, 2026, 12:30 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "ceb00a0638f1e3dc",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "oa",
+            "deadline": "Oct 13, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cbb9f9f06fbf516c",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+            "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cbeae593aa08c31c",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "onsite",
+            "deadline": null,
+            "event_start": "2026-10-31T18:00:00.000Z",
+            "event_end": "2026-10-31T19:00:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cf3bfe6941950a7b",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "recruiter_screen",
+            "deadline": null,
+            "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+            "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c4bab3d32a1b63b4",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "recruiter_screen",
+            "deadline": null,
+            "event_start": "2026-09-21T21:45:00.000Z",
+            "event_end": "2026-09-21T22:45:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "ca64e4d188b6eba4",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "take_home",
+            "deadline": "Sep 27, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": "Sep 23, 2026, 11:45 AM (America/Los_Angeles)",
+            "event_end": "Sep 23, 2026, 12:45 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb36a7b021a53266",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+            "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cab4cc24ce58568c",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "recruiter_screen",
+            "deadline": null,
+            "event_start": "2026-09-24T19:30:00.000Z",
+            "event_end": "2026-09-24T20:30:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c985d5420c516e18",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Sep 24, 2026, 1:15 PM (America/Los_Angeles)",
+            "event_end": "Sep 24, 2026, 2:15 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c7c83565f58a93b0",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "onsite",
+            "deadline": null,
+            "event_start": "Sep 26, 2026, 11:15 AM (America/Los_Angeles)",
+            "event_end": "Sep 26, 2026, 12:15 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c8f7eaa84989d889",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "take_home",
+            "deadline": "Sep 30, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": "Sep 26, 2026, 12:45 PM (America/Los_Angeles)",
+            "event_end": "Sep 26, 2026, 1:45 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c21dbc63e2fbcb7d",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "work_trial",
+            "deadline": null,
+            "event_start": "Sep 27, 2026, 2:15 PM (America/Los_Angeles)",
+            "event_end": "Sep 27, 2026, 3:15 PM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c1dcd7a3cd57ddae",
+          "expected": "invite",
+          "old_raw": null,
+          "new_raw": {
+            "label": "invite",
+            "stage": "take_home",
+            "deadline": "2026-10-02T00:00:00.000Z",
+            "event_start": "2026-09-27T21:30:00.000Z",
+            "event_end": "2026-09-27T22:30:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "ce27f8ddf914de77",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": null,
+            "deadline": null,
+            "event_start": "2026-10-22T06:57:00.000Z",
+            "event_end": "2026-10-22T07:57:00.000Z"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c01fa7bed05185a6",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c68be6a5831b0c87",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c546cc32a76ac260",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cd5f471d0c371ac4",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c968efeee396b49a",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cc1c5fd40945003d",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cc97ea906d92979b",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": "technical",
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "ce85c21e48972d6b",
+          "expected": "scheduling_update",
+          "old_raw": null,
+          "new_raw": {
+            "label": "scheduling_update",
+            "stage": null,
+            "deadline": null,
+            "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+            "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c1aac4e99fdddb6a",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 13, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c7e6824b2d433211",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 16, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c0c1565372ea0efd",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 14, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "caf555697d2f0ccb",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 15, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c21b446eaeb1e127",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 16, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c35a1351d5aaba72",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 14, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c7010598287997e3",
+          "expected": "deadline_reminder",
+          "old_raw": null,
+          "new_raw": {
+            "label": "deadline_reminder",
+            "stage": null,
+            "deadline": "Oct 15, 2026, 4:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cc02e6169148b090",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Oct 30, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb65705467313363",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 5, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c16472dd13b81ba1",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Oct 24, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c41efeb0af63a5ba",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 6, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cabd02d7ade6e702",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c9bb5c264c420a57",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 5, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c7436b9b8716ddfa",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 6, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c2e8f5f71a467989",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c0f639ca71319a6e",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 6, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c7ec1a0e49c9e87b",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Oct 30, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cc374d8d57d19339",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c0abb151107215e6",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 5, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c24658ba9a4bd0c2",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 6, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb55be2b42db6f17",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 5, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cf57a09c36cdae69",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cdbbdd606f6f6038",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Oct 24, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb9b80b941f7d861",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cd07cfb9d127887e",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Nov 5, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "caae9e5442b5a99e",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Oct 30, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c61fe144e7b7d250",
+          "expected": "offer",
+          "old_raw": null,
+          "new_raw": {
+            "label": "offer",
+            "stage": null,
+            "deadline": "Oct 24, 2026, 5:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cd5fac40365fee0c",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c968fcb71d84eadc",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c32ade3d0dcee32d",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c9db8b78e8bfcdd0",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cc95809966b56b97",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cc11fec108150b0a",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c83cf04ffc2a8dda",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c08bed32247b78b3",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cdffaf66ad8ffba4",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c34c553c1f891edd",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cf9a7fc5492c6cf4",
+          "expected": "rejection",
+          "old_raw": null,
+          "new_raw": {
+            "label": "rejection",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cf1ca6a3e4daf1df",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cdbb4cb308d40b8b",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c2a4649fead05f8f",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c2de8cb331a076d7",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb444e431e9d5594",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c8c96ef6890025b1",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c94a20a7311ce589",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb9f957aacad91d2",
+          "expected": "recruiting_event",
+          "old_raw": null,
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cba692dffc07d6e6",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": "Oct 31, 2026, 3:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c69c6a09f42ac41b",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c9f085751712a3ef",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": "Oct 31, 2026, 3:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c56334f8f70ebcd0",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "cb9136f97bbcd0ea",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c62e3d9390bbc191",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c61619d271bab1ce",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": "Oct 31, 2026, 3:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c44d83333fb245b5",
+          "expected": "info_request",
+          "old_raw": null,
+          "new_raw": {
+            "label": "info_request",
+            "stage": null,
+            "deadline": "Oct 31, 2026, 3:00 PM (America/Los_Angeles)",
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c3318bb9e0bbdb68",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": {
+            "label": "recruiting_event",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": false
+        },
+        {
+          "id": "cf20fb4b2ab2d572",
+          "expected": "other_job",
+          "old_raw": null,
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c0e9b7714ab9fb13",
+          "expected": "other_job",
+          "old_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "new_raw": null,
+          "change": "regressed",
+          "old_failure": false,
+          "new_failure": true
+        },
+        {
+          "id": "cd9966243b19ffe2",
+          "expected": "other_job",
+          "old_raw": null,
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c4d085c5dcb5be50",
+          "expected": "other_job",
+          "old_raw": null,
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c9be5e124e141d7a",
+          "expected": "other_job",
+          "old_raw": null,
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        },
+        {
+          "id": "c86b7bf1d02416ce",
+          "expected": "other_job",
+          "old_raw": null,
+          "new_raw": {
+            "label": "other_job",
+            "stage": null,
+            "deadline": null,
+            "event_start": null,
+            "event_end": null
+          },
+          "change": "improved",
+          "old_failure": true,
+          "new_failure": false
+        }
+      ]
+    }
+  ],
+  "failure_rows": 42,
+  "distinct_failure_emails": 42,
+  "integrity": {
+    "status": "PASS",
+    "checked_at": "2026-11-05T19:14:18.446Z",
+    "evaluated_commit": "99bb774296a277d40487a8926505a54bd5c7881e",
+    "native_exit_code": 0,
+    "selected_dev_emails": 231,
+    "complete_unique_rows": 295,
+    "task_counts": {
+      "T1": 64,
+      "T2": 210,
+      "T3": 21
+    },
+    "heldout_predictions": 0,
+    "checkpoint_equivalence": true,
+    "recomputed_metrics_match": true,
+    "frozen_source_and_corpus_preserved": true,
+    "prior_evaluation_and_audit_artifacts_preserved": true,
+    "terminal_failures": 2,
+    "attempt_records": 304,
+    "wording_family_overlap": 54,
+    "independent_holdout": false
+  }
+}

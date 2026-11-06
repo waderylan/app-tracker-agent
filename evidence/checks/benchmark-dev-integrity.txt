@@ -1,0 +1,14 @@
+DEVELOPMENT_BENCHMARK_RECORD_INTEGRITY
+exact_eligibility=PASS
+only_development_ids=PASS
+distinct_prediction_keys=PASS
+scorer_recomputed=PASS
+checkpoint_matches_results=PASS
+corpus_hashes_unchanged=PASS
+evaluated_sources_unchanged=PASS
+production_code_matches_baseline=PASS
+predictions=800
+model_call_failure_rows=0
+QUALITY_RESULT=see reports/development-evaluation.md; integrity PASS is not model qualification
+HELD_OUT_TEST_INFERENCE=NOT_RUN
+PASS

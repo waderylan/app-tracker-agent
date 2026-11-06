@@ -1,0 +1,367 @@
+TAP version 13
+# Subtest: outgoing canary detector blocks a planted leak before HTTP and logs only email ID/hit
+ok 1 - outgoing canary detector blocks a planted leak before HTTP and logs only email ID/hit
+  ---
+  duration_ms: 27.6351
+  type: 'test'
+  ...
+# Subtest: read-only SQLite scan covers stored transcripts and prompts without returning their text
+ok 2 - read-only SQLite scan covers stored transcripts and prompts without returning their text
+  ---
+  duration_ms: 80.8246
+  type: 'test'
+  ...
+# Subtest: eligible fixture payload and transcript scans have zero hits; detector catches contaminated transcripts
+ok 3 - eligible fixture payload and transcript scans have zero hits; detector catches contaminated transcripts
+  ---
+  duration_ms: 1.5142
+  type: 'test'
+  ...
+# Subtest: actual scheduled draft respects source time, tokenless output, signoff, approval compatibility and one follow-up per inbound
+ok 4 - actual scheduled draft respects source time, tokenless output, signoff, approval compatibility and one follow-up per inbound
+  ---
+  duration_ms: 2873.3335
+  type: 'test'
+  ...
+# Subtest: daily cap and failed notice recovery preserve existing intents; seed mode creates no follow-ups
+ok 5 - daily cap and failed notice recovery preserve existing intents; seed mode creates no follow-ups
+  ---
+  duration_ms: 1384.0181
+  type: 'test'
+  ...
+# Subtest: typed evaluate API parses complete probabilities, exact response model and usage
+ok 6 - typed evaluate API parses complete probabilities, exact response model and usage
+  ---
+  duration_ms: 313.8632
+  type: 'test'
+  ...
+# Subtest: malformed probability distributions fail closed and credit/rate/server failures retain status
+ok 7 - malformed probability distributions fail closed and credit/rate/server failures retain status
+  ---
+  duration_ms: 173.3958
+  type: 'test'
+  ...
+# Subtest: qualification needs held-out class minimums, classification bars, frozen threshold and dev calibration
+ok 8 - qualification needs held-out class minimums, classification bars, frozen threshold and dev calibration
+  ---
+  duration_ms: 53.4064
+  type: 'test'
+  ...
+# Subtest: high confidence avoids redundant NIM classification; temporal fields still use NIM
+ok 9 - high confidence avoids redundant NIM classification; temporal fields still use NIM
+  ---
+  duration_ms: 1736.5007
+  type: 'test'
+  ...
+# Subtest: low confidence uses NIM answer and miscalibrated confidence uses structural signals
+ok 10 - low confidence uses NIM answer and miscalibrated confidence uses structural signals
+  ---
+  duration_ms: 44.1112
+  type: 'test'
+  ...
+# Subtest: Jev failure falls to NIM, then provisional Gemma, then a logged queue
+ok 11 - Jev failure falls to NIM, then provisional Gemma, then a logged queue
+  ---
+  duration_ms: 49.1253
+  type: 'test'
+  ...
+# Subtest: domain/tracked-thread rules precede local triage; non-job summaries never reach cloud
+ok 12 - domain/tracked-thread rules precede local triage; non-job summaries never reach cloud
+  ---
+  duration_ms: 70.8964
+  type: 'test'
+  ...
+# Subtest: NIM classification receives only redacted jobs; outage uses provisional local classification then queues
+ok 13 - NIM classification receives only redacted jobs; outage uses provisional local classification then queues
+  ---
+  duration_ms: 1777.5983
+  type: 'test'
+  ...
+# Subtest: structural signals select NIM; invalid local extraction retries once before escalation
+ok 14 - structural signals select NIM; invalid local extraction retries once before escalation
+  ---
+  duration_ms: 193.9314
+  type: 'test'
+  ...
+# Subtest: deadline kinds and invalid temporal output are checked before acceptance
+ok 15 - deadline kinds and invalid temporal output are checked before acceptance
+  ---
+  duration_ms: 14.3559
+  type: 'test'
+  ...
+# Subtest: schema-valid irrelevant model times never create job deadlines or interview fields
+ok 16 - schema-valid irrelevant model times never create job deadlines or interview fields
+  ---
+  duration_ms: 7.5027
+  type: 'test'
+  ...
+# Subtest: a local subscription exclusion prevents a model triage false positive from reaching cloud
+ok 17 - a local subscription exclusion prevents a model triage false positive from reaching cloud
+  ---
+  duration_ms: 5.6006
+  type: 'test'
+  ...
+# Subtest: a schema-valid injected offer and deadline cannot create unsupported status facts
+ok 18 - a schema-valid injected offer and deadline cannot create unsupported status facts
+  ---
+  duration_ms: 7.7168
+  type: 'test'
+  ...
+# Subtest: actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert
+ok 19 - actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert
+  ---
+  duration_ms: 3255.185
+  type: 'test'
+  ...
+# Subtest: past seed events, invalid private search queries and failed note models cannot produce fake prep
+ok 20 - past seed events, invalid private search queries and failed note models cannot produce fake prep
+  ---
+  duration_ms: 572.8724
+  type: 'test'
+  ...
+# Subtest: a first live poll caches prep after its source classification when the clock advances
+ok 21 - a first live poll caches prep after its source classification when the clock advances
+  ---
+  duration_ms: 348.3933
+  type: 'test'
+  ...
+# DAY_REPLAY=PASS; real engine → fixture mail/calendar → native HTTP clients → poll/prep/alert → briefing/recap; repeated ticks and reset checked; no external account writes
+# Subtest: a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
+ok 22 - a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
+  ---
+  duration_ms: 25143.5234
+  type: 'test'
+  ...
+# Subtest: benchmark and production classification send the same enforced answer schema
+ok 23 - benchmark and production classification send the same enforced answer schema
+  ---
+  duration_ms: 1764.6335
+  type: 'test'
+  ...
+# Subtest: NIM rejects template-shaped answers and retains safe reasons and usage through retries
+ok 24 - NIM rejects template-shaped answers and retains safe reasons and usage through retries
+  ---
+  duration_ms: 17.3821
+  type: 'test'
+  ...
+# {"event":"cloud_payload_scan","email_id":"0123456789abcdef","hit":false}
+# Subtest: the production job factory configures the same strict NIM transport
+ok 25 - the production job factory configures the same strict NIM transport
+  ---
+  duration_ms: 95.6622
+  type: 'test'
+  ...
+# Subtest: NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content
+ok 26 - NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content
+  ---
+  duration_ms: 15.0512
+  type: 'test'
+  ...
+# Subtest: format enforcement applies to temporal and production writing schemas
+ok 27 - format enforcement applies to temporal and production writing schemas
+  ---
+  duration_ms: 34.5572
+  type: 'test'
+  ...
+# Subtest: provider-unsupported query uniqueness remains mandatory in local validation
+ok 28 - provider-unsupported query uniqueness remains mandatory in local validation
+  ---
+  duration_ms: 4.7267
+  type: 'test'
+  ...
+# Subtest: NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors
+ok 29 - NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors
+  ---
+  duration_ms: 11.9797
+  type: 'test'
+  ...
+# Subtest: explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
+ok 30 - explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
+  ---
+  duration_ms: 22.414
+  type: 'test'
+  ...
+# Subtest: native Ollama controls, NIM thinking switch, response identity and 404 backup
+ok 31 - native Ollama controls, NIM thinking switch, response identity and 404 backup
+  ---
+  duration_ms: 313.7361
+  type: 'test'
+  ...
+# Subtest: schema failure and timeouts produce sanitized failures
+ok 32 - schema failure and timeouts produce sanitized failures
+  ---
+  duration_ms: 86.693
+  type: 'test'
+  ...
+# Subtest: flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
+ok 33 - flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
+  ---
+  duration_ms: 98.1403
+  type: 'test'
+  ...
+# Subtest: benchmark application outputs match production source validation and UTC conversion
+ok 34 - benchmark application outputs match production source validation and UTC conversion
+  ---
+  duration_ms: 1790.43
+  type: 'test'
+  ...
+# Subtest: label-only adapters have no temporal denominator; raw and application labels remain distinct
+ok 35 - label-only adapters have no temporal denominator; raw and application labels remain distinct
+  ---
+  duration_ms: 4.8935
+  type: 'test'
+  ...
+# Subtest: scoring asks for active output fields rather than historical source timestamps
+ok 36 - scoring asks for active output fields rather than historical source timestamps
+  ---
+  duration_ms: 19.8506
+  type: 'test'
+  ...
+# Subtest: copy compliance distinguishes correct UTC arithmetic from copied source text
+ok 37 - copy compliance distinguishes correct UTC arithmetic from copied source text
+  ---
+  duration_ms: 3.1406
+  type: 'test'
+  ...
+# Subtest: confidence calibration uses the raw label/stage decision and does not blame source guards
+ok 38 - confidence calibration uses the raw label/stage decision and does not blame source guards
+  ---
+  duration_ms: 7.0068
+  type: 'test'
+  ...
+# Subtest: greeting/footer changes and an extra paragraph cannot hide a shared wording family
+ok 39 - greeting/footer changes and an extra paragraph cannot hide a shared wording family
+  ---
+  duration_ms: 24.7525
+  type: 'test'
+  ...
+# Subtest: a contaminated real test split is refused before any adapter inference
+ok 40 - a contaminated real test split is refused before any adapter inference
+  ---
+  duration_ms: 45.1961
+  type: 'test'
+  ...
+# Subtest: scoring counts model failures, checks class recall, extraction fields and confidence calibration
+ok 41 - scoring counts model failures, checks class recall, extraction fields and confidence calibration
+  ---
+  duration_ms: 35.2579
+  type: 'test'
+  ...
+# BENCHMARK_RUNNER=fixture verified; this check makes no real provider calls
+# Subtest: benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
+ok 42 - benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
+  ---
+  duration_ms: 6113.0459
+  type: 'test'
+  ...
+# Subtest: comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
+ok 43 - comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
+  ---
+  duration_ms: 7.0245
+  type: 'test'
+  ...
+# Subtest: failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
+ok 44 - failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
+  ---
+  duration_ms: 5337.9205
+  type: 'test'
+  ...
+# Subtest: the replay env file makes the prep search key available without importing unrelated file credentials
+ok 45 - the replay env file makes the prep search key available without importing unrelated file credentials
+  ---
+  duration_ms: 102.9709
+  type: 'test'
+  ...
+# REAL_PHASE2_POLL=PASS; actual HTTP clients and schemas, local scripted model server; no provider accuracy claim
+# Subtest: saved messages pass through real Phase 2 HTTP clients, poll, journal and comparison without truth input
+ok 46 - saved messages pass through real Phase 2 HTTP clients, poll, journal and comparison without truth input
+  ---
+  duration_ms: 14910.7509
+  type: 'test'
+  ...
+# CLI_ADAPTER_FACTORY=PASS; no model inference or account mutation in this check
+# Subtest: built-in adapter loads through the CLI runtime with the actual Phase 4 jobs
+ok 47 - built-in adapter loads through the CLI runtime with the actual Phase 4 jobs
+  ---
+  duration_ms: 1785.3969
+  type: 'test'
+  ...
+# Subtest: explicit employment offers survive source validation while injected/denied offers do not
+ok 48 - explicit employment offers survive source validation while injected/denied offers do not
+  ---
+  duration_ms: 74.7351
+  type: 'test'
+  ...
+# Subtest: start/finish endpoints are parsed without losing an independent take-home deadline
+ok 49 - start/finish endpoints are parsed without losing an independent take-home deadline
+  ---
+  duration_ms: 1568.3466
+  type: 'test'
+  ...
+# Subtest: explicit UTC/offset source instants override wrong model conversions
+ok 50 - explicit UTC/offset source instants override wrong model conversions
+  ---
+  duration_ms: 12.3472
+  type: 'test'
+  ...
+# Subtest: Pacific conversion follows event-date daylight saving rather than the email date or a fixed offset
+ok 51 - Pacific conversion follows event-date daylight saving rather than the email date or a fixed offset
+  ---
+  duration_ms: 13.7749
+  type: 'test'
+  ...
+# Subtest: 12 AM and 12 PM remain distinct without inventing an end time
+ok 52 - 12 AM and 12 PM remain distinct without inventing an end time
+  ---
+  duration_ms: 6.4474
+  type: 'test'
+  ...
+# Subtest: relative dates use the source receipt date while conversion uses the future event timezone
+ok 53 - relative dates use the source receipt date while conversion uses the future event timezone
+  ---
+  duration_ms: 7.9902
+  type: 'test'
+  ...
+# Subtest: separate interview range and work deadline remain distinct and cross UTC midnight correctly
+ok 54 - separate interview range and work deadline remain distinct and cross UTC midnight correctly
+  ---
+  duration_ms: 10.8147
+  type: 'test'
+  ...
+# Subtest: ambiguous DST fold, missing timezone, alternate slots and invented model dates are withheld for review
+ok 55 - ambiguous DST fold, missing timezone, alternate slots and invented model dates are withheld for review
+  ---
+  duration_ms: 34.013
+  type: 'test'
+  ...
+# Subtest: source instructions cannot support an offer/deadline; subscription recommendations remain local
+ok 56 - source instructions cannot support an offer/deadline; subscription recommendations remain local
+  ---
+  duration_ms: 7.0442
+  type: 'test'
+  ...
+# Subtest: explicitly canceled or rejected interviews do not become new appointments
+ok 57 - explicitly canceled or rejected interviews do not become new appointments
+  ---
+  duration_ms: 71.3866
+  type: 'test'
+  ...
+# Subtest: ambiguous source slots create one review notice and no calendar proposal in an actual poll
+ok 58 - ambiguous source slots create one review notice and no calendar proposal in an actual poll
+  ---
+  duration_ms: 779.1251
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33413.187
+
+NATIVE_EXIT=0
+PRIOR_FIXTURE_EVIDENCE_RESTORED=PASS
+PASS

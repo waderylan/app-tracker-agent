@@ -1,6 +1,8 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { root } from './runtime.ts';
+import { readArtifacts } from './artifacts.ts';
+import { auditCorpusFamilies } from './corpus-families.ts';
 
 export async function gate() {
   const lines: string[] = [];
@@ -16,7 +18,16 @@ export async function gate() {
   try { const data = JSON.parse(await readFile(join(root, realDelivery), 'utf8')); delivered = data.fixture === false && data.status === 'passed' && data.calendar_cleaned_up === true && Object.values(data.checks).every(v => v === true); } catch {}
   lines.push(`${delivered ? 'PASS' : 'PENDING'} ${realDelivery}`);
   const benchmarkPath = 'evidence/routing/benchmark-test.json';
-  try { const b = JSON.parse(await readFile(join(root, benchmarkPath), 'utf8')); scored = b.fixture === false && b.status === 'complete' && b.split === 'test' && b.results.length > 0; } catch {}
+  let integrityReady=false;
+  try {
+    const rows=(await readFile(join(root,'simulator/data/corpus-index.jsonl'),'utf8')).trim().split(/\r?\n/).map(line=>JSON.parse(line));
+    const events=JSON.parse(await readFile(join(root,'simulator/data/corpus-plan.json'),'utf8'));
+    const current=auditCorpusFamilies(rows,events,await readArtifacts(join(root,'simulator/data/corpus')));
+    integrityReady=current.qualification_ready;
+    const b = JSON.parse(await readFile(join(root, benchmarkPath), 'utf8'));
+    scored = b.v===2&&b.fixture === false && b.status === 'complete' && b.split === 'test' && b.results.length > 0&&b.corpus_integrity?.qualification_ready===true&&b.corpus_integrity?.corpus_sha256===current.corpus_sha256&&integrityReady;
+  } catch {}
+  lines.push(`CORPUS_FAMILY_ISOLATION=${integrityReady?'PASS':'BLOCKED_OR_UNVERIFIED'}`);
   lines.push(`${scored ? 'PRESENT_REQUIRES_SCORE_REVIEW' : 'MISSING'} ${benchmarkPath}`);
   const report = await readFile(join(root, 'reports/performance-comparison.md'), 'utf8');
   const reportComplete = scored && !report.includes('Not measured') && !report.includes('Pending Phase 2');

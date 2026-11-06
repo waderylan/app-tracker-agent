@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-11-05T17:34:44.993Z",
+  "finished_at": "2026-11-05T17:59:39.002Z",
+  "native_exit_code": 0,
+  "signal": null,
+  "stderr_present": false,
+  "command": {
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "args": [
+      "--no-warnings",
+      "simulator/src/cli.ts",
+      "benchmark",
+      "--model-adapter",
+      "phase2",
+      "--models",
+      "gemma-e4b,nim,jev",
+      "--env-file",
+      "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\HW3\\deploy\\.env",
+      "--split",
+      "dev",
+      "--threshold",
+      "0.8",
+      "--output",
+      "evidence/routing/benchmark-dev-after-fixes.json",
+      "--report",
+      "reports/development-evaluation-after-fixes.md",
+      "--execute",
+      "--confirm-scored"
+    ]
+  }
+}

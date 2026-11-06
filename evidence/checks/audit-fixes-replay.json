@@ -1,0 +1,343 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-04T04:27:09.916Z",
+  "code_commit": "c65546d1407f9c589169f212f3d122bda8e049e0",
+  "method": "Actual saved development source messages and raw model predictions replayed through current application/scorer code. No fresh inference, credentials or external account effects.",
+  "regression_cases": 16,
+  "results": [
+    {
+      "id": "cfebe5bb90c26f9c",
+      "adapter": "gemma-e4b",
+      "category": "finish_time_parser",
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "actual": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "pass": true
+    },
+    {
+      "id": "c1dcd7a3cd57ddae",
+      "adapter": "gemma-e4b",
+      "category": "finish_time_parser",
+      "expected": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "actual": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "pass": true
+    },
+    {
+      "id": "c04e23cd4b338c59",
+      "adapter": "gemma-e4b",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "cc374d8d57d19339",
+      "adapter": "gemma-e4b",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "cb9b80b941f7d861",
+      "adapter": "gemma-e4b",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "caae9e5442b5a99e",
+      "adapter": "gemma-e4b",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-31T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-31T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "c61fe144e7b7d250",
+      "adapter": "gemma-e4b",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-25T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-25T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "ca116ab675b4d968",
+      "adapter": "gemma-e4b",
+      "category": "historical_event_scoring",
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "cfebe5bb90c26f9c",
+      "adapter": "nim",
+      "category": "finish_time_parser",
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "actual": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "pass": true
+    },
+    {
+      "id": "c1dcd7a3cd57ddae",
+      "adapter": "nim",
+      "category": "finish_time_parser",
+      "expected": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "actual": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "pass": true
+    },
+    {
+      "id": "c04e23cd4b338c59",
+      "adapter": "nim",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "cc374d8d57d19339",
+      "adapter": "nim",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "cb9b80b941f7d861",
+      "adapter": "nim",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "caae9e5442b5a99e",
+      "adapter": "nim",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-31T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-31T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "c61fe144e7b7d250",
+      "adapter": "nim",
+      "category": "genuine_offer_guard",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-25T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-10-25T00:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    },
+    {
+      "id": "ca116ab675b4d968",
+      "adapter": "nim",
+      "category": "historical_event_scoring",
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "pass": true
+    }
+  ],
+  "holdout_guard": {
+    "pass": true,
+    "corpus_emails": 792,
+    "detected_families": 76,
+    "overlapping_families": 54,
+    "qualification_ready": false,
+    "refused_before_inference": true,
+    "inference_calls": 0
+  },
+  "limits": [
+    "Recorded-response replay establishes deterministic code/scorer corrections, not new model accuracy.",
+    "Acknowledgement/out-of-office classification improvements still require a real development rerun.",
+    "Existing corpus remains overlapping; no final-test data or qualification result was created."
+  ]
+}

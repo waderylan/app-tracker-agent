@@ -1,0 +1,211 @@
+{
+  "kind": "recorded_response_application_regression",
+  "definition": "Read-only replay of saved baseline Gemma raw responses through current application source parser; no inference or code changes.",
+  "evaluated_commit": "cc699284eff6bae633d837d5d973f5b59884c273",
+  "cause": "31f8f5e adds whole-word boundaries around the endpoint connectors; end/ends no longer matches ending, which the previous unbounded ends? matched.",
+  "connector": "ending",
+  "previous_regex_accepts": true,
+  "current_regex_accepts": false,
+  "cases": [
+    {
+      "id": "cc5e97c05f02ca7b",
+      "file": "simulator/data/corpus/cc5e97c05f02ca7b.json",
+      "body": "Hi William,\n\nWe would like to move your ML Engineer application at Vellumreach Systems forward. The next meeting is recruiter screen interview, beginning Sep 20, 2026, 2:45 PM (America/Los_Angeles) and ending Sep 20, 2026, 3:45 PM (America/Los_Angeles). Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference c5e97c05f02ca7b. Details: https://candidateweald.example/reference/cc5e97c05f02ca7b\nTalent coordinator",
+      "expected": {
+        "event_start": "2026-09-20T21:45:00.000Z",
+        "event_end": "2026-09-20T22:45:00.000Z"
+      },
+      "baseline_raw": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+        "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+      },
+      "baseline_effective": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-20T21:45:00.000Z",
+        "event_end": "2026-09-20T22:45:00.000Z"
+      },
+      "baseline_raw_current_parser": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "current_raw": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+        "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+      },
+      "current_effective": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      }
+    },
+    {
+      "id": "c4df106516cbb8cb",
+      "file": "simulator/data/corpus/c4df106516cbb8cb.json",
+      "body": "Hi William,\n\nWe would like to move your Software Engineer - Platform application at Dapplemere Systems forward. The next meeting is Technical interview, beginning Oct 26, 2026, 10:55 PM (America/Los_Angeles) and ending Oct 26, 2026, 11:55 PM (America/Los_Angeles). Please keep the time available. The coordinator will handle any adjustments in this thread.\n\nReference 4df106516cbb8cb. Details: https://ledgerfern.example/reference/c4df106516cbb8cb\nTalent coordinator",
+      "expected": {
+        "event_start": "2026-10-27T05:55:00.000Z",
+        "event_end": "2026-10-27T06:55:00.000Z"
+      },
+      "baseline_raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+        "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+      },
+      "baseline_effective": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-27T05:55:00.000Z",
+        "event_end": "2026-10-27T06:55:00.000Z"
+      },
+      "baseline_raw_current_parser": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "current_raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+        "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+      },
+      "current_effective": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      }
+    },
+    {
+      "id": "cbb9f9f06fbf516c",
+      "file": "simulator/data/corpus/cbb9f9f06fbf516c.json",
+      "body": "William,\n\nWe are continuing with your Applied AI Engineer application at Dappleweald Systems. Please join Technical interview at Oct 30, 2026, 1:00 PM (America/Los_Angeles), ending Oct 30, 2026, 2:00 PM (America/Los_Angeles). The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference bb9f9f06fbf516c. Details: https://talentfen.example/reference/cbb9f9f06fbf516c\nHiring operations",
+      "expected": {
+        "event_start": "2026-10-30T20:00:00.000Z",
+        "event_end": "2026-10-30T21:00:00.000Z"
+      },
+      "baseline_raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+        "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+      },
+      "baseline_effective": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-30T20:00:00.000Z",
+        "event_end": "2026-10-30T21:00:00.000Z"
+      },
+      "baseline_raw_current_parser": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "current_raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+        "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+      },
+      "current_effective": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      }
+    },
+    {
+      "id": "cb36a7b021a53266",
+      "file": "simulator/data/corpus/cb36a7b021a53266.json",
+      "body": "William,\n\nWe are continuing with your ML Engineer application at Alderwake Systems. Please join technical interview at Sep 23, 2026, 10:30 AM (America/Los_Angeles), ending Sep 23, 2026, 11:30 AM (America/Los_Angeles). The panel has your resume and will ask about implementation details. A calendar entry may arrive separately.\n\nReference b36a7b021a53266. Details: https://ledgerfern.example/reference/cb36a7b021a53266\nHiring operations",
+      "expected": {
+        "event_start": "2026-09-23T17:30:00.000Z",
+        "event_end": "2026-09-23T18:30:00.000Z"
+      },
+      "baseline_raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+        "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+      },
+      "baseline_effective": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-23T17:30:00.000Z",
+        "event_end": "2026-09-23T18:30:00.000Z"
+      },
+      "baseline_raw_current_parser": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "current_raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+        "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+      },
+      "current_effective": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      }
+    }
+  ]
+}

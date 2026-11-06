@@ -1,0 +1,74 @@
+{
+  "kind": "live_synthetic_production_schema_probes",
+  "evaluated_commit": "99bb774296a277d40487a8926505a54bd5c7881e",
+  "status": "PASS",
+  "scope": "Actual shared NIM client; synthetic facts only; no job execution, account writes, messages or deployment; not benchmark predictions",
+  "records": [
+    {
+      "task": "times",
+      "at": "2026-11-05T18:59:06.891Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "deadline": null,
+        "event_start": "November 10, 2026 at 10:00 AM America/Los_Angeles",
+        "event_end": "November 10, 2026 at 11:00 AM America/Los_Angeles"
+      },
+      "tokens_in": 110,
+      "tokens_out": 72,
+      "latency_ms": 1604.4392999999995
+    },
+    {
+      "task": "brief_job",
+      "at": "2026-11-05T18:59:09.094Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "text": "The fictional application has successfully passed the initial compliance screening and is currently undergoing performance benchmarking. The review team has requested additional documentation regarding scalability protocols, which has been submitted and is under evaluation."
+      },
+      "tokens_in": 55,
+      "tokens_out": 47,
+      "latency_ms": 1002.6426000000001
+    },
+    {
+      "task": "prep_queries",
+      "at": "2026-11-05T18:59:11.299Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "queries": [
+          "Python SQL developer interview questions",
+          "Python SQL technical interview questions"
+        ]
+      },
+      "tokens_in": 58,
+      "tokens_out": 26,
+      "latency_ms": 753.9985999999999
+    },
+    {
+      "task": "prep_notes",
+      "at": "2026-11-05T18:59:13.505Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "notes": "Python functions encapsulate logic for reuse, while SQL joins horizontally merge data from multiple tables based on related columns. Both are fundamental to their respective domains for organizing and combining information efficiently."
+      },
+      "tokens_in": 65,
+      "tokens_out": 45,
+      "latency_ms": 842.480599999999
+    },
+    {
+      "task": "followup_draft",
+      "at": "2026-11-05T18:59:15.715Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "subject": "Status Enquiry: Application Review",
+        "body": "Could you please provide an update on the current status of the application review? Thank you."
+      },
+      "tokens_in": 67,
+      "tokens_out": 38,
+      "latency_ms": 918.4799999999996
+    }
+  ]
+}

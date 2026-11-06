@@ -4,37 +4,37 @@ TAP version 13
 # Subtest: new mail cannot header-link to a record removed by a provisional correction
 ok 1 - new mail cannot header-link to a record removed by a provisional correction
   ---
-  duration_ms: 818.0362
+  duration_ms: 382.6868
   type: 'test'
   ...
 # Subtest: NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal
 ok 2 - NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal
   ---
-  duration_ms: 379.8493
+  duration_ms: 131.5656
   type: 'test'
   ...
 # Subtest: stage/time corrections invalidate the old poll proposal while retaining later human status corrections
 ok 3 - stage/time corrections invalidate the old poll proposal while retaining later human status corrections
   ---
-  duration_ms: 373.2506
+  duration_ms: 162.1228
   type: 'test'
   ...
 # Subtest: rechecking a provisional outreach as an application corrects its origin
 ok 4 - rechecking a provisional outreach as an application corrects its origin
   ---
-  duration_ms: 110.5281
+  duration_ms: 60.6745
   type: 'test'
   ...
 # Subtest: a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls
 ok 5 - a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls
   ---
-  duration_ms: 269.4602
+  duration_ms: 148.6425
   type: 'test'
   ...
 # Subtest: corrected replay preserves later real messages and removes a record created solely by a wrong provisional label
 ok 6 - corrected replay preserves later real messages and removes a record created solely by a wrong provisional label
   ---
-  duration_ms: 100.0597
+  duration_ms: 62.8047
   type: 'test'
   ...
 1..6
@@ -45,6 +45,6 @@ ok 6 - corrected replay preserves later real messages and removes a record creat
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4241.5425
+# duration_ms 2504.1326
 
 PASS

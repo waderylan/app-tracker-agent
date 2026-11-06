@@ -1,0 +1,162 @@
+{
+  "kind": "synthetic_development_diagnostic_not_benchmark",
+  "scope": "Diagnostic inference only on development examples plus synthetic format-control check; no application edits, benchmark replacement, held-out inference or deployment.",
+  "same_four_case_ids": [
+    "c4aa26901118e562",
+    "cfebe5bb90c26f9c",
+    "cc374d8d57d19339",
+    "cb9b80b941f7d861"
+  ],
+  "current_vs_sentence_variants": {
+    "current": {
+      "usable": 0,
+      "total": 4
+    },
+    "old_format_sentence": {
+      "usable": 2,
+      "total": 4
+    },
+    "explicit_answer_format": {
+      "usable": 4,
+      "total": 4
+    }
+  },
+  "historical_and_api_variants": {
+    "original_instructions": {
+      "usable": 4,
+      "total": 4
+    },
+    "original_task_new_format_sentence": {
+      "usable": 3,
+      "total": 4
+    },
+    "current_api_json_schema": {
+      "usable": 4,
+      "total": 4
+    },
+    "current_api_guided_json": {
+      "usable": 4,
+      "total": 4
+    }
+  },
+  "six_case_instruction_comparison": {
+    "current": {
+      "usable": 2,
+      "total": 6
+    },
+    "old_format_sentence": {
+      "usable": 4,
+      "total": 6
+    },
+    "explicit_answer_format": {
+      "usable": 6,
+      "total": 6
+    }
+  },
+  "format_enforcement_control": [
+    {
+      "mode": "json_object",
+      "accepted": false,
+      "content": "{\"probe\":\"loose\"}",
+      "finish_reason": "stop"
+    },
+    {
+      "mode": "json_schema",
+      "accepted": true,
+      "content": "{\"probe\":\"constrained\"}",
+      "finish_reason": "stop"
+    }
+  ],
+  "cause": "The model returns a JSON-schema-like wrapper containing answer values under properties. Existing validation correctly rejects that shape, but logs it as invalid_json and discards response details. Prompt changes trigger the behavior with the unchanged client configured only for arbitrary JSON.",
+  "proposal": "Keep current category definitions, explicitly request the answer object, and use the provider json_schema response format to constrain the output. Preserve application validation and add non-sensitive rejection details.",
+  "historical_limit": "Original rejected benchmark replies were not retained, so not every one of the 121 historical failures can be individually assigned this cause.",
+  "reproduced_examples": [
+    {
+      "id": "cfebe5bb90c26f9c",
+      "task": "T2",
+      "accepted": false,
+      "content": "{\n  \"type\": \"object\",\n  \"required\": [\"label\", \"stage\", \"deadline\", \"event_start\", \"event_end\"],\n  \"properties\": {\n    \"label\": \"invite\",\n    \"stage\": \"recruiter_screen\",\n    \"deadline\": null,\n    \"event_start\": \"Sep 18, 2026, 1:30 PM (America/Los_Angeles)\",\n    \"event_end\": \"Sep 18, 2026, 2:30 PM (America/Los_Angeles)\"\n  }\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1231,
+        "completion_tokens": 126,
+        "total_tokens": 1357,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        }
+      },
+      "validation_reasons": [
+        "required",
+        "boolean",
+        "boolean",
+        "boolean",
+        "additionalProperties"
+      ]
+    },
+    {
+      "id": "cc374d8d57d19339",
+      "task": "T2",
+      "accepted": false,
+      "content": "{\n  \"type\": \"object\",\n  \"required\": [\"label\", \"stage\", \"deadline\", \"event_start\", \"event_end\"],\n  \"properties\": {\n    \"label\": \"offer\",\n    \"stage\": null,\n    \"deadline\": \"Nov 4, 2026, 5:00 PM (America/Los_Angeles)\",\n    \"event_start\": null,\n    \"event_end\": null\n  }\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1215,
+        "completion_tokens": 96,
+        "total_tokens": 1311,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        }
+      },
+      "validation_reasons": [
+        "required",
+        "boolean",
+        "boolean",
+        "boolean",
+        "additionalProperties"
+      ]
+    },
+    {
+      "id": "ccf9f4214e185d3f",
+      "task": "T2",
+      "accepted": false,
+      "content": "{\n  \"type\": \"object\",\n  \"required\": [\"label\", \"stage\", \"deadline\", \"event_start\", \"event_end\"],\n  \"properties\": {\n    \"label\": \"application_received\",\n    \"stage\": null,\n    \"deadline\": null,\n    \"event_start\": null,\n    \"event_end\": null\n  }\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1196,
+        "completion_tokens": 75,
+        "total_tokens": 1271,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        }
+      },
+      "validation_reasons": [
+        "required",
+        "boolean",
+        "boolean",
+        "boolean",
+        "additionalProperties"
+      ]
+    }
+  ]
+}

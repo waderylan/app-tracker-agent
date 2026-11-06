@@ -7,6 +7,7 @@ import { assessJevQualification,calibrate,jevPolicy } from '../../router/gate.ts
 import { createRouter } from '../../router/router.ts';
 import { createTasks,taskSchemas,PendingWork } from '../../pipeline/src/tasks.ts';
 import { ModelError } from '../../router/clients.ts';
+import { decisionInstruction,labelCriteria,stageCriteria } from '../../pipeline/src/core/classification.ts';
 import { canaryGuard } from '../../router/canary.ts';
 import { modelServer } from '../fixtures/phase2/http.ts';
 import { scriptedClient,fixtureMail as mail,fixtureDomains as domains,classification,fixtureBodies } from '../fixtures/phase2/models.ts';
@@ -21,6 +22,14 @@ test('typed evaluate API parses complete probabilities, exact response model and
   const reply=await createJevClient({apiKey:'fixture',baseUrl:server.baseUrl,scan:canaryGuard([])}).complete(req);
   assert.equal(reply.model,'typesafe-ai/jev-response');assert.equal(reply.value.stage,'technical');assert.equal(reply.confidence,1);assert.equal(reply.tokens_in,123);
   assert.equal(server.requests[0].path,'/evaluate');assert.equal(server.requests[0].payload.messages,undefined);assert.equal(Object.keys(server.requests[0].payload.questions.label.criteria).length,labels.length);
+  assert.ok(server.requests[0].payload.questions.label.instructions.includes(decisionInstruction));
+  assert.ok(server.requests[0].payload.questions.label.instructions.includes(req.instruction));
+  assert.deepEqual(server.requests[0].payload.questions.label.criteria,labelCriteria);
+  assert.deepEqual(server.requests[0].payload.questions.stage.criteria,{...stageCriteria,none:'Not an invite.'});
+  assert.match(server.requests[0].payload.questions.label.criteria.application_received,/extra documents/);
+  assert.match(server.requests[0].payload.questions.label.criteria.other_job,/out-of-office/);
+  assert.equal(server.requests[0].payload.questions.stage.criteria.behavioral,undefined);
+  assert.equal(server.requests[0].payload.questions.stage.criteria.final,undefined);
   assert.ok(!server.requests[0].payload.state.includes('jobs@fable.example'));
  }finally{await server.close();}
 });
@@ -39,7 +48,13 @@ test('qualification needs held-out class minimums, classification bars, frozen t
  assert.equal(jevPolicy({gatePassed:true,threshold:0.7},qualification).primary,'nim');
  for(const invalid of [{...qualification,split:'dev'},{...qualification,threshold_frozen:false},{...qualification,label_accuracy:0.89},{...qualification,recall:{...qualification.recall,offer:0.94}},{...qualification,counts:{...qualification.counts,invite:49}}])assert.equal(assessJevQualification(invalid).qualified,false);
  const bins=calibrate([{confidence:0.95,correct:false},{confidence:0.95,correct:true}]);
- assert.equal(assessJevQualification({...qualification,calibration:{split:'dev',bins}}).mode,'structural');
+ assert.equal(assessJevQualification({...qualification,calibration:{split:'dev',target:'raw_label_and_stage',bins}}).mode,'structural');
+ for(const invalid of [
+  {...qualification,corpus_integrity:undefined},
+  {...qualification,corpus_integrity:{...qualification.corpus_integrity,overlapping_family_count:1}},
+  {...qualification,corpus_integrity:{...qualification.corpus_integrity,corpus_sha256:'b'.repeat(64)}},
+  {...qualification,calibration:{...qualification.calibration,target:'label_only'}},
+ ])assert.equal(assessJevQualification(invalid).qualified,false);
 });
 function setup(options:{confidence?:number;report?:any;jevFailure?:boolean;nimFailure?:boolean;gemmaFailure?:boolean;label?:string;stage?:string|null;gate?:boolean}={}){
  const logs:any[]=[];
@@ -59,7 +74,7 @@ test('high confidence avoids redundant NIM classification; temporal fields still
 });
 test('low confidence uses NIM answer and miscalibrated confidence uses structural signals',async()=>{
  const low=setup({confidence:0.79});assert.equal((await low.tasks.classify(offerMail)).label,'offer');assert.equal(low.logs[0].escalated,true);assert.equal(low.logs[1].fallback_from,'jev');
- const badCalibration={...qualification,calibration:{split:'dev',bins:[{count:30,meanConfidence:0.99,accuracy:0.7}]}};
+ const badCalibration={...qualification,calibration:{split:'dev',target:'raw_label_and_stage',bins:[{count:30,meanConfidence:0.99,accuracy:0.7}]}};
  const structural=setup({report:badCalibration});assert.equal((await structural.tasks.classify({...mail,body:'Software Engineer or Data Scientist. '+fixtureBodies.offer})).label,'offer');assert.ok(structural.logs[0].signals.includes('multi_role'));assert.equal(structural.logs[0].escalated,true);
  const noSignal=setup({report:badCalibration,confidence:0.2});assert.equal((await noSignal.tasks.classify(mail)).label,'application_received');assert.equal(noSignal.nim.requests.length,0);
 });

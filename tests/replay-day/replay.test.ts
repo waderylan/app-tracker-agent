@@ -25,7 +25,7 @@ test('a simulator day drives actual HTTP routing, prep, alerts and reports; rese
  const scans:any[]=[],cloudInputs:string[]=[];
  const scan=canaryGuard(noise.canaries,row=>{scans.push(row);});
  const server=await modelServer((path,payload)=>{
-  const schema=path==='/api/chat'?payload.format:JSON.parse(payload.messages[0].content.split('Return JSON matching this schema: ')[1]);
+  const schema=path==='/api/chat'?payload.format:payload.response_format.json_schema.schema;
   const input=payload.messages[1].content;if(path!=='/api/chat')cloudInputs.push(input);
   let value:any;
   if(schema.properties.triage)value={triage:'not_job'};

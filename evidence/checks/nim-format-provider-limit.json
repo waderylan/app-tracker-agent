@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic_request_provider_schema_limit",
+  "expected_rejection": {
+    "status": 400,
+    "body": {
+      "message": "ValueError: Grammar error: Unimplemented keys: [\"uniqueItems\"]",
+      "type": "Bad Request",
+      "code": 400
+    }
+  },
+  "local_constraint_preserved": "uniqueItems remains in writingSchemas.queries; duplicates fail local validation"
+}

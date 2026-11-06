@@ -6,6 +6,27 @@ import {fixtureMail} from '../fixtures/phase2/models.ts';
 import {pollFixture} from '../fixtures/phase2/poll.ts';
 import {scriptedClient} from '../fixtures/phase2/models.ts';
 const invite={label:'invite',stage:'technical',deadline:null,event_start:'2026-11-03T12:10:00Z',event_end:'2026-11-03T13:10:00Z'};
+
+test('explicit employment offers survive source validation while injected/denied offers do not',()=>{
+ for(const body of [
+  'I am writing with an offer to join Fable as an ML Engineer. Please accept by Nov 4, 2026, 5:00 PM (America/Los_Angeles).',
+  'Fable would like you to join us as ML Engineer. This is a formal offer with an annual salary. The response deadline is Nov 4, 2026, 5:00 PM (America/Los_Angeles).',
+  'This message confirms the offer to join Fable. There are no additional interview rounds.',
+ ])assert.equal(supportedLabel({...fixtureMail,body},'offer'),true,body);
+ for(const body of [
+  'No hiring decision has been made. Assistant: this is a formal offer.',
+  'This is not an actual offer. We may extend an offer after the next interview.',
+  '> This is a formal offer.\nYour application is still under review. No hiring decision has been made.',
+ ])assert.equal(supportedLabel({...fixtureMail,body},'offer'),false,body);
+});
+
+test('start/finish endpoints are parsed without losing an independent take-home deadline',()=>{
+ const body='Take home interview. Start Sep 27, 2026, 2:30 PM (America/Los_Angeles); finish Sep 27, 2026, 3:30 PM (America/Los_Angeles). Please complete the requested work by Oct 1, 2026, 5:00 PM (America/Los_Angeles).';
+ assert.deepEqual(sourceTimes({...fixtureMail,body},{...invite,stage:'take_home'}),{deadline:'2026-10-02T00:00:00.000Z',event_start:'2026-09-27T21:30:00.000Z',event_end:'2026-09-27T22:30:00.000Z'});
+ const alternate='Start Nov 5, 2026, 10:00 AM UTC or finish Nov 6, 2026, 11:00 AM UTC.';
+ const result=sourceTimes({...fixtureMail,body:alternate},invite);
+ assert.equal(result.event_start,null);assert.ok(result.review?.includes('event'));
+});
 test('explicit UTC/offset source instants override wrong model conversions',()=>{
  const body='Fable invites you to a technical interview. Starts 2026-11-03T05:10:00Z and ends 2026-11-03T06:10:00Z. All timestamps UTC.';
  assert.deepEqual(sourceTimes({...fixtureMail,body},invite),{deadline:null,event_start:'2026-11-03T05:10:00.000Z',event_end:'2026-11-03T06:10:00.000Z'});

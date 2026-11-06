@@ -1,0 +1,226 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-04T04:28:13.221Z",
+  "code_commit": "c65546d1407f9c589169f212f3d122bda8e049e0",
+  "fix_commit": "31f8f5e",
+  "commands": [
+    "node tests/check.ts temporal",
+    "node tests/check.ts jev",
+    "node tests/check.ts model-tasks",
+    "node tests/check.ts sim-benchmark",
+    "node tests/check.ts sim-corpus",
+    "node simulator/integration.ts verify",
+    "node pipeline/phase4.ts verify",
+    "node tests/check.ts phase3",
+    "node --no-warnings scratch/phase5-fix-validation/replay.mjs"
+  ],
+  "scope": "Controlled local regressions, loopback HTTP, recorded-response replay and current-corpus refusal check; no real-model evaluation or external account writes.",
+  "suites": [
+    {
+      "suite": "temporal",
+      "path": "evidence/checks/temporal.txt",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "jev",
+      "path": "evidence/checks/jev.txt",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "suite": "model-tasks",
+      "path": "evidence/checks/model-tasks.txt",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "sim-benchmark",
+      "path": "evidence/checks/sim-benchmark.txt",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "sim-corpus",
+      "path": "evidence/checks/sim-corpus.txt",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "transitions",
+      "path": "evidence/checks/transitions.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "reducer",
+      "path": "evidence/checks/reducer.txt",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "redaction",
+      "path": "evidence/checks/redaction.txt",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "linking",
+      "path": "evidence/checks/linking.txt",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "router",
+      "path": "evidence/checks/router.txt",
+      "tests": 4,
+      "passed": true
+    },
+    {
+      "suite": "canary-scan",
+      "path": "evidence/checks/canary-scan.txt",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "sources",
+      "path": "evidence/checks/sources.txt",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "suite": "poll-fixture",
+      "path": "evidence/checks/poll-fixture.txt",
+      "tests": 10,
+      "passed": true
+    },
+    {
+      "suite": "calendar-match",
+      "path": "evidence/checks/calendar-match.txt",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "phase2-regressions",
+      "path": "evidence/checks/phase2-regressions.txt",
+      "tests": 42,
+      "passed": true
+    },
+    {
+      "suite": "simulator",
+      "path": "evidence/checks/simulator.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "sim-validate-tool",
+      "path": "evidence/checks/sim-validate-tool.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "sim-validate",
+      "path": "evidence/checks/sim-validate.txt",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "sim-delivery",
+      "path": "evidence/checks/sim-delivery.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "sim-advance",
+      "path": "evidence/checks/sim-advance.txt",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "sim-ui",
+      "path": "evidence/checks/sim-ui.txt",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "sim-integration",
+      "path": "evidence/checks/sim-integration.txt",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "alerts",
+      "path": "evidence/checks/alerts.txt",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "suite": "gaps",
+      "path": "evidence/checks/gaps.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "briefing",
+      "path": "evidence/checks/briefing.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "recap",
+      "path": "evidence/checks/recap.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "cron-boot",
+      "path": "evidence/checks/cron-boot.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "prep",
+      "path": "evidence/checks/prep.txt",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "followups",
+      "path": "evidence/checks/followups.txt",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "recheck",
+      "path": "evidence/checks/recheck.txt",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "suite": "replay-day",
+      "path": "evidence/checks/replay-day.txt",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "phase3",
+      "path": "evidence/checks/phase3.txt",
+      "tests": 28,
+      "passed": true
+    }
+  ],
+  "unique_saved_test_count": 185,
+  "integration_gate": "PASS",
+  "recorded_failure_replay": {
+    "cases": 16,
+    "result": "PASS",
+    "path": "evidence/checks/audit-fixes-replay.json"
+  },
+  "source_corpus_and_original_results_unchanged": true,
+  "implementation_changes_needed": false,
+  "real_provider_inference": "NOT_RUN",
+  "heldout_inference": "NOT_RUN",
+  "hosted_deployment": "NOT_RUN",
+  "model_quality_improvement": "NOT_MEASURED",
+  "independent_holdout": "BLOCKED: current corpus contains reused development/test wording"
+}

@@ -43,7 +43,8 @@ test('benchmark never gives truth to adapters or overwrites a scored reservation
   await assert.rejects(() => benchmark({ ...options, fixture: false, output: join(directory, 'real.json') }), /Fixture adapter/);
   const saved = JSON.parse(await readFile(options.output, 'utf8'));
   assert.equal(saved.status, 'complete');
-  console.log('BENCHMARK_RUNNER=fixture verified; real scored benchmark not run; no model clients in Phase 2');
+  assert.deepEqual((await readFile(`${options.output}.rows.jsonl`, 'utf8')).trim().split('\n').map(JSON.parse), saved.results);
+  console.log('BENCHMARK_RUNNER=fixture verified; this check makes no real provider calls');
 });
 
 test('comparison distinguishes missed processing, wrong labels, leaks and unapproved sends', () => {
@@ -56,4 +57,19 @@ test('comparison distinguishes missed processing, wrong labels, leaks and unappr
   assert.equal(result.canary_scan.hits, 1);
   assert.deepEqual(result.unapproved_sends, ['unapproved']);
   assert.equal(compare(delivered, []).triage.job.missing, 1);
+});
+
+test('failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'a3-benchmark-failure-'));
+  const corpus = makeCorpus(makePlan());
+  const row = corpus.rows.find(r => r.split === 'dev' && !r.rule_decided)!;
+  const adapter = { name: 'fixture', fixture: true, tasks: ['T1'], async infer() { throw Object.assign(new Error('private-provider-diagnostic'), { outcome: '429', status: 429, benchmarkAttempts: [{ outcome: '429', model: null }] }); } };
+  const output = join(directory, 'failure.json');
+  const report = await benchmark({ rows: [row], events: corpus.events, artifacts: await readArtifacts('simulator/data/corpus'), adapters: [adapter], split: 'dev', output, execute: true, fixture: true });
+  assert.equal(report.summary[0].total, 1);
+  assert.equal(report.summary[0].correct, 0);
+  assert.equal(report.summary[0].errors, 1);
+  assert.deepEqual(report.results[0].failure, { outcome: '429', status: 429 });
+  assert.equal((await readFile(output, 'utf8')).includes('private-provider-diagnostic'), false);
+  assert.deepEqual(JSON.parse((await readFile(`${output}.rows.jsonl`, 'utf8')).trim()), JSON.parse(JSON.stringify(report.results[0])));
 });

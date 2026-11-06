@@ -1,0 +1,78 @@
+{
+  "kind": "live_synthetic_production_schema_probes",
+  "evaluated_commit": "ede81f4bacaf716708ad4446258b4f1dce75630d",
+  "status": "FAIL",
+  "scope": "Actual shared NIM client; synthetic facts only; no job execution, account writes, messages or deployment; not benchmark predictions",
+  "records": [
+    {
+      "task": "times",
+      "at": "2026-11-05T18:56:01.869Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "deadline": "November 10, 2026 at 10:00 AM America/Los_Angeles",
+        "event_start": "November 10, 2026 at 10:00 AM America/Los_Angeles",
+        "event_end": "November 10, 2026 at 11:00 AM America/Los_Angeles"
+      },
+      "tokens_in": 110,
+      "tokens_out": 96,
+      "latency_ms": 1559.4996
+    },
+    {
+      "task": "brief_job",
+      "at": "2026-11-05T18:56:04.076Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "text": "The fictional application has been submitted and is currently under review. The review process typically takes 5-7 business days for initial assessment."
+      },
+      "tokens_in": 55,
+      "tokens_out": 35,
+      "latency_ms": 8769.4996
+    },
+    {
+      "task": "prep_queries",
+      "at": "2026-11-05T18:56:12.849Z",
+      "status": "FAIL",
+      "outcome": "timeout",
+      "http_status": 400,
+      "attempts": [
+        {
+          "model": null,
+          "outcome": "timeout",
+          "latency_ms": 136.57890000000043,
+          "tokens_in": null,
+          "tokens_out": null,
+          "signals": [
+            "http_400"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "prep_notes",
+      "at": "2026-11-05T18:56:15.050Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "notes": "Python functions encapsulate logic for reuse, while SQL joins merge data from multiple tables based on related columns."
+      },
+      "tokens_in": 65,
+      "tokens_out": 30,
+      "latency_ms": 895.1136999999999
+    },
+    {
+      "task": "followup_draft",
+      "at": "2026-11-05T18:56:17.261Z",
+      "status": "PASS",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "subject": "Status Enquiry: Application Review",
+        "body": "Could you please provide an update on the current status of the application review? Thank you."
+      },
+      "tokens_in": 67,
+      "tokens_out": 38,
+      "latency_ms": 1094.9681000000019
+    }
+  ]
+}

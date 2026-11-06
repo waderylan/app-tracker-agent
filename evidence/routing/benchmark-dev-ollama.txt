@@ -1,0 +1,12 @@
+Capture UTC: 2026-11-04T03:23:48.268Z
+Taken after the Gemma benchmark block; current residency, not a per-request memory measurement.
+
+Command: ollama --version
+ollama version is 0.40.13
+
+Command: ollama ps
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+gemma4:e4b    dc35e8d9c606    395 MB    100% GPU     29000      llamacpp    2 minutes from now
+
+Command: nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv,noheader
+NVIDIA GeForce RTX 3070 Laptop GPU, 8192 MiB, 5167 MiB, 596.47

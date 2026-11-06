@@ -35,7 +35,7 @@ test('saved messages pass through real Phase 2 HTTP clients, poll, journal and c
   const extraction = { company: 'Alderwake Systems', role: 'Applied AI Engineer', applied_date: selected[0].applied_date };
   const invite = selected[1];
   const server = await modelServer((path, payload) => {
-    const schema = path === '/api/chat' ? payload.format : JSON.parse(payload.messages[0].content.split('Return JSON matching this schema: ')[1]);
+    const schema = path === '/api/chat' ? payload.format : payload.response_format.json_schema.schema;
     const input = payload.messages[1].content;
     let value;
     if (schema.properties.triage) value = { triage: 'not_job' };

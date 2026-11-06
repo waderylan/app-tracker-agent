@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-03: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-05: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -133,6 +133,9 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L50 | Source-grounded time extraction and code-owned UTC conversion | 5.10, 6.9 |
 | L51 | Durable mount, bounded network repair and explicit local context | 4.7, 4.9, 5.9 |
 | L52 | Pre-run acceptance, soak, window bounds and private export boundary | 12.2-12.4 |
+| L53 | Reviewed label meanings and shared model instructions | 6.1, 5.10 |
+| L54 | Benchmark output contracts and wording-family isolation | 11.1; SIMULATOR_SPEC 15 |
+| L55 | Shared NIM answer-format enforcement and safe rejection diagnostics | 5.2 |
 
 ## 1. Overview
 
@@ -468,6 +471,8 @@ A failure at steps 6, 8 stops the boot with a nonzero exit and attempts an owner
 
 - Agent: OpenAI OAuth through `openclaw models auth login --provider openai`, model ref `openai/<id>` (V; Codex refs are `openai/...`, `openai-codex/...` is legacy). Fallback: `ollama/<gemma tag>` in `agents.defaults.model.fallbacks` (documented ref format; use in the primary fallbacks list is U). The laptop and the instance have separate sign-ins (assignment 3.1).
 - Pipeline cloud: NVIDIA NIM through the OpenAI-compatible endpoint, model ID from the current catalog, plus a backup model for HTTP 404.
+- L55: evaluation adapters and production jobs use the same NIM client. It sends each task's answer schema through the provider's strict `json_schema` response format and requests the answer object directly. The provider rejects array `uniqueItems`, so only that constraint stays out of the transmitted schema; the unchanged local schema still rejects duplicate queries. It retains local schema/date/source validation, retry limits, redaction and the HTTP-404 backup rule. Provider-enforced formatting is verified on the configured primary endpoint (F76, P); production rollout is separate from local source verification.
+- NIM failure records distinguish unreadable response text, the wrong answer shape and invalid dates with fixed reason codes. They retain supplied token usage and allowlisted completion reasons, never raw response text, arbitrary model-returned keys, credentials or email content. An unsupported response format fails the existing call/fallback path; it does not silently switch to arbitrary-JSON mode.
 - Pipeline local: Gemma through Ollama's native API with `think: false` and a JSON schema in `format`. Prompts are short.
 - Jev: TypeSafe Jev through the Vercel AI Gateway evaluate API. Request shape, probabilities and dated usage/pricing are verified (F70); rate limits and exhausted-credit billing remain U (F71). Its primary-classifier gate remains closed without held-out qualification.
 
@@ -582,6 +587,7 @@ Agent-turn routing (OpenAI versus Ollama):
 
 - Labels (locked): `application_received`, `outreach`, `invite`, `scheduling_update`, `deadline_reminder`, `offer`, `rejection`, `recruiting_event`, `info_request`, `other_job`.
 - Classifier stage values (locked, used with `invite`): `oa`, `recruiter_screen`, `technical`, `take_home`, `onsite`, `work_trial`, `unknown`.
+- L53: `application_received` confirms receipt of the application itself, including automated and duplicate confirmations. Acknowledgements of additional documents, absence notices and waiting-for-panel updates are `other_job` unless they separately announce an actionable hiring step. An existing thread alone does not change the label. `outreach` introduces an individual opportunity; references to other advertised roles in a candidacy update do not turn it into outreach or a recruiting event. `recruiting_event` requires an actual recruiting gathering/event, not ordinary panel feedback. All model clients use the same category and allowed-stage definitions. `work_trial` is explicit; behavioral/final describe round content/order, not additional enum values. Use a named allowed stage when supported, otherwise `unknown`.
 - Statuses: Applied, Interviewing, Offer, Rejected, Ghosted, Withdrawn.
 - Stages: `applied`, `sourced`, `oa`, `recruiter_screen`, `technical`, `take_home`, `onsite`, `work_trial`, `offer`, `unknown`.
 - A sourced record starts at status Applied, stage `sourced` (A22).
@@ -1077,6 +1083,8 @@ Publishing (V, docs.openclaw.ai/clawhub/publishing, /clawhub/cli, /clawhub/skill
 
 ### 11.1 Offline benchmark
 
+- L54: benchmark task instructions come from the production task definitions. Report raw model labels separately from application-validated labels for every provider. Expected temporal output follows the true label/stage and cancellation contract; historical source timestamps remain source facts. Jev confidence calibration checks raw label-and-stage correctness together. Record whether each emitted model time is copied from source text; correct application UTC conversion alone does not prove compliance. Wording-family isolation and its qualification boundary are owned by SIMULATOR_SPEC 15.
+- Runtime Jev qualification requires the same corpus digest as its family-isolation proof, nonzero development/test coverage, zero overlapping families and the `raw_label_and_stage` calibration target. Legacy proofs lacking these fields fail closed; no qualified live proof is created by this implementation change.
 - Corpus: generated by the simulator, never inserted into the inbox, class-balanced, with a dev split (30%) and a test split (70%) (A14).
 - Tasks T1, T2 and T3 run on Gemma and NIM; Jev supports T2 label/stage only. Gemma size qualification records the selected hardware/model configuration.
 - Reported: accuracy and per-class recall against the section 5.6 bars, latency, tokens, cost (A28).
@@ -1286,3 +1294,4 @@ Priority order.
 | F73 | ownerAllowFrom silently drops tested non-owner native diagnostics; plugin commands require their own sender checks | evidence/checks/s0-3-telegram.txt | P (single-account test); U (real second account) |
 | F74 | Cloud Run Instances rejects container `livenessProbe`; use the startup probe and application supervisor | Phase 1 API rejection, `evidence/checks/cloud-platform.txt` | V |
 | F75 | Native Ollama requests use params.num_ctx or model contextTokens; contextWindow alone is metadata. params.think controls native thinking | Pinned image /app/docs/providers/ollama/advanced.md; assignment/Assignment_3_Setup_Recommendations.pdf section 4.2 | V (pinned documentation and evidence/checks/native-ollama-config.txt); U (deployed full tool-turn context measurement) |
+| F76 | NIM's `json_object` mode permits any valid JSON; exact answer fields require a supplied schema. The configured primary endpoint accepts strict `response_format.type=json_schema` and enforces a field value against a conflicting written instruction. It rejects array `uniqueItems` with HTTP 400. | NVIDIA structured-generation documentation; reports/development-evaluation-nim-format.md | P (primary endpoint T1–T3 and five production time/writing formats verified; backup-provider format support and hosted rollout unmeasured; complete output still subject to token limits) |
