@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "status": "FAIL",
+  "action": "gcloud beta run instances start --async",
+  "native_exit": 0,
+  "requested_at": "2026-11-06T06:59:20.049741Z",
+  "actual_after_ack": {
+    "generation": 19,
+    "observed_generation": 19,
+    "condition": "CONDITION_FAILED",
+    "reason": "INSTANCE_STOPPED",
+    "new_boot_observed": false
+  },
+  "diagnosis": "Installed SDK 587.0.0 calls v1 namespaces_instances.Start. No resumed container appears during repeated readback. The provider internal cause is unmeasured.",
+  "recovery": "The documented v2 Instance:start endpoint accepts HTTP 200 and changes the resource to CONDITION_RECONCILING at 07:04:36.103579Z. Readiness remains separately required.",
+  "v2_request_evidence": "evidence/persistence/phase6-v2-start-request.json",
+  "official_procedure": "https://docs.cloud.google.com/run/docs/instances/create-and-manage-instances#start_or_restart_an_instance"
+}

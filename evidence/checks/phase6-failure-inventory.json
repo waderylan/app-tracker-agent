@@ -1,0 +1,142 @@
+{
+  "v": 1,
+  "scope": "Operational walkthrough failures; provider attempts remain separately enumerated. This is not held-out scoring.",
+  "cases": [
+    {
+      "id": "offer-wording",
+      "status": "UNRESOLVED",
+      "layer": "application",
+      "email_id": "d78e7e914dbbd4a7",
+      "source_ref": {
+        "gmail_id": "1a1af23ba026be67",
+        "message_id": "<p6-6b4c3de0-offer@walkthrough.example>",
+        "code": "pipeline/src/evidence.ts:supportedLabel"
+      },
+      "expected": {
+        "label": "offer",
+        "deadline": "2026-11-07T16:35:05.672Z"
+      },
+      "raw_model": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-07T16:35:05.672Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "record_id": null,
+        "event_start": null,
+        "event_end": null,
+        "deadline": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      "problem": "The check misses the valid wording is offering you. It changes the correct model label to other_job and clears the deadline."
+    },
+    {
+      "id": "local-day-wording",
+      "status": "UNRESOLVED",
+      "layer": "answer presentation/time context",
+      "source_ref": "evidence/checks/phase6-agent-turns.json:gemma-repeat",
+      "expected": "November 6 is tomorrow in Pacific time at this turn; UTC meeting instants remain 18:00 and 19:00.",
+      "actual": "The answer calls November 6 today while Pacific is November 5.",
+      "problem": "The relative day disagrees with the owner timezone; saved event times are correct."
+    },
+    {
+      "id": "mossfen-prep",
+      "status": "UNRESOLVED",
+      "layer": "prep/search guard",
+      "record_id": "r6nkfce",
+      "source_ref": "evidence/checks/phase6-prep-observed.json",
+      "expected": "Cached source-grounded interview practice notes.",
+      "actual": {
+        "cached": false,
+        "final_flag": "prep_search_unavailable",
+        "search_log_outcome": "blocked"
+      },
+      "problem": "Prep remains absent. Rejected query text and some record IDs are not logged, so the exact blocked wording is unmeasured."
+    },
+    {
+      "id": "approval-command-collision",
+      "status": "FIXED",
+      "layer": "command dispatch",
+      "source_ref": "evidence/checks/phase6-approval-initial.json",
+      "expected": "Human command reaches the project approval gate.",
+      "actual": "Built-in /approve returns its different usage message for both action IDs.",
+      "resolution": "/jobapprove reaches the project handler; actual Google writes pass in phase6-human-approved-writes.json."
+    },
+    {
+      "id": "gemma-agent-admission",
+      "status": "FIXED",
+      "layer": "configuration",
+      "source_ref": "evidence/checks/phase6-agent-turns.json",
+      "expected": "The agent can select its declared Gemma fallback.",
+      "actual": "Both initial explicit overrides exit 1 before inference because the catalog excludes Gemma.",
+      "resolution": "Catalog includes Gemma; configuration validation rejects omission; real Gemma jobs/calendar turns pass."
+    },
+    {
+      "id": "recovery-readiness",
+      "status": "FIXED",
+      "layer": "recovery confirmation",
+      "source_ref": [
+        "evidence/checks/phase6-gemma-recovery-initial.json",
+        "evidence/checks/phase6-gemma-recovery-second.json"
+      ],
+      "expected": "Wait for the connection and certify a completed Gemma answer.",
+      "actual": "First post-restart transport check fails before the relay is ready and is mislabeled as inference failure.",
+      "resolution": "Bounded readiness wait, fresh verification connection, exact model and completed answer; third fault test passes."
+    },
+    {
+      "id": "cli-start-no-resume",
+      "status": "RECOVERED; CLI FAILURE PRESERVED",
+      "layer": "platform lifecycle",
+      "source_ref": "evidence/persistence/phase6-cli-start-failure.json",
+      "expected": "A stopped instance resumes.",
+      "actual": "CLI exits 0 but actual Running remains False/INSTANCE_STOPPED.",
+      "resolution": "Documented v2 start initiates the new boot; snapshot/database/health and repeat-processing checks pass."
+    }
+  ],
+  "provider_inventory": "evidence/routing/phase6-provider-results.json",
+  "provider_csv": "evidence/routing/phase6-failed-attempts.csv",
+  "initial_raw_time_copy": [
+    {
+      "email_id": "9d08695f3b4730d1",
+      "field": "event_start",
+      "value": "2026-11-06T04:55:05.672Z",
+      "source_copy": true
+    },
+    {
+      "email_id": "9d08695f3b4730d1",
+      "field": "event_end",
+      "value": "2026-11-06T05:25:05.672Z",
+      "source_copy": true
+    },
+    {
+      "email_id": "f80bfb508c088386",
+      "field": "event_start",
+      "value": "2026-11-06T06:05:05.672Z",
+      "source_copy": true
+    },
+    {
+      "email_id": "f80bfb508c088386",
+      "field": "event_end",
+      "value": "2026-11-06T06:35:05.672Z",
+      "source_copy": true
+    },
+    {
+      "email_id": "3afd34a5e92f7ca6",
+      "field": "deadline",
+      "value": "2026-11-06T06:15:05.672Z",
+      "source_copy": true
+    },
+    {
+      "email_id": "d78e7e914dbbd4a7",
+      "field": "deadline",
+      "value": "2026-11-07T16:35:05.672Z",
+      "source_copy": true
+    }
+  ]
+}

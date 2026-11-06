@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "at": "2026-11-06T06:45:38.643Z",
+  "status": "PASS",
+  "source_revision": "8e53c84",
+  "boot_id": "b043f896-7fe8-44f7-880b-b69ec0ca6ccd",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:f86e1b4fc24cfe993f0dc2cac11fb33b44c8bf4be0caab8e7bdbe6d0fe48b18d",
+  "generation": "17",
+  "checks": {
+    "serviceAccount": true,
+    "volumes": true,
+    "restartPolicy": true,
+    "sshEnabled": true,
+    "ingress": true,
+    "invokerIamDisabled": true,
+    "allocation": true,
+    "secret_references": true,
+    "actual_digest": true,
+    "healthy": true
+  },
+  "prior_recovery_deployment": "evidence/checks/phase6-deployment-gemma.json",
+  "gemma_recovery_evidence": "evidence/checks/phase6-gemma-recovery.json",
+  "official_48h_started": false
+}

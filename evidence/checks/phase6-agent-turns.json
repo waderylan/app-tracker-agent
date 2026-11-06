@@ -1,0 +1,228 @@
+{
+  "v": 1,
+  "source_revision": "8e53c84",
+  "scope": "Operator invokes real deployed agent turns with Telegram delivery. Gemma is explicitly selected; automatic OpenAI failure is not induced.",
+  "turns": [
+    {
+      "name": "cloud",
+      "at": "2026-11-06T04:38:07.550Z",
+      "exit": 0,
+      "wall_latency_ms": 101899.58427600001,
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "usage": {
+        "input": 9849,
+        "output": 568,
+        "cacheRead": 46592,
+        "cacheWrite": 0,
+        "reasoningTokens": 246,
+        "total": 57009
+      },
+      "last_call_usage": {
+        "input": 597,
+        "output": 129,
+        "cacheRead": 8960,
+        "cacheWrite": 0,
+        "contextUsage": {
+          "state": "available",
+          "promptTokens": 9557,
+          "totalTokens": 9686
+        },
+        "reasoningTokens": 68,
+        "total": 9686
+      },
+      "tool_summary": {
+        "calls": 8,
+        "tools": [
+          "exec",
+          "wait",
+          "jobs_list",
+          "calendar_list"
+        ],
+        "failures": 0
+      },
+      "execution_trace": {
+        "winnerProvider": "openai",
+        "winnerModel": "gpt-5.6-sol",
+        "attempts": [
+          {
+            "provider": "openai",
+            "model": "gpt-5.6-sol",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "reply": {
+        "disposition": "visible",
+        "text": "- **Willowquay Lantern Systems** \u00e2\u20ac\u201d Technical; **Nov 6, 04:55 UTC**\n- **Mossfen Lantern Research** \u00e2\u20ac\u201d Technical; no upcoming interview recorded\n- **Sablequay Lantern Software** \u00e2\u20ac\u201d Unknown; no upcoming interview recorded"
+      },
+      "delivery_status": {
+        "requested": true,
+        "attempted": true,
+        "status": "sent",
+        "succeeded": true,
+        "resultCount": 1,
+        "payloadOutcomes": [
+          {
+            "index": 0,
+            "status": "sent",
+            "resultCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "gemma-first",
+      "at": "2026-11-06T06:47:53.628Z",
+      "exit": 0,
+      "wall_latency_ms": 108243.973518,
+      "provider": "ollama",
+      "model": "gemma4:e4b",
+      "usage": {
+        "input": 6718,
+        "output": 140,
+        "cacheRead": 5507,
+        "cacheWrite": 0,
+        "total": 12365
+      },
+      "last_call_usage": {
+        "input": 1225,
+        "output": 125,
+        "cacheRead": 5507,
+        "cacheWrite": 0,
+        "contextUsage": {
+          "state": "available",
+          "promptTokens": 6732,
+          "totalTokens": 6857
+        },
+        "total": 6857
+      },
+      "tool_summary": {
+        "calls": 1,
+        "tools": [
+          "jobs_list"
+        ],
+        "failures": 0
+      },
+      "execution_trace": {
+        "winnerProvider": "ollama",
+        "winnerModel": "gemma4:e4b",
+        "attempts": [
+          {
+            "provider": "ollama",
+            "model": "gemma4:e4b",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "reply": {
+        "disposition": "visible",
+        "text": "I have listed the jobs for the company \"Lantern\" as requested. Here is the report on the company and recorded stage for each result:\n\n*   **Job ID: rpq13g0**\n    *   **Company:** Willowquay Lantern Systems\n    *   **Stage:** technical\n*   **Job ID: r6nkfce**\n    *   **Company:** Mossfen Lantern Research\n    *   **Stage:** technical\n*   **Job ID: rg3cer0**\n    *   **Company:** Sablequay Lantern Software\n    *   **Stage:** unknown"
+      },
+      "delivery_status": {
+        "requested": true,
+        "attempted": true,
+        "status": "sent",
+        "succeeded": true,
+        "resultCount": 1,
+        "payloadOutcomes": [
+          {
+            "index": 0,
+            "status": "sent",
+            "resultCount": 1
+          }
+        ]
+      },
+      "request_shaping": {
+        "thinking": "off"
+      }
+    },
+    {
+      "name": "gemma-repeat",
+      "at": "2026-11-06T06:49:41.968Z",
+      "exit": 0,
+      "wall_latency_ms": 25276.633103999993,
+      "provider": "ollama",
+      "model": "gemma4:e4b",
+      "usage": {
+        "input": 6113,
+        "output": 71,
+        "cacheRead": 5494,
+        "cacheWrite": 0,
+        "total": 11678
+      },
+      "last_call_usage": {
+        "input": 627,
+        "output": 62,
+        "cacheRead": 5494,
+        "cacheWrite": 0,
+        "contextUsage": {
+          "state": "available",
+          "promptTokens": 6121,
+          "totalTokens": 6183
+        },
+        "total": 6183
+      },
+      "tool_summary": {
+        "calls": 1,
+        "tools": [
+          "calendar_list"
+        ],
+        "failures": 0
+      },
+      "execution_trace": {
+        "winnerProvider": "ollama",
+        "winnerModel": "gemma4:e4b",
+        "attempts": [
+          {
+            "provider": "ollama",
+            "model": "gemma4:e4b",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "reply": {
+        "disposition": "visible",
+        "text": "The Lantern interviews scheduled for today (2026-11-06) are:\n\n*   **Interview: Mossfen Lantern Research (AI Engineer)** at 18:00 UTC\n*   **Willowquay Lantern Systems technical interview** at 19:00 UTC"
+      },
+      "delivery_status": {
+        "requested": true,
+        "attempted": true,
+        "status": "sent",
+        "succeeded": true,
+        "resultCount": 1,
+        "payloadOutcomes": [
+          {
+            "index": 0,
+            "status": "sent",
+            "resultCount": 1
+          }
+        ]
+      },
+      "request_shaping": {
+        "thinking": "off"
+      }
+    }
+  ],
+  "initial_gemma_failure": {
+    "source_revision": "a561e3b",
+    "reason": "The agent allowed-model catalog excludes its configured Gemma fallback. Both overrides fail before inference.",
+    "native_exits": [
+      1,
+      1
+    ]
+  },
+  "tool_surface_note": "OpenAI uses Code Mode exec/wait wrappers over its allowed project catalog; these are not the denied operating-system exec tool. Pinned source tool-surface-bridge-BjeAFxu5.mjs confirms the wrapper.",
+  "cold_warm_boundary": "The model is already resident from production calls. These are first/repeat agent turns, not a controlled cold-load measurement.",
+  "billing": "Provider billing is unmeasured. Any SDK cost field is a model-price estimate, not an invoice.",
+  "presentation_limit": "Gemma lists correct UTC event times but calls November 6 today while the Pacific date is still November 5. The relative-day wording is not accepted as correct local-date presentation."
+}

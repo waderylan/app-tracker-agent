@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "status": "PASS",
+  "scope": "Evidence consistency, credential scan and preservation checks; not a claim that all product requirements pass.",
+  "checks": {
+    "gemma_recovery": true,
+    "prior_failures_preserved": true,
+    "restart_restore_dedup": true,
+    "approved_writes": true,
+    "sent_once_after_restart": true,
+    "actual_gemma_tool_turns": true,
+    "report_clock_boundary": true,
+    "provider_totals_match": true,
+    "nim_failures_retained": true,
+    "billing_unmeasured": true,
+    "case_coverage": true,
+    "application_error_retained": true,
+    "copy_compliance": true,
+    "frozen_artifacts_and_classifier_unchanged": true,
+    "post_image_change_is_print_only_plan": true,
+    "credentials_absent": true
+  },
+  "secret_match_files": [],
+  "protected_diff": "",
+  "application_accuracy_failure_remains": true,
+  "phase6_gate": "NOT COMPLETE"
+}

@@ -1,0 +1,9 @@
+Environment: local Docker, production image, synthetic stub only
+Non-root startup and readiness gate: PASS
+Active jobs: poll, briefing, recap, snapshot, logexport (no background model jobs)
+SIGTERM: graceful shutdown, snapshot and log export receipt verified
+Fresh local state volume: SQLite chat history restored
+Bucket workspace: learned fixture retained
+Boot IDs: first and second preserved separately
+Cloud deployment and real OAuth/Tailscale: NOT RUN
+PASS

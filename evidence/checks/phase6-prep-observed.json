@@ -1,0 +1,201 @@
+{
+  "v": 1,
+  "at": "2026-11-06T07:17:47.578Z",
+  "records": [
+    {
+      "record_id": "rpq13g0",
+      "company": "Willowquay Lantern Systems",
+      "cached": true,
+      "generated_at": "2026-11-06T06:55:22.051Z",
+      "queries": [
+        "Python integration interview questions",
+        "AI technical interview questions",
+        "systems integration technical interview"
+      ]
+    },
+    {
+      "record_id": "r6nkfce",
+      "company": "Mossfen Lantern Research",
+      "cached": false,
+      "generated_at": null,
+      "queries": null
+    }
+  ],
+  "searches": [
+    {
+      "ts": "2026-11-06T04:50:42.665Z",
+      "record_id": "rpq13g0",
+      "query": "Python integration interview questions",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 1270.2499839999982
+    },
+    {
+      "ts": "2026-11-06T04:50:44.377Z",
+      "record_id": "rpq13g0",
+      "query": "technical interview Python",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 1528.517499999998
+    },
+    {
+      "ts": "2026-11-06T04:50:45.778Z",
+      "record_id": "rpq13g0",
+      "query": "AI system design interview",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 1231.517501000002
+    },
+    {
+      "ts": "2026-11-06T04:50:48.005Z",
+      "record_id": "rpq13g0",
+      "query": "Python technical interview",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 2069.172602999999
+    },
+    {
+      "ts": "2026-11-06T05:00:39.005Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T05:10:39.239Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T05:20:39.421Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T05:30:39.332Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T05:40:39.699Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T05:50:38.693Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T06:00:39.310Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T06:47:01.810Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T06:54:26.719Z",
+      "record_id": "rpq13g0",
+      "query": "Python integration interview questions",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 2001.3542060000036
+    },
+    {
+      "ts": "2026-11-06T06:54:27.839Z",
+      "record_id": "rpq13g0",
+      "query": "AI technical interview questions",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 960.2964440000069
+    },
+    {
+      "ts": "2026-11-06T06:54:28.798Z",
+      "record_id": "rpq13g0",
+      "query": "systems integration technical interview",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "latency_ms": 777.303998000003
+    },
+    {
+      "ts": "2026-11-06T06:55:24.049Z",
+      "record_id": "rpq13g0",
+      "query": "Python integration interview questions",
+      "outcome": "ok",
+      "credits": 0,
+      "result_count": 5,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T06:55:24.313Z",
+      "record_id": "rpq13g0",
+      "query": "AI technical interview questions",
+      "outcome": "ok",
+      "credits": 0,
+      "result_count": 5,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T06:55:24.474Z",
+      "record_id": "rpq13g0",
+      "query": "systems integration technical interview",
+      "outcome": "ok",
+      "credits": 0,
+      "result_count": 5,
+      "latency_ms": 0
+    },
+    {
+      "ts": "2026-11-06T07:13:09.094Z",
+      "record_id": null,
+      "query": "[blocked]",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "latency_ms": 0
+    }
+  ],
+  "final_flags": [
+    "followup_recipient_blocked",
+    "prep_search_unavailable"
+  ]
+}

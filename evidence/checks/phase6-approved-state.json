@@ -1,0 +1,301 @@
+{
+  "v": 1,
+  "poll": {
+    "v": 1,
+    "ts": "2026-11-06T06:55:26.989Z",
+    "run_id": "ff2c4c43-d017-4387-84a2-dcb9a14f6707",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": false,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "prep_pending"
+    ],
+    "skipped_runs": 0
+  },
+  "at": "2026-11-06T06:57:15.894Z",
+  "status": "PASS",
+  "checks": {
+    "human_email_effect_once": true,
+    "human_calendar_effect_once": true,
+    "rescheduled_existing_event_current": true,
+    "approved_calendar_linked": true,
+    "original_history_preserved": true,
+    "existing_event_unique": true,
+    "approved_event_unique": true
+  },
+  "actions": [
+    {
+      "type": "draft_created",
+      "action_id": "gpex3y",
+      "ts": "2026-11-06T04:37:25.239Z"
+    },
+    {
+      "type": "calendar_proposed",
+      "action_id": "p3x25k",
+      "ts": "2026-11-06T06:46:58.619Z"
+    },
+    {
+      "type": "draft_approved",
+      "action_id": "gpex3y",
+      "ts": "2026-11-06T06:48:28.042Z"
+    },
+    {
+      "type": "send_result",
+      "action_id": "gpex3y",
+      "ts": "2026-11-06T06:48:29.697Z",
+      "gmail_message_id": "1a1af9db0dc40f8b",
+      "ok": true
+    },
+    {
+      "type": "calendar_approved",
+      "action_id": "p3x25k",
+      "ts": "2026-11-06T06:48:38.116Z"
+    },
+    {
+      "type": "calendar_created",
+      "action_id": "p3x25k",
+      "ts": "2026-11-06T06:48:39.638Z",
+      "calendar_event_id": "o8f92pcfsjfvn09u0vinidfbc0"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "rpq13g0",
+      "origin": "applied",
+      "company": "Willowquay Lantern Systems",
+      "role": "AI Engineer",
+      "applied_date": "2026-11-05",
+      "status": "Interviewing",
+      "stage": "technical",
+      "stage_history": [
+        {
+          "stage": "applied",
+          "ts": "2026-11-06T04:36:09.725Z",
+          "email_id": "d2915045264bff2b"
+        },
+        {
+          "stage": "technical",
+          "ts": "2026-11-06T04:36:12.210Z",
+          "email_id": "9d08695f3b4730d1"
+        }
+      ],
+      "status_history": [
+        {
+          "from": null,
+          "to": "Applied",
+          "ts": "2026-11-06T04:36:09.725Z"
+        },
+        {
+          "from": "Applied",
+          "to": "Interviewing",
+          "ts": "2026-11-06T04:36:12.210Z"
+        }
+      ],
+      "deadlines": {
+        "respond_by": {
+          "at": "2026-11-06T08:38:56.197Z",
+          "email_id": "c749b5de9ea3d428"
+        }
+      },
+      "events": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T04:36:28.917Z",
+          "run_id": "92bdfef6-0666-40aa-b816-ad3d7a3c5f17",
+          "type": "event_recorded",
+          "record_id": "rpq13g0",
+          "event_start": "2026-11-06T19:00:00.000Z",
+          "event_end": "2026-11-06T19:30:00.000Z",
+          "source": "calendar",
+          "calendar_event_id": "j46os43ahmbfs13ejtmspr56eg"
+        }
+      ],
+      "message_ids": [
+        "d2915045264bff2b",
+        "9d08695f3b4730d1",
+        "3afd34a5e92f7ca6",
+        "fb58b46489977272",
+        "c749b5de9ea3d428"
+      ],
+      "thread_ids": [
+        "1a1af2394483aec8",
+        "1a1af2713b5fdec1"
+      ],
+      "last_inbound_at": "2026-11-06T04:38:56.000Z",
+      "provisional": false,
+      "needs_review": false,
+      "prep": {
+        "v": 1,
+        "ts": "2026-11-06T06:55:22.051Z",
+        "run_id": "ff2c4c43-d017-4387-84a2-dcb9a14f6707",
+        "type": "prep_cached",
+        "record_id": "rpq13g0",
+        "queries": [
+          "Python integration interview questions",
+          "AI technical interview questions",
+          "systems integration technical interview"
+        ],
+        "notes": "Web-derived (untrusted): Python integration interview questions cover full-stack integration, API design, and system connectivity. AI engineer interviews include ML theory, system design, and practical coding tests. System integration roles focus on integration tools, API experience, real-time solutions, and stakeholder communication. Common topics: Python decorators, mutable/immutable types, LLM architecture, transformer models, concurrency with asyncio, API protocols (JSON/XML), and system design for data exchange. Preparation should include hands-on project work, debugging practice, and understanding tradeoffs in integration patterns.",
+        "generated_at": "2026-11-06T06:55:22.051Z"
+      },
+      "pending": []
+    },
+    {
+      "id": "r6nkfce",
+      "origin": "applied",
+      "company": "Mossfen Lantern Research",
+      "role": "AI Engineer",
+      "applied_date": "2026-11-05",
+      "status": "Interviewing",
+      "stage": "technical",
+      "stage_history": [
+        {
+          "stage": "applied",
+          "ts": "2026-11-06T04:36:15.290Z",
+          "email_id": "b4af238558fa4c86"
+        },
+        {
+          "stage": "technical",
+          "ts": "2026-11-06T04:36:17.796Z",
+          "email_id": "f80bfb508c088386"
+        }
+      ],
+      "status_history": [
+        {
+          "from": null,
+          "to": "Applied",
+          "ts": "2026-11-06T04:36:15.290Z"
+        },
+        {
+          "from": "Applied",
+          "to": "Interviewing",
+          "ts": "2026-11-06T04:36:17.796Z"
+        }
+      ],
+      "deadlines": {},
+      "events": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T06:54:23.085Z",
+          "run_id": "84e6d611-5f0b-4bc5-ab62-16af95185cd6",
+          "type": "event_recorded",
+          "record_id": "r6nkfce",
+          "event_start": "2026-11-06T18:00:00.000Z",
+          "event_end": "2026-11-06T18:30:00.000Z",
+          "source": "proposal",
+          "calendar_event_id": "o8f92pcfsjfvn09u0vinidfbc0"
+        }
+      ],
+      "message_ids": [
+        "b4af238558fa4c86",
+        "f80bfb508c088386",
+        "e111f5af77cdf986"
+      ],
+      "thread_ids": [
+        "1a1af23a54adb4cb"
+      ],
+      "last_inbound_at": "2026-11-06T06:41:32.000Z",
+      "provisional": false,
+      "needs_review": false,
+      "prep": null,
+      "pending": []
+    }
+  ],
+  "events": [
+    {
+      "id": "o8f92pcfsjfvn09u0vinidfbc0",
+      "title": "Interview: Mossfen Lantern Research (AI Engineer)",
+      "description": "Application r6nkfce",
+      "start": "2026-11-06T18:00:00.000Z",
+      "end": "2026-11-06T18:30:00.000Z",
+      "allDay": false,
+      "transparent": false
+    },
+    {
+      "id": "j46os43ahmbfs13ejtmspr56eg",
+      "title": "Willowquay Lantern Systems technical interview",
+      "description": "Fictional Phase 6 walkthrough 6b4c3de0; AI Engineer technical interview. No attendees or invitation emails.",
+      "start": "2026-11-06T19:00:00.000Z",
+      "end": "2026-11-06T19:30:00.000Z",
+      "allDay": false,
+      "transparent": false
+    }
+  ],
+  "historical_events": [
+    {
+      "v": 1,
+      "ts": "2026-11-06T04:36:28.917Z",
+      "run_id": "92bdfef6-0666-40aa-b816-ad3d7a3c5f17",
+      "type": "event_recorded",
+      "record_id": "rpq13g0",
+      "event_start": "2026-11-06T04:55:05.000Z",
+      "event_end": "2026-11-06T05:25:05.000Z",
+      "source": "calendar",
+      "calendar_event_id": "j46os43ahmbfs13ejtmspr56eg"
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-06T06:54:23.085Z",
+      "run_id": "84e6d611-5f0b-4bc5-ab62-16af95185cd6",
+      "type": "event_recorded",
+      "record_id": "r6nkfce",
+      "event_start": "2026-11-06T18:00:00.000Z",
+      "event_end": "2026-11-06T18:30:00.000Z",
+      "source": "proposal",
+      "calendar_event_id": "o8f92pcfsjfvn09u0vinidfbc0"
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-06T06:54:23.227Z",
+      "run_id": "84e6d611-5f0b-4bc5-ab62-16af95185cd6",
+      "type": "event_recorded",
+      "record_id": "rpq13g0",
+      "event_start": "2026-11-06T19:00:00.000Z",
+      "event_end": "2026-11-06T19:30:00.000Z",
+      "source": "calendar",
+      "calendar_event_id": "j46os43ahmbfs13ejtmspr56eg"
+    }
+  ],
+  "latest_poll": {
+    "v": 1,
+    "ts": "2026-11-06T06:55:26.989Z",
+    "run_id": "ff2c4c43-d017-4387-84a2-dcb9a14f6707",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": false,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "prep_pending"
+    ],
+    "skipped_runs": 0
+  }
+}

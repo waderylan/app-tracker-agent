@@ -1,0 +1,166 @@
+{
+  "v": 1,
+  "at": "2026-11-06T07:13:12.072Z",
+  "status": "PASS",
+  "control": {
+    "v": 1,
+    "old_boot_id": "b043f896-7fe8-44f7-880b-b69ec0ca6ccd",
+    "stop_requested_at": "2026-11-06T06:57:46.577Z",
+    "expected_digest": "sha256:f86e1b4fc24cfe993f0dc2cac11fb33b44c8bf4be0caab8e7bdbe6d0fe48b18d"
+  },
+  "new_boot_id": "9d91529c-65c6-46cf-868c-33a09d71d77b",
+  "shutdown": {
+    "v": 1,
+    "ts": "2026-11-06T07:12:10.463Z",
+    "probe": "sigterm_flush",
+    "outcome": "ok",
+    "boot_id": "b043f896-7fe8-44f7-880b-b69ec0ca6ccd",
+    "stop_requested_at": "2026-11-06T06:57:46.577Z",
+    "shutdown_completed_at": "2026-11-06T06:58:00.877Z",
+    "elapsed_ms": 14300,
+    "snapshot_path": "snapshots/2026-11-06T06-57-59-661Z-b043f896-7fe8-44f7-880b-b69ec0ca6ccd-4ec11ae3-7bc1-4546-9588-2337a6935ca4",
+    "logs_path": "logs/b043f896-7fe8-44f7-880b-b69ec0ca6ccd/2026-11-06T06-58-00-699Z-aa0c38ef-f77a-4558-988b-356a837ccb4a",
+    "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs"
+  },
+  "checks": {
+    "snapshot_restored": true,
+    "new_boot_healthy": true,
+    "shutdown_database_checksums": true,
+    "records_preserved": true,
+    "email_send_consumed_once": true,
+    "calendar_create_consumed_once": true,
+    "approved_event_present_once": true,
+    "rescheduled_event_present_once": true,
+    "no_duplicate_alert_keys": true,
+    "no_repeat_scenario_notices": true,
+    "repeat_poll_completes": true,
+    "local_inference": true,
+    "backlog_empty": true
+  },
+  "records": [
+    {
+      "id": "rpq13g0",
+      "status": "Interviewing",
+      "stage": "technical",
+      "events": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T04:36:28.917Z",
+          "run_id": "92bdfef6-0666-40aa-b816-ad3d7a3c5f17",
+          "type": "event_recorded",
+          "record_id": "rpq13g0",
+          "event_start": "2026-11-06T04:55:05.000Z",
+          "event_end": "2026-11-06T05:25:05.000Z",
+          "source": "calendar",
+          "calendar_event_id": "j46os43ahmbfs13ejtmspr56eg"
+        }
+      ],
+      "pending": []
+    },
+    {
+      "id": "r6nkfce",
+      "status": "Interviewing",
+      "stage": "technical",
+      "events": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T06:54:23.085Z",
+          "run_id": "84e6d611-5f0b-4bc5-ab62-16af95185cd6",
+          "type": "event_recorded",
+          "record_id": "r6nkfce",
+          "event_start": "2026-11-06T18:00:00.000Z",
+          "event_end": "2026-11-06T18:30:00.000Z",
+          "source": "proposal",
+          "calendar_event_id": "o8f92pcfsjfvn09u0vinidfbc0"
+        }
+      ],
+      "pending": []
+    },
+    {
+      "id": "rg3cer0",
+      "status": "Rejected",
+      "stage": "unknown",
+      "events": [],
+      "pending": []
+    }
+  ],
+  "actions": [
+    {
+      "type": "draft_created",
+      "action_id": "gpex3y",
+      "ts": "2026-11-06T04:37:25.239Z"
+    },
+    {
+      "type": "calendar_proposed",
+      "action_id": "p3x25k",
+      "ts": "2026-11-06T06:46:58.619Z"
+    },
+    {
+      "type": "draft_approved",
+      "action_id": "gpex3y",
+      "ts": "2026-11-06T06:48:28.042Z"
+    },
+    {
+      "type": "send_result",
+      "action_id": "gpex3y",
+      "ts": "2026-11-06T06:48:29.697Z",
+      "gmail_message_id": "1a1af9db0dc40f8b",
+      "ok": true
+    },
+    {
+      "type": "calendar_approved",
+      "action_id": "p3x25k",
+      "ts": "2026-11-06T06:48:38.116Z"
+    },
+    {
+      "type": "calendar_created",
+      "action_id": "p3x25k",
+      "ts": "2026-11-06T06:48:39.638Z",
+      "calendar_event_id": "o8f92pcfsjfvn09u0vinidfbc0"
+    }
+  ],
+  "before_alerts": 6,
+  "after_alerts": 6,
+  "repeat_poll": {
+    "v": 1,
+    "ts": "2026-11-06T07:13:09.385Z",
+    "run_id": "f8aa72c6-7790-4193-9100-d85741f906a6",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "prep_search_unavailable"
+    ],
+    "skipped_runs": 0
+  },
+  "gemma": {
+    "v": 1,
+    "ts": "2026-11-06T07:13:10.453Z",
+    "probe": "first_gemma_call",
+    "route": "gemma",
+    "property": "availability",
+    "outcome": "ok",
+    "simulated": false,
+    "requested_model": "gemma4:e4b",
+    "model": "gemma4:e4b",
+    "endpoint": "http://127.0.0.1:11435",
+    "latency_ms": 581,
+    "cloud_location": "not attested by this probe; preserve instance boot/log context separately"
+  },
+  "telegram_message_id": "112"
+}
