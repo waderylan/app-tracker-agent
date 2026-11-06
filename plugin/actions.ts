@@ -1,3 +1,4 @@
+import { COMMAND_NAMES } from './command-names.ts';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { acquirePollLock } from '../pipeline/src/core/lock.ts';
@@ -44,7 +45,7 @@ export async function draft(options:any,input:any) {
     if(record.message_ids.includes(previous.source_email_id))await store.append('actions-gw',entry(time,'draft_superseded',{action_id:previous.action_id}));
   }
   await store.append('actions-gw',a);
-  await notice(telegram,`To: ${to}\nSubject: ${subject}\n\n${body}\n\nExpires: ${a.expires_at}\n/approve ${a.action_id}\n/reject ${a.action_id}`,a.action_id);
+  await notice(telegram,`To: ${to}\nSubject: ${subject}\n\n${body}\n\nExpires: ${a.expires_at}\n/${COMMAND_NAMES.approve} ${a.action_id}\n/${COMMAND_NAMES.reject} ${a.action_id}`,a.action_id);
   return {action_id:a.action_id,subject:a.subject,draft_text:a.draft_text,expires_at:a.expires_at};
  });
 }

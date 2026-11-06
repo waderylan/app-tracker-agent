@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "status": "FAIL",
+  "source_revision": "a561e3b",
+  "source": "Authenticated human Telegram attempts reported by owner; pinned native dispatcher source inspected",
+  "attempts": [
+    {
+      "command": "/approve gpex3y",
+      "actual": "Usage: /approve <id> <decision> (see the pending approval message for available decisions)"
+    },
+    {
+      "command": "/approve phrbj9",
+      "actual": "Usage: /approve <id> <decision> (see the pending approval message for available decisions)"
+    }
+  ],
+  "cause": "Native approval command handles the message before the project command.",
+  "confirmed_project_write_effects": 0
+}

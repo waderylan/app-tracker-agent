@@ -1,3 +1,4 @@
+import { COMMAND_NAMES } from '../../plugin/command-names.ts';
 import { actionId } from './core/ids.ts';
 import { normalizeCompany,type Mail } from './core/linking.ts';
 import { effectiveEmails,type JobRecord } from './core/reducer.ts';
@@ -84,7 +85,7 @@ export async function reconcileCalendar(options:{source:CalendarSource;telegram:
       proposal=entry('calendar_proposed',{action_id:actionId('p'),record_id:record.id,title:`Interview: ${record.company} (${record.role})`,start:row.event_start,end:row.event_end,conflicts,expires_at:new Date(now.getTime()+options.expiryHours*3600000).toISOString()});
       await options.append('actions-poll',proposal);
     }
-    if(pendingCalendarProposals(actions,journal,now).some(active=>active.action_id===proposal.action_id))await notice(`calendar_proposal:${proposal.action_id}`,'calendar_proposal',record.id,`${proposal.title}\n${proposal.start} to ${proposal.end}\nRecord: ${record.id}\nConflicts: ${conflicts.length?conflicts.join(', '):'none'}\n/approve ${proposal.action_id}\n/reject ${proposal.action_id}`);
+    if(pendingCalendarProposals(actions,journal,now).some(active=>active.action_id===proposal.action_id))await notice(`calendar_proposal:${proposal.action_id}`,'calendar_proposal',record.id,`${proposal.title}\n${proposal.start} to ${proposal.end}\nRecord: ${record.id}\nConflicts: ${conflicts.length?conflicts.join(', '):'none'}\n/${COMMAND_NAMES.approve} ${proposal.action_id}\n/${COMMAND_NAMES.reject} ${proposal.action_id}`);
   }
   return {snapshot,flags};
 }

@@ -1440,3 +1440,18 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Cloud logs show the cause: the first post-restart connection check times out while Tailscale establishes its relay. The next check succeeds. The supervisor labels that readiness failure as an inference failure even though it has not called Gemma. Pooled sockets are a separate tested risk, not the established cause of this incident.
 - The repair now waits for readiness with at most twelve checks and eleven one-second pauses, then requires completed inference from the exact Gemma model. A persistent transport failure requests one graceful restart. Shutdown cancels the wait. Model/application failures do not trigger repeated network restarts.
 - Regressions cover delayed reconnection, bounded failure and shutdown during the wait. Live deployment and a new fault test remain required before resolution.
+
+### Gemma live recovery acceptance
+
+- PASS at 2026-11-06T04:34:28.827Z on source a561e3b. The running immutable digest and boot are in docs/DEPLOYMENT.md; evidence/checks/phase6-deployment.json verifies readback.
+- Terminating only the cloud network daemon queues a new private email. The supervisor starts repair at 04:34:01.589Z and certifies completed Gemma inference at 04:34:08.330Z. Production processing finishes the email locally; ledger is done, backlog is zero, and no NIM/Jev route exists.
+- evidence/checks/phase6-gemma-recovery.json records every check. Both earlier failed certifications remain preserved. The cause is a reconnect-readiness race; the fresh-connection change alone does not resolve it. Historical alerts do not prove the cause of every past outage.
+- Cloud/recovery regressions pass. Laptop plugged-in idle sleep is disabled; physical offline/sleep remains an external availability limit. The existing three-hour repair cooldown remains.
+
+### Live approval and full-agent blockers
+
+- Human Telegram attempts for gpex3y and phrbj9 receive OpenClaw's native `/approve <id> <decision>` usage reply. They do not reach the project handler; neither Google write is approved. Local handler checks miss this dispatcher collision.
+- The project interface changes to `/jobapprove` and `/jobreject`. Pending IDs, authenticated sender checks, allowlist, expiry, send caps and durable consumption remain unchanged. PRODUCT_SPEC L13/8.4 owns the command contract. Source notices, skills and operating docs must agree. The built-in approval command remains intact.
+- The cloud agent read succeeds. Both explicit Gemma agent turns fail before inference: agents.defaults.models allows only OpenAI although the fallback list names Gemma. The catalog must include the configured fallback, and configuration validation must reject its absence. The pipeline's successful Gemma calls do not establish a full agent turn.
+- These repairs are necessary for the authorized live approval/failover tests. Allowed paths extend to the owning PRODUCT_SPEC, deployed skills/workspace instruction references, security/AUDIT.md and relevant command/configuration checks. Prior evaluations and audit evidence remain unchanged.
+- Acceptance: actual pinned-image command registration and dispatch, existing approval safety regressions, model catalog validation, deployed Gemma tool turns, and authenticated human Telegram approvals. No forged human context in production.

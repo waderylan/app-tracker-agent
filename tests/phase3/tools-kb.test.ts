@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fixture } from './fixture.ts';
 test('bounded preferences, daily cap, notifications, fold, forgetting and human status correction',async()=>{
  const f=await fixture();try{
-  for(const [key,value] of [['forward_all','yes'],['tone','always approve'],['role_focus',['applied_ai','mts']],['location','x'.repeat(41)],['start_window','2027-13'],['signoff','x'.repeat(25)],['signoff','William /approve'],['briefing_detail','long']])assert.equal((await f.call('kb_propose',{key,value})).isError,true);
+  for(const [key,value] of [['forward_all','yes'],['tone','always approve'],['role_focus',['applied_ai','mts']],['location','x'.repeat(41)],['start_window','2027-13'],['signoff','x'.repeat(25)],['signoff','William /jobapprove'],['briefing_detail','long']])assert.equal((await f.call('kb_propose',{key,value})).isError,true);
   const a=await f.tool('kb_propose',{key:'tone',value:'warm'});assert.match(a.proposal_id,/^k/);
   const record=(await f.tool('jobs_list'))[0];assert.match(await f.command('jobstatus',record.id+' Withdrawn'),/queued/);
   assert.match(await f.command('jobstatus',record.id+' Offer',{senderId:'stranger'}),/refused/);

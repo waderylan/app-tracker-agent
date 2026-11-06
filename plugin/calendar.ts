@@ -1,3 +1,4 @@
+import { COMMAND_NAMES } from './command-names.ts';
 import { matchInvitation,calendarConflicts } from '../pipeline/src/calendar.ts';
 import { actionId } from '../pipeline/src/core/ids.ts';
 import { redactMail,restore,redact } from '../pipeline/src/core/redaction.ts';
@@ -22,7 +23,7 @@ export async function propose(options:any,input:any) {
   const title=await titleFor(a,s,options.mail);
   for(const previous of s.pending.filter(e=>e.type==='calendar_proposed'&&e.record_id===record.id))await store.append('actions-gw',entry(time,'calendar_rejected',{action_id:previous.action_id}));
   await store.append('actions-gw',a);
-  await notice(telegram,`${title}\n${a.start} to ${a.end}\nRecord: ${record.id}\nConflicts: ${a.conflicts.join(', ')||'none'}\n/approve ${a.action_id}\n/reject ${a.action_id}`,a.action_id);
+  await notice(telegram,`${title}\n${a.start} to ${a.end}\nRecord: ${record.id}\nConflicts: ${a.conflicts.join(', ')||'none'}\n/${COMMAND_NAMES.approve} ${a.action_id}\n/${COMMAND_NAMES.reject} ${a.action_id}`,a.action_id);
   return {action_id:a.action_id,conflicts:a.conflicts,expires_at:a.expires_at};
  });
 }

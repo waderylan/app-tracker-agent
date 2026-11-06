@@ -1,0 +1,1014 @@
+{
+  "v": 1,
+  "at": "2026-11-06T04:37:26.643Z",
+  "source_revision": "a561e3b",
+  "scope": "production poll invoked by operator; real Google, models, Telegram and persistent state",
+  "cases": [
+    {
+      "key": "application",
+      "company": "Willowquay Lantern Systems",
+      "expected": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null
+      },
+      "source_message_id": "<p6-6b4c3de0-application@walkthrough.example>",
+      "gmail_id": "1a1af2394483aec8",
+      "email_id": "d2915045264bff2b",
+      "actual": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "record_id": "rpq13g0",
+        "event_start": null,
+        "event_end": null,
+        "deadline": null,
+        "provisional": false,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "linked-invite",
+      "company": "Willowquay Lantern Systems",
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical"
+      },
+      "source_message_id": "<p6-6b4c3de0-linked-invite@walkthrough.example>",
+      "gmail_id": "1a1af239df0e180d",
+      "email_id": "9d08695f3b4730d1",
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "record_id": "rpq13g0",
+        "event_start": "2026-11-06T04:55:05.672Z",
+        "event_end": "2026-11-06T05:25:05.672Z",
+        "deadline": null,
+        "provisional": false,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "second-application",
+      "company": "Mossfen Lantern Research",
+      "expected": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null
+      },
+      "source_message_id": "<p6-6b4c3de0-second-application@walkthrough.example>",
+      "gmail_id": "1a1af23a54adb4cb",
+      "email_id": "b4af238558fa4c86",
+      "actual": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "record_id": "r6nkfce",
+        "event_start": null,
+        "event_end": null,
+        "deadline": null,
+        "provisional": false,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "email-only-invite",
+      "company": "Mossfen Lantern Research",
+      "expected": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical"
+      },
+      "source_message_id": "<p6-6b4c3de0-email-only-invite@walkthrough.example>",
+      "gmail_id": "1a1af23aadac5b4d",
+      "email_id": "f80bfb508c088386",
+      "actual": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "record_id": "r6nkfce",
+        "event_start": "2026-11-06T06:05:05.672Z",
+        "event_end": "2026-11-06T06:35:05.672Z",
+        "deadline": null,
+        "provisional": true,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "deadline-reminder",
+      "company": "Willowquay Lantern Systems",
+      "expected": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null
+      },
+      "source_message_id": "<p6-6b4c3de0-deadline-reminder@walkthrough.example>",
+      "gmail_id": "1a1af23b2de33982",
+      "email_id": "3afd34a5e92f7ca6",
+      "actual": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "record_id": "rpq13g0",
+        "event_start": null,
+        "event_end": null,
+        "deadline": "2026-11-06T06:15:05.672Z",
+        "provisional": true,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "offer",
+      "company": "Larkmere Lantern Labs",
+      "expected": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null
+      },
+      "source_message_id": "<p6-6b4c3de0-offer@walkthrough.example>",
+      "gmail_id": "1a1af23ba026be67",
+      "email_id": "d78e7e914dbbd4a7",
+      "actual": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "record_id": null,
+        "event_start": null,
+        "event_end": null,
+        "deadline": null,
+        "provisional": false,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "rejection",
+      "company": "Sablequay Lantern Software",
+      "expected": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null
+      },
+      "source_message_id": "<p6-6b4c3de0-rejection@walkthrough.example>",
+      "gmail_id": "1a1af23c3c10bca6",
+      "email_id": "46b03855ffa81999",
+      "actual": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "record_id": "rg3cer0",
+        "event_start": null,
+        "event_end": null,
+        "deadline": null,
+        "provisional": false,
+        "duplicate_of": null
+      }
+    },
+    {
+      "key": "administrative-ack",
+      "company": "Willowquay Lantern Systems",
+      "expected": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null
+      },
+      "source_message_id": "<p6-6b4c3de0-administrative-ack@walkthrough.example>",
+      "gmail_id": "1a1af23cb52e4934",
+      "email_id": "fb58b46489977272",
+      "actual": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "record_id": "rpq13g0",
+        "event_start": null,
+        "event_end": null,
+        "deadline": null,
+        "provisional": true,
+        "duplicate_of": null
+      }
+    }
+  ],
+  "raw_model_outputs": [
+    {
+      "email_id": "d2915045264bff2b",
+      "provider": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      }
+    },
+    {
+      "email_id": "d2915045264bff2b",
+      "provider": "gemma",
+      "task": "extract",
+      "model": "gemma4:e4b",
+      "value": {
+        "company": "Willowquay Lantern Systems",
+        "role": "AI Engineer",
+        "applied_date": "2026-11-05"
+      }
+    },
+    {
+      "email_id": "9d08695f3b4730d1",
+      "provider": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-11-06T04:55:05.672Z",
+        "event_end": "2026-11-06T05:25:05.672Z"
+      }
+    },
+    {
+      "email_id": "b4af238558fa4c86",
+      "provider": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "label": "application_received",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      }
+    },
+    {
+      "email_id": "b4af238558fa4c86",
+      "provider": "gemma",
+      "task": "extract",
+      "model": "gemma4:e4b",
+      "value": {
+        "company": "Mossfen Lantern Research",
+        "role": "AI Engineer",
+        "applied_date": "2026-11-05"
+      }
+    },
+    {
+      "email_id": "f80bfb508c088386",
+      "provider": "gemma",
+      "task": "classify",
+      "model": "gemma4:e4b",
+      "value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-11-06T06:05:05.672Z",
+        "event_end": "2026-11-06T06:35:05.672Z"
+      }
+    },
+    {
+      "email_id": "3afd34a5e92f7ca6",
+      "provider": "gemma",
+      "task": "classify",
+      "model": "gemma4:e4b",
+      "value": {
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-11-06T06:15:05.672Z",
+        "event_start": null,
+        "event_end": null
+      }
+    },
+    {
+      "email_id": "d78e7e914dbbd4a7",
+      "provider": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-07T16:35:05.672Z",
+        "event_start": null,
+        "event_end": null
+      }
+    },
+    {
+      "email_id": "46b03855ffa81999",
+      "provider": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "value": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      }
+    },
+    {
+      "email_id": "46b03855ffa81999",
+      "provider": "gemma",
+      "task": "extract",
+      "model": "gemma4:e4b",
+      "value": {
+        "company": "Sablequay Lantern Software",
+        "role": "AI Engineer",
+        "applied_date": null
+      }
+    },
+    {
+      "email_id": "fb58b46489977272",
+      "provider": "gemma",
+      "task": "classify",
+      "model": "gemma4:e4b",
+      "value": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      }
+    }
+  ],
+  "routes": [
+    {
+      "ts": "2026-11-06T04:36:07.340Z",
+      "email_id": "d2915045264bff2b",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "sender_domain"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:08.100Z",
+      "email_id": "d2915045264bff2b",
+      "task": "classify",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 575.0778219999993,
+      "tokens_in": 866,
+      "tokens_out": 39,
+      "signals": [
+        "jev:gate_closed"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:09.349Z",
+      "email_id": "d2915045264bff2b",
+      "task": "extract",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 1107.8364880000008,
+      "tokens_in": 215,
+      "tokens_out": 43,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-06T04:36:11.003Z",
+      "email_id": "9d08695f3b4730d1",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "tracked_thread"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:12.052Z",
+      "email_id": "9d08695f3b4730d1",
+      "task": "classify",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 911.4930330000025,
+      "tokens_in": 905,
+      "tokens_out": 88,
+      "signals": [
+        "jev:gate_closed"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:13.397Z",
+      "email_id": "b4af238558fa4c86",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "sender_domain"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:14.173Z",
+      "email_id": "b4af238558fa4c86",
+      "task": "classify",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 578.8831639999989,
+      "tokens_in": 866,
+      "tokens_out": 39,
+      "signals": [
+        "jev:gate_closed"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:15.014Z",
+      "email_id": "b4af238558fa4c86",
+      "task": "extract",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 719.2596020000019,
+      "tokens_in": 218,
+      "tokens_out": 43,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-06T04:36:16.350Z",
+      "email_id": "f80bfb508c088386",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "tracked_thread"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:16.507Z",
+      "email_id": "f80bfb508c088386",
+      "task": "classify",
+      "route": "nim",
+      "model": null,
+      "outcome": "429",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 24.36145100000067,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "jev:gate_closed",
+        "http_429"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:17.676Z",
+      "email_id": "f80bfb508c088386",
+      "task": "classify",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": "nim",
+      "provisional": true,
+      "latency_ms": 1034.3174059999983,
+      "tokens_in": 893,
+      "tokens_out": 93,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-06T04:36:19.185Z",
+      "email_id": "3afd34a5e92f7ca6",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "tracked_thread"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:19.329Z",
+      "email_id": "3afd34a5e92f7ca6",
+      "task": "classify",
+      "route": "nim",
+      "model": null,
+      "outcome": "429",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 22.817829999999958,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "jev:gate_closed",
+        "http_429"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:20.261Z",
+      "email_id": "3afd34a5e92f7ca6",
+      "task": "classify",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": "nim",
+      "provisional": true,
+      "latency_ms": 799.9818500000001,
+      "tokens_in": 870,
+      "tokens_out": 69,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-06T04:36:21.396Z",
+      "email_id": "d78e7e914dbbd4a7",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "sender_domain"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:22.193Z",
+      "email_id": "d78e7e914dbbd4a7",
+      "task": "classify",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 662.9075049999956,
+      "tokens_in": 882,
+      "tokens_out": 61,
+      "signals": [
+        "jev:gate_closed"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:22.322Z",
+      "email_id": "d78e7e914dbbd4a7",
+      "task": "classify",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "unsupported_source:offer"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:23.404Z",
+      "email_id": "46b03855ffa81999",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "sender_domain"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:24.034Z",
+      "email_id": "46b03855ffa81999",
+      "task": "classify",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 453.3330900000001,
+      "tokens_in": 856,
+      "tokens_out": 40,
+      "signals": [
+        "jev:gate_closed"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:24.733Z",
+      "email_id": "46b03855ffa81999",
+      "task": "extract",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 569.0282959999968,
+      "tokens_in": 205,
+      "tokens_out": 33,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-06T04:36:26.787Z",
+      "email_id": "fb58b46489977272",
+      "task": "triage",
+      "route": "rule",
+      "model": null,
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "tracked_thread"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:26.939Z",
+      "email_id": "fb58b46489977272",
+      "task": "classify",
+      "route": "nim",
+      "model": null,
+      "outcome": "429",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 23.832219999996596,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "jev:gate_closed",
+        "http_429"
+      ]
+    },
+    {
+      "ts": "2026-11-06T04:36:27.773Z",
+      "email_id": "fb58b46489977272",
+      "task": "classify",
+      "route": "gemma",
+      "model": "gemma4:e4b",
+      "outcome": "ok",
+      "simulated": false,
+      "fallback_from": "nim",
+      "provisional": true,
+      "latency_ms": 717.1381200000033,
+      "tokens_in": 849,
+      "tokens_out": 45,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-06T04:36:30.608Z",
+      "email_id": "9d08695f3b4730d1",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": null,
+      "outcome": "429",
+      "simulated": false,
+      "fallback_from": null,
+      "provisional": false,
+      "latency_ms": 25.848932000000787,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "http_429"
+      ]
+    }
+  ],
+  "checks": {
+    "no_send_before_approval": true,
+    "no_calendar_create_before_approval": true
+  },
+  "linked_jobs": [
+    {
+      "id": "rpq13g0",
+      "origin": "applied",
+      "company": "Willowquay Lantern Systems",
+      "role": "AI Engineer",
+      "applied_date": "2026-11-05",
+      "status": "Interviewing",
+      "stage": "technical",
+      "stage_history": [
+        {
+          "stage": "applied",
+          "ts": "2026-11-06T04:36:09.725Z",
+          "email_id": "d2915045264bff2b"
+        },
+        {
+          "stage": "technical",
+          "ts": "2026-11-06T04:36:12.210Z",
+          "email_id": "9d08695f3b4730d1"
+        }
+      ],
+      "status_history": [
+        {
+          "from": null,
+          "to": "Applied",
+          "ts": "2026-11-06T04:36:09.725Z"
+        },
+        {
+          "from": "Applied",
+          "to": "Interviewing",
+          "ts": "2026-11-06T04:36:12.210Z"
+        }
+      ],
+      "deadlines": {},
+      "events": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T04:36:28.917Z",
+          "run_id": "92bdfef6-0666-40aa-b816-ad3d7a3c5f17",
+          "type": "event_recorded",
+          "record_id": "rpq13g0",
+          "event_start": "2026-11-06T04:55:05.000Z",
+          "event_end": "2026-11-06T05:25:05.000Z",
+          "source": "calendar",
+          "calendar_event_id": "j46os43ahmbfs13ejtmspr56eg"
+        }
+      ],
+      "message_ids": [
+        "d2915045264bff2b",
+        "9d08695f3b4730d1",
+        "3afd34a5e92f7ca6",
+        "fb58b46489977272"
+      ],
+      "thread_ids": [
+        "1a1af2394483aec8"
+      ],
+      "last_inbound_at": "2026-11-06T04:35:21.000Z",
+      "provisional": true,
+      "needs_review": false,
+      "prep": null,
+      "pending": []
+    },
+    {
+      "id": "r6nkfce",
+      "origin": "applied",
+      "company": "Mossfen Lantern Research",
+      "role": "AI Engineer",
+      "applied_date": "2026-11-05",
+      "status": "Interviewing",
+      "stage": "technical",
+      "stage_history": [
+        {
+          "stage": "applied",
+          "ts": "2026-11-06T04:36:15.290Z",
+          "email_id": "b4af238558fa4c86"
+        },
+        {
+          "stage": "technical",
+          "ts": "2026-11-06T04:36:17.796Z",
+          "email_id": "f80bfb508c088386"
+        }
+      ],
+      "status_history": [
+        {
+          "from": null,
+          "to": "Applied",
+          "ts": "2026-11-06T04:36:15.290Z"
+        },
+        {
+          "from": "Applied",
+          "to": "Interviewing",
+          "ts": "2026-11-06T04:36:17.796Z"
+        }
+      ],
+      "deadlines": {},
+      "events": [],
+      "message_ids": [
+        "b4af238558fa4c86",
+        "f80bfb508c088386"
+      ],
+      "thread_ids": [
+        "1a1af23a54adb4cb"
+      ],
+      "last_inbound_at": "2026-11-06T04:35:13.000Z",
+      "provisional": true,
+      "needs_review": false,
+      "prep": null,
+      "pending": [
+        "phrbj9"
+      ]
+    },
+    {
+      "id": "rg3cer0",
+      "origin": "applied",
+      "company": "Sablequay Lantern Software",
+      "role": "AI Engineer",
+      "applied_date": null,
+      "status": "Rejected",
+      "stage": "unknown",
+      "stage_history": [
+        {
+          "stage": "unknown",
+          "ts": "2026-11-06T04:36:24.988Z",
+          "email_id": "46b03855ffa81999"
+        }
+      ],
+      "status_history": [
+        {
+          "from": null,
+          "to": "Rejected",
+          "ts": "2026-11-06T04:36:24.988Z"
+        }
+      ],
+      "deadlines": {},
+      "events": [],
+      "message_ids": [
+        "46b03855ffa81999"
+      ],
+      "thread_ids": [
+        "1a1af23c3c10bca6"
+      ],
+      "last_inbound_at": "2026-11-06T04:35:19.000Z",
+      "provisional": false,
+      "needs_review": true,
+      "prep": null,
+      "pending": []
+    }
+  ],
+  "alerts": [
+    {
+      "ts": "2026-11-06T04:35:49.360Z",
+      "key": "interview:rpq13g0:j46os43ahmbfs13ejtmspr56eg:2026-11-06T04:55:05.000Z:30",
+      "kind": "interview",
+      "record_id": "rpq13g0",
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "94"
+    },
+    {
+      "ts": "2026-11-06T04:35:49.360Z",
+      "key": "rejection:rg3cer0:46b03855ffa81999:0",
+      "kind": "rejection",
+      "record_id": "rg3cer0",
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "95"
+    },
+    {
+      "ts": "2026-11-06T04:36:26.015Z",
+      "key": "needs_review:rg3cer0:46b03855ffa81999",
+      "kind": "needs_review",
+      "record_id": "rg3cer0",
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "92"
+    },
+    {
+      "ts": "2026-11-06T04:36:29.487Z",
+      "key": "calendar_proposal:phrbj9",
+      "kind": "calendar_proposal",
+      "record_id": "r6nkfce",
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "93"
+    }
+  ],
+  "report_markers": {
+    "briefing": [
+      {
+        "v": 1,
+        "ts": "2026-11-03T06:23:44.708Z",
+        "type": "briefing_sent",
+        "date": "2026-11-02",
+        "run_id": "def69b2b-819e-47bd-b582-98be457573ed",
+        "telegram_message_ids": [
+          "71"
+        ]
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-03T15:30:15.008Z",
+        "type": "briefing_sent",
+        "date": "2026-11-03",
+        "run_id": "da4ca761-ea85-48bf-a9e2-88474627eee3",
+        "telegram_message_ids": [
+          "75"
+        ]
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-04T15:30:14.640Z",
+        "type": "briefing_sent",
+        "date": "2026-11-04",
+        "run_id": "3882c777-4ad5-4a0f-b2e4-8977cb09f3a8",
+        "telegram_message_ids": [
+          "83"
+        ]
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-05T15:30:15.873Z",
+        "type": "briefing_sent",
+        "date": "2026-11-05",
+        "run_id": "ea558286-b8ec-427f-beea-c298219254de",
+        "telegram_message_ids": [
+          "88"
+        ]
+      }
+    ],
+    "recap": [
+      {
+        "v": 1,
+        "ts": "2026-11-03T06:24:19.186Z",
+        "type": "recap_sent",
+        "date": "2026-11-02",
+        "run_id": "e70b818e-7160-427e-8b29-403a4d428609",
+        "telegram_message_ids": [
+          "72"
+        ]
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-04T02:30:14.356Z",
+        "type": "recap_sent",
+        "date": "2026-11-03",
+        "run_id": "e6cf2996-0876-4b38-b9de-3dd9cc4b3aed",
+        "telegram_message_ids": [
+          "79"
+        ]
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-05T02:30:12.760Z",
+        "type": "recap_sent",
+        "date": "2026-11-04",
+        "run_id": "22f2aeda-6f87-4e33-9c3b-2a07fb746024",
+        "telegram_message_ids": [
+          "85"
+        ]
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-06T02:30:12.192Z",
+        "type": "recap_sent",
+        "date": "2026-11-05",
+        "run_id": "ddeb8e74-624a-4a16-ad91-d157ffbca712",
+        "telegram_message_ids": [
+          "90"
+        ]
+      }
+    ]
+  },
+  "pending_actions": {
+    "draft_id": "gpex3y",
+    "calendar_id": "phrbj9"
+  },
+  "billing": "unmeasured",
+  "qualification": "Small live walkthrough; not an independent accuracy benchmark."
+}

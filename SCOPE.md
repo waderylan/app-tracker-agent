@@ -136,11 +136,11 @@ Gate: `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52 | `evidence/48h-run/preflight.txt` | not started | no |
+| P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52 | `evidence/48h-run/preflight.txt` | in progress | no |
 | P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/coverage.md` | not started | no |
-| P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt` | not started | yes |
-| P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | not started | yes |
-| P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | not started | yes |
+| P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt` | in progress | yes |
+| P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | in progress | yes |
+| P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | in progress | yes |
 | P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |

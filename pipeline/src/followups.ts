@@ -1,3 +1,4 @@
+import { COMMAND_NAMES } from '../../plugin/command-names.ts';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { localDate } from './core/clock.ts';
@@ -27,7 +28,7 @@ export async function followupDrafts(options:{config:any;journal:any[];actions:a
     if(draftHash(a,source)!==a.hash){flags.add('followup_source_changed');return;}
     const to=restore(a.to,a.source_email_id,source);
     try{allowRecipient(to,config);}catch{flags.add('followup_recipient_blocked');return;}
-    const text=`Follow-up draft\nTo: ${to}\nSubject: ${a.subject}\n\n${a.draft_text}\n\nExpires: ${a.expires_at}\n/approve ${a.action_id}\n/reject ${a.action_id}`;
+    const text=`Follow-up draft\nTo: ${to}\nSubject: ${a.subject}\n\n${a.draft_text}\n\nExpires: ${a.expires_at}\n/${COMMAND_NAMES.approve} ${a.action_id}\n/${COMMAND_NAMES.reject} ${a.action_id}`;
     let id='';for(let i=0;i<text.length;i+=4000)id=await options.telegram.send(text.slice(i,i+4000),key+':'+i);
     const record=[...options.records.values()].find(r=>r.message_ids.includes(a.source_email_id));
     await options.append('journal',marker('alert_sent',{key,kind:'followup_draft',record_id:record?.id ?? null,threshold:null,suppressed:false,superseded:false,telegram_message_id:id}));

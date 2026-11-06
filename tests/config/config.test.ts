@@ -13,6 +13,9 @@ test('runtime rejects path aliasing, unauthorized approvers, recipients and unkn
 test('rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings', () => {
   const env = { GATEWAY_PASSWORD: 'synthetic-password-32-characters-long', TELEGRAM_BOT_TOKEN: 'synthetic-token' };
   const baseline = renderConfig(fresh(), env);
+  const blockedFallback = structuredClone(baseline);
+  delete blockedFallback.agents.defaults.models['ollama/gemma4:e4b'];
+  assert.throws(() => validateOpenClaw(blockedFallback, fresh()), /allowed Gemma fallback/);
   const missingContext = structuredClone(baseline);
   delete missingContext.models.providers.ollama.models[0].contextTokens;
   assert.throws(() => validateOpenClaw(missingContext, fresh()), /local context\/thinking/);

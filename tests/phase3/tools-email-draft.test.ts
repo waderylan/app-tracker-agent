@@ -9,7 +9,7 @@ test('draft validates source-bound restoration, allowlist, full notice and super
   assert.equal((await f.call('email_draft',{...input,to:'evil@outside.example'})).isError,true);
   assert.equal((await f.call('email_draft',{...input,body:'[EMAIL_99]'})).isError,true);
   const a=await f.tool('email_draft',input);assert.match(a.action_id,/^g/);assert.match(a.draft_text,/\[AMOUNT_1\]/);assert.equal(f.effects.length,0);
-  const text=await readFile(f.telegramPath,'utf8');assert.match(text,/120k/);assert.ok(text.includes('/approve '+a.action_id));
+  const text=await readFile(f.telegramPath,'utf8');assert.match(text,/120k/);assert.ok(text.includes('/jobapprove '+a.action_id));
   const b=await f.tool('email_draft',{...input,subject:'Edited'});
   const actions=await f.store.readAll(['actions-gw']);assert.ok(actions.some(e=>e.type==='draft_superseded'&&e.action_id===a.action_id));
   assert.deepEqual((await f.tool('jobs_get',{record_id:r.id})).pending,[b.action_id]);

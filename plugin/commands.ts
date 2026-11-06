@@ -1,3 +1,4 @@
+import { COMMAND_NAMES } from './command-names.ts';
 import { entry,locked,allowRecipient,draftHash } from './actions.ts';
 import { readState,sourceMail,unexpired } from './state.ts';
 import { redactMail,restore } from '../pipeline/src/core/redaction.ts';
@@ -14,7 +15,7 @@ export async function command(options:any,name:string,context:any) {
   const s=await readState(store,time.now()),args=String(context.args ?? '').trim().split(/\s+/).filter(Boolean);
   if(name==='pending') {
    if(args.length)throw new Error('Invalid pending arguments');
-   return s.pending.length?s.pending.map(a=>`${a.action_id}: ${a.type}, expires ${a.expires_at}\n/approve ${a.action_id}\n/reject ${a.action_id}`).join('\n'):'No pending actions.';
+   return s.pending.length?s.pending.map(a=>`${a.action_id}: ${a.type}, expires ${a.expires_at}\n/${COMMAND_NAMES.approve} ${a.action_id}\n/${COMMAND_NAMES.reject} ${a.action_id}`).join('\n'):'No pending actions.';
   }
   if(name==='jobstatus') {
    if(args.length!==2||!s.records.has(args[0])||!statuses.includes(args[1] as any))throw new Error('Invalid status correction');

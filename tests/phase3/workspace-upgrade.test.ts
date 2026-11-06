@@ -35,3 +35,18 @@ test('fresh workspaces and the original heading-only USER placeholder receive th
   }
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test('existing approval instructions migrate without replacing owner rules or Learned memory',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'p6-commands-'));
+ try{
+  const soul='# SOUL\nOwner rule: keep messages short. Use /approve <id> or /reject <id>.\n';
+  const user='# USER\nOwner profile stays here.\n\n## Learned\nOwner preference stays here.\n';
+  await writeFile(join(dir,'SOUL.md'),soul);await writeFile(join(dir,'USER.md'),user);
+  await bootstrapWorkspace(dir,resolve('workspace'),resolve('skills'));
+  const expected=soul.replace('/approve','/jobapprove').replace('/reject','/jobreject');
+  assert.equal(await readFile(join(dir,'SOUL.md'),'utf8'),expected);
+  assert.equal(await readFile(join(dir,'USER.md'),'utf8'),user);
+  await bootstrapWorkspace(dir,resolve('workspace'),resolve('skills'));
+  assert.equal(await readFile(join(dir,'SOUL.md'),'utf8'),expected);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});

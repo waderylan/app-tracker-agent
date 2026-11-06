@@ -23,7 +23,7 @@ const script=[
 "const {stdout}=await promisify(execFile)('openclaw',['plugins','inspect','job-assistant','--runtime','--json'],{env:{...process.env,OPENCLAW_STATE_DIR:'/tmp/p3-state'},maxBuffer:8*1024*1024});",
 "const inspection=JSON.parse(stdout),skills=await readdir('/opt/a3/skills-seed');",
 "console.error(JSON.stringify({uid:process.getuid(),skills,plugin:inspection.plugin}));",
-"if(process.getuid()===0||skills.length!==5||inspection.plugin.status!=='loaded'||inspection.plugin.toolNames.length!==11||inspection.plugin.commands.length!==5)throw Error('Container smoke failed');",
+"if(process.getuid()===0||skills.length!==5||inspection.plugin.status!=='loaded'||inspection.plugin.toolNames.length!==11||JSON.stringify([...inspection.plugin.commands].sort())!==JSON.stringify(['jobapprove','jobreject','pending','jobstatus','forget'].sort()))throw Error('Container smoke failed');",
 "console.log(JSON.stringify({uid:process.getuid(),production_modules_import:true,workspace_upgrade:true,learned_preserved:true,plugin_loaded:true,tools:inspection.plugin.toolNames.length,commands:inspection.plugin.commands.length,skills,external_writes:0,status:'PASS'}));"
 ].join('\n');
 const {stdout}=await run('docker',['run','--rm','--entrypoint','node','a3-phase3:local','--input-type=module','-e',script],{windowsHide:true,encoding:'utf8',maxBuffer:8*1024*1024});
