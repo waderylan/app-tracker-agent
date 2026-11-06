@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { assertBucketMount, verifyBucketMount } from '../../deploy/mount.ts';
 import { createNetworkRecovery, inspectOllama, type LocalHealth } from '../../deploy/recovery.ts';
+import { GemmaProbeError } from '../../deploy/cloud-probes.ts';
 
 test('durable mount validation rejects missing mounts, unrelated filesystems, loose permissions and read-only storage', () => {
   const path = '/mnt/state bucket', encoded = '/mnt/state\\040bucket';
@@ -97,5 +98,12 @@ test('recovery excludes overlaps and honors shutdown cancellation', async () => 
   await new Promise(done => setImmediate(done));
   await check(); abort.abort(); release(); await active; await check();
   assert.deepEqual(r.events, ['network_repair_started']);
+  assert.equal(r.counts().restarts, 0);
+});
+
+test('failed verification retains a safe failure reason without restarting a repaired transport', async () => {
+  const r = rig(), events: any[] = [];
+  await tick(createNetworkRecovery({ ...r.options, verifyInference: async () => { throw new GemmaProbeError('http', 503); }, event: async (name, detail) => { events.push({ name, ...detail }); } }));
+  assert.deepEqual(events.at(-1), { name: 'network_repaired_inference_failed', reason: 'http', status: 503 });
   assert.equal(r.counts().restarts, 0);
 });

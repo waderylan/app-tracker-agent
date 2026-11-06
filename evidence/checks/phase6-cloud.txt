@@ -1,0 +1,68 @@
+Suite: cloud
+Node: v22.23.2
+TAP version 13
+# Subtest: login helper opens only the official OAuth flow with the expected local callback
+ok 1 - login helper opens only the official OAuth flow with the expected local callback
+  ---
+  duration_ms: 1.3196
+  type: 'test'
+  ...
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 2 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 2.5634
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 3 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 1.6084
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 4 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 268.2377
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 5 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 34.3378
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 6 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 27.915
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 7 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 38.7207
+  type: 'test'
+  ...
+# Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+ok 8 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+  ---
+  duration_ms: 86.2468
+  type: 'test'
+  ...
+# Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+ok 9 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+  ---
+  duration_ms: 11.3097
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1215.1533
+
+PASS

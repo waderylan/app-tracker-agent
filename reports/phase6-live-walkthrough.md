@@ -3,21 +3,28 @@
 - Purpose: show the deployed assistant using dedicated Gmail, Calendar and Telegram accounts with fictional data. Record observed results under each item.
 - Authorization: merge/push Phase 5, redeploy, run this walkthrough and its test-account writes. NIM benchmark retries, ClawHub publication and the official 48-hour run remain deferred. Email/calendar proposals still use the application's human approval gate.
 - Evidence: evidence/checks/phase6-live-walkthrough.json. Credentials and private operational output stay outside shared evidence.
+- Account scope: no additional accounts. The owner reports that the instructor has not decided how to handle a second Telegram account. Its refusal check is DEFERRED, not passed or waived. Approved email testing uses the existing dedicated Gmail account as recipient.
 
 ## Merge and push Phase 5
 
 - Verify remote main and both worktrees; preserve newer work. Merge the Phase 5 closeout and push main.
-- Result: pending.
+- Result: PASS. Phase 5 and this checklist merge to main 22a5865; remote main matches. A separate phase/6 worktree starts from that revision. Earlier work remains intact.
 
 ## Verify and redeploy
 
 - Inspect current image, health, credentials, Telegram and cloud-to-laptop Gemma access. Build the reviewed source, deploy its immutable image and verify the running digest.
-- Result: pending.
+- Result: first rollout PASS at 22a5865; actual running digest matches the published image. Local plugin, image startup/snapshot/restore and recovery checks pass. The pre-deployment shutdown snapshot manifest checksum passes. A verification fix found during the live fault test awaits rollout.
+
+## Gemma reliability
+
+- Fix the reported local-model outage; verify automatic connection repair and processing of queued private work.
+- Result: the first controlled outage queues one private email, automatically restores traffic and processes it locally; backlog returns to zero. The supervisor's inference confirmation fails. Its client reuses pooled connections; the regression also exposes incomplete/wrong-model acceptance. The fix requires a fresh connection and a completed answer from the exact model. Tests fail before the fix and pass after it. Fixed rollout and a second controlled test remain pending.
+- Laptop: plugged-in idle sleep changes from 60 minutes to never. Battery idle sleep remains 10 minutes; lid settings remain unchanged. This prevents plugged-in idle sleep from making Gemma unavailable.
 
 ## Real Gmail scenario
 
 - Deliver a small fictional application receipt, interview invitation, deadline reminder, genuine offer, rejection and administrative acknowledgement. Inspect Gmail, Telegram and saved job records.
-- Result: pending.
+- Result: Google read access PASS. One private recovery email is imported and processed. Eight job-scenario messages remain prepared for import.
 
 ## Real Calendar scenario
 
@@ -27,7 +34,7 @@
 ## Approval controls
 
 - Review a reply draft; prove no send before approval; approve one email to the designated test recipient. Verify a second allowed account cannot approve.
-- Result: pending.
+- Result: owner approval and test send pending. Second-account refusal DEFERRED under the account scope above; no additional account is created.
 
 ## Proactive delivery
 

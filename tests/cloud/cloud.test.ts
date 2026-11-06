@@ -61,7 +61,7 @@ test('append probe checks new writer process visibility after each append and re
 });
 
 test('Gemma probe requires successful inference, records response model, and rejects redirects and other model families', async () => {
-  let result: any = { model: 'gemma4:e4b', message: { content: 'LOCAL_OK' } };
+  let result: any = { model: 'gemma4:e4b', done: true, message: { content: 'LOCAL_OK' } };
   let redirect = false;
   let request: any;
   const server = createServer(async (req, res) => {

@@ -1415,3 +1415,21 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - Acceptance: inspect current deployment before mutations; verify immutable image readback and live health; run the saved scenarios; retain case IDs, source/output references, native exit/status, explicit failures and deployment state. Complete independent work while human approval steps wait.
 - Boundaries: preserve prior evaluation/audit evidence and newer Git work. No NIM benchmark retry, production Jev enablement, held-out tuning, ClawHub publication, official 48-hour window, personal accounts or arbitrary recipients. Source pattern failures found in Phase 5 remain measured limitations, not an unrequested fix pass.
 - Review packet: pending. The checklist is saved before merge, deployment or test-account mutations.
+
+### Phase 6 account-scope update
+
+- Owner defers additional accounts and reports that the instructor has not decided how to handle a second Telegram account. Record that refusal check as DEFERRED; this is not a passed check or a claim that the assignment requirement is waived.
+- Use the existing dedicated test Gmail account as the sole approved-send recipient. No new email or Telegram account is created. Existing owner authentication and approval gates remain required.
+
+### Gemma incident within the live walkthrough
+
+- Owner reports several days of Telegram notices: Gemma is unreachable; private work remains queued. Owner explicitly requests a fix and proof that queued private work resumes.
+- Scope: diagnose and repair the existing laptop-to-cloud local-model path and pipeline use of it under PRODUCT_SPEC 4.7, 5.9 and 12.2. Allowed repairs include deploy/, pipeline/, router/ and relevant existing tests. Save sanitized cause/recovery evidence in evidence/checks/phase6-gemma-recovery.json and update the walkthrough and deployment handoff.
+- Preserve private-work locality, existing credentials and queues. No cloud substitution for private work, disabling health checks, fabricated healthy state or model download. Verify actual local inference and subsequent production poll behavior after the fix.
+
+### Gemma recovery verification fix
+
+- The first controlled cloud outage restores the connection and processes the queued private email locally, but the supervisor records network_repaired_inference_failed. Laptop logs show no verification POST reaches Ollama at that point; the subsequent pipeline inference succeeds.
+- The verification client uses a shared HTTP connection pool across forwarder replacement. A regression reproduces socket reuse and also exposes acceptance of an incomplete answer or a different Gemma tag.
+- Fix: recovery inference uses a new connection, the exact requested model and a completed response. Its small prompt uses temperature 0. Transport, HTTP, response and completion failures have fixed diagnostic categories; raw replies and credentials are not logged. The existing bounded repair, overlap/cancellation protection and private queue remain intact.
+- Tests: fresh-connection and invalid/incomplete response regressions fail before the change and pass after it; cloud and boot checks pass. A second controlled cloud test remains required before the incident is called resolved. The initial failing result is preserved in evidence/checks/phase6-gemma-recovery-initial.json.

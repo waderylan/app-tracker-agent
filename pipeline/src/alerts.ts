@@ -44,7 +44,7 @@ export function alertCandidates(options: { journal: Row[]; records: Map<string, 
   }
   const summaries = [...new Map(journal.filter(row => row.type === 'poll_summary').map(row => [row.run_id, row])).values()];
   for (const [condition, minimum, text] of [
-    ['gemma_unreachable', thresholds.healthFailures, 'Gemma is unreachable. Private work remains queued.'],
+    ['gemma_unreachable', thresholds.healthFailures, 'Gemma is unavailable. Work that needs it stays local until it recovers.'],
     ['poll_failed', thresholds.healthFailures, 'The email pipeline has failed repeatedly.'],
     ['backlog_old', 1, `Pending email work is at least ${thresholds.backlogHours} hours old.`],
   ] as const) {
