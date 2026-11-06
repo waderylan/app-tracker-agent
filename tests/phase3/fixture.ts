@@ -1,5 +1,6 @@
 import { pollFixture } from '../fixtures/phase2/poll.ts';
 import { registerTools } from '../../plugin/definitions.ts';
+import { COMMAND_NAMES } from '../../plugin/command-names.ts';
 import { createService } from '../../plugin/service.ts';
 export async function fixture(messages?:any[],events?:any[],overrides:any={}) {
   const f=await pollFixture(messages,events);await f.run();
@@ -10,6 +11,6 @@ export async function fixture(messages?:any[],events?:any[],overrides:any={}) {
   registerTools({registerTool:t=>tools.set(t.name,t),registerCommand:c=>commands.set(c.name,c)},()=>service);
   const call=async(name:string,input:any={})=>tools.get(name).execute('fixture-call',input);
   const tool=async(name:string,input:any={})=>{const r=await call(name,input);if(r.isError)throw new Error(r.content[0].text);return JSON.parse(r.content[0].text);};
-  const command=async(name:string,args='',context:any={})=>(await commands.get(name).handler({senderId:f.config.approverIds[0],isAuthorizedSender:true,channel:'telegram',args,...context})).text;
+  const command=async(name:string,args='',context:any={})=>(await commands.get(COMMAND_NAMES[name] ?? name).handler({senderId:f.config.approverIds[0],isAuthorizedSender:true,channel:'telegram',args,...context})).text;
   return {...f,service,effects,writes,tools,commands,call,tool,command};
 }

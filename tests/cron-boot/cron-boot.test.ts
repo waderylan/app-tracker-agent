@@ -14,7 +14,7 @@ test('five stable declarations converge with command-only payloads, explicit tim
  const options={deadline:Date.now()+10000,signal:new AbortController().signal,onRetry:async()=>{throw Error('Unexpected retry');}};
  for(let i=0;i<2;i++){await ensureMaintenanceJobs(rpc,options);await ensurePipelineJobs(rpc,options);}
  assert.equal(jobs.size,5);assert.equal(jobs.get('a3:poll').schedule.everyMs,600000);
- for(const job of jobs.values()){assert.equal(job.payload.kind,'command');assert.equal(job.delivery.mode,'none');assert.ok(!/approve|writes\.ts/.test(job.payload.argv.join(' ')));}
+ for(const job of jobs.values()){assert.equal(job.payload.kind,'command');assert.equal(job.delivery.mode,'none');assert.ok(!/jobapprove|writes\.ts/.test(job.payload.argv.join(' ')));}
  assert.equal(jobs.get('a3:briefing').schedule.tz,'America/Los_Angeles');
  for(const at of ['2026-10-30T14:30:00Z','2026-11-02T15:45:00Z','2026-11-02T16:15:00Z'])assert.equal(reportDue('briefing',new Date(at)),true);
  assert.equal(reportDue('briefing',new Date('2026-11-02T16:30:00Z')),false);

@@ -1,3 +1,4 @@
+import { COMMAND_NAMES } from '../../plugin/command-names.ts';
 import { randomUUID } from 'node:crypto';
 import { mkdir,readFile,writeFile,rename } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -72,7 +73,7 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
     section('6. Follow-ups due',followups),
     section('7. Inbound outreach',outreach.slice(0,cap).map(o=>`${o.match?'[match] ':'[no match] '}${o.record.company}, ${o.record.role}.`)),
     section('8. Other mail',incoming.filter(e=>e.triage==='not_job').slice(-cap).map(e=>e.summary)),
-    section('9. Pending approvals',state.pending.map(a=>`${a.type==='draft_created'?'Draft':'Calendar proposal'}: /approve ${a.action_id}; expires ${localTime(a.expires_at)}.`)),
+    section('9. Pending approvals',state.pending.map(a=>`${a.type==='draft_created'?'Draft':'Calendar proposal'}: /${COMMAND_NAMES.approve} ${a.action_id}; expires ${localTime(a.expires_at)}.`)),
     section('10. New job emails',jobs.slice(-8).map(e=>`${e.label}: ${state.records.get(e.record_id)?.company ?? 'Unlinked'}, ${state.records.get(e.record_id)?.role ?? 'review message'}${e.provisional?' [provisional]':''}.`)),
   ].join('\n\n');
 }
@@ -94,7 +95,7 @@ async function recapText(options:ReportOptions,store:ReturnType<typeof jsonl>,ro
   preview.push(...deadlines.map(d=>`${d.company}: ${d.kind} at ${localTime(d.at)}.`));
   preview.push(state.calendarAvailable?(schedule.largest_free_block?`Largest free block: ${localTime(schedule.largest_free_block.start)} to ${localTime(schedule.largest_free_block.end)}.`:'No free weekday block of at least 60 minutes.'):'Free blocks unavailable.');
   return [`Evening recap — ${today.date}`,section('1. What happened today',happened),section('2. Rejections and offers',important),section('3. Provisional records',provisional),
-    section('4. Pending approvals',state.pending.map(a=>`/approve ${a.action_id}; expires ${localTime(a.expires_at)}.`)),section('5. Tomorrow',preview),
+    section('4. Pending approvals',state.pending.map(a=>`/${COMMAND_NAMES.approve} ${a.action_id}; expires ${localTime(a.expires_at)}.`)),section('5. Tomorrow',preview),
     section('6. Application statistics',[`Applications: ${stats.applications}; active: ${stats.active}; response rate: ${(stats.response_rate*100).toFixed(0)}%; ghosted: ${stats.ghosted}.`,`Stage funnel: ${Object.entries(stats.funnel).filter(([,count])=>count).map(([stage,count])=>`${stage} ${count}`).join(', ')||'none'}.`]),
     section('7. Knowledge Base changes',state.journal.filter(e=>['kb_written','kb_removed'].includes(e.type)&&inDay(e)).map(e=>`${e.type==='kb_written'?'Learned':'Removed'} ${e.key}: ${JSON.stringify(e.value)} (${e.kb_id}).`)),
     section('8. Pipeline health',[`Pending backlog at the latest poll: ${latest?.pending_backlog ?? pending.size}; waiting for laptop: ${[...pending.values()].filter(e=>e.reason==='gemma_unreachable').length}; skipped polls today: ${summaries.reduce((sum,s)=>sum+s.skipped_runs,0)}.`,latest?(latest.gemma_ok?'Last local-model check succeeded.':'Local model unavailable or not yet checked.'):'No poll has completed today.']),

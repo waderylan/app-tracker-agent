@@ -32,7 +32,7 @@ test('email-only invite proposes once with conflicts and failed notices retry; c
   const failed=await f.run({telegram:{async send(){throw new TelegramSendError(503);}}});assert.ok(failed.summary.active_flags.includes('calendar_notice_pending'));
   let actions=await f.store.readAll(['actions-poll']);assert.equal(actions.length,1);assert.deepEqual(actions[0].conflicts,['Study block']);assert.match(actions[0].action_id,/^p/);
   let result=await f.run();assert.equal([...result.records.values()][0].events.length,0);assert.equal([...result.records.values()][0].pending.length,1);
-  const notice=JSON.parse((await readFile(f.telegramPath,'utf8')).trim());assert.match(notice.text,/\/approve p/);assert.match(notice.text,/\/reject p/);
+  const notice=JSON.parse((await readFile(f.telegramPath,'utf8')).trim());assert.match(notice.text,/\/jobapprove p/);assert.match(notice.text,/\/jobreject p/);
   await f.run();assert.equal((await f.store.readAll(['actions-poll'])).length,1);assert.equal((await readFile(f.telegramPath,'utf8')).trim().split('\n').length,1);
   await f.store.append('actions-gw',{v:1,ts:f.time.now().toISOString(),type:'calendar_created',action_id:actions[0].action_id,calendar_event_id:'approved-event'});
   f.options.calendar=createFixtureSources([],[{...event,id:'approved-event'},gym]).calendar;
