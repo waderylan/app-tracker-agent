@@ -1,4 +1,5 @@
 import { GemmaProbeError } from './cloud-probes.ts';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 export type LocalHealth = 'ok' | 'transport' | 'application';
 
@@ -22,6 +23,7 @@ export function createNetworkRecovery(options: {
   event: (name: string, detail?: { reason?: string; status?: number }) => Promise<void>;
   now?: () => number;
   signal?: AbortSignal;
+  pause?: () => Promise<void>;
 }) {
   let failures = 0, lastRepair = -Infinity, busy = false, failed = false;
   return async function check() {
@@ -39,12 +41,21 @@ export function createNetworkRecovery(options: {
       if (now - lastRepair < 3 * 3600000) return;
       lastRepair = now;
       await options.event('network_repair_started');
+      let stage: 'repair' | 'readiness' | 'inference' = 'repair';
       try {
         await options.repair();
         if (options.signal?.aborted) return;
-        const repaired = await options.inspect();
+        stage = 'readiness';
+        let repaired: LocalHealth = 'transport';
+        for (let attempt = 0; attempt < 12; attempt++) {
+          options.signal?.throwIfAborted();
+          repaired = await options.inspect();
+          if (repaired !== 'transport') break;
+          if (attempt < 11) await (options.pause?.() ?? sleep(1000, undefined, { signal: options.signal }));
+        }
         if (repaired === 'application') { failures = 0; await options.event('network_repaired_application_unavailable'); return; }
         if (repaired !== 'ok') throw new Error('Transport repair failed');
+        stage = 'inference';
         await options.verifyInference();
         failures = 0;
         await options.event('network_repair_complete');
@@ -52,7 +63,7 @@ export function createNetworkRecovery(options: {
         if (!options.signal?.aborted) {
           if (await options.inspect() !== 'transport') {
             failures = 0;
-            await options.event('network_repaired_inference_failed', error instanceof GemmaProbeError ? { reason: error.reason, status: error.status } : undefined);
+            await options.event(stage === 'inference' ? 'network_repaired_inference_failed' : 'network_repair_verification_failed', error instanceof GemmaProbeError ? { reason: error.reason, status: error.status } : { reason: stage });
             return;
           }
           failed = true;

@@ -18,7 +18,7 @@
 ## Gemma reliability
 
 - Fix the reported local-model outage; verify automatic connection repair and processing of queued private work.
-- Result: the first controlled outage queues one private email, automatically restores traffic and processes it locally; backlog returns to zero. The supervisor's inference confirmation fails. Its client reuses pooled connections; the regression also exposes incomplete/wrong-model acceptance. The fix requires a fresh connection and a completed answer from the exact model. Tests fail before the fix and pass after it. Fixed rollout and a second controlled test remain pending.
+- Result: two controlled outages queue private emails, restore traffic and finish the work locally; backlog returns to zero. Both fail supervisor confirmation. Logs identify a timing error: the supervisor checks before Tailscale finishes reconnecting, then mislabels that failure as inference. The repair now waits a bounded time before requiring an actual completed Gemma answer. Separate checks also prevent socket reuse and acceptance of incomplete/wrong-model replies. A third live fault test remains pending.
 - Laptop: plugged-in idle sleep changes from 60 minutes to never. Battery idle sleep remains 10 minutes; lid settings remain unchanged. This prevents plugged-in idle sleep from making Gemma unavailable.
 
 ## Real Gmail scenario

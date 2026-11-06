@@ -1433,3 +1433,10 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - The verification client uses a shared HTTP connection pool across forwarder replacement. A regression reproduces socket reuse and also exposes acceptance of an incomplete answer or a different Gemma tag.
 - Fix: recovery inference uses a new connection, the exact requested model and a completed response. Its small prompt uses temperature 0. Transport, HTTP, response and completion failures have fixed diagnostic categories; raw replies and credentials are not logged. The existing bounded repair, overlap/cancellation protection and private queue remain intact.
 - Tests: fresh-connection and invalid/incomplete response regressions fail before the change and pass after it; cloud and boot checks pass. A second controlled cloud test remains required before the incident is called resolved. The initial failing result is preserved in evidence/checks/phase6-gemma-recovery-initial.json.
+
+### Gemma reconnect timing correction
+
+- The second live fault test restores local traffic and finishes the queued private email but still fails supervisor confirmation. Its preserved result is evidence/checks/phase6-gemma-recovery-second.json.
+- Cloud logs show the cause: the first post-restart connection check times out while Tailscale establishes its relay. The next check succeeds. The supervisor labels that readiness failure as an inference failure even though it has not called Gemma. Pooled sockets are a separate tested risk, not the established cause of this incident.
+- The repair now waits for readiness with at most twelve checks and eleven one-second pauses, then requires completed inference from the exact Gemma model. A persistent transport failure requests one graceful restart. Shutdown cancels the wait. Model/application failures do not trigger repeated network restarts.
+- Regressions cover delayed reconnection, bounded failure and shutdown during the wait. Live deployment and a new fault test remain required before resolution.
