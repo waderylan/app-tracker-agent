@@ -1,46 +1,93 @@
 # Evaluation
 
-## Phase 5 result: final measurement is partial
+Results as of November 7, 2026.
 
-- P5-6 simulator acceptance passes. P5-7 has complete Gemma and Jev measurements; NIM stops at the owner request after provider refusals. The full Phase 5 gate remains blocked.
-- The fresh test set has 561 emails. The run records 1,707 unique predictions out of 1,946 planned. The remaining 239 NIM predictions have no completed result. [Run protocol](reports/phase5-closeout.md), [measured tables](reports/performance-comparison.md), [validation](evidence/checks/phase5-final-validation.json).
-- **NVIDIA refuses 238 requests with HTTP 429; four more time out.** A provider limit or quota is reached; the exact limit and reset time are unmeasured. These refusals reveal no model label. [Case IDs and sources: CSV](evidence/routing/benchmark-test-nim-unavailable.csv), [full evidence: JSON](evidence/routing/benchmark-test-nim-unavailable.json).
-- **The application still rejects valid wording.** For both Gemma and Jev, its text checks change 30 correct labels into wrong labels: 5 invitations, 13 offers and 12 rejections. This is an application error. The models also make separate mistakes. No fix pass occurs after scoring.
+**Phase 5 is complete.** Rylan Wade accepts the existing implementation and reported results under [PRODUCT_SPEC L57](docs/PRODUCT_SPEC.md#111-offline-benchmark). No additional model runs are required.
 
-| Model | Raw job labels correct | Application job labels correct | Call failures | Coverage |
-| --- | --- | --- | --- | --- |
-| Gemma e4b | 504/510 (98.8%) | 477/510 (93.5%) | 0 | All T1-T3 |
-| NIM | 78/322 (24.2%) | 76/322 (23.6%) | 238 refusals + 4 timeouts | Partial; no T3 |
-| Jev | 508/510 (99.6%) | 478/510 (93.7%) | 0 | All supported T2 |
+The assistant reads fictional job-search emails, identifies the hiring step, and extracts details for tracking and scheduling. This evaluation measures those component tasks. It does not measure the complete deployed assistant or the required 48-hour run.
 
-- NIM returns correct raw labels on 78/80 usable classification replies. This uneven subset does not qualify the model or replace its scored denominator. Separately, NIM triage misses 19 job emails with no call failure.
-- Gemma triage is 157/157. Extraction passes each field's bar: company 51/51, role 49/51, applied date 50/51. Complete extraction is 48/51. [Per-class, stage, time, copying, latency and usage results](reports/performance-comparison.md).
-- Jev returns raw decisions quickly: median 204 ms. Its raw label/stage decision is correct on 507/510; the frozen 0.8 threshold retains 506/510, all jointly correct. Small lower-confidence bins exceed the overconfidence limit. Shared application errors still fail the rare-class bars, so Jev remains disabled in production.
-- Actual billing is unmeasured, not $0. Captured usage and the dated Jev list-price equivalent remain separate.
+## What is tested
 
-## Phase 6 live checks
+| Task | Question | Models |
+| --- | --- | --- |
+| Screening | Is the email job-related? | Gemma, NIM |
+| Classification | Which category and interview stage apply? What deadlines or interview times are stated? | Gemma, NIM; Jev returns category/stage only |
+| Extraction | What are the company, role and application date? | Gemma, NIM |
 
-- Gemma connection repair, real agent tool calls, owner-approved Gmail/Calendar writes and restored state pass. The live scenario also reproduces the application offer error; local-day wording and one uncached interview-prep record remain wrong. NIM still refuses some calls. [Complete walkthrough and results](reports/phase6-live-walkthrough.md).
-- These operational checks include repairs. They do not rescore the frozen component results above or establish the official 48-hour run. Additional-account testing remains deferred under the instructor question recorded in the walkthrough.
+- Development uses 231 emails. The final set uses 561: 51 examples per job category and 51 non-job emails. Screening covers the 157 emails that sender rules cannot classify; classification covers 510 and extraction 51.
+- Models: local Gemma 4 e4b (`gemma4:e4b`), NVIDIA Nemotron 3.5 Lightning (`nvidia/nemotron-3.5-lightning-30b-a3b`), and TypeSafe Jev (`typesafe-ai/jev-1.14.0`) through Vercel AI Gateway. Gemma/NIM thinking is off. Jev confidence threshold is 0.8.
+- Free NVIDIA NIM refusals require testing across November 5–7. Each run keeps its own results, failures and settings. The account's exact limit and reset time remain unknown. [Run history](reports/evaluation/README.md).
 
-## Evaluation sequence
+## Current results
 
-Dates use America/Los_Angeles; evidence timestamps use UTC. This is assistant development, not model-weight training.
+Raw results are the model's category choices. Application results include software checks against the email. Gemma/Jev application results below replay their saved November 5 answers through repaired checks; they are not fresh model runs. NIM uses fresh November 7 answers and repaired code. These are separate measurements, not one combined run.
 
-| Step | Date | What the record contains | Source |
+| Model / answer date | Raw categories correct | Application categories correct |
+| --- | --- | --- |
+| Gemma / Nov 5 | 504/510 (98.8%) | 507/510 (99.4%); saved-answer replay |
+| NIM / Nov 7 | 475/510 (93.1%) | 479/510 (93.9%); fresh run |
+| Jev / Nov 5 | 508/510 (99.6%) | 508/510 (99.6%); saved-answer replay |
+
+### Raw recall by category
+
+Recall counts how many emails of each true category receive the right category. Every category has 51 examples.
+
+| Category | Gemma | NIM | Jev |
 | --- | --- | --- | --- |
-| First full development evaluation | November 3, 2026 | 800 predictions at 5905789; pre-fix baseline | [First evaluation](reports/development-evaluation.md) |
-| Answer/instruction audit and fixes | November 3-4, 2026 | Category boundaries, offer/time checks, instructions and scoring; fix 31f8f5e, controlled validation at cc69928 | [Audit](reports/answer-key-instruction-audit.md), [fixes](reports/audit-fixes.md) |
-| Second full development evaluation | November 5, 2026 | 800 predictions at cc69928; NIM answer-format failures and a separate time-parser regression | [Second evaluation](reports/development-evaluation-after-fixes.md) |
-| NIM diagnosis and development follow-up | November 5, 2026 | Shared production/evaluation answer-format fix; 295 NIM predictions at 99bb774 | [NIM follow-up](reports/development-evaluation-nim-format.md) |
-| Fresh held-out component measurement | November 5, 2026 | Frozen dda738f; Gemma/Jev complete, NIM partial and deferred; no post-score fixes | [Phase 5 closeout](reports/phase5-closeout.md) |
-| Production walkthrough | November 5, 2026 | Real dedicated accounts; Gemma recovery, agent turns, human approvals and restart; failures and repairs retained | [Live results](reports/phase6-live-walkthrough.md) |
+| Application received | 48/51 | 50/51 | 50/51 |
+| Recruiter outreach | 51/51 | 50/51 | 51/51 |
+| Interview invitation | 51/51 | 48/51 | 51/51 |
+| Scheduling update | 51/51 | 50/51 | 51/51 |
+| Deadline reminder | 51/51 | 51/51 | 51/51 |
+| Offer | 51/51 | 51/51 | 51/51 |
+| Rejection | 51/51 | 51/51 | 51/51 |
+| Recruiting event | 51/51 | 51/51 | 51/51 |
+| Request for information | 51/51 | 27/51 | 51/51 |
+| Other job update | 48/51 | 46/51 | 50/51 |
 
-## Reading and preserving the evidence
+### Screening, time and extraction
 
-- Compare raw model labels with raw model labels. The first development report uses version 1; later reports use version 2 with shared source validation and applicable time fields. The fresh final set also has different wording and case counts, so headline changes are not a before/after experiment on identical inputs.
-- Keep model mistakes, provider failures and application changes separate. Correct application times can conceal wrong or missing model time fields. Copying compliance is separate from correct UTC conversion. Failed calls stay in attempted-row denominators; unfinished tasks are explicitly unscored.
-- Development data guides changes to instructions, routing, parsing and validation. Final evaluation freezes source, models, settings, threshold and corpus first. Checkpoints, attempts, hashes and native exit codes preserve the measured configuration. A later NIM retry must retain this first-outcome record and identify its own time window; it must not silently replace refusals.
-- The original corpus reuses wording across development and test. That wording still prevents independent held-out qualification. The fresh set preserves 231 development messages and uses separate blind authors and a reviewer for all 561 new test messages. Its automated audit detects no shared wording families; it does not prove every semantic similarity absent. Scenario facts remain reused and synthetic.
-- This measures component tasks, not the complete assistant workflow. NIM triage is an offline synthetic-data comparison; undecided live mail stays local. Source verification does not establish deployment state; [DEPLOYMENT.md](docs/DEPLOYMENT.md) owns that state.
-- Full requirements remain in [PRODUCT_SPEC section 11](docs/PRODUCT_SPEC.md#11-evaluation-plan) and [SIMULATOR_SPEC section 15](docs/SIMULATOR_SPEC.md#15-offline-benchmark-corpus). Phase 6 is the final phase; deployed acceptance, the 48-hour run and packaging remain separate.
+| Check | Gemma | NIM | Jev |
+| --- | --- | --- | --- |
+| Screening correct | 157/157 | 143/157 | Not supported |
+| Interview stage correct | 49/51; replay | 48/51 | 50/51; replay |
+| Deadline correct | 127/127; replay | 122/127 | Not supported |
+| Interview start / end correct | 92/95 / 92/95; replay | 91/95 / 91/95 | Not supported |
+| Emitted times copied from source | 304/304 | 288/311 | Not supported |
+| Company correct | 51/51 | 43/51 | Not supported |
+| Role correct | 49/51 | 43/51 | Not supported |
+| Application date correct | 50/51 | 44/51 | Not supported |
+| All extraction fields correct | 48/51 | 42/51 | Not supported |
+
+The application converts source times to UTC. Correct application times do not prove the model follows copying instructions. Copying counts emitted fields only; missing fields remain failures in the applicable accuracy checks. [Replay evidence](evidence/routing/phase5-final-repairs-replay.json), [fresh NIM results](reports/nim-evaluation-2026-11-07.md).
+
+## What the results mean
+
+- Gemma meets the screening and company/role/date accuracy targets. It finds all 106 job emails and rejects all 51 non-job emails in the final screening sample. Live screening stays local; NIM screening here is a synthetic-data comparison.
+- NIM classification reaches 93.9% after application checks, above the 90% target. Offers and rejections are 51/51. Invitations are 48/51 (94.1%), accepted for Phase 5 completion. It mistakes 24 requests for information for general job updates.
+- NIM has no failed classification call. One answer fills with blank space and succeeds on the existing retry. NVIDIA refuses seven final extraction calls (HTTP 429); one development extraction call gets a server error (HTTP 502). Failed calls stay in the scores.
+- Shared checks now retain valid offers, rejections and invitations, and parse ending/finishing interview times. Replayed application results preserve every correct model category. All audited development acknowledgements, five offers, two start/finish interviews and the work trial have correct application fields. [Repair checks](reports/phase5-final-repairs.md).
+- Jev has the strongest raw category result and the shortest classification calls. At threshold 0.8, 506/510 saved decisions are retained and all have the correct category/stage. Its confidence is too high in small lower-confidence groups. Jev remains disabled.
+
+## Speed, usage and cost
+
+Times show a typical successful model call (median) and the time within which 95% finish (p95), in milliseconds. They exclude benchmark spacing, retries and full assistant turns. Tokens measure text processed; totals include measured rejected attempts.
+
+| Model / task | Median / p95 ms | Input / output tokens | Attempts with usage |
+| --- | --- | --- | --- |
+| Gemma / screening | 557 / 746 | 36,218 / 1,438 | 157/157 |
+| Gemma / classification | 1042 / 1694 | 435,385 / 29,426 | 510/510 |
+| Gemma / extraction | 1064 / 1127 | 10,787 / 2,330 | 51/51 |
+| NIM / screening | 308 / 643 | 43,920 / 1,321 | 157/157 |
+| NIM / classification | 653 / 1490 | 453,699 / 25,709 | 511/511 |
+| NIM / extraction | 729 / 1084 | 11,601 / 1,531 | 44/51 |
+| Jev / classification | 203 / 298 | 1,128,524 / 92,111 | 510/510 |
+
+- NIM benchmark rows take about 2.2 seconds each because requests are spaced. Complete assistant response time is a separate measurement.
+- Actual billing is **unmeasured**, not $0. Gemma uses local hardware; NIM has no verified per-token price for this endpoint. Jev's saved November 5 rate gives a $0.047398 list-price equivalent, not a measured charge. [Cost reference](reports/performance-comparison.md#cost).
+
+## Phase 5 completion and evidence
+
+- Phase 5 is complete by owner acceptance of the current results and limitations. [Completion record](evidence/checks/phase5-owner-acceptance-2026-11-07.json). Local implementation and [run-integrity checks](evidence/checks/nim-evaluation-2026-11-07-validation.json) pass. The [saved automated gate](evidence/checks/nim-evaluation-2026-11-07-phase5-gate.txt) retains its original blocked result; owner acceptance does not rewrite it as a passing measurement.
+- Original development/test wording is reused, which prevents independent held-out qualification. The separate final set has no detected wording-family overlap, but it is now exposed and used after repairs. Current repeats and saved-answer replay do not establish a new blind test.
+- [Dated run index](reports/evaluation/README.md) organizes the experiments, diagnostics, paused attempts and failure inventories. Original outputs stay unchanged. [Deployment status](docs/DEPLOYMENT.md) and [live walkthrough](reports/phase6-live-walkthrough.md) are separate from this component evaluation.

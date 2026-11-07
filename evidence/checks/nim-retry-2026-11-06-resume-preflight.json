@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-06T18:45:40.179Z",
+  "evaluated_revision": "f74add61da4c9b11a8a969245a454b956eb9a3bb",
+  "source_corpus_unchanged": true,
+  "inputs_unchanged": true,
+  "catalog_http": 200,
+  "primary_listed": true,
+  "backup_listed": true,
+  "expected": 718,
+  "paused_attempt_retained": true,
+  "reason": "Owner resumes. Native CLI lacks checkpoint resumption; fresh full run uses separate evidence. Development is not repeated.",
+  "billing": "unmeasured"
+}

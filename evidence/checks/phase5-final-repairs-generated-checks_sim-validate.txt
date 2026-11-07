@@ -1,0 +1,21 @@
+Suite: sim-validate
+Node: v22.23.2
+TAP version 13
+# ARTIFACTS=452; OWNER_REVIEW=recorded in simulator/authoring/REVIEW.md; no LLM endpoints used
+# Subtest: committed scenario matches the approved planner and every email validates without model access
+ok 1 - committed scenario matches the approved planner and every email validates without model access
+  ---
+  duration_ms: 983.5084
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1175.4105
+
+PASS

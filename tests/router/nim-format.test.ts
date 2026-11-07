@@ -73,6 +73,7 @@ test('the production job factory configures the same strict NIM transport',async
   const jobs=await createJobOptions();
   assert.equal((await jobs.clients.nim.complete(request)).value.label,'application_received');
   assert.deepEqual(payloads[0].response_format.json_schema.schema,JSON.parse(JSON.stringify(taskSchemas.classify)));
+  assert.match(payloads[0].messages[0].content,/compact JSON on one line/);
   assert.equal(payloads[0].response_format.type,'json_schema');assert.equal(payloads[0].response_format.json_schema.strict,true);
  }finally{
   globalThis.fetch=originalFetch;for(const[key,value]of Object.entries(previous))if(value===undefined)delete process.env[key];else process.env[key]=value;

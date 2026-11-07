@@ -113,9 +113,9 @@ Gate: `evidence/checks/replay-day.txt`, `evidence/demo/replay-briefing.txt`, `ev
 
 ### Phase 5: Simulator core and benchmark
 
-Simulator acceptance passes. P5-7 remains blocked on the owner-deferred NIM measurement. [EVALUATION.md](EVALUATION.md) records provider refusals and the complete Gemma/Jev results.
+Phase 5 is complete by owner acceptance under PRODUCT_SPEC L57. P5-1 through P5-8 are done. The existing measurements and disclosed limitations are accepted; no further model runs are required. [EVALUATION.md](EVALUATION.md) presents the results.
 
-Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json`, routing table filled in `reports/performance-comparison.md`.
+Completion record: `evidence/checks/phase5-owner-acceptance-2026-11-07.json`. Original automated gate evidence remains in `evidence/checks/simulator.txt`, `sim-validate.txt`, `evidence/routing/benchmark-test.json` and `reports/performance-comparison.md`; its historical outcome is preserved.
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Parallel track; starts after P1-1. Gate: `evidence/checks/simulator.txt`, `sim-v
 | P5-4 | Corpus plan, top-up batches, split | Routing | SIMULATOR_SPEC 15 | `evidence/checks/sim-corpus.txt` | done | no |
 | P5-5 | Delivery: Gmail import, invitations, background events, delivery log, reset guard | Proactive | SIMULATOR_SPEC 10, 13.2 | `evidence/checks/sim-delivery.txt`, `sim-delivery-google.json` | done | yes (first real run) |
 | P5-6 | `advance`, `live`, `seed`, `compare` | Memory, Routing | SIMULATOR_SPEC 11, 12, 14 | `evidence/checks/sim-advance.txt` | done | no |
-| P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1, 11.4 | `evidence/routing/benchmark-test.json` | blocked (NIM deferred) | yes (scored runs) |
+| P5-7 | Benchmark runner T1-T3, Jev gate and calibration, report tables | Routing | 5.6, 5.10, 11.1 (L57), 11.4 | `evidence/routing/benchmark-test.json`, `evidence/checks/phase5-owner-acceptance-2026-11-07.json` | done | yes (scored runs) |
 | P5-8 | Simulator web UI (cut first) | Docs | SIMULATOR_SPEC 16 | `evidence/checks/sim-ui.txt` | done | no |
 
 ### Phase 6: Run and package

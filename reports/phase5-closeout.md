@@ -1,5 +1,11 @@
 # Phase 5 closeout
 
+- Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). [Current evaluation](../EVALUATION.md). The dated records below retain their original outcomes.
+
+- November 6 handoff: NIM retries complete, followed by approved shared application/client repairs at `68cac81`. Local integration and recorded-answer regression pass; provider refusals and qualification remain explicit blockers. [Final repair closeout](phase5-final-repairs.md) owns current validation and gate results. Phase 6 is not performed in that pass.
+
+## Preserved November 5 stop record
+
 - P5-6 local simulator acceptance passes. P5-7 remains incomplete: the owner defers NIM after provider refusals. Gemma and Jev measurements are complete. No further NIM inference occurs.
 - Base: origin/main 3245cfe. Worktree: hw3-wt/phase-5-closeout; branch: phase/5-closeout. Earlier evaluation and audit artifacts remain intact.
 

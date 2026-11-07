@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-11-07T02:40:46.457Z",
+  "args": [
+    "--no-warnings",
+    "scratch/phase5-final-repairs/development.mjs"
+  ],
+  "native_exit": 2,
+  "completed_at": "2026-11-07T02:41:17.397Z",
+  "signal": null
+}

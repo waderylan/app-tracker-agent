@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "evaluated_revision": "ea04a09aa1b76453158cddf94f893d22d3d75c11",
+  "native_exit": 0,
+  "coverage": {
+    "expected": 295,
+    "actual": 295,
+    "unique": 295,
+    "missing": [],
+    "unexpected": [],
+    "complete": true
+  },
+  "split_matches": true,
+  "checkpoints_match": true,
+  "metrics_recompute": true,
+  "same_task_ids_as_previous": true,
+  "input_hash_matches": true,
+  "source_corpus_unchanged": true,
+  "changed_paths": [],
+  "previous_scored_artifacts_unchanged": true,
+  "independent_qualification": false
+}

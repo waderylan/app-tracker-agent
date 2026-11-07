@@ -1,0 +1,140 @@
+TAP version 13
+# Subtest: current employment offers support active, passive and issued-document wording
+not ok 1 - current employment offers support active, passive and issued-document wording
+  ---
+  duration_ms: 9.2
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-5-nim-retry\\tests\\temporal\\source-wording.test.ts:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Fable is offering you the Software Engineer position. Please return your decision by Nov 9, 2026, 5 PM UTC.
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-5-nim-retry/tests/temporal/source-wording.test.ts:14:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: closed applications and ended candidacies support rejection without a fixed verb phrase
+not ok 2 - closed applications and ended candidacies support rejection without a fixed verb phrase
+  ---
+  duration_ms: 1.7724
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-5-nim-retry\\tests\\temporal\\source-wording.test.ts:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    We have closed your candidacy and will not be progressing this application.
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-5-nim-retry/tests/temporal/source-wording.test.ts:24:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: named hiring conversations support invitations in action and agenda wording
+not ok 3 - named hiring conversations support invitations in action and agenda wording
+  ---
+  duration_ms: 0.9423
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-5-nim-retry\\tests\\temporal\\source-wording.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Join us for a recruiter screen. The meeting runs Nov 9, 2026, 10 AM UTC to 11 AM UTC.
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-5-nim-retry/tests/temporal/source-wording.test.ts:33:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: source guards reject quoted, injected, denied and only possible offers
+not ok 4 - source guards reject quoted, injected, denied and only possible offers
+  ---
+  duration_ms: 2.0491
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-5-nim-retry\\tests\\temporal\\source-wording.test.ts:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    We may offer you a position after the assessment.
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-5-nim-retry/tests/temporal/source-wording.test.ts:43:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ending joins explicit endpoints and preserves ambiguity and timezone checks
+not ok 5 - ending joins explicit endpoints and preserves ambiguity and timezone checks
+  ---
+  duration_ms: 105.5527
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-5-nim-retry\\tests\\temporal\\source-wording.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ending
+    + actual - expected
+    
+    + null
+    - '2026-11-09T18:00:00.000Z'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2026-11-09T18:00:00.000Z'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-5-nim-retry/tests/temporal/source-wording.test.ts:52:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1720.954

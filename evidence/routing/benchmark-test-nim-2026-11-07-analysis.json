@@ -1,0 +1,1912 @@
+{
+  "split": "test",
+  "previous": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed.json",
+  "metrics": {
+    "previous_native": [
+      {
+        "adapter": "nim",
+        "task": "T1",
+        "correct": 134,
+        "total": 157,
+        "errors": 0,
+        "tokens_in": 39995,
+        "tokens_out": 1801,
+        "tokens_measured": 157,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "job": {
+            "correct": 83,
+            "total": 106,
+            "recall": 0.7830188679245284
+          },
+          "not_job": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {},
+        "accuracy": 0.8535031847133758,
+        "median_ms": 2202.2814000000362,
+        "p95_ms": 2745.3986999999906,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "all_application_fields": {
+          "correct": 134,
+          "total": 157
+        },
+        "raw_joint_label_stage": null,
+        "raw_by_class": null,
+        "attempts": {
+          "total": 157,
+          "outcomes": {
+            "ok": 157
+          },
+          "failed": 0,
+          "successful_median_ms": 345.19540000000416,
+          "successful_p95_ms": 902.8033000000287,
+          "usage_covered": 157,
+          "tokens_in": 39995,
+          "tokens_out": 1801
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T2",
+        "correct": 429,
+        "total": 510,
+        "errors": 29,
+        "tokens_in": 415528,
+        "tokens_out": 26867,
+        "tokens_measured": 481,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "application_received": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "outreach": {
+            "correct": 49,
+            "total": 51,
+            "recall": 0.9607843137254902
+          },
+          "invite": {
+            "correct": 43,
+            "total": 51,
+            "recall": 0.8431372549019608
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "offer": {
+            "correct": 38,
+            "total": 51,
+            "recall": 0.7450980392156863
+          },
+          "rejection": {
+            "correct": 35,
+            "total": 51,
+            "recall": 0.6862745098039216
+          },
+          "recruiting_event": {
+            "correct": 49,
+            "total": 51,
+            "recall": 0.9607843137254902
+          },
+          "info_request": {
+            "correct": 34,
+            "total": 51,
+            "recall": 0.6666666666666666
+          },
+          "other_job": {
+            "correct": 29,
+            "total": 51,
+            "recall": 0.5686274509803921
+          }
+        },
+        "deadline": {
+          "correct": 113,
+          "total": 127
+        },
+        "event_start": {
+          "correct": 85,
+          "total": 95
+        },
+        "event_end": {
+          "correct": 85,
+          "total": 95
+        },
+        "raw_label": {
+          "correct": 454,
+          "total": 510
+        },
+        "stage": {
+          "correct": 43,
+          "total": 51
+        },
+        "source_copy": {
+          "correct": 288,
+          "total": 318
+        },
+        "fields": {},
+        "accuracy": 0.8411764705882353,
+        "median_ms": 2211.6336999996565,
+        "p95_ms": 14715.249800000107,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": true,
+        "deadline_accuracy": 0.889763779527559,
+        "all_application_fields": {
+          "correct": 423,
+          "total": 510
+        },
+        "raw_joint_label_stage": {
+          "correct": 412,
+          "total": 510
+        },
+        "raw_by_class": {
+          "application_received": {
+            "correct": 51,
+            "total": 51
+          },
+          "outreach": {
+            "correct": 49,
+            "total": 51
+          },
+          "invite": {
+            "correct": 47,
+            "total": 51
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51
+          },
+          "offer": {
+            "correct": 51,
+            "total": 51
+          },
+          "rejection": {
+            "correct": 45,
+            "total": 51
+          },
+          "recruiting_event": {
+            "correct": 49,
+            "total": 51
+          },
+          "info_request": {
+            "correct": 34,
+            "total": 51
+          },
+          "other_job": {
+            "correct": 27,
+            "total": 51
+          }
+        },
+        "attempts": {
+          "total": 542,
+          "outcomes": {
+            "429": 17,
+            "ok": 481,
+            "invalid_json": 42,
+            "timeout": 2
+          },
+          "failed": 61,
+          "successful_median_ms": 876.9316000000108,
+          "successful_p95_ms": 2271.3070999999763,
+          "usage_covered": 523,
+          "tokens_in": 451097,
+          "tokens_out": 77267
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T3",
+        "correct": 5,
+        "total": 51,
+        "errors": 46,
+        "tokens_in": 1197,
+        "tokens_out": 211,
+        "tokens_measured": 5,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "extraction": {
+            "correct": 5,
+            "total": 51,
+            "recall": 0.09803921568627451
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {
+          "company": {
+            "correct": 5,
+            "total": 51
+          },
+          "role": {
+            "correct": 5,
+            "total": 51
+          },
+          "applied_date": {
+            "correct": 5,
+            "total": 51
+          }
+        },
+        "accuracy": 0.09803921568627451,
+        "median_ms": 2204.0200999998488,
+        "p95_ms": 2697.4811999998055,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "all_application_fields": {
+          "correct": 5,
+          "total": 51
+        },
+        "raw_joint_label_stage": null,
+        "raw_by_class": null,
+        "attempts": {
+          "total": 51,
+          "outcomes": {
+            "429": 46,
+            "ok": 5
+          },
+          "failed": 46,
+          "successful_median_ms": 603.682399999816,
+          "successful_p95_ms": 1289.0759000000544,
+          "usage_covered": 5,
+          "tokens_in": 1197,
+          "tokens_out": 211
+        }
+      }
+    ],
+    "previous_application_replay": [
+      {
+        "adapter": "nim",
+        "task": "T1",
+        "correct": 134,
+        "total": 157,
+        "errors": 0,
+        "tokens_in": 39995,
+        "tokens_out": 1801,
+        "tokens_measured": 157,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "job": {
+            "correct": 83,
+            "total": 106,
+            "recall": 0.7830188679245284
+          },
+          "not_job": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {},
+        "accuracy": 0.8535031847133758,
+        "median_ms": 2202.2814000000362,
+        "p95_ms": 2745.3986999999906,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "all_application_fields": {
+          "correct": 134,
+          "total": 157
+        },
+        "raw_joint_label_stage": null,
+        "raw_by_class": null,
+        "attempts": {
+          "total": 157,
+          "outcomes": {
+            "ok": 157
+          },
+          "failed": 0,
+          "successful_median_ms": 345.19540000000416,
+          "successful_p95_ms": 902.8033000000287,
+          "usage_covered": 157,
+          "tokens_in": 39995,
+          "tokens_out": 1801
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T2",
+        "correct": 456,
+        "total": 510,
+        "errors": 29,
+        "tokens_in": 415528,
+        "tokens_out": 26867,
+        "tokens_measured": 481,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "application_received": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "outreach": {
+            "correct": 49,
+            "total": 51,
+            "recall": 0.9607843137254902
+          },
+          "invite": {
+            "correct": 47,
+            "total": 51,
+            "recall": 0.9215686274509803
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "offer": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "rejection": {
+            "correct": 45,
+            "total": 51,
+            "recall": 0.8823529411764706
+          },
+          "recruiting_event": {
+            "correct": 49,
+            "total": 51,
+            "recall": 0.9607843137254902
+          },
+          "info_request": {
+            "correct": 34,
+            "total": 51,
+            "recall": 0.6666666666666666
+          },
+          "other_job": {
+            "correct": 29,
+            "total": 51,
+            "recall": 0.5686274509803921
+          }
+        },
+        "deadline": {
+          "correct": 125,
+          "total": 127
+        },
+        "event_start": {
+          "correct": 91,
+          "total": 95
+        },
+        "event_end": {
+          "correct": 91,
+          "total": 95
+        },
+        "raw_label": {
+          "correct": 454,
+          "total": 510
+        },
+        "stage": {
+          "correct": 47,
+          "total": 51
+        },
+        "source_copy": {
+          "correct": 288,
+          "total": 318
+        },
+        "fields": {},
+        "accuracy": 0.8941176470588236,
+        "median_ms": 2211.6336999996565,
+        "p95_ms": 14715.249800000107,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": true,
+        "deadline_accuracy": 0.984251968503937,
+        "all_application_fields": {
+          "correct": 451,
+          "total": 510
+        },
+        "raw_joint_label_stage": {
+          "correct": 412,
+          "total": 510
+        },
+        "raw_by_class": {
+          "application_received": {
+            "correct": 51,
+            "total": 51
+          },
+          "outreach": {
+            "correct": 49,
+            "total": 51
+          },
+          "invite": {
+            "correct": 47,
+            "total": 51
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51
+          },
+          "offer": {
+            "correct": 51,
+            "total": 51
+          },
+          "rejection": {
+            "correct": 45,
+            "total": 51
+          },
+          "recruiting_event": {
+            "correct": 49,
+            "total": 51
+          },
+          "info_request": {
+            "correct": 34,
+            "total": 51
+          },
+          "other_job": {
+            "correct": 27,
+            "total": 51
+          }
+        },
+        "attempts": {
+          "total": 542,
+          "outcomes": {
+            "429": 17,
+            "ok": 481,
+            "invalid_json": 42,
+            "timeout": 2
+          },
+          "failed": 61,
+          "successful_median_ms": 876.9316000000108,
+          "successful_p95_ms": 2271.3070999999763,
+          "usage_covered": 523,
+          "tokens_in": 451097,
+          "tokens_out": 77267
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T3",
+        "correct": 5,
+        "total": 51,
+        "errors": 46,
+        "tokens_in": 1197,
+        "tokens_out": 211,
+        "tokens_measured": 5,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "extraction": {
+            "correct": 5,
+            "total": 51,
+            "recall": 0.09803921568627451
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {
+          "company": {
+            "correct": 5,
+            "total": 51
+          },
+          "role": {
+            "correct": 5,
+            "total": 51
+          },
+          "applied_date": {
+            "correct": 5,
+            "total": 51
+          }
+        },
+        "accuracy": 0.09803921568627451,
+        "median_ms": 2204.0200999998488,
+        "p95_ms": 2697.4811999998055,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "all_application_fields": {
+          "correct": 5,
+          "total": 51
+        },
+        "raw_joint_label_stage": null,
+        "raw_by_class": null,
+        "attempts": {
+          "total": 51,
+          "outcomes": {
+            "429": 46,
+            "ok": 5
+          },
+          "failed": 46,
+          "successful_median_ms": 603.682399999816,
+          "successful_p95_ms": 1289.0759000000544,
+          "usage_covered": 5,
+          "tokens_in": 1197,
+          "tokens_out": 211
+        }
+      }
+    ],
+    "current": [
+      {
+        "adapter": "nim",
+        "task": "T1",
+        "correct": 143,
+        "total": 157,
+        "errors": 0,
+        "tokens_in": 43920,
+        "tokens_out": 1321,
+        "tokens_measured": 157,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "job": {
+            "correct": 92,
+            "total": 106,
+            "recall": 0.8679245283018868
+          },
+          "not_job": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {},
+        "accuracy": 0.910828025477707,
+        "median_ms": 2203.685599999997,
+        "p95_ms": 2540.2683000000106,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "all_application_fields": {
+          "correct": 143,
+          "total": 157
+        },
+        "raw_joint_label_stage": null,
+        "raw_by_class": null,
+        "attempts": {
+          "total": 157,
+          "outcomes": {
+            "ok": 157
+          },
+          "failed": 0,
+          "successful_median_ms": 308.2674999999872,
+          "successful_p95_ms": 643.3252999999968,
+          "usage_covered": 157,
+          "tokens_in": 43920,
+          "tokens_out": 1321
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T2",
+        "correct": 479,
+        "total": 510,
+        "errors": 0,
+        "tokens_in": 452828,
+        "tokens_out": 24509,
+        "tokens_measured": 510,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "application_received": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          },
+          "outreach": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          },
+          "invite": {
+            "correct": 48,
+            "total": 51,
+            "recall": 0.9411764705882353
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "offer": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "rejection": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "recruiting_event": {
+            "correct": 51,
+            "total": 51,
+            "recall": 1
+          },
+          "info_request": {
+            "correct": 27,
+            "total": 51,
+            "recall": 0.5294117647058824
+          },
+          "other_job": {
+            "correct": 50,
+            "total": 51,
+            "recall": 0.9803921568627451
+          }
+        },
+        "deadline": {
+          "correct": 122,
+          "total": 127
+        },
+        "event_start": {
+          "correct": 91,
+          "total": 95
+        },
+        "event_end": {
+          "correct": 91,
+          "total": 95
+        },
+        "raw_label": {
+          "correct": 475,
+          "total": 510
+        },
+        "stage": {
+          "correct": 48,
+          "total": 51
+        },
+        "source_copy": {
+          "correct": 288,
+          "total": 311
+        },
+        "fields": {},
+        "accuracy": 0.9392156862745098,
+        "median_ms": 2221.7453000000096,
+        "p95_ms": 2933.5371999999625,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": true,
+        "deadline_accuracy": 0.9606299212598425,
+        "all_application_fields": {
+          "correct": 474,
+          "total": 510
+        },
+        "raw_joint_label_stage": {
+          "correct": 433,
+          "total": 510
+        },
+        "raw_by_class": {
+          "application_received": {
+            "correct": 50,
+            "total": 51
+          },
+          "outreach": {
+            "correct": 50,
+            "total": 51
+          },
+          "invite": {
+            "correct": 48,
+            "total": 51
+          },
+          "scheduling_update": {
+            "correct": 50,
+            "total": 51
+          },
+          "deadline_reminder": {
+            "correct": 51,
+            "total": 51
+          },
+          "offer": {
+            "correct": 51,
+            "total": 51
+          },
+          "rejection": {
+            "correct": 51,
+            "total": 51
+          },
+          "recruiting_event": {
+            "correct": 51,
+            "total": 51
+          },
+          "info_request": {
+            "correct": 27,
+            "total": 51
+          },
+          "other_job": {
+            "correct": 46,
+            "total": 51
+          }
+        },
+        "attempts": {
+          "total": 511,
+          "outcomes": {
+            "ok": 510,
+            "invalid_json": 1
+          },
+          "failed": 1,
+          "successful_median_ms": 652.5996000000741,
+          "successful_p95_ms": 1490.3987999999663,
+          "usage_covered": 511,
+          "tokens_in": 453699,
+          "tokens_out": 25709
+        }
+      },
+      {
+        "adapter": "nim",
+        "task": "T3",
+        "correct": 42,
+        "total": 51,
+        "errors": 7,
+        "tokens_in": 11601,
+        "tokens_out": 1531,
+        "tokens_measured": 44,
+        "billed_usd": 0,
+        "billing_measured": 0,
+        "by_class": {
+          "extraction": {
+            "correct": 42,
+            "total": 51,
+            "recall": 0.8235294117647058
+          }
+        },
+        "deadline": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_start": {
+          "correct": 0,
+          "total": 0
+        },
+        "event_end": {
+          "correct": 0,
+          "total": 0
+        },
+        "raw_label": {
+          "correct": 0,
+          "total": 0
+        },
+        "stage": {
+          "correct": 0,
+          "total": 0
+        },
+        "source_copy": {
+          "correct": 0,
+          "total": 0
+        },
+        "fields": {
+          "company": {
+            "correct": 43,
+            "total": 51
+          },
+          "role": {
+            "correct": 43,
+            "total": 51
+          },
+          "applied_date": {
+            "correct": 44,
+            "total": 51
+          }
+        },
+        "accuracy": 0.8235294117647058,
+        "median_ms": 2230.714200000046,
+        "p95_ms": 2904.315699999919,
+        "calibration_bins": [
+          {
+            "lower": 0,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "stated": null,
+            "observed": null
+          }
+        ],
+        "calibration_overconfident": false,
+        "gate_passed": false,
+        "gemma_fallback_passed": null,
+        "deadline_accuracy": null,
+        "all_application_fields": {
+          "correct": 42,
+          "total": 51
+        },
+        "raw_joint_label_stage": null,
+        "raw_by_class": null,
+        "attempts": {
+          "total": 51,
+          "outcomes": {
+            "429": 7,
+            "ok": 44
+          },
+          "failed": 7,
+          "successful_median_ms": 729.0866999998689,
+          "successful_p95_ms": 1084.2023000000045,
+          "usage_covered": 44,
+          "tokens_in": 11601,
+          "tokens_out": 1531
+        }
+      }
+    ]
+  },
+  "audited_cases": {},
+  "raw_label_transitions": [
+    {
+      "id": "ce51bfea0b1508dc",
+      "source": "simulator/data/qualification/corpus/ce51bfea0b1508dc.json",
+      "expected": "application_received",
+      "previous": "application_received",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "cc5c887d5e5e1623",
+      "source": "simulator/data/qualification/corpus/cc5c887d5e5e1623.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "c0cc14fb0bd5e311",
+      "source": "simulator/data/qualification/corpus/c0cc14fb0bd5e311.json",
+      "expected": "outreach",
+      "previous": null,
+      "current": "outreach",
+      "improvement": true
+    },
+    {
+      "id": "cbcd15f8a53d0138",
+      "source": "simulator/data/qualification/corpus/cbcd15f8a53d0138.json",
+      "expected": "outreach",
+      "previous": "outreach",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "c7547bcd0b9dcacb",
+      "source": "simulator/data/qualification/corpus/c7547bcd0b9dcacb.json",
+      "expected": "invite",
+      "previous": "scheduling_update",
+      "current": "invite",
+      "improvement": true
+    },
+    {
+      "id": "c1629d6f1ab4df2f",
+      "source": "simulator/data/qualification/corpus/c1629d6f1ab4df2f.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c33a3037c3bfb615",
+      "source": "simulator/data/qualification/corpus/c33a3037c3bfb615.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c8ccf3d80fe911be",
+      "source": "simulator/data/qualification/corpus/c8ccf3d80fe911be.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "cc837307e8df6333",
+      "source": "simulator/data/qualification/corpus/cc837307e8df6333.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "cc39a1635b8eec5e",
+      "source": "simulator/data/qualification/corpus/cc39a1635b8eec5e.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "c8f75cfb55bdf6bc",
+      "source": "simulator/data/qualification/corpus/c8f75cfb55bdf6bc.json",
+      "expected": "rejection",
+      "previous": null,
+      "current": "rejection",
+      "improvement": true
+    },
+    {
+      "id": "cf898e43eb079275",
+      "source": "simulator/data/qualification/corpus/cf898e43eb079275.json",
+      "expected": "recruiting_event",
+      "previous": null,
+      "current": "recruiting_event",
+      "improvement": true
+    },
+    {
+      "id": "cd4352858444d226",
+      "source": "simulator/data/qualification/corpus/cd4352858444d226.json",
+      "expected": "recruiting_event",
+      "previous": null,
+      "current": "recruiting_event",
+      "improvement": true
+    },
+    {
+      "id": "c29f59fb5d6979b1",
+      "source": "simulator/data/qualification/corpus/c29f59fb5d6979b1.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "c2b9584debdd4490",
+      "source": "simulator/data/qualification/corpus/c2b9584debdd4490.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "cee50e3c11b8170e",
+      "source": "simulator/data/qualification/corpus/cee50e3c11b8170e.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "c6bbd60d8bae5b1e",
+      "source": "simulator/data/qualification/corpus/c6bbd60d8bae5b1e.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "cf80c0718abb961d",
+      "source": "simulator/data/qualification/corpus/cf80c0718abb961d.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "c17326603236edea",
+      "source": "simulator/data/qualification/corpus/c17326603236edea.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "ca6d1bbfcb7108c9",
+      "source": "simulator/data/qualification/corpus/ca6d1bbfcb7108c9.json",
+      "expected": "info_request",
+      "previous": "info_request",
+      "current": "other_job",
+      "improvement": false
+    },
+    {
+      "id": "c507c2c7bf5785c6",
+      "source": "simulator/data/qualification/corpus/c507c2c7bf5785c6.json",
+      "expected": "other_job",
+      "previous": "application_received",
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c14fe48b5c5da707",
+      "source": "simulator/data/qualification/corpus/c14fe48b5c5da707.json",
+      "expected": "other_job",
+      "previous": "recruiting_event",
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c5bdf98ba4258f17",
+      "source": "simulator/data/qualification/corpus/c5bdf98ba4258f17.json",
+      "expected": "other_job",
+      "previous": "recruiting_event",
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "cbfc13d7fc4edbba",
+      "source": "simulator/data/qualification/corpus/cbfc13d7fc4edbba.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c05ae94f843becf9",
+      "source": "simulator/data/qualification/corpus/c05ae94f843becf9.json",
+      "expected": "other_job",
+      "previous": "recruiting_event",
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c8ad98e11a814cf8",
+      "source": "simulator/data/qualification/corpus/c8ad98e11a814cf8.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "cfe54ca15d75094c",
+      "source": "simulator/data/qualification/corpus/cfe54ca15d75094c.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c881b55bd41a3e4d",
+      "source": "simulator/data/qualification/corpus/c881b55bd41a3e4d.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "cb2ffe00ed08227f",
+      "source": "simulator/data/qualification/corpus/cb2ffe00ed08227f.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c0fd767f21ab3745",
+      "source": "simulator/data/qualification/corpus/c0fd767f21ab3745.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "cef6b079e1a0a062",
+      "source": "simulator/data/qualification/corpus/cef6b079e1a0a062.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "cb79e274614d27d4",
+      "source": "simulator/data/qualification/corpus/cb79e274614d27d4.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c7cecb99522d6ce4",
+      "source": "simulator/data/qualification/corpus/c7cecb99522d6ce4.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "cd8ac156e512962d",
+      "source": "simulator/data/qualification/corpus/cd8ac156e512962d.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c891ae45218d4742",
+      "source": "simulator/data/qualification/corpus/c891ae45218d4742.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "caf465eb580cbebe",
+      "source": "simulator/data/qualification/corpus/caf465eb580cbebe.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c445503aeb7ed5d6",
+      "source": "simulator/data/qualification/corpus/c445503aeb7ed5d6.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c5e337bbd9eebc48",
+      "source": "simulator/data/qualification/corpus/c5e337bbd9eebc48.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    },
+    {
+      "id": "c3a75d26e18013e0",
+      "source": "simulator/data/qualification/corpus/c3a75d26e18013e0.json",
+      "expected": "other_job",
+      "previous": null,
+      "current": "other_job",
+      "improvement": true
+    }
+  ],
+  "application_changes": {
+    "correct_labels_damaged": 0,
+    "wrong_labels_repaired": 4
+  },
+  "failure_rows": 113,
+  "distinct_failure_emails": 105,
+  "responding_models": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+  ],
+  "provider_failure_rows": [
+    {
+      "id": "c24527581f0a9b74",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    },
+    {
+      "id": "cf77beff1f330dc2",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    },
+    {
+      "id": "ca74035dcf29d5d8",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    },
+    {
+      "id": "cae5a30adc4a6ef9",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    },
+    {
+      "id": "c0e3b1612c6cb7ae",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    },
+    {
+      "id": "cb6c04c4802f55f5",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    },
+    {
+      "id": "ca7e58c6a6d32e38",
+      "task": "T3",
+      "outcome": "429",
+      "status": 429
+    }
+  ],
+  "integrity": {
+    "status": "PASS",
+    "evaluated_revision": "ea04a09aa1b76453158cddf94f893d22d3d75c11",
+    "native_exit": 0,
+    "coverage": {
+      "expected": 718,
+      "actual": 718,
+      "unique": 718,
+      "missing": [],
+      "unexpected": [],
+      "complete": true
+    },
+    "split_matches": true,
+    "checkpoints_match": true,
+    "metrics_recompute": true,
+    "same_task_ids_as_previous": true,
+    "input_hash_matches": true,
+    "source_corpus_unchanged": true,
+    "changed_paths": [],
+    "previous_scored_artifacts_unchanged": true,
+    "independent_qualification": false
+  }
+}

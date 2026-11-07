@@ -1,0 +1,885 @@
+{
+  "status": "complete_with_failures",
+  "first_refusal_at": "2026-11-06T19:23:58.210Z",
+  "last_refusal_at": "2026-11-06T19:26:39.260Z",
+  "first_refusal_prediction_index": 643,
+  "first_refusal_attempt_index": 675,
+  "refusals": 63,
+  "by_task": {
+    "T1": 0,
+    "T2": 17,
+    "T3": 46
+  },
+  "measured_attempts_in_this_session_before_first_refusal": 1001,
+  "account_total": "unmeasured; production or other callers may share the credential",
+  "exact_limit": "unmeasured",
+  "reset_time": "unmeasured",
+  "interpretation": "HTTP 429 proves provider refusal. Interleaved successful replies do not identify whether the enforced limit is by requests, tokens, account or shared endpoint. The successful catalog check does not establish inference quota.",
+  "paired_previous_usable_classifications": {
+    "total": 80,
+    "previous_correct": 78,
+    "current_correct": 78,
+    "current_failed": 1
+  },
+  "application_harm_by_expected_label": {
+    "invite": 4,
+    "offer": 13,
+    "rejection": 10
+  },
+  "application_help_count": 2,
+  "refused_cases": [
+    {
+      "id": "cbfc13d7fc4edbba",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cbfc13d7fc4edbba.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:23:58.210Z"
+    },
+    {
+      "id": "c8ad98e11a814cf8",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c8ad98e11a814cf8.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:09.244Z"
+    },
+    {
+      "id": "cfe54ca15d75094c",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cfe54ca15d75094c.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:13.649Z"
+    },
+    {
+      "id": "c881b55bd41a3e4d",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c881b55bd41a3e4d.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:18.059Z"
+    },
+    {
+      "id": "cb2ffe00ed08227f",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cb2ffe00ed08227f.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:20.272Z"
+    },
+    {
+      "id": "cffe735f99b7b334",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cffe735f99b7b334.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:22.517Z"
+    },
+    {
+      "id": "c0fd767f21ab3745",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c0fd767f21ab3745.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:24.688Z"
+    },
+    {
+      "id": "cef6b079e1a0a062",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cef6b079e1a0a062.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:26.887Z"
+    },
+    {
+      "id": "cb79e274614d27d4",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cb79e274614d27d4.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:29.102Z"
+    },
+    {
+      "id": "c7cecb99522d6ce4",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c7cecb99522d6ce4.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:31.305Z"
+    },
+    {
+      "id": "cd8ac156e512962d",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/cd8ac156e512962d.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:33.517Z"
+    },
+    {
+      "id": "c891ae45218d4742",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c891ae45218d4742.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:35.710Z"
+    },
+    {
+      "id": "caf465eb580cbebe",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/caf465eb580cbebe.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:37.919Z"
+    },
+    {
+      "id": "c445503aeb7ed5d6",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c445503aeb7ed5d6.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:44.562Z"
+    },
+    {
+      "id": "c2fbdbcfc3933e20",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c2fbdbcfc3933e20.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:46.768Z"
+    },
+    {
+      "id": "c5e337bbd9eebc48",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c5e337bbd9eebc48.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:48.980Z"
+    },
+    {
+      "id": "c3a75d26e18013e0",
+      "task": "T2",
+      "source": "simulator/data/qualification/corpus/c3a75d26e18013e0.json",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:51.168Z"
+    },
+    {
+      "id": "c4395cace4e121d6",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c4395cace4e121d6.json",
+      "expected": {
+        "company": "Alderwake Systems",
+        "role": "Applied AI Engineer",
+        "applied_date": "2026-09-14"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:53.374Z"
+    },
+    {
+      "id": "cc867ea4854ed862",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cc867ea4854ed862.json",
+      "expected": {
+        "company": "Morrowfen Robotics",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-14"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:55.587Z"
+    },
+    {
+      "id": "caef6110bfa96ae1",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/caef6110bfa96ae1.json",
+      "expected": {
+        "company": "Cinderquay Analytics",
+        "role": "Forward Deployed Engineer",
+        "applied_date": "2026-09-15"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:57.796Z"
+    },
+    {
+      "id": "cf3121f51d11cc77",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cf3121f51d11cc77.json",
+      "expected": {
+        "company": "Ternhollow Infrastructure",
+        "role": "Developer Relations Engineer - Platform",
+        "applied_date": "2026-09-15"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:24:59.986Z"
+    },
+    {
+      "id": "c0b161d98e706de1",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c0b161d98e706de1.json",
+      "expected": {
+        "company": "Vellumreach Systems",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-16"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:02.198Z"
+    },
+    {
+      "id": "c9c3297b556ccd0d",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c9c3297b556ccd0d.json",
+      "expected": {
+        "company": "Ashenquay Systems",
+        "role": "Applied AI Engineer",
+        "applied_date": "2026-09-17"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:04.423Z"
+    },
+    {
+      "id": "cf98e2b1f54d3c73",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cf98e2b1f54d3c73.json",
+      "expected": {
+        "company": "Ashenwold Systems",
+        "role": "Member of Technical Staff",
+        "applied_date": "2026-09-18"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:06.627Z"
+    },
+    {
+      "id": "c72bcddc3ff88a50",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c72bcddc3ff88a50.json",
+      "expected": {
+        "company": "Ashenhollow Systems",
+        "role": "Software Engineer - Product",
+        "applied_date": "2026-09-19"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:11.050Z"
+    },
+    {
+      "id": "c7bb1bcd1e06deab",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c7bb1bcd1e06deab.json",
+      "expected": {
+        "company": "Ashenreach Systems",
+        "role": "Software Engineer - Platform",
+        "applied_date": "2026-09-19"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:13.250Z"
+    },
+    {
+      "id": "ccaecc88f615679d",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/ccaecc88f615679d.json",
+      "expected": {
+        "company": "Ashenweald Systems",
+        "role": "Software Engineer - Product",
+        "applied_date": "2026-09-19"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:15.457Z"
+    },
+    {
+      "id": "c1e5cbda59814554",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c1e5cbda59814554.json",
+      "expected": {
+        "company": "Ashencombe Systems",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-19"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:17.670Z"
+    },
+    {
+      "id": "c671b4e4bb485066",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c671b4e4bb485066.json",
+      "expected": {
+        "company": "Ashenwick Systems",
+        "role": "Software Engineer - Platform",
+        "applied_date": "2026-09-20"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:19.865Z"
+    },
+    {
+      "id": "ce6a683f816c7a8f",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/ce6a683f816c7a8f.json",
+      "expected": {
+        "company": "Briarmere Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-23"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:24.263Z"
+    },
+    {
+      "id": "c13c1bf4bda92237",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c13c1bf4bda92237.json",
+      "expected": {
+        "company": "Briarhollow Systems",
+        "role": "Applied AI Engineer - Product",
+        "applied_date": "2026-09-24"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:26.486Z"
+    },
+    {
+      "id": "c1e6207b3f0b2391",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c1e6207b3f0b2391.json",
+      "expected": {
+        "company": "Briarreach Systems",
+        "role": "Applied AI Engineer - Platform",
+        "applied_date": "2026-09-24"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:28.684Z"
+    },
+    {
+      "id": "c17c7f55b0de6d3c",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c17c7f55b0de6d3c.json",
+      "expected": {
+        "company": "Briarweald Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-24"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:30.886Z"
+    },
+    {
+      "id": "c19334ffcd62ea86",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c19334ffcd62ea86.json",
+      "expected": {
+        "company": "Briarcombe Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-24"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:33.092Z"
+    },
+    {
+      "id": "c4930833caa3e521",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c4930833caa3e521.json",
+      "expected": {
+        "company": "Briarvale Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-25"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:35.292Z"
+    },
+    {
+      "id": "c5fde7b1de16921a",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c5fde7b1de16921a.json",
+      "expected": {
+        "company": "Briarwick Systems",
+        "role": "ML Engineer - Product",
+        "applied_date": "2026-09-25"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:37.516Z"
+    },
+    {
+      "id": "c7f2b32fc44ec43c",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c7f2b32fc44ec43c.json",
+      "expected": {
+        "company": "Cairnquay Systems",
+        "role": "Applied AI Engineer - Platform",
+        "applied_date": "2026-09-25"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:39.731Z"
+    },
+    {
+      "id": "cbeefaa5af5cdb16",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cbeefaa5af5cdb16.json",
+      "expected": {
+        "company": "Cairnfen Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-27"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:41.919Z"
+    },
+    {
+      "id": "c4cb7275a0790c80",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c4cb7275a0790c80.json",
+      "expected": {
+        "company": "Cairnmere Systems",
+        "role": "Applied AI Engineer - Product",
+        "applied_date": "2026-09-27"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:44.121Z"
+    },
+    {
+      "id": "c5f787d7de33f975",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c5f787d7de33f975.json",
+      "expected": {
+        "company": "Cairnhollow Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-28"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:46.306Z"
+    },
+    {
+      "id": "c499efd9b388ff9c",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c499efd9b388ff9c.json",
+      "expected": {
+        "company": "Cairnreach Systems",
+        "role": "Software Engineer - Product",
+        "applied_date": "2026-09-29"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:48.525Z"
+    },
+    {
+      "id": "cf77e03d7fff7788",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cf77e03d7fff7788.json",
+      "expected": {
+        "company": "Cairnweald Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-09-29"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:50.733Z"
+    },
+    {
+      "id": "cd0ab516c49a507a",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cd0ab516c49a507a.json",
+      "expected": {
+        "company": "Cairncombe Systems",
+        "role": "Forward Deployed Engineer - Product",
+        "applied_date": "2026-09-29"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:52.977Z"
+    },
+    {
+      "id": "ca548bac3af7a129",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/ca548bac3af7a129.json",
+      "expected": {
+        "company": "Cairnwick Systems",
+        "role": "Forward Deployed Engineer - Product",
+        "applied_date": "2026-09-30"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:55.168Z"
+    },
+    {
+      "id": "ce74f670d0de0f43",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/ce74f670d0de0f43.json",
+      "expected": {
+        "company": "Dapplequay Systems",
+        "role": "Applied AI Engineer - Platform",
+        "applied_date": "2026-09-30"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:57.346Z"
+    },
+    {
+      "id": "cbdb1044d8433b82",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cbdb1044d8433b82.json",
+      "expected": {
+        "company": "Dapplewold Systems",
+        "role": "Software Engineer - Platform",
+        "applied_date": "2026-09-30"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:25:59.563Z"
+    },
+    {
+      "id": "c4dc5a0b376fb706",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c4dc5a0b376fb706.json",
+      "expected": {
+        "company": "Dapplehollow Systems",
+        "role": "Software Engineer - Product",
+        "applied_date": "2026-10-01"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:01.786Z"
+    },
+    {
+      "id": "cbee7cae8ac65794",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cbee7cae8ac65794.json",
+      "expected": {
+        "company": "Dappleweald Systems",
+        "role": "Software Engineer - Platform",
+        "applied_date": "2026-10-03"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:06.184Z"
+    },
+    {
+      "id": "ce51bfea0b1508dc",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/ce51bfea0b1508dc.json",
+      "expected": {
+        "company": "Dapplecombe Systems",
+        "role": "Forward Deployed Engineer - Product",
+        "applied_date": "2026-10-03"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:08.371Z"
+    },
+    {
+      "id": "c963daa68f0dcd33",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c963daa68f0dcd33.json",
+      "expected": {
+        "company": "Dapplevale Systems",
+        "role": "Applied AI Engineer - Product",
+        "applied_date": "2026-10-03"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:10.578Z"
+    },
+    {
+      "id": "c0e2ea3df69974fd",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c0e2ea3df69974fd.json",
+      "expected": {
+        "company": "Dapplewick Systems",
+        "role": "Software Engineer - Product",
+        "applied_date": "2026-10-03"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:12.774Z"
+    },
+    {
+      "id": "cafed66af3516e90",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cafed66af3516e90.json",
+      "expected": {
+        "company": "Elderquay Systems",
+        "role": "Software Engineer - Platform",
+        "applied_date": "2026-10-03"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:15.017Z"
+    },
+    {
+      "id": "c24527581f0a9b74",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c24527581f0a9b74.json",
+      "expected": {
+        "company": "Elderwold Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-10-04"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:17.203Z"
+    },
+    {
+      "id": "cf77beff1f330dc2",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cf77beff1f330dc2.json",
+      "expected": {
+        "company": "Elderfen Systems",
+        "role": "Member of Technical Staff - Platform",
+        "applied_date": "2026-10-06"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:19.400Z"
+    },
+    {
+      "id": "c6a949eade9a426f",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c6a949eade9a426f.json",
+      "expected": {
+        "company": "Eldermere Systems",
+        "role": "Software Engineer - Platform",
+        "applied_date": "2026-10-06"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:21.596Z"
+    },
+    {
+      "id": "cc6c43f77e57f0dd",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cc6c43f77e57f0dd.json",
+      "expected": {
+        "company": "Elderhollow Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-10-06"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:23.803Z"
+    },
+    {
+      "id": "c151f55f143497ae",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c151f55f143497ae.json",
+      "expected": {
+        "company": "Eldercombe Systems",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-10-07"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:26.013Z"
+    },
+    {
+      "id": "ca74035dcf29d5d8",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/ca74035dcf29d5d8.json",
+      "expected": {
+        "company": "Elderwick Systems",
+        "role": "Applied AI Engineer - Platform",
+        "applied_date": "2026-10-09"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:28.211Z"
+    },
+    {
+      "id": "cf84571b84d507fd",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cf84571b84d507fd.json",
+      "expected": {
+        "company": "Brackenmere Cloud",
+        "role": "Applied AI Engineer - Product",
+        "applied_date": "2026-10-10"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:30.444Z"
+    },
+    {
+      "id": "cae5a30adc4a6ef9",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cae5a30adc4a6ef9.json",
+      "expected": {
+        "company": "Cinderquay Analytics",
+        "role": "Applied AI Engineer - Platform",
+        "applied_date": "2026-10-10"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:32.691Z"
+    },
+    {
+      "id": "c0e3b1612c6cb7ae",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/c0e3b1612c6cb7ae.json",
+      "expected": {
+        "company": "Ternhollow Infrastructure",
+        "role": "Forward Deployed Engineer - Product",
+        "applied_date": "2026-10-11"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:34.857Z"
+    },
+    {
+      "id": "cf09026019e62dd1",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cf09026019e62dd1.json",
+      "expected": {
+        "company": "Fallowmere Networks",
+        "role": "Forward Deployed Engineer - Platform",
+        "applied_date": "2026-10-11"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:37.063Z"
+    },
+    {
+      "id": "cb6c04c4802f55f5",
+      "task": "T3",
+      "source": "simulator/data/qualification/corpus/cb6c04c4802f55f5.json",
+      "expected": {
+        "company": "Emberquay Labs",
+        "role": "Software Engineer - Product",
+        "applied_date": "2026-10-11"
+      },
+      "actual": null,
+      "status": 429,
+      "at": "2026-11-06T19:26:39.260Z"
+    }
+  ]
+}

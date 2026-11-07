@@ -81,6 +81,8 @@ Reset requires --confirm-reset. Real reset is restricted to recorded scenario me
 
 The audited fixes and their checks are recorded in [audit-fixes.md](../reports/audit-fixes.md). [EVALUATION.md](../EVALUATION.md) records the evaluation sequence. Version 2 separates raw labels, application validation, source-copy compliance and Jev raw label/stage calibration. Historical source times remain in source_truth; only applicable active fields are graded.
 
+The [Phase 5 repair closeout](../reports/phase5-final-repairs.md) records later source/client repairs and bounded development verification. Its saved-answer replay is regression evidence, not fresh inference or independent qualification. Original scored files remain unchanged; separate provider retries are not silently merged into an earlier score. NIM whitespace recovery uses the shared production client and does not substitute Gemma answers into NIM component scores.
+
 Every new benchmark computes body/sentence family overlap after removing greetings, footer identifiers and bound facts. Development runs report the overlap; real test runs refuse it before inference. The existing corpus contains reused families and is retained unchanged for development/regression. Independent held-out qualification requires fresh unexposed wording; the guard does not make existing test variants independent. The phase gate also checks the integrity snapshot against the current corpus.
 
 `--corpus-dir` selects a directory containing `corpus-plan.json`, `corpus-index.jsonl` and `corpus/`. The default remains `simulator/data`. Fresh qualification wording lives separately under `simulator/data/qualification`; its development messages retain the original text. The scored record names its selected directory. The phase gate reloads it, checks the frozen integrity hash, minimum class counts, required model/task bindings and complete unique coverage. Failed calls count as predictions and remain incorrect. Missing billing does not invalidate an otherwise measured report.
@@ -101,6 +103,8 @@ node simulator/src/cli.ts benchmark --model-adapter PATH_TO_PHASE2_ADAPTER --spl
 Tune only on development data. Freeze prompts, structural signals and Jev threshold before the test run. Output reservation is exclusive: a scored result is not silently overwritten. Interrupted results retain their completed rows. Fixture adapters require --fixture and cannot produce real scored evidence. The runner reports latency, tokens, actual billed cost when supplied, class recall, extraction fields and Jev probability bins. List-price equivalents require current provider prices; no estimates or fabricated scores are inserted. Reported agent-turn latency and the Gemma hardware capture remain separate attended measurements.
 
 ## Checks and phase gate
+
+Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). The automated gate below retains its original measurement criteria and historical output; the [completion record](../evidence/checks/phase5-owner-acceptance-2026-11-07.json) records the accepted phase status. No model score or qualification artifact is rewritten.
 
 ```powershell
 node tests/check.ts simulator

@@ -1,0 +1,158 @@
+{
+  "status": "complete",
+  "started_at": "2026-11-07T02:22:40.032Z",
+  "scope": "Two unchanged development requests through the actual adapter. Response text stays in memory; only shape/length and allowlisted metadata are retained.",
+  "http": [
+    {
+      "status": 200,
+      "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 1200,
+      "thinking": false,
+      "quota_headers": {},
+      "responding_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "finish_reason": "stop",
+      "tokens_in": 923,
+      "tokens_out": 38,
+      "content_type": "string",
+      "content_chars": 107,
+      "reasoning_chars": 0,
+      "whitespace_only": false,
+      "json_shape": "object",
+      "leading_whitespace_chars": 0
+    },
+    {
+      "status": 200,
+      "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 1200,
+      "thinking": false,
+      "quota_headers": {},
+      "responding_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "finish_reason": "length",
+      "tokens_in": 885,
+      "tokens_out": 1200,
+      "content_type": "string",
+      "content_chars": 1227,
+      "reasoning_chars": 0,
+      "whitespace_only": false,
+      "json_shape": "invalid",
+      "leading_whitespace_chars": 0
+    },
+    {
+      "status": 200,
+      "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 1200,
+      "thinking": false,
+      "quota_headers": {},
+      "responding_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "finish_reason": "length",
+      "tokens_in": 885,
+      "tokens_out": 1200,
+      "content_type": "string",
+      "content_chars": 1227,
+      "reasoning_chars": 0,
+      "whitespace_only": false,
+      "json_shape": "invalid",
+      "leading_whitespace_chars": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "ca116ab675b4d968",
+      "outcome": "ok",
+      "raw": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:22:41.670Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ffa463a2e980da86",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1616.6313999999998,
+          "tokens_in": 923,
+          "tokens_out": 38
+        }
+      ]
+    },
+    {
+      "id": "c440425dc786a2bc",
+      "outcome": "invalid_json",
+      "status": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:22:54.477Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 12217.675900000002,
+          "tokens_in": 885,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:23:04.884Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 10406.049799999997,
+          "tokens_in": 885,
+          "tokens_out": 1200
+        }
+      ]
+    }
+  ],
+  "billing": "unmeasured",
+  "completed_at": "2026-11-07T02:23:04.884Z"
+}

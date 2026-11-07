@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-07T19:55:34.869Z",
+  "kind": "documentation and publication preflight; no new inference",
+  "baseline_revision": "81fb131b1a9df7f20d2597f5992d9b737ac09cec",
+  "checks": {
+    "Gemma_summary_matches": true,
+    "NIM_summary_matches": true,
+    "Jev_summary_matches": true,
+    "raw_recall_matches": true,
+    "other_metrics_match": true,
+    "provider_failure_statements": true,
+    "jev_calibration_statements": true,
+    "qualification_and_billing_explicit": true,
+    "new_links_resolve": true,
+    "catalog_ids_match": true,
+    "catalog_covers_preserved_experiments": true,
+    "existing_runs_and_code_preserved": true,
+    "archived_log_preserved": true,
+    "main_refs_unchanged": true,
+    "all_local_dependencies_in_branch": true,
+    "no_secret_patterns": true,
+    "no_scratch_helpers_tracked": true
+  },
+  "summary_sources": [
+    {
+      "model": "Gemma",
+      "answer_date": "Nov 5",
+      "raw": {
+        "correct": 504,
+        "total": 510
+      },
+      "application": {
+        "correct": 507,
+        "total": 510,
+        "kind": "saved-answer replay"
+      }
+    },
+    {
+      "model": "NIM",
+      "answer_date": "Nov 7",
+      "raw": {
+        "correct": 475,
+        "total": 510
+      },
+      "application": {
+        "correct": 479,
+        "total": 510,
+        "kind": "fresh run"
+      }
+    },
+    {
+      "model": "Jev",
+      "answer_date": "Nov 5",
+      "raw": {
+        "correct": 508,
+        "total": 510
+      },
+      "application": {
+        "correct": 508,
+        "total": 510,
+        "kind": "saved-answer replay"
+      }
+    }
+  ],
+  "limitations": "Checks documentation, evidence preservation and branch completeness. Phase 5 acceptance remains blocked; no new model qualification, deployed verification or Phase 6 work.",
+  "links": {
+    "checked": 66,
+    "failed": []
+  },
+  "catalog": {
+    "groups": 16,
+    "artifacts": 241,
+    "distinct_paths": 241
+  },
+  "branch": {
+    "name": "phase/5-nim-retry",
+    "unmerged_commits": [
+      "81fb131b1a9df7f20d2597f5992d9b737ac09cec",
+      "ea04a09aa1b76453158cddf94f893d22d3d75c11",
+      "15b15633d821214cc3cf5467c8b2ccfc5aae4aae",
+      "68cac8141b335bb0555072b116ce7084a09b9cc6",
+      "1e598865fca62a6c342d06907627449218a7d017",
+      "a42c224167d7f14b992f8c9fa91f71a5dbcbc54e",
+      "f74add61da4c9b11a8a969245a454b956eb9a3bb"
+    ],
+    "branches_missing_from_head": []
+  },
+  "secret_pattern_scan": {
+    "files": 5,
+    "matches": 0
+  }
+}

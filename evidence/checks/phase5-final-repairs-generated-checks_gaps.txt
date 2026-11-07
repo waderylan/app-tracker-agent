@@ -1,0 +1,26 @@
+Suite: gaps
+Node: v22.23.2
+TAP version 13
+# Subtest: local calendar boundaries handle both DST transitions without assuming a 24-hour day
+ok 1 - local calendar boundaries handle both DST transitions without assuming a 24-hour day
+  ---
+  duration_ms: 41.4701
+  type: 'test'
+  ...
+# Subtest: shared schedule clips work hours, merges conflicts, ignores transparent blocks and selects prep before its target
+ok 2 - shared schedule clips work hours, merges conflicts, ignores transparent blocks and selects prep before its target
+  ---
+  duration_ms: 4.0334
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.7665
+
+PASS

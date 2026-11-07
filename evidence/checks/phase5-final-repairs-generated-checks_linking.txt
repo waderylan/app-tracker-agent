@@ -1,0 +1,32 @@
+Suite: linking
+Node: v22.23.2
+TAP version 13
+# Subtest: header > thread > company/role and two roles stay separate
+ok 1 - header > thread > company/role and two roles stay separate
+  ---
+  duration_ms: 1.7519
+  type: 'test'
+  ...
+# Subtest: ATS organization keys isolate tenants and display names
+ok 2 - ATS organization keys isolate tenants and display names
+  ---
+  duration_ms: 0.8086
+  type: 'test'
+  ...
+# Subtest: semantic duplicate window is inclusive and never spans unrelated threads or labels
+ok 3 - semantic duplicate window is inclusive and never spans unrelated threads or labels
+  ---
+  duration_ms: 0.4092
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 175.0988
+
+PASS

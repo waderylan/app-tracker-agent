@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-07T19:02:30.256Z",
+  "runs": {
+    "dev": {
+      "checks": {
+        "native_complete": true,
+        "complete_unique_coverage": true,
+        "checkpoint_matches": true,
+        "metrics_recompute": true,
+        "source_and_corpus_unchanged": true,
+        "split_only": true,
+        "only_nim": true,
+        "integrity_passes": true,
+        "attempt_export_complete": true,
+        "wire_settings_unchanged": true,
+        "observer_unchanged": true
+      },
+      "completed": 295,
+      "failed_calls": 1,
+      "refusals": 0,
+      "http_statuses": {
+        "200": 294,
+        "502": 1
+      },
+      "quota_headers_supplied": 0,
+      "native_exit": 0,
+      "evaluated_revision": "ea04a09aa1b76453158cddf94f893d22d3d75c11",
+      "changed_frozen_paths": []
+    },
+    "test": {
+      "checks": {
+        "native_complete": true,
+        "complete_unique_coverage": true,
+        "checkpoint_matches": true,
+        "metrics_recompute": true,
+        "source_and_corpus_unchanged": true,
+        "split_only": true,
+        "only_nim": true,
+        "integrity_passes": true,
+        "attempt_export_complete": true,
+        "wire_settings_unchanged": true,
+        "observer_unchanged": true
+      },
+      "completed": 718,
+      "failed_calls": 7,
+      "refusals": 7,
+      "http_statuses": {
+        "200": 712,
+        "429": 7
+      },
+      "quota_headers_supplied": 0,
+      "native_exit": 0,
+      "evaluated_revision": "ea04a09aa1b76453158cddf94f893d22d3d75c11",
+      "changed_frozen_paths": []
+    }
+  },
+  "billing": "unmeasured",
+  "independent_qualification": false,
+  "phase6": "not performed",
+  "previous_artifacts_and_implementation_unchanged": true,
+  "unexpected_changes": [],
+  "credential_scan": {
+    "key_names": [
+      "NVIDIA_API_KEY"
+    ],
+    "files_scanned": 30,
+    "matches": 0
+  },
+  "preflight_passes": true,
+  "gate_file_presence": {
+    "evidence/checks/simulator.txt": true,
+    "evidence/checks/sim-validate.txt": true,
+    "evidence/routing/benchmark-test.json": true,
+    "reports/performance-comparison.md": true
+  },
+  "limitations": "PASS verifies completed native NIM measurements, preserved evidence and frozen settings. It does not certify model-quality bars, independent held-out qualification, a combined three-model run or deployed health."
+}

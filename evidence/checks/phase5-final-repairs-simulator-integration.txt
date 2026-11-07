@@ -1,0 +1,32 @@
+Command: node --no-warnings simulator/integration.ts verify
+Started: 2026-11-07T02:35:22.242Z
+pipeline/phase2.ts verify: PASS
+pipeline/phase2.ts gate: PASS
+tests/check.ts simulator: PASS
+tests/check.ts sim-validate-tool: PASS
+tests/check.ts sim-validate: PASS
+tests/check.ts sim-corpus: PASS
+tests/check.ts sim-delivery: PASS
+tests/check.ts sim-advance: PASS
+tests/check.ts sim-benchmark: PASS
+tests/check.ts sim-ui: PASS
+tests/check.ts sim-integration: PASS
+PASS ancestry phase/2
+PASS ancestry phase/5
+PASS evidence/checks/phase2-gate.txt
+PASS evidence/checks/simulator.txt
+PASS evidence/checks/sim-validate-tool.txt
+PASS evidence/checks/sim-validate.txt
+PASS evidence/checks/sim-corpus.txt
+PASS evidence/checks/sim-delivery.txt
+PASS evidence/checks/sim-advance.txt
+PASS evidence/checks/sim-benchmark.txt
+PASS evidence/checks/sim-ui.txt
+PASS evidence/checks/sim-integration.txt
+PASS evidence/checks/phase2-5-live.json
+SCOPE=local integration and regression checks; existing two-email live probe evidence retained; no new live calls or full benchmark
+PHASE4=actual briefing and recap callbacks available; complete day replay is checked by pipeline/phase4.ts
+INTEGRATION_GATE=PASS
+
+NATIVE_EXIT=0
+PASS

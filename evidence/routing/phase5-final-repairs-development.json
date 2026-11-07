@@ -1,0 +1,960 @@
+{
+  "kind": "bounded_real_development_regression",
+  "qualification": false,
+  "evaluated_revision": "68cac8141b335bb0555072b116ce7084a09b9cc6",
+  "source_hashes": {
+    "router/clients.ts": "a0fd7304cfad68c172cb220eb6f0e5863ea2492c6466f70f4c1999e6a166f59d",
+    "router/router.ts": "f7e56fb0f509483199a1e0087ea702bf7e70ecf01aab9722df33441fc28f58eb",
+    "pipeline/src/tasks.ts": "449f71247878bc8dd7f670de7832a43d8f101ce3700cfe98cec51937c8fe6adf",
+    "pipeline/src/evidence.ts": "df89f60dabe3187abd92f9a1936c617c8f43c9d1f7911ac70ad8ee1d6ea34fb2",
+    "pipeline/src/temporal.ts": "9baf87e410d6f271d37d1e7991701c91abc4186a7d093163183fff4ffc52627b",
+    "simulator/src/phase2-models.ts": "b42572e853e346e10070f85dfa1b61a922c2c1da3a662b6cc893fc942b6ebf4d"
+  },
+  "started_at": "2026-11-07T02:40:48.990Z",
+  "split": "dev",
+  "cases": [
+    {
+      "task": "T1",
+      "id": "c63dfc0e1a02fecc"
+    },
+    {
+      "task": "T3",
+      "id": "cdf56541c8503817"
+    },
+    {
+      "task": "T2",
+      "id": "cf20fb4b2ab2d572"
+    },
+    {
+      "task": "T2",
+      "id": "c04e23cd4b338c59"
+    },
+    {
+      "task": "T2",
+      "id": "cfebe5bb90c26f9c"
+    },
+    {
+      "task": "T2",
+      "id": "c1dcd7a3cd57ddae"
+    },
+    {
+      "task": "T2",
+      "id": "c21dbc63e2fbcb7d"
+    },
+    {
+      "task": "T2",
+      "id": "cc5e97c05f02ca7b"
+    },
+    {
+      "task": "T2",
+      "id": "c4df106516cbb8cb"
+    },
+    {
+      "task": "T2",
+      "id": "cbb9f9f06fbf516c"
+    },
+    {
+      "task": "T2",
+      "id": "cb36a7b021a53266"
+    },
+    {
+      "task": "T2",
+      "id": "c440425dc786a2bc"
+    },
+    {
+      "task": "T2",
+      "id": "c32ade3d0dcee32d"
+    },
+    {
+      "task": "T2",
+      "id": "c9a79c61a6798a3b"
+    }
+  ],
+  "providers": {
+    "gemma-e4b": {
+      "available": true,
+      "tag": "gemma4:e4b",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c"
+    },
+    "nim": {
+      "available": true,
+      "blocked": true
+    }
+  },
+  "results": [
+    {
+      "adapter": "nim",
+      "task": "T1",
+      "id": "c63dfc0e1a02fecc",
+      "source": "simulator/data/corpus/c63dfc0e1a02fecc.json",
+      "input_sha256": "9c00c321fb68608c59e9ed0d9f79b154d7cafaa0e00ce3154044bb85965ae17c",
+      "expected": {
+        "triage": "job"
+      },
+      "value": {
+        "triage": "job"
+      },
+      "raw_value": {
+        "triage": "job"
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:40:49.544Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "154e78e8b762e1df",
+          "task": "triage",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "privacy_class",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 482.39480000000003,
+          "tokens_in": 319,
+          "tokens_out": 8
+        }
+      ],
+      "tokens_in": 319,
+      "tokens_out": 8,
+      "latency_ms": 494.6010000000001,
+      "mismatches": []
+    },
+    {
+      "adapter": "nim",
+      "task": "T3",
+      "id": "cdf56541c8503817",
+      "source": "simulator/data/corpus/cdf56541c8503817.json",
+      "input_sha256": "d7fad6a6f4cb0d37be98766df03f98a8c9edb710fe1e7896b4cdf0795f6a4bdf",
+      "expected": {
+        "company": "Brackenmere Cloud",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-14"
+      },
+      "error": "model_call_failed",
+      "outcome": "429",
+      "status": 429,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:40:51.335Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "b64785a37f668421",
+          "task": "extract",
+          "route": "nim",
+          "model": null,
+          "property": "accuracy_need",
+          "signals": [
+            "http_429"
+          ],
+          "fallback_from": null,
+          "outcome": "429",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 68.17540000000008,
+          "tokens_in": null,
+          "tokens_out": null
+        }
+      ],
+      "latency_ms": 1787.0910999999996
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T1",
+      "id": "c63dfc0e1a02fecc",
+      "source": "simulator/data/corpus/c63dfc0e1a02fecc.json",
+      "input_sha256": "9c00c321fb68608c59e9ed0d9f79b154d7cafaa0e00ce3154044bb85965ae17c",
+      "expected": {
+        "triage": "job"
+      },
+      "value": {
+        "triage": "job"
+      },
+      "raw_value": {
+        "triage": "job"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:07.258Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "154e78e8b762e1df",
+          "task": "triage",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "privacy_class",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 15920.464,
+          "tokens_in": 282,
+          "tokens_out": 8
+        }
+      ],
+      "tokens_in": 282,
+      "tokens_out": 8,
+      "latency_ms": 15922.4741,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T3",
+      "id": "cdf56541c8503817",
+      "source": "simulator/data/corpus/cdf56541c8503817.json",
+      "input_sha256": "d7fad6a6f4cb0d37be98766df03f98a8c9edb710fe1e7896b4cdf0795f6a4bdf",
+      "expected": {
+        "company": "Brackenmere Cloud",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-14"
+      },
+      "value": {
+        "company": "Brackenmere Cloud",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-14"
+      },
+      "raw_value": {
+        "company": "Brackenmere Cloud",
+        "role": "Software Engineer",
+        "applied_date": "2026-09-14"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:07.831Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "b64785a37f668421",
+          "task": "extract",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 563.9138999999996,
+          "tokens_in": 243,
+          "tokens_out": 43
+        }
+      ],
+      "tokens_in": 243,
+      "tokens_out": 43,
+      "latency_ms": 570.3209999999999,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "cf20fb4b2ab2d572",
+      "source": "simulator/data/corpus/cf20fb4b2ab2d572.json",
+      "input_sha256": "f373e7eeb13454a895d7f158b89e1b6c80dcd083c14a1d1ffe180630b68f14b4",
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "value": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw_value": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:08.593Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "3410288c86e37c54",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 756.7250999999997,
+          "tokens_in": 875,
+          "tokens_out": 45
+        }
+      ],
+      "tokens_in": 875,
+      "tokens_out": 45,
+      "latency_ms": 811.3266000000003,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c04e23cd4b338c59",
+      "source": "simulator/data/corpus/c04e23cd4b338c59.json",
+      "input_sha256": "20be126fab0091855a5156b4275d7df11ce33e69ed8771155d2f5896f6839d05",
+      "expected": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "value": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "2026-11-05T01:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "raw_value": {
+        "label": "offer",
+        "stage": null,
+        "deadline": "Nov 4, 2026, 5:00 PM (America/Los_Angeles)",
+        "event_start": null,
+        "event_end": null
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:09.255Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "c5491de44d0a4a1e",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 605.3760000000002,
+          "tokens_in": 898,
+          "tokens_out": 55
+        }
+      ],
+      "tokens_in": 898,
+      "tokens_out": 55,
+      "latency_ms": 1094.4601000000002,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "cfebe5bb90c26f9c",
+      "source": "simulator/data/corpus/cfebe5bb90c26f9c.json",
+      "input_sha256": "3e80e9287ea957e18eeca058fd431c3ba7ca7b8b6c447abd87fde6b39f995a9e",
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "Sep 18, 2026, 1:30 PM (America/Los_Angeles)",
+        "event_end": "Sep 18, 2026, 2:30 PM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:10.584Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "88ea06ae1d536f31",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 837.4032999999981,
+          "tokens_in": 915,
+          "tokens_out": 96
+        }
+      ],
+      "tokens_in": 915,
+      "tokens_out": 96,
+      "latency_ms": 842.5424000000021,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c1dcd7a3cd57ddae",
+      "source": "simulator/data/corpus/c1dcd7a3cd57ddae.json",
+      "input_sha256": "00f537f4b38ad4347d383941f38e5a07221c145ee501e94619bf6c981d7d917c",
+      "expected": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "Oct 1, 2026, 5:00 PM (America/Los_Angeles)",
+        "event_start": "Sep 27, 2026, 2:30 PM (America/Los_Angeles)",
+        "event_end": "Sep 27, 2026, 3:30 PM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:11.521Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0d20b726f71a3679",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 930.2999000000018,
+          "tokens_in": 947,
+          "tokens_out": 118
+        }
+      ],
+      "tokens_in": 947,
+      "tokens_out": 118,
+      "latency_ms": 936.464100000001,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c21dbc63e2fbcb7d",
+      "source": "simulator/data/corpus/c21dbc63e2fbcb7d.json",
+      "input_sha256": "6f95e0a6c27185daf99a6a26559c212511d0d0811e54157a7ac5c821e6275800",
+      "expected": {
+        "label": "invite",
+        "stage": "work_trial",
+        "deadline": null,
+        "event_start": "2026-09-27T21:15:00.000Z",
+        "event_end": "2026-09-27T22:15:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "work_trial",
+        "deadline": null,
+        "event_start": "2026-09-27T21:15:00.000Z",
+        "event_end": "2026-09-27T22:15:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "work_trial",
+        "deadline": null,
+        "event_start": "Sep 27, 2026, 2:15 PM (America/Los_Angeles)",
+        "event_end": "Sep 27, 2026, 3:15 PM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:12.378Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "62866f38d627a624",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 847.6348999999973,
+          "tokens_in": 915,
+          "tokens_out": 95
+        }
+      ],
+      "tokens_in": 915,
+      "tokens_out": 95,
+      "latency_ms": 850.4132000000027,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "cc5e97c05f02ca7b",
+      "source": "simulator/data/corpus/cc5e97c05f02ca7b.json",
+      "input_sha256": "91b785fdffc1bb3767f449461314a865817f4df265df241e5a4e85719fe2c5b3",
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-20T21:45:00.000Z",
+        "event_end": "2026-09-20T22:45:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-20T21:45:00.000Z",
+        "event_end": "2026-09-20T22:45:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+        "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:13.245Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "7b462cb0d1f45561",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 862.5052999999971,
+          "tokens_in": 914,
+          "tokens_out": 96
+        }
+      ],
+      "tokens_in": 914,
+      "tokens_out": 96,
+      "latency_ms": 865.2541000000019,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c4df106516cbb8cb",
+      "source": "simulator/data/corpus/c4df106516cbb8cb.json",
+      "input_sha256": "298937c7c2f303ded260cec8cd2450da59e928d5ac2d07c4e263f48814ef1f55",
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-27T05:55:00.000Z",
+        "event_end": "2026-10-27T06:55:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-27T05:55:00.000Z",
+        "event_end": "2026-10-27T06:55:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+        "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:14.063Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "11a887dc8eff2cb7",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 811.3616000000002,
+          "tokens_in": 920,
+          "tokens_out": 95
+        }
+      ],
+      "tokens_in": 920,
+      "tokens_out": 95,
+      "latency_ms": 813.8753999999972,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "cbb9f9f06fbf516c",
+      "source": "simulator/data/corpus/cbb9f9f06fbf516c.json",
+      "input_sha256": "0470f898bb463e88ede2483dd0ddde58cf9751dfc1cc2ea352495989f3dfe65a",
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-30T20:00:00.000Z",
+        "event_end": "2026-10-30T21:00:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-30T20:00:00.000Z",
+        "event_end": "2026-10-30T21:00:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+        "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:14.905Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "c87d70d711d927be",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 836.9484999999986,
+          "tokens_in": 912,
+          "tokens_out": 93
+        }
+      ],
+      "tokens_in": 912,
+      "tokens_out": 93,
+      "latency_ms": 840.0720999999976,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "cb36a7b021a53266",
+      "source": "simulator/data/corpus/cb36a7b021a53266.json",
+      "input_sha256": "59a01504dfa482deb2c62561985a04d8143d994ecd1ed5935f4c58f768d6b116",
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-23T17:30:00.000Z",
+        "event_end": "2026-09-23T18:30:00.000Z"
+      },
+      "value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-23T17:30:00.000Z",
+        "event_end": "2026-09-23T18:30:00.000Z"
+      },
+      "raw_value": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+        "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:15.686Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "b13b65180f7d0fb5",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 775.4300000000003,
+          "tokens_in": 910,
+          "tokens_out": 95
+        }
+      ],
+      "tokens_in": 910,
+      "tokens_out": 95,
+      "latency_ms": 778.9615000000013,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c440425dc786a2bc",
+      "source": "simulator/data/corpus/c440425dc786a2bc.json",
+      "input_sha256": "891c9a8f90148e19c538c3fc199349d5e333d4864d48d730d8ba5806349e3ed7",
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "value": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw_value": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:16.194Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 502.96080000000075,
+          "tokens_in": 877,
+          "tokens_out": 44
+        }
+      ],
+      "tokens_in": 877,
+      "tokens_out": 44,
+      "latency_ms": 505.41469999999754,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c32ade3d0dcee32d",
+      "source": "simulator/data/corpus/c32ade3d0dcee32d.json",
+      "input_sha256": "a26bdf23945d068ac3c393475c0babac1614d3b5294c6c6a34b4dd1c974de861",
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "value": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw_value": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:16.665Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "bb9574d2fa262b91",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 466.14980000000287,
+          "tokens_in": 868,
+          "tokens_out": 44
+        }
+      ],
+      "tokens_in": 868,
+      "tokens_out": 44,
+      "latency_ms": 469.22299999999814,
+      "mismatches": []
+    },
+    {
+      "adapter": "gemma-e4b",
+      "task": "T2",
+      "id": "c9a79c61a6798a3b",
+      "source": "simulator/data/corpus/c9a79c61a6798a3b.json",
+      "input_sha256": "2fe513c85d06f809bd8eedf787896b1bb11ca3c9eb6119e33ca6dacb707bcbf2",
+      "expected": {
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-15T23:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "value": {
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-15T23:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "raw_value": {
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "Oct 15, 2026, 4:00 PM (America/Los_Angeles)",
+        "event_start": null,
+        "event_end": null
+      },
+      "model": "gemma4:e4b",
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:41:17.366Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "9f5774d7a6bce745",
+          "task": "classify",
+          "route": "gemma",
+          "model": "gemma4:e4b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 696.3502000000008,
+          "tokens_in": 895,
+          "tokens_out": 70
+        }
+      ],
+      "tokens_in": 895,
+      "tokens_out": 70,
+      "latency_ms": 698.8839999999982,
+      "mismatches": []
+    }
+  ],
+  "billing": "unmeasured",
+  "scope": "Fourteen selected development tasks per available provider; not a full benchmark, a blind test, a production workflow or an account write.",
+  "completed_at": "2026-11-07T02:41:17.374Z",
+  "source_unchanged": true,
+  "coverage": {
+    "nim": {
+      "planned": 14,
+      "completed": 2,
+      "usable": 1,
+      "correct": 1,
+      "errors": 1,
+      "unmeasured": 12
+    },
+    "gemma-e4b": {
+      "planned": 14,
+      "completed": 14,
+      "usable": 14,
+      "correct": 14,
+      "errors": 0,
+      "unmeasured": 0
+    }
+  },
+  "status": "PARTIAL"
+}

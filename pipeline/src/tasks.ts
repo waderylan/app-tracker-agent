@@ -76,7 +76,10 @@ export function createTasks(options: { router: Router; domains: Domains; tokenCa
   async function call(route:'gemma'|'nim'|'jev', req:ModelRequest, decision:any) {
     for (let retry=0;;retry++) {
       try { const result=await router.call(route,req,decision);checkTaskDates(result.value);return result; }
-      catch (error) {if (!(error instanceof ModelError) || error.outcome!=='invalid_json' || retry>=1 || route==='jev') throw error;}
+      catch (error) {
+        if (!(error instanceof ModelError) || error.outcome!=='invalid_json' || retry>=1 || route==='jev') throw error;
+        if(route==='nim'&&error.reason==='json_whitespace_loop')req={...req,instruction:req.instruction+'\nThe previous response stalled in JSON formatting whitespace. Emit compact JSON with no whitespace outside string values; complete and close the object.'};
+      }
     }
   }
   async function queued(mail: Mail, task: string, from: string, reason: PendingWork['reason']): Promise<never> {

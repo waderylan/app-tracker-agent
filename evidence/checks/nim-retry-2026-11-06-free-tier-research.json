@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-11-06T19:36:19.398Z",
+  "kind": "public_provider_limits_research",
+  "account_tier": {
+    "value": "free NVIDIA NIM",
+    "source": "Owner confirms in this request; no account changes or authenticated dashboard inspection"
+  },
+  "sources": [
+    {
+      "url": "https://build.nvidia.com/",
+      "http_status": 200,
+      "sha256": "0a91acb96ed3c22a3649c19cbe56e972c9ec3d9e9c53076371b705e35d0516b9",
+      "location": "Embedded hydrated content/copy.yaml data, rateLimits object",
+      "quoted_fields": {
+        "requestsPerMinute": "Up to 40 rpm",
+        "requestsPerDay": "10,000 requests per day"
+      },
+      "interpretation": "Generic UI copy, not proof that this account has that daily allowance or a particular reset window. The same data says model and shared traffic can reduce availability."
+    },
+    {
+      "url": "https://forums.developer.nvidia.com/t/request-for-nvidia-nim-api-rate-limit-increase-40-200-rpm/369798",
+      "location": "athkumar reply, May 30, 2026",
+      "finding": "Published personal free-tier ceiling is 40 requests per minute; forum requests do not raise it."
+    },
+    {
+      "url": "https://forums.developer.nvidia.com/t/api-rate-limit-increase-is-not-granted-by-requesting-it-here/368420",
+      "location": "MarkusHoHo notice, April 29, 2026",
+      "finding": "Free-tier enforcement depends on model, use case and current shared traffic."
+    },
+    {
+      "url": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+      "location": "How do the rate limits work?",
+      "finding": "Model and concurrent-user demand affect limits. Account-specific information is in the signed-in Build account menu."
+    },
+    {
+      "url": "https://docs.nvidia.com/aiq-blueprint/2.2.0/resources/troubleshooting.html#nemotron-hosted-endpoint-availability",
+      "finding": "Official documentation specifically names nemotron-3.5-lightning-30b-a3b: peak demand can cause timeouts and HTTP 429/503 responses on the hosted endpoint."
+    }
+  ],
+  "observed_run": {
+    "evidence": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-provider-reliability.json",
+    "refusals": 63,
+    "recorded_session_attempts_before_first_refusal": 1001,
+    "minimum_nim_start_spacing_ms": 2200,
+    "approximate_max_logical_requests_per_minute": 27.27272727272727,
+    "scope_note": "Other callers may share the credential. Captured preflight responses expose no quota/reset headers; rejected benchmark responses do not retain them."
+  },
+  "conclusions": {
+    "confirmed": "Free-tier provider throttling/refusal occurs in the run; a public ceiling of 40 requests per minute is corroborated.",
+    "daily_allowance": "Public site data contains 10000/day wording; applicability to the actual account is unverified.",
+    "hourly_allowance": "No numeric hourly allowance is confirmed in the reviewed primary sources.",
+    "thousand_per_day": "Not established. The observed 1001-attempt boundary is not a published 1000/day rule.",
+    "account_enforced_limit": "unmeasured",
+    "reset_time": "unmeasured",
+    "other_possible_cause": "Model/shared-endpoint demand, as documented by NVIDIA; not established as the cause of these specific refusals."
+  },
+  "changes": "Documentation only. No inference, credential access, code changes, rerun, account operation or deployment."
+}

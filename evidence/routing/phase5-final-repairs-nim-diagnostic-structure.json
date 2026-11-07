@@ -1,0 +1,102 @@
+{
+  "status": "provider_blocked",
+  "started_at": "2026-11-07T02:23:59.147Z",
+  "scope": "Two unchanged development requests through the actual adapter. Response text stays in memory; only shape/length and allowlisted metadata are retained.",
+  "http": [
+    {
+      "status": 200,
+      "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 1200,
+      "thinking": false,
+      "quota_headers": {},
+      "responding_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "finish_reason": "length",
+      "tokens_in": 885,
+      "tokens_out": 1200,
+      "content_type": "string",
+      "content_chars": 1227,
+      "reasoning_chars": 0,
+      "whitespace_only": false,
+      "json_shape": "invalid",
+      "leading_whitespace_chars": 0,
+      "whitespace_chars": 1194,
+      "max_whitespace_run": 1186,
+      "non_whitespace_chars": 33,
+      "braces_open": 1,
+      "braces_closed": 0,
+      "schema_fields_started": [
+        "label",
+        "stage"
+      ],
+      "known_labels": [
+        "rejection"
+      ],
+      "thinking_marker": false
+    },
+    {
+      "status": 429,
+      "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 1200,
+      "thinking": false,
+      "quota_headers": {}
+    }
+  ],
+  "rows": [
+    {
+      "id": "c440425dc786a2bc",
+      "outcome": "429",
+      "status": 429,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:24:09.536Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 10378.8213,
+          "tokens_in": 885,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-07T02:24:09.709Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "nim",
+          "model": null,
+          "property": "accuracy_need",
+          "signals": [
+            "http_429"
+          ],
+          "fallback_from": null,
+          "outcome": "429",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 170.38930000000073,
+          "tokens_in": null,
+          "tokens_out": null
+        }
+      ]
+    }
+  ],
+  "billing": "unmeasured",
+  "completed_at": "2026-11-07T02:24:09.710Z"
+}

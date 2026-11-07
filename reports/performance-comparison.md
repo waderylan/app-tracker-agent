@@ -1,5 +1,9 @@
 # Performance comparison
 
+- Phase 5 is complete by owner acceptance. [EVALUATION.md](../EVALUATION.md) presents the current results; the [November 7 NIM report](nim-evaluation-2026-11-07.md) retains the detailed repeat measurements. The November 5 measurement below stays unchanged as a historical record.
+
+## Preserved November 5 measurement
+
 - Partial synthetic component benchmark: Gemma and Jev complete; NIM stops at the owner request after provider refusals. P5-7 remains incomplete. This does not measure the deployed assistant. [Protocol](phase5-closeout.md).
 - Revision: dda738f2e81e65897adb9b8826800dd2bcb80098. First invocation: 2026-11-06T02:20:18.094Z to 2026-11-06T03:01:34.111Z; native exit 4294967295 after owner stop. Jev completion: 2026-11-06T03:02:04.727Z to 2026-11-06T03:03:59.838Z; native exit 0.
 - Dataset: 561 fresh test emails; 51 per class. Gemma completes 157 T1, 510 T2 and 51 T3 predictions. NIM attempts 157 T1 and 322 T2; 188 T2 and all 51 T3 remain unscored. Jev completes 510 T2. Threshold: 0.8.

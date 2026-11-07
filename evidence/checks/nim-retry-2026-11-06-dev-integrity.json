@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "evaluated_revision": "f74add61da4c9b11a8a969245a454b956eb9a3bb",
+  "native_exit": 0,
+  "complete": true,
+  "selected_split_only": true,
+  "coverage": {
+    "expected": 295,
+    "actual": 295,
+    "unique": 295,
+    "missing": [],
+    "unexpected": [],
+    "complete": true
+  },
+  "checkpoints_match": true,
+  "score_recomputes": true,
+  "source_corpus_unchanged": true,
+  "changed_paths": [],
+  "inputs_hash_matches": true,
+  "prior_artifacts_unchanged": true,
+  "same_task_ids_as_prior": true,
+  "all_prior_task_ids_present": true,
+  "billing": "unmeasured"
+}

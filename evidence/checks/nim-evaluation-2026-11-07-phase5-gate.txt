@@ -1,0 +1,18 @@
+Command: node --no-warnings simulator/src/cli.ts gate
+PASS evidence/checks/simulator.txt
+PASS evidence/checks/sim-validate-tool.txt
+PASS evidence/checks/sim-validate.txt
+PASS evidence/checks/sim-corpus.txt
+PASS evidence/checks/sim-delivery.txt
+PASS evidence/checks/sim-advance.txt
+PASS evidence/checks/sim-benchmark.txt
+PASS evidence/checks/sim-ui.txt
+PASS evidence/checks/sim-delivery-google.json
+CORPUS_FAMILY_ISOLATION=PASS
+MISSING evidence/routing/benchmark-test.json
+PENDING_MEASUREMENTS reports/performance-comparison.md
+PHASE_ITEMS=pending P5-7
+LOCAL_GATE=PASS
+PHASE_GATE=BLOCKED
+
+NATIVE_EXIT=1

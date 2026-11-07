@@ -1,0 +1,21 @@
+{
+  "mode": "compact",
+  "ts": "2026-11-07T02:31:43.247Z",
+  "id": "c440425dc786a2bc",
+  "response": {
+    "status": 200,
+    "finish_reason": "stop",
+    "tokens_out": 26,
+    "max_whitespace_run": 0,
+    "content_chars": 86,
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "outcome": "ok",
+  "value": {
+    "label": "rejection",
+    "stage": null,
+    "deadline": null,
+    "event_start": null,
+    "event_end": null
+  }
+}

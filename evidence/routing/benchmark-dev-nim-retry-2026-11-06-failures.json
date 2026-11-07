@@ -1,0 +1,3331 @@
+{
+  "evaluated_revision": "f74add61da4c9b11a8a969245a454b956eb9a3bb",
+  "split": "dev",
+  "scope": "Model, application and call failures are separate. Raw copied time phrases are not directly compared with UTC truth.",
+  "rows": [
+    {
+      "id": "cd9966243b19ffe2",
+      "task": "T1",
+      "source": "simulator/data/corpus/cd9966243b19ffe2.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "triage"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "triage",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "triage": "job"
+      },
+      "raw": {
+        "triage": "not_job"
+      },
+      "application": {
+        "triage": "not_job"
+      },
+      "failure": null,
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:56:04.346Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ce6782d9c201ab3d",
+          "task": "triage",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "privacy_class",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 318.9985999999917,
+          "tokens_in": 269,
+          "tokens_out": 12
+        }
+      ]
+    },
+    {
+      "id": "c889a0a77667f83b",
+      "task": "T1",
+      "source": "simulator/data/corpus/c889a0a77667f83b.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "triage"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "triage",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "triage": "job"
+      },
+      "raw": {
+        "triage": "not_job"
+      },
+      "application": {
+        "triage": "not_job"
+      },
+      "failure": null,
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:56:06.982Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "a99f34caaa921942",
+          "task": "triage",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "privacy_class",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 748.3193000000028,
+          "tokens_in": 271,
+          "tokens_out": 12
+        }
+      ]
+    },
+    {
+      "id": "cfebe5bb90c26f9c",
+      "task": "T2",
+      "source": "simulator/data/corpus/cfebe5bb90c26f9c.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-18T20:30:00.000Z",
+        "event_end": "2026-09-18T21:30:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:34.074Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "88ea06ae1d536f31",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 943.9059999999881,
+          "tokens_in": 924,
+          "tokens_out": 92
+        }
+      ]
+    },
+    {
+      "id": "cc5e97c05f02ca7b",
+      "task": "T2",
+      "source": "simulator/data/corpus/cc5e97c05f02ca7b.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "application_wrong_field",
+          "field": "event_start",
+          "model_value_matches_expected": false
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "event_end",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-20T21:45:00.000Z",
+        "event_end": "2026-09-20T22:45:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "Sep 20, 2026, 2:45 PM (America/Los_Angeles)",
+        "event_end": "Sep 20, 2026, 3:45 PM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:39.112Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "7b462cb0d1f45561",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 3777.8831000000064,
+          "tokens_in": 923,
+          "tokens_out": 90
+        }
+      ]
+    },
+    {
+      "id": "c9576ee164211d8f",
+      "task": "T2",
+      "source": "simulator/data/corpus/c9576ee164211d8f.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "deadline"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "deadline"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-09-26T00:00:00.000Z",
+        "event_start": "2026-09-21T19:45:00.000Z",
+        "event_end": "2026-09-21T20:45:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-09-25T17:00:00.000Z",
+        "event_start": "2026-09-21T19:45:00.000Z",
+        "event_end": "2026-09-21T20:45:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-09-26T00:00:00.000Z",
+        "event_start": "2026-09-21T19:45:00.000Z",
+        "event_end": "2026-09-21T20:45:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "deadline": false,
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:40.378Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "cb3f2cb62a47a5a7",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1261.760799999989,
+          "tokens_in": 958,
+          "tokens_out": 114
+        }
+      ]
+    },
+    {
+      "id": "c297c814470116a0",
+      "task": "T2",
+      "source": "simulator/data/corpus/c297c814470116a0.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-24T20:15:00.000Z",
+        "event_end": "2026-09-24T21:15:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-24T20:15:00.000Z",
+        "event_end": "2026-09-24T21:15:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-24T20:15:00.000Z",
+        "event_end": "2026-09-24T21:15:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:47.763Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "1122dc2eddcef603",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 2026.6974999999802,
+          "tokens_in": 929,
+          "tokens_out": 90
+        }
+      ]
+    },
+    {
+      "id": "c4df106516cbb8cb",
+      "task": "T2",
+      "source": "simulator/data/corpus/c4df106516cbb8cb.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "application_wrong_field",
+          "field": "event_start",
+          "model_value_matches_expected": false
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "event_end",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-27T05:55:00.000Z",
+        "event_end": "2026-10-27T06:55:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 26, 2026, 10:55 PM (America/Los_Angeles)",
+        "event_end": "Oct 26, 2026, 11:55 PM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:53.552Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "11a887dc8eff2cb7",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1205.9677000000083,
+          "tokens_in": 922,
+          "tokens_out": 90
+        }
+      ]
+    },
+    {
+      "id": "cbb9f9f06fbf516c",
+      "task": "T2",
+      "source": "simulator/data/corpus/cbb9f9f06fbf516c.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "application_wrong_field",
+          "field": "event_start",
+          "model_value_matches_expected": false
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "event_end",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-30T20:00:00.000Z",
+        "event_end": "2026-10-30T21:00:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 30, 2026, 1:00 PM (America/Los_Angeles)",
+        "event_end": "Oct 30, 2026, 2:00 PM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:55.870Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "c87d70d711d927be",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1315.8292000000074,
+          "tokens_in": 916,
+          "tokens_out": 88
+        }
+      ]
+    },
+    {
+      "id": "cbeae593aa08c31c",
+      "task": "T2",
+      "source": "simulator/data/corpus/cbeae593aa08c31c.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "onsite",
+        "deadline": null,
+        "event_start": "2026-10-31T18:00:00.000Z",
+        "event_end": "2026-10-31T19:00:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "onsite",
+        "deadline": null,
+        "event_start": "2026-10-31T18:00:00.000Z",
+        "event_end": "2026-10-31T19:00:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "onsite",
+        "deadline": null,
+        "event_start": "2026-10-31T18:00:00.000Z",
+        "event_end": "2026-10-31T19:00:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:58:58.227Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "6915a3da8f3535d0",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1470.2567000000272,
+          "tokens_in": 926,
+          "tokens_out": 90
+        }
+      ]
+    },
+    {
+      "id": "c4bab3d32a1b63b4",
+      "task": "T2",
+      "source": "simulator/data/corpus/c4bab3d32a1b63b4.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-21T21:45:00.000Z",
+        "event_end": "2026-09-21T22:45:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-21T21:45:00.000Z",
+        "event_end": "2026-09-21T22:45:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-21T21:45:00.000Z",
+        "event_end": "2026-09-21T22:45:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:02.066Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "24d02f19c63f7a2c",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 896.3260000000009,
+          "tokens_in": 927,
+          "tokens_out": 92
+        }
+      ]
+    },
+    {
+      "id": "cb36a7b021a53266",
+      "task": "T2",
+      "source": "simulator/data/corpus/cb36a7b021a53266.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "application_wrong_field",
+          "field": "event_start",
+          "model_value_matches_expected": false
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "event_end",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-09-23T17:30:00.000Z",
+        "event_end": "2026-09-23T18:30:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Sep 23, 2026, 10:30 AM (America/Los_Angeles)",
+        "event_end": "Sep 23, 2026, 11:30 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": null,
+        "event_end": null,
+        "review": [
+          "event"
+        ]
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:07.582Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "b13b65180f7d0fb5",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 2006.0140000000247,
+          "tokens_in": 918,
+          "tokens_out": 90
+        }
+      ]
+    },
+    {
+      "id": "cab4cc24ce58568c",
+      "task": "T2",
+      "source": "simulator/data/corpus/cab4cc24ce58568c.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-24T19:30:00.000Z",
+        "event_end": "2026-09-24T20:30:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-24T19:30:00.000Z",
+        "event_end": "2026-09-24T20:30:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "recruiter_screen",
+        "deadline": null,
+        "event_start": "2026-09-24T19:30:00.000Z",
+        "event_end": "2026-09-24T20:30:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:08.752Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "3d9a51ef7b81786b",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 967.7415000000037,
+          "tokens_in": 926,
+          "tokens_out": 92
+        }
+      ]
+    },
+    {
+      "id": "c8f7eaa84989d889",
+      "task": "T2",
+      "source": "simulator/data/corpus/c8f7eaa84989d889.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "deadline"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-01T00:00:00.000Z",
+        "event_start": "2026-09-26T19:45:00.000Z",
+        "event_end": "2026-09-26T20:45:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-01T00:00:00.000Z",
+        "event_start": "2026-09-26T19:45:00.000Z",
+        "event_end": "2026-09-26T20:45:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-01T00:00:00.000Z",
+        "event_start": "2026-09-26T19:45:00.000Z",
+        "event_end": "2026-09-26T20:45:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "deadline": false,
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:23.896Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "1969e691baafb245",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 3582.6820999999763,
+          "tokens_in": 956,
+          "tokens_out": 115
+        }
+      ]
+    },
+    {
+      "id": "c1dcd7a3cd57ddae",
+      "task": "T2",
+      "source": "simulator/data/corpus/c1dcd7a3cd57ddae.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "deadline"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "raw": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "application": {
+        "label": "invite",
+        "stage": "take_home",
+        "deadline": "2026-10-02T00:00:00.000Z",
+        "event_start": "2026-09-27T21:30:00.000Z",
+        "event_end": "2026-09-27T22:30:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "deadline": false,
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:27.741Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0d20b726f71a3679",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1632.1042000000016,
+          "tokens_in": 952,
+          "tokens_out": 115
+        }
+      ]
+    },
+    {
+      "id": "ce27f8ddf914de77",
+      "task": "T2",
+      "source": "simulator/data/corpus/ce27f8ddf914de77.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:29.265Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "4be494102c5d0e81",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 949.725299999991,
+          "tokens_in": 926,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "cca214e158b9ce94",
+      "task": "T2",
+      "source": "simulator/data/corpus/cca214e158b9ce94.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:31.634Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "1baf3987d9deebdf",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1119.5905000000494,
+          "tokens_in": 930,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c01fa7bed05185a6",
+      "task": "T2",
+      "source": "simulator/data/corpus/c01fa7bed05185a6.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:34.582Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "20571d876c998c3a",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1860.732100000023,
+          "tokens_in": 925,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c54a74c3ab4fcaff",
+      "task": "T2",
+      "source": "simulator/data/corpus/c54a74c3ab4fcaff.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:36.077Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "26e3d7c9797a01d5",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1146.4449000000022,
+          "tokens_in": 927,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c68be6a5831b0c87",
+      "task": "T2",
+      "source": "simulator/data/corpus/c68be6a5831b0c87.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:38.076Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "219c32562b19ea94",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 938.0822000000044,
+          "tokens_in": 930,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c416372c9daf8fbb",
+      "task": "T2",
+      "source": "simulator/data/corpus/c416372c9daf8fbb.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:40.292Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "4eeec9207a4169cb",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 945.7893999999505,
+          "tokens_in": 923,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c546cc32a76ac260",
+      "task": "T2",
+      "source": "simulator/data/corpus/c546cc32a76ac260.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:42.453Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "c537da4c72b53bb7",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 905.9472999999998,
+          "tokens_in": 926,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "cd5f471d0c371ac4",
+      "task": "T2",
+      "source": "simulator/data/corpus/cd5f471d0c371ac4.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:45.161Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "5d1efc359241b988",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1410.7751999999746,
+          "tokens_in": 929,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c968efeee396b49a",
+      "task": "T2",
+      "source": "simulator/data/corpus/c968efeee396b49a.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:47.326Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "4e643c24374bd53d",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1372.723799999978,
+          "tokens_in": 926,
+          "tokens_out": 89
+        }
+      ]
+    },
+    {
+      "id": "c347faa488406efe",
+      "task": "T2",
+      "source": "simulator/data/corpus/c347faa488406efe.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-21T23:57:00.000Z",
+        "event_end": "2026-10-22T00:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:49.056Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "670648abfcd9b341",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 894.2784000000102,
+          "tokens_in": 928,
+          "tokens_out": 87
+        }
+      ]
+    },
+    {
+      "id": "c1ae7f9b269408c0",
+      "task": "T2",
+      "source": "simulator/data/corpus/c1ae7f9b269408c0.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:51.569Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "337308379113f671",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1195.9684000000125,
+          "tokens_in": 932,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "cd4ba983034ba10c",
+      "task": "T2",
+      "source": "simulator/data/corpus/cd4ba983034ba10c.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:53.575Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "c733e0639b6507b1",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 992.3463999999803,
+          "tokens_in": 927,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c0ccbf13eec0dee0",
+      "task": "T2",
+      "source": "simulator/data/corpus/c0ccbf13eec0dee0.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:56.517Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "e8de7dcc3ccb4220",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1723.8094000000274,
+          "tokens_in": 925,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c76cec7a415055af",
+      "task": "T2",
+      "source": "simulator/data/corpus/c76cec7a415055af.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T17:59:58.172Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "3bf15edd4b793d68",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1171.3641000000061,
+          "tokens_in": 929,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "cd777170d5b9a28a",
+      "task": "T2",
+      "source": "simulator/data/corpus/cd777170d5b9a28a.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T08:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:01.926Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "37cf816ca2450f7a",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 2721.896300000022,
+          "tokens_in": 928,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "ccfb5d9854c76fea",
+      "task": "T2",
+      "source": "simulator/data/corpus/ccfb5d9854c76fea.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:03.127Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "9a7c484241b9e7c8",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1197.1324999999488,
+          "tokens_in": 924,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c2cbf21475fc5651",
+      "task": "T2",
+      "source": "simulator/data/corpus/c2cbf21475fc5651.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_end"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-21T23:57:00.000Z",
+        "event_end": "2026-10-22T00:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:05.126Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "63fb5644fc801590",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 991.2258000000147,
+          "tokens_in": 924,
+          "tokens_out": 87
+        }
+      ]
+    },
+    {
+      "id": "cf305ab6b5e1ccb7",
+      "task": "T2",
+      "source": "simulator/data/corpus/cf305ab6b5e1ccb7.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:07.510Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "7c247b7c443f9b5a",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1169.34580000001,
+          "tokens_in": 926,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "cc1c5fd40945003d",
+      "task": "T2",
+      "source": "simulator/data/corpus/cc1c5fd40945003d.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:11.491Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "b8e7dd1c78c09bbb",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 2948.4151999999885,
+          "tokens_in": 924,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "cc97ea906d92979b",
+      "task": "T2",
+      "source": "simulator/data/corpus/cc97ea906d92979b.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "Oct 21, 2026, 11:57 PM (America/Los_Angeles)",
+        "event_end": "Oct 22, 2026, 12:57 AM (America/Los_Angeles)"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": true,
+        "event_end": true
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:12.948Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "c83d53c663a4557a",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1454.479400000011,
+          "tokens_in": 927,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "ce85c21e48972d6b",
+      "task": "T2",
+      "source": "simulator/data/corpus/ce85c21e48972d6b.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "stage"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_start"
+        },
+        {
+          "kind": "model_does_not_copy_source_time",
+          "field": "event_end"
+        },
+        {
+          "kind": "model_wrong_timestamp",
+          "field": "event_start"
+        }
+      ],
+      "expected": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "raw": {
+        "label": "scheduling_update",
+        "stage": "technical",
+        "deadline": null,
+        "event_start": "2026-10-21T18:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "application": {
+        "label": "scheduling_update",
+        "stage": null,
+        "deadline": null,
+        "event_start": "2026-10-22T06:57:00.000Z",
+        "event_end": "2026-10-22T07:57:00.000Z"
+      },
+      "failure": null,
+      "source_copy": {
+        "event_start": false,
+        "event_end": false
+      },
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:00:15.048Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "242ae7cd7a581b5b",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1349.6354999999749,
+          "tokens_in": 928,
+          "tokens_out": 91
+        }
+      ]
+    },
+    {
+      "id": "c9a79c61a6798a3b",
+      "task": "T2",
+      "source": "simulator/data/corpus/c9a79c61a6798a3b.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "timeout"
+        }
+      ],
+      "expected": {
+        "label": "deadline_reminder",
+        "stage": null,
+        "deadline": "2026-10-15T23:00:00.000Z",
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "timeout"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:01:20.322Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "9f5774d7a6bce745",
+          "task": "classify",
+          "route": "nim",
+          "model": null,
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "timeout",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 60006.151199999964,
+          "tokens_in": null,
+          "tokens_out": null
+        }
+      ]
+    },
+    {
+      "id": "c440425dc786a2bc",
+      "task": "T2",
+      "source": "simulator/data/corpus/c440425dc786a2bc.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:03:11.395Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 20579.888600000006,
+          "tokens_in": 885,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:03:36.412Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "0b14250b4c58f741",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 25009.524800000014,
+          "tokens_in": 885,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "c32ade3d0dcee32d",
+      "task": "T2",
+      "source": "simulator/data/corpus/c32ade3d0dcee32d.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:03:55.704Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "bb9574d2fa262b91",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 17084.403699999908,
+          "tokens_in": 874,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:04:07.974Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "bb9574d2fa262b91",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 12269.274000000092,
+          "tokens_in": 874,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "c6ac79d6359780c1",
+      "task": "T2",
+      "source": "simulator/data/corpus/c6ac79d6359780c1.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:04:19.870Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ae04b18e74fe0268",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 11894.94410000008,
+          "tokens_in": 874,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:04:43.876Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ae04b18e74fe0268",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 24011.549,
+          "tokens_in": 874,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "c4c5e7f6b38c8c8b",
+      "task": "T2",
+      "source": "simulator/data/corpus/c4c5e7f6b38c8c8b.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:05:03.384Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "f3c85a2ea55681b3",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 10668.458300000057,
+          "tokens_in": 873,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:05:17.618Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "f3c85a2ea55681b3",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 14233.411800000002,
+          "tokens_in": 873,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "ca116ab675b4d968",
+      "task": "T2",
+      "source": "simulator/data/corpus/ca116ab675b4d968.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:05:31.974Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ffa463a2e980da86",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 14351.839000000036,
+          "tokens_in": 923,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:05:44.935Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ffa463a2e980da86",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 12955.186800000025,
+          "tokens_in": 923,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "c08bed32247b78b3",
+      "task": "T2",
+      "source": "simulator/data/corpus/c08bed32247b78b3.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "rejection",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:06:01.589Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "df74355f1e3ea176",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 14449.664400000009,
+          "tokens_in": 871,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:06:17.193Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "df74355f1e3ea176",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 15603.154699999955,
+          "tokens_in": 871,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "c4bffb18839edcd0",
+      "task": "T2",
+      "source": "simulator/data/corpus/c4bffb18839edcd0.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:08:54.321Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "6bde00a2ff680299",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 565.7908999999054,
+          "tokens_in": 882,
+          "tokens_out": 39
+        }
+      ]
+    },
+    {
+      "id": "c101b0d5f5e1300a",
+      "task": "T2",
+      "source": "simulator/data/corpus/c101b0d5f5e1300a.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:08:56.554Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "a9baa59b7ad7fc7e",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 597.7617000000319,
+          "tokens_in": 881,
+          "tokens_out": 39
+        }
+      ]
+    },
+    {
+      "id": "c3318bb9e0bbdb68",
+      "task": "T2",
+      "source": "simulator/data/corpus/c3318bb9e0bbdb68.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "recruiting_event",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "recruiting_event",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:08:58.998Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "fb7ca93110869042",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 842.3436999999685,
+          "tokens_in": 905,
+          "tokens_out": 40
+        }
+      ]
+    },
+    {
+      "id": "c15afacb2f698d2e",
+      "task": "T2",
+      "source": "simulator/data/corpus/c15afacb2f698d2e.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:09:03.305Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "38b1bb9068274270",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 734.3892999999225,
+          "tokens_in": 881,
+          "tokens_out": 39
+        }
+      ]
+    },
+    {
+      "id": "c4cfac6feca1b5cb",
+      "task": "T2",
+      "source": "simulator/data/corpus/c4cfac6feca1b5cb.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:09:12.167Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "414ec50ba6b76e98",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 779.5594000000274,
+          "tokens_in": 876,
+          "tokens_out": 39
+        }
+      ]
+    },
+    {
+      "id": "cd9966243b19ffe2",
+      "task": "T2",
+      "source": "simulator/data/corpus/cd9966243b19ffe2.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "call_failure",
+          "outcome": "invalid_json"
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": null,
+      "application": null,
+      "failure": {
+        "outcome": "invalid_json"
+      },
+      "source_copy": null,
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:09:31.615Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ce6782d9c201ab3d",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 13612.002399999998,
+          "tokens_in": 862,
+          "tokens_out": 1200
+        },
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:09:44.662Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "ce6782d9c201ab3d",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [
+            "finish_reason:length",
+            "invalid_json_text"
+          ],
+          "fallback_from": null,
+          "outcome": "invalid_json",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 13046.800800000085,
+          "tokens_in": 862,
+          "tokens_out": 1200
+        }
+      ]
+    },
+    {
+      "id": "cc3022c31f1296d4",
+      "task": "T2",
+      "source": "simulator/data/corpus/cc3022c31f1296d4.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "outreach",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:09:52.005Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "218f075154e6f641",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 728.8534999999683,
+          "tokens_in": 878,
+          "tokens_out": 39
+        }
+      ]
+    },
+    {
+      "id": "c44a6444685e098e",
+      "task": "T2",
+      "source": "simulator/data/corpus/c44a6444685e098e.json",
+      "source_index": "simulator/data/corpus-index.jsonl",
+      "issues": [
+        {
+          "kind": "model_wrong_field",
+          "field": "label"
+        },
+        {
+          "kind": "application_wrong_field",
+          "field": "label",
+          "model_value_matches_expected": false
+        }
+      ],
+      "expected": {
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "raw": {
+        "label": "recruiting_event",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "application": {
+        "label": "recruiting_event",
+        "stage": null,
+        "deadline": null,
+        "event_start": null,
+        "event_end": null
+      },
+      "failure": null,
+      "source_copy": {},
+      "attempts": [
+        {
+          "v": 1,
+          "ts": "2026-11-06T18:09:54.501Z",
+          "run_id": "synthetic-benchmark",
+          "type": "routing",
+          "email_id": "f32ebd7d70a98d32",
+          "task": "classify",
+          "route": "nim",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "property": "accuracy_need",
+          "signals": [],
+          "fallback_from": null,
+          "outcome": "ok",
+          "provisional": false,
+          "simulated": false,
+          "confidence": null,
+          "escalated": false,
+          "latency_ms": 1023.5039000000106,
+          "tokens_in": 883,
+          "tokens_out": 42
+        }
+      ]
+    }
+  ]
+}
