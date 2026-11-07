@@ -1,5 +1,15 @@
 # WORK
 
+## P5 NIM repaired-source evaluation: November 7, 2026
+
+- Owner request: finish NIM evaluations on the new day. Continue the authorized development and final-set measurements on repaired source; no Phase 6 work. Base: clean phase/5-nim-retry at 15b1563; inference code matches repair 68cac81. Main and other worktrees remain intact.
+- Scope: NIM only, frozen current client/prompts/models/settings/scorer/answers/corpus. Development: 231 emails, 295 tasks. Reused final set: simulator/data/qualification, 561 emails, 718 tasks. These are fresh provider measurements on exposed data, not new independent held-out qualification. No Gemma/Jev rerun, code fix, corpus authoring, model download, production enablement, deployment or account writes.
+- Allowed paths: WORK.md, EVALUATION.md, SCOPE.md (Phase 5 status only), reports/nim-evaluation-2026-11-07.md, pointers in reports/performance-comparison.md and reports/phase5-final-repairs.md; new evidence/checks/nim-evaluation-2026-11-07* and evidence/routing/benchmark-dev-nim-2026-11-07* or benchmark-test-nim-2026-11-07*; ignored scratch/nim-evaluation-2026-11-07/. Preserve all earlier scored/checkpoint/audit artifacts.
+- Network: existing NVIDIA NIM model-list/inference endpoints with the authorized ignored credential file. Capture safe status/allowlisted quota headers without credentials or response text. Verify all three task shapes before the full run. A refused preflight gets a separately recorded cooldown check; do not submit a full sweep while every relevant request remains refused. No account-plan or model change.
+- Run: sequential native CLI benchmarks, split dev then split test, models nim, threshold 0.8, default 2.2-second minimum spacing, strict compact JSON, temperature 0, thinking disabled, max_tokens 1200 and timeout 60s. Reserve fresh output names, freeze source/corpus/input hashes, retain native exits/checkpoints/attempts and provider failures. Stop any unchanged refusal sweep only if sustained refusals make remaining calls futile, retaining an explicitly partial record and handoff.
+- Acceptance: validate unique coverage and checkpoints, recompute scores, verify frozen inputs/source and preservation; compare raw labels to earlier raw labels and application fields separately; report class/stage/time/copy correctness, response time, usage, unmeasured billing and source-linked failure cases. Update the root guide and honest Phase 5 status, commit results locally, then stop. No merge or deployment; a previous branch push is not a Phase 6 authorization.
+- Review: pending.
+
 ## P5 final repairs and closeout: November 6, 2026
 
 - Owner authorization: carry out the proposed Phase 5 repair/validation pass and wrap up Phase 5; do not perform Phase 6. Base: phase/5-nim-retry at 1e59886, clean. Existing main and other worktrees remain intact.
