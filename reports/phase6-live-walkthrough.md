@@ -1,5 +1,7 @@
 # Phase 6 live walkthrough
 
+- Current deployment: [DEPLOYMENT.md](../docs/DEPLOYMENT.md). The November 7 rollout includes the merged Phase 5 repairs. The scenarios below retain their November 5 outcomes.
+
 - Date: November 5, 2026, Pacific. Real dedicated Gmail, Calendar and Telegram accounts; fictional messages. Repairs occur during this walkthrough. This is not a frozen benchmark or the official 48-hour run.
 - [Evidence index](../evidence/checks/phase6-live-walkthrough.json). Private credentials and operational output remain excluded.
 - Additional accounts: DEFERRED. Rylan Wade reports that the instructor has not decided how to handle a second Telegram account. Its refusal check is neither passed nor waived. The email recipient is the existing dedicated test Gmail account.

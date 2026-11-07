@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-07T20:47:42.523488+00:00",
+  "tag": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant:phase5-6004076-20261107",
+  "platform": "linux/amd64",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:6dcbd66df9a95a46c41a5280d16fda6cfb0dc3c09a3921b1a6141b9fde21bfb8",
+  "source_revision": "60040767fa4b463f8ec154176f0c2bcb86e65480",
+  "local_image_id": "sha256:5e69d2400f2d9107c1bad7c8a3e37515be452b7bdf262df4a920b2e2059076fc",
+  "build_native_exit": 0,
+  "push_native_exit": 0
+}

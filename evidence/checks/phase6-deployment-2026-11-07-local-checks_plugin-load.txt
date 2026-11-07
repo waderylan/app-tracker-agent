@@ -1,0 +1,5 @@
+Pinned image: ghcr.io/openclaw/openclaw:2026.10.9
+Plugin loaded: true
+Model request tools: calendar_list,calendar_propose,email_draft,email_get,email_list,jobs_get,jobs_list,jobs_stats,kb_propose,research_search,weather_forecast
+No real providers or channels used
+PASS

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "ts": "2026-11-07T20:58:08.185Z",
+  "probe": "bucket_append_visibility",
+  "outcome": "ok",
+  "writes": 4,
+  "separate_writer_processes": 4,
+  "reader": "parent process after each writer exits",
+  "bucket_dir": "/mnt/agent-state",
+  "cloud_mount": "not attested by this probe; inspect deployed mount configuration separately",
+  "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+  "environment": "cloud-run-instance"
+}

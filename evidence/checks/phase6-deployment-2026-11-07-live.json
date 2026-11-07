@@ -1,0 +1,148 @@
+{
+  "at": "2026-11-07T20:59:34.421Z",
+  "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+  "isolation": {
+    "v": 1,
+    "ts": "2026-11-07T20:58:06.907Z",
+    "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+    "runtime": {
+      "uid": 1000,
+      "gid": 1000,
+      "node": "v24.22.1",
+      "capabilities": {
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapBnd": "000001fff7fcffff",
+        "CapAmb": "0000000000000000"
+      }
+    },
+    "limits": {
+      "memory": "unavailable",
+      "cpu": "unavailable"
+    },
+    "state_dir": "/home/node/.openclaw",
+    "bucket_dir": "/mnt/agent-state",
+    "effective_tools": [
+      "calendar_list",
+      "calendar_propose",
+      "email_draft",
+      "email_get",
+      "email_list",
+      "jobs_get",
+      "jobs_list",
+      "jobs_stats",
+      "kb_propose",
+      "research_search",
+      "weather_forecast"
+    ],
+    "policy": {
+      "profile": "minimal",
+      "tool_search": false,
+      "terminal": false,
+      "background_writers": false
+    },
+    "passed": true
+  },
+  "source_sha256": {
+    "deploy/boot.ts": "fdb6b0f46fcd542dfd95999d74dd740571a444fb25b51d963ad1bf30f4dfad07",
+    "deploy/cloud.ts": "b17f4ee1cb2ca2842482c4686fd1e8386c178d09c8d4e02d0f491264436e831a",
+    "pipeline/src/evidence.ts": "df89f60dabe3187abd92f9a1936c617c8f43c9d1f7911ac70ad8ee1d6ea34fb2",
+    "pipeline/src/tasks.ts": "449f71247878bc8dd7f670de7832a43d8f101ce3700cfe98cec51937c8fe6adf",
+    "pipeline/src/temporal.ts": "9baf87e410d6f271d37d1e7991701c91abc4186a7d093163183fff4ffc52627b",
+    "router/clients.ts": "a0fd7304cfad68c172cb220eb6f0e5863ea2492c6466f70f4c1999e6a166f59d"
+  },
+  "model_primary": "openai/gpt-5.6-sol",
+  "model_fallbacks": [
+    "ollama/gemma4:e4b"
+  ],
+  "events": [
+    {
+      "at": "2026-11-07T20:53:05.470Z",
+      "event": "state_restored",
+      "restored": true
+    },
+    {
+      "at": "2026-11-07T20:57:54.840Z",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "status": "ok",
+      "results": [
+        {
+          "status": "ok",
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-11-07T20:58:07.012Z",
+      "event": "healthy"
+    },
+    {
+      "at": "2026-11-07T20:58:36.461Z",
+      "event": "cloud_probes_complete"
+    }
+  ],
+  "health": {
+    "startupz": 200,
+    "readyz": 200
+  },
+  "jev_gate_passed": false,
+  "clock_file": null,
+  "gemma_startup_probe": {
+    "v": 1,
+    "ts": "2026-11-07T20:58:36.375Z",
+    "probe": "first_gemma_call",
+    "route": "gemma",
+    "property": "availability",
+    "outcome": "ok",
+    "simulated": false,
+    "requested_model": "gemma4:e4b",
+    "model": "gemma4:e4b",
+    "endpoint": "http://127.0.0.1:11435",
+    "latency_ms": 28079,
+    "cloud_location": "not attested by this probe; preserve instance boot/log context separately",
+    "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+    "environment": "cloud-run-instance",
+    "instance_origin": "https://job-assistant-533271794884.us-west1.run.app"
+  },
+  "bucket_startup_probe": {
+    "v": 1,
+    "ts": "2026-11-07T20:58:08.185Z",
+    "probe": "bucket_append_visibility",
+    "outcome": "ok",
+    "writes": 4,
+    "separate_writer_processes": 4,
+    "reader": "parent process after each writer exits",
+    "bucket_dir": "/mnt/agent-state",
+    "cloud_mount": "not attested by this probe; inspect deployed mount configuration separately",
+    "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+    "environment": "cloud-run-instance"
+  },
+  "effective_tools": [
+    "calendar_list",
+    "calendar_propose",
+    "email_draft",
+    "email_get",
+    "email_list",
+    "jobs_get",
+    "jobs_list",
+    "jobs_stats",
+    "kb_propose",
+    "research_search",
+    "weather_forecast"
+  ],
+  "active_jobs": [
+    "briefing",
+    "logexport",
+    "poll",
+    "recap",
+    "snapshot"
+  ],
+  "authenticated_read": true
+}

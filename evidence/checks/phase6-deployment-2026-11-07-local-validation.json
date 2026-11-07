@@ -1,0 +1,56 @@
+{
+  "source_revision": "60040767fa4b463f8ec154176f0c2bcb86e65480",
+  "started_at": "2026-11-07T20:45:38.521Z",
+  "runs": [
+    {
+      "task": "plugin",
+      "started_at": "2026-11-07T20:45:38.521Z",
+      "completed_at": "2026-11-07T20:48:03.565Z",
+      "native_exit": 0,
+      "signal": null,
+      "log": "scratch/phase6-deployment-2026-11-07/plugin-local.log"
+    },
+    {
+      "task": "system",
+      "started_at": "2026-11-07T20:48:03.567Z",
+      "completed_at": "2026-11-07T20:50:03.499Z",
+      "native_exit": 0,
+      "signal": null,
+      "log": "scratch/phase6-deployment-2026-11-07/system-local.log"
+    }
+  ],
+  "preserved": [
+    {
+      "original": "evidence/checks/gateway-auth-local.txt",
+      "fresh": "evidence/checks/phase6-deployment-2026-11-07-local-checks_gateway-auth-local.txt",
+      "restored": true
+    },
+    {
+      "original": "evidence/checks/plugin-load.txt",
+      "fresh": "evidence/checks/phase6-deployment-2026-11-07-local-checks_plugin-load.txt",
+      "restored": true
+    },
+    {
+      "original": "evidence/checks/openai-tool-inventory-local.json",
+      "fresh": "evidence/checks/phase6-deployment-2026-11-07-local-checks_openai-tool-inventory-local.json",
+      "restored": true
+    },
+    {
+      "original": "evidence/checks/boot-local.txt",
+      "fresh": "evidence/checks/phase6-deployment-2026-11-07-local-checks_boot-local.txt",
+      "restored": true
+    },
+    {
+      "original": "evidence/isolation/startup-report-local.json",
+      "fresh": "evidence/checks/phase6-deployment-2026-11-07-local-isolation_startup-report-local.json",
+      "restored": true
+    },
+    {
+      "original": "evidence/persistence/snapshot-restore-local.txt",
+      "fresh": "evidence/checks/phase6-deployment-2026-11-07-local-persistence_snapshot-restore-local.txt",
+      "restored": true
+    }
+  ],
+  "completed_at": "2026-11-07T20:50:03.533Z",
+  "status": "PASS"
+}

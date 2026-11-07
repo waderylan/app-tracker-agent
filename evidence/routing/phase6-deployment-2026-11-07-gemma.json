@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-07T20:58:36.375Z",
+  "probe": "first_gemma_call",
+  "route": "gemma",
+  "property": "availability",
+  "outcome": "ok",
+  "simulated": false,
+  "requested_model": "gemma4:e4b",
+  "model": "gemma4:e4b",
+  "endpoint": "http://127.0.0.1:11435",
+  "latency_ms": 28079,
+  "cloud_location": "not attested by this probe; preserve instance boot/log context separately",
+  "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+  "environment": "cloud-run-instance",
+  "instance_origin": "https://job-assistant-533271794884.us-west1.run.app"
+}

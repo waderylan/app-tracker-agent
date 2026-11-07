@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-07T21:01:32.591512+00:00",
+  "boot_id": "78aff435-1c0e-486d-835c-ff5dc95396f8",
+  "source": "authenticated GCP Cloud Storage API; no SSH trust setting change",
+  "checks": {
+    "isolation_matches_host": true,
+    "gemma_matches_host": true,
+    "bucket_probe_matches_host": true,
+    "cloud_oauth_inference_ok": true,
+    "healthy_recorded": true,
+    "cloud_probes_complete": true
+  },
+  "operational_databases_downloaded": false,
+  "ssh_note": "The existing Windows SDK host path emits certificate/known-key warnings while completing the command. Independent API and bucket observations verify the deployed image and startup results."
+}

@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-06T07:13:12.072Z**. Source `8e53c84` runs at the immutable image below. Startup OAuth, eleven allowed tools and real Gemma inference pass. Owner-approved Gmail/Calendar writes, snapshot restore and repeat-processing checks pass. The official 48-hour window has not started. [Deployment](../evidence/checks/phase6-deployment.json), [restart](../evidence/persistence/phase6-restart.json), [walkthrough and remaining failures](../reports/phase6-live-walkthrough.md).
+Last live check: **2026-11-07T21:00:14.165089+00:00**. Merged Phase 5 source `6004076` runs at the immutable image below. The new boot restores state; public readiness/WebSocket, authenticated reads, eleven tools, five scheduled jobs, cloud OAuth inference and actual Gemma inference pass. The official 48-hour window has not started. [Deployment verification](../evidence/checks/phase6-deployment-2026-11-07.json), [independent startup readback](../evidence/checks/phase6-deployment-2026-11-07-independent-startup.json), [run report](../reports/phase6-deployment-2026-11-07.md).
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-06T07:13:12.072Z**. Source `8e53c84` runs at the immu
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main` includes the Phase 5 closeout and Gemma repair. The running image is built from `8e53c84`; the worktree is `phase/6`. |
-| Latest verified healthy boot | `9d91529c-65c6-46cf-868c-33a09d71d77b` |
+| Implementation checkout | `main` includes merged Phase 5 PR #1 at `6004076`. The running image is built from that revision; deployment worktree: `phase/6`. |
+| Latest verified healthy boot | `78aff435-1c0e-486d-835c-ff5dc95396f8` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:f86e1b4fc24cfe993f0dc2cac11fb33b44c8bf4be0caab8e7bdbe6d0fe48b18d
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:6dcbd66df9a95a46c41a5280d16fda6cfb0dc3c09a3921b1a6141b9fde21bfb8
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -36,6 +36,7 @@ The instance runs continuously, including idle time. Google describes its CPU al
 
 ## Runtime verification
 
+- The Phase 5 category/time validation and compact NIM-output repairs are deployed. Six runtime source-file hashes match merged source `6004076`. The image-only update preserves allocation, identity, bucket, mounts, environment/secret references, SSH and ingress settings. Jev remains disabled.
 - Runtime code validates the durable GCS FUSE mount, repairs confirmed Tailscale/forwarder transport failures and sets native Gemma context/thinking explicitly. The controlled Gemma recovery check verifies transport repair and queued local processing. Full P6-3/P6-4 acceptance, including the complete tool/failover and restart checks, remains separate.
 - Deployment uses the procedure below. PRODUCT_SPEC sections 12.2-12.4 define run admission and recovery acceptance. Snapshot restore clears device pairing; required external devices need approval before the window.
 
@@ -280,9 +281,15 @@ If a fresh Instance is needed, first obtain a verified snapshot and save its con
 
 ## Evidence and maintenance
 
-- [phase6-deployment.json](../evidence/checks/phase6-deployment.json): current image/readback and preserved resource bindings.
+- [phase6-deployment-2026-11-07.json](../evidence/checks/phase6-deployment-2026-11-07.json): current image/source, new boot, preserved bindings and verification results.
+- [phase6-deployment-2026-11-07-live.json](../evidence/checks/phase6-deployment-2026-11-07-live.json), [public transport](../evidence/checks/phase6-deployment-2026-11-07-gateway.json), [independent startup](../evidence/checks/phase6-deployment-2026-11-07-independent-startup.json): current authenticated inventory, source hashes, readiness, OAuth and Gemma/bucket probes.
+- [phase6-deployment-2026-11-07.md](../reports/phase6-deployment-2026-11-07.md): rollout, local checks, state preservation and verification limits.
+
+The following records describe the earlier walkthrough deployment:
+
+- [phase6-deployment.json](../evidence/checks/phase6-deployment.json): walkthrough image/readback and preserved resource bindings.
 - [phase6-restart.json](../evidence/persistence/phase6-restart.json): database checksums, restored state, model inference and duplicate prevention; the failed CLI start remains separately preserved.
-- [phase6-startup-cloud.json](../evidence/checks/phase6-startup-cloud.json), [phase6-gemma-startup-cloud.json](../evidence/checks/phase6-gemma-startup-cloud.json), [phase6-final-gateway.json](../evidence/checks/phase6-final-gateway.json): current boot isolation, local inference and public transport.
+- [phase6-startup-cloud.json](../evidence/checks/phase6-startup-cloud.json), [phase6-gemma-startup-cloud.json](../evidence/checks/phase6-gemma-startup-cloud.json), [phase6-final-gateway.json](../evidence/checks/phase6-final-gateway.json): walkthrough boot isolation, local inference and public transport.
 - [phase6-live-walkthrough.md](../reports/phase6-live-walkthrough.md): real-account results, provider refusals and deferred acceptance.
 
 Earlier named runs remain historical:
