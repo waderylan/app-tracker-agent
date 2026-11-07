@@ -1,5 +1,7 @@
 # Phase 5 final repairs
 
+- Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). [Current evaluation](../EVALUATION.md). The repair and gate records below retain their original outcomes.
+
 - Follow-up: [November 7 NIM evaluation](nim-evaluation-2026-11-07.md) completes fresh source-matched development/final measurements. It supersedes the bounded check below for current provider measurement; seven extraction refusals and the invitation-recall bar remain failures. The repair evidence and historical results below stay intact.
 
 - Scope: repair shared application/client code and validate Phase 5 locally. No Phase 6 work or deployment occurs. Native benchmark results and corpus files remain unchanged.

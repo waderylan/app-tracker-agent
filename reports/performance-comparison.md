@@ -1,6 +1,6 @@
 # Performance comparison
 
-- Current NIM measurement: [November 7 repaired-source evaluation](nim-evaluation-2026-11-07.md), with complete development/final coverage, separate raw/application scores, recall, time/copy accuracy, latency, usage and case failures. Late extraction refusals and invitation recall still prevent acceptance. [Evaluation sequence](../EVALUATION.md). The November 5 three-model measurement below stays unchanged.
+- Phase 5 is complete by owner acceptance. [EVALUATION.md](../EVALUATION.md) presents the current results; the [November 7 NIM report](nim-evaluation-2026-11-07.md) retains the detailed repeat measurements. The November 5 measurement below stays unchanged as a historical record.
 
 ## Preserved November 5 measurement
 

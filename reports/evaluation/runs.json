@@ -1371,5 +1371,8 @@
         }
       ]
     }
-  ]
+  ],
+  "phase5_status": "complete",
+  "completion_record": "evidence/checks/phase5-owner-acceptance-2026-11-07.json",
+  "catalog_scope": "The groups and Git content IDs pin the historical inventory at baseline_revision. Later completion notes and owner acceptance are separate; native scored/checkpoint records remain unchanged."
 }

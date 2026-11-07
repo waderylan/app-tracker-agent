@@ -2,6 +2,8 @@
 
 Results as of November 7, 2026.
 
+**Phase 5 is complete.** Rylan Wade accepts the existing implementation and reported results under [PRODUCT_SPEC L57](docs/PRODUCT_SPEC.md#111-offline-benchmark). No additional model runs are required.
+
 The assistant reads fictional job-search emails, identifies the hiring step, and extracts details for tracking and scheduling. This evaluation measures those component tasks. It does not measure the complete deployed assistant or the required 48-hour run.
 
 ## What is tested
@@ -62,10 +64,10 @@ The application converts source times to UTC. Correct application times do not p
 ## What the results mean
 
 - Gemma meets the screening and company/role/date accuracy targets. It finds all 106 job emails and rejects all 51 non-job emails in the final screening sample. Live screening stays local; NIM screening here is a synthetic-data comparison.
-- NIM classification reaches 93.9% after application checks, above the 90% target. Offers and rejections are 51/51. Invitations are 48/51 (94.1%), below the required 95%. It mistakes 24 requests for information for general job updates.
+- NIM classification reaches 93.9% after application checks, above the 90% target. Offers and rejections are 51/51. Invitations are 48/51 (94.1%), accepted for Phase 5 completion. It mistakes 24 requests for information for general job updates.
 - NIM has no failed classification call. One answer fills with blank space and succeeds on the existing retry. NVIDIA refuses seven final extraction calls (HTTP 429); one development extraction call gets a server error (HTTP 502). Failed calls stay in the scores.
 - Shared checks now retain valid offers, rejections and invitations, and parse ending/finishing interview times. Replayed application results preserve every correct model category. All audited development acknowledgements, five offers, two start/finish interviews and the work trial have correct application fields. [Repair checks](reports/phase5-final-repairs.md).
-- Jev has the strongest raw category result and the shortest classification calls. At threshold 0.8, 506/510 saved decisions are retained and all have the correct category/stage. Its confidence is too high in small lower-confidence groups; qualification is incomplete. Jev remains disabled.
+- Jev has the strongest raw category result and the shortest classification calls. At threshold 0.8, 506/510 saved decisions are retained and all have the correct category/stage. Its confidence is too high in small lower-confidence groups. Jev remains disabled.
 
 ## Speed, usage and cost
 
@@ -84,8 +86,8 @@ Times show a typical successful model call (median) and the time within which 95
 - NIM benchmark rows take about 2.2 seconds each because requests are spaced. Complete assistant response time is a separate measurement.
 - Actual billing is **unmeasured**, not $0. Gemma uses local hardware; NIM has no verified per-token price for this endpoint. Jev's saved November 5 rate gives a $0.047398 list-price equivalent, not a measured charge. [Cost reference](reports/performance-comparison.md#cost).
 
-## Acceptance and evidence
+## Phase 5 completion and evidence
 
-- Local implementation checks and November 7 run-integrity checks pass. Phase 5 acceptance remains **blocked**: invitation recall misses its target and the original combined three-model record remains partial. [Actual gate](evidence/checks/nim-evaluation-2026-11-07-phase5-gate.txt), [run validation](evidence/checks/nim-evaluation-2026-11-07-validation.json).
+- Phase 5 is complete by owner acceptance of the current results and limitations. [Completion record](evidence/checks/phase5-owner-acceptance-2026-11-07.json). Local implementation and [run-integrity checks](evidence/checks/nim-evaluation-2026-11-07-validation.json) pass. The [saved automated gate](evidence/checks/nim-evaluation-2026-11-07-phase5-gate.txt) retains its original blocked result; owner acceptance does not rewrite it as a passing measurement.
 - Original development/test wording is reused, which prevents independent held-out qualification. The separate final set has no detected wording-family overlap, but it is now exposed and used after repairs. Current repeats and saved-answer replay do not establish a new blind test.
 - [Dated run index](reports/evaluation/README.md) organizes the experiments, diagnostics, paused attempts and failure inventories. Original outputs stay unchanged. [Deployment status](docs/DEPLOYMENT.md) and [live walkthrough](reports/phase6-live-walkthrough.md) are separate from this component evaluation.

@@ -104,6 +104,8 @@ Tune only on development data. Freeze prompts, structural signals and Jev thresh
 
 ## Checks and phase gate
 
+Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). The automated gate below retains its original measurement criteria and historical output; the [completion record](../evidence/checks/phase5-owner-acceptance-2026-11-07.json) records the accepted phase status. No model score or qualification artifact is rewritten.
+
 ```powershell
 node tests/check.ts simulator
 node tests/check.ts sim-validate-tool

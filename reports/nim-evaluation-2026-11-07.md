@@ -1,5 +1,7 @@
 # NIM evaluation: November 7, 2026
 
+- Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). [Current evaluation](../EVALUATION.md). The measurements and original acceptance checks below stay unchanged.
+
 - Both native runs complete at `ea04a09aa1b76453158cddf94f893d22d3d75c11`: 295/295 development predictions and 718/718 final-set predictions. Native exits: 0, 0. Coverage, checkpoints and frozen-file checks pass.
 - Calls: one development HTTP 502 and seven final-set HTTP 429 refusals. One final classification hits a whitespace loop and succeeds on its existing format-repair retry. No classification remains failed. Failed calls remain in the denominators.
 - Raw category accuracy: development 204/210 (97.1%); final set 475/510 (93.1%). Application category accuracy: development 204/210 (97.1%); final set 479/510 (93.9%).

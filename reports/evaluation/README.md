@@ -1,5 +1,6 @@
 # Evaluation run history
 
+- Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../../docs/PRODUCT_SPEC.md#111-offline-benchmark). [Completion record](../../evidence/checks/phase5-owner-acceptance-2026-11-07.json). No additional model calls are required.
 - Start with the [current evaluation](../../EVALUATION.md). This index keeps the experiments in date order; historical reports describe their own frozen run.
 - Dates use America/Los_Angeles. Evidence timestamps use UTC. NIM refusals spread the provider measurements across several days; retries never replace an earlier failed result.
 - [Complete artifact catalog](runs.json) groups every preserved report and evaluation evidence file below by run, with its role and Git content ID. Original filenames stay stable for existing checks and links.
@@ -24,6 +25,7 @@
 | 2026-11-06 | [NIM whitespace diagnostics](../../evidence/routing/phase5-final-repairs-whitespace-compact.json) | Bounded provider experiments | Compact-output probe informs the repair; exploratory parameter probes do not prove enforcement. |
 | 2026-11-06 | [Bounded repaired-source development check](../../evidence/routing/phase5-final-repairs-development.json) | Real Gemma and NIM on 14 selected tasks each | Gemma 14/14; NIM answers one task, refuses the second and leaves 12 unmeasured. |
 | 2026-11-07 | [Repaired-source NIM development and final repeats](../../reports/nim-evaluation-2026-11-07.md) | Real NIM; source and settings frozen | 295/295 development and 718/718 final predictions; one HTTP 502, seven HTTP 429 refusals and one recovered whitespace loop. |
+| 2026-11-07 | [Phase 5 completion](../../evidence/checks/phase5-owner-acceptance-2026-11-07.json) | Owner acceptance; no inference | Phase 5 is complete with existing results and limitations accepted. |
 
 ## Where records live
 
@@ -38,6 +40,7 @@
 ## Reading the history
 
 - Native runs make new model calls. Saved-answer replay runs old replies through changed application checks. Controlled fixtures and exploratory probes do not measure general model accuracy.
+- The artifact catalog pins the history at its recorded Git revision. Later completion notes do not change the original native results or their recorded outcomes.
 - First-development scoring is version 1; later reports use version 2. Compare raw labels on matching task IDs before comparing application totals. The 561-email final set differs from development.
 - The original November 5 combined record stays partial. Complete later NIM runs do not turn it into one complete three-model run or erase its refusals.
 - [Previous root status log](previous-root.md) retains the detailed narrative removed from the current report. [Audit fixes](../audit-fixes.md), [repair closeout](../phase5-final-repairs.md) and [November 7 NIM report](../nim-evaluation-2026-11-07.md) retain the diagnoses and case-level comparisons.

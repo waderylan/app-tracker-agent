@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-07T20:33:23.393Z",
+  "kind": "owner-acceptance documentation verification",
+  "phase5_status": "complete",
+  "checks": {
+    "phase5_all_items_done": true,
+    "owner_acceptance_recorded": true,
+    "measured_invitation_result_accepted": true,
+    "decision_registered": true,
+    "current_status_consistent": true,
+    "catalog_status_consistent": true,
+    "model_tables_unchanged": true,
+    "no_existing_evidence_changed": true,
+    "no_code_tests_or_corpus_changed": true,
+    "historical_gate_preserved": true,
+    "jev_stays_disabled": true,
+    "qualification_limits_retained": true,
+    "main_unchanged": true,
+    "historical_catalog_preserved": true,
+    "reports/phase5-closeout.md_history_preserved": true,
+    "reports/phase5-final-repairs.md_history_preserved": true,
+    "reports/nim-evaluation-2026-11-07.md_history_preserved": true,
+    "new_links_resolve": true,
+    "no_secret_patterns": true
+  },
+  "phase5_items": [
+    "P5-1",
+    "P5-2",
+    "P5-3",
+    "P5-4",
+    "P5-5",
+    "P5-6",
+    "P5-7",
+    "P5-8"
+  ],
+  "links": [
+    {
+      "file": "EVALUATION.md",
+      "target": "docs/PRODUCT_SPEC.md#111-offline-benchmark",
+      "valid": true
+    },
+    {
+      "file": "EVALUATION.md",
+      "target": "evidence/checks/phase5-owner-acceptance-2026-11-07.json",
+      "valid": true
+    },
+    {
+      "file": "README.md",
+      "target": "EVALUATION.md",
+      "valid": true
+    },
+    {
+      "file": "reports/evaluation/README.md",
+      "target": "../../docs/PRODUCT_SPEC.md#111-offline-benchmark",
+      "valid": true
+    },
+    {
+      "file": "reports/evaluation/README.md",
+      "target": "../../evidence/checks/phase5-owner-acceptance-2026-11-07.json",
+      "valid": true
+    },
+    {
+      "file": "reports/evaluation/README.md",
+      "target": "../../evidence/checks/phase5-owner-acceptance-2026-11-07.json",
+      "valid": true
+    },
+    {
+      "file": "reports/nim-evaluation-2026-11-07.md",
+      "target": "../docs/PRODUCT_SPEC.md#111-offline-benchmark",
+      "valid": true
+    },
+    {
+      "file": "reports/phase5-closeout.md",
+      "target": "../docs/PRODUCT_SPEC.md#111-offline-benchmark",
+      "valid": true
+    },
+    {
+      "file": "reports/phase5-closeout.md",
+      "target": "../EVALUATION.md",
+      "valid": true
+    },
+    {
+      "file": "reports/phase5-final-repairs.md",
+      "target": "../docs/PRODUCT_SPEC.md#111-offline-benchmark",
+      "valid": true
+    },
+    {
+      "file": "reports/phase5-final-repairs.md",
+      "target": "../EVALUATION.md",
+      "valid": true
+    },
+    {
+      "file": "simulator/README.md",
+      "target": "../docs/PRODUCT_SPEC.md#111-offline-benchmark",
+      "valid": true
+    },
+    {
+      "file": "simulator/README.md",
+      "target": "../evidence/checks/phase5-owner-acceptance-2026-11-07.json",
+      "valid": true
+    }
+  ],
+  "secret_scan": {
+    "files": 13,
+    "matches": 0
+  },
+  "model_calls_this_task": 0,
+  "original_automated_gate": "BLOCKED, preserved",
+  "limitation": "PASS verifies the explicit owner acceptance and consistent documentation. It does not rescore models or claim a new automated/held-out qualification pass."
+}

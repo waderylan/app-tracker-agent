@@ -1,5 +1,13 @@
 # WORK
 
+## P5 owner-accepted completion: November 7, 2026
+
+- Owner decision: Phase 5 is complete with the existing results. The request for additional Gemma/Jev runs is withdrawn. Invitation recall of 48/51 (94.1%), documented failures and the existing evidence are accepted for phase completion; no model calls are required.
+- Scope-change L57: PRODUCT_SPEC 11.1 owns this acceptance decision; section 5.6 points to the phase-specific exception. SCOPE marks P5-7 done. EVALUATION.md, README.md and report entry points state the present completion status. Historical scores/gates, model-route qualification, exposed-data limits and disabled Jev remain unchanged.
+- Allowed paths: WORK.md, SCOPE.md, EVALUATION.md, README.md, docs/PRODUCT_SPEC.md, simulator/README.md, current-status notes in reports/, and new evidence/checks/phase5-owner-acceptance-2026-11-07*; ignored scratch/phase5-owner-completion/. No implementation, corpus, expected answer, model setting, deployment, account write, Phase 6 action or main push/merge. Push the documentation to the existing PR branch and update its description under the owner's standing authorization.
+- Acceptance: verify all P5 items are done, L57 and completion notes agree, original native evidence and source remain intact, report tables are unchanged, local links resolve and no secret pattern appears. Record owner acceptance separately from the preserved automated gate result.
+- Review: Phase 5 is complete under L57; P5-1 through P5-8 are done. [Owner acceptance](evidence/checks/phase5-owner-acceptance-2026-11-07.json) records the accepted evidence and 94.1% invitation result. [Documentation verification: PASS](evidence/checks/phase5-owner-acceptance-2026-11-07-validation.json) checks status, unchanged metric tables/native evidence/code/corpus, historical report bodies/catalog, 13 new links and secret patterns. No additional model calls run. Existing failures and independent-qualification limits remain disclosed; Jev stays disabled. The historical automated gate is preserved. Phase 6 is untouched. Proposed Backlog items: none.
+
 ## P5 final evaluation report and branch handoff: November 7, 2026
 
 - Owner request: write a concise present-focused final evaluation; organize experiments by run date outside code directories; include all local dependencies on one branch, push that branch and open a clear PR. No push or merge to main.

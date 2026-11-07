@@ -64,4 +64,4 @@ Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Celsius
 
 ## Remaining acceptance
 
-[SCOPE.md](SCOPE.md) owns status. Phase 5 held-out scoring and Phase 6 attended checks, recovery rehearsal, preliminary soak, exact 48-hour window and final packaging remain open. [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines admission, restart and export acceptance. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.
+[SCOPE.md](SCOPE.md) owns status. Phase 5 is complete by owner acceptance; [EVALUATION.md](EVALUATION.md) presents its results. Phase 6 attended checks, recovery rehearsal, preliminary soak, exact 48-hour window and final packaging remain open. [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines admission, restart and export acceptance. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.

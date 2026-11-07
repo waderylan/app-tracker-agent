@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "kind": "project_owner_acceptance",
+  "phase": 5,
+  "status": "complete",
+  "accepted_by": "Rylan Wade",
+  "accepted_on": "2026-11-07",
+  "recorded_at": "2026-11-07T20:33:21.567Z",
+  "decision": "PRODUCT_SPEC L57",
+  "basis": "The owner explicitly declares Phase 5 complete and accepts the existing results as sufficient. The request for additional model runs is withdrawn.",
+  "invitation_recall": {
+    "required_for_phase_completion": 0.94,
+    "correct": 48,
+    "total": 51,
+    "measured": 0.9411764705882353,
+    "decision_timing": "Owner acceptance after the measurement; no historical score flag is rewritten."
+  },
+  "further_model_calls_required": false,
+  "accepted_evidence": [
+    "evidence/routing/benchmark-test-observed.json",
+    "evidence/routing/benchmark-test-jev.json",
+    "evidence/routing/phase5-final-repairs-replay.json",
+    "evidence/routing/benchmark-dev-nim-2026-11-07.json",
+    "evidence/routing/benchmark-test-nim-2026-11-07.json",
+    "evidence/checks/nim-evaluation-2026-11-07-validation.json"
+  ],
+  "retained_limits": {
+    "final_nim_http_429": 7,
+    "development_nim_http_502": 1,
+    "gemma_jev_application_results": "labeled saved-answer replay; no fresh full post-repair run",
+    "combined_native_record": "partial; not replaced",
+    "test_data": "reused/exposed; no new independent held-out qualification",
+    "jev_production_enabled": false,
+    "billing": "unmeasured"
+  },
+  "original_automated_gate": {
+    "path": "evidence/checks/nim-evaluation-2026-11-07-phase5-gate.txt",
+    "recorded_phase_gate": "BLOCKED",
+    "native_exit": 1,
+    "preserved": true
+  },
+  "verification": "evidence/checks/phase5-owner-acceptance-2026-11-07-validation.json",
+  "baseline_revision": "134f9237e55151842b154029cf28a9063776a665",
+  "scope": "Documentation and project phase acceptance only; no inference, deployment, model enablement, real account action or Phase 6 work."
+}
