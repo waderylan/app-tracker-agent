@@ -1,5 +1,20 @@
 # Evaluation
 
+## November 7 NIM evaluation: complete; late refusals remain
+
+- Both native runs finish at frozen `ea04a09` (inference source matches repair `68cac81`), with unique coverage, preserved checkpoints and native exit 0. Code, settings, expected answers and corpus remain fixed. [Complete run and case inventories](reports/nim-evaluation-2026-11-07.md).
+
+| Dataset | Predictions | Screening correct | Raw categories correct | Application categories correct | Complete extraction | Failed calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| Development: 231 emails | 295/295 | 61/64 | 204/210 (97.1%) | 204/210 (97.1%) | 20/21 | One HTTP 502 |
+| Final set: 561 emails | 718/718 | 143/157 | 475/510 (93.1%) | 479/510 (93.9%) | 42/51 | Seven HTTP 429 refusals |
+
+- Classification has no failed calls. One final-set whitespace loop recovers through the existing retry. Refusals affect seven of the last 13 extraction calls; intervening requests still succeed. The first refusal is the 1,002nd full-benchmark HTTP attempt, after three successful preflight calls. No quota/reset headers identify a daily allowance or reset time.
+- Raw labels improve from 195 to 204 correct on development and from 454 to 475 on the final set. Compare these directly. The final application score rises from 429 to 479, but repaired guards alone give 456 on yesterday's saved answers. Fresh model answers, availability and application repairs are separate effects.
+- On the same 481 previously usable final-set classifications, raw correctness falls from 454 to 450. The higher full score comes from recovering correct answers on 25 previously failed cases. Response coverage improves; some model decisions regress.
+- Offers and rejections reach 51/51 application recall. Invitations remain 48/51 (94.1%), below the 95% bar. Information requests regress from 34/51 to 27/51 raw recall; 24 are called general job updates. Time copying remains imperfect. All audited development acknowledgement, offer, start/finish and work-trial cases have correct application fields.
+- NIM measurement is complete, not fully reliable or accepted. The actual Phase 5 gate stays blocked; the preserved combined record is partial. Reused wording and exposed final data still prevent a new independent held-out claim. Jev stays disabled. Billing is unmeasured. No deployment or Phase 6 work occurs.
+
 ## Phase 5 repair closeout
 
 - Repair revision: `68cac81`. Shared application checks now retain valid offers, rejections and invitations; explicit ending/finishing interview endpoints parse correctly. NIM requests compact JSON and gets one changed-format retry for a detected whitespace loop. The strict schema, output allowance and existing Gemma/queue fallback stay intact.
@@ -58,6 +73,8 @@ Dates use America/Los_Angeles; evidence timestamps use UTC. This is assistant de
 | Fresh held-out component measurement | November 5, 2026 | Frozen dda738f; Gemma/Jev complete, NIM partial and deferred; no post-score fixes | [Phase 5 closeout](reports/phase5-closeout.md) |
 | Production walkthrough | November 5, 2026 | Real dedicated accounts; Gemma recovery, agent turns, human approvals and restart; failures and repairs retained | [Live results](reports/phase6-live-walkthrough.md) |
 | NIM development and final-set retries | November 6, 2026 | Unchanged source at f74add6; 295 development and 718 final predictions complete; 63 late provider refusals; paused attempt stays separate | [Development](reports/development-evaluation-nim-retry-2026-11-06.md), [final set](reports/final-evaluation-nim-retry-2026-11-06.md) |
+| Shared source/client repairs | November 6, 2026 | Repair 68cac81; controlled checks and saved-answer replay pass; bounded real NIM verification stops on refusal | [Repairs](reports/phase5-final-repairs.md) |
+| Repaired-source NIM repeat | November 7, 2026 | Frozen ea04a09; development 295/295 and final set 718/718; classification completes; seven late extraction refusals remain | [Complete run](reports/nim-evaluation-2026-11-07.md) |
 
 ## Reading and preserving the evidence
 

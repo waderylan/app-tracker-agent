@@ -1,5 +1,7 @@
 # Phase 5 final repairs
 
+- Follow-up: [November 7 NIM evaluation](nim-evaluation-2026-11-07.md) completes fresh source-matched development/final measurements. It supersedes the bounded check below for current provider measurement; seven extraction refusals and the invitation-recall bar remain failures. The repair evidence and historical results below stay intact.
+
 - Scope: repair shared application/client code and validate Phase 5 locally. No Phase 6 work or deployment occurs. Native benchmark results and corpus files remain unchanged.
 - Status: the Phase 5 repair pass and handoff are complete at `68cac81`. Local implementation/replay checks pass. Gemma passes all 14 selected live development tasks; NIM refuses the second call and stops. P5-7 acceptance remains blocked. The actual phase gate is recorded below; no Phase 6 work follows.
 

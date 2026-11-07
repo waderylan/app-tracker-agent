@@ -1,6 +1,6 @@
 # Performance comparison
 
-- Current Phase 5 handoff: shared source/client repairs and recorded-answer regression pass at `68cac81`; qualifying source-matched provider evidence remains blocked. [Repair results](phase5-final-repairs.md), [evaluation sequence](../EVALUATION.md). Replayed application metrics do not replace the frozen measurements below.
+- Current NIM measurement: [November 7 repaired-source evaluation](nim-evaluation-2026-11-07.md), with complete development/final coverage, separate raw/application scores, recall, time/copy accuracy, latency, usage and case failures. Late extraction refusals and invitation recall still prevent acceptance. [Evaluation sequence](../EVALUATION.md). The November 5 three-model measurement below stays unchanged.
 
 ## Preserved November 5 measurement
 
