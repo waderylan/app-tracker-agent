@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-07T02:45:18.675Z",
+  "repair_revision": "68cac8141b335bb0555072b116ce7084a09b9cc6",
+  "checks": {
+    "controlled_integration_passes": true,
+    "old_artifacts_restored": true,
+    "old_benchmarks_and_corpus_unchanged": true,
+    "replay_passes": true,
+    "replay_source_matches": true,
+    "development_source_matches": true,
+    "development_revision_pinned": true,
+    "development_evidence_is_partial": true,
+    "gemma_all_selected_tasks_correct": true,
+    "nim_refusal_is_not_hidden": true,
+    "gate_correctly_blocked": true,
+    "named_gate_files_exist": true,
+    "credential_scan_passes": true
+  },
+  "phase5_gate": "BLOCKED",
+  "phase5_open_item": "P5-7: provider availability and qualifying source-matched model evidence",
+  "phase6": "not performed",
+  "gate_file_presence": {
+    "evidence/checks/simulator.txt": true,
+    "evidence/checks/sim-validate.txt": true,
+    "evidence/routing/benchmark-test.json": true,
+    "reports/performance-comparison.md": true
+  },
+  "restored_artifacts": 38,
+  "credential_scan": {
+    "key_names": [
+      "NVIDIA_API_KEY"
+    ],
+    "files_scanned": 70,
+    "matches": 0
+  },
+  "prior_artifact_changes": [],
+  "limits": "PASS means the repair evidence, preservation and honest blocked state validate. It is not an independent model qualification, Phase 5 acceptance or a deployed fix."
+}

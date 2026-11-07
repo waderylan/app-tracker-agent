@@ -1,5 +1,11 @@
 # Evaluation
 
+## Phase 5 repair closeout
+
+- Repair revision: `68cac81`. Shared application checks now retain valid offers, rejections and invitations; explicit ending/finishing interview endpoints parse correctly. NIM requests compact JSON and gets one changed-format retry for a detected whitespace loop. The strict schema, output allowance and existing Gemma/queue fallback stay intact.
+- Controlled integration and saved-answer replay pass. Replay changes application labels from 477/510 to 507/510 for Gemma, 478/510 to 508/510 for Jev, and 429/510 to 456/510 for the latest NIM final-set retry. These are **application regression results on saved answers**, not new model scores or blind qualification; native results below remain unchanged.
+- The bounded real development check gives Gemma 14/14 fully correct tasks. NIM answers screening, refuses extraction, then stops with 12 tasks unmeasured; no post-repair NIM classification accuracy is claimed. The [actual Phase 5 gate](evidence/checks/phase5-final-repairs-phase-gate.txt) records `LOCAL_GATE=PASS`, `PHASE_GATE=BLOCKED`. P5-7 remains blocked on usable qualifying provider measurements. [Repair closeout](reports/phase5-final-repairs.md) records the complete handoff. Jev stays disabled; these fixes are not deployed and Phase 6 is excluded.
+
 ## November 6 NIM retry: complete; provider refusals return
 
 - Both NIM runs complete with unique coverage and native exit 0 at frozen revision f74add6. Code, prompts, models, settings, expected answers and both datasets remain unchanged. This measures service recovery and component accuracy; it does not retrain a model or test the deployed assistant.

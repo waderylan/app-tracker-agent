@@ -1,0 +1,17 @@
+{"adapter":"nim","task":"T1","id":"c63dfc0e1a02fecc","outcome":"ok"}
+{"adapter":"nim","task":"T3","id":"cdf56541c8503817","outcome":"429"}
+{"adapter":"gemma-e4b","task":"T1","id":"c63dfc0e1a02fecc","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T3","id":"cdf56541c8503817","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"cf20fb4b2ab2d572","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c04e23cd4b338c59","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"cfebe5bb90c26f9c","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c1dcd7a3cd57ddae","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c21dbc63e2fbcb7d","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"cc5e97c05f02ca7b","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c4df106516cbb8cb","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"cbb9f9f06fbf516c","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"cb36a7b021a53266","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c440425dc786a2bc","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c32ade3d0dcee32d","outcome":"ok"}
+{"adapter":"gemma-e4b","task":"T2","id":"c9a79c61a6798a3b","outcome":"ok"}
+{"status":"PARTIAL","coverage":{"nim":{"planned":14,"completed":2,"usable":1,"correct":1,"errors":1,"unmeasured":12},"gemma-e4b":{"planned":14,"completed":14,"usable":14,"correct":14,"errors":0,"unmeasured":0}},"providers":{"gemma-e4b":{"available":true,"tag":"gemma4:e4b","digest":"dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c"},"nim":{"available":true,"blocked":true}}}
