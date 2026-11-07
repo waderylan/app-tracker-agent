@@ -1,0 +1,15 @@
+evidence/checks/transitions.txt: PASS
+evidence/checks/reducer.txt: PASS
+evidence/checks/redaction.txt: PASS
+evidence/checks/linking.txt: PASS
+evidence/checks/router.txt: PASS
+evidence/checks/canary-scan.txt: PASS
+evidence/checks/model-tasks.txt: PASS
+evidence/checks/sources.txt: PASS
+evidence/checks/poll-fixture.txt: PASS
+evidence/checks/calendar-match.txt: PASS
+evidence/checks/jev.txt: PASS
+evidence/routing/ratelimit-sim.jsonl: PASS
+evidence/checks/phase2-regressions.txt: PASS
+Fixture verification; benchmark qualification remains Phase 5.
+PASS

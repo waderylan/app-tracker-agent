@@ -1,0 +1,35 @@
+Simulator day; actual pipeline/HTTP model clients; synthetic model responses and file Telegram sink.
+Morning briefing — 2026-09-17
+
+1. Weather
+- Los Angeles: 16–25 °C; 0% precipitation; clear. Source: Open-Meteo.
+
+2. Today's schedule
+- Sep 17, 13:30 PDT recruiter screen interview: Alderwake Systems (Applied AI Engineer) [interview/assessment]
+
+3. Free time
+- Sep 17, 09:00 PDT to Sep 17, 13:30 PDT.
+- Prep for Alderwake Systems recruiter_screen: Sep 17, 09:00 PDT to Sep 17, 13:30 PDT.
+
+4. Deadlines in the next 7 days
+- None.
+
+5. Job update
+- Alderwake Systems has a recruiter screen today.
+
+6. Follow-ups due
+- None.
+
+7. Inbound outreach
+- None.
+
+8. Other mail
+- PRIVATE_LOCAL_SUMMARY: brokerage statement available.
+
+9. Pending approvals
+- None.
+
+10. New job emails
+- application_received: Alderwake Systems, Applied AI Engineer.
+- invite: Alderwake Systems, Applied AI Engineer.
+PASS

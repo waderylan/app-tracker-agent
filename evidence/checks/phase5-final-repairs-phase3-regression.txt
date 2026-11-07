@@ -1,0 +1,193 @@
+Command: node --no-warnings tests/check.ts phase3
+Started: 2026-11-07T02:37:05.241Z
+Suite: phase3
+Node: v22.23.2
+TAP version 13
+# Subtest: only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+ok 1 - only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+  ---
+  duration_ms: 259.0373
+  type: 'test'
+  ...
+# Subtest: reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+ok 2 - reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+  ---
+  duration_ms: 736.3607
+  type: 'test'
+  ...
+# Subtest: failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+ok 3 - failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+  ---
+  duration_ms: 252.433
+  type: 'test'
+  ...
+# Subtest: production writer uses constrained argv and stdin, no shell or extra recipients
+ok 4 - production writer uses constrained argv and stdin, no shell or extra recipients
+  ---
+  duration_ms: 7.9358
+  type: 'test'
+  ...
+# Subtest: changing stored draft text without its source-bound hash blocks a real approval attempt
+ok 5 - changing stored draft text without its source-bound hash blocks a real approval attempt
+  ---
+  duration_ms: 140.7302
+  type: 'test'
+  ...
+# Subtest: an action expiring while its source is fetched cannot reach the writer
+ok 6 - an action expiring while its source is fetched cannot reach the writer
+  ---
+  duration_ms: 130.1765
+  type: 'test'
+  ...
+# Subtest: processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
+ok 7 - processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
+  ---
+  duration_ms: 1039.7685
+  type: 'test'
+  ...
+# Subtest: IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+ok 8 - IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+  ---
+  duration_ms: 231.024
+  type: 'test'
+  ...
+# Subtest: independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+ok 9 - independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+  ---
+  duration_ms: 3687.7261
+  type: 'test'
+  ...
+# Subtest: source-specific tokens and failed notices cannot cause an external write
+ok 10 - source-specific tokens and failed notices cannot cause an external write
+  ---
+  duration_ms: 158.9192
+  type: 'test'
+  ...
+# Subtest: active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+ok 11 - active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+  ---
+  duration_ms: 217.3943
+  type: 'test'
+  ...
+# Subtest: calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
+ok 12 - calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
+  ---
+  duration_ms: 309.1258
+  type: 'test'
+  ...
+# Subtest: pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
+ok 13 - pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
+  ---
+  duration_ms: 660.5526
+  type: 'test'
+  ...
+# Subtest: weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
+ok 14 - weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
+  ---
+  duration_ms: 3.5866
+  type: 'test'
+  ...
+# Subtest: production calendar adapter uses pinned creation command without attendees or updates
+ok 15 - production calendar adapter uses pinned creation command without attendees or updates
+  ---
+  duration_ms: 0.7152
+  type: 'test'
+  ...
+# Subtest: job records reconcile deleted and rescheduled linked events without changing historical journal entries
+ok 16 - job records reconcile deleted and rescheduled linked events without changing historical journal entries
+  ---
+  duration_ms: 100.4014
+  type: 'test'
+  ...
+# Subtest: draft validates source-bound restoration, allowlist, full notice and supersession without external effects
+ok 17 - draft validates source-bound restoration, allowlist, full notice and supersession without external effects
+  ---
+  duration_ms: 240.8827
+  type: 'test'
+  ...
+# Subtest: recipient tokens restore only against the selected job source and are allowlisted twice
+ok 18 - recipient tokens restore only against the selected job source and are allowlisted twice
+  ---
+  duration_ms: 383.2876
+  type: 'test'
+  ...
+# Subtest: registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
+ok 19 - registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
+  ---
+  duration_ms: 239.9267
+  type: 'test'
+  ...
+# Subtest: registered job handlers use actual poll projection and filter/history statistics
+ok 20 - registered job handlers use actual poll projection and filter/history statistics
+  ---
+  duration_ms: 243.1662
+  type: 'test'
+  ...
+# Subtest: funnel counts each reached stage once and measures response and elapsed stage time
+ok 21 - funnel counts each reached stage once and measures response and elapsed stage time
+  ---
+  duration_ms: 518.2103
+  type: 'test'
+  ...
+# Subtest: recent-mail job filters use source receipt time rather than November processing of October mail
+ok 22 - recent-mail job filters use source receipt time rather than November processing of October mail
+  ---
+  duration_ms: 193.9566
+  type: 'test'
+  ...
+# Subtest: bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+ok 23 - bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+  ---
+  duration_ms: 991.35
+  type: 'test'
+  ...
+# Subtest: shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
+ok 24 - shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
+  ---
+  duration_ms: 316.7724
+  type: 'test'
+  ...
+# Subtest: 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
+ok 25 - 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
+  ---
+  duration_ms: 515.9406
+  type: 'test'
+  ...
+# Subtest: shared LA forecast validates days, response and day cache; failures recover without fabricated weather
+ok 26 - shared LA forecast validates days, response and day cache; failures recover without fabricated weather
+  ---
+  duration_ms: 255.5789
+  type: 'test'
+  ...
+# Subtest: Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+ok 27 - Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+  ---
+  duration_ms: 253.0604
+  type: 'test'
+  ...
+# Subtest: fresh workspaces and the original heading-only USER placeholder receive the seed profile
+ok 28 - fresh workspaces and the original heading-only USER placeholder receive the seed profile
+  ---
+  duration_ms: 43.0679
+  type: 'test'
+  ...
+# Subtest: existing approval instructions migrate without replacing owner rules or Learned memory
+ok 29 - existing approval instructions migrate without replacing owner rules or Learned memory
+  ---
+  duration_ms: 41.1629
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6291.4189
+
+PASS
+
+NATIVE_EXIT=0
+PASS

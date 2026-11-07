@@ -7,7 +7,7 @@ export type Attempt = { model: string | null; outcome: 'ok' | 'invalid_json' | '
 export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[] };
 export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply>; probe?(): Promise<boolean> }
 export class ModelError extends Error {
-  outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[]; reason?: 'invalid_response_json'|'invalid_json_text'|'output_schema_mismatch'|'invalid_date'|'missing_model_identity';
+  outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[]; reason?: 'invalid_response_json'|'invalid_json_text'|'output_schema_mismatch'|'invalid_date'|'missing_model_identity'|'json_whitespace_loop';
   constructor(outcome: Attempt['outcome'], options: { status?: number; simulated?: boolean; attempts?: Attempt[]; reason?: ModelError['reason'] } = {}) {
     super(`Model request failed: ${outcome}`); this.outcome = outcome; this.status = options.status; this.simulated = options.simulated ?? false; this.attempts = options.attempts ?? []; this.reason = options.reason;
   }
@@ -82,7 +82,7 @@ export function createNimClient(options: { apiKey: string; model?: string; backu
     const text = cloudText(request), attempts: Attempt[] = [];
     for (const [index, requestedModel] of [primary,backup].entries()) {
       const payload = {model:requestedModel,temperature:0,max_tokens:1200,chat_template_kwargs:{enable_thinking:false},response_format:{type:'json_schema',json_schema:{name:'task_answer',strict:true,schema:nimResponseSchema(request.schema)}},messages:[
-        {role:'system',content:request.instruction + '\nReturn only the answer JSON object with the requested fields directly in it. Do not return a schema or wrap the answer in properties.'}, {role:'user',content:text},
+        {role:'system',content:request.instruction + '\nReturn only the answer JSON object with the requested fields directly in it. Do not return a schema or wrap the answer in properties. Return compact JSON on one line. Do not emit whitespace outside string values. Finish every requested field and close the JSON object.'}, {role:'user',content:text},
       ]};
       await options.scan(payload,request.emailId);
       const start = performance.now();
@@ -95,7 +95,14 @@ export function createNimClient(options: { apiKey: string; model?: string; backu
         const finish=body?.choices?.[0]?.finish_reason;
         if(['stop','length','content_filter','tool_calls'].includes(finish))signals.push(`finish_reason:${finish}`);
         model = modelIdentity(body);
-        return {value:decoded(body.choices?.[0]?.message?.content,request.schema),model,latency_ms:performance.now()-start,tokens_in,tokens_out,attempts};
+        const content=body.choices?.[0]?.message?.content;
+        let value:any;
+        try {value=decoded(content,request.schema);}
+        catch(error) {
+          if(error instanceof ModelError&&error.reason==='invalid_json_text'&&finish==='length'&&typeof content==='string'&&/\s{64,}$/.test(content))throw new ModelError('invalid_json',{reason:'json_whitespace_loop'});
+          throw error;
+        }
+        return {value,model,latency_ms:performance.now()-start,tokens_in,tokens_out,attempts};
       } catch (error) {
         const failure = error instanceof ModelError ? error : new ModelError('timeout');
         attempts.push({model,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in,tokens_out,signals:[...signals,...(failure.reason?[failure.reason]:[]),...(failure.status?[`http_${failure.status}`]:[])]});

@@ -1,0 +1,228 @@
+{
+  "started_at": "2026-11-07T02:35:22.241Z",
+  "scope": "Local synthetic/loopback checks; no deployment or external account writes.",
+  "commands": [
+    {
+      "args": [
+        "--no-warnings",
+        "simulator/integration.ts",
+        "verify"
+      ],
+      "output": "evidence/checks/phase5-final-repairs-simulator-integration.txt",
+      "native_exit": 0
+    },
+    {
+      "args": [
+        "--no-warnings",
+        "pipeline/phase4.ts",
+        "verify"
+      ],
+      "output": "evidence/checks/phase5-final-repairs-phase4-regression.txt",
+      "native_exit": 0
+    },
+    {
+      "args": [
+        "--no-warnings",
+        "tests/check.ts",
+        "phase3"
+      ],
+      "output": "evidence/checks/phase5-final-repairs-phase3-regression.txt",
+      "native_exit": 0
+    }
+  ],
+  "restored": [
+    {
+      "path": "evidence/checks/alerts.txt",
+      "before_sha256": "b2ed57e3ddc4e36cc73106c28b03c9329607909dabad64253a1136f2f859cbc1",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_alerts.txt"
+    },
+    {
+      "path": "evidence/checks/briefing.txt",
+      "before_sha256": "5d32f4e1a4bb9d73a06a8ff0e3cc50c0d120f9de9de413343ea83e446496f406",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_briefing.txt"
+    },
+    {
+      "path": "evidence/checks/calendar-match.txt",
+      "before_sha256": "dc5b998799b08a37fe5cfc42757065e882efbccbe59a750685412bc9b0065619",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_calendar-match.txt"
+    },
+    {
+      "path": "evidence/checks/canary-scan.txt",
+      "before_sha256": "f986d7406cf964c574216c160dde9dd0aabe1746c4fb0b1edb90a38d9d17bd8c",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_canary-scan.txt"
+    },
+    {
+      "path": "evidence/checks/cron-boot.txt",
+      "before_sha256": "f55971c09321e3ab2d1bb50f49d1fa4408fdbd049689ffec06de442f9342ef95",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_cron-boot.txt"
+    },
+    {
+      "path": "evidence/checks/followups.txt",
+      "before_sha256": "1b853cf3d19bd5e4b3359060bfec8e4253c95a4af7e115909167eb2a5d2291cb",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_followups.txt"
+    },
+    {
+      "path": "evidence/checks/gaps.txt",
+      "before_sha256": "a0514a14ef330378c77f2e41642db68cfc787a1759ca20139ed1ecf916234ed1",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_gaps.txt"
+    },
+    {
+      "path": "evidence/checks/jev.txt",
+      "before_sha256": "45abad687a69262a40c64167cff7f6036f850cf311d437acc01ddfa983e9eec3",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_jev.txt"
+    },
+    {
+      "path": "evidence/checks/linking.txt",
+      "before_sha256": "65a8b4a99d814506376d21f784fad680575ce6a417470a661bbff168cd1456d9",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_linking.txt"
+    },
+    {
+      "path": "evidence/checks/model-tasks.txt",
+      "before_sha256": "7d91572445743b396438d83c182b42969e575779da14718686e66830f9e44c3a",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_model-tasks.txt"
+    },
+    {
+      "path": "evidence/checks/phase2-5-integration.txt",
+      "before_sha256": "276c29afc89024af0fe361ab8e78bb943c687d1fffff8bd8e44f8cd5ff5577f2",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_phase2-5-integration.txt"
+    },
+    {
+      "path": "evidence/checks/phase2-gate.txt",
+      "before_sha256": "d0e19938d1243e3275cdca7e03917e7460a87c310b4ff6bc8cc1c91ed0d90cc2",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_phase2-gate.txt"
+    },
+    {
+      "path": "evidence/checks/phase2-regressions.txt",
+      "before_sha256": "14543efad3bdd3e717e20507b53967f3580988a2fb8710ac85dc9dbff15dc8f1",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_phase2-regressions.txt"
+    },
+    {
+      "path": "evidence/checks/phase3.txt",
+      "before_sha256": "51475fe95cd3286dc76b38897f295a58a8909c333cc759ef7b73e099ac0b3b91",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_phase3.txt"
+    },
+    {
+      "path": "evidence/checks/poll-fixture.txt",
+      "before_sha256": "9c619af55279296ddcd3b3b45722f6b84186077067c1d66f332fb8953500f065",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_poll-fixture.txt"
+    },
+    {
+      "path": "evidence/checks/prep.txt",
+      "before_sha256": "6a958c84b1a38d638b4e3c2f99a926555d4fdc8f487427ef10120bc6279a6abc",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_prep.txt"
+    },
+    {
+      "path": "evidence/checks/recap.txt",
+      "before_sha256": "056ac1c276fda97515e497b6c9e4a38baa4cd1f88d1cef8ee6f1d0f351575c89",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_recap.txt"
+    },
+    {
+      "path": "evidence/checks/recheck.txt",
+      "before_sha256": "8b866cbd2faa8ad6d4ca9535cc8c6bd48f1d23e55aeea53dc79cac25ed294e4c",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_recheck.txt"
+    },
+    {
+      "path": "evidence/checks/redaction.txt",
+      "before_sha256": "5a6a615e5251bad2f9f8daed28124d8e340932838aa69d2ad5034fda7c08ce93",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_redaction.txt"
+    },
+    {
+      "path": "evidence/checks/reducer.txt",
+      "before_sha256": "d52ce10339b244c7c61143b897cde5b29e7b1dd3a3b9feb2de64089a9e416148",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_reducer.txt"
+    },
+    {
+      "path": "evidence/checks/replay-day.txt",
+      "before_sha256": "727041339a2fc03d94faaa2b4b4cfc8ea5e617539f28511e908519dd95e52f98",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_replay-day.txt"
+    },
+    {
+      "path": "evidence/checks/router.txt",
+      "before_sha256": "02c3051c201686bee56f0e512e10fdc7ed07feb76e762b4cff7d79540ce863c3",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_router.txt"
+    },
+    {
+      "path": "evidence/checks/sim-advance.txt",
+      "before_sha256": "6b3e5a8022d15f0d3a7020f2b54c815dc000ead8783eb0fce986cac42a7a7fc2",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-advance.txt"
+    },
+    {
+      "path": "evidence/checks/sim-benchmark.txt",
+      "before_sha256": "94ecac5c4008f22f85972610d7262b68b0dde2607fc72c3eb8c44c887b75beea",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-benchmark.txt"
+    },
+    {
+      "path": "evidence/checks/sim-corpus.txt",
+      "before_sha256": "2d3b4f132febff92c98f2e53a51d58835d17918cc7097ea5b9ce0b41fc57877d",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-corpus.txt"
+    },
+    {
+      "path": "evidence/checks/sim-delivery.txt",
+      "before_sha256": "60fb32fbe19b8bc8d0e0a431e3a2b4844fd1edabddfaaeeb22313f70a13e44e1",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-delivery.txt"
+    },
+    {
+      "path": "evidence/checks/sim-integration.txt",
+      "before_sha256": "be980ce74715a13a516ef1c7a30a1c1d1db3743328fb27f7275af656fa2595c3",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-integration.txt"
+    },
+    {
+      "path": "evidence/checks/sim-ui.txt",
+      "before_sha256": "3d425f403cdaf33bf1797d28b0e070194cdcd7f6a1c75eb0fabc19ca0b571cd2",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-ui.txt"
+    },
+    {
+      "path": "evidence/checks/sim-validate-tool.txt",
+      "before_sha256": "81497920f238f06b67472502dae421b66f601cfb4ca88ecd83e9b2ef71882044",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-validate-tool.txt"
+    },
+    {
+      "path": "evidence/checks/sim-validate.txt",
+      "before_sha256": "08a3e5f54216e58ca28a66d7cbcd05be6a74f408ea8945f3eab0f74abe4ee6a6",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sim-validate.txt"
+    },
+    {
+      "path": "evidence/checks/simulator.txt",
+      "before_sha256": "8458ced8e1e4e70286263dd03f1f682038f6f0ad47f4c7fca33dfbdebb1c50b4",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_simulator.txt"
+    },
+    {
+      "path": "evidence/checks/sources.txt",
+      "before_sha256": "6266939f7a76884f24d6c0313108860cf490748d97c43d66a09201c2a49c337e",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_sources.txt"
+    },
+    {
+      "path": "evidence/checks/temporal.txt",
+      "before_sha256": "dbd14cde380bc9ac8a1227d927606c976abc2eb8e4bc148b6a92bf879b89da72",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_temporal.txt"
+    },
+    {
+      "path": "evidence/checks/transitions.txt",
+      "before_sha256": "101783518c790db6ecec504ce35b290535ce9a78a67733baef2fdc94177af9b2",
+      "capture": "evidence/checks/phase5-final-repairs-generated-checks_transitions.txt"
+    },
+    {
+      "path": "evidence/demo/local-tool-transcript.md",
+      "before_sha256": "1b165b6cbdab596e49a4a903a0f7f0598ddd89b7a4e0116422dfbb18a6c9aa21",
+      "capture": "evidence/checks/phase5-final-repairs-generated-demo_local-tool-transcript.md"
+    },
+    {
+      "path": "evidence/demo/replay-briefing.txt",
+      "before_sha256": "3e23134ee6430302a068ebfd55ff2947707469d69925ac26afce138ccc3553ca",
+      "capture": "evidence/checks/phase5-final-repairs-generated-demo_replay-briefing.txt"
+    },
+    {
+      "path": "evidence/demo/replay-recap.txt",
+      "before_sha256": "02bf9bfa3d67d102e1409c4fee1698ecce8b6656476401fec8cc5ded456fb4fe",
+      "capture": "evidence/checks/phase5-final-repairs-generated-demo_replay-recap.txt"
+    },
+    {
+      "path": "evidence/routing/ratelimit-sim.jsonl",
+      "before_sha256": "4fc840e451ea8d1c304d6b5963668307f969a59d3027774d84df35a3435bfd2a",
+      "capture": "evidence/checks/phase5-final-repairs-generated-routing_ratelimit-sim.jsonl"
+    }
+  ],
+  "captured": [],
+  "completed_at": "2026-11-07T02:37:15.570Z",
+  "status": "PASS"
+}

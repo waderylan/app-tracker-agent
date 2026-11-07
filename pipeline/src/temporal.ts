@@ -52,7 +52,7 @@ export function sourceTimes(mail:Mail,value:{label:string;stage:string|null;dead
   if(hasEvent) {
     const events=candidates.filter(c=>!c.deadline);
     if(events.length===1&&!events[0].invalid) {event_start=events[0].start;event_end=events[0].end;}
-    else if(events.length===2&&!/\bor\b|either|alternatively/i.test(text.slice(events[0].last,events[1].index))&&/(?:\b(?:through|until|to|ends?|finish(?:es|ed)?)\b|[–—-])/i.test(text.slice(events[0].last,events[1].index))) {
+    else if(events.length===2&&!/\bor\b|either|alternatively/i.test(text.slice(events[0].last,events[1].index))&&/(?:\b(?:through|until|to|end(?:s|ing)?|finish(?:es|ed|ing)?)\b|[–—-])/i.test(text.slice(events[0].last,events[1].index))) {
       const [first,second]=events;
       if(!first.invalid&&!second.invalid) {
         event_start=first.start;event_end=second.start;
