@@ -1,0 +1,1375 @@
+{
+  "version": 1,
+  "as_of": "2026-11-07",
+  "baseline_revision": "81fb131b1a9df7f20d2597f5992d9b737ac09cec",
+  "date_zone": "America/Los_Angeles",
+  "artifact_identity": "Git blob IDs identify preserved committed content independently of checkout line endings.",
+  "policy": "Stable evidence paths stay unchanged. Full runs, paused attempts, provider probes, controlled fixtures, saved-answer replay and operational checks remain distinct. Scratch helpers are ignored and are not scored evidence.",
+  "groups": [
+    {
+      "id": "routing-initial",
+      "date": "2026-11-02",
+      "name": "50-email routing check",
+      "kind": "Real models in file-delivery harness",
+      "result": "Fails privacy, classification, time and injection checks.",
+      "report": "reports/routing-eval-50.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/routing-eval-50.json",
+          "git_blob": "597c9debb4796f00dfb421deefab01952d1ee12d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/routing-eval-50.jsonl",
+          "git_blob": "61fa632fb4be988a5ac7c7d1cf53682364509708",
+          "role": "supporting record"
+        },
+        {
+          "path": "reports/routing-eval-50.md",
+          "git_blob": "a8bab8f5c776067ac107217e34e13fe6b7368a23",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "routing-followup",
+      "date": "2026-11-02",
+      "name": "50-email routing follow-up",
+      "kind": "Real models on the same frozen cohort",
+      "result": "50/50 routed correctly; exposed development regression.",
+      "report": "reports/routing-eval-50-fixed.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/routing-eval-50-fixed.json",
+          "git_blob": "0d083aefc430e02ea862f8087b902e4bd2ba52cd",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/routing-eval-50-fixed.jsonl",
+          "git_blob": "d5bff96854f13faab3152a51e36b7e8f3a2318ff",
+          "role": "supporting record"
+        },
+        {
+          "path": "reports/routing-eval-50-fixed.md",
+          "git_blob": "660a932a44ed0700e746586664e1636410befccd",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "development-first",
+      "date": "2026-11-03",
+      "name": "First full development evaluation",
+      "kind": "Real models: Gemma, NIM, Jev",
+      "result": "800 predictions; original version-1 scoring.",
+      "report": "reports/development-evaluation.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/benchmark-dev-integrity.txt",
+          "git_blob": "202679914bda7f0a3a047881da435fdcd2621481",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/benchmark-dev-review.txt",
+          "git_blob": "c6684dd65d9f42e9b4e08e5039f08ee0583e3c2e",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-analysis.json",
+          "git_blob": "84ef60b5931e3087197e37669ebbc1a587c37989",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-error-overlap.json",
+          "git_blob": "6d7b6f9cc3434ca931739db1cd131abc53cf6f1e",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-failures.json",
+          "git_blob": "5d25e414f523413be484bf991f403e5ca4ff7987",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-manifest.json",
+          "git_blob": "2a0e98ef97fa57279b6a131cfb9190f61854d40f",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-ollama.txt",
+          "git_blob": "9a6e84758b58f525fc1d16b19e8e05787e53bf8d",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-production-replay.json",
+          "git_blob": "4fe86147d7674881be71e91bab9a1245899c4138",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev.json",
+          "git_blob": "402e621a283ff6da28029b098a33f6ba5e7f168f",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev.json.rows.jsonl",
+          "git_blob": "feeae5dc8fdf9171ad41fcb8e5a3bf8de8fe6c7f",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/development-evaluation.md",
+          "git_blob": "8bf6dcf5fdd0d24b0e7cf41286fdb0ddfcffab1c",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "answer-audit",
+      "date": "2026-11-03–04",
+      "name": "Answer/instruction audit and controlled fixes",
+      "kind": "Audit, regression and replay",
+      "result": "Reviews category meanings, source times and scoring; no new blind qualification.",
+      "report": "reports/answer-key-instruction-audit.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/answer-audit-integration.txt",
+          "git_blob": "887f4cd735167c7a846b2a8770c8dd83b49121c7",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/answer-audit-review.txt",
+          "git_blob": "dbf1d0fa9e22a4717bc4152e6a8ea415cf67ddcc",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/checks/answer-audit.txt",
+          "git_blob": "9a63e1efaa00d10d541144830eadd967a92f99a3",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/audit-fixes-replay.json",
+          "git_blob": "863d3eccf329620884249c11dc3553faa90a5bd1",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/checks/audit-fixes-validation.json",
+          "git_blob": "167b8190357a7d08669f3f158cb655e3b98f78a6",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/answer-audit-integration.json",
+          "git_blob": "5a83c4fd44a76eb2c508d00da867ed51ef96c464",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/answer-audit-payloads.json",
+          "git_blob": "20720a11ad3200d407b307d76853b3dd6e68772a",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/answer-audit.json",
+          "git_blob": "b1dba066cf46a7d64ae9aa7bd5d1325f3fab9d91",
+          "role": "supporting record"
+        },
+        {
+          "path": "reports/answer-key-instruction-audit.md",
+          "git_blob": "110c862438e717de6c0832dcb2a1df2efdc688c1",
+          "role": "run report"
+        },
+        {
+          "path": "reports/audit-fixes.md",
+          "git_blob": "159433d38c2ebe93c01ce16c2c23bf8a14170933",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "development-second",
+      "date": "2026-11-05",
+      "name": "Second full development evaluation",
+      "kind": "Real models: Gemma, NIM, Jev",
+      "result": "800 predictions after audited fixes; NIM answer-format failures remain.",
+      "report": "reports/development-evaluation-after-fixes.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/benchmark-dev-after-fixes-integrity.json",
+          "git_blob": "0d81e896afcf13041a2cc6f16439369c7b4b7f1e",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/benchmark-dev-after-fixes-integrity.txt",
+          "git_blob": "94276f2e08b18f4509d4d39d96b2e5e6dde78065",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-analysis.json",
+          "git_blob": "286caeee4ceffc5893e126d82348659ed13965af",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-application-review.json",
+          "git_blob": "9637f1db6032e2e46247ca561163bd7d4ff06bb2",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-execution.json",
+          "git_blob": "a05b126b070fcfeb45e20459a3babf2daff4905d",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-failures.json",
+          "git_blob": "6ccca3cc7f6424e4a8d6ed697b3dd78c908dcede",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-manifest.json",
+          "git_blob": "c7844527a738577bd6a855f4e744ced288a3735c",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-ollama.txt",
+          "git_blob": "c99377705b7fd3f9bb0cba1ac3a7f655b2ad5a0b",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes-run.log",
+          "git_blob": "2ed8a71acad5afe282192cfebb7fe1fc8451ff7a",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes.json",
+          "git_blob": "5afc90e4c82028c948cc641b90e00f0eb89ef2cf",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-after-fixes.json.rows.jsonl",
+          "git_blob": "5c903c37f66598f2edf3d001eefa125cc84e88ff",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/development-evaluation-after-fixes.md",
+          "git_blob": "0dbb740136b291596c68a696b2772b4415a45e50",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "nim-format",
+      "date": "2026-11-05",
+      "name": "NIM answer-format diagnosis and follow-up",
+      "kind": "Provider diagnostics, controlled checks and real NIM development",
+      "result": "295 native development predictions; exploratory probes stay separate.",
+      "report": "reports/development-evaluation-nim-format.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/nim-format-container.txt",
+          "git_blob": "8f68521e5dba771c6c7a6fd36f23a11e805a2cde",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-format-integrity.json",
+          "git_blob": "654107636f2aef248010d6603fbefa2255d1914a",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-format-integrity.txt",
+          "git_blob": "e19098a2eb6c84c4de569cbc9a7978500c566080",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-format-live-production-schemas-verified.json",
+          "git_blob": "907bb6085d1a1a31577935753eec3bcd02ef8c68",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/checks/nim-format-live-production-schemas.json",
+          "git_blob": "53b05cd650fcee7dd81ba85f5acb44b9bef3f351",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/checks/nim-format-local-compatible.txt",
+          "git_blob": "cd496b7929c7f345085f1b57fe0704a781b0da5a",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-format-local.txt",
+          "git_blob": "d04b26a2c3d763696a6fc8cab13d32c2be9f8fd7",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-format-provider-limit.json",
+          "git_blob": "d073d9bd77bad321a6c21887d28d9526a2ba4a63",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-analysis.json",
+          "git_blob": "89f6f6cbf36e4d33bfdf18fb003b98a4a078ea3b",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-cutoff-recheck.json",
+          "git_blob": "3cb9b852cbec59f261dc7865cc42e7003142fe69",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-diagnosis.json",
+          "git_blob": "f9c7a7a333ab5af909717fb5a949cfd62c2459eb",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-execution.json",
+          "git_blob": "2764fb70c084bb0872999cacd2f39037d0dfaae7",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-failures.json",
+          "git_blob": "ec77dd9c5eed9e7601d90ed73bd0ec0fd7a76039",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-manifest.json",
+          "git_blob": "26296e26afdceb0b3713ab59e1d955bb37245080",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-preflight-attempt-1.json",
+          "git_blob": "75bccea5e1e2419dd8a9936b7f6de7bc09d46f10",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format-run.log",
+          "git_blob": "b917a6e618e953652b33c57693da242389aa5f48",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format.json",
+          "git_blob": "e6b92635c873c46fdfbacd4bc402589bfda98b3e",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-format.json.rows.jsonl",
+          "git_blob": "c8af930c6783865a0c39dc5dd67d6b639078ab21",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/development-evaluation-nim-format.md",
+          "git_blob": "c31f17c8d99317daa98179c5e0a195bfe03c3e40",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "final-first",
+      "date": "2026-11-05",
+      "name": "First separate final-set measurement",
+      "kind": "Real models: Gemma, NIM, Jev",
+      "result": "Gemma/Jev complete; NIM stops on owner request. 1,707/1,946 observed rows; combined record remains partial.",
+      "report": "reports/phase5-closeout.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/phase5-final-exit.json",
+          "git_blob": "33e2625b516f505fb9374bc6fe90738cdc1b2d2c",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/checks/phase5-final-ollama-residency.json",
+          "git_blob": "59b4c586043e893772bddb205d470cc1e75748f8",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-preflight.json",
+          "git_blob": "5be912ca5f37f1b3c56c3889ec824e06923d2f2d",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-validation.json",
+          "git_blob": "8a71c2b7a628a2221dc1a16270539accf8e88fea",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-gate.txt",
+          "git_blob": "f616858943d7fb6cdc9c9a8822ffa336504227ed",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-jev-exit.json",
+          "git_blob": "9e75d306422c81b0299e3a7a3ab1d951b9087c11",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/checks/phase5-nim-availability-during-run.json",
+          "git_blob": "751ef234442e35a3eb5737eac761db6161ebd603",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/checks/phase5-price-reference.json",
+          "git_blob": "d3ceb751e2d1f882ece8b710a4be32daa0c00e19",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-review-packet.json",
+          "git_blob": "5d188258987371e8defbe3bacace42ae294d81d3",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-attempts.jsonl",
+          "git_blob": "4539e2fd43bd3af97101941df1e520a4199a1010",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-failures.json",
+          "git_blob": "b9f6d66ce2af018e780e50ecb7ceb740663db10e",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-jev.json",
+          "git_blob": "ac7622f7e2fc7dd55ee5b21cb985953d492c36e0",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-jev.json.rows.jsonl",
+          "git_blob": "366280821ed72fd182f078c8ce60df1f6ecc7dda",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-unavailable.csv",
+          "git_blob": "f4f79eaa886581025c072cba3e113d819b36117a",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-unavailable.json",
+          "git_blob": "eb6f95b16beea84b47329b3f1330580d4201fbba",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-observed.json",
+          "git_blob": "65a9efff6ff97a3dc81f551cbf24c7634bd5b196",
+          "role": "derived union of separate native runs; not one native run"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-partial.json",
+          "git_blob": "2dbea05be020d9672b3cc0e0880f8febec9618d3",
+          "role": "derived partial checkpoint snapshot"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-reservation.json",
+          "git_blob": "abd3918c8080d29aa3f462814240599fe37625d4",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-test.json",
+          "git_blob": "1eeb79bbde029e3615abeeed78f2302c85264dc7",
+          "role": "native partial scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test.json.rows.jsonl",
+          "git_blob": "fcde28175117be9631ff94e5726e4203bef4f056",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/performance-comparison.md",
+          "git_blob": "e03477c37915c5708a3cca50b812b1cb3197fe59",
+          "role": "run report"
+        },
+        {
+          "path": "reports/phase5-closeout.md",
+          "git_blob": "9954fba6e45c3f7fdca33af89c24cb52485867eb",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "live-walkthrough",
+      "date": "2026-11-05",
+      "name": "Dedicated-account walkthrough",
+      "kind": "Operational checks; repairs during the walkthrough",
+      "result": "Real account/tool/approval evidence; separate from component scores and the 48-hour run.",
+      "report": "reports/phase6-live-walkthrough.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/phase6-agent-turns.json",
+          "git_blob": "d693a4671b172ff891fabebe09e38c8a32ad114c",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-alerts.txt",
+          "git_blob": "4895c6c7f2d2bf500e5add07a9effe19197bc348",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-approval-config-tests.txt",
+          "git_blob": "420621aa0854abe520ce404e5b9a6452e065b06e",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-approval-image.json",
+          "git_blob": "f155134c6a844e40cb0f6530182b0c592b2c77ec",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-approval-initial.json",
+          "git_blob": "452b42f9d929084ef616f096fee96318b8030a4d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-approved-state.json",
+          "git_blob": "8febe250c6e0104d2d03dc4f38fecf5a4c409dc0",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-boot-local.txt",
+          "git_blob": "cd55a3e8f7b3a0b2c29800539e8f316a367009da",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-boot.txt",
+          "git_blob": "632b8023e03e8d95ead317409e307901a5e0b04f",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-calendar-reschedule.json",
+          "git_blob": "60d9a1f38125224701d202c8474cfc8ee4468926",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-cloud-plan-tests.txt",
+          "git_blob": "b50301112a5f5c8ca13ffdb4d2f6a0498291d5da",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-cloud.txt",
+          "git_blob": "b9164b1c0613215feff7f5505af4bbe5fa0c46ae",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-deployment-before-restart.json",
+          "git_blob": "f862d2d06c1a578ff9baf3f246f38b9929e8e5f3",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-deployment-gemma.json",
+          "git_blob": "03526da5152627e77ac4f2ec921374a264b65ba7",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-deployment.json",
+          "git_blob": "9c9fb23f666edddd53008b28a6eff7cc7a58ba57",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-failure-inventory.json",
+          "git_blob": "2e000e577f88c808c279ce0f5fd4e5348fcd2e39",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-final-gateway.json",
+          "git_blob": "ca501153ec6de56b78a58e1ec5d500787168fd0f",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gateway-auth-local.txt",
+          "git_blob": "a5a7984010f4a1fd79f5851289e27a6085e4c880",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gemma-recovery-initial.json",
+          "git_blob": "69a5bb0a794306d0122c2624eb88625bb0261105",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gemma-recovery-second.json",
+          "git_blob": "72b2846fe85d01318560a7ba754f5f7eb22dae22",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gemma-recovery.json",
+          "git_blob": "5fa369726e03023cc25da5b6c171d28e77fdf846",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gemma-residency.txt",
+          "git_blob": "4d8045b03c1f087ea223f17f7c5236d380edbe80",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gemma-startup-cloud.json",
+          "git_blob": "5fc95805779c649ab85a0c282197aa95f54f6403",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-gmail-calendar.json",
+          "git_blob": "43286cc557df1382be8cb3006b922123450cdcc6",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-human-approved-writes.json",
+          "git_blob": "c026bc5152604675b0379f412c9fcb291814d9b4",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-inference-identity.json",
+          "git_blob": "06c4ac2fb4d4e948e0fe97f5af2d40fa3c874598",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-live-walkthrough.json",
+          "git_blob": "3103c28b4fa6183fed71d355fd1f2ead877575f3",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-local-tool-transcript.txt",
+          "git_blob": "3495b4ec3dbfdf45589f0052d85fdccdf644dccb",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-no-send-before-human.json",
+          "git_blob": "3a8d1d5aae66cee9321c002fd98387665b1c7ff7",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-openai-tool-inventory-local.json",
+          "git_blob": "af05db456be196d444684b9d5bb2bb9607d78f4c",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-plugin-load.txt",
+          "git_blob": "9ea6bec99d217bd5efbd82f90e336e077095c345",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-prep-observed.json",
+          "git_blob": "9d1a717fc53da0b6de28429803d12adf9c16473c",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-proactive.json",
+          "git_blob": "c76fd17120f3d8f0fa96e64d250756435a542591",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-reconnect-tests.txt",
+          "git_blob": "df3daec50d53af2f9bc192af8dc29f8a6dbbdbaa",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-report-slot.json",
+          "git_blob": "20c5b8b824866a027a39ed5906c64088542edf11",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-sent-after-restart.json",
+          "git_blob": "b5a4398239f0f0b081a12035445cd5b35970c00c",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-sent-email.json",
+          "git_blob": "a0c35e019b0dd2573620023dd2166a4e5235ce69",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-startup-cloud.json",
+          "git_blob": "85fde6e9d8238da8d6f37cf49a5b69cd31bda6d8",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-startup-report-local.json",
+          "git_blob": "34dc248ba7f325da655cda0ea2be2e587010bb3d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase6-walkthrough-validation.json",
+          "git_blob": "a6ce5078f62e35bb8293d2fd49761fc060de2c4e",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/phase6-failed-attempts.csv",
+          "git_blob": "224835d20479624895f8508afba52881fe6ea2e8",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/phase6-provider-results.json",
+          "git_blob": "ab215d10747a2828b124262214b453c918193598",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/phase6-routing-observed.json",
+          "git_blob": "438432ae21e85794875e0205c42f3baefc55d8c3",
+          "role": "supporting record"
+        },
+        {
+          "path": "reports/phase6-live-walkthrough.md",
+          "git_blob": "3c2f1e7e365a905d7205b1e5c32e798b89487d0f",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "nim-dev-retry",
+      "date": "2026-11-06",
+      "name": "NIM development retry",
+      "kind": "Real NIM; unchanged pre-repair source",
+      "result": "295/295 predictions; eight failed category calls.",
+      "report": "reports/development-evaluation-nim-retry-2026-11-06.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-dev-integrity.json",
+          "git_blob": "175db2735ca2b17443c2dc41e5ea6b501d28ba66",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-preflight.json",
+          "git_blob": "16db61f9af9e15989d1741555a057683c014f7e1",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06-analysis.json",
+          "git_blob": "0b6eef4078aec60435f5c98b9b57fee81077d986",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06-attempts.jsonl",
+          "git_blob": "e39365385b4f48b5b4f79c365b10365803b1669b",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06-execution.json",
+          "git_blob": "7bfd0042ac9d78d33d5c03dc4673211477bdafbb",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06-failures.json",
+          "git_blob": "e211d73de3bfade9ad0a80a4640500d963751900",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06-manifest.json",
+          "git_blob": "e803a8524a911d7df5ec4cbd0bc61db8efb3871c",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06-run.log",
+          "git_blob": "4cf13d1759992c0631ff12419e9a885fcafb0de9",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06.json",
+          "git_blob": "555671ad512c1adac3b9be9113e9e2074ff48e61",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-retry-2026-11-06.json.rows.jsonl",
+          "git_blob": "e26f837d97f03f19a7f9faf86916844966867d48",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/development-evaluation-nim-retry-2026-11-06.md",
+          "git_blob": "7a5a8a4111a69144f2ecc4bf59c7ea03840b65ff",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "nim-test-paused",
+      "date": "2026-11-06",
+      "name": "Paused NIM final-set attempt",
+      "kind": "Real NIM; owner-requested pause",
+      "result": "21 completed predictions; preserved separately from the fresh resumed run.",
+      "report": "evidence/routing/benchmark-test-nim-retry-2026-11-06-paused-report.md",
+      "artifacts": [
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-execution.json",
+          "git_blob": "6ae68c52fd3c92bc0b4a8193ae027366acc07f96",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-manifest.json",
+          "git_blob": "d737ebb8429afd77df7a06f8a77ce5acc96dd340",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-partial.json",
+          "git_blob": "10ca8c85ce4026705f5fc2906461ddd9f8a33f58",
+          "role": "derived partial checkpoint snapshot"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-pause.json",
+          "git_blob": "8a1c29600d44fa4c5b93a0b5cce0e4231483d992",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-paused-report.md",
+          "git_blob": "b2f294cd2cc2191a52a9acf7cc88987bd36e4696",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-run.log",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06.json",
+          "git_blob": "38eb6e697a3f417314178d2852b62f958ab2ffe5",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06.json.rows.jsonl",
+          "git_blob": "5f91a3229c3f0481df16268fd25c4f8a73c533fc",
+          "role": "native checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "nim-test-resumed",
+      "date": "2026-11-06",
+      "name": "Fresh NIM final-set retry",
+      "kind": "Real NIM; unchanged pre-repair source",
+      "result": "718/718 predictions; 63 refusals, ten cutoffs and two timeouts.",
+      "report": "reports/final-evaluation-nim-retry-2026-11-06.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-final-validation.json",
+          "git_blob": "0575a18e0aa3abd2ee5c396113409d8cba45df05",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-processes.json",
+          "git_blob": "1ed0010359679363437c3b8a49c9464ce8694a9f",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-resume-preflight.json",
+          "git_blob": "5a28217784980c485673d7a5c30bb1d8745c6932",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-test-resumed-integrity.json",
+          "git_blob": "0696881bc3108aecea9f80e7b358e07ca3cfa0fa",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-analysis.json",
+          "git_blob": "c8d22eb1c13984c5b122714a0fccd74e829d6fc3",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-attempts.jsonl",
+          "git_blob": "4959a9d4222592b8c54be4851977405bc69fcb5d",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-execution.json",
+          "git_blob": "21b487051e7a0de8ef7ee9c495f7ca0b94873e34",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-failures.json",
+          "git_blob": "de8a5ad76ed0dc485b77c7de02eab1b4db17944b",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-manifest.json",
+          "git_blob": "0b38e26fe602be00775fd95923ae4bc8047f0711",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-provider-reliability.json",
+          "git_blob": "a19d7dd581e17064c2f63b2c3bee40b3d3744816",
+          "role": "derived provider-failure analysis"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-refusals.csv",
+          "git_blob": "ab1ef9311c954fac0a39bc041e98e79969887e41",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed-run.log",
+          "git_blob": "0860c1c6628cf36fe23a883234a38cda2f332833",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed.json",
+          "git_blob": "35af80c1645bde4ea6f5f352783a3bf3fd3da732",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-retry-2026-11-06-resumed.json.rows.jsonl",
+          "git_blob": "3b1c5ac560516fb630dec6671971a0338637fd35",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/final-evaluation-nim-retry-2026-11-06.md",
+          "git_blob": "e393995e92fb48eb462814340cb117022b761446",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "nim-limits",
+      "date": "2026-11-06",
+      "name": "Free-tier limit research",
+      "kind": "Public-source research; no inference",
+      "result": "Published guidance does not establish the account allowance or reset time.",
+      "report": "evidence/checks/nim-retry-2026-11-06-free-tier-research.json",
+      "artifacts": [
+        {
+          "path": "evidence/checks/nim-retry-2026-11-06-free-tier-research.json",
+          "git_blob": "5fd45b930e4b451cfd475bc4a58e52db17307860",
+          "role": "validation or controlled check"
+        }
+      ]
+    },
+    {
+      "id": "source-repair",
+      "date": "2026-11-06",
+      "name": "Shared source/client repairs",
+      "kind": "Controlled integration and saved-answer replay",
+      "result": "Valid category wording and interview endpoints recover; replay is not new model inference.",
+      "report": "reports/phase5-final-repairs.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/phase5-final-repairs-before.txt",
+          "git_blob": "4b70633af1beffbbfa70fab08edba09eefbddb17",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-closeout-validation.json",
+          "git_blob": "541b6bd0908a5e954bd03ac3d833c14d0455c3df",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-controlled.json",
+          "git_blob": "cf41d0af7c5b0345a0f4bebd0a2613a004e64b6d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_alerts.txt",
+          "git_blob": "425bb64c6e980f9641666adcd168e8e075e26aa7",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_briefing.txt",
+          "git_blob": "ed1cfa7cad25a9264829ca2b1eb87ed07dc3231e",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_calendar-match.txt",
+          "git_blob": "2f851eda787da892919596bf4543745f1f065bab",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_canary-scan.txt",
+          "git_blob": "1bd7a05182fb93ee7d47da44629ec01dd3230762",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_cron-boot.txt",
+          "git_blob": "f2573415c035298373935a41af39df3b2f491f28",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_followups.txt",
+          "git_blob": "3c711dd7d842a50f5f00e866108f46b0df46e82e",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_gaps.txt",
+          "git_blob": "040cda7b3363f8d1e83b7d9ff39dd733f8eeb87b",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_jev.txt",
+          "git_blob": "3a3b43c655014277610e40c86b20f3bf14d53289",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_linking.txt",
+          "git_blob": "bd7849b0ce9dc9326e567f88606a4462a66e336d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_model-tasks.txt",
+          "git_blob": "41a0549d92e1222d4f6fe78cd1d2f060652f2d28",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_phase2-5-integration.txt",
+          "git_blob": "2d80d8205e94453eab4bdd797a736167c69da6ef",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_phase2-gate.txt",
+          "git_blob": "01d45eb4929691cc5f7eb10721b3450577e64321",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_phase2-regressions.txt",
+          "git_blob": "c201008b030b21174fc980c828cfec4e31000c96",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_phase3.txt",
+          "git_blob": "3e032b607926106f34c1582a2e02637c8dfd1453",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_poll-fixture.txt",
+          "git_blob": "be7d56211b323465fcf56a474c5dbec4bc7f2bc1",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_prep.txt",
+          "git_blob": "c66a1f06b14dd741bef619a76fac127e6ff8549c",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_recap.txt",
+          "git_blob": "2f2af544da1a3509fa6e9d043e9181619495319b",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_recheck.txt",
+          "git_blob": "80b7d71c82ad06b2fc9b874cad45c68c0860de93",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_redaction.txt",
+          "git_blob": "c27242b82a5ba3401a0d06f8c6c9b5a61517e36d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_reducer.txt",
+          "git_blob": "1460d9f4128576ad70b1f0c1f0fb79a8e99c9e48",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_replay-day.txt",
+          "git_blob": "2818ac2cd1fbdfd6fa9ab3b9469d69fa6f1f69bb",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_router.txt",
+          "git_blob": "302e09982d70b64ce5b88bd168eeb78841bc5bc5",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-advance.txt",
+          "git_blob": "60be9f770df06797447500e701e184bc4ab5e77d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-benchmark.txt",
+          "git_blob": "d8d7f80e5f940d62b4794f01c2f9bfd6d3a0c36e",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-corpus.txt",
+          "git_blob": "7a5c7952970adb320158ca47429cc9065fc0f3e7",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-delivery.txt",
+          "git_blob": "9b03be3985837ef93a81f77b97879c3382ff4a3d",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-integration.txt",
+          "git_blob": "7aa743b84c24a171711f230a53bdd949a9e694b1",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-ui.txt",
+          "git_blob": "ac1de2a95e90ff608a8065ac2bbf2200d37e56f9",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-validate-tool.txt",
+          "git_blob": "c805f7d34e8a31a8e441ee5ceea17e33bae67b24",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sim-validate.txt",
+          "git_blob": "31616c6f348cd2b131314ed86ef6b13dac4cde3a",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_simulator.txt",
+          "git_blob": "8f8ef2fc00469245a6924bfd7f65a6fa692a882a",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_sources.txt",
+          "git_blob": "1a929e192a553ce684a92439774f3ab0062943dc",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_temporal.txt",
+          "git_blob": "3f5e9725cfc187385bd68ec7b5c06a7aa330d1f9",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-checks_transitions.txt",
+          "git_blob": "24b21eb95c3cc0bf878ded983ed382890bf720a5",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-demo_local-tool-transcript.md",
+          "git_blob": "b65f89659f0ff8a015f24c46661fbfa4ed4ec236",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-demo_replay-briefing.txt",
+          "git_blob": "ab6235f5faf246f7509007d4a4d9d737585134d2",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-demo_replay-recap.txt",
+          "git_blob": "e807105e2de52be730d9f5eb4f1268af116a92f8",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-generated-routing_ratelimit-sim.jsonl",
+          "git_blob": "48c0a56a2d48f5bee60cc1c2ed4149a9d13fa403",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-nim-recovery.txt",
+          "git_blob": "f487941d48e560fcd801ffa8d3b0ffbb6924ba70",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-phase-gate.txt",
+          "git_blob": "74698e8c8c5b29a96178377881c391d10e405ef8",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-phase3-regression.txt",
+          "git_blob": "0c2b79fd9be51a63d76cdb0a0b3d7e2e0c14e117",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-phase4-regression.txt",
+          "git_blob": "a79701b26b13e86ef59e15a638e044881f01ffd8",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-simulator-integration.txt",
+          "git_blob": "c1a128a1cc20909041f576e0e5e56567b7bee650",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/phase5-final-repairs-temporal.txt",
+          "git_blob": "721fd70d3dcdaecb2a850645f6b5ea88e75c61ea",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-replay.json",
+          "git_blob": "c788730b69961afd167e3f26165d5a367b8a10ce",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "reports/phase5-final-repairs.md",
+          "git_blob": "a019a5d7531ea39925e9e89e408c34b6f8f4b4ee",
+          "role": "run report"
+        }
+      ]
+    },
+    {
+      "id": "nim-whitespace",
+      "date": "2026-11-06",
+      "name": "NIM whitespace diagnostics",
+      "kind": "Bounded provider experiments",
+      "result": "Compact-output probe informs the repair; exploratory parameter probes do not prove enforcement.",
+      "report": "evidence/routing/phase5-final-repairs-whitespace-compact.json",
+      "artifacts": [
+        {
+          "path": "evidence/routing/phase5-final-repairs-nim-diagnostic-structure.json",
+          "git_blob": "e03f99a6de753cc56bfa5a613fd11e80b0ec813b",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-nim-diagnostic.json",
+          "git_blob": "7aebb35b203334967ae7c91989efe283bcb4b136",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-whitespace-compact.json",
+          "git_blob": "ac629ad4d8a6764d36da654104dbf6b1a20d5bac",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-whitespace-guided.json",
+          "git_blob": "314cfd548d221c8b03dfb4ced80a498034a843a3",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-whitespace-structured.json",
+          "git_blob": "f9ac2622e2decd0ee1e2b65c3712c64bfea0114e",
+          "role": "diagnostic or availability check"
+        }
+      ]
+    },
+    {
+      "id": "repair-live-check",
+      "date": "2026-11-06",
+      "name": "Bounded repaired-source development check",
+      "kind": "Real Gemma and NIM on 14 selected tasks each",
+      "result": "Gemma 14/14; NIM answers one task, refuses the second and leaves 12 unmeasured.",
+      "report": "evidence/routing/phase5-final-repairs-development.json",
+      "artifacts": [
+        {
+          "path": "evidence/routing/phase5-final-repairs-development-execution.json",
+          "git_blob": "c7eea8c2d3a815d73c8624fff841279304f3c857",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-development-run.log",
+          "git_blob": "5bda0f4986eb42cde728c15a72089fee7a791711",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/phase5-final-repairs-development.json",
+          "git_blob": "d07782629c472d8d7bad944e2d686c641ad348dc",
+          "role": "bounded real-provider verification; NIM partial"
+        }
+      ]
+    },
+    {
+      "id": "nim-repaired-repeat",
+      "date": "2026-11-07",
+      "name": "Repaired-source NIM development and final repeats",
+      "kind": "Real NIM; source and settings frozen",
+      "result": "295/295 development and 718/718 final predictions; one HTTP 502, seven HTTP 429 refusals and one recovered whitespace loop.",
+      "report": "reports/nim-evaluation-2026-11-07.md",
+      "artifacts": [
+        {
+          "path": "evidence/checks/nim-evaluation-2026-11-07-dev-integrity.json",
+          "git_blob": "74fdc198461b01dbcb2b4217f2b35188cfbf9c18",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-evaluation-2026-11-07-phase5-gate.txt",
+          "git_blob": "74698e8c8c5b29a96178377881c391d10e405ef8",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-evaluation-2026-11-07-preflight.json",
+          "git_blob": "47ee442a42ea013ca96d0935e0156f29a51c7a54",
+          "role": "diagnostic or availability check"
+        },
+        {
+          "path": "evidence/checks/nim-evaluation-2026-11-07-test-integrity.json",
+          "git_blob": "899ada480962fb85d021e0648c39d90109a80cf5",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/checks/nim-evaluation-2026-11-07-validation.json",
+          "git_blob": "9b80c5ef77f46e122a61cff2dee43a6bbe86c773",
+          "role": "validation or controlled check"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-analysis.json",
+          "git_blob": "59663292373cdddce11b4e92ef9d16780261d28b",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-attempts.jsonl",
+          "git_blob": "bdf32e7bbddb97b7af8017d4a7b8d420dad55af9",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-execution.json",
+          "git_blob": "357afe4e7d0491ef5444cc034003bc0660e55ac5",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-failures.json",
+          "git_blob": "26076ad84523ecfcb47c4fd62a71a3a5bfeda43a",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-http.jsonl",
+          "git_blob": "bf881d521da050908ac763b4b9a9a3082d48a680",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-manifest.json",
+          "git_blob": "97a8d9ed50c474cfdb07a93c4a5899e1724f684d",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-native-report.md",
+          "git_blob": "becfd521e459e38e6d067500821f084b67049500",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07-run.log",
+          "git_blob": "8dcd3fab209a6e70bfa5591cf01418ed9f51c7ad",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07.json",
+          "git_blob": "7059beeaef6f561333100c0b7f5ef04a833d2bb7",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-dev-nim-2026-11-07.json.rows.jsonl",
+          "git_blob": "fd0e63d158c4c1fbdc67d229b118bcff75fffba7",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-analysis.json",
+          "git_blob": "c39c7011027f7e469a5cc53dbd97b23d91fcebcd",
+          "role": "analysis or replay"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-attempts.jsonl",
+          "git_blob": "da6d51a547b7c6ec26a69db60430c6e8feb2684e",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-execution.json",
+          "git_blob": "1ea3f43917481b92fe4d28f827ea84936f4c4b9e",
+          "role": "execution receipt"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-failures.json",
+          "git_blob": "14faaaccb12cdbb31eb020c64fce01fba775d831",
+          "role": "case inventory"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-http.jsonl",
+          "git_blob": "b4641c0c694f858e7099906904947d68390dc4f1",
+          "role": "attempt/provider observations"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-manifest.json",
+          "git_blob": "ce2c7d8d7fc5acf7179b89e2649cc072a11d2721",
+          "role": "frozen provenance"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-native-report.md",
+          "git_blob": "86041d37ff5b63e97ae8d4c121d906e46b7f531c",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07-run.log",
+          "git_blob": "2d0f647f245a3fd50a7ad00bdfeda17b142f5a38",
+          "role": "supporting record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07.json",
+          "git_blob": "5502e6220d304eb9f7df511f3a99e936804b7d23",
+          "role": "native scored record"
+        },
+        {
+          "path": "evidence/routing/benchmark-test-nim-2026-11-07.json.rows.jsonl",
+          "git_blob": "f801c82c343169ed0261fcf47ab10bc3cfa15d38",
+          "role": "native checkpoint"
+        },
+        {
+          "path": "reports/nim-evaluation-2026-11-07.md",
+          "git_blob": "4c6710a442832c5b7d2a891488f2f87954ccf33d",
+          "role": "run report"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # WORK
 
+## P5 final evaluation report and branch handoff: November 7, 2026
+
+- Owner request: write a concise present-focused final evaluation; organize experiments by run date outside code directories; include all local dependencies on one branch, push that branch and open a clear PR. No push or merge to main.
+- Traceability: P5-7; PRODUCT_SPEC 11.1/11.4. Allowed paths: EVALUATION.md, WORK.md, reports/ and new evidence/checks/final-evaluation-report*; ignored scratch/final-evaluation-report/. Preserve every existing scored/checkpoint/audit file and historical run report. Existing reports/ and evidence/ remain the experiment locations; scratch scripts remain ignored.
+- Approach: make the root report the current reader-facing summary for all evaluated models; keep raw model answers, application replay, provider failures and qualification limits separate. Add a dated report/evidence catalog without relocating immutable evidence or changing code, answers, thresholds or corpus. Briefly explain multi-day NIM testing. No inference, deployment, account writes or Phase 6 work.
+- Acceptance: verify summary numbers against native evidence/replay, resolve new Markdown links, catalog all preserved Phase 5 experiment artifacts, verify their hashes and unchanged code/corpus, check diff/credentials, then commit. Fetch and audit branch ancestry; push only phase/5-nim-retry and open a PR against main with prior repair/validation work included.
+- Review: complete. EVALUATION.md presents current model/application results, per-class recall, screening, time/extraction, latency, usage, billing and acceptance limits. Gemma/Jev saved-answer replay is explicitly separate from fresh NIM inference. reports/evaluation/README.md orders 16 run/check groups; runs.json catalogs 241 preserved artifacts with Git content IDs. previous-root.md retains the earlier status log. Original reports, scored files, checkpoints, diagnostics and code/corpus stay unchanged; temporary scripts remain ignored.
+- Validation: [PASS](evidence/checks/final-evaluation-report-validation.json). Native/replay numbers match; 66 local links resolve; all catalog content IDs and historical coverage match; the archived log is preserved; no secret pattern is found. Main refs stay at 8c65b6a. All seven prior commits absent from main are already ancestors of this branch; no other local branch has missing dependencies. The owner authorizes branch-only push and PR publication. No inference, deployment, real account action, main merge/push or Phase 6 work occurs. Phase 5 acceptance remains blocked; Jev stays disabled. Proposed Backlog items: none.
+
 ## P5 NIM repaired-source evaluation: November 7, 2026
 
 - Owner request: finish NIM evaluations on the new day. Continue the authorized development and final-set measurements on repaired source; no Phase 6 work. Base: clean phase/5-nim-retry at 15b1563; inference code matches repair 68cac81. Main and other worktrees remain intact.
