@@ -119,7 +119,10 @@
     },
     "entries": {
       "job-assistant": {
-        "enabled": true
+        "enabled": true,
+        "hooks": {
+          "allowConversationAccess": true
+        }
       },
       "memory-core": {
         "config": {

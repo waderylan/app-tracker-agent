@@ -70,7 +70,7 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   require(DENY.every(name => config.tools?.deny?.includes(name)), 'denied core tools');
   require(!config.agents?.entries && !config.agents?.list && !config.tools?.byProvider && !config.agents?.defaults?.tools, 'tool overrides');
   require(equal(config.plugins?.allow, [PLUGIN_ID]) && equal(config.plugins?.load?.paths, [pluginPath]), 'plugin source');
-  require(config.plugins?.entries?.[PLUGIN_ID]?.enabled === true, 'plugin enabled');
+  require(config.plugins?.entries?.[PLUGIN_ID]?.enabled === true && config.plugins.entries[PLUGIN_ID].hooks?.allowConversationAccess === true, 'plugin enabled with routing hook access');
   require(Object.keys(config.plugins?.entries ?? {}).every(id => [PLUGIN_ID, 'memory-core'].includes(id)), 'extra plugin');
   require(config.plugins?.entries?.['memory-core']?.config?.dreaming?.enabled === false && config.agents?.defaults?.compaction?.memoryFlush?.enabled === false && config.hooks?.internal?.entries?.['session-memory']?.enabled === false, 'background writers');
   require(config.agents?.defaults?.heartbeat?.every === '0m', 'heartbeat cadence');
