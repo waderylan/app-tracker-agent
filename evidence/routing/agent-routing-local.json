@@ -1,0 +1,104 @@
+{
+  "environment": "pinned-openclaw-local-docker",
+  "models": "loopback stubs (stub-local plays Gemma, stub-1 plays the cloud model)",
+  "results": [
+    {
+      "n": 1,
+      "ollama": "up",
+      "text": "What is 12 times 9?",
+      "route": "local",
+      "rule": "simple_task",
+      "model": "stub-local",
+      "reply_is_held_message": false,
+      "models_called": [
+        "stub-local"
+      ],
+      "log_line": {
+        "component": "a3-router",
+        "ts": "2026-11-09T18:24:51.639Z",
+        "request_id": "02ff0215-5ae7-4929-a63e-94a33c787a2e",
+        "rule": "simple_task",
+        "route": "local",
+        "target": "stub",
+        "model": "stub-local",
+        "ok": true,
+        "model_calls": 1,
+        "duration_ms": 1394
+      },
+      "log_lines_total": 1
+    },
+    {
+      "n": 2,
+      "ollama": "up",
+      "text": "Explain step by step why the sky is blue.",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "model": "stub-1",
+      "reply_is_held_message": false,
+      "models_called": [
+        "stub-1"
+      ],
+      "log_line": {
+        "component": "a3-router",
+        "ts": "2026-11-09T18:25:02.662Z",
+        "request_id": "bd3ac6b8-0661-4efa-bfcf-b7a56669697c",
+        "rule": "reasoning_heavy",
+        "route": "cloud",
+        "target": "stub",
+        "model": "stub-1",
+        "ok": true,
+        "model_calls": 1,
+        "duration_ms": 158
+      },
+      "log_lines_total": 2
+    },
+    {
+      "n": 3,
+      "ollama": "down",
+      "text": "This is confidential: remind me my locker code is on a sticky note.",
+      "route": "held",
+      "rule": "privacy_local_unavailable",
+      "model": null,
+      "reply_is_held_message": true,
+      "models_called": [],
+      "log_line": {
+        "component": "a3-router",
+        "ts": "2026-11-09T18:25:12.494Z",
+        "request_id": "7f75051e-df82-4ff6-b8fc-9ddc5a6c29ed",
+        "rule": "privacy_local_unavailable",
+        "route": "held",
+        "target": "none",
+        "model": null,
+        "ok": false
+      },
+      "log_lines_total": 3
+    },
+    {
+      "n": 4,
+      "ollama": "up",
+      "text": "This is confidential: say \"back online\" in three words.",
+      "route": "local",
+      "rule": "privacy_sensitive",
+      "model": "stub-local",
+      "reply_is_held_message": false,
+      "models_called": [
+        "stub-local"
+      ],
+      "log_line": {
+        "component": "a3-router",
+        "ts": "2026-11-09T18:25:22.564Z",
+        "request_id": "912a9777-ae21-454d-b7a6-78a89a80f417",
+        "rule": "privacy_sensitive",
+        "route": "local",
+        "target": "stub",
+        "model": "stub-local",
+        "ok": true,
+        "model_calls": 1,
+        "duration_ms": 185
+      },
+      "log_lines_total": 4
+    }
+  ],
+  "failures": [],
+  "status": "PASS"
+}
