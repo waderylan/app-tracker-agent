@@ -1,13 +1,13 @@
 // Preflight before the 48-hour window (PRODUCT_SPEC 12.2, L52): read-only checks of the running
 // system, each with a UTC time and PASS or FAIL. The window starts only when every line passes.
 //
-//   node deploy/local/preflight.ts
+//   node deploy/local/preflight.ts [--out path]
 //
 // Evidence: evidence/48h-run/preflight.txt. It sends one short local inference through the
 // tunnel and reads logs and settings; it changes nothing. No secret value is printed.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { gcloud } from './gcloud.ts';
 import { MODEL, root, onInstance, ollamaListsModel, routingLog } from './live-agent.ts';
 import { ownerEnv } from './owner-env.ts';
@@ -108,8 +108,9 @@ export async function preflight() {
     lines.push(`${new Date().toISOString()}  ${line}`);
   }
   lines.push(failed ? `FAIL (${failed} of ${checks.length})` : 'PASS');
-  mkdirSync(join(root, 'evidence/48h-run'), { recursive: true });
-  writeFileSync(join(root, 'evidence/48h-run/preflight.txt'), lines.join('\n') + '\n');
+  const output = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : join(root, 'evidence/48h-run/preflight.txt');
+  mkdirSync(dirname(output), { recursive: true });
+  writeFileSync(output, lines.join('\n') + '\n');
   console.log(lines.at(-1));
   if (failed) process.exitCode = 1;
 }
