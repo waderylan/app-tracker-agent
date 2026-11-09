@@ -9,7 +9,7 @@ export const ENV_FILE = process.env.A3_ENV_FILE ?? join(root, '../../hw3/deploy/
 function entries(): Map<string, string> {
   if (!existsSync(ENV_FILE)) throw new Error(`Owner environment file not found: ${ENV_FILE} (set A3_ENV_FILE)`);
   const map = new Map<string, string>();
-  for (const line of readFileSync(ENV_FILE, 'utf8').split('\n')) {
+  for (const line of readFileSync(ENV_FILE, 'utf8').split(/\r?\n/)) {
     const match = line.match(/^([A-Z0-9_]+)=(.*)$/);
     if (match) map.set(match[1], match[2].trim());
   }
