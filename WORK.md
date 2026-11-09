@@ -1,5 +1,38 @@
 # WORK
 
+## Phase 6 session log: November 9, 2026
+
+- Owner authorization: build Phase 6 in the `phase/6` worktree and commit each part; apply the Tailscale admin changes and deploys; the owner performs Google consent clicks. Pushes and merges to main stay with the owner.
+- Traceability: P6-1 to P6-14 in SCOPE.md; PRODUCT_SPEC L58, L60, L61, L62, 5.8, 8.9, 12.2-12.6, F78, F79. Allowed paths: `router/`, `plugin/`, `deploy/`, `tests/`, `docs/`, `reports/`, `evidence/`, `SCOPE.md`, `README.md`, `AGENTS.md`.
+- Review: P6-10, P6-11 and P6-14 are done with evidence. The restart/persistence test passes. A one-day trial runs now ([reports/phase6-mini-soak.md](reports/phase6-mini-soak.md)). The 48-hour window, seeding, attacks and packaging remain; SCOPE.md "Left to do" lists them by owner.
+- Evidence: [local routing](evidence/routing/agent-routing-local.json), [live routing](evidence/routing/agent-routing-live.json), [latency](evidence/routing/agent-latency.json), [restart test](evidence/persistence/restart-test.txt), [restart record](evidence/48h-run/planned-restarts.jsonl), [Tailscale state](evidence/checks/tailscale-state.txt), [grader access](evidence/checks/grader-access.txt).
+
+### Fix log
+
+| # | Problem | Cause | Fix | Commit |
+| --- | --- | --- | --- | --- |
+| 1 | Machine renamed `a3-agent-1` after a restart | Ephemeral auth key and node state on container disk | State file on the bucket mount; non-ephemeral tagged 90-day key in `a3-tailscale-auth`; old device removed and state cleared once; machine stays `a3-agent` | dd5a44a (main), 355366c |
+| 2 | Per-request routing absent: the chat only had primary plus fallback | No hook chose a route | `router/agent-route.ts` policy; `plugin/routing.ts` uses `before_model_resolve`, `before_agent_run`, `model_call_ended` and `agent_end`; one `a3-router` JSON line per request | 2c97a22, 7d237a5, fa9f6cb |
+| 3 | Held private requests and local routing needed proof on the real gateway | Only stub checks existed | `plugin/routing-check.ts` (pinned gateway, stubs) and `deploy/local/live-routing-check.ts` (deployed agent, Ollama quit and restarted) | 83cdc35, 193613d |
+| 4 | Live check requests did not run; later the routing query failed | Heredoc collapsed backslashes in the remote script and Ollama path; PowerShell 5.1 drops embedded double quotes in `gcloud` filters | `String.raw` remote script, forward-slash path, `deploy/local/gcloud.ts` escapes quotes | 193613d |
+| 5 | Persistence test timed out waiting for a boot | The v2 start returned 200 and the instance stayed stopped | `planned-restart.ts` repeats the start up to four times and records the attempts | 952d501 |
+| 6 | Pipeline Gmail and Calendar failing since 2026-11-08T04:20Z | Google Testing-mode sign-in ends after 7 days | `deploy/local/renew-google.ts` (consent, scope check, new secret version, age check); rule in AGENTS.md and DEPLOYMENT.md; preflight fails at 4 days; both clients renewed | 9b4bb99 |
+| 7 | Grader URL asked for the gateway password | A hand-run `tailscale serve` reaches OpenClaw's ordinary listener; only its managed Serve gives tokenless access (F78) | `gateway.tailscale.mode: "serve"` with `allowTailscale`, rendered from `GRADER_ORIGIN`; whois socket link; startup validation | 55904b7, 3c62a7d |
+| 8 | Boot `86a64a76` failed at `oauth_inference` | The routing hook sent the startup OpenAI probe (an internal session) to local Gemma: "Auth profile ... is not configured for ollama". Earlier boots passed only while Ollama looked down | Internal and probe sessions are not routed; test added | 7ad8217, d758aca |
+| 9 | `grader_access_failed` reported while Serve worked | The status check looked at top-level routes; OpenClaw's route is a foreground entry | Check the proxy handler; preflight tests the route and URL | 89889b3 |
+| 10 | Secret scan checked no literal values | The owner env parser rejected CRLF lines | Parser accepts CRLF; scan now covers 7 values and passes | cc1f744 |
+| 11 | Host shell could not run commands | `gcloud ... ssh` has no command option; no terminal | `deploy/local/gateway-host.py` passes its arguments as one remote command with a forced terminal | 1a57960 (main) |
+| 12 | Windows restart task blocked | Installing a scheduled task persists on the laptop and needs the owner's approval | Trial uses scheduled prompts in the agent session; the task script stays ready | this branch |
+
+### Tooling added
+
+`deploy/local/`: `live-routing-check.ts`, `agent-latency-check.ts`, `persistence-check.ts`, `planned-restart.ts`, `restart-schedule.ps1`, `renew-google.ts`, `preflight.ts`, `coverage.ts`, `package-submission.ts`, `routing-log.ps1`, `live-agent.ts`, `gcloud.ts`, `owner-env.ts`.
+
+### Decisions locked
+
+L60 private requests are held while Gemma is down; L61 Serve to the gateway through OpenClaw's managed mode; L62 the video, the Comments block and the ZIP are all submitted. The Google OAuth app stays in Testing: publishing needs an authorized domain, so sign-ins are renewed at least every 4 days.
+
+
 ## P6 merged Phase 5 deployment: November 7, 2026
 
 - Owner authorization: merge Phase 5 into main, deploy the merged code and verify the running version. PR #1 merges as 6004076; clean main and phase/6 worktrees fast-forward to that revision. Show the same remaining-work table after completed task items.

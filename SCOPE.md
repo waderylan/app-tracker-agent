@@ -178,6 +178,29 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 
 Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-live-walkthrough.md). They do not complete the full Phase 6 gate or start the 48-hour window.
 
+### Left to do
+
+Done with evidence: P6-10 (grader access), P6-11 (per-request routing and log), P6-14 (Tailscale state on the mount); the restart and persistence test and the cold/warm local tool-turn latency (parts of P6-3 and P6-4); the preflight, coverage, restart, renewal and packaging tools. A one-day trial is in [reports/phase6-mini-soak.md](reports/phase6-mini-soak.md).
+
+| Owner | Item | When | Notes |
+| --- | --- | --- | --- |
+| Agents | Seed the simulator inbox, upload journal and ledger (P6-3) | Wed 11-11 afternoon, instance stopped | Needs the owner's OK: about 450 inserts into the test inbox that cannot be deleted |
+| Agents | Final deploy, preflight PASS, start the window at `2026-11-12T02:00:00Z` (P6-1, P6-7) | Wed 11-11 | Window must start by Fri 11-13 |
+| Agents | Planned restarts during the window (P6-2) | Every 3 hours | Windows task needs the owner's approval; otherwise scheduled agent prompts |
+| Agents | Cloud attack runs and approval-gate checks (P6-5); failover record (P6-4, optional) | After seeding | Approved writes need the owner's `/jobapprove` |
+| Agents | Coverage report and bounded export (P6-2, P6-7) | After the window | `deploy/local/coverage.ts` |
+| Agents | README, AUDIT, performance report from evidence (P6-8) | After the window | |
+| Agents | ZIP and its checks (P6-12) | Mon 11-16 | `deploy/local/package-submission.ts` |
+| **Owner** | Keep the laptop on, plugged in, awake, no VPN | Wed afternoon to Fri evening | Ollama running |
+| **Owner** | Google sign-in consent for the pipeline and simulator | By 11-13, again 11-17 | `node deploy/local/renew-google.ts pipeline` and `simulator`; both renewed 11-09 |
+| **Owner** | Decide whether to install the 3-hour restart task | Before the window | `restart-schedule.ps1 -Install`; yes or no |
+| **Owner** | Approve Telegram `/jobapprove` for the test sends (P6-5) | After seeding | The second Telegram account stays deferred |
+| **Owner** | ClawHub login and publish (P6-6) | By 11-15 | If it fails, the fallback is three messaging platforms (decide by 11-15) |
+| **Owner** | Write `PROCESS_LOG.md` (P6-13) | Before 11-16 | Fact sheet in the owner's `scratch/process-log-facts.md` of the `phase/6` worktree |
+| **Owner** | Record the Zoom video (P6-9): device ID first, 16 steps, 12 minutes at most | Sun or Mon after the window | Rehearse once; renew Google sign-in first |
+| **Owner** | Turn off 2-Step Verification on the test account; have the test account password ready | Before 11-17 | Goes only into the Brightspace comments |
+| **Owner** | Upload the video, the Comments block (share link, agent URL, test logins) and the ZIP to Brightspace (P6-12) | Tue 11-17 | Share link is in the ignored `scratch/grader-share-link.txt` |
+
 ## Human gates
 
 Agents prepare scripts unattended. The owner runs them in these sessions.
