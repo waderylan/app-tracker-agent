@@ -161,7 +161,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
 | P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52 | `evidence/48h-run/preflight.txt` | in progress | no |
-| P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/coverage.md` | not started | no |
+| P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/coverage.md` | in progress | no |
 | P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt` | in progress | yes |
 | P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | in progress | yes |
 | P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | in progress | yes |
@@ -171,7 +171,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
 | P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | in progress | yes |
 | P6-11 | Per-request routing (simple local, reasoning cloud, private local, held or cloud when Gemma is down) with Cloud Logging record, `gcloud logging read` command and README policy | Routing | 5.8; L58 | `evidence/routing/agent-routing-live.json`, `agent-routing-local.json` | done | yes |
-| P6-12 | Submission package: README policy check, ZIP, grader-readiness checks, Brightspace comment block, upload, hold until regrades close | Docs, Security | 8.9, 12.6; L58 | `evidence/checks/submission-checklist.txt` | not started | yes |
+| P6-12 | Submission package: README policy check, ZIP, grader-readiness checks, Brightspace comment block, upload, hold until regrades close | Docs, Security | 8.9, 12.6; L58 | `evidence/checks/submission-checklist.txt` | in progress | yes |
 | P6-13 | `PROCESS_LOG.md` written by Rylan Wade in the owner's own voice: AI tools used, development narrative of 200-300 words, AI-generated code attribution, verification narrative, what was learned | Docs | description section 6 | `PROCESS_LOG.md` | not started | yes |
 | P6-14 | Tailscale state on the durable mount: `tailscalePaths` keeps `tailscaled.state` under `/mnt/agent-state/tailscale` and the socket on local disk | Security | 4.7; L58; F79 | `evidence/checks/tailscale-state.txt` | done | no |
 
