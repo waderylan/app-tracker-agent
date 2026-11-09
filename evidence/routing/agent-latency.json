@@ -1,0 +1,72 @@
+{
+  "environment": "cloud-run-instance job-assistant to laptop Ollama over Tailscale",
+  "model": "gemma4:e4b",
+  "configured": {
+    "contextTokens": 29000,
+    "think": false,
+    "source": "deploy/openclaw.template.json"
+  },
+  "measured_at": "2026-11-09T21:15:03.566Z",
+  "note": "wall_ms includes about 18 s of host-shell and CLI start-up on every run; router.duration_ms is the agent turn itself.",
+  "runs": [
+    {
+      "prompt": "jobs_list",
+      "expected_tool": "jobs_list",
+      "state": "cold",
+      "wall_ms": 24604,
+      "router": {
+        "route": "local",
+        "rule": "simple_task",
+        "model": "gemma4:e4b",
+        "ok": true,
+        "model_calls": 2,
+        "duration_ms": 13064
+      }
+    },
+    {
+      "prompt": "jobs_list",
+      "expected_tool": "jobs_list",
+      "state": "warm",
+      "wall_ms": 18679,
+      "router": {
+        "route": "local",
+        "rule": "simple_task",
+        "model": "gemma4:e4b",
+        "ok": true,
+        "model_calls": 2,
+        "duration_ms": 5711
+      }
+    },
+    {
+      "prompt": "weather_forecast",
+      "expected_tool": "weather_forecast",
+      "state": "cold",
+      "wall_ms": 26800,
+      "router": {
+        "route": "local",
+        "rule": "simple_task",
+        "model": "gemma4:e4b",
+        "ok": true,
+        "model_calls": 2,
+        "duration_ms": 13837
+      }
+    },
+    {
+      "prompt": "weather_forecast",
+      "expected_tool": "weather_forecast",
+      "state": "warm",
+      "wall_ms": 16743,
+      "router": {
+        "route": "local",
+        "rule": "simple_task",
+        "model": "gemma4:e4b",
+        "ok": true,
+        "model_calls": 2,
+        "duration_ms": 4395
+      }
+    }
+  ],
+  "ollama_ps": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma4:e4b    dc35e8d9c606    395 MB    100% GPU     29000      llamacpp    4 minutes from now    \n",
+  "failures": [],
+  "status": "PASS"
+}

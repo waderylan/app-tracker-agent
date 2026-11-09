@@ -42,6 +42,7 @@ export async function agentLatencyCheck() {
     model: MODEL,
     configured: { contextTokens: 29000, think: false, source: 'deploy/openclaw.template.json' },
     measured_at: new Date().toISOString(),
+    note: 'wall_ms includes about 18 s of host-shell and CLI start-up on every run; router.duration_ms is the agent turn itself.',
     runs, ollama_ps: ollamaPs, failures, status,
   }, null, 2) + '\n');
   console.log(failures.length ? failures.join('\n') : 'Cold and warm local tool turns: PASS');
