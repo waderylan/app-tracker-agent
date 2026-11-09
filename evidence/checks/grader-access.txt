@@ -1,0 +1,25 @@
+Grader access over Tailscale (PRODUCT_SPEC 8.9, L58, L61, F78)
+Checked 2026-11-09 by an agent through the Tailscale admin API, the instance host shell and the owner's Chrome
+
+Tailnet
+  policy grant: autogroup:member and autogroup:shared -> tag:hw3-agent, tcp:443 only (policy tests accepted by validate and apply)
+  the cloud-tag -> laptop tcp:11434 grant is unchanged
+  HTTPS certificates: enabled (settings read back: httpsEnabled true)
+  auth key: reusable, non-ephemeral, preauthorized, tag:hw3-agent, 90 days; stored as a new version of secret a3-tailscale-auth (value not printed)
+  device a3-agent.tail2e3666.ts.net: created 2026-11-09T23:02:46Z, key expiry disabled; same device and address 100.72.159.10 after two later image updates
+
+Instance (image sha256:9fbc9743..., boot 775a45bc)
+  gateway.tailscale.mode "serve", gateway.auth.allowTailscale true, controlUi.allowedOrigins holds https://a3-agent.tail2e3666.ts.net
+  /var/run/tailscale/tailscaled.sock links to the daemon socket
+  tailscale serve status: foreground route https://a3-agent.tail2e3666.ts.net:443 / -> http://127.0.0.1:43677 (OpenClaw's managed listener)
+
+Browser check from the owner's tailnet device, 2026-11-09 23:36Z
+  https://a3-agent.tail2e3666.ts.net/ opens the OpenClaw chat (session "main") directly: no token, no password, no pairing prompt
+  a native `tailscale serve` to the gateway port showed the password prompt (F78)
+
+Share link
+  reusable invite for the agent machine only (multiUse true, allowExitNode false), created 2026-11-09T23:36Z, not yet accepted
+  saved in the ignored file scratch/grader-share-link.txt; it goes into the Brightspace comments only
+
+Not covered here: a regrade-time restart after submission. Preflight rechecks the route and URL before the 48-hour window.
+PASS

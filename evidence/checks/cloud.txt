@@ -4,61 +4,61 @@ TAP version 13
 # Subtest: login helper opens only the official OAuth flow with the expected local callback
 ok 1 - login helper opens only the official OAuth flow with the expected local callback
   ---
-  duration_ms: 1.7956
+  duration_ms: 1.6858
   type: 'test'
   ...
 # Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
 ok 2 - instance manifest binds secret references and rejects public inference targets and mismatched origins
   ---
-  duration_ms: 2.8343
+  duration_ms: 2.6126
   type: 'test'
   ...
 # Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
 ok 3 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
   ---
-  duration_ms: 1.867
+  duration_ms: 1.6018
   type: 'test'
   ...
 # Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
 ok 4 - append probe checks new writer process visibility after each append and removes only its synthetic file
   ---
-  duration_ms: 277.7376
+  duration_ms: 265.2422
   type: 'test'
   ...
 # Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
 ok 5 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
   ---
-  duration_ms: 38.6368
+  duration_ms: 32.2883
   type: 'test'
   ...
 # Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
 ok 6 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
   ---
-  duration_ms: 29.7036
+  duration_ms: 33.9084
   type: 'test'
   ...
 # Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
 ok 7 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
   ---
-  duration_ms: 39.0244
+  duration_ms: 26.6142
   type: 'test'
   ...
 # Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
 ok 8 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
   ---
-  duration_ms: 0.9413
+  duration_ms: 0.7678
   type: 'test'
   ...
 # Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
 ok 9 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
   ---
-  duration_ms: 93.4947
+  duration_ms: 87.3283
   type: 'test'
   ...
 # Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
 ok 10 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
   ---
-  duration_ms: 14.0873
+  duration_ms: 19.58
   type: 'test'
   ...
 1..10
@@ -69,6 +69,6 @@ ok 10 - recovery inference rejects an incomplete answer and another Gemma tag, a
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1428.0082
+# duration_ms 1340.6285
 
 PASS
