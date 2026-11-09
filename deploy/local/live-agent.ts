@@ -3,7 +3,8 @@
 // application user talks to the gateway on loopback with the supervisor's password, which is
 // read inside the remote shell and never printed. The message is passed in a quoted heredoc,
 // so no shell expands it. These helpers quit and start the laptop's Ollama.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
+import { gcloud } from './gcloud.ts';
 import { join, resolve } from 'node:path';
 
 export const root = resolve(import.meta.dirname, '../..');
@@ -24,7 +25,7 @@ export function stopOllama() {
 }
 
 export function startOllama() {
-  const launcher = powershell("Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama app.exe'").trim();
+  const launcher = powershell("Join-Path $env:LOCALAPPDATA 'Programs/Ollama/ollama app.exe'").trim();
   if (powershell(`Test-Path -LiteralPath '${launcher}'`).trim() !== 'True') throw new Error('Ollama app not found; start Ollama by hand and rerun');
   powershell(`Start-Process -FilePath '${launcher}'`);
 }
@@ -49,16 +50,21 @@ export function onInstance(script: string, timeoutMs = 600000): string {
 
 // One agent turn on the instance; returns the CLI output tail.
 export function sendOnInstance(text: string): string {
+  // The password reaches the application user through the environment (su -m); the message
+  // is read from a file inside single quotes, so the shell never parses its content.
   return onInstance([
-    `cat > /tmp/a3-message <<'A3_EOF'\n${text}\nA3_EOF`,
-    "PW=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^GATEWAY_PASSWORD=//p')",
-    "su node -s /bin/sh -c \"OPENCLAW_GATEWAY_PASSWORD='$PW' OPENCLAW_STATE_DIR=/home/node/.openclaw OPENCLAW_CONFIG_PATH=/home/node/.openclaw/openclaw.json openclaw agent --agent main --message \\\"\$(cat /tmp/a3-message)\\\" --json\" 2>&1 | tail -c 600",
+    String.raw`cat > /tmp/a3-message <<'A3_EOF'`,
+    text,
+    'A3_EOF',
+    'chmod 644 /tmp/a3-message',
+    String.raw`PW=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^GATEWAY_PASSWORD=//p')`,
+    String.raw`OPENCLAW_GATEWAY_PASSWORD="$PW" su -m node -s /bin/sh -c 'HOME=/home/node OPENCLAW_STATE_DIR=/home/node/.openclaw OPENCLAW_CONFIG_PATH=/home/node/.openclaw/openclaw.json openclaw agent --agent main --message "$(cat /tmp/a3-message)" --json' 2>&1 | tail -c 600`,
     'rm -f /tmp/a3-message',
   ].join('\n'));
 }
 
 // Routing lines written after `sinceIso`, oldest first.
 export function routingLog(sinceIso: string): any[] {
-  const out = execFileSync('gcloud', ['logging', 'read', `resource.type="cloud_run_instance" AND jsonPayload.component="a3-router" AND timestamp>="${sinceIso}"`, '--project=csci-599-hw3', '--order=asc', '--format=json'], { encoding: 'utf8', shell: true, maxBuffer: 8 * 1024 * 1024 });
+  const out = gcloud('logging', 'read', `resource.type="cloud_run_instance" AND jsonPayload.component="a3-router" AND timestamp>="${sinceIso}"`, '--project=csci-599-hw3', '--order=asc', '--format=json');
   return JSON.parse(out).map((entry: any) => ({ timestamp: entry.timestamp, ...entry.jsonPayload }));
 }

@@ -1,0 +1,58 @@
+{
+  "environment": "cloud-run-instance job-assistant, laptop Ollama toggled",
+  "started_at": "2026-11-09T21:05:35.710Z",
+  "routing_log": [
+    {
+      "timestamp": "2026-11-09T21:05:50.237618Z",
+      "component": "a3-router",
+      "duration_ms": 848,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "1391d0a5-ddf0-4b9e-b7f5-5732c0a70067",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-09T21:05:50.236Z"
+    },
+    {
+      "timestamp": "2026-11-09T21:06:07.937962Z",
+      "component": "a3-router",
+      "duration_ms": 5629,
+      "model": "gpt-5.6-sol",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "2e513a42-47eb-4416-8162-29f5438e26d1",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "target": "openai",
+      "ts": "2026-11-09T21:06:07.936Z"
+    },
+    {
+      "timestamp": "2026-11-09T21:06:42.794031Z",
+      "component": "a3-router",
+      "model": null,
+      "ok": false,
+      "request_id": "658d24aa-b5fa-431d-9be9-78a6b3d5ee0f",
+      "route": "held",
+      "rule": "privacy_local_unavailable",
+      "target": "none",
+      "ts": "2026-11-09T21:06:42.792Z"
+    },
+    {
+      "timestamp": "2026-11-09T21:07:25.238726Z",
+      "component": "a3-router",
+      "duration_ms": 11711,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "1dc91c1d-1f37-4f8d-9747-9fe8ebcd86d7",
+      "route": "local",
+      "rule": "privacy_sensitive",
+      "target": "ollama",
+      "ts": "2026-11-09T21:07:25.236Z"
+    }
+  ],
+  "failures": [],
+  "status": "PASS"
+}

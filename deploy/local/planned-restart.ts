@@ -10,15 +10,14 @@
 //
 // The record is appended to evidence/48h-run/planned-restarts.jsonl. The 3-hour schedule
 // (deploy/local/restart-schedule.ps1) runs this script; the restart test (P6-3) runs it once.
-import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { gcloud } from './gcloud.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 const PROJECT = 'csci-599-hw3', REGION = 'us-west1', INSTANCE = 'job-assistant', BUCKET = 'gs://csci-599-hw3-agent-state';
 const INSTANCE_URL = `https://run.googleapis.com/v2/projects/${PROJECT}/locations/${REGION}/instances/${INSTANCE}`;
 const sleep = (ms: number) => new Promise<void>(done => setTimeout(done, ms));
-const gcloud = (...args: string[]) => execFileSync('gcloud', args, { encoding: 'utf8', shell: true, maxBuffer: 8 * 1024 * 1024 });
 const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
 const events = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=200', '--format=json'));
 
