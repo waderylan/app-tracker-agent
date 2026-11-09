@@ -52,6 +52,7 @@ export function renderConfig(runtime: any, env: Record<string, string | undefine
   if (env.GRADER_ORIGIN) {
     config.gateway.controlUi.allowedOrigins.push(env.GRADER_ORIGIN);
     config.gateway.auth.allowTailscale = true;
+    config.gateway.tailscale = { mode: 'serve' };
   }
   config.agents.defaults.workspace = runtime.paths.workspaceDir;
   config.channels.telegram.botToken = env.TELEGRAM_BOT_TOKEN ?? '';
@@ -86,7 +87,8 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   const graderOrigin = config.gateway?.controlUi?.allowedOrigins?.[1];
   require(equal(config.gateway?.controlUi?.allowedOrigins, graderOrigin === undefined ? [origin.origin] : [origin.origin, graderOrigin]), 'origin allowlist');
   const tailnetOrigin = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.ts\.net$/;
-  require(graderOrigin === undefined ? config.gateway.auth.allowTailscale !== true : tailnetOrigin.test(graderOrigin) && config.gateway.auth.allowTailscale === true, 'grader origin and Tailscale identity');
+  const managedServe = config.gateway.tailscale?.mode === 'serve';
+  require(graderOrigin === undefined ? config.gateway.auth.allowTailscale !== true && !config.gateway.tailscale : tailnetOrigin.test(graderOrigin) && config.gateway.auth.allowTailscale === true && managedServe, 'grader origin, Tailscale identity and managed Serve');
   require(Number.isInteger(config.gateway?.port) && config.gateway.port > 0 && config.gateway.port < 65536, 'port');
   require(config.agents?.defaults?.workspace === runtime.paths.workspaceDir, 'workspace');
   const telegram = config.channels?.telegram;
