@@ -78,3 +78,13 @@ test('local health reports up only when Ollama lists the model, and caches brief
   body = { models: [{ name: 'other' }] }; time = 12000;
   assert.equal(await health(), false);
 });
+
+test('internal sessions such as the startup probe are never routed or logged', async () => {
+  const r = rig(true);
+  const ctx = { runId: 'probe-run', sessionKey: 'agent:main:internal-session-effects:probe-openai-a3629611' };
+  assert.equal(await r.handlers.before_model_resolve({ prompt: 'Reply with the single word OK.' }, ctx), undefined);
+  assert.deepEqual(await r.handlers.before_agent_run({ prompt: 'This is confidential.' }, ctx), { outcome: 'pass' });
+  r.handlers.model_call_ended({ provider: 'openai', model: 'gpt-5.6-sol', outcome: 'completed' }, ctx);
+  r.handlers.agent_end({ success: true, durationMs: 1 }, ctx);
+  assert.deepEqual(r.lines, []);
+});

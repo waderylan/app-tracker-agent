@@ -56,6 +56,9 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
   const now = deps.now ?? (() => new Date());
   const runs = new Map<string, RunState>();
   const key = (ctx: any) => String(ctx?.runId ?? ctx?.sessionKey ?? 'unknown');
+  // Internal sessions, such as the startup OpenAI probe, run on the model their auth profile belongs to.
+  // Overriding them to another provider fails ("Auth profile ... is not configured for ollama"), so they are not routed.
+  const internal = (ctx: any) => /internal|probe/i.test(String(ctx?.sessionKey ?? ''));
   const record = (id: string, state: RunState, fields: object) => {
     runs.delete(id);
     write({ component: 'a3-router', ts: now().toISOString(), request_id: id, rule: state.rule, ...fields });
@@ -72,6 +75,7 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
   }
 
   api.on('before_model_resolve', async (event, ctx) => {
+    if (internal(ctx)) return undefined;
     const state = await decide(String(event?.prompt ?? ''), key(ctx));
     if (state.route === 'held') return undefined;
     const target = state.route === 'local' ? targets.local : targets.cloud;
@@ -79,6 +83,7 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
   });
 
   api.on('before_agent_run', async (event, ctx) => {
+    if (internal(ctx)) return { outcome: 'pass' };
     const id = key(ctx);
     const state = await decide(String(event?.prompt ?? ''), id);
     if (state.route !== 'held') return { outcome: 'pass' };
