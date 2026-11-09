@@ -33,7 +33,8 @@ async function waitFor<T>(what: string, timeoutMs: number, probe: () => Promise<
   throw new Error(`Timed out waiting for ${what}`);
 }
 
-export async function plannedRestart(note = 'planned') {
+// `whileStopped` runs after the shutdown receipt is verified and before the start, for changes that must be made while the instance is stopped.
+export async function plannedRestart(note = 'planned', whileStopped?: () => Promise<void> | void) {
   const record: any = { v: 1, note, requested_at: new Date().toISOString() };
   const before = events(`timestamp>="${new Date(Date.now() - 6 * 3600000).toISOString()}" AND jsonPayload.event="healthy"`).at(-1);
   record.old_boot_id = before?.jsonPayload.boot_id ?? null;
@@ -45,6 +46,8 @@ export async function plannedRestart(note = 'planned') {
   const receipt = JSON.parse(gcloud('storage', 'cat', `${BUCKET}/logs/${record.old_boot_id}/shutdown.json`, `--project=${PROJECT}`));
   gcloud('storage', 'cat', `${BUCKET}/${receipt.snapshot_path}/complete.json`, `--project=${PROJECT}`);
   record.shutdown_receipt = { ts: receipt.ts, snapshot_path: receipt.snapshot_path, snapshot_complete: true };
+
+  await whileStopped?.();
 
   // The v2 start request can return 200 and still leave the instance stopped,
   // so the request is repeated until the instance logs a boot of its own.
