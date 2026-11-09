@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-09T17:52:31.161Z",
+  "native_exit": 0,
+  "checks": {
+    "explicit_high_low_correct_values": true,
+    "original_briefing_evidence_restored": true
+  },
+  "source_revision_parent": "b615f71b03b923ffc230c4aba45bb1923166f9cf",
+  "practice_evidence": "weather-fahrenheit-2026-11-09-high-low-practice.json",
+  "deployed": false,
+  "pushed": false
+}

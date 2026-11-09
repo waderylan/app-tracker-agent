@@ -1058,7 +1058,7 @@ Tool list stays short for speed on the local fallback (Deployment Reference note
 
 ### 10.6 Weather
 
-- L59: weather forecasts and briefing temperatures use Fahrenheit (°F). The client requests Fahrenheit from Open-Meteo and keeps its cache separate from older Celsius entries.
+- L59: weather forecasts and briefing temperatures use Fahrenheit (°F), with explicit high and low labels rather than a numeric range. The client requests Fahrenheit from Open-Meteo and keeps its cache separate from older Celsius entries.
 - OpenClaw's bundled `weather` skill instructs the model to call `web_fetch` against wttr.in and falls back to `curl`, which is a shell command through `exec`. It has no tool and does not use Open-Meteo (V, github.com/openclaw/openclaw skills/weather/SKILL.md). With `exec` denied and `web_fetch` not allowed it cannot work, so it is not installed (A32).
 - `weather_forecast` is a custom plugin tool. It calls the Open-Meteo forecast API for Los Angeles. The briefing calls the same function directly.
 - Open-Meteo free tier: non-commercial use; 600 calls per minute, 5,000 per hour, 10,000 per day, applied per IP address and application; data is CC BY 4.0 (V, open-meteo.com/en/terms). The terms do not address server-side use explicitly (P). The README documents source, license, and limits. Forecasts are cached for the day so shared Cloud Run egress addresses stay under the limits. If the call fails, the briefing says so.
