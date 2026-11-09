@@ -8,7 +8,7 @@ Tailnet
   auth key: reusable, non-ephemeral, preauthorized, tag:hw3-agent, 90 days; stored as a new version of secret a3-tailscale-auth (value not printed)
   device a3-agent.tail2e3666.ts.net: created 2026-11-09T23:02:46Z, key expiry disabled; same device and address 100.72.159.10 after two later image updates
 
-Instance (image sha256:9fbc9743..., boot 775a45bc)
+Instance (image sha256:9fbc9743..., boot 775a45bc; rechecked on boot b137961a after the final status check was fixed)
   gateway.tailscale.mode "serve", gateway.auth.allowTailscale true, controlUi.allowedOrigins holds https://a3-agent.tail2e3666.ts.net
   /var/run/tailscale/tailscaled.sock links to the daemon socket
   tailscale serve status: foreground route https://a3-agent.tail2e3666.ts.net:443 / -> http://127.0.0.1:43677 (OpenClaw's managed listener)

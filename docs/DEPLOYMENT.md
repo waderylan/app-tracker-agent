@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-09T21:10Z**. Source `028537b` (branch `phase/6`) runs at the immutable image below, generation 22. The new boot `f6c2afe7-349a-4c65-b40a-3c92568b9735` restores state and passes the startup checks (eleven tools, five scheduled jobs, cloud OAuth inference). Per-request routing is live: the four video requests route local, cloud, held and local ([live evidence](../evidence/routing/agent-routing-live.json)), and cold/warm local tool turns complete ([latency evidence](../evidence/routing/agent-latency.json)). The official 48-hour window has not started.
+Last live check: **2026-11-09T23:54Z**. Source `8f32f09` (branch `phase/6`) runs at the immutable image below. Boot `b137961a-c141-45de-986d-a9b4c81d3c81` restores state, passes the startup checks and reports `grader_access_ready`. Per-request routing, grader access over Tailscale and the restart/persistence test are verified ([routing](../evidence/routing/agent-routing-live.json), [grader access](../evidence/checks/grader-access.txt), [restart test](../evidence/persistence/restart-test.txt)). A one-day trial runs from 2026-11-10T00:10Z ([report](../reports/phase6-mini-soak.md)). The official 48-hour window has not started.
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-09T21:10Z**. Source `028537b` (branch `phase/6`) runs
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Branch `phase/6`; the running image is built from commit `028537b`. |
-| Latest verified healthy boot | `f6c2afe7-349a-4c65-b40a-3c92568b9735` |
+| Implementation checkout | Branch `phase/6`; the running image is built from commit `8f32f09`. |
+| Latest verified healthy boot | `b137961a-c141-45de-986d-a9b4c81d3c81` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:888c588edba620c22842b8b9e696b8430cc03b7476eeb546f57a6bb7e2e089e7
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:0b5eaf2fc86fda46a9e9848433b5975d886795afac84cea939e700930294b018
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
