@@ -55,7 +55,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | A31 | Web search as `research_search` over Tavily | assumed (owner changed provider) | 10.5 |
 | A32 | Weather as a custom tool | assumed | 10.6 |
 | A33 | Tool allowlist by name, Tool Search off | assumed | 8.2 |
-| A34 | Grader gateway handling | assumed | 8.9 |
+| A34 | Grader gateway handling (access method: L58) | assumed | 8.9 |
 | A35 | Pinned image with plugin built in | assumed | 4.10 |
 | A36 | Cloud Run probes and restart policy | assumed | 4.8 |
 | A37 | Share of invites with calendar invitations | assumed | SIMULATOR_SPEC 10.2 |
@@ -69,7 +69,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | A45 | Ledger crash recovery | assumed | 6.8 |
 | A46 | `deadline_kind` derivation | assumed | 6.7 |
 | A47 | Transition table fixes | assumed | 6.5, 6.6 |
-| A48 | Boot-ID exports, SIGTERM flush, OAuth profile, Tailscale key | assumed | 12.3, 8.3, 4.7, 4.9 |
+| A48 | Boot-ID exports, SIGTERM flush, OAuth profile, Tailscale key (key type: L58) | assumed | 12.3, 8.3, 4.7, 4.9 |
 | A49 | Native command restriction; sender-ID fallback | assumed | 8.8 |
 | A50 | Self-check fallback without a model probe | assumed | 8.2 |
 | A51 | Simulator reductions and first-pass targets | assumed | SIMULATOR_SPEC 4.2, 5, 13 |
@@ -138,6 +138,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L55 | Shared NIM answer-format enforcement and safe rejection diagnostics | 5.2 |
 | L56 | Compact NIM output and bounded whitespace-loop recovery | 5.2 |
 | L57 | Phase 5 completion by owner acceptance of existing results | 11.1 |
+| L58 | Local Gemma document (`Assignment3_local_Gemma.pdf`): Tailscale grader access, per-request routing log in Cloud Logging, single local Gemma video | 4.7, 5.8, 8.9, 11.5, 12.2, 12.5 |
 | L59 | Fahrenheit weather output | 10.6 |
 
 ## 1. Overview
@@ -200,7 +201,9 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | Test-data restriction (2.3) | L3, L36; `SIMULATOR_SPEC.md` | Persona doc, simulator logs |
 | Rate-limit simulation (3.3) | L29; section 5.7 | Flag documentation, routing log with `simulated: true` |
 | Routing logged with property and success (3.3) | Section 5.8 | Routing logs |
-| Both models run in demo (5) | Sections 5.1, 11.5 | Demo video |
+| Both models run in demo (5; Local Gemma PDF Part 4) | Sections 5.1, 11.5; L58 | Local Gemma video |
+| Routing log in Cloud Logging for every request, README private-task policy (Local Gemma PDF Parts 0, 3) | Section 5.8; L58 | `gcloud logging read` output in the video, README |
+| Grader access through Tailscale share (Local Gemma PDF Part 2) | Section 8.9; L58 | Brightspace comments |
 | Full agent turn latency (3.7) | Section 5.9, 11.4 | Performance report |
 | Concurrent-write safety (4.5) | Section 4.6 | Writer table, audit |
 | Bucket persistence (4.2) | Section 4.6 | Restart test |
@@ -209,7 +212,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | Performance report: 3+ task types (5.4) | Section 11.4 | `reports/performance-comparison.md` |
 | Personalization Profile (5.5) | Section 9 | `workspace/SOUL.md`, `USER.md`, `IDENTITY.md` |
 | Process Log (5.6) | Owner-written | `PROCESS_LOG.md` |
-| Demo video, five items (5.7) | Section 11.5 | MP4 |
+| Demo video, five items (5.7), delivered as the single 12-minute local Gemma video | Section 11.5; L58 | MP4 |
 | Advanced integration, 10% (7.2) | L6, section 10.7 | ClawHub URL, pinned version, install transcript |
 | Grader access (5) | L37; section 8.9 | Brightspace submission |
 
@@ -411,7 +414,7 @@ Rules:
 - A local TCP forwarder (A20) exposes the laptop's Ollama as a local `baseUrl` without `/v1`. The pipeline and OpenClaw's Ollama provider both use it.
 - The laptop exposes Ollama through Tailscale Serve to loopback, not on the LAN or public network. Tailnet ACLs restrict the cloud tag to laptop TCP 11434. Preflight checks effective grants and denies access from unauthorized devices where available.
 - The first deployed inference request records the responding model identity and the routing line.
-- Tailscale uses a tagged ephemeral auth key with an ACL by tag (A48). Daemon repair preserves its private state on container-local disk; a full container boot authenticates separately. That state is excluded from snapshots.
+- L58: Tailscale uses a tagged, reusable, non-ephemeral auth key with an ACL by tag. The key expires no earlier than the end of grading (at most 90 days) and is read as `tailscale-authkey:latest`. `tailscaled` state is kept at `--state=<durable mount>/tailscale/tailscaled.state`, so the machine keeps its name across restarts (an ephemeral key or `--state=mem:` returns as `a3-cloud-agent-1`, `-2` and breaks the grader link). The state is excluded from snapshots and evidence exports (F78, P).
 - L51: the supervisor checks the forwarded model-list endpoint every 30 seconds. Three transport failures require a fresh failed check and no explicit offline-peer status before one daemon/forwarder repair. Verify the path and completed inference afterward. A failed repair triggers a graceful container shutdown with a snapshot. Missing models, HTTP/application errors and a peer explicitly reported offline do not trigger network repair. Repairs have a three-hour cooldown within the running supervisor; this is separate from planned restarts.
 - The NIM and OpenAI paths are verified separately.
 
@@ -564,6 +567,14 @@ Agent-turn routing (OpenAI versus Ollama):
 - Evidence is OpenClaw's own logs: `[model-fetch]` lines (provider, model, status, latency; debug level, so `OPENCLAW_DEBUG_MODEL_TRANSPORT=1` or debug log level is set, V), failover warnings (`Model request failed`, `model-fallback/decision`), and the `openclaw.model.failover` metric attributes (from, to, reason; V).
 - Logs are written to `/tmp/openclaw/openclaw-YYYY-MM-DD.log` and pruned after 24 hours (V). The `logexport` job copies them to the bucket hourly, and that copy is the evidence. `logging.consoleStyle: json` also prints JSON to stdout for Cloud Logging (F55, V).
 - If a test shows the logs lack provider, model, latency, or failover reason, a plugin hook on `model_call_started` and `model_call_ended` (catalog V, signature U) logs them to `routing-agent-YYYY-MM-DD.jsonl`, one writer.
+
+Request routing log (L58, Local Gemma PDF Parts 0, 3, 4):
+
+- Every agent request writes one structured JSON line to stdout or stderr, which Cloud Run sends to Cloud Logging. Fields: timestamp, route (`local`, `cloud` or `held`), rule or reason, model, success. No message text.
+- The routing-log command is `gcloud logging read` with a `jsonPayload` filter and `--freshness=30m --order=desc` (both fixed by the Local Gemma PDF), showing those five fields as a table. The reference form is `jsonPayload.component="a3-router"` with `rule`, `target`, `model`, `ok`. Field names may differ.
+- The logged route for a private request while Gemma is unavailable must equal the policy in the README (13.21). The README must not claim private tasks never leave the laptop unless code enforces it.
+- Requests 1-4 of the video (11.5) need a per-request route on the deployed agent: simple to local Gemma, reasoning to the cloud model, private to local Gemma. The agent-turn evidence above records only primary-versus-fallback model use; the mechanism for this routing is open (13.22).
+- The router notices Gemma going down or coming back within about 30 s. Rehearse the delay before recording.
 
 ### 5.9 Ollama
 
@@ -923,8 +934,17 @@ Research results (docs.openclaw.ai/web/control-ui/connect-and-pair, /gateway/con
 
 Decisions:
 
-- Grading does not depend on a live gateway. The submission ZIP carries an evidence bundle (A34).
-- Graders receive the gateway URL and password through Brightspace. The owner uses the current host-access and pairing procedure in [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing).
+- L58: graders test the live agent on their own, at any time in the grading window, usually while the laptop is off. The agent keeps running and unchanged until regrades close, answers non-private tasks through the cloud model when Gemma is unavailable, and has no restart or redeploy in the window. The submission ZIP carries an evidence bundle (A34).
+- L58 access method (Local Gemma PDF Part 2): one HTTPS link on the tailnet, `https://<machine>.<tailnet>.ts.net/`, opens the OpenClaw chat with no token and no device pairing (F78, P).
+  - Tailscale admin: HTTPS Certificates enabled; MagicDNS on.
+  - ACL: `tagOwners` for the agent tag, and a grant from `autogroup:member` and `autogroup:shared` to the agent tag with `"ip": ["tcp:443"]`, never `*`. The cloud-tag-to-laptop `tcp:11434` grant stays.
+  - Auth key: non-ephemeral, section 4.7.
+  - Startup, after `tailscale up`: link the private socket to `/var/run/tailscale/tailscaled.sock` (writable by the container user), then `tailscale serve --bg --https=443 http://127.0.0.1:<gateway port>`.
+  - Config: `gateway.auth.allowTailscale: true`; `gateway.controlUi.allowedOrigins` is the exact `https://<machine>.<tailnet>.ts.net`, no trailing slash. Run `openclaw config validate`.
+  - Test from the owner's tailnet before sharing, and test one restart: the machine name stays `a3-cloud-agent`.
+  - Share only the agent machine, never the laptop, with a reusable invite link created close to the deadline (unused links expire after 30 days, F79, P).
+  - The share link and agent URL go to Brightspace comments only (never repo, README or video), with the test email and calendar logins from `docs/assignment/Assignment3_local_Gemma_scripts/CloudRunSettings.txt`. Test accounts have 2-Step Verification off so a grader can sign in from a new device.
+- Whether the Cloud Run password and pairing path remains alongside the Tailscale link, and how the application gate relates to Tailscale identity, is open (13.23). The owner's current host-access and pairing procedure is in [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing).
 - Telegram: real grader IDs are added to `allowFrom` at submission; the approver list does not change.
 - Credentials are tested from outside the network before submission and rotated after grading.
 
@@ -1139,6 +1159,18 @@ For `reports/performance-comparison.md`:
 
 ### 11.5 Demo video mapping
 
+L58: the demo is one Zoom-recorded MP4 of at most 12 minutes (audio optional). It is named `Assignment3-CSCI599-<USC username>.mp4` and uploaded to the Brightspace Assignment #3 folder. The script is `Assignment3_local_Gemma.pdf` Part 4 (16 steps; the commands and messages are in `docs/assignment/Assignment3_local_Gemma_scripts/OpenClaw/Video_Steps.txt`). It must show, in order:
+
+1. Windows Product ID, then the running OpenClaw version from the instance startup log.
+2. `ollama list` with the Gemma 4 model, and `tailscale serve status` showing `tcp:11434 -> 127.0.0.1:11434`.
+3. Four requests in the deployed agent's dashboard (not `ollama run`): simple with Ollama on (local), reasoning with Ollama on (cloud), private with Ollama quit (held or cloud, per the README), private with Ollama restarted (local). Show Ollama off by `curl` and back on by `ollama list`, waiting for the router each time.
+4. The routing log (5.8) with all four lines and no message text, then `ollama ps` with Gemma loaded.
+5. A messaging-app exchange on the desktop (Telegram desktop or Discord).
+6. The morning briefing delivered by its job (run-now if off-schedule), a proactive alert arriving unprompted for a test meeting created 35-40 minutes before recording, and the end-of-day recap delivered (run-now allowed).
+7. No secrets, share links or `.env` content on screen; no restart or redeploy during recording.
+
+The rows below map the original five items to their sources.
+
 | Required item | Source |
 | --- | --- |
 | Morning briefing delivered | Live from the 48-hour run, or a manual `briefing` run; replay footage is labeled |
@@ -1170,6 +1202,7 @@ L52: P6-1 records pass/fail, UTC check time and artifact paths for the setup gui
 - Finish a preliminary soak with no unresolved setup failures. Freeze the image, models and configuration before recording the official window.
 - Seed locally with notifications suppressed. Upload journal, ledger and routing logs together. Live mode has no replay clock. The simulator's fixed showcase placement must match the window.
 - Configure the grader stand-in in allowFrom, outside approverIds. Test external access after restore; snapshots clear device pairing, so approve required devices before the window.
+- L58, before recording and again near the deadline: renew the Google sign-in of the test account (Testing-mode tokens expire after 7 days with `invalid_grant`); have the agent opened in Chrome within the last day; rehearse the 16 recording steps once; keep the laptop on, plugged in and awake. Before submission: restart once and confirm the Tailscale machine name is unchanged (8.9); turn off 2-Step Verification on the test accounts.
 
 ### 12.3 During the window
 
@@ -1196,10 +1229,35 @@ Export immediately after the window using both recorded bounds. Verify the bucke
 ### 12.5 Failure behavior
 
 - Gemma unreachable: queue; no cloud fallback for private work.
+- Gemma unreachable, agent chat (L58): non-private requests are answered by the cloud model. The private-request policy (held or cloud) is open (13.21).
 - NIM 429 or failure: provisional Gemma classification (section 5.5).
 - Telegram send failure: the pipeline retries next run; the notice keeps its idempotency key.
 - Gmail auth failure: health alert; `poll` skips.
 - Overlapping `poll`: lock; skip is logged.
+
+### 12.6 Submission
+
+L58. The Brightspace Assignment #3 folder receives the video and a Comments block. The single ZIP of the description (section 5) is part of the submission unless 13.25 decides otherwise. The due date is in `SCOPE.md`.
+
+- Video: `Assignment3-CSCI599-<USC username>.mp4`, at most 12 minutes, recorded per 11.5.
+- ZIP: `firstname_lastname_a3.zip` with the README at the root. It holds source, deployment evidence, `security/AUDIT.md`, `reports/performance-comparison.md`, the personalization files, `PROCESS_LOG.md` and `.env.example`. It excludes secrets, operational backups, the share link and the account registry.
+- Comments block, from `docs/assignment/Assignment3_local_Gemma_scripts/CloudRunSettings.txt` (OpenClaw section): Tailscale share link, agent URL, test email account and password, test calendar account and password. The block goes to Brightspace only.
+- Test accounts are class-only with made-up data, with 2-Step Verification off.
+
+Grader-readiness checks, each recorded with a UTC time in `evidence/checks/submission-checklist.txt`:
+
+1. The agent URL opens the chat from a tailnet member with no token or pairing prompt (8.9), after one restart with the machine name unchanged.
+2. The invite link was created within the last few days, is reusable, and shares only the agent machine.
+3. A non-private message gets a cloud answer while the laptop's Ollama is off.
+4. The test-account Google sign-in was renewed within the last 7 days and email and calendar calls succeed.
+5. A test meeting planted on the test calendar produces the proactive alert.
+6. The README states the private-task policy, and the routing log shows the same route for a private request with Ollama off (5.8).
+7. A grep of the repo, README, ZIP and video for the share link, passwords, API keys and tokens finds none.
+8. `PROCESS_LOG.md` is complete, written by the owner, and in the ZIP root.
+9. The video plays, lasts at most 12 minutes, begins with the device ID and shows the four routed requests.
+10. The agent is running; no restart or redeploy is scheduled until regrades close.
+
+After submission: keep the agent and laptop setup unchanged until regrades close. Rotate the supplied credentials after grading if the accounts stay in use. Revoking the Tailscale share is optional after grades post.
 
 ## 13. Open questions
 
@@ -1225,6 +1283,11 @@ Priority order.
 18. Jev evaluate shape and observed pricing are resolved (F70); billing/credit-exhaustion behavior remains U (F71).
 19. Whether the Jev gate passes (T2 bars) and whether its probabilities are calibrated (A53). The answer decides the primary classifier and the escalation rule, and is recorded in this spec.
 20. Configurable SIGTERM grace on Instances (F68).
+21. Agent-chat policy for a private request while Gemma is unavailable: held (not sent anywhere) or cloud fallback. Either is acceptable to the assignment. Held matches 7.0 and 12.5. The choice goes in the README, and the routing log must show it (5.8).
+22. Mechanism for per-request agent routing and the Cloud Logging record (5.8): a plugin hook, a routing layer in front of the gateway, or another path. Interacts with L28 and the Backlog item "agent-turn routing hook".
+23. Grader path: the application gate on port 8080 removes Tailscale identity headers (8.9), while `allowTailscale` needs the gateway to verify `tailscale whois`. Open: the Serve target (gateway or gate), whether the Cloud Run password and pairing path stays, and how R10 changes when graders hold Tailscale operator access.
+24. Tailscale state on the durable mount holds the node private key (4.7). Open: audit wording and whether the bucket mount's access suffices.
+25. Whether the Brightspace submission is the video plus comments only, or the video plus the single ZIP of the description (section 5). The Local Gemma PDF names only the video and comments; the description names the ZIP.
 
 ## Appendix A: Platform fact register
 
@@ -1307,3 +1370,5 @@ Priority order.
 | F75 | Native Ollama requests use params.num_ctx or model contextTokens; contextWindow alone is metadata. params.think controls native thinking | Pinned image /app/docs/providers/ollama/advanced.md; assignment/Assignment_3_Setup_Recommendations.pdf section 4.2 | V (pinned documentation and evidence/checks/native-ollama-config.txt); U (deployed full tool-turn context measurement) |
 | F76 | NIM's `json_object` mode permits any valid JSON; exact answer fields require a supplied schema. The configured primary endpoint accepts strict `response_format.type=json_schema` and enforces a field value against a conflicting written instruction. It rejects array `uniqueItems` with HTTP 400. | NVIDIA structured-generation documentation; reports/development-evaluation-nim-format.md | P (primary endpoint T1–T3 and five production time/writing formats verified; backup-provider format support and hosted rollout unmeasured; complete output still subject to token limits) |
 | F77 | The configured primary can stall after a partial JSON answer and spend its output allowance on structural whitespace. A compact-JSON instruction completes the reproduced development case under the same allowance. Provider-specific whitespace parameters are not verified to enforce a bound on this hosted endpoint. | evidence/routing/phase5-final-repairs-nim-diagnostic-structure.json; phase5-final-repairs-whitespace-compact.json | P (one exposed development case diagnosed; broad model-quality improvement and deployment unmeasured) |
+| F78 | OpenClaw 2026.10.9 admits a Tailscale Serve visitor with no token or pairing when `gateway.auth.allowTailscale` is true, `gateway.controlUi.allowedOrigins` holds the exact HTTPS origin, and `tailscale whois` works on the default socket path; `models.pricing` is not a valid key; use `models.catalogRefresh.enabled` | `docs/assignment/Assignment3_local_Gemma.pdf` Parts 0, 2 (instructor-tested) | P (not tested on this deployment) |
+| F79 | Unused Tailscale machine-share invite links expire after 30 days; an accepted grader keeps access; a reusable link serves several graders; an ephemeral auth key renames the machine after each restart | `docs/assignment/Assignment3_local_Gemma.pdf` Part 2 | P |
