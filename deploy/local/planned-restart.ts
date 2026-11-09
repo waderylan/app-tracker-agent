@@ -46,9 +46,18 @@ export async function plannedRestart(note = 'planned') {
   gcloud('storage', 'cat', `${BUCKET}/${receipt.snapshot_path}/complete.json`, `--project=${PROJECT}`);
   record.shutdown_receipt = { ts: receipt.ts, snapshot_path: receipt.snapshot_path, snapshot_complete: true };
 
-  record.start_requested_at = new Date().toISOString();
-  const response = await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}' });
-  if (!response.ok) throw new Error(`Start request failed: HTTP ${response.status}`);
+  // The v2 start request can return 200 and still leave the instance stopped,
+  // so the request is repeated until the instance logs a boot of its own.
+  record.start_attempts = 0;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    record.start_requested_at = new Date().toISOString();
+    record.start_attempts = attempt;
+    const response = await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!response.ok) { await sleep(20000); continue; }
+    const booting = await waitFor('a boot to begin', 360000, () => events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="state_restored"`)[0]).catch(() => undefined);
+    if (booting) break;
+  }
+  if (!events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="state_restored"`)[0]) throw new Error('The instance did not start after four attempts');
 
   const healthy = await waitFor('a new healthy boot', 1200000, () => events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="healthy"`).at(-1));
   record.new_boot_id = healthy.jsonPayload.boot_id;
