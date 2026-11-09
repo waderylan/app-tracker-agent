@@ -105,6 +105,8 @@ The tailnet policy permits the cloud agent tag to the laptop's Ollama TCP port. 
 
 Every agent chat request is routed by plugin hooks ([plugin/routing.ts](../plugin/routing.ts), policy in [router/agent-route.ts](../router/agent-route.ts)); the rules and the private-task policy are in the [README](../README.md#request-routing). The plugin needs `plugins.entries.job-assistant.hooks.allowConversationAccess` (set in the config template and checked at startup). The hook checks Ollama through the loopback forwarder on every request, so no setting changes when the laptop goes offline.
 
+Internal sessions, such as the startup OpenAI probe, are not routed or logged: they run on the model their auth profile belongs to, and an override to local Gemma fails the boot (`Auth profile ... is not configured for ollama`).
+
 One line per request is written to stdout as `jsonPayload.component="a3-router"`. Read it with [routing-log.ps1](../deploy/local/routing-log.ps1). Startup self-checks also appear in this log, for example a `cloud` line with `simple_task_local_unavailable` while the tunnel is still starting.
 
 Live checks that drive the deployed agent from the laptop (they quit and start the laptop's Ollama; run them outside the 48-hour window):
