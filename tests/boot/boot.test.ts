@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
+import { sep } from 'node:path';
 import { createConnection } from 'node:net';
-import { createGate, waitForStartup, monitorHealth, proxyHeaders } from '../../deploy/boot.ts';
+import { createGate, waitForStartup, monitorHealth, proxyHeaders, tailscalePaths } from '../../deploy/boot.ts';
 import { openAIProfiles } from '../../deploy/auth.ts';
 
 test('proxy attribution uses its socket peer and fixed origin, never incoming identity claims', () => {
@@ -109,4 +110,13 @@ test('closing the gate closes established websocket tunnels', { timeout: 5000 },
     const closed = new Promise<void>(done => client.once('close', () => done()));
     await gate.close(); await closed;
   } finally { client.destroy(); await gate.close(); for (const socket of backendSockets) socket.destroy(); await new Promise<void>(r => backend.close(() => r())); }
+});
+
+test('Tailscale identity lives on the durable mount and its socket on local disk', () => {
+  const paths = tailscalePaths({ stateDir: '/home/node/.openclaw', bucketDir: '/mnt/agent-state' });
+  const posix = (path: string) => path.split(sep).join('/');
+  assert.equal(posix(paths.state), '/mnt/agent-state/tailscale/tailscaled.state');
+  assert.equal(posix(paths.socket), '/home/node/.openclaw/tailscale/tailscaled.sock');
+  assert.ok(paths.args.includes(`--state=${paths.state}`) && paths.args.includes(`--socket=${paths.socket}`));
+  assert.ok(!paths.args.includes('--state=mem:'));
 });

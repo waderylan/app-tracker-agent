@@ -57,6 +57,12 @@ export function monitorHealth(url: string, unhealthy: () => void, { intervalMs =
   return () => clearInterval(timer);
 }
 
+export function tailscalePaths({ stateDir, bucketDir }: { stateDir: string; bucketDir: string }) {
+  const socket = join(stateDir, 'tailscale/tailscaled.sock');
+  const state = join(bucketDir, 'tailscale/tailscaled.state');
+  return { socket, state, args: ['--tun=userspace-networking', '--socks5-server=127.0.0.1:1055', `--state=${state}`, `--socket=${socket}`] };
+}
+
 export function proxyHeaders(headers: Record<string, string | string[] | undefined>, peer: string, publicOrigin: string) {
   const clean = Object.fromEntries(Object.entries(headers).filter(([key]) => !/^(forwarded|x-real-ip|x-forwarded-.*|tailscale-.*)$/i.test(key)));
   const origin = new URL(publicOrigin);
@@ -180,12 +186,13 @@ export async function runBoot(env = process.env) {
   };
   process.once('SIGTERM', () => void shutdown(0));
   process.once('SIGINT', () => void shutdown(0));
-  const socket = join(stateDir, 'tailscale/tailscaled.sock');
+  const { socket, state, args: tailscaledArgs } = tailscalePaths({ stateDir, bucketDir });
   const startNetwork = async () => {
     checkpoint();
     await mkdir(dirname(socket), { recursive: true, mode: 0o700 });
+    await mkdir(dirname(state), { recursive: true, mode: 0o700 });
     await rm(socket, { force: true });
-    tailscaled = spawn('tailscaled', ['--tun=userspace-networking', '--socks5-server=127.0.0.1:1055', `--state=${join(stateDir, 'tailscale/tailscaled.state')}`, `--socket=${socket}`], { env: childEnv, stdio: 'inherit' });
+    tailscaled = spawn('tailscaled', tailscaledArgs, { env: childEnv, stdio: 'inherit' });
     let failed = false;
     tailscaled.on('error', () => { failed = true; });
     let ready = false;
