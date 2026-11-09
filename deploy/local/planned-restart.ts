@@ -1,0 +1,72 @@
+// One planned clean restart of the cloud instance, with its record (PRODUCT_SPEC 12.3, A29).
+//
+//   node deploy/local/planned-restart.ts [--note TEXT]
+//
+// Steps, each recorded with its UTC time:
+//   1. request the stop and wait for the instance to report stopped
+//   2. read the shutdown receipt and the completed snapshot named in it
+//   3. start through the v2 API (the SDK's start command does not resume the instance)
+//   4. wait for a new boot that restored state and reports healthy
+//
+// The record is appended to evidence/48h-run/planned-restarts.jsonl. The 3-hour schedule
+// (deploy/local/restart-schedule.ps1) runs this script; the restart test (P6-3) runs it once.
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, mkdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const root = resolve(import.meta.dirname, '../..');
+const PROJECT = 'csci-599-hw3', REGION = 'us-west1', INSTANCE = 'job-assistant', BUCKET = 'gs://csci-599-hw3-agent-state';
+const INSTANCE_URL = `https://run.googleapis.com/v2/projects/${PROJECT}/locations/${REGION}/instances/${INSTANCE}`;
+const sleep = (ms: number) => new Promise<void>(done => setTimeout(done, ms));
+const gcloud = (...args: string[]) => execFileSync('gcloud', args, { encoding: 'utf8', shell: true, maxBuffer: 8 * 1024 * 1024 });
+const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
+const events = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=200', '--format=json'));
+
+async function instanceState(): Promise<any> {
+  return (await fetch(INSTANCE_URL, { headers: { Authorization: `Bearer ${token()}` } })).json();
+}
+
+async function waitFor<T>(what: string, timeoutMs: number, probe: () => Promise<T | undefined> | T | undefined): Promise<T> {
+  for (const started = Date.now(); Date.now() - started < timeoutMs; await sleep(15000)) {
+    const value = await probe();
+    if (value !== undefined) return value;
+  }
+  throw new Error(`Timed out waiting for ${what}`);
+}
+
+export async function plannedRestart(note = 'planned') {
+  const record: any = { v: 1, note, requested_at: new Date().toISOString() };
+  const before = events(`timestamp>="${new Date(Date.now() - 6 * 3600000).toISOString()}" AND jsonPayload.event="healthy"`).at(-1);
+  record.old_boot_id = before?.jsonPayload.boot_id ?? null;
+
+  gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet');
+  await waitFor('the instance to stop', 600000, async () => JSON.stringify(await instanceState()).includes('INSTANCE_STOPPED') || undefined);
+  record.stopped_at = new Date().toISOString();
+
+  const receipt = JSON.parse(gcloud('storage', 'cat', `${BUCKET}/logs/${record.old_boot_id}/shutdown.json`, `--project=${PROJECT}`));
+  gcloud('storage', 'cat', `${BUCKET}/${receipt.snapshot_path}/complete.json`, `--project=${PROJECT}`);
+  record.shutdown_receipt = { ts: receipt.ts, snapshot_path: receipt.snapshot_path, snapshot_complete: true };
+
+  record.start_requested_at = new Date().toISOString();
+  const response = await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}' });
+  if (!response.ok) throw new Error(`Start request failed: HTTP ${response.status}`);
+
+  const healthy = await waitFor('a new healthy boot', 1200000, () => events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="healthy"`).at(-1));
+  record.new_boot_id = healthy.jsonPayload.boot_id;
+  record.healthy_at = healthy.timestamp;
+  const restored = events(`jsonPayload.boot_id="${record.new_boot_id}" AND jsonPayload.event="state_restored"`)[0];
+  record.state_restored = restored?.jsonPayload.restored === true;
+  record.new_boot_differs = record.new_boot_id !== record.old_boot_id;
+  record.result = record.state_restored && record.new_boot_differs ? 'PASS' : 'FAIL';
+
+  mkdirSync(join(root, 'evidence/48h-run'), { recursive: true });
+  appendFileSync(join(root, 'evidence/48h-run/planned-restarts.jsonl'), JSON.stringify(record) + '\n');
+  console.log(JSON.stringify(record));
+  if (record.result !== 'PASS') process.exitCode = 1;
+  return record;
+}
+
+if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {
+  const note = process.argv.includes('--note') ? process.argv[process.argv.indexOf('--note') + 1] : 'planned';
+  plannedRestart(note).catch(error => { console.error(error.message); process.exitCode = 1; });
+}
