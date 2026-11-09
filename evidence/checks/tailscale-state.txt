@@ -13,5 +13,11 @@ Mount probe on instance job-assistant (boot 25a00604, image sha256:6dcbd66d...),
   created a 0700 directory, wrote a 0600 file by temp file then rename, replaced it by a second rename
   read back the second version, mode 600, owner 1000:1000, directory mode 700; probe files removed
 
-Not covered here: a deployed boot using the new path. That is run order step 4 in SCOPE.md.
+Deployed boot f6c2afe7 (image sha256:888c588e..., generation 22), checked 2026-11-09T21:10Z:
+  /mnt/agent-state/tailscale/tailscaled.state exists (mode 600, owner node, written 20:48Z by that boot)
+  /home/node/.openclaw/tailscale holds only tailscaled.sock
+  tailscale status on the laptop lists the node as active
+
+Naming: the node registered as a3-agent-1 because the previous ephemeral node a3-agent was still listed offline.
+A non-ephemeral key and a fresh state file (P6-10) register the node as a3-agent once the stale entry is gone.
 PASS

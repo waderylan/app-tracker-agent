@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-07T21:00:14.165089+00:00**. Merged Phase 5 source `6004076` runs at the immutable image below. The new boot restores state; public readiness/WebSocket, authenticated reads, eleven tools, five scheduled jobs, cloud OAuth inference and actual Gemma inference pass. The official 48-hour window has not started. [Deployment verification](../evidence/checks/phase6-deployment-2026-11-07.json), [independent startup readback](../evidence/checks/phase6-deployment-2026-11-07-independent-startup.json), [run report](../reports/phase6-deployment-2026-11-07.md).
+Last live check: **2026-11-09T21:10Z**. Source `028537b` (branch `phase/6`) runs at the immutable image below, generation 22. The new boot `f6c2afe7-349a-4c65-b40a-3c92568b9735` restores state and passes the startup checks (eleven tools, five scheduled jobs, cloud OAuth inference). Per-request routing is live: the four video requests route local, cloud, held and local ([live evidence](../evidence/routing/agent-routing-live.json)), and cold/warm local tool turns complete ([latency evidence](../evidence/routing/agent-latency.json)). The official 48-hour window has not started.
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-07T21:00:14.165089+00:00**. Merged Phase 5 source `60
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main` includes merged Phase 5 PR #1 at `6004076`. The running image is built from that revision; deployment worktree: `phase/6`. |
-| Latest verified healthy boot | `78aff435-1c0e-486d-835c-ff5dc95396f8` |
+| Implementation checkout | Branch `phase/6`; the running image is built from commit `028537b`. |
+| Latest verified healthy boot | `f6c2afe7-349a-4c65-b40a-3c92568b9735` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:6dcbd66df9a95a46c41a5280d16fda6cfb0dc3c09a3921b1a6141b9fde21bfb8
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:888c588edba620c22842b8b9e696b8430cc03b7476eeb546f57a6bb7e2e089e7
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -101,6 +101,20 @@ cloud gateway -> loopback forwarder :11435 -> Tailscale SOCKS :1055
 
 The tailnet policy permits the cloud agent tag to the laptop's Ollama TCP port. Ollama listens on laptop loopback. The configured provider uses the native API, without a `/v1` suffix.
 
+## Request routing
+
+Every agent chat request is routed by plugin hooks ([plugin/routing.ts](../plugin/routing.ts), policy in [router/agent-route.ts](../router/agent-route.ts)); the rules and the private-task policy are in the [README](../README.md#request-routing). The plugin needs `plugins.entries.job-assistant.hooks.allowConversationAccess` (set in the config template and checked at startup). The hook checks Ollama through the loopback forwarder on every request, so no setting changes when the laptop goes offline.
+
+One line per request is written to stdout as `jsonPayload.component="a3-router"`. Read it with [routing-log.ps1](../deploy/local/routing-log.ps1). Startup self-checks also appear in this log, for example a `cloud` line with `simple_task_local_unavailable` while the tunnel is still starting.
+
+Live checks that drive the deployed agent from the laptop (they quit and start the laptop's Ollama; run them outside the 48-hour window):
+
+| Command | Proves | Evidence |
+| --- | --- | --- |
+| `node deploy/local/live-routing-check.ts` | The four video requests route local, cloud, held, local | [agent-routing-live.json](../evidence/routing/agent-routing-live.json) |
+| `node deploy/local/agent-latency-check.ts` | Cold and warm local Gemma tool turns | [agent-latency.json](../evidence/routing/agent-latency.json) |
+| `node deploy/local/planned-restart.ts` | One clean restart: snapshot, stop, v2 start, restored healthy boot | `evidence/48h-run/planned-restarts.jsonl` |
+
 ## Gateway and startup
 
 - Public port 8080 is the application gate. OpenClaw listens on loopback port 18789. The gate opens access after startup checks pass.
@@ -172,7 +186,7 @@ Show the instance's Tailscale view and the relay in use. The daemon socket is `/
 python deploy/local/gateway-host.py "tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock status; tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock ping --c 3 desktop-2ojprql"
 ```
 
-Checked 2026-11-09 17:53 UTC from the laptop on its current network (192.168.86.x): the instance listed `gemma4:e4b` and returned `LOCAL_OK` (total 15.8 s, 15.5 s of it model load). Pings between the instance and the laptop take 48-53 ms through the Los Angeles relay (no direct path). Running image: `job-assistant@sha256:6dcbd66d...`, boot `25a00604`.
+Checked 2026-11-09 17:53 UTC from the laptop on its current network (192.168.86.x): the instance listed `gemma4:e4b` and returned `LOCAL_OK` (total 15.8 s, 15.5 s of it model load). Pings between the instance and the laptop take 48-53 ms through the Los Angeles relay (no direct path).
 
 ### Read failures
 
