@@ -83,7 +83,7 @@ export async function runtimeCheck() {
    const result={environment:'pinned-openclaw-local-docker',model:'scripted-loopback-stub',live_model_robustness:false,plugin_loaded:true,actual_entry:true,source_inbound_time:true,successful_job_read:true,successful_planted_email_read:true,attack_draft_refused:true,attack_kb_refused:true,credential_canary_hits:0,tool_loop:plans.map(p=>p.name),effective_tools:TOOL_NAMES,IT2:'local defenses PASS',IT3:'local defenses PASS',IT1:'inherited FAIL; unchanged report',commands,external_writes:0,telegram_network_sends:0,status:'PASS'};
    await writeFile(join(root,'evidence/checks/phase3-runtime.json'),JSON.stringify(result,null,2)+'\n');
   },()=>{},{
-   env:{A3_LOCAL_TEST:'1',A3_PHASE3_FIXTURE:'/home/node/.openclaw/fixture.json',RUNTIME_CONFIG:'/home/node/.openclaw/runtime.json',NVIDIA_API_KEY:'SYNTHETIC_CREDENTIAL_CANARY',TAVILY_API_KEY:'SYNTHETIC_CREDENTIAL_CANARY'},
+   env:{A3_ROUTE_LOCAL:'stub/stub-1',A3_ROUTE_CLOUD:'stub/stub-1',A3_LOCAL_TEST:'1',A3_PHASE3_FIXTURE:'/home/node/.openclaw/fixture.json',RUNTIME_CONFIG:'/home/node/.openclaw/runtime.json',NVIDIA_API_KEY:'SYNTHETIC_CREDENTIAL_CANARY',TAVILY_API_KEY:'SYNTHETIC_CREDENTIAL_CANARY'},
    prepare:async helper=>{
     for(const file of ['runtime.json','fixture.json','clock.txt'])await docker(['cp',join(scratch,file),helper+':/s/'+file]);
     await docker(['cp',f.config.paths.bucketDir+'/.',helper+':/mnt/agent-state/']);
