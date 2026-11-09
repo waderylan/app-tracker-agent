@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-09T17:51:21.592Z",
+  "scope": "Fahrenheit weather client, cache, briefing and skill; direct main commit and owner-requested Telegram practice",
+  "checks": {
+    "branch_is_main": true,
+    "head_unchanged_since_start": true,
+    "before_regressions_fail": true,
+    "after_checks_pass": true,
+    "existing_untracked_files_retained": true,
+    "original_briefing_evidence_preserved": true,
+    "actual_briefing_uses_fahrenheit": true,
+    "api_and_cache_use_fahrenheit": true,
+    "unrelated_edits_excluded_from_staging": true,
+    "practice_live_weather_and_telegram": true
+  },
+  "native_exits": {
+    "before": 1,
+    "after": 0
+  },
+  "source_sha256": {
+    "pipeline/src/adapters/weather.ts": "b1e11b79f8d60b6edda778ad1f9500fadccb94885c7f5883352757a6ae566b0f",
+    "pipeline/src/reports.ts": "dd819ada40ea51ca43418d56f21465f274959755cb93a7aa362b7b6386f20947",
+    "skills/weather/SKILL.md": "7c9d64beef91fbaf2045ae31e71cf2f4fc83288ccf874f35841bcc92998c7dbf",
+    "tests/phase3/tools-weather.test.ts": "f4747c39223001d9d187bf458862c84e06d262fc0cabf3057224a16380e822f4",
+    "tests/briefing/briefing.test.ts": "edb0621771df49b84b510d2f571a2410daf77aff65007c956e1fac94a8bd287e"
+  },
+  "provider_reference": {
+    "url": "https://open-meteo.com/en/docs",
+    "parameter": "temperature_unit=fahrenheit"
+  },
+  "live_calls": {
+    "open_meteo": true,
+    "telegram_owner": true,
+    "models": false,
+    "gmail_calendar": false
+  },
+  "deployed": false,
+  "pushed": false,
+  "preservation_note": "SCOPE.md and PRODUCT_SPEC.md receive concurrent Phase 6 edits during this task. Initial strict baseline equality is not a valid preservation check. The index contains only the weather documentation changes; current working documents are fingerprinted separately before committing.",
+  "practice_evidence": "weather-fahrenheit-2026-11-09-practice.json"
+}

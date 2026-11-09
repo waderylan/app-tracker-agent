@@ -60,7 +60,7 @@ Individual acceptance commands are in the P3 briefs in WORK.md. See [the local t
 
 ## Attribution
 
-Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Celsius and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.
+Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Fahrenheit (°F) and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.
 
 ## Remaining acceptance
 

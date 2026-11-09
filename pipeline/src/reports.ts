@@ -58,7 +58,7 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
   const targets=[...deadlines.map(d=>({at:d.at,description:`${d.company} ${d.kind}`})),...records.flatMap(r=>r.events.map(e=>({at:e.event_start,description:`${r.company} ${r.stage}`})))].filter(target=>Date.parse(target.at)>now.getTime());
   const schedule=scheduleView(state.events,today.since,today.until,targets),linked=new Set(records.flatMap(r=>r.events.map(e=>e.calendar_event_id)));
   let weather='Weather unavailable.';
-  try {const row=(await options.weather.forecast(1)).forecast[0];weather=`Los Angeles: ${row.low}–${row.high} °C; ${row.precipitation_chance}% precipitation; ${row.condition}. Source: Open-Meteo.`;}catch{}
+  try {const row=(await options.weather.forecast(1)).forecast[0];weather=`Los Angeles: ${row.low}–${row.high} °F; ${row.precipitation_chance}% precipitation; ${row.condition}. Source: Open-Meteo.`;}catch{}
   const cap=state.preferences.briefing_detail==='short'?3:5;
   const followups=state.mailAvailable?followupsDue(records,now,options.config.thresholds.followupDays).slice(0,cap).map(r=>`${r.company}, ${r.role} (${r.id}); last inbound ${localTime(r.last_inbound_at!)}.`):['Mail source unavailable; follow-up timing unavailable.'];
   const outreach=jobs.filter(e=>e.label==='outreach'&&state.records.has(e.record_id)).map(e=>({row:e,record:state.records.get(e.record_id)!,match:state.preferences.role_focus.includes(roleFamily(state.records.get(e.record_id)!.role))})).sort((a,b)=>Number(b.match)-Number(a.match)||a.record.company.localeCompare(b.record.company));

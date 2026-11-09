@@ -1,5 +1,13 @@
 # WORK
 
+## Fahrenheit weather: November 9, 2026
+
+- Owner request: use Fahrenheit and commit the change directly to main. Existing uncommitted assignment/documentation edits remain outside this commit.
+- Traceability: morning briefing/weather skill, PRODUCT_SPEC 3.3/10.6; L59 records the requested display unit. Allowed paths: pipeline/src/adapters/weather.ts, pipeline/src/reports.ts, skills/weather/SKILL.md, tests/phase3/tools-weather.test.ts, tests/briefing/briefing.test.ts, weather-only edits in README.md/docs/PRODUCT_SPEC.md, WORK.md and new evidence/checks/weather-fahrenheit-2026-11-09*; ignored scratch/weather-fahrenheit-2026-11-09/.
+- Acceptance: request Fahrenheit from Open-Meteo, return F metadata, keep old Celsius cache entries out of Fahrenheit results, display Fahrenheit in the actual briefing and align skill instructions. Run focused local checks, preserve their original fixture evidence, and stage only this change. The owner also requests one practice briefing: use live weather and clearly labeled empty email/calendar sample sections in isolated local state; send to the configured Telegram owner. No deployment, push, inference or Gmail/calendar write.
+- Review: weather client requests Fahrenheit and returns F metadata; a unit-specific cache prevents an existing Celsius cache from being reused. The morning briefing labels the values °F, and skill/README guidance agrees. Focused weather-tool/cache and actual-briefing checks fail before the fix and pass afterward (native exits 1 and 0). The generated briefing is captured separately and the original replay artifact is restored. [Validation](evidence/checks/weather-fahrenheit-2026-11-09.json). L59 records the owner decision. Existing assignment/documentation changes remain outside the commit. Production needs a later deployment of this source change; no push or deployment occurs in this task.
+- Practice: [Telegram delivery passes](evidence/checks/weather-fahrenheit-2026-11-09-practice.json), message 130. The updated production client and briefing generator run locally with live Los Angeles weather (61.2–88.7 °F). Other sections use an explicitly labeled empty sample dataset. No model call, Gmail/calendar access or production report marker changes occur. Concurrent Phase 6 documentation edits remain unstaged.
+
 ## P5 owner-accepted completion: November 7, 2026
 
 - Owner decision: Phase 5 is complete with the existing results. The request for additional Gemma/Jev runs is withdrawn. Invitation recall of 48/51 (94.1%), documented failures and the existing evidence are accepted for phase completion; no model calls are required.
