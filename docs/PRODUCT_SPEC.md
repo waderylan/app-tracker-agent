@@ -140,6 +140,9 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L57 | Phase 5 completion by owner acceptance of existing results | 11.1 |
 | L58 | Local Gemma document (`Assignment3_local_Gemma.pdf`): Tailscale grader access, per-request routing log in Cloud Logging, single local Gemma video | 4.7, 5.8, 8.9, 11.5, 12.2, 12.5 |
 | L59 | Fahrenheit weather output | 10.6 |
+| L60 | Agent chat: a private request while Gemma is down is held, not sent to any model | 5.8, 12.5 |
+| L61 | Grader access: Tailscale Serve to the gateway after readiness; the Cloud Run password and pairing path stays for the owner | 8.9 |
+| L62 | Brightspace submission: the video, the Comments block and the single ZIP | 12.6 |
 
 ## 1. Overview
 
@@ -570,11 +573,11 @@ Agent-turn routing (OpenAI versus Ollama):
 
 Request routing log (L58, Local Gemma PDF Parts 0, 3, 4):
 
-- Every agent request writes one structured JSON line to stdout or stderr, which Cloud Run sends to Cloud Logging. Fields: timestamp, route (`local`, `cloud` or `held`), rule or reason, model, success. No message text.
-- The routing-log command is `gcloud logging read` with a `jsonPayload` filter and `--freshness=30m --order=desc` (both fixed by the Local Gemma PDF), showing those five fields as a table. The reference form is `jsonPayload.component="a3-router"` with `rule`, `target`, `model`, `ok`. Field names may differ.
-- The logged route for a private request while Gemma is unavailable must equal the policy in the README (13.21). The README must not claim private tasks never leave the laptop unless code enforces it.
-- Requests 1-4 of the video (11.5) need a per-request route on the deployed agent: simple to local Gemma, reasoning to the cloud model, private to local Gemma. The agent-turn evidence above records only primary-versus-fallback model use; the mechanism for this routing is open (13.22).
-- The router notices Gemma going down or coming back within about 30 s. Rehearse the delay before recording.
+- Every agent request writes one structured JSON line to stdout, which Cloud Run sends to Cloud Logging. Fields: `component` (`a3-router`), `ts`, `request_id`, `route` (`local`, `cloud` or `held`; the model that answered), `rule`, `target` (provider or `none`), `model`, `ok`, and for answered requests `model_calls`, `duration_ms` and `fallback_from` (the decided route when another model answered, as after a provider failure). No message text.
+- The routing-log command is `deploy/local/routing-log.ps1`: `gcloud logging read` on `jsonPayload.component="a3-router"` with `--freshness=30m --order=desc` (both fixed by the Local Gemma PDF), printing time, `route`, `rule`, `model` and `ok`.
+- L60: a private request while Gemma is unavailable is held. The logged route is `held`, `target` is `none` and `ok` is false. The README states this policy and does not claim that private tasks never leave the laptop beyond what code enforces: private requests never take the cloud route, and a held request reaches no model.
+- L60 and the video's requests 1-4 (11.5) are implemented by OpenClaw plugin hooks in `plugin/routing.ts` with the policy in `router/agent-route.ts`. `before_model_resolve` overrides the provider and model per request, `before_agent_run` blocks a held request before any model reads it, and `agent_end` writes the log line. The rules are in README.md. `evidence/routing/agent-routing-local.json` records the four requests on the pinned gateway with stub models.
+- Each request checks Ollama directly (`/api/tags` lists the model, 3 s timeout, cached 5 s), so a change is noticed within 5 s plus the check. The supervisor repair loop (4.7) is separate and takes up to about 30 s.
 
 ### 5.9 Ollama
 
@@ -944,7 +947,7 @@ Decisions:
   - Test from the owner's tailnet before sharing, and test one restart: the machine name stays `a3-cloud-agent`.
   - Share only the agent machine, never the laptop, with a reusable invite link created close to the deadline (unused links expire after 30 days, F79, P).
   - The share link and agent URL go to Brightspace comments only (never repo, README or video), with the test email and calendar logins from `docs/assignment/Assignment3_local_Gemma_scripts/CloudRunSettings.txt`. Test accounts have 2-Step Verification off so a grader can sign in from a new device.
-- Whether the Cloud Run password and pairing path remains alongside the Tailscale link, and how the application gate relates to Tailscale identity, is open (13.23). The owner's current host-access and pairing procedure is in [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing).
+- L61: Tailscale Serve points at the gateway (port 18789) directly and starts after the readiness checks, because the application gate removes Tailscale identity headers. The gate and the Cloud Run password and pairing path stay for the owner; graders receive only the tailnet link. [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing) holds the owner pairing procedure.
 - Telegram: real grader IDs are added to `allowFrom` at submission; the approver list does not change.
 - Credentials are tested from outside the network before submission and rotated after grading.
 
@@ -1229,7 +1232,7 @@ Export immediately after the window using both recorded bounds. Verify the bucke
 ### 12.5 Failure behavior
 
 - Gemma unreachable: queue; no cloud fallback for private work.
-- Gemma unreachable, agent chat (L58): non-private requests are answered by the cloud model. The private-request policy (held or cloud) is open (13.21).
+- Gemma unreachable, agent chat (L58, L60): non-private requests are answered by the cloud model. A private request is held: it is not sent to any model, and the user receives the held message (5.8).
 - NIM 429 or failure: provisional Gemma classification (section 5.5).
 - Telegram send failure: the pipeline retries next run; the notice keeps its idempotency key.
 - Gmail auth failure: health alert; `poll` skips.
@@ -1237,7 +1240,7 @@ Export immediately after the window using both recorded bounds. Verify the bucke
 
 ### 12.6 Submission
 
-L58. The Brightspace Assignment #3 folder receives the video and a Comments block. The single ZIP of the description (section 5) is part of the submission unless 13.25 decides otherwise. The due date is in `SCOPE.md`.
+L58. The Brightspace Assignment #3 folder receives the video and a Comments block. The single ZIP of the description (section 5) is part of the submission (L62). The due date is in `SCOPE.md`.
 
 - Video: `Assignment3-CSCI599-<USC username>.mp4`, at most 12 minutes, recorded per 11.5.
 - ZIP: `firstname_lastname_a3.zip` with the README at the root. It holds source, deployment evidence, `security/AUDIT.md`, `reports/performance-comparison.md`, the personalization files, `PROCESS_LOG.md` and `.env.example`. It excludes secrets, operational backups, the share link and the account registry.
@@ -1283,11 +1286,11 @@ Priority order.
 18. Jev evaluate shape and observed pricing are resolved (F70); billing/credit-exhaustion behavior remains U (F71).
 19. Whether the Jev gate passes (T2 bars) and whether its probabilities are calibrated (A53). The answer decides the primary classifier and the escalation rule, and is recorded in this spec.
 20. Configurable SIGTERM grace on Instances (F68).
-21. Agent-chat policy for a private request while Gemma is unavailable: held (not sent anywhere) or cloud fallback. Either is acceptable to the assignment. Held matches 7.0 and 12.5. The choice goes in the README, and the routing log must show it (5.8).
-22. Mechanism for per-request agent routing and the Cloud Logging record (5.8): a plugin hook, a routing layer in front of the gateway, or another path. Interacts with L28 and the Backlog item "agent-turn routing hook".
-23. Grader path: the application gate on port 8080 removes Tailscale identity headers (8.9), while `allowTailscale` needs the gateway to verify `tailscale whois`. Open: the Serve target (gateway or gate), whether the Cloud Run password and pairing path stays, and how R10 changes when graders hold Tailscale operator access.
-24. Tailscale state on the durable mount holds the node private key (4.7). Open: audit wording and whether the bucket mount's access suffices.
-25. Whether the Brightspace submission is the video plus comments only, or the video plus the single ZIP of the description (section 5). The Local Gemma PDF names only the video and comments; the description names the ZIP.
+21. Resolved by L60 (5.8, 12.5).
+22. Resolved: OpenClaw plugin hooks route each request (5.8). `plugin/routing.ts` uses `before_model_resolve`, `before_agent_run`, `model_call_ended` and `agent_end`.
+23. Resolved by L61 (8.9).
+24. The Tailscale node private key sits in the durable bucket mount (4.7). The audit names it as a remaining risk: anyone with write access to the bucket can impersonate the node. Mitigation: the bucket is private (public access prevention enforced) and only the runtime service account has object admin.
+25. Resolved by L62: the video, the Comments block and the single ZIP are all submitted (12.6).
 
 ## Appendix A: Platform fact register
 

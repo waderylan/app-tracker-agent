@@ -66,3 +66,27 @@ Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Fahrenh
 ## Remaining acceptance
 
 [SCOPE.md](SCOPE.md) owns status. Phase 5 is complete by owner acceptance; [EVALUATION.md](EVALUATION.md) presents its results. Phase 6 attended checks, recovery rehearsal, preliminary soak, exact 48-hour window and final packaging remain open. [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines admission, restart and export acceptance. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.
+
+## Request routing
+
+Every agent chat request is routed by `router/agent-route.ts` through OpenClaw plugin hooks (`plugin/routing.ts`). Rules are checked in this order:
+
+| Rule | Condition | Route |
+| --- | --- | --- |
+| `privacy_sensitive` | Request has a privacy word (confidential, private, personal, sensitive, secret, password, passcode, bank, medical, ssn, social security) and local Gemma is up | local Gemma |
+| `privacy_local_unavailable` | Privacy word and local Gemma is down | **held** |
+| `long_context` | 8,000 characters or more | cloud model |
+| `reasoning_heavy` | Reasoning word (step by step, analyze, compare, evaluate, plan, explain why, why, derive, prove, trade-offs, pros and cons) | cloud model |
+| `simple_task` | 200 characters or fewer and local Gemma is up | local Gemma |
+| `simple_task_local_unavailable` | Same, local Gemma down | cloud model |
+| `default_cloud` | Anything else | cloud model |
+
+**Private-task policy (L60): while local Gemma is unavailable, a private request is held.** It is not sent to any model, and the user receives a message saying so. A private request never takes the cloud route. Local Gemma counts as available when Ollama on the laptop lists `gemma4:e4b`; the check runs on every request and is cached for 5 seconds. Other requests are answered by the cloud model when Gemma is down, so the agent keeps working while the laptop is off.
+
+One structured line per request goes to Cloud Logging (`jsonPayload.component="a3-router"`): `ts`, `route` (the model that answered: `local`, `cloud` or `held`), `rule`, `target`, `model`, `ok`, and when another model answered after a provider failure, `fallback_from`. Message text is never logged. Show the last 30 minutes, newest first:
+
+~~~powershell
+powershell deploy/local/routing-log.ps1
+~~~
+
+Local check of the four video requests on the pinned OpenClaw image (stub models): `node plugin/routing-check.ts`, evidence in [evidence/routing/agent-routing-local.json](evidence/routing/agent-routing-local.json).

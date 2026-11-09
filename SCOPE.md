@@ -138,7 +138,7 @@ Phase 6 takes the project from the built agent to a submitted assignment. Accept
 
 Gate: `evidence/checks/tailscale-state.txt`, `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `evidence/routing/failover-record.json`, `evidence/routing/agent-routing-log.txt`, `evidence/checks/grader-access.txt`, `evidence/demo/clawhub-install.txt`, `evidence/demo/demo.mp4`, `evidence/checks/submission-checklist.txt`, `PROCESS_LOG.md` (written by rwade), `security/AUDIT.md` and `reports/performance-comparison.md` complete.
 
-P6-10 to P6-12 come from `docs/assignment/Assignment3_local_Gemma.pdf` and the description's submission section (PRODUCT_SPEC L58, 12.6). They are required by the assignment and displace no Cut order entry. Open questions 13.21-13.25 block parts of them.
+P6-10 to P6-12 come from `docs/assignment/Assignment3_local_Gemma.pdf` and the description's submission section (PRODUCT_SPEC L58, 12.6). They are required by the assignment and displace no Cut order entry. Their decisions are locked as L60-L62.
 
 ### Run order
 
@@ -146,7 +146,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 
 | Step | Latest | Items | Who | Done when |
 | --- | --- | --- | --- | --- |
-| 1. Decide | 11-10 | 13.21 private-task policy, 13.23 grader path, 13.25 submission contents | owner | each answer is a locked decision in `docs/PRODUCT_SPEC.md` |
+| 1. Decide | 11-10 | L60 private-task policy (held), L61 grader path (Serve to the gateway), L62 submission contents (video, comments, ZIP) | owner | done: locked in `docs/PRODUCT_SPEC.md` |
 | 2. Build | 11-11 | P6-11 per-request routing and Cloud Logging record; P6-10 startup and config changes (non-ephemeral key, Serve, `allowTailscale`); P6-14 is done and step 4 deploys it | agents | local checks pass; `gcloud logging read` shows the five routing fields with no message text |
 | 3. Tailscale admin | 11-11 | P6-10 HTTPS certificates, ACL `tcp:443` grant, key stored as `tailscale-authkey:latest` | owner | admin settings match 8.9 and 4.7 |
 | 4. Deploy and freeze | 11-12 | One build and deploy of all changes (DEPLOYMENT.md "Deploy a change"); update DEPLOYMENT.md | agents with owner | running image readback matches the build; machine `a3-cloud-agent` is Connected |
@@ -169,8 +169,8 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
 | P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
-| P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | not started | yes |
-| P6-11 | Per-request routing (simple local, reasoning cloud, private local, held or cloud when Gemma is down) with Cloud Logging record, `gcloud logging read` command and README policy | Routing | 5.8; L58 | `evidence/routing/agent-routing-log.txt` | not started | yes |
+| P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | in progress | yes |
+| P6-11 | Per-request routing (simple local, reasoning cloud, private local, held or cloud when Gemma is down) with Cloud Logging record, `gcloud logging read` command and README policy | Routing | 5.8; L58 | `evidence/routing/agent-routing-log.txt` | in progress | yes |
 | P6-12 | Submission package: README policy check, ZIP, grader-readiness checks, Brightspace comment block, upload, hold until regrades close | Docs, Security | 8.9, 12.6; L58 | `evidence/checks/submission-checklist.txt` | not started | yes |
 | P6-13 | `PROCESS_LOG.md` written by Rylan Wade in the owner's own voice: AI tools used, development narrative of 200-300 words, AI-generated code attribution, verification narrative, what was learned | Docs | description section 6 | `PROCESS_LOG.md` | not started | yes |
 | P6-14 | Tailscale state on the durable mount: `tailscalePaths` keeps `tailscaled.state` under `/mnt/agent-state/tailscale` and the socket on local disk | Security | 4.7; L58; F79 | `evidence/checks/tailscale-state.txt` | done | no |
