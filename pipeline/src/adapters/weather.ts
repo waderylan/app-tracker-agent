@@ -30,10 +30,10 @@ export function createWeatherClient(options:{stateDir:string;clock?:{now():Date}
  const time=options.clock ?? clock(),dir=join(options.stateDir,'weather-cache');
  let pending:Promise<any>|undefined;
  async function load() {
-  const day=localDate(time.now()),file=join(dir,day+'.json');
+  const day=localDate(time.now()),file=join(dir,day+'-fahrenheit.json');
   const existing=await cached(file);if(existing)return existing;
   const url=new URL('https://api.open-meteo.com/v1/forecast');
-  for(const [k,v] of Object.entries({latitude:'34.0522',longitude:'-118.2437',timezone:'America/Los_Angeles',forecast_days:'7',daily:'temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code'}))url.searchParams.set(k,v);
+  for(const [k,v] of Object.entries({latitude:'34.0522',longitude:'-118.2437',timezone:'America/Los_Angeles',temperature_unit:'fahrenheit',forecast_days:'7',daily:'temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code'}))url.searchParams.set(k,v);
   const data=await boundedJson(url.href,{},options.fetch),d=data.daily;
   if(!d||!Array.isArray(d.time)||d.time.length<7||!['temperature_2m_max','temperature_2m_min','precipitation_probability_max','weather_code'].every(k=>Array.isArray(d[k])&&d[k].length===d.time.length))throw new Error('Invalid forecast');
   const forecast=d.time.slice(0,7).map((date:string,i:number)=>{
@@ -41,7 +41,7 @@ export function createWeatherClient(options:{stateDir:string;clock?:{now():Date}
    if(!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||![high,low,precipitation].every(v=>typeof v==='number'&&Number.isFinite(v))||high<low||precipitation<0||precipitation>100)throw new Error('Invalid forecast');
    return {date,high,low,precipitation_chance:precipitation,condition:condition(code)};
   });
-  const result={location:'Los Angeles',temperature_unit:'C',source:'Open-Meteo',license:'CC BY 4.0',forecast};
+  const result={location:'Los Angeles',temperature_unit:'F',source:'Open-Meteo',license:'CC BY 4.0',forecast};
   await saveCache(dir,file,result);return result;
  }
  return {async forecast(days:number) {

@@ -1,0 +1,33 @@
+CSCI 599 Assignment 3 - Settings for your grader
+Source: Assignment3_local_Gemma.pdf, Part 5 (Submit through Brightspace)
+
+Paste the block for YOUR platform into the Comments section of your
+Brightspace submission, with your own values. Submit these only through
+Brightspace: never put them in your repo, README or video.
+
+About the test email and calendar accounts (required):
+- Give the logins of the dedicated, class-only test accounts your agent uses
+  for email and calendar. Never your personal or USC account.
+- Your grader signs in to plant a test meeting (to check your proactive alert)
+  and, if you claim prompt-injection defense, a test email.
+- Make sure a grader can sign in from a new device without a code sent to
+  your phone (e.g. turn off 2-Step Verification on the test account).
+- Rotate these passwords after grading if you keep using the accounts.
+
+===== Hermes students =====
+
+Cloud Run URL:   https://xxxxxx.us-west1.run.app
+API Server Key:  your_api_server_key_here
+Test email account:     test-account@gmail.com
+Test email password:    your_test_email_password
+Test calendar account:  same as test email account (or: test-calendar@gmail.com)
+Test calendar password: same as test email password (or: your_test_calendar_password)
+
+===== OpenClaw students =====
+
+Tailscale share link:  https://login.tailscale.com/admin/invite/AbCdEf123...
+Agent URL:             https://a3-cloud-agent.tail1a2b3c.ts.net/
+Test email account:     test-account@gmail.com
+Test email password:    your_test_email_password
+Test calendar account:  same as test email account (or: test-calendar@gmail.com)
+Test calendar password: same as test email password (or: your_test_calendar_password)

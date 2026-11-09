@@ -10,7 +10,7 @@ WORK.md             briefs and review packets for the current phase
 README.md           setup, deployment, verification
 PROCESS_LOG.md      Rylan Wade's own reflection; leave as template
 docs/               DEPLOYMENT.md, PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md, PHASE0_FINDINGS.md, ACCOUNTS.md
-docs/assignment/    spec and deployment reference
+docs/assignment/    assignment text, local Gemma and video documents with scripts, deployment reference
 deploy/             Dockerfile, startup, gcloud, Tailscale, .env.example inputs
 workspace/          SOUL.md, USER.md, memory files (synthetic data only)
 skills/             agent skills

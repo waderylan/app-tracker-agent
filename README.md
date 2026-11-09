@@ -5,6 +5,7 @@
 - OpenClaw 2026.10.9 in one Google Cloud Run Instance, Telegram interface, synthetic William Ryan persona.
 - Local development requires Node >=22.18, npm and Docker. The digest-pinned container uses Node 24.22.1; dependencies are locked in package-lock.json.
 - Assignment sources: [description](docs/assignment/Assignment_3_Description.md), [deployment reference](docs/assignment/Deployment_Reference.pdf), and [setup recommendations](docs/assignment/Assignment_3_Setup_Recommendations.pdf). The setup guide adds no requirements.
+- Grader access and local Gemma video (due 2026-11-17): [local Gemma and grader access](docs/assignment/Assignment3_local_Gemma.pdf), [video instructions](docs/assignment/Assignment3_Video_Instructions.pdf) and [scripts](docs/assignment/Assignment3_local_Gemma_scripts/). Requirements are owned by [PRODUCT_SPEC.md L58](docs/PRODUCT_SPEC.md).
 
 ## Models
 
@@ -60,7 +61,7 @@ Individual acceptance commands are in the P3 briefs in WORK.md. See [the local t
 
 ## Attribution
 
-Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Celsius and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.
+Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Fahrenheit (°F) and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.
 
 ## Remaining acceptance
 

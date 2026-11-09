@@ -5,7 +5,7 @@ import { briefing } from '../../pipeline/src/reports.ts';
 import { pollFixture } from '../fixtures/phase2/poll.ts';
 import { fixtureMail,scriptedClient } from '../fixtures/phase2/models.ts';
 import { ModelError,cloudText } from '../../router/clients.ts';
-const weather={async forecast(){return {forecast:[{low:12,high:22,precipitation_chance:10,condition:'clear'}]};}};
+const weather={async forecast(){return {temperature_unit:'F',forecast:[{low:54,high:72,precipitation_chance:10,condition:'clear'}]};}};
 
 test('actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM',async()=>{
  const noise={...fixtureMail,id:'noise',messageId:'<private@bank.example>',from:'Bank <bank@bank.example>',threadId:'noise',body:'PRIVATE_FIXTURE_CANARY'};
@@ -21,6 +21,7 @@ test('actual briefing has ten ordered sections, source-time followups, private s
   assert.equal((await briefing(options)).skipped,false);
   const notice=(await readFile(f.telegramPath,'utf8')).trim().split('\n').map(line=>JSON.parse(line)).map(row=>row.text).join('\n');
   for(const title of ['1. Weather',"2. Today's schedule",'3. Free time','4. Deadlines','5. Job update','6. Follow-ups','7. Inbound outreach','8. Other mail','9. Pending approvals','10. New job emails'])assert.ok(notice.includes(title));
+  assert.match(notice,/High: 72 °F; low: 54 °F/);
   assert.match(notice,/PRIVATE_SUMMARY_ONLY/);assert.match(notice,/last inbound Nov 02/);assert.equal(nim.requests.length,1);
   assert.equal((await briefing(options)).reason,'already_sent');assert.equal(nim.requests.length,1);
   await mkdir('evidence/demo',{recursive:true});await writeFile('evidence/demo/replay-briefing.txt','Local actual briefing; synthetic poll/model responses and Telegram file sink.\n'+notice+'\nPASS\n');

@@ -1,10 +1,11 @@
-"""Open the HW3 host shell with Windows OpenSSH path quoting."""
+"""Open the HW3 host shell with Windows OpenSSH path quoting; arguments run as one remote command."""
 import os
 from pathlib import Path
 import runpy
 import shutil
 import sys
 
+remote_command = ' '.join(sys.argv[1:])
 command = ['gcloud', 'beta', 'run', 'instances', 'ssh', 'job-assistant', '--project=csci-599-hw3', '--region=us-west1', '--quiet']
 if os.name != 'nt':
     os.execvp('gcloud', command)
@@ -28,6 +29,8 @@ def quoted_build(self, env=None):
                 argument = field + '"' + Path(argument[len(prefix):]).as_posix() + '"'
                 break
         result.append(argument)
+    if remote_command:
+        result = ['-tt' if argument == '-t' else argument for argument in result] + [remote_command]
     return result
 
 original_escape = ssh._EscapeProxyCommandArg

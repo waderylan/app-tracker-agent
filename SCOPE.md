@@ -2,6 +2,10 @@
 
 This file holds the plan and its status. Product behavior is in `docs/PRODUCT_SPEC.md`, simulator behavior in `docs/SIMULATOR_SPEC.md`, the persona in `docs/PERSONA.md`, and the assignment text in `docs/assignment/`. Items here point to those files and do not restate them.
 
+## Deadline
+
+Assignment 3 is due Tuesday 2026-11-17 on Brightspace (submission time of day not stated in the assignment files). Late policy: two grace days across all assignments, then a 30% penalty (`docs/assignment/Assignment_3_Description.md` 7.3).
+
 ## Rules
 
 This file can grow. Changes follow `AGENTS.md` "Changing scope".
@@ -22,7 +26,7 @@ Rubric lines and weights: `docs/assignment/Assignment_3_Description.md` section 
 | Security implementation and audit | 15% | `security/AUDIT.md`, `plugin/`, `deploy/`, `tests/` | `evidence/isolation/`, `evidence/checks/` | in progress |
 | Skill integration and agent utility | 15% | `skills/`, `plugin/` | `evidence/demo/` | in progress |
 | Memory, personalization, scheduling | 15% | `workspace/`, `pipeline/`, `deploy/` | `evidence/persistence/`, `evidence/48h-run/` | in progress |
-| Code quality, documentation, demo | 10% | `README.md`, `PROCESS_LOG.md` (owner), `tests/` | `evidence/checks/`, `evidence/demo/` | in progress |
+| Code quality, documentation, demo | 10% | `README.md`, `PROCESS_LOG.md` (owner), `tests/`, local Gemma video (PRODUCT_SPEC L58, 11.5) | `evidence/checks/`, `evidence/demo/` | in progress |
 | Advanced integration | 10% | `skills/job-tracker/` | `evidence/demo/` | in progress |
 
 ## Minimum slice
@@ -130,9 +134,29 @@ Completion record: `evidence/checks/phase5-owner-acceptance-2026-11-07.json`. Or
 
 ### Phase 6: Run and package
 
-Acceptance follows PRODUCT_SPEC L51/L52, sections 12.2-12.4, and the instructor setup guide in docs/assignment/. Runtime cloud acceptance requires deployment and recovery rehearsal. No setup check substitutes for the official run.
+Phase 6 takes the project from the built agent to a submitted assignment. Acceptance follows PRODUCT_SPEC L51/L52, L58, sections 12.2-12.6, and the instructor setup guide in docs/assignment/. Runtime cloud acceptance requires deployment and recovery rehearsal. No setup check substitutes for the official run.
 
-Gate: `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `evidence/routing/failover-record.json`, `evidence/demo/clawhub-install.txt`, `evidence/demo/demo.mp4`, `security/AUDIT.md` and `reports/performance-comparison.md` complete.
+Gate: `evidence/checks/tailscale-state.txt`, `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `evidence/routing/failover-record.json`, `evidence/routing/agent-routing-log.txt`, `evidence/checks/grader-access.txt`, `evidence/demo/clawhub-install.txt`, `evidence/demo/demo.mp4`, `evidence/checks/submission-checklist.txt`, `PROCESS_LOG.md` (written by rwade), `security/AUDIT.md` and `reports/performance-comparison.md` complete.
+
+P6-10 to P6-12 come from `docs/assignment/Assignment3_local_Gemma.pdf` and the description's submission section (PRODUCT_SPEC L58, 12.6). They are required by the assignment and displace no Cut order entry. Open questions 13.21-13.25 block parts of them.
+
+### Run order
+
+The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-11-13 so that the window, export, video and packaging fit. Dates in the table are the latest start of each step. Agents write a `WORK.md` brief for each item before starting it; steps marked owner need rwade present.
+
+| Step | Latest | Items | Who | Done when |
+| --- | --- | --- | --- | --- |
+| 1. Decide | 11-10 | 13.21 private-task policy, 13.23 grader path, 13.25 submission contents | owner | each answer is a locked decision in `docs/PRODUCT_SPEC.md` |
+| 2. Build | 11-11 | P6-11 per-request routing and Cloud Logging record; P6-10 startup and config changes (non-ephemeral key, Serve, `allowTailscale`); P6-14 is done and step 4 deploys it | agents | local checks pass; `gcloud logging read` shows the five routing fields with no message text |
+| 3. Tailscale admin | 11-11 | P6-10 HTTPS certificates, ACL `tcp:443` grant, key stored as `tailscale-authkey:latest` | owner | admin settings match 8.9 and 4.7 |
+| 4. Deploy and freeze | 11-12 | One build and deploy of all changes (DEPLOYMENT.md "Deploy a change"); update DEPLOYMENT.md | agents with owner | running image readback matches the build; machine `a3-cloud-agent` is Connected |
+| 5. Pre-run checks | 11-12 | P6-3, P6-4, P6-5, P6-6, P6-10 restart test and owner-tailnet test | agents with owner | each item's evidence file exists and prints PASS |
+| 6. Preflight and soak | 11-13 | P6-1, P6-2 | agents | `evidence/48h-run/preflight.txt` admits the window; restart schedule installed |
+| 7. 48-hour window | 11-13 | P6-7 | owner starts; agents monitor | UTC start and end recorded; at least 48 elapsed hours; no unplanned change |
+| 8. Export and write-up | 11-15 | P6-7 export; P6-8 README (private-task policy), AUDIT, report; P6-13 PROCESS_LOG | agents for P6-8; owner writes P6-13 | evidence folders complete; README states the policy; `PROCESS_LOG.md` has all five sections in the owner's voice |
+| 9. Rehearse and record | 11-16 | P6-9 rehearsal, then the recording (11.5, 12.2 pre-recording list) | owner | one MP4 of at most 12 minutes, device ID first, no secrets |
+| 10. Package and submit | 11-17 | P6-12 | owner with agents | `evidence/checks/submission-checklist.txt` all PASS; upload confirmed in Brightspace |
+| 11. Hold | after submission | P6-12 | owner | agent stays running and unchanged until regrades close; credentials rotated after grading |
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -144,7 +168,12 @@ Gate: `evidence/48h-run/coverage.md`, `evidence/persistence/restart-test.txt`, `
 | P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
-| P6-9 | Demo, PROCESS_LOG (owner), ZIP, grader credentials | Docs | 11.5, 8.9 | `evidence/demo/demo.mp4` | not started | yes |
+| P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
+| P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | not started | yes |
+| P6-11 | Per-request routing (simple local, reasoning cloud, private local, held or cloud when Gemma is down) with Cloud Logging record, `gcloud logging read` command and README policy | Routing | 5.8; L58 | `evidence/routing/agent-routing-log.txt` | not started | yes |
+| P6-12 | Submission package: README policy check, ZIP, grader-readiness checks, Brightspace comment block, upload, hold until regrades close | Docs, Security | 8.9, 12.6; L58 | `evidence/checks/submission-checklist.txt` | not started | yes |
+| P6-13 | `PROCESS_LOG.md` written by Rylan Wade in the owner's own voice: AI tools used, development narrative of 200-300 words, AI-generated code attribution, verification narrative, what was learned | Docs | description section 6 | `PROCESS_LOG.md` | not started | yes |
+| P6-14 | Tailscale state on the durable mount: `tailscalePaths` keeps `tailscaled.state` under `/mnt/agent-state/tailscale` and the socket on local disk | Security | 4.7; L58; F79 | `evidence/checks/tailscale-state.txt` | done | no |
 
 Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-live-walkthrough.md). They do not complete the full Phase 6 gate or start the 48-hour window.
 
@@ -157,9 +186,9 @@ Agents prepare scripts unattended. The owner runs them in these sessions.
 | H1 Accounts and probes | 0 | P0-3 to P0-6 | Test Gmail, second test account, test calendar; GCP project and OAuth clients; `gog` auth; Telegram bots and a second Telegram account; NIM, Tavily, and Vercel AI Gateway keys (auto top-up off, spend limit set); Ollama models; Tailscale; OpenAI OAuth on the laptop; ClawHub login |
 | H2 First cloud deploy | 1 | P1-8 | Bucket, secrets, service account, Tailscale key and ACL, deploy, OAuth on the instance, pairing |
 | H3 Simulator and benchmark | 5 | P5-3, P5-5, P5-7 | 50-email review, first real delivery, scored runs, Gemma size decision |
-| H4 Pre-run | 6 | P6-3 to P6-6 | OAuth lifetime/refresh checks, stand-in refusal and approved test writes, seeding, full local-model turns, failover, recovery rehearsal, cloud attacks, pinned ClawHub install |
-| H5 48-hour run | 6 | P6-1, P6-7 | Passed preflight and preliminary soak; record UTC bounds; start live simulator and separate restart schedule |
-| H6 Packaging | 6 | P6-9 | Demo, PROCESS_LOG, ZIP, credentials through Brightspace |
+| H4 Pre-run | 6 | P6-3 to P6-6, P6-10, P6-11 | Tailscale admin (certs, ACL, key, share link); OAuth lifetime/refresh checks, stand-in refusal and approved test writes, seeding, full local-model turns, failover, recovery rehearsal, cloud attacks, pinned ClawHub install |
+| H5 48-hour run | 6 | P6-1, P6-2, P6-7 | Passed preflight and preliminary soak; record UTC bounds; start live simulator and separate restart schedule |
+| H6 Video and submission | 6 | P6-9, P6-12, P6-13 | PROCESS_LOG, rehearsal, recording, ZIP, Tailscale share link, test-account sign-in renewal, Brightspace upload |
 
 ## Cut order
 

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "started_at": "2026-11-09T17:50:36.999Z",
+  "completed_at": "2026-11-09T17:50:38.593Z",
+  "execution": "local updated production weather client and briefing generator",
+  "weather": {
+    "location": "Los Angeles",
+    "temperature_unit": "F",
+    "source": "Open-Meteo",
+    "license": "CC BY 4.0",
+    "forecast": [
+      {
+        "date": "2026-11-09",
+        "high": 88.7,
+        "low": 61.2,
+        "precipitation_chance": 0,
+        "condition": "cloudy"
+      }
+    ]
+  },
+  "telegram_message_ids": [
+    "130"
+  ],
+  "report_result": {
+    "skipped": false,
+    "date": "2026-11-09",
+    "chunks": 1
+  },
+  "email_calendar": "empty sample dataset; no account calls",
+  "production_schedule_modified": false,
+  "deployed": false
+}

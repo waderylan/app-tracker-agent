@@ -155,6 +155,25 @@ gcloud logging read 'resource.type="cloud_run_instance" AND resource.labels.inst
 
 Use the boot ID and stage to identify a check. Save raw diagnostic output in ignored `scratch/`; inspect and redact it before copying excerpts into evidence or chat. Record actual running-image readback before interpreting code changes.
 
+### Check the laptop path from the instance
+
+`deploy/local/gateway-host.py` runs its arguments as one command on the instance over the host shell. Without arguments it opens an interactive shell. The command runs as root in the container; the output ends with `Connection to cloud-run-default closed.` The "host identification has changed" and "Certificate invalid" lines are expected: each boot presents a new host key, and the helper sets `StrictHostKeyChecking=no`.
+
+List the models the instance sees through the tunnel, then run one completed local inference (the first call after Ollama starts loads the model for about 15 s):
+
+```powershell
+python deploy/local/gateway-host.py "curl -s -m 10 http://127.0.0.1:11435/api/tags | head -c 200"
+python deploy/local/gateway-host.py "curl -s -m 100 http://127.0.0.1:11435/api/chat -d '{`"model`":`"gemma4:e4b`",`"stream`":false,`"think`":false,`"messages`":[{`"role`":`"user`",`"content`":`"Reply with the single word LOCAL_OK`"}]}'"
+```
+
+Show the instance's Tailscale view and the relay in use. The daemon socket is `/home/node/.openclaw/tailscale/tailscaled.sock`:
+
+```powershell
+python deploy/local/gateway-host.py "tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock status; tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock ping --c 3 desktop-2ojprql"
+```
+
+Checked 2026-11-09 17:53 UTC from the laptop on its current network (192.168.86.x): the instance listed `gemma4:e4b` and returned `LOCAL_OK` (total 15.8 s, 15.5 s of it model load). Pings between the instance and the laptop take 48-53 ms through the Los Angeles relay (no direct path). Running image: `job-assistant@sha256:6dcbd66d...`, boot `25a00604`.
+
 ### Read failures
 
 List recent boot, watchdog and flush failures:
