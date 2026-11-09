@@ -1205,7 +1205,7 @@ L52: P6-1 records pass/fail, UTC check time and artifact paths for the setup gui
 - Finish a preliminary soak with no unresolved setup failures. Freeze the image, models and configuration before recording the official window.
 - Seed locally with notifications suppressed. Upload journal, ledger and routing logs together. Live mode has no replay clock. The simulator's fixed showcase placement must match the window.
 - Configure the grader stand-in in allowFrom, outside approverIds. Test external access after restore; snapshots clear device pairing, so approve required devices before the window.
-- L58, before recording and again near the deadline: renew the Google sign-in of the test account (Testing-mode tokens expire after 7 days with `invalid_grant`); have the agent opened in Chrome within the last day; rehearse the 16 recording steps once; keep the laptop on, plugged in and awake. Before submission: restart once and confirm the Tailscale machine name is unchanged (8.9); turn off 2-Step Verification on the test accounts.
+- L58, Google sign-in: Testing status ends a sign-in 7 days after consent, so both clients are renewed at least every 4 days (DEPLOYMENT.md "Google sign-in"; preflight checks the age). Also before recording: have the agent opened in Chrome within the last day, rehearse the 16 recording steps once, and keep the laptop on, plugged in and awake. Before submission: restart once and confirm the Tailscale machine name is unchanged (8.9); turn off 2-Step Verification on the test accounts.
 
 ### 12.3 During the window
 

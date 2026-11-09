@@ -49,6 +49,7 @@ scratch/            gitignored; one-off scripts and output
 - Future phase branches inherit the implementation recorded in that document; verify branch ancestry before creating the next worktree.
 - Check live state with the documented read-only commands before making changes. Evidence files prove a named run; they do not establish present health.
 - After a verified deployment change, update `docs/DEPLOYMENT.md` with the check time, running image and changed operating details. Keep credentials in the ignored account registry and secret stores. Other docs link to the deployment document instead of copying its operating instructions.
+- Google sign-in: the test account's Gmail and Calendar sign-in ends 7 days after consent (the OAuth app is in Testing status). Keep every sign-in under 4 days old through grading: run `node deploy/local/renew-google.ts age` before any deployment, live check, preflight, recording or submission step, and renew with `node deploy/local/renew-google.ts pipeline` and `simulator` when it exits 1. The consent click needs the owner. The procedure is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#google-sign-in).
 
 ## Changing scope
 

@@ -6,10 +6,12 @@
 // Evidence: evidence/48h-run/preflight.txt. It sends one short local inference through the
 // tunnel and reads logs and settings; it changes nothing. No secret value is printed.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gcloud } from './gcloud.ts';
 import { MODEL, root, onInstance, ollamaListsModel, routingLog } from './live-agent.ts';
+import { ownerEnv } from './owner-env.ts';
+import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
 
 const PROJECT = 'csci-599-hw3', INSTANCE = 'job-assistant', BUCKET = 'gs://csci-599-hw3-agent-state';
 const ORIGIN = 'https://job-assistant-533271794884.us-west1.run.app';
@@ -17,7 +19,6 @@ const AUTH_FLAGS = ['mail_auth_failure', 'calendar_source_failure', 'poll_failed
 
 const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
 const events = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=500', '--format=json'));
-const tailscaleApiKey = () => readFileSync(join(root, '../../hw3/deploy/.env'), 'utf8').match(/^TAILSCALE_API_KEY=(.*)$/m)?.[1];
 
 type Check = { name: string; run: () => Promise<string> | string };
 
@@ -62,7 +63,7 @@ const checks: Check[] = [
     const peers = Object.values<any>(JSON.parse(execFileSync('tailscale', ['status', '--json'], { encoding: 'utf8' })).Peer);
     const agent = peers.filter(peer => /^a3-agent/.test(peer.HostName) && peer.Online);
     if (agent.length !== 1) throw new Error(`online agent machines: ${agent.length}`);
-    const headers = { Authorization: `Bearer ${tailscaleApiKey()}` };
+    const headers = { Authorization: `Bearer ${ownerEnv('TAILSCALE_API_KEY')}` };
     const settings: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/settings', { headers })).json();
     const policy: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/acl', { headers: { ...headers, Accept: 'application/json' } })).json();
     if (settings.httpsEnabled !== true) throw new Error('HTTPS certificates are not enabled');
@@ -77,6 +78,11 @@ const checks: Check[] = [
     const failing = (latest.active_flags as string[]).filter(flag => AUTH_FLAGS.includes(flag));
     if (failing.length) throw new Error(`poll flags: ${failing.join(', ')} (renew the Google sign-in)`);
     return `latest ${latest.ts}`;
+  } },
+  { name: `Google sign-ins younger than ${MAX_AGE_DAYS} days (pipeline and simulator)`, run: () => {
+    const old = signInAges().filter(row => row.days >= MAX_AGE_DAYS);
+    if (old.length) throw new Error(`renew: ${old.map(row => `${row.client} ${row.days.toFixed(1)} days`).join(', ')} (node deploy/local/renew-google.ts)`);
+    return 'both fresh';
   } },
   { name: 'Routing log shows local, cloud and held routes in the last 24 hours', run: () => {
     const routes = new Set(routingLog(new Date(Date.now() - 24 * 3600000).toISOString()).map(line => line.route));

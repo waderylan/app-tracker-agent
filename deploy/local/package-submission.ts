@@ -9,12 +9,12 @@
 //
 // Output: scratch/submission/rylan_wade_a3.zip and evidence/checks/submission-checklist.txt.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './live-agent.ts';
+import { ownerSecrets } from './owner-env.ts';
 
 const ZIP_NAME = 'rylan_wade_a3.zip';
-const ENV_FILE = join(root, '../../hw3/deploy/.env');
 const SHAPES: [string, RegExp][] = [
   ['Tailscale auth key', /tskey-[A-Za-z0-9-]{10,}/],
   ['Tailscale share link', /login\.tailscale\.com\/admin\/invite\/[A-Za-z0-9]+/],
@@ -27,14 +27,9 @@ const SHAPES: [string, RegExp][] = [
 
 const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
-function secretValues(): string[] {
-  if (!existsSync(ENV_FILE)) throw new Error('The owner\'s deploy/.env is needed to search for literal secrets: ' + ENV_FILE);
-  return readFileSync(ENV_FILE, 'utf8').split('\n').map(line => line.match(/^[A-Z0-9_]*(KEY|SECRET|TOKEN|PASSWORD)[A-Z0-9_]*=(.+)$/)?.[2]?.trim()).filter((value): value is string => !!value && value.length >= 12);
-}
-
 export function packageSubmission() {
   const files = git('ls-files').split('\n').filter(Boolean);
-  const secrets = secretValues();
+  const secrets = ownerSecrets();
   const findings: string[] = [];
   const texts = new Map<string, string>();
   for (const file of files) {

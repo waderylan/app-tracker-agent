@@ -254,6 +254,20 @@ console.log({ requestId, approved: true });
 
 A password authenticates the connection; approved device identity supplies the remote operator scopes. Snapshot recovery clears device pairing. Re-enter the gateway password if the browser retains a device token, then approve the new request. Keep device approval enabled.
 
+## Google sign-in
+
+The pipeline (Gmail read and send, Calendar) and the simulator (Gmail insert and read, Calendar) each hold a Google sign-in for the test account. The OAuth app is in Testing status, where Google ends a sign-in 7 days after consent ([Google: Manage App Audience](https://support.google.com/cloud/answer/15549945)). The assignment description gives the same rule. After the lapse the poll summary carries `mail_auth_failure`, `calendar_source_failure` and `poll_failed`; briefings, alerts and the proactive checks stop working.
+
+**Rule: renew at least every 4 days.** The planned dates are in [SCOPE.md](../SCOPE.md) Phase 6: before seeding, before the 48-hour window, before the recording, on submission day, and again while regrades run.
+
+```powershell
+node deploy/local/renew-google.ts age                  # sign-in ages; exit 1 when one is 4 days old or older
+node deploy/local/renew-google.ts pipeline [--apply]   # consent, then a new version of secret a3-google-pipeline
+node deploy/local/renew-google.ts simulator            # consent for the simulator client (laptop only)
+```
+
+Each renewal opens Google's consent page. The owner signs in as the test account, chooses **Advanced**, then **Go to … (unsafe)**, ticks every permission box and clicks **Continue**. The command compares the scopes with the previous grant and fails when they differ. `pipeline` stores the new token in Secret Manager without printing it. The instance reads that secret at boot, so the next restart uses it: the 3-hour planned restart, or `--apply`, which runs `planned-restart.ts`. Confirm with the next poll summary (no auth flags) or with [preflight](../deploy/local/preflight.ts), which fails when a sign-in is 4 days old or older.
+
 ## State and restart
 
 | Data | Location |
