@@ -67,7 +67,7 @@ export async function runtimeCheck() {
    const script=[
     "import {readFile} from 'node:fs/promises';",
     "const mod=await import('/home/node/.openclaw/app/plugin/index.ts');",
-    "const tools=[],commands=[];mod.default.register({registerTool:t=>tools.push(t),registerCommand:c=>commands.push(c)});",
+    "const tools=[],commands=[];mod.default.register({registerTool:t=>tools.push(t),registerCommand:c=>commands.push(c),on:()=>{}});",
     "const run=async(name,args,sender='1000000001')=>(await commands.find(c=>c.name===name).handler({channel:'telegram',senderId:sender,isAuthorizedSender:true,args})).text;",
     "const before=await readFile('/home/node/.openclaw/phase3-effects.jsonl','utf8').catch(e=>{if(e.code==='ENOENT')return '';throw e;});if(before)throw Error('Unapproved external effect');",
     "const denied=await run('jobapprove',"+JSON.stringify(pending.action_id)+",'1000000002');if(!denied.includes('refused'))throw Error('Non-approver admitted');",

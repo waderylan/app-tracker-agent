@@ -44,7 +44,7 @@ export function createLocalHealth(options: { url: string; model: string; fetch?:
   };
 }
 
-type RunState = { route: Route; rule: string; model?: Target; calls: number; failedCalls: number };
+type RunState = { route: Route; rule: string; model?: Target; calls: number };
 
 type Api = { on: (hook: string, handler: (event: any, ctx: any) => any) => void };
 type Deps = { targets: RoutingTargets; localUp: () => Promise<boolean>; write: (line: object) => void; now: () => Date };
@@ -65,7 +65,7 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
     const existing = runs.get(id);
     if (existing) return existing;
     const decision = chooseRoute(prompt, await localUp());
-    const state: RunState = { ...decision, calls: 0, failedCalls: 0 };
+    const state: RunState = { ...decision, calls: 0 };
     runs.set(id, state);
     if (runs.size > 200) runs.delete(runs.keys().next().value!);
     return state;
@@ -90,7 +90,6 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
     const state = runs.get(key(ctx));
     if (!state) return;
     state.calls += 1;
-    if (event?.outcome !== 'completed' && event?.outcome !== 'ok' && event?.outcome !== 'success') state.failedCalls += 1;
     state.model = { provider: String(event?.provider), model: String(event?.model) };
   });
 
@@ -98,7 +97,8 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
     const id = key(ctx);
     const state = runs.get(id);
     if (!state) return;
-    const actual: Route = state.model ? (state.model.provider === targets.local.provider ? 'local' : 'cloud') : state.route;
+    const answeredLocally = state.model?.provider === targets.local.provider && state.model.model === targets.local.model;
+    const actual: Route = state.model ? (answeredLocally ? 'local' : 'cloud') : state.route;
     record(id, state, {
       route: actual,
       target: state.model?.provider ?? 'none',

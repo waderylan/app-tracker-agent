@@ -4,7 +4,7 @@ export type Recorded = { url: string; model: string; stream: boolean; tools: str
 
 const REPLY = "ok";
 
-export function startStub(port: number, markers: string[] = []) {
+export function startStub(port: number, markers: string[] = [], override?: (url: string) => { status: number; body: object } | undefined) {
   const requests: Recorded[] = [];
 
   const server = createServer(async (req, res) => {
@@ -12,6 +12,14 @@ export function startStub(port: number, markers: string[] = []) {
     for await (const chunk of req) chunks.push(chunk as Buffer);
     const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
     const url = req.url ?? "";
+
+    const forced = override?.(url);
+    if (forced) {
+      res.statusCode = forced.status;
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify(forced.body));
+      return;
+    }
 
     if (req.method === "GET" && url.endsWith("/models")) {
       res.setHeader("content-type", "application/json");
