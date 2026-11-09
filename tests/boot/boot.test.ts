@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { sep } from 'node:path';
 import { createConnection } from 'node:net';
-import { createGate, waitForStartup, monitorHealth, proxyHeaders, tailscalePaths } from '../../deploy/boot.ts';
+import { createGate, waitForStartup, monitorHealth, proxyHeaders, tailscalePaths, tailscaleServeArgs } from '../../deploy/boot.ts';
 import { openAIProfiles } from '../../deploy/auth.ts';
 
 test('proxy attribution uses its socket peer and fixed origin, never incoming identity claims', () => {
@@ -119,4 +119,9 @@ test('Tailscale identity lives on the durable mount and its socket on local disk
   assert.equal(posix(paths.socket), '/home/node/.openclaw/tailscale/tailscaled.sock');
   assert.ok(paths.args.includes(`--state=${paths.state}`) && paths.args.includes(`--socket=${paths.socket}`));
   assert.ok(!paths.args.includes('--state=mem:'));
+});
+
+test('grader Serve exposes only the gateway over HTTPS on the daemon socket', () => {
+  assert.deepEqual(tailscaleServeArgs('/home/node/.openclaw/tailscale/tailscaled.sock', 18789),
+    ['--socket=/home/node/.openclaw/tailscale/tailscaled.sock', 'serve', '--bg', '--https=443', 'http://127.0.0.1:18789']);
 });

@@ -33,3 +33,21 @@ test('rendered policy fails closed on relaxed tools, plugin, memory, channel and
   broadProxyTrust.gateway.trustedProxies.push('0.0.0.0/0');
   assert.throws(() => validateOpenClaw(broadProxyTrust, fresh()), /gateway proxy trust/);
 });
+
+test('grader access admits the tailnet origin with Tailscale identity only when configured', () => {
+  const env = { GATEWAY_PASSWORD: 'synthetic-password-32-characters-long', TELEGRAM_BOT_TOKEN: 'synthetic-token' };
+  const plain = renderConfig(fresh(), env);
+  assert.notEqual(plain.gateway.auth.allowTailscale, true);
+  assert.doesNotThrow(() => validateOpenClaw(plain, fresh()));
+  const graderOrigin = 'https://a3-agent.tail2e3666.ts.net';
+  const grader = renderConfig(fresh(), { ...env, GRADER_ORIGIN: graderOrigin });
+  assert.equal(grader.gateway.auth.allowTailscale, true);
+  assert.deepEqual(grader.gateway.controlUi.allowedOrigins, [grader.gateway.publicOrigin, graderOrigin]);
+  assert.doesNotThrow(() => validateOpenClaw(grader, fresh()));
+  const spoofed = structuredClone(grader);
+  spoofed.gateway.controlUi.allowedOrigins[1] = 'https://attacker.example';
+  assert.throws(() => validateOpenClaw(spoofed, fresh()), /grader origin/);
+  const identityWithoutOrigin = structuredClone(plain);
+  identityWithoutOrigin.gateway.auth.allowTailscale = true;
+  assert.throws(() => validateOpenClaw(identityWithoutOrigin, fresh()), /grader origin/);
+});

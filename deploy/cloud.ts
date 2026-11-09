@@ -4,11 +4,12 @@ import { STARTUP_TIMEOUT_MS } from './config.ts';
 
 export type CloudOptions = { project: string; region: string; bucket: string; image: string; instance: string };
 
-export function instanceManifest(options: CloudOptions, connection: { publicOrigin: string; ollamaHost: string }) {
+export function instanceManifest(options: CloudOptions, connection: { publicOrigin: string; ollamaHost: string; graderOrigin?: string }) {
   deploymentPlan(options);
   const origin = new URL(connection.publicOrigin);
   if (origin.origin !== connection.publicOrigin || origin.protocol !== 'https:' || !origin.hostname.startsWith(options.instance + '-') || !origin.hostname.endsWith(`.${options.region}.run.app`)) throw new Error('Use the instance HTTPS origin');
   if (!/^100\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.\d{1,3}\.\d{1,3}$/.test(connection.ollamaHost) && !/^[a-z0-9.-]+\.ts\.net$/.test(connection.ollamaHost)) throw new Error('Use the laptop tailnet address');
+  if (connection.graderOrigin !== undefined && !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.ts\.net$/.test(connection.graderOrigin)) throw new Error('Use the tailnet HTTPS origin');
   const secretEnv = {
     GATEWAY_PASSWORD: 'a3-gateway-password', TELEGRAM_BOT_TOKEN: 'a3-telegram-bot-token', TAILSCALE_AUTHKEY: 'a3-tailscale-auth',
     GOG_KEYRING_PASSWORD: 'a3-gog-keyring-password', NVIDIA_API_KEY: 'a3-nvidia-api-key', TAVILY_API_KEY: 'a3-tavily-api-key', AI_GATEWAY_API_KEY: 'a3-ai-gateway-api-key',
@@ -23,7 +24,7 @@ export function instanceManifest(options: CloudOptions, connection: { publicOrig
         name: 'assistant', image: options.image, ports: [{ containerPort: 8080 }], resources: { limits: { cpu: '2', memory: '2Gi' } },
         env: [
           ...Object.entries(secretEnv).map(([name, secret]) => ({ name, valueFrom: { secretKeyRef: { name: secret, key: 'latest' } } })),
-          ...Object.entries({ RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', GOOGLE_PIPELINE_FILE: '/run/secrets/google/pipeline.json', PUBLIC_ORIGIN: connection.publicOrigin, OLLAMA_TAILNET_HOST: connection.ollamaHost, GOG_KEYRING_BACKEND: 'file', NVIDIA_MODEL_ID: 'nvidia/nemotron-3.5-lightning-30b-a3b', NVIDIA_BACKUP_MODEL_ID: 'nvidia/nemotron-3.5-super-vl-120b-a12b', PHASE1_PROBES: '1' }).map(([name, value]) => ({ name, value })),
+          ...Object.entries({ RUNTIME_CONFIG: '/run/secrets/runtime/config.json', OPENAI_AUTH_FILE: '/run/secrets/openai/auth.json', GOOGLE_PIPELINE_FILE: '/run/secrets/google/pipeline.json', PUBLIC_ORIGIN: connection.publicOrigin, OLLAMA_TAILNET_HOST: connection.ollamaHost, ...(connection.graderOrigin ? { GRADER_ORIGIN: connection.graderOrigin } : {}), GOG_KEYRING_BACKEND: 'file', NVIDIA_MODEL_ID: 'nvidia/nemotron-3.5-lightning-30b-a3b', NVIDIA_BACKUP_MODEL_ID: 'nvidia/nemotron-3.5-super-vl-120b-a12b', PHASE1_PROBES: '1' }).map(([name, value]) => ({ name, value })),
         ],
         volumeMounts: [{ name: 'state', mountPath: '/mnt/agent-state' }, { name: 'runtime', mountPath: '/run/secrets/runtime' }, { name: 'openai', mountPath: '/run/secrets/openai' }, { name: 'google', mountPath: '/run/secrets/google' }, { name: 'canaries', mountPath: '/run/secrets/canaries' }],
         startupProbe: { httpGet: { path: '/startupz', port: 8080 }, timeoutSeconds: 3, periodSeconds: 5, failureThreshold: STARTUP_TIMEOUT_MS / 5000 },

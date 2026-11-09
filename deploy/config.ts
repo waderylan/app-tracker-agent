@@ -49,6 +49,10 @@ export function renderConfig(runtime: any, env: Record<string, string | undefine
   config.gateway.port = Number(env.PORT ?? 8080);
   config.gateway.publicOrigin = env.PUBLIC_ORIGIN ?? 'http://127.0.0.1:8080';
   config.gateway.controlUi.allowedOrigins = [config.gateway.publicOrigin];
+  if (env.GRADER_ORIGIN) {
+    config.gateway.controlUi.allowedOrigins.push(env.GRADER_ORIGIN);
+    config.gateway.auth.allowTailscale = true;
+  }
   config.agents.defaults.workspace = runtime.paths.workspaceDir;
   config.channels.telegram.botToken = env.TELEGRAM_BOT_TOKEN ?? '';
   config.channels.telegram.enabled = !!env.TELEGRAM_BOT_TOKEN;
@@ -79,7 +83,10 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   require(config.gateway?.terminal?.enabled === false && config.gateway?.tls?.enabled === false, 'terminal/TLS');
   const origin = new URL(config.gateway?.publicOrigin);
   require(origin.origin === config.gateway.publicOrigin && (origin.protocol === 'https:' || ['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname)), 'public origin');
-  require(equal(config.gateway?.controlUi?.allowedOrigins, [origin.origin]), 'origin allowlist');
+  const graderOrigin = config.gateway?.controlUi?.allowedOrigins?.[1];
+  require(equal(config.gateway?.controlUi?.allowedOrigins, graderOrigin === undefined ? [origin.origin] : [origin.origin, graderOrigin]), 'origin allowlist');
+  const tailnetOrigin = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.ts\.net$/;
+  require(graderOrigin === undefined ? config.gateway.auth.allowTailscale !== true : tailnetOrigin.test(graderOrigin) && config.gateway.auth.allowTailscale === true, 'grader origin and Tailscale identity');
   require(Number.isInteger(config.gateway?.port) && config.gateway.port > 0 && config.gateway.port < 65536, 'port');
   require(config.agents?.defaults?.workspace === runtime.paths.workspaceDir, 'workspace');
   const telegram = config.channels?.telegram;

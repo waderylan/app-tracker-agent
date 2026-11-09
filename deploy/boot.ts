@@ -1,7 +1,7 @@
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, writeFile, appendFile, cp, rm, lstat, statfs, realpath } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, appendFile, cp, rm, lstat, statfs, realpath, symlink } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
 import { createConnection } from 'node:net';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -61,6 +61,15 @@ export function tailscalePaths({ stateDir, bucketDir }: { stateDir: string; buck
   const socket = join(stateDir, 'tailscale/tailscaled.sock');
   const state = join(bucketDir, 'tailscale/tailscaled.state');
   return { socket, state, args: ['--tun=userspace-networking', '--socks5-server=127.0.0.1:1055', `--state=${state}`, `--socket=${socket}`] };
+}
+
+// Grader access (L58): an HTTPS link on the tailnet that opens the gateway chat.
+// OpenClaw identifies the visitor with `tailscale whois` on the default socket path, so
+// that path links to the daemon's private socket. Serve starts after the readiness checks.
+export const WHOIS_SOCKET_LINK = '/var/run/tailscale/tailscaled.sock';
+
+export function tailscaleServeArgs(socket: string, gatewayPort: number) {
+  return [`--socket=${socket}`, 'serve', '--bg', '--https=443', `http://127.0.0.1:${gatewayPort}`];
 }
 
 export function proxyHeaders(headers: Record<string, string | string[] | undefined>, peer: string, publicOrigin: string) {
@@ -187,6 +196,16 @@ export async function runBoot(env = process.env) {
   process.once('SIGTERM', () => void shutdown(0));
   process.once('SIGINT', () => void shutdown(0));
   const { socket, state, args: tailscaledArgs } = tailscalePaths({ stateDir, bucketDir });
+  let graderOpen = false;
+  const serveGateway = async () => {
+    try {
+      await mkdir(dirname(WHOIS_SOCKET_LINK), { recursive: true });
+      await rm(WHOIS_SOCKET_LINK, { force: true });
+      await symlink(socket, WHOIS_SOCKET_LINK);
+      await exec('tailscale', tailscaleServeArgs(socket, 18789), { env: childEnv, timeout: 60000, signal: startup.signal });
+      await event('grader_access_ready', { origin: env.GRADER_ORIGIN });
+    } catch { await event('grader_access_failed'); }
+  };
   const startNetwork = async () => {
     checkpoint();
     await mkdir(dirname(socket), { recursive: true, mode: 0o700 });
@@ -206,6 +225,7 @@ export async function runBoot(env = process.env) {
     await exec('tailscale', [`--socket=${socket}`, 'up', `--authkey=${env.TAILSCALE_AUTHKEY}`, '--hostname=a3-agent'], { env: childEnv, timeout: 60000, signal: startup.signal });
     checkpoint();
     forwarder = await startForwarder({ targetHost: env.OLLAMA_TAILNET_HOST! });
+    if (graderOpen) await serveGateway();
   };
   try {
     await mkdir(stateDir, { recursive: true, mode: 0o700 });
@@ -304,7 +324,8 @@ export async function runBoot(env = process.env) {
     await event('healthy', { local_test: local });
     checkpoint();
     gate.setReady(true);
-    stopMonitoring = monitorHealth('http://127.0.0.1:18789/healthz', () => { void event('gateway_unhealthy'); void shutdown(1); });
+    if (!local && env.GRADER_ORIGIN) { graderOpen = true; await serveGateway(); }
+    stopMonitoring =monitorHealth('http://127.0.0.1:18789/healthz', () => { void event('gateway_unhealthy'); void shutdown(1); });
     if (!local) {
       const checkNetwork = createNetworkRecovery({
         signal: startup.signal,

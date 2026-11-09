@@ -140,3 +140,12 @@ test('gateway probe observes health and WebSocket upgrade without claiming authe
     server.closeAllConnections(); await new Promise<void>(done => server.close(() => done()));
   }
 });
+
+test('grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin', () => {
+  const connection = { publicOrigin: 'https://a3-assistant-533271794884.us-west1.run.app', ollamaHost: '100.66.43.79' };
+  const graderOrigin = 'https://a3-agent.tail2e3666.ts.net';
+  const env = instanceManifest(cloud, { ...connection, graderOrigin }).spec.containers[0].env;
+  assert.ok(env.some(entry => entry.name === 'GRADER_ORIGIN' && entry.value === graderOrigin));
+  assert.ok(instanceManifest(cloud, connection).spec.containers[0].env.every(entry => entry.name !== 'GRADER_ORIGIN'));
+  assert.throws(() => instanceManifest(cloud, { ...connection, graderOrigin: 'https://attacker.example' }));
+});
