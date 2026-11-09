@@ -17,7 +17,8 @@ $name = 'A3-planned-restart'
 if ($Remove) { Unregister-ScheduledTask -TaskName $name -Confirm:$false; return }
 if (-not $Install -or -not $FirstRun) { throw 'Use -Install -FirstRun <local time> or -Remove' }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$action = New-ScheduledTaskAction -Execute 'node' -Argument 'deploy/local/planned-restart.ts --note scheduled' -WorkingDirectory $repo
+$node = (Get-Command node).Source
+$action = New-ScheduledTaskAction -Execute $node -Argument 'deploy/local/planned-restart.ts --note scheduled' -WorkingDirectory $repo
 $trigger = New-ScheduledTaskTrigger -Once -At $FirstRun -RepetitionInterval (New-TimeSpan -Hours 3)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 40)
 Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Settings $settings -Description 'Clean restart of the HW3 cloud instance every 3 hours' | Out-Null
