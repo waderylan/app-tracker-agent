@@ -198,7 +198,8 @@ export async function runBoot(env = process.env) {
   const checkGraderAccess = async () => {
     try {
       const { stdout } = await exec('tailscale', [`--socket=${socket}`, 'serve', 'status', '--json'], { env: childEnv, timeout: 15000, signal: startup.signal });
-      if (!JSON.stringify(JSON.parse(stdout).Web ?? {}).includes('127.0.0.1')) throw new Error('no Serve route');
+      // OpenClaw's managed route is a foreground entry whose handler proxies to its own loopback listener.
+      if (!stdout.includes('"Proxy": "http://127.0.0.1:')) throw new Error('no Serve route');
       await event('grader_access_ready', { origin: env.GRADER_ORIGIN });
     } catch { await event('grader_access_failed'); }
   };

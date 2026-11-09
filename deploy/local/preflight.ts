@@ -42,6 +42,13 @@ const checks: Check[] = [
     if (bad.length) throw new Error(`events: ${bad.map(row => row.jsonPayload.event).join(', ')}`);
     return `boot ${boot.slice(0, 8)}, healthy ${healthy.timestamp}`;
   } },
+  { name: 'Grader access: Serve route live and tailnet URL answers', run: async () => {
+    const out = onInstance('tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock serve status --json');
+    if (!out.includes('"Proxy": "http://127.0.0.1:')) throw new Error('no managed Serve route on the instance');
+    const status = (await fetch('https://a3-agent.tail2e3666.ts.net/')).status;
+    if (status !== 200) throw new Error(`tailnet URL status ${status}`);
+    return 'route present, URL 200';
+  } },
   { name: 'Grader access announced by the latest boot', run: () => {
     const healthy = events(`timestamp>="${new Date(Date.now() - 48 * 3600000).toISOString()}" AND jsonPayload.event="healthy"`).at(-1);
     const ready = events(`jsonPayload.boot_id="${healthy.jsonPayload.boot_id}" AND jsonPayload.event="grader_access_ready"`)[0];
