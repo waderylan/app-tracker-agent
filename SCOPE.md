@@ -149,6 +149,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | 1. Decide | 11-10 | L60 private-task policy (held), L61 grader path (Serve to the gateway), L62 submission contents (video, comments, ZIP) | owner | done: locked in `docs/PRODUCT_SPEC.md` |
 | 2. Build | 11-11 | P6-11 per-request routing and Cloud Logging record; P6-10 startup and config changes (non-ephemeral key, Serve, `allowTailscale`); P6-14 is done and step 4 deploys it | agents | local checks pass; `gcloud logging read` shows the five routing fields with no message text |
 | 3. Tailscale admin | 11-11 | P6-10 HTTPS certificates, ACL `tcp:443` grant, key stored as `tailscale-authkey:latest` | owner | admin settings match 8.9 and 4.7 |
+| 3a. Google sign-in | 11-10 | P6-1 | owner | Sign in again for the pipeline client; `poll_summary` carries no `mail_auth_failure` or `calendar_source_failure`. Setting the OAuth consent screen to In production stops the 7-day token expiry during grading. |
 | 4. Deploy and freeze | 11-12 | One build and deploy of all changes (DEPLOYMENT.md "Deploy a change"); update DEPLOYMENT.md | agents with owner | running image readback matches the build; machine `a3-cloud-agent` is Connected |
 | 5. Pre-run checks | 11-12 | P6-3, P6-4, P6-5, P6-6, P6-10 restart test and owner-tailnet test | agents with owner | each item's evidence file exists and prints PASS |
 | 6. Preflight and soak | 11-13 | P6-1, P6-2 | agents | `evidence/48h-run/preflight.txt` admits the window; restart schedule installed |
