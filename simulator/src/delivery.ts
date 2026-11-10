@@ -90,12 +90,13 @@ export function googleDelivery(targets: Targets, confirmation: { account?: strin
         if (existing) await command([...common, 'calendar', 'delete', targets.calendar, existing.id, '--force', '--send-updates', 'none']);
         return existing?.id ?? null;
       }
+      const zone = 'America/Los_Angeles';
       const mismatch = e.planted_case === 'invitation_time_mismatch' ? hour : 0;
       const description = artifact?.invitation_description ? render(artifact.invitation_description, e) : c.title;
-      const fields = ['--summary', c.title, '--from', iso(Date.parse(e.event_start!) + mismatch), '--to', iso(Date.parse(e.event_end!) + mismatch), '--timezone', 'America/Los_Angeles', '--description', description, '--send-updates', 'none'];
-      if (existing) return (await command([...common, 'calendar', 'update', targets.calendar, existing.id, ...fields])).event?.id ?? existing.id;
+      const fields = ['--summary', c.title, '--from', iso(Date.parse(e.event_start!) + mismatch), '--to', iso(Date.parse(e.event_end!) + mismatch), '--description', description, '--send-updates', 'none'];
+      if (existing) return (await command([...common, 'calendar', 'update', targets.calendar, existing.id, '--start-timezone', zone, '--end-timezone', zone, ...fields])).event?.id ?? existing.id;
       if (c.operation === 'update') throw new Error('Cannot reschedule a missing simulator invitation');
-      const result = await command([...common, 'calendar', 'create', targets.calendar, ...fields, '--private-prop', `simulator_id=${c.id}`]);
+      const result = await command([...common, 'calendar', 'create', targets.calendar, '--timezone', zone, ...fields, '--private-prop', `simulator_id=${c.id}`]);
       const id = result.event?.id ?? result.id;
       if (!id) throw new Error('Calendar create did not return an event ID');
       return id;
