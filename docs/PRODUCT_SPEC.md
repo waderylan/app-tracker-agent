@@ -144,6 +144,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L61 | Grader access: Tailscale Serve to the gateway after readiness; the Cloud Run password and pairing path stays for the owner | 8.9 |
 | L62 | Brightspace submission: the video, the Comments block and the single ZIP | 12.6 |
 | L63 | The preliminary soak is a rehearsal of the real procedure: seeded history, live simulator drip, restarts every 3 hours, scheduled reports. A passing rehearsal continues as the official window | 12.2, 12.3 |
+| L64 | Gmail is read once per message: the poll, tools, approvals and reports use message metadata kept in the journal (`mail_seen`). Gmail's per-minute quota cannot cover rereading a seeded inbox on every call | 4.3 |
 
 ## 1. Overview
 
@@ -353,7 +354,7 @@ Owner's laptop (never deployed): simulator core (+ localhost web UI)
 
 ### 4.3 Per-email data flow
 
-1. `poll` lists Gmail messages not in the ledger. Each gets a ledger entry (`claimed`).
+1. `poll` lists Gmail messages newer than two days before the newest `mail_seen` row and fetches those without one, writing their metadata and time review to the journal (L64). Each unprocessed message gets a ledger entry (`claimed`).
 2. The raw message is fetched into memory.
 3. Deterministic triage (sender domain rules, tracked-thread replies). Decided: job. Undecided: Gemma triage.
 4. Not job: Gemma writes a one-line summary, stored in the journal. The raw body is dropped.
