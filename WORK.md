@@ -25,6 +25,10 @@
 | 12 | Windows restart task blocked | Installing a scheduled task persists on the laptop and needs the owner's approval | The rehearsal uses scheduled prompts in the agent session; the task script stays ready | this branch |
 | 13 | Preflight failed after UTC midnight and coverage would miss data | Journal files are named by Pacific date, the tools used UTC dates | Coverage enumerates the Pacific days of a UTC window; preflight reads yesterday and today by Pacific date | 103742e |
 | 14 | First seed run ended after 424 deliveries with "gog calendar operation failed (2)" | gog 0.47.1 `calendar update` has no `--timezone` (only `--start-timezone` and `--end-timezone`); the reschedule event is the only update in the plan | `simulator/src/delivery.ts` passes the timezone flags that each command accepts; the seed resumes from its saved state | 5f4bba0 |
+| 15 | Seed polls failed and the seed ended with an empty backlog | A Gmail quota 403 after 500 inserts and reads became `unavailable`; the engine read the failed poll as empty | `patient()` retries in the seeding pipeline; `seed-window.ts` validates before it archives or uploads and rejects a failed last poll | this branch |
+| 16 | Every cloud poll, `/stats`, approvals and reports failed on the seeded inbox | They listed the whole inbox and fetched every message per call; 470 messages exceed the per-minute Gmail quota | One read per message, kept in `mail_seen` journal rows (PRODUCT_SPEC L64); only unseen mail is listed; job and email lists are newest first, 25 by default, and omit histories to fit the 29,000-token local context | 512bbea, ad4f8e8 |
+| 17 | Preflight passed with failed polls | Seed rows carry the replay time and sorted after real polls; `mail_source_failure` was not checked | Future-dated rows are ignored; `mail_source_failure` fails the check | 512bbea |
+| 18 | Live delivery exited on "No pipeline health summary" | The mirror copy replaced the journal file while the simulator read it | Copy through a staging folder; `run-window.ts` restarts the simulator after a failed exit | 7feb0e5 |
 
 ### Tooling added
 
