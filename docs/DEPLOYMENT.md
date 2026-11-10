@@ -284,6 +284,21 @@ node deploy/local/renew-google.ts simulator            # consent for the simulat
 
 Each renewal opens Google's consent page. The owner signs in as the test account, chooses **Advanced**, then **Go to … (unsafe)**, ticks every permission box and clicks **Continue**. The command compares the scopes with the previous grant and fails when they differ. `pipeline` stores the new token in Secret Manager without printing it. The instance reads that secret at boot, so the next restart uses it: the 3-hour planned restart, or `--apply`, which runs `planned-restart.ts`. Confirm with the next poll summary (no auth flags) or with [preflight](../deploy/local/preflight.ts), which fails when a sign-in is 4 days old or older.
 
+## Seed and run a window
+
+Run from the `phase/6` worktree on the laptop. `SHOWCASE_START` is one fixed UTC time reused by every step (SIMULATOR_SPEC section 11); `scratch/sim/config.json` (ignored) holds the test mailbox, the dedicated test calendar and the recipient address.
+
+| Step | Command | Result |
+| --- | --- | --- |
+| 1 | `node deploy/local/renew-google.ts age` | both sign-ins under 4 days |
+| 2 | `node deploy/local/seed-window.ts --showcase-start SHOWCASE_START` | stops the instance as a recorded planned restart; the simulator imports the history into the test inbox and calendar and the local pipeline processes it with notifications suppressed; the bucket's journal, ledger and routing files move to `archive/<stamp>/`; the seed output is uploaded; the instance starts and restores it |
+| 3 | `node deploy/local/preflight.ts` | 11 of 11 pass |
+| 4 | `node deploy/local/run-window.ts --showcase-start SHOWCASE_START` | delivers the live drip at 1x until the showcase window ends; copies the bucket journal to `scratch/sim/journal-mirror` every minute so the simulator pauses delivery while the backlog is high; per-second output in `scratch/sim/live.log` |
+| 5 | `node deploy/local/planned-restart.ts --note NOTE` every 3 hours | recorded in `evidence/48h-run/planned-restarts.jsonl` |
+| 6 | `node simulator/src/cli.ts compare --state scratch/sim/window-run --journal-dir scratch/sim/journal-mirror` | live accuracy, linking and duplicates |
+
+The imports into the test inbox cannot be deleted. Keep the laptop awake and plugged in while `run-window.ts` runs; running it again with the same arguments resumes.
+
 ## State and restart
 
 | Data | Location |

@@ -6,13 +6,7 @@ A passing rehearsal continues as the official window on the same placement, beca
 
 ## Procedure
 
-| Step | Command or action | Where |
-| --- | --- | --- |
-| 1 | `node deploy/local/seed-window.ts --showcase-start SHOWCASE_START` stops the instance (a recorded planned restart), seeds the test inbox and calendar, processes the history locally in seeding mode, moves the bucket's old journal, ledger and routing files to `archive/<stamp>/`, uploads the seed output and starts the instance | laptop |
-| 2 | `node deploy/local/preflight.ts` passes 11 of 11 | laptop |
-| 3 | `node deploy/local/run-window.ts --showcase-start SHOWCASE_START` delivers the live drip until the showcase window ends | laptop, kept awake |
-| 4 | Restart every 3 hours with `node deploy/local/planned-restart.ts --note rehearsal`; check in every 2 hours | agent session |
-| 5 | `node simulator/src/cli.ts compare` joins the delivery log to the journal: live accuracy, linking, duplicates | laptop |
+The commands are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md#seed-and-run-a-window). Restarts run every 3 hours and check-ins every 2 hours from the agent session.
 
 ## Setup
 
