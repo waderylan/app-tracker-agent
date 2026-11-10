@@ -35,6 +35,7 @@ A one-day trial of the 48-hour run. It exercises the parts of the real run that 
 | 2026-11-09T23:57Z (baseline) | n/a | n/a | boot b137961a, 0 restarts | none | 11 of 11 PASS | Windows restart task not installed (needs owner approval); session-triggered restarts used |
 | 2026-11-10T00:10Z | 1 of 1 since the 23:54Z boot (poll gaps before 23:54Z are the planned redeploy) | 0 | boot b137961a, 0 restarts | none | 11 of 11 PASS | Preflight and coverage looked for a UTC-dated journal file; files are Pacific-dated. Fixed in 103742e |
 | 2026-11-10T00:47Z | 4 / 3 | 0 | boot b137961a, 0 restarts (first scheduled restart not yet due) | none | 11 of 11 PASS | None. Ollama up, laptop on AC, Tailscale connected, machine a3-agent |
+| 2026-11-10T02:13Z (restart 1, 17:52 PT) | 12 / 12 | 1 (01:50:30Z to 02:05:55Z, the restart) | boot a1632fc4, 1 restart: PASS, stopped 01:52:36Z, start needed 2 attempts, healthy 02:04:52Z, state restored | none | 11 of 11 PASS | Shutdown receipt and snapshot complete. Machine a3-agent, 100.72.159.10, grader URL 200. First poll after boot 02:05:55Z, no auth flags |
 
 ## Findings
 
