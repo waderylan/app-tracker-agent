@@ -1,5 +1,23 @@
 # WORK
 
+## Phase 6 repair execution: November 10, 2026
+
+- Owner authorization: implement all six repairs on phase/6-fixes, commit after each validated repair, rebuild/redeploy, and run real simulations on the dedicated test accounts. Preserve existing inbox/history and credentials. No Git push/merge, fabricated approvals, additional account or official 48-hour admission is included.
+- Specification update: the owner's instruction to implement repair 5 approves replacing the documented date cutoff. L65 supersedes L64 in PRODUCT_SPEC 4.3; metadata caching stays in place. No new rubric item or dependency is added.
+- Repair briefs below inherit the tests/pass conditions in reports/phase6-fix-plan.md. Each review records executable evidence and distinguishes local results from live results. Shared documentation paths: WORK.md, reports/phase6-fix-plan.md, docs/DEPLOYMENT.md, evidence/checks/phase6-fixes*. Owner-approved behavior corrections also update their owning PRODUCT_SPEC section before code.
+
+| Repair | Existing items | Allowed implementation/test paths | Acceptance |
+| --- | --- | --- | --- |
+| 1. Run placement | P6-1, P6-3, P6-7 | deploy/local/seed-window.ts, run-window.ts; simulator/src/runtime.ts; tests/sim-advance/ | New placement, safe precheck and resumption without duplicate delivery |
+| 2. Cloud model | P6-15 | deploy/openclaw.template.json, deploy/config.ts, plugin/routing.ts, router/agent-route.ts; tests/config/, tests/agent-route/ | Intended cloud chat succeeds with fallback unused |
+| 3. Restart | P6-2, P6-3 | deploy/local/planned-restart.ts, deploy/cloud-probes.ts; tests/cloud/ | Invalid snapshot refused; complete timed recovery and failures recorded |
+| 4. Preflight | P6-1, P6-4, P6-10, P6-11 | deploy/local/preflight.ts, live-agent.ts, live-routing-check.ts; tests/cloud/, tests/agent-route/ | Current successful inference required; negative checks fail |
+| 5. Mail discovery | P6-1, P6-3; L65 | pipeline/src/mailmeta.ts, adapters/sources.ts, poll.ts; tests/sources/, tests/poll-fixture/ | Older newly visible mail processed once; cold-cache reads bounded; quota recovery |
+| 6. Memory | P6-3 | deploy/local/persistence-check.ts, live-agent.ts; tests/persistence/, tests/cloud/ | Unique saved preference recalled across restart in a separate session |
+
+- Deployment/simulation paths: deploy/local/ operational helpers when needed by these briefs; deploy/Dockerfile only for the authorized image build; sanitized evidence in evidence/checks/phase6-fixes*, evidence/routing/, evidence/persistence/, evidence/48h-run/. Private helper scripts, credentials and output remain in ignored scratch/. Operating targets: existing csci-599-hw3 job-assistant instance, registry/bucket/secrets, Google test mailbox/calendar, configured Telegram owner, cloud model providers and laptop Ollama/Tailscale.
+- Initial state: source 0e5a162; all repair results pending. New simulation output must not be described as the official window. PROCESS_LOG remains owner-written.
+
 ## Phase 6 fixes and test plan: November 10, 2026
 
 - Owner request: verify that remote main contains all Phase 6 commits, update the local main checkout while preserving its document edits, then create a new fixes worktree and commit the repair/test plan with those edits.

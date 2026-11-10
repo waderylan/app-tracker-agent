@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-09: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-10: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -144,7 +144,8 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L61 | Grader access: Tailscale Serve to the gateway after readiness; the Cloud Run password and pairing path stays for the owner | 8.9 |
 | L62 | Brightspace submission: the video, the Comments block and the single ZIP | 12.6 |
 | L63 | The preliminary soak is a rehearsal of the real procedure: seeded history, live simulator drip, restarts every 3 hours, scheduled reports. A passing rehearsal continues as the official window | 12.2, 12.3 |
-| L64 | Gmail is read once per message: the poll, tools, approvals and reports use message metadata kept in the journal (`mail_seen`). Gmail's per-minute quota cannot cover rereading a seeded inbox on every call | 4.3 |
+| L64 | Date-limited Gmail discovery with cached metadata; vetoed by L65 on 2026-11-10 after older-message omission was reproduced | 4.3 |
+| L65 | Discover every current inbox message regardless of receipt date; retain cached metadata and bound new-message reads per poll | 4.3 |
 
 ## 1. Overview
 
@@ -354,7 +355,7 @@ Owner's laptop (never deployed): simulator core (+ localhost web UI)
 
 ### 4.3 Per-email data flow
 
-1. `poll` lists Gmail messages newer than two days before the newest `mail_seen` row and fetches those without one, writing their metadata and time review to the journal (L64). Each unprocessed message gets a ledger entry (`claimed`).
+1. L65 replaces L64's date cutoff. `poll` lists current inbox IDs with the read-only Gmail messages.list API, regardless of receipt date. It fetches at most one configured batch of uncached messages per poll, retaining their metadata and time review in `mail_seen` rows. Unfetched discovered IDs contribute to pending backlog; listing or fetch failure remains explicit and the next poll retries. Known messages are not fetched again for metadata. Each unprocessed message gets a ledger entry (`claimed`).
 2. The raw message is fetched into memory.
 3. Deterministic triage (sender domain rules, tracked-thread replies). Decided: job. Undecided: Gemma triage.
 4. Not job: Gemma writes a one-line summary, stored in the journal. The raw body is dropped.

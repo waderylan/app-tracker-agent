@@ -1,7 +1,7 @@
 # Phase 6 fixes and test plan
 
 - Prepared for Rylan Wade on 2026-11-10, from inspection of commit `30ba014`.
-- Status: plan only. Repairs, deployment and a new operating run have not started under this plan.
+- Status: execution authorized 2026-11-10; results are recorded in WORK.md and the repair evidence index.
 - These repairs belong to Phase 6. Phase 5 stays complete; no Phase 5.5 is added.
 - Phase 6 finishes after the repairs and required checks, the 48-hour run, the video and the submission package. The phase items and schedule remain in [SCOPE.md](../SCOPE.md#phase-6-run-and-package).
 - Product requirements remain in [PRODUCT_SPEC.md](../docs/PRODUCT_SPEC.md); operating commands remain in [DEPLOYMENT.md](../docs/DEPLOYMENT.md). This document owns the repair checklist and its tests.
@@ -67,7 +67,7 @@
 - Existing items: P6-1, P6-3; PRODUCT_SPEC 4.3, L64.
 - Problem: after caching a November 2 message, a newly visible October 29 message is not discovered and no failure flag is raised. The cutoff is written into the current L64 behavior; this is not merely an undocumented implementation difference.
 - Proposed correction: discover newly visible messages even when their receipt dates are old, while retaining cached metadata and avoiding repeated full-inbox reads. The discovery method must support bounded work and resumption on quota failure.
-- Specification dependency: amend the owning L64 behavior through the project's scope-change process before changing that behavior in code. This plan does not silently replace the locked decision or select a new discovery algorithm.
+- Specification dependency resolved by owner authorization on 2026-11-10: PRODUCT_SPEC L65 replaces L64's date cutoff before implementation.
 - Planned code paths after that decision: `pipeline/src/mailmeta.ts`, `pipeline/src/adapters/sources.ts`, `pipeline/src/poll.ts`, and relevant checks under `tests/sources/` and `tests/poll-fixture/`.
 - Local tests: add an old message after a newer one is cached; move an old message into the inbox; process a cold-cache inbox of rehearsal size through simulated quota failures; interrupt discovery and resume; verify an unchanged warm inbox does not fetch every known message again.
 - Pass: every newly visible eligible message is eventually processed once, interrupted work resumes without being lost, and the existing quota fix remains effective. A small warm-cache test alone is insufficient.
