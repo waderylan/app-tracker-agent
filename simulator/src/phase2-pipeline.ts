@@ -5,7 +5,7 @@ import { briefing, recap } from '../../pipeline/src/reports.ts';
 import { createWeatherClient } from '../../pipeline/src/adapters/weather.ts';
 import { createSearchClient } from '../../pipeline/src/adapters/research.ts';
 import { reduceRecords } from '../../pipeline/src/core/reducer.ts';
-import { createFixtureSources, createGogSources, gogExecutor } from '../../pipeline/src/adapters/sources.ts';
+import { SourceError, createFixtureSources, createGogSources, gogExecutor, type GogExecutor } from '../../pipeline/src/adapters/sources.ts';
 import { createFileTelegramSink } from '../../pipeline/src/adapters/telegram.ts';
 import { jsonl } from '../../pipeline/src/core/jsonl.ts';
 import { validateRuntime } from '../../deploy/config.ts';
@@ -15,6 +15,17 @@ import { digest } from './model.ts';
 import type { ModelClient } from '../../router/clients.ts';
 
 const project = resolve(import.meta.dirname, '../..');
+// Seeding reads hundreds of messages in minutes and meets Gmail's per-minute quota; a failed read is retried after a pause.
+function patient(run: GogExecutor): GogExecutor {
+  return async args => {
+    for (let attempt = 0; ; attempt++) {
+      try { return await run(args); } catch (error) {
+        if (!(error instanceof SourceError) || error.kind !== 'unavailable' || attempt === 5) throw error;
+        await new Promise(done => setTimeout(done, 10_000 * 2 ** attempt));
+      }
+    }
+  };
+}
 function decodeHeader(value: string) {
   return value.replace(/=\?UTF-8\?B\?([^?]+)\?=/gi, (_, data) => Buffer.from(data, 'base64').toString('utf8'));
 }
@@ -61,7 +72,7 @@ export async function createPipelineAdapter(options: { directory: string; clockF
   function setTime(at:string) {if(!Number.isFinite(Date.parse(at)))throw new Error('Invalid replay time');latest=at;}
   async function report(job:typeof briefing,at:string) {setTime(at);await job({config,...await sources(),clients,clock:time,telegram,store,weather});}
   async function sources() {
-    if (options.mode === 'google') return createGogSources({ run: gogExecutor({ account: options.targets.account, client: 'pipeline', env: { ...process.env, ...Object.fromEntries(Object.entries(env).filter(([key]) => key.startsWith('GOG_'))) } }), calendarId: options.targets.calendar });
+    if (options.mode === 'google') return createGogSources({ run: patient(gogExecutor({ account: options.targets.account, client: 'pipeline', env: { ...process.env, ...Object.fromEntries(Object.entries(env).filter(([key]) => key.startsWith('GOG_'))) } })), calendarId: options.targets.calendar });
     const sinkDir = join(directory, 'sink');
     const sink = await readJson(join(sinkDir, 'fixture.json'), { mail: {}, calendar: {} });
     const messages = [];

@@ -36,11 +36,15 @@ function seed(showcaseStart: string) {
 }
 
 function upload() {
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  gcloud('storage', 'mv', `${BUCKET}/*.jsonl`, `${BUCKET}/archive/${stamp}/`, `--project=${PROJECT}`);
   const journal = join(SIM_STATE, 'assistant/journal');
   const files = readdirSync(journal).filter(name => name.endsWith('.jsonl'));
   if (!files.some(name => name.startsWith('ledger-')) || !files.some(name => name.startsWith('journal-'))) throw new Error('The seeding run produced no journal or ledger');
+  // A failed poll reports an empty backlog, so the simulator can call an unprocessed seed complete.
+  const polls = files.filter(name => name.startsWith('journal-')).flatMap(name => readFileSync(join(journal, name), 'utf8').trim().split('\n').map(line => JSON.parse(line))).filter(row => row.type === 'poll_summary').sort((a, b) => a.ts.localeCompare(b.ts));
+  if (polls.at(-1)?.active_flags.some((flag: string) => /^(poll_failed|mail_source_failure|calendar_source_failure)$/.test(flag)) || !polls.some(row => Object.values<number>(row.counts).some(count => count > 0))) throw new Error('The last seeding poll failed or processed no email; run the seed again');
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  // Nothing to archive when an earlier attempt already moved the files.
+  try { gcloud('storage', 'mv', `${BUCKET}/*.jsonl`, `${BUCKET}/archive/${stamp}/`, `--project=${PROJECT}`); } catch (error: any) { if (!/matched no objects/.test(String(error.stderr))) throw error; }
   gcloud('storage', 'cp', ...files.map(name => join(journal, name)), `${BUCKET}/`, `--project=${PROJECT}`);
   console.log(`archived to archive/${stamp}/, uploaded ${files.length} files`);
 }
