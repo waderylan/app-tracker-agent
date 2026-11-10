@@ -47,7 +47,7 @@ export function createService(options:any) {
       if(name==='jobs_list') {
         for(const [key,values] of [['status',statuses],['stage',stages],['origin',origins]] as const)if(input[key]&&!values.includes(input[key] as never))throw new Error('Invalid job filter');
         if(input.since&&!Number.isFinite(Date.parse(input.since)))throw new Error('Invalid since');
-        return safe(newest(records.filter(r=>(!input.status||r.status===input.status)&&(!input.stage||r.stage===input.stage)&&(!input.origin||r.origin===input.origin)&&(!input.company||r.company.toLowerCase().includes(input.company.toLowerCase()))&&(!input.since||r.last_inbound_at&&Date.parse(r.last_inbound_at)>=Date.parse(input.since))),r=>r.last_inbound_at,input.limit));
+        return safe(newest(records.filter(r=>(!input.status||r.status===input.status)&&(!input.stage||r.stage===input.stage)&&(!input.origin||r.origin===input.origin)&&(!input.company||r.company.toLowerCase().includes(input.company.toLowerCase()))&&(!input.since||r.last_inbound_at&&Date.parse(r.last_inbound_at)>=Date.parse(input.since))),r=>r.last_inbound_at,input.limit).map(({status_history,stage_history,message_ids,prep,...summary})=>summary));
       }
       if(name==='jobs_get') {const r=s.records.get(input.record_id);if(!r)throw new Error('Unknown job record');return safe(r);}
       if(name==='jobs_stats') {
