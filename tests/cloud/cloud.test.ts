@@ -109,11 +109,18 @@ test('SIGTERM inspector refuses stale receipts, path traversal, and incomplete s
     await writeFile(receiptPath, JSON.stringify(receipt));
     const report = await inspectShutdown({ bucketDir: root, bootId, stopRequestedAt });
     assert.equal(report.elapsed_ms, 2000);
+    await writeFile(receiptPath, JSON.stringify({ ...receipt, boot_id: 'wrong' }));
+    await assert.rejects(inspectShutdown({ bucketDir: root, bootId, stopRequestedAt }), /stale/);
     await writeFile(receiptPath, JSON.stringify({ ...receipt, ts: '2026-11-01T07:59:00.000Z' }));
     await assert.rejects(inspectShutdown({ bucketDir: root, bootId, stopRequestedAt }), /stale/);
     await writeFile(receiptPath, JSON.stringify({ ...receipt, snapshot_path: 'snapshots/../../outside' }));
     await assert.rejects(inspectShutdown({ bucketDir: root, bootId, stopRequestedAt }), /path/i);
     await writeFile(receiptPath, JSON.stringify(receipt));
+    await writeFile(join(snapshot, 'state', 'openclaw.sqlite'), 'corrupt');
+    await assert.rejects(inspectShutdown({ bucketDir: root, bootId, stopRequestedAt }), /checksum/);
+    await writeFile(join(snapshot, 'state', 'openclaw.sqlite'), database);
+    await rm(logs, {recursive:true,force:true});
+    await assert.rejects(inspectShutdown({ bucketDir: root, bootId, stopRequestedAt }));
     await writeFile(join(snapshot, 'complete.json'), '{}');
     await assert.rejects(inspectShutdown({ bucketDir: root, bootId, stopRequestedAt }), /incomplete/);
   } finally { await rm(root, { recursive: true, force: true }); }

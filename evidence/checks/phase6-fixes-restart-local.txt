@@ -1,0 +1,94 @@
+﻿TAP version 13
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 1 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 3.0194
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 2 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 1.9505
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 3 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 281.32
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 4 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 38.494
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 5 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 47.2769
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 6 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 32.3048
+  type: 'test'
+  ...
+# Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+ok 7 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+  ---
+  duration_ms: 1.0884
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 8 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 3.8675
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 9 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 1.0266
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 10 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 0.3995
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 11 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 0.7926
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 12 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 1.5425
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 13 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 0.7743
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 14 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 0.6047
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1608.4137

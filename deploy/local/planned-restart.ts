@@ -1,85 +1,142 @@
-// One planned clean restart of the cloud instance, with its record (PRODUCT_SPEC 12.3, A29).
-//
-//   node deploy/local/planned-restart.ts [--note TEXT]
-//
-// Steps, each recorded with its UTC time:
-//   1. request the stop and wait for the instance to report stopped
-//   2. read the shutdown receipt and the completed snapshot named in it
-//   3. start through the v2 API (the SDK's start command does not resume the instance)
-//   4. wait for a new boot that restored state and reports healthy
-//
-// The record is appended to evidence/48h-run/planned-restarts.jsonl. The 3-hour schedule
-// (deploy/local/restart-schedule.ps1) runs this script; the restart test (P6-3) runs it once.
-import { appendFileSync, mkdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+// A clean restart verifies saved state before starting and records every outcome.
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { dirname, join, resolve, sep } from 'node:path';
+import { tmpdir } from 'node:os';
 import { gcloud } from './gcloud.ts';
+import { root } from './live-agent.ts';
+import { inspectShutdown } from '../cloud-probes.ts';
 
-const root = resolve(import.meta.dirname, '../..');
-const PROJECT = 'csci-599-hw3', REGION = 'us-west1', INSTANCE = 'job-assistant', BUCKET = 'gs://csci-599-hw3-agent-state';
+const PROJECT = 'csci-599-hw3', REGION = 'us-west1', INSTANCE = 'job-assistant';
 const INSTANCE_URL = `https://run.googleapis.com/v2/projects/${PROJECT}/locations/${REGION}/instances/${INSTANCE}`;
-const sleep = (ms: number) => new Promise<void>(done => setTimeout(done, ms));
+const MAX_RECOVERY_MS = 12 * 60000;
+const stopped = (state: any) => state.terminalCondition?.reason === 'INSTANCE_STOPPED' || JSON.stringify(state.terminalCondition ?? {}).includes('INSTANCE_STOPPED');
+
+type RestartIO = {
+  now(): number; sleep(ms: number): Promise<void>;
+  state(): Promise<any>; stop(): void | Promise<void>; start(): Promise<number>;
+  events(filter: string): any[];
+  inspect(boot: string, since: string): Promise<any>;
+  ready(): Promise<boolean>;
+  record(row: any): void;
+};
 const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
-const events = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=200', '--format=json'));
+const BUCKET = 'gs://csci-599-hw3-agent-state';
 
-async function instanceState(): Promise<any> {
-  return (await fetch(INSTANCE_URL, { headers: { Authorization: `Bearer ${token()}` } })).json();
-}
-
-async function waitFor<T>(what: string, timeoutMs: number, probe: () => Promise<T | undefined> | T | undefined): Promise<T> {
-  for (const started = Date.now(); Date.now() - started < timeoutMs; await sleep(15000)) {
-    const value = await probe();
-    if (value !== undefined) return value;
+export async function inspectCloudShutdown(boot: string, since: string) {
+  if (!/^[a-zA-Z0-9_-]{1,100}$/.test(boot)) throw Error('Invalid boot ID');
+  const directory = mkdtempSync(join(tmpdir(), 'a3-restart-'));
+  const download = (path: string) => {
+    if (!path || path.includes('\\') || path.split('/').some(part => !part || part === '.' || part === '..')) throw Error('Invalid shutdown artifact path');
+    const target = resolve(directory, path);
+    if (!target.startsWith(resolve(directory) + sep)) throw Error('Invalid shutdown artifact path');
+    mkdirSync(dirname(target), { recursive: true, mode: 0o700 });
+    gcloud('storage', 'cp', `${BUCKET}/${path}`, target, `--project=${PROJECT}`);
+    return target;
+  };
+  try {
+    const receipt = JSON.parse(readFileSync(download(`logs/${boot}/shutdown.json`), 'utf8'));
+    if (!/^snapshots\/[a-zA-Z0-9_-]+$/.test(receipt.snapshot_path ?? '') || !new RegExp(`^logs/${boot}/[a-zA-Z0-9_-]+$`).test(receipt.logs_path ?? '')) throw Error('Invalid shutdown artifact locations');
+    const manifest = JSON.parse(readFileSync(download(`${receipt.snapshot_path}/manifest.json`), 'utf8'));
+    download(`${receipt.snapshot_path}/complete.json`);
+    if (!Array.isArray(manifest.files) || !manifest.files.length) throw Error('Missing snapshot files');
+    for (const file of manifest.files) {
+      if (!/^(?:state\/openclaw\.sqlite|agents\/[a-z0-9][a-z0-9_-]*\/agent\/openclaw-agent\.sqlite)$/.test(file.path)) throw Error('Invalid database path');
+      download(`${receipt.snapshot_path}/${file.path}`);
+    }
+    const logs = gcloud('storage', 'ls', `${BUCKET}/${receipt.logs_path}/`, `--project=${PROJECT}`).split(/\r?\n/);
+    const log = logs.find(path => path.startsWith(`${BUCKET}/${receipt.logs_path}/`) && /\/openclaw-\d{4}-\d{2}-\d{2}\.log(?:\.\d+)?$/.test(path));
+    if (!log) throw Error('Missing shutdown log export');
+    download(log.slice(BUCKET.length + 1));
+    return await inspectShutdown({ bucketDir: directory, bootId: boot, stopRequestedAt: since });
+  } finally {
+    if (!resolve(directory).startsWith(resolve(tmpdir()) + sep)) throw Error('Invalid temporary directory');
+    rmSync(directory, { recursive: true, force: true });
   }
-  throw new Error(`Timed out waiting for ${what}`);
 }
+const io: RestartIO = {
+  now: Date.now, sleep: ms => new Promise(done => setTimeout(done, ms)),
+  async state() {
+    const response = await fetch(INSTANCE_URL, { headers: { Authorization: `Bearer ${token()}` }, signal: AbortSignal.timeout(30000) });
+    if (!response.ok) throw Error('Instance read failed');
+    return response.json();
+  },
+  stop() { gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet'); },
+  async start() {
+    return (await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(30000) })).status;
+  },
+  events(filter) {
+    return JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=500', '--format=json'));
+  },
+  inspect: inspectCloudShutdown,
+  async ready() {
+    try { return (await fetch('https://job-assistant-533271794884.us-west1.run.app/readyz', { signal: AbortSignal.timeout(10000) })).status === 200; }
+    catch { return false; }
+  },
+  record(row) {
+    mkdirSync(join(root, 'evidence/48h-run'), { recursive: true });
+    appendFileSync(join(root, 'evidence/48h-run/planned-restarts.jsonl'), JSON.stringify(row) + '\n');
+    console.log(JSON.stringify(row));
+  },
+};
 
-// `whileStopped` runs after the shutdown receipt is verified and before the start, for changes that must be made while the instance is stopped.
-export async function plannedRestart(note = 'planned', whileStopped?: () => Promise<void> | void) {
-  const record: any = { v: 1, note, requested_at: new Date().toISOString() };
-  const before = events(`timestamp>="${new Date(Date.now() - 6 * 3600000).toISOString()}" AND jsonPayload.event="healthy"`).at(-1);
-  record.old_boot_id = before?.jsonPayload.boot_id ?? null;
-
-  const stopped = async () => JSON.stringify(await instanceState()).includes('INSTANCE_STOPPED') || undefined;
-  // An instance left stopped by an earlier run of `whileStopped` is not stopped again.
-  if (!await stopped()) gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet');
-  await waitFor('the instance to stop', 600000, stopped);
-  record.stopped_at = new Date().toISOString();
-
-  const receipt = JSON.parse(gcloud('storage', 'cat', `${BUCKET}/logs/${record.old_boot_id}/shutdown.json`, `--project=${PROJECT}`));
-  gcloud('storage', 'cat', `${BUCKET}/${receipt.snapshot_path}/complete.json`, `--project=${PROJECT}`);
-  record.shutdown_receipt = { ts: receipt.ts, snapshot_path: receipt.snapshot_path, snapshot_complete: true };
-
-  await whileStopped?.();
-
-  // The v2 start request can return 200 and still leave the instance stopped,
-  // so the request is repeated until the instance logs a boot of its own.
-  record.start_attempts = 0;
-  for (let attempt = 1; attempt <= 4; attempt++) {
-    record.start_requested_at = new Date().toISOString();
-    record.start_attempts = attempt;
-    const response = await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}' });
-    if (!response.ok) { await sleep(20000); continue; }
-    const booting = await waitFor('a boot to begin', 360000, () => events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="state_restored"`)[0]).catch(() => undefined);
-    if (booting) break;
+export async function plannedRestart(note = 'planned', whileStopped?: () => Promise<void> | void, operations: RestartIO = io) {
+  const began = operations.now(), iso = () => new Date(operations.now()).toISOString();
+  const record: any = { v: 1, note, requested_at: iso(), start_attempts: 0 };
+  let stage = 'inspect_current_boot', maintenance = 0;
+  async function wait<T>(name: string, probe: () => Promise<T | undefined> | T | undefined, until: number): Promise<T> {
+    while (operations.now() < until) {
+      const value = await probe();
+      if (value !== undefined) return value;
+      await operations.sleep(10000);
+    }
+    throw Error(name + ' timeout');
   }
-  if (!events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="state_restored"`)[0]) throw new Error('The instance did not start after four attempts');
-
-  const healthy = await waitFor('a new healthy boot', 1200000, () => events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="healthy"`).at(-1));
-  record.new_boot_id = healthy.jsonPayload.boot_id;
-  record.healthy_at = healthy.timestamp;
-  const restored = events(`jsonPayload.boot_id="${record.new_boot_id}" AND jsonPayload.event="state_restored"`)[0];
-  record.state_restored = restored?.jsonPayload.restored === true;
-  record.new_boot_differs = record.new_boot_id !== record.old_boot_id;
-  record.result = record.state_restored && record.new_boot_differs ? 'PASS' : 'FAIL';
-
-  mkdirSync(join(root, 'evidence/48h-run'), { recursive: true });
-  appendFileSync(join(root, 'evidence/48h-run/planned-restarts.jsonl'), JSON.stringify(record) + '\n');
-  console.log(JSON.stringify(record));
-  if (record.result !== 'PASS') process.exitCode = 1;
-  return record;
+  try {
+    const before = operations.events('jsonPayload.event="state_restored"').at(-1);
+    const boot = before?.jsonPayload.boot_id;
+    if (!/^[a-zA-Z0-9_-]{1,100}$/.test(boot ?? '')) throw Error('No current boot');
+    record.old_boot_id = boot;
+    record.resumed_stopped = stopped(await operations.state());
+    stage = 'stop';
+    if (!record.resumed_stopped) await operations.stop();
+    await wait('stop', async () => stopped(await operations.state()) ? true : undefined, began + MAX_RECOVERY_MS);
+    record.stopped_at = iso(); stage = 'snapshot_verification';
+    const check = await operations.inspect(boot, record.resumed_stopped ? before.timestamp : record.requested_at);
+    if (check.outcome !== 'ok' || check.boot_id !== boot) throw Error('Snapshot verification failed');
+    record.shutdown_receipt = { ts: check.shutdown_completed_at, snapshot_path: check.snapshot_path, snapshot_complete: true };
+    if (whileStopped) { stage = 'maintenance'; const at = operations.now(); await whileStopped(); maintenance = operations.now() - at; }
+    record.maintenance_ms = maintenance;
+    const deadline = began + maintenance + MAX_RECOVERY_MS;
+    stage = 'start'; let newBoot: any;
+    for (let attempt = 1; attempt <= 4 && !newBoot && operations.now() < deadline; attempt++) {
+      record.start_attempts = attempt; record.start_requested_at = iso();
+      const status = await operations.start();
+      if (status < 200 || status >= 300) { record.last_start_http = status; await operations.sleep(10000); continue; }
+      const probe = () => operations.events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="state_restored"`).find(row => row.jsonPayload.boot_id !== boot);
+      newBoot = await wait('boot', probe, Math.min(deadline, operations.now() + 30000)).catch(() => undefined);
+      if (!newBoot && !stopped(await operations.state())) newBoot = await wait('boot', probe, deadline);
+    }
+    if (!newBoot) throw Error('No new boot');
+    record.new_boot_id = newBoot.jsonPayload.boot_id; record.state_restored = newBoot.jsonPayload.restored === true;
+    if (!record.state_restored) throw Error('State not restored');
+    stage = 'healthy';
+    const healthy = await wait('healthy', () => operations.events(`jsonPayload.boot_id="${record.new_boot_id}" AND jsonPayload.event="healthy"`).at(-1), deadline);
+    record.healthy_at = healthy.timestamp;
+    stage = 'public_readiness';
+    await wait('public readiness', async () => await operations.ready() ? true : undefined, deadline);
+    record.ready_at = iso(); record.new_boot_differs = true;
+    record.total_elapsed_ms = operations.now() - began; record.recovery_elapsed_ms = record.total_elapsed_ms - maintenance;
+    record.final_start_to_ready_ms = operations.now() - Date.parse(record.start_requested_at);
+    if (record.recovery_elapsed_ms > MAX_RECOVERY_MS) throw Error('Recovery limit exceeded');
+    record.result = 'PASS';
+    return record;
+  } catch {
+    record.result = 'FAIL'; record.failure_stage = stage; record.total_elapsed_ms = operations.now() - began;
+    throw Error(`Restart failed during ${stage}; inspect the recorded attempt`);
+  } finally { record.completed_at = iso(); operations.record(record); }
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {
-  const note = process.argv.includes('--note') ? process.argv[process.argv.indexOf('--note') + 1] : 'planned';
-  plannedRestart(note).catch(error => { console.error(error.message); process.exitCode = 1; });
+  const at = process.argv.indexOf('--note');
+  plannedRestart(at >= 0 ? process.argv[at + 1] : 'planned').catch(error => { console.error(error.message); process.exitCode = 1; });
 }
