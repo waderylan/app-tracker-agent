@@ -4,7 +4,7 @@
 
 - Owner authorization: build Phase 6 in the `phase/6` worktree and commit each part; apply the Tailscale admin changes and deploys; the owner performs Google consent clicks. Pushes and merges to main stay with the owner.
 - Traceability: P6-1 to P6-14 in SCOPE.md; PRODUCT_SPEC L58, L60, L61, L62, 5.8, 8.9, 12.2-12.6, F78, F79. Allowed paths: `router/`, `plugin/`, `deploy/`, `tests/`, `docs/`, `reports/`, `evidence/`, `SCOPE.md`, `README.md`, `AGENTS.md`.
-- Review: P6-10, P6-11 and P6-14 are done with evidence. The restart/persistence test passes. A one-day trial runs now ([reports/phase6-mini-soak.md](reports/phase6-mini-soak.md)). The 48-hour window, seeding, attacks and packaging remain; SCOPE.md "Left to do" lists them by owner.
+- Review: P6-10, P6-11 and P6-14 are done with evidence. The restart/persistence test passes. The rehearsal runs the real procedure with the simulator ([reports/phase6-rehearsal.md](reports/phase6-rehearsal.md)). The 48-hour window, attacks and packaging remain; SCOPE.md "Left to do" lists them by owner.
 - Evidence: [local routing](evidence/routing/agent-routing-local.json), [live routing](evidence/routing/agent-routing-live.json), [latency](evidence/routing/agent-latency.json), [restart test](evidence/persistence/restart-test.txt), [restart record](evidence/48h-run/planned-restarts.jsonl), [Tailscale state](evidence/checks/tailscale-state.txt), [grader access](evidence/checks/grader-access.txt).
 
 ### Fix log
@@ -22,7 +22,7 @@
 | 9 | `grader_access_failed` reported while Serve worked | The status check looked at top-level routes; OpenClaw's route is a foreground entry | Check the proxy handler; preflight tests the route and URL | 89889b3 |
 | 10 | Secret scan checked no literal values | The owner env parser rejected CRLF lines | Parser accepts CRLF; scan now covers 7 values and passes | cc1f744 |
 | 11 | Host shell could not run commands | `gcloud ... ssh` has no command option; no terminal | `deploy/local/gateway-host.py` passes its arguments as one remote command with a forced terminal | 1a57960 (main) |
-| 12 | Windows restart task blocked | Installing a scheduled task persists on the laptop and needs the owner's approval | Trial uses scheduled prompts in the agent session; the task script stays ready | this branch |
+| 12 | Windows restart task blocked | Installing a scheduled task persists on the laptop and needs the owner's approval | The rehearsal uses scheduled prompts in the agent session; the task script stays ready | this branch |
 | 13 | Preflight failed after UTC midnight and coverage would miss data | Journal files are named by Pacific date, the tools used UTC dates | Coverage enumerates the Pacific days of a UTC window; preflight reads yesterday and today by Pacific date | 103742e |
 
 ### Tooling added
@@ -31,7 +31,7 @@
 
 ### Decisions locked
 
-L60 private requests are held while Gemma is down; L61 Serve to the gateway through OpenClaw's managed mode; L62 the video, the Comments block and the ZIP are all submitted. The Google OAuth app stays in Testing: publishing needs an authorized domain, so sign-ins are renewed at least every 4 days.
+L63 the preliminary soak is a rehearsal of the real procedure with the simulator; L60 private requests are held while Gemma is down; L61 Serve to the gateway through OpenClaw's managed mode; L62 the video, the Comments block and the ZIP are all submitted. The Google OAuth app stays in Testing: publishing needs an authorized domain, so sign-ins are renewed at least every 4 days.
 
 
 ## P6 merged Phase 5 deployment: November 7, 2026

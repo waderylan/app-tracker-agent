@@ -143,6 +143,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L60 | Agent chat: a private request while Gemma is down is held, not sent to any model | 5.8, 12.5 |
 | L61 | Grader access: Tailscale Serve to the gateway after readiness; the Cloud Run password and pairing path stays for the owner | 8.9 |
 | L62 | Brightspace submission: the video, the Comments block and the single ZIP | 12.6 |
+| L63 | The preliminary soak is a rehearsal of the real procedure: seeded history, live simulator drip, restarts every 3 hours, scheduled reports. A passing rehearsal continues as the official window | 12.2, 12.3 |
 
 ## 1. Overview
 
@@ -1202,7 +1203,7 @@ L52: P6-1 records pass/fail, UTC check time and artifact paths for the setup gui
 - Confirm one bot poller per token, correct allowed users, synthetic-only mailbox/calendar, current event dates and scheduler timezone. Inspect effective plugins, disabled memory writers and job inventory.
 - Run a report through the actual scheduler and confirm completion/delivery. Deliver a new synthetic time-sensitive email after scheduling starts and confirm the independent event-alert path.
 - Complete persistence, controlled outage/recovery, privacy-preserving queue, rate-limit fallback and attended two-account approval/write checks. Remove failure flags and test overrides afterward.
-- Finish a preliminary soak with no unresolved setup failures. Freeze the image, models and configuration before recording the official window.
+- L63, rehearsal: finish a preliminary soak with no unresolved setup failures. It runs the real procedure: seed the history, start the live simulator drip at a fixed showcase placement, restart every 3 hours, and let the briefing, recap and alerts run on the delivered mail. Mail seeded into the test inbox cannot be removed, so a passing rehearsal continues as the official window on the same placement. A change to the image, models or configuration ends the rehearsal; the rerun seeds again at a new placement. Freeze the image, models and configuration before recording the official window.
 - Seed locally with notifications suppressed. Upload journal, ledger and routing logs together. Live mode has no replay clock. The simulator's fixed showcase placement must match the window.
 - Configure the grader stand-in in allowFrom, outside approverIds. Test external access after restore; snapshots clear device pairing, so approve required devices before the window.
 - L58, Google sign-in: Testing status ends a sign-in 7 days after consent, so both clients are renewed at least every 4 days (DEPLOYMENT.md "Google sign-in"; preflight checks the age). Also before recording: have the agent opened in Chrome within the last day, rehearse the 16 recording steps once, and keep the laptop on, plugged in and awake. Before submission: restart once and confirm the Tailscale machine name is unchanged (8.9); turn off 2-Step Verification on the test accounts.

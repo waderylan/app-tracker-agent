@@ -152,8 +152,8 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | 3a. Google sign-in | 11-10 | P6-1 | owner | `node deploy/local/renew-google.ts pipeline` and `simulator`; then `age` prints both under 4 days and `poll_summary` carries no auth flags. Repeat at least every 4 days (AGENTS.md "Google sign-in"). |
 | 4. Deploy and freeze | 11-12 | One build and deploy of all changes (DEPLOYMENT.md "Deploy a change"); update DEPLOYMENT.md | agents with owner | running image readback matches the build; machine `a3-agent` is Connected |
 | 5. Pre-run checks | 11-12 | P6-3, P6-4, P6-5, P6-6, P6-10 restart test and owner-tailnet test | agents with owner | each item's evidence file exists and prints PASS |
-| 6. Preflight and soak | 11-13 | P6-1, P6-2 | agents | `evidence/48h-run/preflight.txt` admits the window; restart schedule installed |
-| 7. 48-hour window | 11-13 | P6-7 | owner starts; agents monitor | UTC start and end recorded; at least 48 elapsed hours; no unplanned change |
+| 6. Rehearsal | 11-10 | P6-1, P6-2, P6-3 | agents (owner authorized the inbox inserts) | `deploy/local/seed-window.ts` seeds the history and uploads it; `run-window.ts` delivers the live drip; planned restarts every 3 hours; `reports/phase6-rehearsal.md` logs each check-in |
+| 7. 48-hour window | 11-13 at the latest | P6-7 | agents start and monitor | A passing rehearsal continues as the window (L63); otherwise fix, seed again and rerun. UTC start and end recorded; at least 48 elapsed hours; no unplanned change |
 | 8. Export and write-up | 11-15 | P6-7 export; P6-8 README (private-task policy), AUDIT, report; P6-13 PROCESS_LOG | agents for P6-8; owner writes P6-13 | evidence folders complete; README states the policy; `PROCESS_LOG.md` has all five sections in the owner's voice |
 | 9. Rehearse and record | 11-16 | P6-9 rehearsal, then the recording (11.5, 12.2 pre-recording list) | owner | one MP4 of at most 12 minutes, device ID first, no secrets |
 | 10. Package and submit | 11-17 | P6-12 | owner with agents | `evidence/checks/submission-checklist.txt` all PASS; upload confirmed in Brightspace |
@@ -180,12 +180,12 @@ Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-li
 
 ### Left to do
 
-Done with evidence: P6-10 (grader access), P6-11 (per-request routing and log), P6-14 (Tailscale state on the mount); the restart and persistence test and the cold/warm local tool-turn latency (parts of P6-3 and P6-4); the preflight, coverage, restart, renewal and packaging tools. A one-day trial is in [reports/phase6-mini-soak.md](reports/phase6-mini-soak.md).
+Done with evidence: P6-10 (grader access), P6-11 (per-request routing and log), P6-14 (Tailscale state on the mount); the restart and persistence test and the cold/warm local tool-turn latency (parts of P6-3 and P6-4); the preflight, coverage, restart, renewal and packaging tools. The rehearsal (seeded history and live simulator drip) is logged in [reports/phase6-rehearsal.md](reports/phase6-rehearsal.md).
 
 | Owner | Item | When | Notes |
 | --- | --- | --- | --- |
-| Agents | Seed the simulator inbox, upload journal and ledger (P6-3) | Wed 11-11 afternoon, instance stopped | Needs the owner's OK: about 450 inserts into the test inbox that cannot be deleted |
-| Agents | Final deploy, preflight PASS, start the window at `2026-11-12T02:00:00Z` (P6-1, P6-7) | Wed 11-11 | Window must start by Fri 11-13 |
+| Agents | Seed the test inbox, upload journal and ledger, start the live drip (P6-3) | Tue 11-10, instance stopped | Owner authorized the about 450 inserts, which cannot be deleted. `seed-window.ts`, then `run-window.ts` |
+| Agents | Judge the rehearsal; continue it as the window or fix, seed again and rerun (P6-1, P6-7) | Wed 11-11 | The window must start by Fri 11-13 (L63) |
 | Agents | Planned restarts during the window (P6-2) | Every 3 hours | Windows task needs the owner's approval; otherwise scheduled agent prompts |
 | Agents | Cloud attack runs and approval-gate checks (P6-5); failover record (P6-4, optional) | After seeding | Approved writes need the owner's `/jobapprove` |
 | Agents | Coverage report and bounded export (P6-2, P6-7) | After the window | `deploy/local/coverage.ts` |
