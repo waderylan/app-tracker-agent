@@ -39,8 +39,10 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
   const before = events(`timestamp>="${new Date(Date.now() - 6 * 3600000).toISOString()}" AND jsonPayload.event="healthy"`).at(-1);
   record.old_boot_id = before?.jsonPayload.boot_id ?? null;
 
-  gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet');
-  await waitFor('the instance to stop', 600000, async () => JSON.stringify(await instanceState()).includes('INSTANCE_STOPPED') || undefined);
+  const stopped = async () => JSON.stringify(await instanceState()).includes('INSTANCE_STOPPED') || undefined;
+  // An instance left stopped by an earlier run of `whileStopped` is not stopped again.
+  if (!await stopped()) gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet');
+  await waitFor('the instance to stop', 600000, stopped);
   record.stopped_at = new Date().toISOString();
 
   const receipt = JSON.parse(gcloud('storage', 'cat', `${BUCKET}/logs/${record.old_boot_id}/shutdown.json`, `--project=${PROJECT}`));
