@@ -17,6 +17,7 @@
 
 - Deployment/simulation paths: deploy/local/ operational helpers when needed by these briefs; deploy/Dockerfile only for the authorized image build; sanitized evidence in evidence/checks/phase6-fixes*, evidence/routing/, evidence/persistence/, evidence/48h-run/. Private helper scripts, credentials and output remain in ignored scratch/. Operating targets: existing csci-599-hw3 job-assistant instance, registry/bucket/secrets, Google test mailbox/calendar, configured Telegram owner, cloud model providers and laptop Ollama/Tailscale.
 - Repair 1 local review: placement-specific state/mirror/clock paths, simulator identity/artifact validation before stop, and seed/upload failure propagation pass. Existing real-time CLI resumption checks also pass. Evidence: evidence/checks/phase6-fixes-run-setup.txt. Live seeding remains pending the final deployment.
+- Repair 5 local review: both new regressions fail before the change and pass afterward. A 470-message cold inbox drains in bounded batches after simulated quota failure; newly visible older mail is processed once and a warm cache performs no message fetches. The real authenticated Gmail ID-only listing also passes. Evidence: evidence/checks/phase6-fixes-mail-before.txt, phase6-fixes-mail-after.txt and phase6-fixes-mail-google.json. Deployment verification remains pending.
 - Initial state: source 0e5a162; all repair results pending. New simulation output must not be described as the official window. PROCESS_LOG remains owner-written.
 
 ## Phase 6 fixes and test plan: November 10, 2026

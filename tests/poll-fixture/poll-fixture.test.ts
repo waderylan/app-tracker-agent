@@ -177,6 +177,34 @@ test('a poll reads only mail it has not seen, so a large inbox does not exhaust 
   const counted={list:async(since:string)=>{listed.push(since);return source.list(since);},get:async(id:string)=>{reads.push(id);return source.get(id);}};
   await f.run({mail:counted});
   assert.deepEqual(reads,[]);
-  assert.ok(Date.parse(listed[0])>Date.parse('2026-10-01T00:00:00.000Z'));
+  assert.equal(listed[0],'1970-01-01T00:00:00.000Z');
+ }finally{await f.close();}
+});
+
+
+test('newly visible older mail is discovered after a newer message was cached',async()=>{
+ const f=await pollFixture();
+ try {
+  await f.run();
+  const older={...mail,id:'late-old',messageId:'<late-old@ats.example>',threadId:'late-old',receivedAt:'2026-10-20T12:00:00Z'};
+  f.options.mail=createFixtureSources([mail,older]).mail;
+  await f.run(); await f.run();
+  const processed=(await f.store.readAll(['journal'])).filter(r=>r.type==='email_processed'&&r.email_id===emailId(older.messageId));
+  assert.equal(processed.length,1);
+ }finally{await f.close();}
+});
+
+test('cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure',async()=>{
+ const inbox=Array.from({length:470},(_,i)=>({...mail,id:`cold-${i}`,messageId:`<cold-${i}@bank.example>`,threadId:`cold-${i}`,from:'bank@bank.example',subject:'Statement',body:'Synthetic statement'}));
+ const f=await pollFixture(inbox);
+ try {
+  const source=f.options.mail;let reads=0,fail=true;
+  f.options.mail={list:async since=>{if(fail){fail=false;throw new SourceError('unavailable');}return source.list(since);},get:async id=>{reads++;return source.get(id);}};
+  const refused=await f.run({seeding:true});assert.ok(refused.summary.active_flags.includes('mail_source_failure'));
+  let result=await f.run({seeding:true});assert.ok(reads<=50);assert.equal(result.summary.pending_backlog,445);
+  for(let i=0;i<20&&result.summary.pending_backlog;i++){reads=0;result=await f.run({seeding:true});assert.ok(reads<=50);}
+  assert.equal(result.summary.pending_backlog,0);
+  assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='email_processed').length,470);
+  reads=0;await f.run({seeding:true});assert.equal(reads,0);
  }finally{await f.close();}
 });

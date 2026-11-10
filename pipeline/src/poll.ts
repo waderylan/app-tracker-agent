@@ -41,6 +41,8 @@ export async function poll(options:PollOptions):Promise<any> {
   let gemmaChecked=false;
   const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>{if(row.route==='gemma')gemmaChecked=true;return write('routing-poll',row);}});
   const tasks=createTasks({router,domains:config.domains,jev:{...config.jev,qualification:options.jevQualification}});
+  const batch=options.batchSize ?? 25;if(!Number.isInteger(batch)||batch<1)throw new Error('Invalid poll batch size');
+  let undiscovered=0;
   const counts=Object.fromEntries(labels.map(label=>[label,0]));
   const skips=await skippedRuns(config.paths.stateDir);
   function healthFlags() {
@@ -49,7 +51,7 @@ export async function poll(options:PollOptions):Promise<any> {
   }
   reportFailure=async()=>{
     flags.add('poll_failed');healthFlags();
-    await write('journal',entry('poll_summary',{counts,pending_backlog:pendingWork(ledger).size,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length}));
+    await write('journal',entry('poll_summary',{counts,pending_backlog:pendingWork(ledger).size+undiscovered,...router.health,active_flags:[...flags].sort(),skipped_runs:skips.length}));
     await deliverAlerts({journal,records:new Map(),now,thresholds:config.thresholds,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId});
   };
   if(options.clients.gemma.probe) {gemmaChecked=true;router.health.gemma_ok=await options.clients.gemma.probe().catch(()=>false);}
@@ -94,9 +96,12 @@ export async function poll(options:PollOptions):Promise<any> {
     const timeReviews=new Map<string,string[]>(),priorEmails=new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
     let sourceFailed=false;
     try {
-      for(const id of await unseenMail(options.mail,seenMail(journal))) {
+      const unseen=await unseenMail(options.mail,seenMail(journal));
+      undiscovered=unseen.length;
+      for(const id of unseen.slice(0,batch)) {
         const source=await options.mail.get(id),prior=priorEmails.get(emailId(source.messageId));
         await write('journal',entry('mail_seen',seenFields(source,prior?.triage==='job'?sourceTimes(source,prior).review ?? []:[])));
+        undiscovered--;
       }
     } catch(error) {if(!(error instanceof SourceError))throw error;sourceFailed=true;flags.add(error.kind==='auth'?'mail_auth_failure':'mail_source_failure');}
     for(const [key,item] of seenMail(journal))if(Date.parse(item.meta.receivedAt)<=now.getTime()){metadata.set(key,item.meta);if(item.review.length)timeReviews.set(key,item.review);}
@@ -109,7 +114,6 @@ export async function poll(options:PollOptions):Promise<any> {
     const candidates=(sourceFailed?[]:catalog).filter(([id])=>{
       const state=states.get(id);return !state || state.state!=='done' && (state.state!=='claimed'||now.getTime()-Date.parse(state.ts)>=config.thresholds.lockMinutes*60000);
     }).sort((a,b)=>Number(!states.has(a[0]))-Number(!states.has(b[0])));
-    const batch=options.batchSize ?? 25;if(!Number.isInteger(batch)||batch<1)throw new Error('Invalid poll batch size');
     for(const [id,meta] of candidates.slice(0,batch)) {
       await write('ledger',entry('ledger',{email_id:id,state:'claimed',reason:null,run_id:runId}));
       try {
@@ -168,7 +172,7 @@ export async function poll(options:PollOptions):Promise<any> {
     const followupFlags=await followupDrafts({config,journal,actions,records:reduceRecords(journal,actions,metadata),metadata,now,seeding:options.seeding ?? false,router,telegram:options.telegram,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
     followupFlags.forEach(flag=>flags.add(flag));
     const currentStates=latest();
-    const backlog=[...new Set([...metadata.keys(),...currentStates.keys()])].filter(id=>currentStates.get(id)?.state!=='done').length;
+    const backlog=undiscovered+[...new Set([...metadata.keys(),...currentStates.keys()])].filter(id=>currentStates.get(id)?.state!=='done').length;
     if([...currentStates.values()].some(row=>row.state==='pending'&&row.reason==='gemma_unreachable'))flags.add('pending_for_laptop');
     if(flags.has('mail_auth_failure')||flags.has('mail_source_failure')||flags.has('calendar_source_failure'))flags.add('poll_failed');
     healthFlags();

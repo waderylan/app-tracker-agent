@@ -28,12 +28,12 @@ test('message and calendar pagination preserve all results and detect repeated t
   calls.push(args);
   if (args[0]==='calendar') return {events:args.includes('--page')?[]:[{id:'event-a',summary:'Fable interview',start:{dateTime:'2026-11-03T12:00:00Z'},end:{dateTime:'2026-11-03T13:00:00Z'}}],nextPageToken:args.includes('--page')?null:'next-calendar'};
   if (args[1]==='get') return raw;
-  return {messages:args.includes('--page')?[{id:'gmail-b'}]:[{id:'gmail-a'}],nextPageToken:args.includes('--page')?null:'next-mail'};
+  const params=JSON.parse(args.at(-1)!);return {messages:params.pageToken?[{id:'gmail-b'}]:[{id:'gmail-a'}],nextPageToken:params.pageToken?null:'next-mail'};
  }});
  assert.deepEqual(await sources.mail.list('2026-11-01T00:00:00Z'),['gmail-a','gmail-b']);
  assert.equal((await sources.mail.get('gmail-a')).body,'Plain synthetic message');
  assert.equal((await sources.calendar.list('2026-11-01T00:00:00Z','2026-11-05T00:00:00Z')).length,1);
- assert.ok(calls[0].includes('messages'));assert.ok(calls.every(args=>!args.includes('create')));
+ assert.ok(calls[0].includes('gmail.users.messages.list'));assert.ok(calls.every(args=>!args.includes('create')));
  await assert.rejects(()=>sources.calendar.create({title:'denied',description:'',start:'2026-11-03T12:00:00Z',end:'2026-11-03T13:00:00Z'}),(e:any)=>e.kind==='read_only');
  const repeated=createGogSources({calendarId:'fixture',run:async()=>({messages:[],nextPageToken:'repeat'})});
  await assert.rejects(()=>repeated.mail.list('2026-11-01T00:00:00Z'),SourceError);
@@ -45,7 +45,7 @@ test('the process executor rejects mutation commands before spawning gog',async(
 });
 
 test('a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound',async()=>{
- const queries:string[]=[],source=createGogSources({calendarId:'fixture',run:async args=>{queries.push(args[3]);return {messages:args[3]==='in:inbox'?[{id:'existing-mail'}]:[]};}});
+ const queries:string[]=[],source=createGogSources({calendarId:'fixture',run:async args=>{const q=JSON.parse(args.at(-1)!).q;queries.push(q);return {messages:q==='in:inbox'?[{id:'existing-mail'}]:[]};}});
  assert.deepEqual(await source.mail.list('1970-01-01T00:00:00Z'),['existing-mail']);
  await source.mail.list('2026-11-01T00:00:00Z');
  assert.deepEqual(queries,['in:inbox','in:inbox after:1793491199']);
@@ -66,3 +66,8 @@ test('read-only linked-event lookup normalizes reschedules, missing/cancelled ev
  const event=await fixture.get!('linked-event');event!.title='mutated';
  assert.equal((await fixture.get!('linked-event'))!.title,'Fable');assert.equal(await fixture.get!('missing'),null);
 });
+
+ test('generic API calls cannot broaden the read-only executor to writes or other methods',async()=>{
+ const run=gogExecutor({account:'fixture@example.com',executable:'must-not-run'});
+ for(const method of ['gmail.users.messages.send','gmail.users.messages.delete','gmail.users.getProfile']) await assert.rejects(run(['api','call','gmail','v1',method]),(e:any)=>e.kind==='read_only');
+ });

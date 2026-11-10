@@ -1,0 +1,132 @@
+﻿TAP version 13
+# (node:36748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
+ok 1 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
+  ---
+  duration_ms: 515.6287
+  type: 'test'
+  ...
+# Subtest: pending private work retries in bounded batches after local recovery
+ok 2 - pending private work retries in bounded batches after local recovery
+  ---
+  duration_ms: 71.0839
+  type: 'test'
+  ...
+# Subtest: interrupted offer commits recover missing effects without another model call
+ok 3 - interrupted offer commits recover missing effects without another model call
+  ---
+  duration_ms: 641.212
+  type: 'test'
+  ...
+# Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
+ok 4 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
+  ---
+  duration_ms: 189.5721
+  type: 'test'
+  ...
+# Subtest: overlap skips writes and stale dead-process lock is recovered
+ok 5 - overlap skips writes and stale dead-process lock is recovered
+  ---
+  duration_ms: 108.1705
+  type: 'test'
+  ...
+# Subtest: actions and bounded knowledge fold once while preserving other USER sections
+ok 6 - actions and bounded knowledge fold once while preserving other USER sections
+  ---
+  duration_ms: 206.9745
+  type: 'test'
+  ...
+# Subtest: notification failure retries its saved intent next run and source auth failure skips
+ok 7 - notification failure retries its saved intent next run and source auth failure skips
+  ---
+  duration_ms: 121.1788
+  type: 'test'
+  ...
+# Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+ok 8 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+  ---
+  duration_ms: 649.3011
+  type: 'test'
+  ...
+# Subtest: two processes racing to recover a stale lock retain exactly one writer
+ok 9 - two processes racing to recover a stale lock retain exactly one writer
+  ---
+  duration_ms: 217.1466
+  type: 'test'
+  ...
+# Subtest: a malformed fetched source enters failed state and retries successfully after repair
+ok 10 - a malformed fetched source enters failed state and retries successfully after repair
+  ---
+  duration_ms: 95.5135
+  type: 'test'
+  ...
+# Subtest: a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+ok 11 - a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+  ---
+  duration_ms: 945.2108
+  type: 'test'
+  ...
+# Subtest: newly visible older mail is discovered after a newer message was cached
+ok 12 - newly visible older mail is discovered after a newer message was cached
+  ---
+  duration_ms: 232.7043
+  type: 'test'
+  ...
+# Subtest: cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+ok 13 - cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+  ---
+  duration_ms: 16233.7718
+  type: 'test'
+  ...
+# Subtest: fixtures filter by source time and return isolated memory copies
+ok 14 - fixtures filter by source time and return isolated memory copies
+  ---
+  duration_ms: 3.6233
+  type: 'test'
+  ...
+# Subtest: gog normalizes RFC headers and MIME without writing or logging bodies
+ok 15 - gog normalizes RFC headers and MIME without writing or logging bodies
+  ---
+  duration_ms: 27.1314
+  type: 'test'
+  ...
+# Subtest: message and calendar pagination preserve all results and detect repeated tokens
+ok 16 - message and calendar pagination preserve all results and detect repeated tokens
+  ---
+  duration_ms: 2.7143
+  type: 'test'
+  ...
+# Subtest: the process executor rejects mutation commands before spawning gog
+ok 17 - the process executor rejects mutation commands before spawning gog
+  ---
+  duration_ms: 0.7015
+  type: 'test'
+  ...
+# Subtest: a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound
+ok 18 - a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound
+  ---
+  duration_ms: 0.5659
+  type: 'test'
+  ...
+# Subtest: read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
+ok 19 - read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
+  ---
+  duration_ms: 1.9302
+  type: 'test'
+  ...
+# Subtest: generic API calls cannot broaden the read-only executor to writes or other methods
+ok 20 - generic API calls cannot broaden the read-only executor to writes or other methods
+  ---
+  duration_ms: 0.6799
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22128.7149

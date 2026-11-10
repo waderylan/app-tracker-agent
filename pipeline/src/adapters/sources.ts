@@ -38,7 +38,8 @@ export function gogExecutor(options:{account:string;client?:string;executable?:s
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(options.account)) throw new SourceError('invalid');
   const run=promisify(execFile);
   return async args=>{
-    const allowed=(args[0]==='gmail'&&((args[1]==='messages'&&args[2]==='search')||args[1]==='get')) || (args[0]==='calendar'&&['events','event'].includes(args[1]));
+    const listing=args[0]==='api'&&args[1]==='call'&&args[2]==='gmail'&&args[3]==='v1'&&args[4]==='gmail.users.messages.list';
+    const allowed=listing || (args[0]==='gmail'&&((args[1]==='messages'&&args[2]==='search')||args[1]==='get')) || (args[0]==='calendar'&&['events','event'].includes(args[1]));
     if (!allowed) throw new SourceError('read_only');
     try {
       const result=await run(options.executable ?? 'gog',['--account',options.account,'--client',options.client ?? 'pipeline','--json','--no-input','--readonly','--gmail-no-send',...args],{env:options.env ?? process.env,encoding:'utf8',maxBuffer:16*1024*1024,timeout:60000,windowsHide:true});
@@ -110,9 +111,19 @@ export function createGogSources(options:{run:GogExecutor;calendarId:string}) {
     async list(since) {
       const epoch=Math.max(0,Math.floor(Date.parse(instant(since))/1000)-1);
       const query=epoch===0?'in:inbox':`in:inbox after:${epoch}`;
-      const rows=await pages(options.run,['gmail','messages','search',query,'--max','100'],'messages');
-      if (rows.some(row=>typeof row.id!=='string'||!row.id)) throw new SourceError('invalid');
-      return [...new Set(rows.map(row=>row.id))];
+      const rows:any[]=[],tokens=new Set<string>();let pageToken:string|undefined;
+      for(let page=0;page<1000;page++) {
+        const params={userId:'me',q:query,maxResults:500,...(pageToken?{pageToken}:{})};
+        const data=await options.run(['api','call','gmail','v1','gmail.users.messages.list','--scope','https://www.googleapis.com/auth/gmail.readonly','--params',JSON.stringify(params)]);
+        if(data.messages!==undefined&&!Array.isArray(data.messages))throw new SourceError('invalid');
+        const messages=data.messages ?? [];
+        if(messages.some((row:any)=>typeof row.id!=='string'||!row.id))throw new SourceError('invalid');
+        rows.push(...messages);
+        if(!data.nextPageToken)return [...new Set(rows.map(row=>row.id))];
+        if(typeof data.nextPageToken!=='string'||tokens.has(data.nextPageToken))throw new SourceError('invalid');
+        tokens.add(data.nextPageToken);pageToken=data.nextPageToken;
+      }
+      throw new SourceError('invalid');
     },
     async get(id) {if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new SourceError('invalid');return normalizeGogMail(id,await options.run(['gmail','get',id,'--format','full']));},
   };

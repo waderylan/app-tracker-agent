@@ -16,10 +16,8 @@ export function seenFields(mail: MailMeta, review: string[]) {
   return { email_id: emailId(mail.messageId), gmail_id: mail.id, message_id: mail.messageId, thread_id: mail.threadId, sender: mail.from, subject: mail.subject, received_at: mail.receivedAt, review };
 }
 
-// Gmail ids of listed messages that have no mail_seen row. The listing starts two days before the newest known message.
+// IDs are cheap to list; receipt dates cannot identify messages newly moved into the inbox.
 export async function unseenMail(mail: MailSource, seen: ReturnType<typeof seenMail>) {
   const known = new Set([...seen.values()].map(item => item.meta.id));
-  const newest = Math.max(0, ...[...seen.values()].map(item => Date.parse(item.meta.receivedAt)));
-  const since = new Date(newest ? newest - 2 * 86400000 : 0).toISOString();
-  return (await mail.list(since)).filter(id => !known.has(id));
+  return (await mail.list('1970-01-01T00:00:00.000Z')).filter(id => !known.has(id));
 }
