@@ -1,5 +1,19 @@
 # WORK
 
+## Phase 6 fixes and test plan: November 10, 2026
+
+- Owner request: verify that remote main contains all Phase 6 commits, update the local main checkout while preserving its document edits, then create a new fixes worktree and commit the repair/test plan with those edits.
+- Git result: local main, remote main and phase/6 match at 30ba014. The new branch phase/6-fixes starts there. The approved-email submission notes from the main checkout are preserved on this branch; the main checkout is clean.
+- Traceability: existing P6-1 to P6-5, P6-7, P6-10, P6-11 and P6-15; PRODUCT_SPEC 4.3, 5.8-5.9, 9.5 and 12.2-12.4. The repair checklist and tests are in [reports/phase6-fix-plan.md](reports/phase6-fix-plan.md). No new milestone, scope item or locked decision is added.
+- Allowed paths for this planning commit: WORK.md, reports/phase6-fix-plan.md and the previously uncommitted submission note in docs/PRODUCT_SPEC.md 12.6. Implementation, deployment, new account activity and the official run remain outside this documentation task.
+- Acceptance: preserve the original document additions, verify branch ancestry, check plan links and repair-to-test coverage, check the diff, commit only the three named documents, and leave main and the fixes worktree clean.
+- Review: documentation checks pass: all six repairs have tests and pass conditions, plan links resolve, the original document notes are preserved, branch ancestry matches the reviewed Phase 6 work, and main is clean. Repairs and their local/live acceptance results remain pending; this plan is not a repair PASS record. The proposed mail-discovery correction requires the owning L64 decision to be amended before implementation. Proposed Backlog items: none.
+
+## Submission reminder: approved-email evidence
+
+- Owner request: preserve the self-send evidence and second-mailbox signup limitation for submission writing. Allowed paths: WORK.md and docs/PRODUCT_SPEC.md 12.6. Documentation only; no new account, send, code change, commit, push or deployment.
+- Review: PRODUCT_SPEC 12.6 holds the submission note, links the before-approval, approved-send and post-restart evidence, and distinguishes demonstrated approval/sending from untested separate-mailbox delivery. It records the reported signup block without claiming a measured quota or an instructor waiver. P6-8/P6-12 use this note when preparing the README and security audit. No scope or completion status changes.
+
 ## Phase 6 session log: November 9, 2026
 
 - Owner authorization: build Phase 6 in the `phase/6` worktree and commit each part; apply the Tailscale admin changes and deploys; the owner performs Google consent clicks. Pushes and merges to main stay with the owner.

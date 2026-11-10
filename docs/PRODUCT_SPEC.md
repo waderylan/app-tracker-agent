@@ -1249,6 +1249,11 @@ L58. The Brightspace Assignment #3 folder receives the video and a Comments bloc
 - Comments block, from `docs/assignment/Assignment3_local_Gemma_scripts/CloudRunSettings.txt` (OpenClaw section): Tailscale share link, agent URL, test email account and password, test calendar account and password. The block goes to Brightspace only.
 - Test accounts are class-only with made-up data, with 2-Step Verification off.
 
+Submission note for the README and security audit: the approved-email test uses the existing dedicated test mailbox as both sender and recipient. No second mailbox is created. The owner reports blocked Gmail signup; the account registry records a phone-verification block. The exact signup limit and reset time are unmeasured.
+
+- [Before approval](../evidence/checks/phase6-no-send-before-human.json): zero matching sent messages. [Human approval and Google readback](../evidence/checks/phase6-human-approved-writes.json): one message with the reviewed recipient, subject and body. [After restart](../evidence/checks/phase6-sent-after-restart.json): still one message.
+- This proves an approved real send. Separate-mailbox delivery remains untested; keep that planned check deferred. The assignment requires a dedicated test mailbox, human approval and a recipient allowlist, but does not explicitly require a second recipient mailbox. This interpretation is not an instructor waiver.
+
 Grader-readiness checks, each recorded with a UTC time in `evidence/checks/submission-checklist.txt`:
 
 1. The agent URL opens the chat from a tailnet member with no token or pairing prompt (8.9), after one restart with the machine name unchanged.
