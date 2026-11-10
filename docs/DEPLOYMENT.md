@@ -92,8 +92,6 @@ Full-inbox `email_list` currently rescans Gmail for each returned row. The deplo
 
 [openclaw.template.json](../deploy/openclaw.template.json) explicitly declares the OpenAI model metadata and `agentRuntime.id: "openclaw"`. Keep that configuration together when changing models; [config.ts](../deploy/config.ts) validates it. The local integration check exercises the actual OpenAI provider context as well as the recording stub.
 
-Open issue: a primary-model request is rejected with 403 `reasoning_effort_not_allowed` (the failing request used `gpt-5.6-luna`), and the turn runs on the local fallback. The reasoning level that the workspace allows is untested. Finding row in [phase6-rehearsal.md](../reports/phase6-rehearsal.md).
-
 The local-model connection is:
 
 ```text
@@ -102,6 +100,14 @@ cloud gateway -> loopback forwarder :11435 -> Tailscale SOCKS :1055
 ```
 
 The tailnet policy permits the cloud agent tag to the laptop's Ollama TCP port. Ollama listens on laptop loopback. The configured provider uses the native API, without a `/v1` suffix.
+
+### Open issue: primary model rejected with 403
+
+- The only two primary-model requests in the last 14 hours of Cloud Logging (06:29Z, and 16:55Z for `/stats`) both returned `status=403 code=reasoning_effort_not_allowed`: "This reasoning level isn't available for the selected model in your workspace. Choose an available reasoning level or another model." Each turn then ran on the local fallback.
+- The request names model `gpt-5.6-luna`. The configuration declares only `gpt-5.6-sol`; where `luna` comes from is not established.
+- Effect: chat replies come from `gemma4:e4b`, which hedges on large tool results and is slower. Pipeline jobs use their own routes; the 07:30 PT briefing ran on NIM.
+- Read the evidence in Cloud Logging: filter `model-fetch` and look at `status=` and `code=`.
+- Candidate fixes, none tried: set a lower `agents.defaults.thinkingDefault` or turn the model's `reasoning` flag off in [openclaw.template.json](../deploy/openclaw.template.json), or change the primary model id. A fix needs an image rebuild, so apply it after the 48-hour window decision.
 
 ## Request routing
 
