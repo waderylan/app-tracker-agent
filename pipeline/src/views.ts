@@ -47,7 +47,7 @@ export function jobStats(records:JobRecord[],now:Date,bounds?:{since:string;unti
   const responded=chosen.filter(r=>r.status_history.some(h=>['Interviewing','Offer','Rejected'].includes(h.to)));
   return {applications:chosen.length,active:chosen.filter(r=>['Applied','Interviewing','Offer'].includes(r.status!)).length,ghosted:chosen.filter(r=>r.status==='Ghosted').length,response_rate:chosen.length?responded.length/chosen.length:0,
     counts:Object.fromEntries(statuses.map(status=>[status,chosen.filter(r=>r.status===status).length])),funnel:Object.fromEntries(stages.map(stage=>[stage,chosen.filter(r=>r.stage_history.some(h=>h.stage===stage)).length])),
-    time_in_stage:Object.fromEntries(chosen.map(r=>[r.id,r.stage_history.map((h,i,a)=>({stage:h.stage,hours:Math.max(0,(Date.parse(a[i+1]?.ts ?? now.toISOString())-Date.parse(h.ts))/3600000)}))]))};
+    time_in_stage:Object.fromEntries(stages.map(stage=>{const hours=chosen.flatMap(r=>r.stage_history.flatMap((h,i,a)=>h.stage===stage?[Math.max(0,(Date.parse(a[i+1]?.ts ?? now.toISOString())-Date.parse(h.ts))/3600000)]:[]));return [stage,{records:hours.length,avg_hours:hours.length?Math.round(hours.reduce((x,y)=>x+y,0)/hours.length*10)/10:0}];}))};
 }
 export function scheduleView(events:CalendarEvent[],since:string,until:string,targets:{at:string;description:string}[]=[]) {
   const snapshot=events.filter(e=>Date.parse(e.start)<Date.parse(until)&&Date.parse(e.end)>Date.parse(since)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));

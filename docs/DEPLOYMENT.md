@@ -92,6 +92,8 @@ Full-inbox `email_list` currently rescans Gmail for each returned row. The deplo
 
 [openclaw.template.json](../deploy/openclaw.template.json) explicitly declares the OpenAI model metadata and `agentRuntime.id: "openclaw"`. Keep that configuration together when changing models; [config.ts](../deploy/config.ts) validates it. The local integration check exercises the actual OpenAI provider context as well as the recording stub.
 
+Open issue: a primary-model request is rejected with 403 `reasoning_effort_not_allowed` (the failing request used `gpt-5.6-luna`), and the turn runs on the local fallback. The reasoning level that the workspace allows is untested. Finding row in [phase6-rehearsal.md](../reports/phase6-rehearsal.md).
+
 The local-model connection is:
 
 ```text
