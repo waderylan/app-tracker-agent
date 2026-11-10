@@ -22,6 +22,7 @@ import { followupDrafts } from './followups.ts';
 import { activeDrafts,orderedActions } from '../../plugin/state.ts';
 import { recheckProvisional } from './recheck.ts';
 import { sourceTimes } from './temporal.ts';
+import { seenMail,seenFields,unseenMail } from './mailmeta.ts';
 
 export type PollOptions={config:any;mail:MailSource;calendar:CalendarSource;telegram:TelegramSink;clients:{gemma:ModelClient;nim:ModelClient;jev?:ModelClient};clock?:{now():Date};store?:ReturnType<typeof jsonl>;batchSize?:number;seeding?:boolean;jevQualification?:unknown;fallbackAccuracy?:number;search?:SearchClient;recheckBatchSize?:number};
 export async function poll(options:PollOptions):Promise<any> {
@@ -93,11 +94,12 @@ export async function poll(options:PollOptions):Promise<any> {
     const timeReviews=new Map<string,string[]>(),priorEmails=new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
     let sourceFailed=false;
     try {
-      for(const id of await options.mail.list('1970-01-01T00:00:00.000Z')) {
-        const source=await options.mail.get(id),{body,...mail}=source,key=emailId(mail.messageId);
-        if(Date.parse(mail.receivedAt)<=now.getTime()){metadata.set(key,mail);const prior=priorEmails.get(key);if(prior?.triage==='job'){const review=sourceTimes(source,prior).review;if(review?.length)timeReviews.set(key,review);}}
+      for(const id of await unseenMail(options.mail,seenMail(journal))) {
+        const source=await options.mail.get(id),prior=priorEmails.get(emailId(source.messageId));
+        await write('journal',entry('mail_seen',seenFields(source,prior?.triage==='job'?sourceTimes(source,prior).review ?? []:[])));
       }
     } catch(error) {if(!(error instanceof SourceError))throw error;sourceFailed=true;flags.add(error.kind==='auth'?'mail_auth_failure':'mail_source_failure');}
+    for(const [key,item] of seenMail(journal))if(Date.parse(item.meta.receivedAt)<=now.getTime()){metadata.set(key,item.meta);if(item.review.length)timeReviews.set(key,item.review);}
     const processed=()=>new Map(journal.filter(row=>row.type==='email_processed').map(row=>[row.email_id,row]));
     const messages=():LinkMessage[]=>{const records=reduceRecords(journal,actions,metadata);return [...processed().values()].filter(row=>row.triage==='job'&&metadata.has(row.email_id)&&records.has(row.record_id)).map(row=>{const mail=metadata.get(row.email_id)!;return {emailId:row.email_id,recordId:row.record_id,messageId:mail.messageId,threadId:mail.threadId,subject:mail.subject,label:row.label,receivedAt:mail.receivedAt,duplicateOf:row.duplicate_of};});};
     const catalog=[...metadata.entries()].sort((a,b)=>Date.parse(a[1].receivedAt)-Date.parse(b[1].receivedAt));
@@ -122,7 +124,7 @@ export async function poll(options:PollOptions):Promise<any> {
           await write('journal',row);await finish(row);continue;
         }
         const classified=await tasks.classify(mail);
-        if(classified.review?.length)timeReviews.set(id,classified.review);
+        if(classified.review?.length){timeReviews.set(id,classified.review);await write('journal',entry('mail_seen',seenFields(meta,classified.review)));}
         const duplicate=duplicateMail(mail,classified.label,existingMessages);
         let link=headerLink, fields:any;
         let records=reduceRecords(journal);

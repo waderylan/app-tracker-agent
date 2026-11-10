@@ -35,7 +35,7 @@ export async function draft(options:any,input:any) {
   if(!record)throw new Error('Unknown record');
   const row=s.journal.filter(e=>e.type==='email_processed'&&e.triage==='job'&&e.record_id===record.id&&!e.duplicate_of).at(-1);
   if(!row)throw new Error('No job source');
-  const source=redactMail(await sourceMail(mail,row.email_id));
+  const source=redactMail(await sourceMail(mail,s.journal,row.email_id));
   const to=restore(input.to,row.email_id,source);allowRecipient(to,config);
   if(/[\r\n]/.test(input.subject)||redact(row.email_id,input.subject).text!==input.subject||redact(row.email_id,input.body).text!==input.body)throw new Error('Draft must use redacted source tokens');
   const a=entry(time,'draft_created',{action_id:actionId('g'),source_email_id:row.email_id,to:input.to,subject:input.subject,draft_text:input.body,expires_at:new Date(time.now().getTime()+Math.min(24,config.thresholds.expiryHours)*3600000).toISOString()});

@@ -34,8 +34,10 @@ test('recent-mail job filters use source receipt time rather than November proce
   assert.equal((await f.tool('jobs_get',{record_id:r.id})).last_inbound_at,old.receivedAt);
   assert.deepEqual(await f.tool('jobs_list',{since:'2026-11-01T00:00:00Z'}),[]);
   assert.equal((await f.tool('jobs_list',{since:'2026-09-30T00:00:00Z'})).length,1);
-  f.options.mail.list=async()=>[];
-  assert.equal((await f.call('jobs_list',{since:'2026-11-01T00:00:00Z'})).isError,true);
-  assert.equal((await f.call('jobs_get',{record_id:r.id})).isError,true);
+  f.options.mail.list=async()=>{throw new Error('mail source down');};
+  f.options.mail.get=f.options.mail.list;
+  assert.deepEqual(await f.tool('jobs_list',{since:'2026-11-01T00:00:00Z'}),[]);
+  assert.equal((await f.tool('jobs_get',{record_id:r.id})).last_inbound_at,old.receivedAt);
+  assert.equal((await f.tool('email_list'))[0].received_at,old.receivedAt);
  }finally{await f.close();}
 });

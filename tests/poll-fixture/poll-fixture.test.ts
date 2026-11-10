@@ -168,3 +168,15 @@ test('a malformed fetched source enters failed state and retries successfully af
   assert.equal((await f.store.readAll(['ledger'])).at(-1).state,'done');
  }finally{await f.close();}
 });
+test('a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota',async()=>{
+ const inbox=Array.from({length:30},(_,index)=>({...mail,id:`bulk-${index}`,messageId:`<bulk-${index}@ats.example>`,threadId:`bulk-${index}`,receivedAt:`2026-11-01T10:${String(index).padStart(2,'0')}:00.000Z`,subject:`Notice ${index}`,body:'Synthetic newsletter'}));
+ const f=await pollFixture(inbox);
+ try{
+  await f.run({batchSize:30});
+  const reads:string[]=[],listed:string[]=[],source=f.options.mail;
+  const counted={list:async(since:string)=>{listed.push(since);return source.list(since);},get:async(id:string)=>{reads.push(id);return source.get(id);}};
+  await f.run({mail:counted});
+  assert.deepEqual(reads,[]);
+  assert.ok(Date.parse(listed[0])>Date.parse('2026-10-01T00:00:00.000Z'));
+ }finally{await f.close();}
+});

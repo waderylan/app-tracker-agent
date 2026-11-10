@@ -36,7 +36,7 @@ export async function command(options:any,name:string,context:any) {
   const type=a.type==='draft_created'?'draft':'calendar';
   if(name==='reject'){await store.append('actions-gw',entry(time,type+'_rejected',{action_id:actionId}));return `Rejected ${actionId}.`;}
   if(type==='calendar')return approveCalendar(options,a,s);
-  const source=redactMail(await sourceMail(options.mail,a.source_email_id));
+  const source=redactMail(await sourceMail(options.mail,s.journal,a.source_email_id));
   if(draftHash(a,source)!==a.hash)throw new Error('Draft integrity mismatch');
   const to=restore(a.to,a.source_email_id,source),subject=restore(a.subject,a.source_email_id,source),body=restore(a.draft_text,a.source_email_id,source);
   allowRecipient(to,config);

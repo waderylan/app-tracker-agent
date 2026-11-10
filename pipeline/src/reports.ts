@@ -27,7 +27,7 @@ function chunks(text:string) {
 }
 async function loadReportState(options:ReportOptions,store:ReturnType<typeof jsonl>,now:Date) {
   let state,mailAvailable=true;
-  try {state=await readState(store,now,options.mail);}
+  try {state=await readState(store,now,true);}
   catch(error){if(!(error instanceof SourceError))throw error;state=await readState(store,now);mailAvailable=false;}
   const range=dayRange(now),until=dayRange(now,8).since;
   let events:any[]=[],calendarAvailable=true;

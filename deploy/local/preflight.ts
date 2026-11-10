@@ -15,7 +15,7 @@ import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
 
 const PROJECT = 'csci-599-hw3', INSTANCE = 'job-assistant', BUCKET = 'gs://csci-599-hw3-agent-state';
 const ORIGIN = 'https://job-assistant-533271794884.us-west1.run.app';
-const AUTH_FLAGS = ['mail_auth_failure', 'calendar_source_failure', 'poll_failed'];
+const POLL_FLAGS = ['mail_auth_failure', 'mail_source_failure', 'calendar_source_failure', 'poll_failed'];
 
 const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
 const events = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=500', '--format=json'));
@@ -77,16 +77,16 @@ const checks: Check[] = [
     if (!policy.grants.some((grant: any) => grant.ip?.includes('tcp:443') && grant.src.includes('autogroup:shared'))) throw new Error('no tcp:443 grant for shared users');
     return `machine ${agent[0].HostName}`;
   } },
-  { name: 'Pipeline polling without auth failures', run: () => {
+  { name: 'Latest poll completed without source or auth failures', run: () => {
     // Journal files are named by Pacific date; read yesterday's too, for the hours after midnight.
     const pacific = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
     const rows = [Date.now() - 86400000, Date.now()].flatMap(ms => {
       try { return gcloud('storage', 'cat', `${BUCKET}/journal-${pacific(ms)}.jsonl`, `--project=${PROJECT}`).trim().split('\n').map(line => JSON.parse(line)); } catch { return []; }
-    }).filter(row => row.type === 'poll_summary').sort((a, b) => a.ts.localeCompare(b.ts));
+    }).filter(row => row.type === 'poll_summary' && Date.parse(row.ts) <= Date.now()).sort((a, b) => a.ts.localeCompare(b.ts));
     const latest = rows.at(-1);
     if (!latest || Date.now() - Date.parse(latest.ts) > 25 * 60000) throw new Error('no poll summary in the last 25 minutes');
-    const failing = (latest.active_flags as string[]).filter(flag => AUTH_FLAGS.includes(flag));
-    if (failing.length) throw new Error(`poll flags: ${failing.join(', ')} (renew the Google sign-in)`);
+    const failing = (latest.active_flags as string[]).filter(flag => POLL_FLAGS.includes(flag));
+    if (failing.length) throw new Error(`poll flags: ${failing.join(', ')}`);
     return `latest ${latest.ts}`;
   } },
   { name: `Google sign-ins younger than ${MAX_AGE_DAYS} days (pipeline and simulator)`, run: () => {

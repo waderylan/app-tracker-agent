@@ -7,7 +7,7 @@ import { readState,sourceMail,unexpired } from './state.ts';
 export async function titleFor(action:any,state:any,mail:any) {
  const row=state.journal.filter((e:any)=>e.type==='email_processed'&&e.triage==='job'&&e.record_id===action.record_id&&!e.duplicate_of&&Date.parse(e.ts)<=Date.parse(action.ts)).at(-1);
  if(!row)throw new Error('Missing calendar source');
- return restore(action.title,row.email_id,redactMail(await sourceMail(mail,row.email_id)));
+ return restore(action.title,row.email_id,redactMail(await sourceMail(mail,state.journal,row.email_id)));
 }
 export async function propose(options:any,input:any) {
  const {config,time,store,calendar,telegram}=options;
