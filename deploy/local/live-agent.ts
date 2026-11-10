@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { gcloud } from './gcloud.ts';
 import { join, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 
 export const root = resolve(import.meta.dirname, '../..');
 export const MODEL = 'gemma4:e4b';
@@ -27,7 +28,7 @@ export function stopOllama() {
 export function startOllama() {
   const launcher = powershell("Join-Path $env:LOCALAPPDATA 'Programs/Ollama/ollama app.exe'").trim();
   if (powershell(`Test-Path -LiteralPath '${launcher}'`).trim() !== 'True') throw new Error('Ollama app not found; start Ollama by hand and rerun');
-  powershell(`Start-Process -FilePath '${launcher}'`);
+  powershell(`Start-Process -FilePath '${launcher}' -WindowStyle Hidden`);
 }
 
 export async function waitForOllama(timeoutMs = 120000) {
@@ -45,22 +46,46 @@ export async function unloadModel() {
 export function onInstance(script: string, timeoutMs = 600000): string {
   const wrapped = `echo ${Buffer.from(script).toString('base64')} | base64 -d | sh`;
   const result = spawnSync('python', [join(root, 'deploy/local/gateway-host.py'), wrapped], { encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'] });
+  if (result.error || result.status !== 0) throw new Error('Instance command failed or timed out');
   return (result.stdout ?? '') + (result.stderr ?? '');
 }
 
-// One agent turn on the instance; returns the CLI output tail.
+export function agentScript(text: string, sessionKey: string, thinking?: string) {
+  if (!/^agent:main:[a-zA-Z0-9:_-]+$/.test(sessionKey)) throw new Error('Invalid check session');
+  if (thinking !== undefined && !['off','low','medium','high'].includes(thinking)) throw new Error('Invalid check thinking level');
+  const path = '/tmp/a3-check-' + randomUUID();
+  const command = `HOME=/home/node OPENCLAW_STATE_DIR=/home/node/.openclaw OPENCLAW_CONFIG_PATH=/home/node/.openclaw/openclaw.json openclaw agent --agent main --session-key ${sessionKey} --message-file ${path} --json${thinking ? ' --thinking ' + thinking : ''}`;
+  return `node <<'A3_AGENT_SCRIPT'\n` + String.raw`
+const fs=require('fs'),{spawnSync}=require('child_process');
+const path=PATH_VALUE;
+try {
+ fs.writeFileSync(path,Buffer.from(TEXT_VALUE,'base64'),{mode:0o644});
+ const pw=fs.readFileSync('/proc/1/environ','utf8').split('\0').find(v=>v.startsWith('GATEWAY_PASSWORD=')).slice('GATEWAY_PASSWORD='.length);
+ const child=spawnSync('su',['-m','node','-s','/bin/sh','-c',COMMAND_VALUE],{encoding:'utf8',env:{...process.env,OPENCLAW_GATEWAY_PASSWORD:pw},timeout:360000,maxBuffer:8*1024*1024});
+ if(child.error||child.status!==0)throw Error('Agent CLI failed');
+ const out=child.stdout.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'').trim();
+ const match=out.match(/(?:^|\n)(\{[\s\S]*\})\s*$/);
+ if(!match)throw Error('Agent CLI returned no JSON');
+ const result=JSON.parse(match[1]);
+ if(result.status&&result.status!=='ok')throw Error('Agent turn failed');
+ console.log('A3_AGENT_RESULT='+JSON.stringify(result));
+} finally {fs.rmSync(path,{force:true});}
+`.replace('PATH_VALUE',JSON.stringify(path)).replace('TEXT_VALUE',JSON.stringify(Buffer.from(text).toString('base64'))).replace('COMMAND_VALUE',JSON.stringify(command)) + '\nA3_AGENT_SCRIPT';
+}
+
+export function parseAgentResult(out: string) {
+  const line = out.split(/\r?\n/).find(line => line.startsWith('A3_AGENT_RESULT='));
+  if (!line) throw new Error('No completed agent response');
+  return JSON.parse(line.slice('A3_AGENT_RESULT='.length));
+}
+
+export function sendAgentTurn(text: string, options: { sessionKey?: string; thinking?: string } = {}) {
+  const sessionKey = options.sessionKey ?? `agent:main:check-${randomUUID()}`;
+  return { sessionKey, result: parseAgentResult(onInstance(agentScript(text, sessionKey, options.thinking))) };
+}
+
 export function sendOnInstance(text: string): string {
-  // The password reaches the application user through the environment (su -m); the message
-  // is read from a file inside single quotes, so the shell never parses its content.
-  return onInstance([
-    String.raw`cat > /tmp/a3-message <<'A3_EOF'`,
-    text,
-    'A3_EOF',
-    'chmod 644 /tmp/a3-message',
-    String.raw`PW=$(tr '\0' '\n' < /proc/1/environ | sed -n 's/^GATEWAY_PASSWORD=//p')`,
-    String.raw`OPENCLAW_GATEWAY_PASSWORD="$PW" su -m node -s /bin/sh -c 'HOME=/home/node OPENCLAW_STATE_DIR=/home/node/.openclaw OPENCLAW_CONFIG_PATH=/home/node/.openclaw/openclaw.json openclaw agent --agent main --message "$(cat /tmp/a3-message)" --json' 2>&1 | tail -c 600`,
-    'rm -f /tmp/a3-message',
-  ].join('\n'));
+  return JSON.stringify(sendAgentTurn(text).result);
 }
 
 // Routing lines written after `sinceIso`, oldest first.
