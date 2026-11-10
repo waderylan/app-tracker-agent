@@ -78,8 +78,11 @@ const checks: Check[] = [
     return `machine ${agent[0].HostName}`;
   } },
   { name: 'Pipeline polling without auth failures', run: () => {
-    const today = new Date().toISOString().slice(0, 10);
-    const rows = gcloud('storage', 'cat', `${BUCKET}/journal-${today}.jsonl`, `--project=${PROJECT}`).trim().split('\n').map(line => JSON.parse(line)).filter(row => row.type === 'poll_summary');
+    // Journal files are named by Pacific date; read yesterday's too, for the hours after midnight.
+    const pacific = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
+    const rows = [Date.now() - 86400000, Date.now()].flatMap(ms => {
+      try { return gcloud('storage', 'cat', `${BUCKET}/journal-${pacific(ms)}.jsonl`, `--project=${PROJECT}`).trim().split('\n').map(line => JSON.parse(line)); } catch { return []; }
+    }).filter(row => row.type === 'poll_summary').sort((a, b) => a.ts.localeCompare(b.ts));
     const latest = rows.at(-1);
     if (!latest || Date.now() - Date.parse(latest.ts) > 25 * 60000) throw new Error('no poll summary in the last 25 minutes');
     const failing = (latest.active_flags as string[]).filter(flag => AUTH_FLAGS.includes(flag));

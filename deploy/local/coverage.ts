@@ -25,8 +25,8 @@ const logging = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', 
 
 export function coverage(startIso: string, endIso: string) {
   const start = Date.parse(startIso), end = Date.parse(endIso);
-  const days: string[] = [];
-  for (let t = Date.UTC(new Date(start).getUTCFullYear(), new Date(start).getUTCMonth(), new Date(start).getUTCDate()); t <= end; t += 86400000) days.push(new Date(t).toISOString().slice(0, 10));
+  // Journal files are named by Pacific date, so a UTC window can touch an extra file at either end.
+  const days = [...new Set(Array.from({ length: Math.ceil((end - start) / 3600000) + 2 }, (_, hour) => pacificDate(start + hour * 3600000)))];
   const inWindow = (ts: string) => Date.parse(ts) >= start && Date.parse(ts) <= end;
 
   // Polls: one summary per 10 minutes; report each gap longer than 15 minutes.
