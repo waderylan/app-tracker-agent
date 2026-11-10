@@ -53,6 +53,7 @@ The image ran with a quiet mailbox and the old test journal.
 
 | UTC | Polls (actual / expected) | Gaps over 15 min | Boots / planned restarts | Incidents | Preflight | Delivered / processed | Anomalies and actions |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-10T08:55Z | 13 / 14 since 06:30Z | 1 (06:50:37Z to 07:20:27Z, the image update) | boot fa6b3534, 1 planned restart since 06:30Z (mail-cache-fix) | none | 11 of 11 PASS | 2 / 2 live emails (07:30Z invite, 08:30Z deadline reminder) | Ollama up, laptop on AC, machine a3-agent online, run-window.ts alive, live.log cursor current. The invite became an onsite stage change with a linked calendar event and no Telegram alert; the 08:30Z reminder sent a 72 h deadline alert. A health alert for three failed polls was sent at 06:50Z before the fix. No action |
 
 ## Findings
 
