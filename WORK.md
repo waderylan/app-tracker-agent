@@ -24,10 +24,11 @@
 | 11 | Host shell could not run commands | `gcloud ... ssh` has no command option; no terminal | `deploy/local/gateway-host.py` passes its arguments as one remote command with a forced terminal | 1a57960 (main) |
 | 12 | Windows restart task blocked | Installing a scheduled task persists on the laptop and needs the owner's approval | The rehearsal uses scheduled prompts in the agent session; the task script stays ready | this branch |
 | 13 | Preflight failed after UTC midnight and coverage would miss data | Journal files are named by Pacific date, the tools used UTC dates | Coverage enumerates the Pacific days of a UTC window; preflight reads yesterday and today by Pacific date | 103742e |
+| 14 | First seed run ended after 424 deliveries with "gog calendar operation failed (2)" | gog 0.47.1 `calendar update` has no `--timezone` (only `--start-timezone` and `--end-timezone`); the reschedule event is the only update in the plan | `simulator/src/delivery.ts` passes the timezone flags that each command accepts; the seed resumes from its saved state | 5f4bba0 |
 
 ### Tooling added
 
-`deploy/local/`: `live-routing-check.ts`, `agent-latency-check.ts`, `persistence-check.ts`, `planned-restart.ts`, `restart-schedule.ps1`, `renew-google.ts`, `preflight.ts`, `coverage.ts`, `package-submission.ts`, `routing-log.ps1`, `live-agent.ts`, `gcloud.ts`, `owner-env.ts`.
+`deploy/local/`: `live-routing-check.ts`, `agent-latency-check.ts`, `persistence-check.ts`, `planned-restart.ts`, `restart-schedule.ps1`, `renew-google.ts`, `preflight.ts`, `coverage.ts`, `package-submission.ts`, `routing-log.ps1`, `live-agent.ts`, `gcloud.ts`, `owner-env.ts`, `seed-window.ts`, `run-window.ts`.
 
 ### Decisions locked
 
