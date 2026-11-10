@@ -13,10 +13,10 @@ import { closeSync, mkdirSync, openSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { gcloud } from './gcloud.ts';
 import { root } from './live-agent.ts';
-import { simulatorArguments } from './seed-window.ts';
+import { simulatorArguments, prepareWindow } from './seed-window.ts';
 
 const PROJECT = 'csci-599-hw3', BUCKET = 'gs://csci-599-hw3-agent-state';
-const MIRROR = join(root, 'scratch/sim/journal-mirror'), STAGING = join(root, 'scratch/sim/journal-staging');
+let MIRROR: string, STAGING: string;
 const pacificDate = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
 
 function mirror() {
@@ -28,21 +28,27 @@ function mirror() {
   }
 }
 
-const showcaseStart = process.argv[process.argv.indexOf('--showcase-start') + 1];
-if (!showcaseStart || !Number.isFinite(Date.parse(showcaseStart))) throw new Error('Usage: run-window.ts --showcase-start ISO');
-mkdirSync(MIRROR, { recursive: true });
-mkdirSync(STAGING, { recursive: true });
-mirror();
-const timer = setInterval(mirror, 60000);
-const log = openSync(join(root, 'scratch/sim/live.log'), 'a');
-let child: ChildProcess, stopping = false;
-// The simulator exits when it cannot read a poll summary; it resumes from its state, so start it again.
-function start() {
-  child = spawn('node', ['simulator/src/cli.ts', 'live', ...simulatorArguments(showcaseStart), '--journal-dir', MIRROR], { cwd: root, stdio: ['ignore', log, log] });
-  child.on('exit', code => {
-    if (code !== 0 && !stopping) { setTimeout(start, 30000); return; }
-    clearInterval(timer); closeSync(log); console.log(`simulator live exited with code ${code}`); process.exitCode = code ?? 1;
-  });
+async function main() {
+  const showcaseStart = process.argv[process.argv.indexOf('--showcase-start') + 1];
+  if (!showcaseStart || !Number.isFinite(Date.parse(showcaseStart))) throw new Error('Usage: run-window.ts --showcase-start ISO');
+  const paths = await prepareWindow(showcaseStart);
+  MIRROR = paths.mirror; STAGING = paths.staging;
+  mkdirSync(MIRROR, { recursive: true });
+  mkdirSync(STAGING, { recursive: true });
+  mirror();
+  const timer = setInterval(mirror, 60000);
+  const log = openSync(paths.log, 'a');
+  let child: ChildProcess, stopping = false;
+  // The simulator exits when it cannot read a poll summary; it resumes from its state, so start it again.
+  function start() {
+    child = spawn('node', ['simulator/src/cli.ts', 'live', ...simulatorArguments(showcaseStart), '--journal-dir', MIRROR], { cwd: root, stdio: ['ignore', log, log] });
+    child.on('exit', code => {
+      if (code !== 0 && !stopping) { setTimeout(start, 30000); return; }
+      clearInterval(timer); closeSync(log); console.log(`simulator live exited with code ${code}`); process.exitCode = code ?? 1;
+    });
+  }
+  start();
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => { stopping = true; child.kill(signal); });
+
 }
-start();
-for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => { stopping = true; child.kill(signal); });
+if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) main().catch(error => { console.error(error.message); process.exitCode = 1; });

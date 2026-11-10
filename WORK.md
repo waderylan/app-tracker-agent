@@ -16,6 +16,7 @@
 | 6. Memory | P6-3 | deploy/local/persistence-check.ts, live-agent.ts; tests/persistence/, tests/cloud/ | Unique saved preference recalled across restart in a separate session |
 
 - Deployment/simulation paths: deploy/local/ operational helpers when needed by these briefs; deploy/Dockerfile only for the authorized image build; sanitized evidence in evidence/checks/phase6-fixes*, evidence/routing/, evidence/persistence/, evidence/48h-run/. Private helper scripts, credentials and output remain in ignored scratch/. Operating targets: existing csci-599-hw3 job-assistant instance, registry/bucket/secrets, Google test mailbox/calendar, configured Telegram owner, cloud model providers and laptop Ollama/Tailscale.
+- Repair 1 local review: placement-specific state/mirror/clock paths, simulator identity/artifact validation before stop, and seed/upload failure propagation pass. Existing real-time CLI resumption checks also pass. Evidence: evidence/checks/phase6-fixes-run-setup.txt. Live seeding remains pending the final deployment.
 - Initial state: source 0e5a162; all repair results pending. New simulation output must not be described as the official window. PROCESS_LOG remains owner-written.
 
 ## Phase 6 fixes and test plan: November 10, 2026

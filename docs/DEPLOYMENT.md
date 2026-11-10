@@ -301,9 +301,11 @@ Run from the `phase/6` worktree on the laptop. `SHOWCASE_START` is one fixed UTC
 | 1 | `node deploy/local/renew-google.ts age` | both sign-ins under 4 days |
 | 2 | `node deploy/local/seed-window.ts --showcase-start SHOWCASE_START` | stops the instance as a recorded planned restart; the simulator imports the history into the test inbox and calendar and the local pipeline processes it with notifications suppressed; the bucket's journal, ledger and routing files move to `archive/<stamp>/`; the seed output is uploaded; the instance starts and restores it |
 | 3 | `node deploy/local/preflight.ts` | 11 of 11 pass |
-| 4 | `node deploy/local/run-window.ts --showcase-start SHOWCASE_START` | delivers the live drip at 1x until the showcase window ends; copies the bucket journal to `scratch/sim/journal-mirror` every minute so the simulator pauses delivery while the backlog is high; per-second output in `scratch/sim/live.log` |
+| 4 | `node deploy/local/run-window.ts --showcase-start SHOWCASE_START` | delivers the live drip at 1x until the showcase window ends; copies the bucket journal to the run's `journal-mirror` directory every minute so the simulator pauses delivery while the backlog is high; per-second output in `scratch/sim/live.log` |
 | 5 | `node deploy/local/planned-restart.ts --note NOTE` every 3 hours | recorded in `evidence/48h-run/planned-restarts.jsonl` |
-| 6 | `node simulator/src/cli.ts compare --state scratch/sim/window-run --journal-dir scratch/sim/journal-mirror` | live accuracy, linking and duplicates |
+| 6 | `node simulator/src/cli.ts compare --state WINDOW_DIR --journal-dir WINDOW_DIR/journal-mirror` | live accuracy, linking and duplicates |
+
+Each placement now uses `scratch/sim/windows/<UTC-start-with-colons-and-periods-replaced-by-hyphens>/`. Its state, mirror, staging files, clock and live log stay together. Seed and live helpers validate the simulator identity before any stop or delivery. `WINDOW_DIR` above is that placement directory; earlier rehearsal files are preserved.
 
 The imports into the test inbox cannot be deleted. Keep the laptop plugged in with the lid open while `run-window.ts` runs: closing the lid sleeps the laptop, which stops the Gemma tunnel and the delivery. Running `run-window.ts` again with the same arguments resumes.
 

@@ -1,0 +1,35 @@
+﻿TAP version 13
+# LIVE_CLI=PASS; real wall clock, file delivery, external scripted health, native exit 0; no cloud cron or provider accuracy claim
+# Subtest: live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
+ok 1 - live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
+  ---
+  duration_ms: 7249.5857
+  type: 'test'
+  ...
+# Subtest: placements use separate state, mirror and clock paths and resume canonically
+ok 2 - placements use separate state, mirror and clock paths and resume canonically
+  ---
+  duration_ms: 5.6362
+  type: 'test'
+  ...
+# Subtest: bad input or mismatched existing state cannot stop the instance
+ok 3 - bad input or mismatched existing state cannot stop the instance
+  ---
+  duration_ms: 1.2618
+  type: 'test'
+  ...
+# Subtest: seed and upload failures are propagated and never reported complete
+ok 4 - seed and upload failures are propagated and never reported complete
+  ---
+  duration_ms: 0.6793
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7514.3495

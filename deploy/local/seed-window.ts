@@ -17,31 +17,48 @@ import { gcloud } from './gcloud.ts';
 import { root } from './live-agent.ts';
 import { ENV_FILE } from './owner-env.ts';
 import { plannedRestart } from './planned-restart.ts';
+import { runtime } from '../../simulator/src/runtime.ts';
 
 const PROJECT = 'csci-599-hw3', BUCKET = 'gs://csci-599-hw3-agent-state';
-export const SIM_STATE = join(root, 'scratch/sim/window-run');
+export function windowPaths(showcaseStart: string, base = root) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(showcaseStart) || !Number.isFinite(Date.parse(showcaseStart))) throw new Error('Use a UTC showcase start');
+  const start = new Date(showcaseStart).toISOString();
+  const state = join(base, 'scratch/sim/windows', start.replace(/[:.]/g, '-'));
+  return { start, state, mirror: join(state, 'journal-mirror'), staging: join(state, 'journal-staging'), clock: join(state, 'seed-clock.txt'), log: join(state, 'live.log') };
+}
 export const SIM_CONFIG = join(root, 'scratch/sim/config.json');
 
 export function simulatorArguments(showcaseStart: string) {
-  const config = JSON.parse(readFileSync(SIM_CONFIG, 'utf8'));
-  return ['--state', SIM_STATE, '--showcase-start', showcaseStart, '--config', SIM_CONFIG, '--execute', '--confirm-account', config.targets.account, '--confirm-calendar', config.targets.calendar];
+  const config = JSON.parse(readFileSync(SIM_CONFIG, 'utf8')), paths = windowPaths(showcaseStart);
+  return ['--state', paths.state, '--showcase-start', paths.start, '--config', SIM_CONFIG, '--execute', '--confirm-account', config.targets.account, '--confirm-calendar', config.targets.calendar];
+}
+
+export async function prepareWindow(showcaseStart: string, args = simulatorArguments(showcaseStart)) {
+  const options: Record<string, any> = {};
+  for (let i = 0; i < args.length; i++) options[args[i].slice(2)] = args[i] === '--execute' ? true : args[++i];
+  options['journal-dir'] = windowPaths(showcaseStart).mirror;
+  const app = await runtime(options);
+  await app.core.state();
+  return windowPaths(showcaseStart);
 }
 
 function seed(showcaseStart: string) {
-  const args = ['simulator/src/cli.ts', 'seed', ...simulatorArguments(showcaseStart), '--pipeline-adapter', 'phase2', '--clock-file', join(root, 'scratch/sim/seed-clock.txt'), '--env-file', ENV_FILE];
+  const args = ['simulator/src/cli.ts', 'seed', ...simulatorArguments(showcaseStart), '--pipeline-adapter', 'phase2', '--clock-file', windowPaths(showcaseStart).clock, '--env-file', ENV_FILE];
   const result = spawnSync('node', args, { cwd: root, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 });
   console.log(result.stdout);
+  if (result.status !== 0 || result.error) throw new Error('The seed process failed; the instance stays stopped');
   const summary = JSON.parse(result.stdout.trim().split(/\r?\n/).at(-1)!);
-  if (result.status !== 0 || summary.seed_complete !== true) throw new Error('The seed run did not complete; the instance stays stopped');
+  if (summary.seed_complete !== true) throw new Error('The seed run did not complete; the instance stays stopped');
 }
 
-function upload() {
-  const journal = join(SIM_STATE, 'assistant/journal');
+function upload(showcaseStart: string) {
+  const journal = join(windowPaths(showcaseStart).state, 'assistant/journal');
   const files = readdirSync(journal).filter(name => name.endsWith('.jsonl'));
   if (!files.some(name => name.startsWith('ledger-')) || !files.some(name => name.startsWith('journal-'))) throw new Error('The seeding run produced no journal or ledger');
   // A failed poll reports an empty backlog, so the simulator can call an unprocessed seed complete.
-  const polls = files.filter(name => name.startsWith('journal-')).flatMap(name => readFileSync(join(journal, name), 'utf8').trim().split('\n').map(line => JSON.parse(line))).filter(row => row.type === 'poll_summary').sort((a, b) => a.ts.localeCompare(b.ts));
-  if (polls.at(-1)?.active_flags.some((flag: string) => /^(poll_failed|mail_source_failure|calendar_source_failure)$/.test(flag)) || !polls.some(row => Object.values<number>(row.counts).some(count => count > 0))) throw new Error('The last seeding poll failed or processed no email; run the seed again');
+  const rows = files.filter(name => name.startsWith('journal-')).flatMap(name => readFileSync(join(journal, name), 'utf8').trim().split('\n').map(line => JSON.parse(line)));
+  const polls = rows.filter(row => row.type === 'poll_summary').sort((a, b) => a.ts.localeCompare(b.ts));
+  if (!polls.length || polls.at(-1).pending_backlog !== 0 || polls.at(-1).active_flags.some((flag: string) => /^(poll_failed|mail_auth_failure|mail_source_failure|calendar_source_failure)$/.test(flag)) || !rows.some(row => row.type === 'email_processed')) throw new Error('The last seeding poll failed or processed no email; run the seed again');
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   // Nothing to archive when an earlier attempt already moved the files.
   try { gcloud('storage', 'mv', `${BUCKET}/*.jsonl`, `${BUCKET}/archive/${stamp}/`, `--project=${PROJECT}`); } catch (error: any) { if (!/matched no objects/.test(String(error.stderr))) throw error; }
@@ -49,8 +66,13 @@ function upload() {
   console.log(`archived to archive/${stamp}/, uploaded ${files.length} files`);
 }
 
+export async function seedWindow(showcaseStart: string, dependencies = { prepare: prepareWindow, restart: plannedRestart, seed, upload }) {
+  await dependencies.prepare(showcaseStart);
+  return dependencies.restart('seed-window', () => { dependencies.seed(showcaseStart); dependencies.upload(showcaseStart); });
+}
+
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {
   const showcaseStart = process.argv[process.argv.indexOf('--showcase-start') + 1];
   if (!showcaseStart || !Number.isFinite(Date.parse(showcaseStart))) throw new Error('Usage: seed-window.ts --showcase-start ISO');
-  plannedRestart('seed-window', () => { seed(showcaseStart); upload(); }).catch(error => { console.error(error.message); process.exitCode = 1; });
+  seedWindow(showcaseStart).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
