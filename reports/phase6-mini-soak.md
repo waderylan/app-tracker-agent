@@ -34,6 +34,7 @@ A one-day trial of the 48-hour run. It exercises the parts of the real run that 
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-09T23:57Z (baseline) | n/a | n/a | boot b137961a, 0 restarts | none | 11 of 11 PASS | Windows restart task not installed (needs owner approval); session-triggered restarts used |
 | 2026-11-10T00:10Z | 1 of 1 since the 23:54Z boot (poll gaps before 23:54Z are the planned redeploy) | 0 | boot b137961a, 0 restarts | none | 11 of 11 PASS | Preflight and coverage looked for a UTC-dated journal file; files are Pacific-dated. Fixed in 103742e |
+| 2026-11-10T00:47Z | 4 / 3 | 0 | boot b137961a, 0 restarts (first scheduled restart not yet due) | none | 11 of 11 PASS | None. Ollama up, laptop on AC, Tailscale connected, machine a3-agent |
 
 ## Findings
 
