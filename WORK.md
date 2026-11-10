@@ -23,6 +23,7 @@
 | 10 | Secret scan checked no literal values | The owner env parser rejected CRLF lines | Parser accepts CRLF; scan now covers 7 values and passes | cc1f744 |
 | 11 | Host shell could not run commands | `gcloud ... ssh` has no command option; no terminal | `deploy/local/gateway-host.py` passes its arguments as one remote command with a forced terminal | 1a57960 (main) |
 | 12 | Windows restart task blocked | Installing a scheduled task persists on the laptop and needs the owner's approval | Trial uses scheduled prompts in the agent session; the task script stays ready | this branch |
+| 13 | Preflight failed after UTC midnight and coverage would miss data | Journal files are named by Pacific date, the tools used UTC dates | Coverage enumerates the Pacific days of a UTC window; preflight reads yesterday and today by Pacific date | 103742e |
 
 ### Tooling added
 
