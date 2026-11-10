@@ -16,6 +16,8 @@ The commands are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md#seed-and-run-a-window)
 | Delivery | Test inbox `williamryan22usc@gmail.com` and the dedicated test calendar, imported by the simulator client; recruiter replies are not deliverable (the recipient account is not created) |
 | Laptop | Plugged in, awake, Ollama running `gemma4:e4b`, Tailscale connected; no VPN |
 | Google sign-in | Pipeline and simulator renewed 2026-11-09 (22:57Z, 22:59Z); the rule is in [DEPLOYMENT.md](../docs/DEPLOYMENT.md#google-sign-in) |
+| Image | `ad4f8e8`, digest `sha256:2c0e1ea1484d`; boot `fa6b3534` healthy 2026-11-10T07:13Z; first successful poll 07:20Z |
+| Live drip | `run-window.ts` started 2026-11-10T07:22Z; 25 showcase emails over 48 hours, the first at 07:30Z |
 | Restarts | [planned-restart.ts](../deploy/local/planned-restart.ts) from scheduled prompts in the agent session. The Windows task from [restart-schedule.ps1](../deploy/local/restart-schedule.ps1) is not installed: it persists on the laptop and needs the owner's explicit approval |
 
 ## What each check-in measures
@@ -56,4 +58,10 @@ The image ran with a quiet mailbox and the old test journal.
 
 | UTC | Finding | Cause | Action |
 | --- | --- | --- | --- |
+| 2026-11-10T06:04Z to 07:13Z | Every poll ended `poll_failed` with `mail_source_failure`; `/stats` answered "unavailable" | The poll, the job tools, approvals and reports listed the whole inbox and fetched every message on each call. The seeded inbox of 470 messages exceeds Gmail's per-minute quota (403 `rateLimitExceeded`, reproduced at page 3 of the inbox listing) | Fixed in `512bbea`: metadata is read once and kept in `mail_seen` rows (PRODUCT_SPEC L64). The history was filled from the laptop; the first poll on the new image completed with no source failure |
+| 2026-11-10T05:56Z | Preflight passed while three polls had failed | It took the latest poll summary by timestamp; the seed rows carry the replay time 06:29:59Z, later than the real polls. It also ignored `mail_source_failure` | Fixed in `512bbea`: future-dated rows are ignored and `mail_source_failure` fails the check |
+| 2026-11-10T06:30Z | Live delivery stopped twice with "No pipeline health summary" | The journal copy replaced the mirrored file while the simulator read it | Fixed in `7feb0e5`: copies go through a staging folder and `run-window.ts` restarts the simulator after a failed exit |
+| 2026-11-10T05:11Z to 05:44Z | Seeding stopped and stale locks blocked the rerun | The harness ended the seed process under memory pressure; its run lock and poll lock stayed held by the ended process | Closed unused Docker and Telegram Desktop (RAM 6.5 GB to 16 GB free); removed the two locks after confirming the process was gone |
+| 2026-11-10T07:06Z | The restart kept the old container after an image update made while the instance was stopped | Documented platform behavior (DEPLOYMENT.md, Deploy a change, step 6) | The same update on the running instance applied the image; the running digest equals the intended one |
+| 2026-11-10T06:29Z | The cloud model call returned 403 `reasoning_effort_not_allowed` and the turn ran on local Gemma | Open: the provider rejects the requested reasoning level for the workspace; the request used model `gpt-5.6-luna` | Test a turn on the cloud model with a lower reasoning level before the window |
 | 2026-11-10T02:20:32Z to 02:40:34Z | One scheduled poll skipped with no restart (`skipped_runs: 1`) | Open: the OpenClaw cron run history needs gateway credentials that the host shell does not have | Watch for a repeat; read the run history with the gateway token if it recurs |

@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-09T23:54Z**. Source `8f32f09` (branch `phase/6`) runs at the immutable image below. Boot `b137961a-c141-45de-986d-a9b4c81d3c81` restores state, passes the startup checks and reports `grader_access_ready`. Per-request routing, grader access over Tailscale and the restart/persistence test are verified ([routing](../evidence/routing/agent-routing-live.json), [grader access](../evidence/checks/grader-access.txt), [restart test](../evidence/persistence/restart-test.txt)). A one-day trial runs from 2026-11-10T00:10Z ([report](../reports/phase6-mini-soak.md)). The official 48-hour window has not started.
+Last live check: **2026-11-10T07:21Z**. Source `ad4f8e8` (branch `phase/6`) runs at the immutable image below. Boot `fa6b3534-ff61-4720-9fd8-3114357baa05` restores state, passes the startup checks and reports `grader_access_ready`. Per-request routing, grader access over Tailscale and the restart/persistence test are verified ([routing](../evidence/routing/agent-routing-live.json), [grader access](../evidence/checks/grader-access.txt), [restart test](../evidence/persistence/restart-test.txt)). A rehearsal with the seeded history and the live simulator drip runs from 2026-11-10T07:22Z ([report](../reports/phase6-rehearsal.md)). The official 48-hour window has not started.
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-09T23:54Z**. Source `8f32f09` (branch `phase/6`) runs
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Branch `phase/6`; the running image is built from commit `8f32f09`. |
-| Latest verified healthy boot | `b137961a-c141-45de-986d-a9b4c81d3c81` |
+| Implementation checkout | Branch `phase/6`; the running image is built from commit `ad4f8e8`. |
+| Latest verified healthy boot | `fa6b3534-ff61-4720-9fd8-3114357baa05` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:0b5eaf2fc86fda46a9e9848433b5975d886795afac84cea939e700930294b018
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:2c0e1ea1484d4bc7d7fa9ae65cd93598e1d42f676c85bd7363dbe033586f42d1
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -297,7 +297,11 @@ Run from the `phase/6` worktree on the laptop. `SHOWCASE_START` is one fixed UTC
 | 5 | `node deploy/local/planned-restart.ts --note NOTE` every 3 hours | recorded in `evidence/48h-run/planned-restarts.jsonl` |
 | 6 | `node simulator/src/cli.ts compare --state scratch/sim/window-run --journal-dir scratch/sim/journal-mirror` | live accuracy, linking and duplicates |
 
-The imports into the test inbox cannot be deleted. Keep the laptop awake and plugged in while `run-window.ts` runs; running it again with the same arguments resumes.
+The imports into the test inbox cannot be deleted. Keep the laptop plugged in with the lid open while `run-window.ts` runs: closing the lid sleeps the laptop, which stops the Gemma tunnel and the delivery. Running `run-window.ts` again with the same arguments resumes.
+
+The poll, the tools and the reports read each message from Gmail once and keep its metadata in `mail_seen` journal rows (PRODUCT_SPEC L64). The seed run writes those rows and `seed-window.ts` uploads them with the journal. A journal without them makes the first poll list the whole inbox, which exceeds Gmail's per-minute quota and raises `mail_source_failure`; fill them from the laptop with the seeding pipeline before the instance starts.
+
+After `gcloud beta run instances update ... --image`, compare v2 `containerStatuses.imageDigest` with the intended digest. A start after an update made while the instance is stopped retains the old container; the same update on the running instance applies the new image.
 
 ## State and restart
 
