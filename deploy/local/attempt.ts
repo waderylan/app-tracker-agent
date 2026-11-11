@@ -58,8 +58,10 @@ async function observe() {
     const { readdirSync } = await import('node:fs');
     const journal = join(paths.state, 'assistant/journal');
     const rows = existsSync(journal) ? readdirSync(journal).filter(name => /^journal-.*\.jsonl$/.test(name)).flatMap(name => lines(join(journal, name))) : [];
+    const poll = rows.filter(row => row.type === 'poll_summary').at(-1);
     const pending = { ts: iso(), status: window.status, imported_history_emails: deliveries.filter(row => row.type === 'delivery' && row.gmail_message_id).length,
       expected_history_emails: window.history_emails, processed_emails: rows.filter(row => row.type === 'email_processed').length,
+      seed_health: poll ? { replay_ts: poll.ts, pending_backlog: poll.pending_backlog, gemma_ok: poll.gemma_ok, nim_ok: poll.nim_ok, active_flags: poll.active_flags } : null,
       note: 'Setup/placement pending; operating clock has not started' };
     appendFileSync(join(directory, 'v1-observations.jsonl'), JSON.stringify(pending) + '\n');
     save(join(directory, 'v1-latest.json'), pending); event('monitor_pending', { status: window.status }); return;
@@ -108,7 +110,8 @@ async function observe() {
     verifyLatestPoll(rows);
     const latest = rows.filter(row => row.type === 'poll_summary' && Date.parse(row.ts) <= Date.now()).sort((a, b) => a.ts.localeCompare(b.ts)).at(-1);
     if (latest.gemma_ok !== true || (latest.active_flags ?? []).includes('gemma_unreachable')) throw Error('Local pipeline inference unavailable');
-    return { ts: latest.ts, pending_backlog: latest.pending_backlog, active_flags: latest.active_flags };
+    checks.push({ name: 'last_nim_pipeline_result', result: latest.nim_ok === true ? 'PASS' : 'FAIL', detail: { observed_in_poll: latest.ts, nim_ok: latest.nim_ok } });
+    return { ts: latest.ts, pending_backlog: latest.pending_backlog, gemma_ok: latest.gemma_ok, nim_ok: latest.nim_ok, active_flags: latest.active_flags };
   });
   const beforeEnd = Date.now() < Date.parse(window.planned_end);
   await check('simulator_progress', () => {

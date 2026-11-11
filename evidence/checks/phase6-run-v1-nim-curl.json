@@ -1,0 +1,8 @@
+{
+  "ts": "2026-11-11T09:19:09.057Z",
+  "hypothesis": "Compare curl POST against Node inference timeouts and capture the HTTP body for an actually refused cached source, with the same source-bound redaction, schema and canary scan",
+  "http_status": "000",
+  "native_exit": 28,
+  "error": "curl: (28) Operation timed out after 30009 milliseconds with 0 bytes received",
+  "body_excerpt": ""
+}

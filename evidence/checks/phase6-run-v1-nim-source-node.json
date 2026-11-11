@@ -1,0 +1,20 @@
+{
+  "ts": "2026-11-11T09:16:25.154Z",
+  "hypothesis": "Capture headers before reading a body, without response cloning, and inspect the exact cached source of an observed HTTP-400 classification",
+  "responses": [],
+  "error": {
+    "name": "Error",
+    "outcome": "timeout",
+    "attempts": [
+      {
+        "model": null,
+        "outcome": "timeout",
+        "latency_ms": 30009.349000000002,
+        "tokens_in": null,
+        "tokens_out": null,
+        "signals": []
+      }
+    ]
+  },
+  "status": "FAIL"
+}

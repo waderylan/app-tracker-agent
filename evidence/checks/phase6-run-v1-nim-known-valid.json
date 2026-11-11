@@ -1,0 +1,20 @@
+{
+  "ts": "2026-11-11T09:14:40.237Z",
+  "hypothesis": "Distinguish provider-wide refusal from a source-specific request failure with a known-valid synthetic classification and captured HTTP body",
+  "responses": [],
+  "error": {
+    "name": "Error",
+    "outcome": "timeout",
+    "attempts": [
+      {
+        "model": null,
+        "outcome": "timeout",
+        "latency_ms": 60020.755600000004,
+        "tokens_in": null,
+        "tokens_out": null,
+        "signals": []
+      }
+    ]
+  },
+  "status": "FAIL"
+}

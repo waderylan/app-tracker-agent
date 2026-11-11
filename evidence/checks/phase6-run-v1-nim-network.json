@@ -1,0 +1,18 @@
+{
+  "ts": "2026-11-11T09:17:35.978Z",
+  "hypothesis": "Compare direct Node GET transport with the successful curl HEAD and the established seed connection",
+  "dns": [
+    {
+      "address": "75.2.113.119",
+      "family": 4
+    },
+    {
+      "address": "99.83.136.103",
+      "family": 4
+    }
+  ],
+  "network": {
+    "status": 200
+  },
+  "latency_ms": 266
+}

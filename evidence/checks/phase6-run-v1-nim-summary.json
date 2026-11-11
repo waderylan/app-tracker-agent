@@ -1,0 +1,57 @@
+{
+  "ts": "2026-11-11T09:20:51.988Z",
+  "note": "Routing timestamps use the seed replay clock; this timestamp records actual inspection, not reconstructed outage onset",
+  "nim_successes": 339,
+  "nim_failures": 26,
+  "failure_counts": {
+    "timeout": 8,
+    "timeout:http_400": 18
+  },
+  "last_nim_outcomes": [
+    {
+      "outcome": "timeout",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 60009.12520000059
+    },
+    {
+      "outcome": "timeout",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 60008.01619999949
+    },
+    {
+      "outcome": "timeout",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 60006.730099999346
+    },
+    {
+      "outcome": "timeout",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 60001.66889999993
+    },
+    {
+      "outcome": "timeout",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 60006.642699999735
+    }
+  ],
+  "nim_successes_after_last_failure": 0,
+  "gemma_successes_after_last_nim_failure": 5,
+  "manual_probe_results": [
+    "phase6-run-v1-nim-known-valid.json",
+    "phase6-run-v1-nim-source-node.json",
+    "phase6-run-v1-nim-curl.json",
+    "phase6-run-v1-nim-network.json"
+  ],
+  "cause": "NIM inference is unavailable in fresh bounded probes; catalog GET succeeds. HTTP-400 response body from the existing seed connection is not available. No unsupported root cause is asserted.",
+  "changes": "No model, credential, protection, runtime timeout or provider limit is changed. Monitor now exposes the last observed NIM health independently of Gemma fallback."
+}

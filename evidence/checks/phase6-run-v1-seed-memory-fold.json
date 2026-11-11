@@ -1,0 +1,7 @@
+{
+  "ts": "2026-11-11T08:40:38.665Z",
+  "check": "Real ongoing seed pipeline folds the carried original owner-memory records",
+  "before_learned_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+  "actual_seed_learned_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+  "status": "PASS"
+}
