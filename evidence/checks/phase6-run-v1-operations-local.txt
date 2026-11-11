@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 7.6757
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 2 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 1.0126
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 3 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 7.8823
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 4 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 2.1767
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 5 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 1.1079
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 6 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 1.8645
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 7 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 4.0155
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 8 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 1.7376
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 9 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 1.1048
+  type: 'test'
+  ...
+# Subtest: reseed retains original teachings, forgets and cap history without reviving write approvals
+ok 10 - reseed retains original teachings, forgets and cap history without reviving write approvals
+  ---
+  duration_ms: 96.9774
+  type: 'test'
+  ...
+# Subtest: placements use separate state, mirror and clock paths and resume canonically
+ok 11 - placements use separate state, mirror and clock paths and resume canonically
+  ---
+  duration_ms: 10.9091
+  type: 'test'
+  ...
+# Subtest: bad input or mismatched existing state cannot stop the instance
+ok 12 - bad input or mismatched existing state cannot stop the instance
+  ---
+  duration_ms: 2.4835
+  type: 'test'
+  ...
+# Subtest: seed and upload failures are propagated and never reported complete
+ok 13 - seed and upload failures are propagated and never reported complete
+  ---
+  duration_ms: 1.6584
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 669.4064

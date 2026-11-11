@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "decision": "L67",
+  "status": "SETUP",
+  "setup_started_at": "2026-11-11T08:01:35.214Z",
+  "placement": "2026-11-11T10:00:00.000Z",
+  "actual_start": null,
+  "planned_end": null,
+  "actual_end": null,
+  "expected_source": "91ebfc5",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "history_emails": 423,
+  "live_emails": 23,
+  "deferred": [
+    "Second Telegram reader identity",
+    "Independent shared-user grader access",
+    "NIM reported-model name difference"
+  ],
+  "notes": "Owner-authorized attempt; missing checks remain unresolved, not passed."
+}

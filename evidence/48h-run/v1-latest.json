@@ -1,0 +1,8 @@
+{
+  "ts": "2026-11-11T08:25:18.307Z",
+  "status": "SETUP",
+  "imported_history_emails": 325,
+  "expected_history_emails": 423,
+  "processed_emails": 0,
+  "note": "Setup/placement pending; operating clock has not started"
+}

@@ -1,0 +1,22 @@
+{
+  "ts": "2026-11-11T08:22:44.229Z",
+  "checks": {
+    "task_inventory": true,
+    "no_blind_retry": true,
+    "no_overlap": true,
+    "live_gate": true,
+    "restart_gate": true,
+    "observer_executed": true,
+    "setup_waiting": true
+  },
+  "tests": {
+    "command": "node --test tests/cloud/attempt.test.ts tests/cloud/planned-restart.test.ts tests/cloud/seed-memory.test.ts tests/sim-advance/window-run.test.ts",
+    "native_exit": 0,
+    "evidence": "evidence/checks/phase6-run-v1-operations-local.txt"
+  },
+  "limits": [
+    "Positive deployed recovery/start checks await seed completion",
+    "Windows user must remain signed in; laptop must stay awake and connected"
+  ],
+  "status": "PASS"
+}

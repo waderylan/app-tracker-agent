@@ -1,0 +1,243 @@
+// Laptop tasks for the owner-authorized operating attempt (PRODUCT_SPEC 12.2-12.4, L67).
+import { spawn, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, openSync, closeSync, renameSync } from 'node:fs';
+import { join } from 'node:path';
+import { root, ollamaListsModel } from './live-agent.ts';
+import { gcloud } from './gcloud.ts';
+import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
+import { plannedRestart } from './planned-restart.ts';
+import { windowPaths } from './seed-window.ts';
+import { verifyLatestPoll } from './preflight.ts';
+import { coverage } from './coverage.ts';
+import { deployedHealth, currentLearnedHash } from './attempt-health.ts';
+
+const directory = join(root, 'evidence/48h-run');
+const manifestFile = join(directory, 'v1-window.json');
+const scratch = join(root, 'scratch/run-v1');
+const project = 'csci-599-hw3';
+const origin = 'https://job-assistant-533271794884.us-west1.run.app';
+const iso = () => new Date().toISOString();
+const load = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
+function save(file: string, row: any) {
+  const temp = `${file}.${process.pid}.tmp`;
+  writeFileSync(temp, JSON.stringify(row, null, 2) + '\n'); renameSync(temp, file);
+}
+function event(type: string, fields: any = {}) {
+  appendFileSync(join(directory, 'v1-events.jsonl'), JSON.stringify({ ts: iso(), type, ...fields }) + '\n');
+}
+const pacific = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
+function lines(file: string): any[] {
+  if (!existsSync(file)) return [];
+  const text = readFileSync(file, 'utf8');
+  return text.slice(0, text.lastIndexOf('\n') + 1).split('\n').filter(Boolean).map(line => JSON.parse(line));
+}
+export function canRestart(window: any, now = Date.now()) {
+  return window.status === 'RUNNING' && Number.isFinite(Date.parse(window.actual_start)) &&
+    Number.isFinite(Date.parse(window.planned_end)) && now >= Date.parse(window.actual_start) && now < Date.parse(window.planned_end);
+}
+export function startBounds(window: any, now = Date.now()) {
+  if (window.actual_start) throw Error('The actual start is already recorded; resume without resetting it');
+  if (window.status !== 'READY' || !Number.isFinite(Date.parse(window.placement)) || now < Date.parse(window.placement)) throw Error('Attempt is not ready or placement is not due');
+  return { ...window, status: 'RUNNING', actual_start: new Date(now).toISOString(), planned_end: new Date(now + 48 * 3600000).toISOString() };
+}
+function runPreflight(label: string) {
+  const output = join(directory, `v1-preflight-${label}.txt`);
+  const log = openSync(join(scratch, `preflight-${label}.log`), 'a');
+  try {
+    const result = spawnSync(process.execPath, ['deploy/local/preflight.ts', '--out', output], { cwd: root, stdio: ['ignore', log, log], timeout: 15 * 60000, windowsHide: true });
+    event('preflight', { label, native_exit: result.status, result: !result.error && result.status === 0 ? 'PASS' : 'FAIL' });
+    if (result.error || result.status !== 0) throw Error('Preflight failed; inspect its saved receipt');
+  } finally { closeSync(log); }
+}
+
+async function observe() {
+  const window = load(manifestFile);
+  if (!window.actual_start) {
+    const paths = windowPaths(window.placement);
+    const deliveries = lines(join(paths.state, 'delivery.jsonl'));
+    const { readdirSync } = await import('node:fs');
+    const journal = join(paths.state, 'assistant/journal');
+    const rows = existsSync(journal) ? readdirSync(journal).filter(name => /^journal-.*\.jsonl$/.test(name)).flatMap(name => lines(join(journal, name))) : [];
+    const pending = { ts: iso(), status: window.status, imported_history_emails: deliveries.filter(row => row.type === 'delivery' && row.gmail_message_id).length,
+      expected_history_emails: window.history_emails, processed_emails: rows.filter(row => row.type === 'email_processed').length,
+      note: 'Setup/placement pending; operating clock has not started' };
+    appendFileSync(join(directory, 'v1-observations.jsonl'), JSON.stringify(pending) + '\n');
+    save(join(directory, 'v1-latest.json'), pending); event('monitor_pending', { status: window.status }); return;
+  }
+  const checks: any[] = [];
+  const check = async (name: string, fn: () => any) => {
+    try { checks.push({ name, result: 'PASS', detail: await fn() }); }
+    catch { checks.push({ name, result: 'FAIL' }); }
+  };
+  // Credential ages are checked before any live operation. Monitoring never runs consent.
+  const ages = signInAges();
+  const fresh = ages.every(row => Number.isFinite(row.days) && row.days < MAX_AGE_DAYS);
+  checks.push({ name: 'google_age', result: fresh ? 'PASS' : 'FAIL', detail: ages });
+  if (!fresh) { event('google_renewal_required'); }
+  let token: string | undefined;
+  await check('cloud_credentials', () => { token = gcloud('auth', 'print-access-token', `--project=${project}`).trim(); if (!token) throw Error(); return 'available'; });
+  async function request(url: string, optional = false) {
+    if (!token) throw Error('No cloud credential');
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30000) });
+    if (optional && response.status === 404) return null;
+    if (!response.ok) throw Error('Cloud read failed');
+    return response;
+  }
+  await check('running_image', async () => {
+    const state: any = await (await request(`https://run.googleapis.com/v2/projects/${project}/locations/us-west1/instances/job-assistant`))!.json();
+    const image = state.containerStatuses?.[0]?.imageDigest;
+    if (state.terminalCondition?.state !== 'CONDITION_SUCCEEDED' || image !== window.expected_image) throw Error();
+    return { image, generation: state.generation };
+  });
+  for (const path of ['/startupz', '/readyz']) await check(path, async () => {
+    const status = (await fetch(origin + path, { signal: AbortSignal.timeout(15000) })).status;
+    if (status !== 200) throw Error(); return status;
+  });
+  await check('local_model', async () => { if (!await ollamaListsModel()) throw Error(); return 'gemma4:e4b installed'; });
+  await check('ac_power', () => {
+    const result = spawnSync('powershell', ['-NoProfile', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).PowerOnline'], { encoding: 'utf8', timeout: 15000, windowsHide: true });
+    if (result.status !== 0 || result.stdout.trim() !== 'True') throw Error(); return 'connected';
+  });
+  const paths = windowPaths(window.placement);
+  let rows: any[] = [];
+  await check('production_poll', async () => {
+    for (const date of [...new Set([pacific(Date.now() - 86400000), pacific(Date.now())])]) {
+      const response = await request(`https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o/${encodeURIComponent(`journal-${date}.jsonl`)}?alt=media`, true);
+      if (response) rows.push(...(await response.text()).trim().split('\n').filter(Boolean).map(line => JSON.parse(line)));
+    }
+    verifyLatestPoll(rows);
+    const latest = rows.filter(row => row.type === 'poll_summary' && Date.parse(row.ts) <= Date.now()).sort((a, b) => a.ts.localeCompare(b.ts)).at(-1);
+    if (latest.gemma_ok !== true || (latest.active_flags ?? []).includes('gemma_unreachable')) throw Error('Local pipeline inference unavailable');
+    return { ts: latest.ts, pending_backlog: latest.pending_backlog, active_flags: latest.active_flags };
+  });
+  const beforeEnd = Date.now() < Date.parse(window.planned_end);
+  await check('simulator_progress', () => {
+    const state = load(join(paths.state, 'state.json'));
+    const receipts = readFileSync(join(paths.state, 'delivery.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
+    const live = receipts.filter(row => row.type === 'delivery' && Date.parse(row.planned_at) >= Date.parse(window.placement));
+    // The simulator's showcase can end seconds before the independently measured observation window.
+    const expectedCursor = Math.min(Date.now(), Date.parse(window.placement) + 48 * 3600000 - 1000);
+    if (beforeEnd && expectedCursor - Date.parse(state.cursor) > 5 * 60000) throw Error();
+    return { cursor: state.cursor, delivered_live: live.length, expected_live: window.live_emails,
+      processed_live: live.filter(row => rows.some(item => item.type === 'email_processed' && item.email_id === row.email_id)).length };
+  });
+  const latest = { ts: iso(), status: checks.every(row => row.result === 'PASS') ? 'HEALTHY' : 'ATTENTION', checks };
+  appendFileSync(join(directory, 'v1-observations.jsonl'), JSON.stringify(latest) + '\n');
+  save(join(directory, 'v1-latest.json'), latest);
+  console.log(JSON.stringify(latest));
+  if (!beforeEnd && !window.actual_end) {
+    window.actual_end = iso(); window.status = 'OBSERVATION_COMPLETE';
+    window.result = 'REVIEW_REQUIRED'; save(manifestFile, window); event('observation_complete');
+  }
+  const previous = existsSync(join(scratch, 'coverage-at.txt')) ? Number(readFileSync(join(scratch, 'coverage-at.txt'), 'utf8')) : 0;
+  if (Date.now() - previous >= 3600000 || !beforeEnd) {
+    const end = window.actual_end ?? iso();
+    try {
+      const result = coverage(window.actual_start, end);
+      writeFileSync(join(directory, 'v1-coverage.md'), result.markdown + '\n');
+      save(join(directory, 'v1-coverage.json'), { generated_at: iso(), from: window.actual_start, through: end, partial: beforeEnd, ...result.summary });
+      writeFileSync(join(scratch, 'coverage-at.txt'), String(Date.now()));
+    } catch { event('coverage_failed'); }
+  }
+}
+
+async function live() {
+  let window = load(manifestFile);
+  if (window.actual_end || (window.planned_end && Date.now() >= Date.parse(window.planned_end))) return;
+  if (!window.actual_start) {
+    // A task can be exercised before admission without launching a simulator or writing a clock.
+    if (window.status !== 'READY' || Date.now() < Date.parse(window.placement)) { event('live_pending', { status: window.status }); return; }
+    if (load(join(root, 'evidence/checks/phase6-run-v1-seed.json')).status !== 'PASS') throw Error('No successful seed receipt');
+    const readyAt = Date.parse(window.ready_at);
+    if (!Number.isFinite(readyAt) || Date.now() - readyAt > 2 * 3600000) throw Error('Setup verification is stale');
+    runPreflight('start');
+    deployedHealth('start');
+    window = startBounds(window); save(manifestFile, window); event('attempt_started', { actual_start: window.actual_start, planned_end: window.planned_end });
+  } else if (!canRestart(window)) { throw Error('Attempt is not running'); }
+  const log = openSync(join(scratch, 'live-supervisor.log'), 'a');
+  const child = spawn(process.execPath, ['deploy/local/run-window.ts', '--showcase-start', window.placement], { cwd: root, stdio: ['ignore', log, log], windowsHide: true });
+  save(join(scratch, 'live-process.json'), { pid: process.pid, child_pid: child.pid, ts: iso() });
+  event('simulator_launched');
+  try {
+    const code = await new Promise<number | null>((resolve, reject) => { child.once('error', reject); child.once('exit', resolve); });
+    event('simulator_exit', { native_exit: code });
+    if (code !== 0) process.exitCode = 1;
+  } finally { closeSync(log); }
+}
+
+async function restart() {
+  const window = load(manifestFile);
+  if (!canRestart(window)) { event('restart_skipped', { status: window.status }); return; }
+  const ages = signInAges();
+  if (ages.some(row => !Number.isFinite(row.days) || row.days >= MAX_AGE_DAYS)) throw Error('Google consent renewal is required');
+  const memory = currentLearnedHash();
+  event('planned_restart_started');
+  const recovery = await plannedRestart('v1-scheduled');
+  await waitForProductionPoll(recovery.ready_at, false, 15 * 60000);
+  runPreflight('restart-latest');
+  deployedHealth('restart-latest', memory);
+  event('planned_restart_verified', { boot_id: recovery.new_boot_id });
+  await observe();
+}
+
+async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: number) {
+  const deadline = Date.now() + timeoutMs;
+  const token = gcloud('auth', 'print-access-token', `--project=${project}`).trim();
+  while (Date.now() < deadline) {
+    const object = encodeURIComponent(`journal-${pacific(Date.now())}.jsonl`);
+    const response = await fetch(`https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o/${object}?alt=media`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30000) });
+    if (response.ok) {
+      const rows = (await response.text()).trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
+      const poll = rows.filter(row => row.type === 'poll_summary' && Date.parse(row.ts) >= Date.parse(after) && Date.parse(row.ts) <= Date.now()).at(-1);
+      if (poll) {
+        verifyLatestPoll([poll]);
+        if (empty && poll.pending_backlog !== 0) throw Error('Post-seed cloud poll has a backlog');
+        event('post_restore_poll', { after, poll_at: poll.ts, pending_backlog: poll.pending_backlog });
+        return poll;
+      }
+    } else if (response.status !== 404) throw Error('Post-restore journal read failed');
+    await new Promise(done => setTimeout(done, 30000));
+  }
+  throw Error('No completed post-restore production poll within the observation deadline');
+}
+
+async function prepare() {
+  const receipt = join(root, 'evidence/checks/phase6-run-v1-seed.json');
+  const until = Date.now() + 4 * 3600000;
+  while (!existsSync(receipt)) {
+    if (Date.now() >= until) throw Error('Seed completion receipt unavailable after four hours');
+    const processFile = join(scratch, 'seed-process.json');
+    if (!existsSync(processFile)) throw Error('Seed process identity unavailable');
+    const seed = load(processFile);
+    try { process.kill(seed.pid, 0); } catch { throw Error('Seed supervisor exited without a completion receipt'); }
+    await new Promise(done => setTimeout(done, 30000));
+  }
+  if (load(receipt).status !== 'PASS') throw Error('Seed failed; no automatic retry or admission');
+  const window = load(manifestFile);
+  if (window.actual_start) return;
+  // Wait for a real post-restore production poll, not the replay summaries.
+  await waitForProductionPoll(load(receipt).finished_at, true, 30 * 60000);
+  runPreflight('setup');
+  deployedHealth('setup');
+  window.status = 'READY'; window.ready_at = iso(); save(manifestFile, window); event('setup_verified');
+  // A late seed keeps its real start time; it never backdates the operating clock.
+  if (Date.now() >= Date.parse(window.placement)) {
+    const result = spawnSync('powershell', ['-NoProfile', '-Command', "Start-ScheduledTask -TaskName 'A3-v1-live'"], { encoding: 'utf8', timeout: 30000, windowsHide: true });
+    if (result.status !== 0) throw Error('Live task launch failed');
+  }
+}
+
+async function main() {
+  mkdirSync(directory, { recursive: true }); mkdirSync(scratch, { recursive: true });
+  switch (process.argv[2]) {
+    case 'live': await live(); break;
+    case 'observe': await observe(); break;
+    case 'restart': await restart(); break;
+    case 'prepare': await prepare(); break;
+    default: throw Error('Usage: attempt.ts prepare|live|observe|restart');
+  }
+}
+if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) main().catch(error => {
+  appendFileSync(join(scratch, 'task-errors-private.log'), `${iso()} ${process.argv[2]} ${error.stack ?? error}\n`);
+  event('operator_task_failed', { action: process.argv[2] }); console.error('Attempt task failed; inspect saved evidence and private logs'); process.exitCode = 1;
+});
