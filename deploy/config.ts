@@ -73,6 +73,7 @@ export function validateOpenClaw(config: any, runtime: any, pluginPath = '/opt/a
   require(local?.contextWindow === 29000 && local?.contextTokens === 29000 && local?.params?.think === false, 'local context/thinking');
   require(equal(config.tools?.alsoAllow, TOOL_NAMES) && config.tools.allow === undefined, 'explicit tool list');
   require(DENY.every(name => config.tools?.deny?.includes(name)), 'denied core tools');
+  require(config.agents?.defaults?.utilityModel === '', 'automatic utility inference disabled');
   require(!config.agents?.entries && !config.agents?.list && !config.tools?.byProvider && !config.agents?.defaults?.tools, 'tool overrides');
   require(equal(config.plugins?.allow, [PLUGIN_ID]) && equal(config.plugins?.load?.paths, [pluginPath]), 'plugin source');
   require(config.plugins?.entries?.[PLUGIN_ID]?.enabled === true && config.plugins.entries[PLUGIN_ID].hooks?.allowConversationAccess === true, 'plugin enabled with routing hook access');

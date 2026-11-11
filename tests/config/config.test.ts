@@ -56,3 +56,12 @@ test('grader access admits the tailnet origin with Tailscale identity only when 
   delete unmanagedServe.gateway.tailscale;
   assert.throws(() => validateOpenClaw(unmanagedServe, fresh()), /managed Serve/);
 });
+
+ test('automatic utility inference cannot bypass request routing',()=>{
+ const config=renderConfig(fresh(),{GATEWAY_PASSWORD:'synthetic-password-32-characters-long'});
+ assert.equal(config.agents.defaults.utilityModel,'');
+ for(const utility of [undefined,'openai/gpt-5.6-luna','openai/gpt-5.6-sol']){
+ const changed=structuredClone(config);changed.agents.defaults.utilityModel=utility;
+ assert.throws(()=>validateOpenClaw(changed,fresh()),/utility inference/);
+ }
+ });

@@ -1,0 +1,124 @@
+﻿TAP version 13
+# Subtest: video request 1: a simple task goes to local Gemma
+ok 1 - video request 1: a simple task goes to local Gemma
+  ---
+  duration_ms: 3.1407
+  type: 'test'
+  ...
+# Subtest: video request 2: a reasoning task goes to the cloud model
+ok 2 - video request 2: a reasoning task goes to the cloud model
+  ---
+  duration_ms: 0.7005
+  type: 'test'
+  ...
+# Subtest: video request 3: a private task is held while local Gemma is down (L60)
+ok 3 - video request 3: a private task is held while local Gemma is down (L60)
+  ---
+  duration_ms: 0.2811
+  type: 'test'
+  ...
+# Subtest: video request 4: a private task goes to local Gemma once it is back
+ok 4 - video request 4: a private task goes to local Gemma once it is back
+  ---
+  duration_ms: 0.2818
+  type: 'test'
+  ...
+# Subtest: private work never reaches the cloud, whatever its length or wording
+ok 5 - private work never reaches the cloud, whatever its length or wording
+  ---
+  duration_ms: 0.4238
+  type: 'test'
+  ...
+# Subtest: non-private work is answered by the cloud when local Gemma is down
+ok 6 - non-private work is answered by the cloud when local Gemma is down
+  ---
+  duration_ms: 0.2841
+  type: 'test'
+  ...
+# Subtest: long and medium requests go to the cloud
+ok 7 - long and medium requests go to the cloud
+  ---
+  duration_ms: 0.5179
+  type: 'test'
+  ...
+# Subtest: a simple task is overridden to local Gemma and logged as local
+ok 8 - a simple task is overridden to local Gemma and logged as local
+  ---
+  duration_ms: 5.536
+  type: 'test'
+  ...
+# Subtest: a reasoning task is overridden to the cloud model
+ok 9 - a reasoning task is overridden to the cloud model
+  ---
+  duration_ms: 1.0905
+  type: 'test'
+  ...
+# Subtest: a private task while Gemma is down is blocked before any model and logged as held
+ok 10 - a private task while Gemma is down is blocked before any model and logged as held
+  ---
+  duration_ms: 0.6729
+  type: 'test'
+  ...
+# Subtest: a cloud request answered by Gemma after a provider failure is logged with its fallback origin
+ok 11 - a cloud request answered by Gemma after a provider failure is logged with its fallback origin
+  ---
+  duration_ms: 0.569
+  type: 'test'
+  ...
+# Subtest: a failed turn is logged with ok false
+ok 12 - a failed turn is logged with ok false
+  ---
+  duration_ms: 0.6103
+  type: 'test'
+  ...
+# Subtest: log lines carry the decision and never the message text
+ok 13 - log lines carry the decision and never the message text
+  ---
+  duration_ms: 0.6883
+  type: 'test'
+  ...
+# Subtest: local health reports up only when Ollama lists the model, and caches briefly
+ok 14 - local health reports up only when Ollama lists the model, and caches briefly
+  ---
+  duration_ms: 36.1796
+  type: 'test'
+  ...
+# Subtest: internal sessions such as the startup probe are never routed or logged
+ok 15 - internal sessions such as the startup probe are never routed or logged
+  ---
+  duration_ms: 0.408
+  type: 'test'
+  ...
+# Subtest: runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
+ok 16 - runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
+  ---
+  duration_ms: 10.7649
+  type: 'test'
+  ...
+# Subtest: rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
+ok 17 - rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
+  ---
+  duration_ms: 6.3644
+  type: 'test'
+  ...
+# Subtest: grader access admits the tailnet origin with Tailscale identity only when configured
+ok 18 - grader access admits the tailnet origin with Tailscale identity only when configured
+  ---
+  duration_ms: 5.1124
+  type: 'test'
+  ...
+# Subtest: automatic utility inference cannot bypass request routing
+ok 19 - automatic utility inference cannot bypass request routing
+  ---
+  duration_ms: 2.0441
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1177.8608

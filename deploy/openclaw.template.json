@@ -24,6 +24,7 @@
   "agents": {
     "defaults": {
       "workspace": "/mnt/agent-state/workspace",
+      "utilityModel": "",
       "model": {
         "primary": "openai/gpt-5.6-sol",
         "fallbacks": [

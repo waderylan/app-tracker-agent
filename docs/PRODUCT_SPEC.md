@@ -146,6 +146,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L63 | The preliminary soak is a rehearsal of the real procedure: seeded history, live simulator drip, restarts every 3 hours, scheduled reports. A passing rehearsal continues as the official window | 12.2, 12.3 |
 | L64 | Date-limited Gmail discovery with cached metadata; vetoed by L65 on 2026-11-10 after older-message omission was reproduced | 4.3 |
 | L65 | Discover every current inbox message regardless of receipt date; retain cached metadata and bound new-message reads per poll | 4.3 |
+| L66 | Disable automatic utility-model routing so background title/progress inference cannot bypass the chat routing policy | 9.2 |
 
 ## 1. Overview
 
@@ -969,6 +970,8 @@ Decisions:
 - Workspace bootstrap files reach the prompt with `read` denied; edits appear in a new session (F47, V).
 
 ### 9.2 Disabled background writers (A30)
+
+L66: `agents.defaults.utilityModel` is the empty string. The pinned OpenClaw schema defines this as disabling utility routing; leaving it unset derives the provider's small model for internal title/progress tasks. The installed OpenAI manifest declares `gpt-5.6-luna` as that default. Per-request routing must not be bypassed by those extra calls. Configuration validation rejects an omitted or enabled utility route.
 
 Heartbeat, dreaming, pre-compaction memory flush, and the `session-memory` hook are off. Dreaming is on by default (V) and writes `MEMORY.md`, `DREAMS.md`, and `memory/dreaming/` with a daily model call; its default makes the explicit setting necessary. The flush key and hook disable command are in Appendix A (flush V, hook P).
 
