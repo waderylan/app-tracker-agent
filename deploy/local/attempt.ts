@@ -60,8 +60,9 @@ async function observe() {
     const journal = join(paths.state, 'assistant/journal');
     const rows = existsSync(journal) ? readdirSync(journal).filter(name => /^journal-.*\.jsonl$/.test(name)).flatMap(name => lines(join(journal, name))) : [];
     const poll = rows.filter(row => row.type === 'poll_summary').at(-1);
+    const processed = rows.filter(row => row.type === 'email_processed');
     const pending = { ts: iso(), status: window.status, imported_history_emails: deliveries.filter(row => row.type === 'delivery' && row.gmail_message_id).length,
-      expected_history_emails: window.history_emails, processed_emails: rows.filter(row => row.type === 'email_processed').length,
+      expected_history_emails: window.history_emails, processed_emails: new Set(processed.map(row => row.email_id)).size, processed_versions: processed.length,
       seed_health: poll ? { replay_ts: poll.ts, pending_backlog: poll.pending_backlog, gemma_ok: poll.gemma_ok, nim_ok: poll.nim_ok, active_flags: poll.active_flags } : null,
       note: 'Setup/placement pending; operating clock has not started' };
     appendFileSync(join(directory, 'v1-observations.jsonl'), JSON.stringify(pending) + '\n');

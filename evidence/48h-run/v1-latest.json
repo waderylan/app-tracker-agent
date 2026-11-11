@@ -1,16 +1,16 @@
 {
-  "ts": "2026-11-11T09:24:13.551Z",
+  "ts": "2026-11-11T09:54:12.834Z",
   "status": "SETUP",
   "imported_history_emails": 423,
   "expected_history_emails": 423,
-  "processed_emails": 675,
+  "processed_emails": 903,
+  "processed_versions": 941,
   "seed_health": {
     "replay_ts": "2026-11-11T09:59:59.999Z",
-    "pending_backlog": 228,
+    "pending_backlog": 0,
     "gemma_ok": true,
-    "nim_ok": false,
+    "nim_ok": true,
     "active_flags": [
-      "recheck_pending",
       "temporal_review"
     ]
   },

@@ -1,0 +1,12 @@
+{
+  "ts": "2026-11-11T09:51:23.355Z",
+  "observed_at": "2026-11-11T09:49:47.739Z",
+  "old_counter_semantics": "email_processed versions, including NIM rechecks",
+  "new_counter_semantics": "unique processed email IDs",
+  "processed_emails": 859,
+  "processed_versions": 894,
+  "extra_versions": 35,
+  "admission_changed": false,
+  "prior_observations_preserved": true,
+  "status": "PASS"
+}

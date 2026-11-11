@@ -1,0 +1,86 @@
+{
+  "ts": "2026-11-11T09:41:43.582Z",
+  "note": "Routing timestamps use the seed replay clock; this timestamp records actual inspection, not reconstructed outage onset",
+  "nim_successes": 353,
+  "nim_failures": 44,
+  "failure_counts": {
+    "timeout": 24,
+    "timeout:http_400": 18,
+    "timeout:http_500": 2
+  },
+  "last_nim_outcomes": [
+    {
+      "outcome": "ok",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 3465.7222000006586
+    },
+    {
+      "outcome": "ok",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 3105.650799999945
+    },
+    {
+      "outcome": "ok",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 1516.014099999331
+    },
+    {
+      "outcome": "ok",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 1336.2041999995708
+    },
+    {
+      "outcome": "ok",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 1807.5636999998242
+    }
+  ],
+  "nim_successes_after_last_failure": 6,
+  "gemma_successes_after_last_nim_failure": 15,
+  "manual_probe_results": [
+    "phase6-run-v1-nim-known-valid.json",
+    "phase6-run-v1-nim-source-node.json",
+    "phase6-run-v1-nim-curl.json",
+    "phase6-run-v1-nim-network.json"
+  ],
+  "cause": "New real NIM completions are observed after the recorded failures, without a model/credential/timeout change. The earlier failure cause remains unknown.",
+  "changes": "No model, credential, protection, runtime timeout or provider limit is changed. Monitor now exposes the last observed NIM health independently of Gemma fallback.",
+  "last_successful_completions": [
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "task": "classify",
+      "latency_ms": 3465.7222000006586
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "task": "classify",
+      "latency_ms": 3105.650799999945
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "task": "classify",
+      "latency_ms": 1516.014099999331
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "task": "classify",
+      "latency_ms": 1336.2041999995708
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "task": "classify",
+      "latency_ms": 1807.5636999998242
+    }
+  ],
+  "status": "NATIVE_COMPLETIONS_RESUMED"
+}
