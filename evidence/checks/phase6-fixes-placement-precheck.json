@@ -1,0 +1,9 @@
+{
+  "ts": "2026-11-11T00:29:26.438Z",
+  "status": "PASS",
+  "actual_authored_plan_and_dedicated_target_config_validated": true,
+  "separate_placements": true,
+  "mismatched_state_refused": true,
+  "cloud_stop_or_writes_performed": false,
+  "scope": "Actual runtime precheck only; no full history reseed or upload"
+}

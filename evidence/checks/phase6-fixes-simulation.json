@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-11T00:17:23.899Z",
+  "source": "deployed production pipeline, real dedicated Gmail/Calendar and model providers",
+  "scope": "bounded simulation; polls invoked by operator, not official 48-hour window",
+  "directory": "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-fixes\\scratch\\fixes\\live-simulation-90499135",
+  "initial_run": "b6cf72cb-1450-4a7d-b3e3-b074cd922bbf",
+  "processing_run": "1069604c-8388-4aa9-b28c-24201c7184e4",
+  "repeat_run": "abbce81b-e90e-4700-b622-0e6cea0a3a53",
+  "emails": [
+    {
+      "id": "5d6232f53144bc35",
+      "planned_at": "2026-11-11T00:14:49.047Z",
+      "kind": "job",
+      "expected_triage": "job",
+      "expected_label": "application_received",
+      "rows": 1,
+      "actual_triage": "job",
+      "actual_label": "application_received",
+      "record_id": "rekhyc2"
+    },
+    {
+      "id": "09ed24090870b93e",
+      "planned_at": "2026-11-07T00:14:49.047Z",
+      "kind": "job",
+      "expected_triage": "job",
+      "expected_label": "application_received",
+      "rows": 1,
+      "actual_triage": "job",
+      "actual_label": "application_received",
+      "record_id": "rjtt427"
+    },
+    {
+      "id": "6b3feed9f7ae3060",
+      "planned_at": "2026-11-11T00:14:49.047Z",
+      "kind": "job",
+      "expected_triage": "job",
+      "expected_label": "invite",
+      "rows": 1,
+      "actual_triage": "job",
+      "actual_label": "invite",
+      "record_id": "rekhyc2"
+    },
+    {
+      "id": "0d9e08d80c75afe6",
+      "planned_at": "2026-11-11T00:14:49.047Z",
+      "kind": "noise",
+      "expected_triage": "not_job",
+      "expected_label": null,
+      "rows": 1,
+      "actual_triage": "not_job"
+    }
+  ],
+  "alerts": [
+    {
+      "ts": "2026-11-11T00:16:01.556Z",
+      "kind": "interview",
+      "key": "interview:rekhyc2:jjfg159sjvahkfj79oo2c28l1o:2026-11-11T00:39:49.000Z:30"
+    }
+  ],
+  "checks": {
+    "private_local_only": true,
+    "no_duplicate_alerts": true,
+    "processed_once": true,
+    "triage": true,
+    "labels": true,
+    "older_mail": true,
+    "calendar_link": true,
+    "interview_alert": true,
+    "simulator_resume_without_delivery": true,
+    "repeat_without_new_work": true
+  },
+  "status": "PASS",
+  "source_commit": "d3aaf94",
+  "image": "sha256:c29dd806ab84765c0b53578296f79234fffa4ea1e94b77c4df4f924427e01cae"
+}

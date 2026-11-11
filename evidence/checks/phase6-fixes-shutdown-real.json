@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "ts": "2026-11-11T00:19:17.626Z",
+  "probe": "sigterm_flush",
+  "outcome": "ok",
+  "boot_id": "f5a5f7c1-56aa-41ac-8e67-ac98fbadd683",
+  "stop_requested_at": "2026-11-11T00:07:57.968Z",
+  "shutdown_completed_at": "2026-11-11T00:08:08.205Z",
+  "elapsed_ms": 10237,
+  "snapshot_path": "snapshots/2026-11-11T00-08-06-649Z-f5a5f7c1-56aa-41ac-8e67-ac98fbadd683-d44cb51e-adcb-498c-88a6-023f34edc865",
+  "logs_path": "logs/f5a5f7c1-56aa-41ac-8e67-ac98fbadd683/2026-11-11T00-08-07-895Z-a4408a7e-95e2-4c64-a19b-9cd6878e511b",
+  "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs"
+}

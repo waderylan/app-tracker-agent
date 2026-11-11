@@ -1,0 +1,16 @@
+{
+  "name": "cloud_statistics",
+  "started_at": "2026-11-11T00:16:21.211Z",
+  "request_id": "b5544ef3-0910-4a5c-abe3-b4220ad03bf5",
+  "session": "agent:main:check-a2a06700-a6b1-4f7d-97a9-d6989cf2494a",
+  "provider": "openai",
+  "model": "gpt-5.6-sol",
+  "tools": [
+    "jobs_stats",
+    "exec"
+  ],
+  "reply": "The exact application total is 119. The largest stage is Ghosted, with 36 applications.",
+  "fallback": false,
+  "status": "PASS"
+}
+PASS

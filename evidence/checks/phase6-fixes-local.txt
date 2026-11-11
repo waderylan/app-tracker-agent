@@ -1,0 +1,812 @@
+﻿TAP version 13
+# Subtest: video request 1: a simple task goes to local Gemma
+ok 1 - video request 1: a simple task goes to local Gemma
+  ---
+  duration_ms: 5.1444
+  type: 'test'
+  ...
+# Subtest: video request 2: a reasoning task goes to the cloud model
+ok 2 - video request 2: a reasoning task goes to the cloud model
+  ---
+  duration_ms: 0.8378
+  type: 'test'
+  ...
+# Subtest: video request 3: a private task is held while local Gemma is down (L60)
+ok 3 - video request 3: a private task is held while local Gemma is down (L60)
+  ---
+  duration_ms: 0.7384
+  type: 'test'
+  ...
+# Subtest: video request 4: a private task goes to local Gemma once it is back
+ok 4 - video request 4: a private task goes to local Gemma once it is back
+  ---
+  duration_ms: 0.341
+  type: 'test'
+  ...
+# Subtest: private work never reaches the cloud, whatever its length or wording
+ok 5 - private work never reaches the cloud, whatever its length or wording
+  ---
+  duration_ms: 0.6983
+  type: 'test'
+  ...
+# Subtest: non-private work is answered by the cloud when local Gemma is down
+ok 6 - non-private work is answered by the cloud when local Gemma is down
+  ---
+  duration_ms: 0.3492
+  type: 'test'
+  ...
+# Subtest: long and medium requests go to the cloud
+ok 7 - long and medium requests go to the cloud
+  ---
+  duration_ms: 0.5183
+  type: 'test'
+  ...
+# Subtest: a simple task is overridden to local Gemma and logged as local
+ok 8 - a simple task is overridden to local Gemma and logged as local
+  ---
+  duration_ms: 8.8589
+  type: 'test'
+  ...
+# Subtest: a reasoning task is overridden to the cloud model
+ok 9 - a reasoning task is overridden to the cloud model
+  ---
+  duration_ms: 1.3859
+  type: 'test'
+  ...
+# Subtest: a private task while Gemma is down is blocked before any model and logged as held
+ok 10 - a private task while Gemma is down is blocked before any model and logged as held
+  ---
+  duration_ms: 0.9389
+  type: 'test'
+  ...
+# Subtest: a cloud request answered by Gemma after a provider failure is logged with its fallback origin
+ok 11 - a cloud request answered by Gemma after a provider failure is logged with its fallback origin
+  ---
+  duration_ms: 0.6403
+  type: 'test'
+  ...
+# Subtest: a failed turn is logged with ok false
+ok 12 - a failed turn is logged with ok false
+  ---
+  duration_ms: 0.7992
+  type: 'test'
+  ...
+# Subtest: log lines carry the decision and never the message text
+ok 13 - log lines carry the decision and never the message text
+  ---
+  duration_ms: 0.9297
+  type: 'test'
+  ...
+# Subtest: local health reports up only when Ollama lists the model, and caches briefly
+ok 14 - local health reports up only when Ollama lists the model, and caches briefly
+  ---
+  duration_ms: 71.6076
+  type: 'test'
+  ...
+# Subtest: internal sessions such as the startup probe are never routed or logged
+ok 15 - internal sessions such as the startup probe are never routed or logged
+  ---
+  duration_ms: 0.828
+  type: 'test'
+  ...
+# (node:23580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: proxy attribution uses its socket peer and fixed origin, never incoming identity claims
+ok 16 - proxy attribution uses its socket peer and fixed origin, never incoming identity claims
+  ---
+  duration_ms: 8.6838
+  type: 'test'
+  ...
+# Subtest: OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
+ok 17 - OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
+  ---
+  duration_ms: 1.9428
+  type: 'test'
+  ...
+# Subtest: gateway is inaccessible until startup checks finish; health and forwarding track readiness
+ok 18 - gateway is inaccessible until startup checks finish; health and forwarding track readiness
+  ---
+  duration_ms: 370.8699
+  type: 'test'
+  ...
+# Subtest: restored startup waits for inspection and readiness even while liveness is already healthy
+ok 19 - restored startup waits for inspection and readiness even while liveness is already healthy
+  ---
+  duration_ms: 2137.2418
+  type: 'test'
+  ...
+# Subtest: liveness fails within a bounded timeout when the gateway stops responding
+ok 20 - liveness fails within a bounded timeout when the gateway stops responding
+  ---
+  duration_ms: 2040.8618
+  type: 'test'
+  ...
+# Subtest: application watchdog resets on recovery and stops an unhealthy gateway once
+ok 21 - application watchdog resets on recovery and stops an unhealthy gateway once
+  ---
+  duration_ms: 142.7185
+  type: 'test'
+  ...
+# Subtest: closing the gate closes established websocket tunnels
+ok 22 - closing the gate closes established websocket tunnels
+  ---
+  duration_ms: 40.5227
+  type: 'test'
+  ...
+# Subtest: Tailscale identity lives on the durable mount and its socket on local disk
+ok 23 - Tailscale identity lives on the durable mount and its socket on local disk
+  ---
+  duration_ms: 1.767
+  type: 'test'
+  ...
+# Subtest: Google bootstrap imports only the pipeline grant into local keyring and removes plaintext import files
+ok 24 - Google bootstrap imports only the pipeline grant into local keyring and removes plaintext import files
+  ---
+  duration_ms: 339.5213
+  type: 'test'
+  ...
+# Subtest: maintenance registration retries a rolled-back admission with the same declaration key
+ok 25 - maintenance registration retries a rolled-back admission with the same declaration key
+  ---
+  duration_ms: 5023.0668
+  type: 'test'
+  ...
+# Subtest: maintenance registration does not retry generic unavailability, denial, or explicit refusal
+ok 26 - maintenance registration does not retry generic unavailability, denial, or explicit refusal
+  ---
+  duration_ms: 1.5904
+  type: 'test'
+  ...
+# Subtest: maintenance admission retry stops at the startup deadline and cancellation
+ok 27 - maintenance admission retry stops at the startup deadline and cancellation
+  ---
+  duration_ms: 38.8459
+  type: 'test'
+  ...
+# Subtest: durable mount validation rejects missing mounts, unrelated filesystems, loose permissions and read-only storage
+ok 28 - durable mount validation rejects missing mounts, unrelated filesystems, loose permissions and read-only storage
+  ---
+  duration_ms: 41.151
+  type: 'test'
+  ...
+# Subtest: local mount probe requires an existing directory and removes its test object
+ok 29 - local mount probe requires an existing directory and removes its test object
+  ---
+  duration_ms: 139.7178
+  type: 'test'
+  ...
+# Subtest: Ollama inspection separates model/HTTP/JSON problems from transport failure
+ok 30 - Ollama inspection separates model/HTTP/JSON problems from transport failure
+  ---
+  duration_ms: 266.2661
+  type: 'test'
+  ...
+# Subtest: recovery confirms a failure, preserves service during one repair and verifies inference
+ok 31 - recovery confirms a failure, preserves service during one repair and verifies inference
+  ---
+  duration_ms: 3.6271
+  type: 'test'
+  ...
+# Subtest: offline peers, model errors and a successful fresh confirmation do not trigger repair
+ok 32 - offline peers, model errors and a successful fresh confirmation do not trigger repair
+  ---
+  duration_ms: 1.9699
+  type: 'test'
+  ...
+# Subtest: recovery waits for the restarted connection before certifying real inference
+ok 33 - recovery waits for the restarted connection before certifying real inference
+  ---
+  duration_ms: 1.285
+  type: 'test'
+  ...
+# Subtest: a connection that never returns exhausts a bounded wait and requests one restart
+ok 34 - a connection that never returns exhausts a bounded wait and requests one restart
+  ---
+  duration_ms: 2.0352
+  type: 'test'
+  ...
+# Subtest: shutdown cancels the reconnect wait without certifying or restarting
+ok 35 - shutdown cancels the reconnect wait without certifying or restarting
+  ---
+  duration_ms: 1.9077
+  type: 'test'
+  ...
+# Subtest: failed transport repair requests one graceful fallback; inference errors alone do not
+ok 36 - failed transport repair requests one graceful fallback; inference errors alone do not
+  ---
+  duration_ms: 2.6615
+  type: 'test'
+  ...
+# Subtest: recovery excludes overlaps and honors shutdown cancellation
+ok 37 - recovery excludes overlaps and honors shutdown cancellation
+  ---
+  duration_ms: 17.9278
+  type: 'test'
+  ...
+# Subtest: failed verification retains a safe failure reason without restarting a repaired transport
+ok 38 - failed verification retains a safe failure reason without restarting a repaired transport
+  ---
+  duration_ms: 3.0534
+  type: 'test'
+  ...
+# Subtest: login helper opens only the official OAuth flow with the expected local callback
+ok 39 - login helper opens only the official OAuth flow with the expected local callback
+  ---
+  duration_ms: 4.6539
+  type: 'test'
+  ...
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 40 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 10.2198
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 41 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 8.2725
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 42 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 909.8082
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 43 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 184.9845
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 44 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 227.9635
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 45 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 141.605
+  type: 'test'
+  ...
+# Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+ok 46 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+  ---
+  duration_ms: 5.2311
+  type: 'test'
+  ...
+# Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+ok 47 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+  ---
+  duration_ms: 295.8281
+  type: 'test'
+  ...
+# Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+ok 48 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+  ---
+  duration_ms: 44.6847
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 49 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 14.2241
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 50 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 3.9245
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 51 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 1.6433
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 52 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 2.7971
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 53 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 5.3811
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 54 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 2.5859
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 55 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 1.6025
+  type: 'test'
+  ...
+# Subtest: only a completed intended-model reply without failed attempts proves cloud health
+ok 56 - only a completed intended-model reply without failed attempts proves cloud health
+  ---
+  duration_ms: 8.7651
+  type: 'test'
+  ...
+# Subtest: future seed rows cannot hide source failure and stale polls fail
+ok 57 - future seed rows cannot hide source failure and stale polls fail
+  ---
+  duration_ms: 2.8679
+  type: 'test'
+  ...
+# Subtest: runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
+ok 58 - runtime rejects path aliasing, unauthorized approvers, recipients and unknown settings
+  ---
+  duration_ms: 55.1453
+  type: 'test'
+  ...
+# Subtest: rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
+ok 59 - rendered policy fails closed on relaxed tools, plugin, memory, channel and gateway settings
+  ---
+  duration_ms: 32.6898
+  type: 'test'
+  ...
+# Subtest: grader access admits the tailnet origin with Tailscale identity only when configured
+ok 60 - grader access admits the tailnet origin with Tailscale identity only when configured
+  ---
+  duration_ms: 32.7048
+  type: 'test'
+  ...
+# Subtest: saved preference is recalled after restart using a separate session and no teaching text
+ok 61 - saved preference is recalled after restart using a separate session and no teaching text
+  ---
+  duration_ms: 10.354
+  type: 'test'
+  ...
+# Subtest: chat-only recollection cannot substitute for a saved Learned entry
+ok 62 - chat-only recollection cannot substitute for a saved Learned entry
+  ---
+  duration_ms: 3.8553
+  type: 'test'
+  ...
+# Subtest: failed fresh-conversation recall is not marked as persistence success
+ok 63 - failed fresh-conversation recall is not marked as persistence success
+  ---
+  duration_ms: 1.1066
+  type: 'test'
+  ...
+# Subtest: check messages are encoded as data and the explicit session reaches the CLI
+ok 64 - check messages are encoded as data and the explicit session reaches the CLI
+  ---
+  duration_ms: 2.5219
+  type: 'test'
+  ...
+# (node:32164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: online backup captures committed WAL data, removes other credentials, and restores after loss
+ok 65 - online backup captures committed WAL data, removes other credentials, and restores after loss
+  ---
+  duration_ms: 1173.3328
+  type: 'test'
+  ...
+# Subtest: global state is backed up with its secret-table and machine-state exclusions
+ok 66 - global state is backed up with its secret-table and machine-state exclusions
+  ---
+  duration_ms: 549.3955
+  type: 'test'
+  ...
+# Subtest: incomplete snapshots are ignored, completed corruption and unsafe paths are refused
+ok 67 - incomplete snapshots are ignored, completed corruption and unsafe paths are refused
+  ---
+  duration_ms: 493.4894
+  type: 'test'
+  ...
+# Subtest: unknown credential storage fails before any complete snapshot is published
+ok 68 - unknown credential storage fails before any complete snapshot is published
+  ---
+  duration_ms: 249.621
+  type: 'test'
+  ...
+# Subtest: complete markers cannot hide missing files or unrecognized auth stores
+ok 69 - complete markers cannot hide missing files or unrecognized auth stores
+  ---
+  duration_ms: 531.1242
+  type: 'test'
+  ...
+# Subtest: snapshot refuses directory junctions rather than following another state tree
+ok 70 - snapshot refuses directory junctions rather than following another state tree
+  ---
+  duration_ms: 130.4944
+  type: 'test'
+  ...
+# Subtest: restore refuses a destination junction before replacing state
+ok 71 - restore refuses a destination junction before replacing state
+  ---
+  duration_ms: 493.7353
+  type: 'test'
+  ...
+# Subtest: log exports are boot-scoped and never overwrite previous exports
+ok 72 - log exports are boot-scoped and never overwrite previous exports
+  ---
+  duration_ms: 369.0552
+  type: 'test'
+  ...
+# (node:48204) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+ok 73 - only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+  ---
+  duration_ms: 1162.5204
+  type: 'test'
+  ...
+# Subtest: reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+ok 74 - reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+  ---
+  duration_ms: 3295.0237
+  type: 'test'
+  ...
+# Subtest: failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+ok 75 - failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+  ---
+  duration_ms: 777.2017
+  type: 'test'
+  ...
+# Subtest: production writer uses constrained argv and stdin, no shell or extra recipients
+ok 76 - production writer uses constrained argv and stdin, no shell or extra recipients
+  ---
+  duration_ms: 8.2416
+  type: 'test'
+  ...
+# Subtest: changing stored draft text without its source-bound hash blocks a real approval attempt
+ok 77 - changing stored draft text without its source-bound hash blocks a real approval attempt
+  ---
+  duration_ms: 357.0742
+  type: 'test'
+  ...
+# Subtest: an action expiring while its source is fetched cannot reach the writer
+ok 78 - an action expiring while its source is fetched cannot reach the writer
+  ---
+  duration_ms: 374.9268
+  type: 'test'
+  ...
+# (node:23884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+ok 79 - IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+  ---
+  duration_ms: 1165.8022
+  type: 'test'
+  ...
+# Subtest: independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+ok 80 - independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+  ---
+  duration_ms: 9990.85
+  type: 'test'
+  ...
+# Subtest: source-specific tokens and failed notices cannot cause an external write
+ok 81 - source-specific tokens and failed notices cannot cause an external write
+  ---
+  duration_ms: 173.5608
+  type: 'test'
+  ...
+# Subtest: active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+ok 82 - active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+  ---
+  duration_ms: 185.7526
+  type: 'test'
+  ...
+# (node:44448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
+ok 83 - calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
+  ---
+  duration_ms: 1547.9622
+  type: 'test'
+  ...
+# Subtest: pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
+ok 84 - pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
+  ---
+  duration_ms: 2734.1787
+  type: 'test'
+  ...
+# Subtest: weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
+ok 85 - weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
+  ---
+  duration_ms: 10.8313
+  type: 'test'
+  ...
+# Subtest: production calendar adapter uses pinned creation command without attendees or updates
+ok 86 - production calendar adapter uses pinned creation command without attendees or updates
+  ---
+  duration_ms: 2.6369
+  type: 'test'
+  ...
+# Subtest: job records reconcile deleted and rescheduled linked events without changing historical journal entries
+ok 87 - job records reconcile deleted and rescheduled linked events without changing historical journal entries
+  ---
+  duration_ms: 411.3383
+  type: 'test'
+  ...
+# (node:23620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: draft validates source-bound restoration, allowlist, full notice and supersession without external effects
+ok 88 - draft validates source-bound restoration, allowlist, full notice and supersession without external effects
+  ---
+  duration_ms: 1283.0626
+  type: 'test'
+  ...
+# Subtest: recipient tokens restore only against the selected job source and are allowlisted twice
+ok 89 - recipient tokens restore only against the selected job source and are allowlisted twice
+  ---
+  duration_ms: 2314.2051
+  type: 'test'
+  ...
+# (node:20772) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
+ok 90 - registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
+  ---
+  duration_ms: 1029.3596
+  type: 'test'
+  ...
+# (node:36692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registered job handlers use actual poll projection and filter/history statistics
+ok 91 - registered job handlers use actual poll projection and filter/history statistics
+  ---
+  duration_ms: 922.041
+  type: 'test'
+  ...
+# Subtest: funnel counts each reached stage once and measures response and elapsed stage time
+ok 92 - funnel counts each reached stage once and measures response and elapsed stage time
+  ---
+  duration_ms: 2191.0908
+  type: 'test'
+  ...
+# Subtest: recent-mail job filters use source receipt time rather than November processing of October mail
+ok 93 - recent-mail job filters use source receipt time rather than November processing of October mail
+  ---
+  duration_ms: 806.0446
+  type: 'test'
+  ...
+# (node:17156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+ok 94 - bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+  ---
+  duration_ms: 2744.6833
+  type: 'test'
+  ...
+# (node:51128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
+ok 95 - shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
+  ---
+  duration_ms: 1498.8098
+  type: 'test'
+  ...
+# Subtest: 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
+ok 96 - 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
+  ---
+  duration_ms: 2358.6514
+  type: 'test'
+  ...
+# (node:21960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared LA forecast validates days, response and day cache; failures recover without fabricated weather
+ok 97 - shared LA forecast validates days, response and day cache; failures recover without fabricated weather
+  ---
+  duration_ms: 1018.8763
+  type: 'test'
+  ...
+# Subtest: Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+ok 98 - Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+  ---
+  duration_ms: 833.6549
+  type: 'test'
+  ...
+# Subtest: fresh workspaces and the original heading-only USER placeholder receive the seed profile
+ok 99 - fresh workspaces and the original heading-only USER placeholder receive the seed profile
+  ---
+  duration_ms: 384.6458
+  type: 'test'
+  ...
+# Subtest: existing approval instructions migrate without replacing owner rules or Learned memory
+ok 100 - existing approval instructions migrate without replacing owner rules or Learned memory
+  ---
+  duration_ms: 252.2525
+  type: 'test'
+  ...
+# (node:40748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
+ok 101 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
+  ---
+  duration_ms: 2868.5935
+  type: 'test'
+  ...
+# Subtest: pending private work retries in bounded batches after local recovery
+ok 102 - pending private work retries in bounded batches after local recovery
+  ---
+  duration_ms: 312.9466
+  type: 'test'
+  ...
+# Subtest: interrupted offer commits recover missing effects without another model call
+ok 103 - interrupted offer commits recover missing effects without another model call
+  ---
+  duration_ms: 1848.3347
+  type: 'test'
+  ...
+# Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
+ok 104 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
+  ---
+  duration_ms: 247.4044
+  type: 'test'
+  ...
+# Subtest: overlap skips writes and stale dead-process lock is recovered
+ok 105 - overlap skips writes and stale dead-process lock is recovered
+  ---
+  duration_ms: 147.1596
+  type: 'test'
+  ...
+# Subtest: actions and bounded knowledge fold once while preserving other USER sections
+ok 106 - actions and bounded knowledge fold once while preserving other USER sections
+  ---
+  duration_ms: 278.5176
+  type: 'test'
+  ...
+# Subtest: notification failure retries its saved intent next run and source auth failure skips
+ok 107 - notification failure retries its saved intent next run and source auth failure skips
+  ---
+  duration_ms: 161.9392
+  type: 'test'
+  ...
+# Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+ok 108 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+  ---
+  duration_ms: 762.2351
+  type: 'test'
+  ...
+# Subtest: two processes racing to recover a stale lock retain exactly one writer
+ok 109 - two processes racing to recover a stale lock retain exactly one writer
+  ---
+  duration_ms: 327.0836
+  type: 'test'
+  ...
+# Subtest: a malformed fetched source enters failed state and retries successfully after repair
+ok 110 - a malformed fetched source enters failed state and retries successfully after repair
+  ---
+  duration_ms: 140.1221
+  type: 'test'
+  ...
+# Subtest: a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+ok 111 - a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+  ---
+  duration_ms: 1262.8855
+  type: 'test'
+  ...
+# Subtest: newly visible older mail is discovered after a newer message was cached
+ok 112 - newly visible older mail is discovered after a newer message was cached
+  ---
+  duration_ms: 198.0348
+  type: 'test'
+  ...
+# Subtest: cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+ok 113 - cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+  ---
+  duration_ms: 12401.8958
+  type: 'test'
+  ...
+# LIVE_CLI=PASS; real wall clock, file delivery, external scripted health, native exit 0; no cloud cron or provider accuracy claim
+# Subtest: live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
+ok 114 - live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
+  ---
+  duration_ms: 11258.8369
+  type: 'test'
+  ...
+# Subtest: local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
+ok 115 - local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
+  ---
+  duration_ms: 8720.819
+  type: 'test'
+  ...
+# Replay/seed contract checked with fixture callbacks; actual Phase 2 wiring is checked in sim-integration
+# Subtest: seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
+ok 116 - seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
+  ---
+  duration_ms: 2602.7955
+  type: 'test'
+  ...
+# FULL_SCENARIO=501 events delivered once to file fixtures; actual assistant processing not claimed
+# Subtest: the complete saved scenario delivers once and calendar cancellations and reschedules persist
+ok 117 - the complete saved scenario delivers once and calendar cancellations and reschedules persist
+  ---
+  duration_ms: 7106.4683
+  type: 'test'
+  ...
+# Subtest: placements use separate state, mirror and clock paths and resume canonically
+ok 118 - placements use separate state, mirror and clock paths and resume canonically
+  ---
+  duration_ms: 12.3453
+  type: 'test'
+  ...
+# Subtest: bad input or mismatched existing state cannot stop the instance
+ok 119 - bad input or mismatched existing state cannot stop the instance
+  ---
+  duration_ms: 2.52
+  type: 'test'
+  ...
+# Subtest: seed and upload failures are propagated and never reported complete
+ok 120 - seed and upload failures are propagated and never reported complete
+  ---
+  duration_ms: 1.6789
+  type: 'test'
+  ...
+# Subtest: real writes require exact targets; RFC822 preserves source headers and synthetic body
+ok 121 - real writes require exact targets; RFC822 preserves source headers and synthetic body
+  ---
+  duration_ms: 3820.2345
+  type: 'test'
+  ...
+# FIXTURE_ONLY; this suite performs no real writes; actual account check is in sim-delivery-google.json
+# Subtest: calendar receipt survives interrupted mail delivery; retries and reset remain scoped
+ok 122 - calendar receipt survives interrupted mail delivery; retries and reset remain scoped
+  ---
+  duration_ms: 3865.1676
+  type: 'test'
+  ...
+# Subtest: fixtures filter by source time and return isolated memory copies
+ok 123 - fixtures filter by source time and return isolated memory copies
+  ---
+  duration_ms: 8.6613
+  type: 'test'
+  ...
+# Subtest: gog normalizes RFC headers and MIME without writing or logging bodies
+ok 124 - gog normalizes RFC headers and MIME without writing or logging bodies
+  ---
+  duration_ms: 90.7761
+  type: 'test'
+  ...
+# Subtest: message and calendar pagination preserve all results and detect repeated tokens
+ok 125 - message and calendar pagination preserve all results and detect repeated tokens
+  ---
+  duration_ms: 7.4998
+  type: 'test'
+  ...
+# Subtest: the process executor rejects mutation commands before spawning gog
+ok 126 - the process executor rejects mutation commands before spawning gog
+  ---
+  duration_ms: 1.9475
+  type: 'test'
+  ...
+# Subtest: a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound
+ok 127 - a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound
+  ---
+  duration_ms: 1.4739
+  type: 'test'
+  ...
+# Subtest: read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
+ok 128 - read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
+  ---
+  duration_ms: 5.3073
+  type: 'test'
+  ...
+# Subtest: generic API calls cannot broaden the read-only executor to writes or other methods
+ok 129 - generic API calls cannot broaden the read-only executor to writes or other methods
+  ---
+  duration_ms: 3.3904
+  type: 'test'
+  ...
+1..129
+# tests 129
+# suites 0
+# pass 129
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33106.1143
