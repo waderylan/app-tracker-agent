@@ -31,25 +31,32 @@ export function createService(options:any) {
       if(name==='weather_forecast')return options.weather.forecast(input.days);
       if(name==='research_search')return options.search.search(input.query);
       const now=time.now(),s=await readState(store,now,name.startsWith('jobs_')),records=[...s.records.values()];
+      let selected=records;
+      if(name==='jobs_list') {
+        for(const [key,values] of [['status',statuses],['stage',stages],['origin',origins]] as const)if(input[key]&&!values.includes(input[key] as never))throw new Error('Invalid job filter');
+        if(input.since&&!Number.isFinite(Date.parse(input.since)))throw new Error('Invalid since');
+        selected=newest(records.filter(r=>(!input.status||r.status===input.status)&&(!input.stage||r.stage===input.stage)&&(!input.origin||r.origin===input.origin)&&(!input.company||r.company.toLowerCase().includes(input.company.toLowerCase()))&&(!input.since||r.last_inbound_at&&Date.parse(r.last_inbound_at)>=Date.parse(input.since))),r=>r.last_inbound_at,input.limit);
+      }
+      if(name==='jobs_get') {
+        const record=s.records.get(input.record_id);if(!record)throw new Error('Unknown job record');
+        selected=[record];
+      }
       if(name==='jobs_list'||name==='jobs_get') {
-        const linked=[...new Set(records.flatMap(r=>r.events.map(e=>e.calendar_event_id)))];
+        const linked=[...new Set(selected.flatMap(r=>r.events.map(e=>e.calendar_event_id)))];
         if(linked.length) {
           const snapshot=[];
-          if(options.calendar.get)snapshot.push(...(await Promise.all(linked.map(id=>options.calendar.get(id)))).filter(Boolean));
-          else snapshot.push(...await options.calendar.list('0001-01-01T00:00:00.000Z','9999-12-31T23:59:59.999Z'));
-          currentRecordEvents(s.records,snapshot);
+          if(options.calendar.get) {
+            for(let at=0;at<linked.length;at+=4)snapshot.push(...(await Promise.all(linked.slice(at,at+4).map(id=>options.calendar.get(id)))).filter(Boolean));
+          } else snapshot.push(...await options.calendar.list('0001-01-01T00:00:00.000Z','9999-12-31T23:59:59.999Z'));
+          currentRecordEvents(new Map(selected.map(record=>[record.id,record])),snapshot);
         }
       }
       if(name==='calendar_list') {
         const bounds=range(input,now),events=await options.calendar.list(bounds.since,bounds.until);
         return safe({events,free_blocks:freeBlocks(events,bounds.since,bounds.until)});
       }
-      if(name==='jobs_list') {
-        for(const [key,values] of [['status',statuses],['stage',stages],['origin',origins]] as const)if(input[key]&&!values.includes(input[key] as never))throw new Error('Invalid job filter');
-        if(input.since&&!Number.isFinite(Date.parse(input.since)))throw new Error('Invalid since');
-        return safe(newest(records.filter(r=>(!input.status||r.status===input.status)&&(!input.stage||r.stage===input.stage)&&(!input.origin||r.origin===input.origin)&&(!input.company||r.company.toLowerCase().includes(input.company.toLowerCase()))&&(!input.since||r.last_inbound_at&&Date.parse(r.last_inbound_at)>=Date.parse(input.since))),r=>r.last_inbound_at,input.limit).map(({status_history,stage_history,message_ids,prep,...summary})=>summary));
-      }
-      if(name==='jobs_get') {const r=s.records.get(input.record_id);if(!r)throw new Error('Unknown job record');return safe(r);}
+      if(name==='jobs_list')return safe(selected.map(({status_history,stage_history,message_ids,prep,...summary})=>summary));
+      if(name==='jobs_get')return safe(selected[0]);
       if(name==='jobs_stats') {
         const bounds=input.since||input.until?range(input,now):null;
         return jobStats(records,now,bounds);

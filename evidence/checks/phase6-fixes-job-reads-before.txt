@@ -1,0 +1,49 @@
+﻿TAP version 13
+# (node:29164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: job lookup and filtered lists never refresh unrelated calendar records
+not ok 1 - job lookup and filtered lists never refresh unrelated calendar records
+  ---
+  duration_ms: 188.7699
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-fixes\\tests\\phase3\\tools-calendar.test.ts:78:1'
+  failureType: 'testCodeFailure'
+  error: 'Request refused or unavailable. No success is confirmed.'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.tool (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-6-fixes/tests/phase3/fixture.ts:13:98)
+    async TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-6-fixes/tests/phase3/tools-calendar.test.ts:87:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: calendar refresh concurrency is bounded for a record with multiple event IDs
+not ok 2 - calendar refresh concurrency is bounded for a record with multiple event IDs
+  ---
+  duration_ms: 332.9132
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-fixes\\tests\\phase3\\tools-calendar.test.ts:93:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(peak<=4)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-6-fixes/tests/phase3/tools-calendar.test.ts:102:71)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2843.1634

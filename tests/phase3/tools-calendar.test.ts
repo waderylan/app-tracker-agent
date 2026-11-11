@@ -73,3 +73,32 @@ test('job records reconcile deleted and rescheduled linked events without changi
   assert.equal(JSON.stringify(await f.store.readAll(['journal'])),journalBefore);assert.equal(f.effects.length,0);
  }finally{await f.close();}
 });
+
+
+test('job lookup and filtered lists never refresh unrelated calendar records',async()=>{
+ const original={id:'linked-invite',title:'Fable interview',description:'',...times};
+ const f=await fixture([{...fixtureMail,body:fixtureBodies.technical}],[original]);
+ try{
+  const j=await f.store.readAll(['journal']),created=j.find(r=>r.type==='record_created'),event=j.find(r=>r.type==='event_recorded');
+  const other=created.record_id==='r000001'?'r000002':'r000001';
+  await f.store.append('journal',{...created,record_id:other,company:'Elsewhere'});
+  await f.store.append('journal',{...event,record_id:other,calendar_event_id:'unrelated'});
+  const reads:string[]=[];f.options.calendar.get=async id=>{reads.push(id);assert.notEqual(id,'unrelated');return original;};
+  await f.tool('jobs_get',{record_id:created.record_id});assert.deepEqual(reads,['linked-invite']);
+  reads.length=0;assert.equal((await f.tool('jobs_list',{company:'Fable',limit:1})).length,1);assert.deepEqual(reads,['linked-invite']);
+  reads.length=0;assert.equal((await f.call('jobs_get',{record_id:'rzzzzzz'})).isError,true);assert.deepEqual(reads,[]);
+ }finally{await f.close();}
+});
+
+test('calendar refresh concurrency is bounded for a record with multiple event IDs',async()=>{
+ const original={id:'linked-invite',title:'Fable interview',description:'',...times};
+ const f=await fixture([{...fixtureMail,body:fixtureBodies.technical}],[original]);
+ try{
+  const j=await f.store.readAll(['journal']),event=j.find(r=>r.type==='event_recorded');
+  for(let i=0;i<10;i++)await f.store.append('journal',{...event,calendar_event_id:'extra-'+i});
+  let active=0,peak=0,reads=0;
+  f.options.calendar.get=async id=>{active++;reads++;peak=Math.max(peak,active);await new Promise(done=>setTimeout(done,5));active--;return {...original,id};};
+  const result=await f.tool('jobs_get',{record_id:event.record_id});
+  assert.equal(reads,11);assert.equal(result.events.length,11);assert.ok(peak<=4);
+ }finally{await f.close();}
+});
