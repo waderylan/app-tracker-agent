@@ -4,10 +4,10 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { gcloud } from './gcloud.ts';
 import { plannedRestart } from './planned-restart.ts';
-import { root, sleep, sendAgentTurn } from './live-agent.ts';
+import { root, sleep, sendAgentTurn, tailscaleExecutable } from './live-agent.ts';
 
 const user = () => gcloud('storage','cat','gs://csci-599-hw3-agent-state/workspace/USER.md','--project=csci-599-hw3');
-const agentNames = () => Object.values<any>(JSON.parse(execFileSync('tailscale',['status','--json'],{encoding:'utf8'})).Peer).filter(peer=>peer.HostName==='a3-agent'&&peer.Online).map(peer=>peer.HostName);
+const agentNames = () => Object.values<any>(JSON.parse(execFileSync(tailscaleExecutable(),['status','--json'],{encoding:'utf8'})).Peer).filter(peer=>peer.HostName==='a3-agent'&&peer.Online).map(peer=>peer.HostName);
 const defaults = { send: sendAgentTurn, readUser: user, restart: () => plannedRestart('persistence-test'), machines: agentNames, pause: sleep, now: Date.now };
 
 export async function verifyPersistentMemory(deps = defaults) {

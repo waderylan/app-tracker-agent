@@ -9,13 +9,28 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { gcloud } from './gcloud.ts';
-import { MODEL, root, onInstance, ollamaListsModel, routingLog } from './live-agent.ts';
+import { MODEL, root, onInstance, ollamaListsModel, sendAgentTurn, tailscaleExecutable } from './live-agent.ts';
 import { ownerEnv } from './owner-env.ts';
 import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
 
 const PROJECT = 'csci-599-hw3', INSTANCE = 'job-assistant', BUCKET = 'gs://csci-599-hw3-agent-state';
 const ORIGIN = 'https://job-assistant-533271794884.us-west1.run.app';
 const POLL_FLAGS = ['mail_auth_failure', 'mail_source_failure', 'calendar_source_failure', 'poll_failed'];
+
+export function verifyPrimaryTurn(turn: any) {
+  const body = turn.result?.result ?? turn.result;
+  const meta = body?.meta, actual = meta?.agentMeta, trace = meta?.executionTrace;
+  if (turn.result?.status !== 'ok' || actual?.provider !== 'openai' || actual?.model !== 'gpt-5.6-sol' || trace?.fallbackUsed !== false || !trace.attempts?.length || trace.attempts.some((attempt:any)=>attempt.result!=='success') || meta.aborted === true || !(body.payloads ?? []).some((p:any)=>typeof p.text==='string'&&p.text.trim())) throw Error('No successful primary-model turn without fallback');
+  return `session ${turn.sessionKey}, request ${turn.result.runId}, ${actual.provider}/${actual.model}, no fallback`;
+}
+
+export function verifyLatestPoll(rows: any[], now = Date.now()) {
+  const latest = rows.filter(row=>row.type==='poll_summary'&&Number.isFinite(Date.parse(row.ts))&&Date.parse(row.ts)<=now).sort((a,b)=>a.ts.localeCompare(b.ts)).at(-1);
+  if (!latest || now-Date.parse(latest.ts)>25*60000) throw Error('No poll summary in the last 25 minutes');
+  const failing = (latest.active_flags ?? []).filter((flag:string)=>POLL_FLAGS.includes(flag));
+  if (failing.length) throw Error(`Poll flags: ${failing.join(', ')}`);
+  return `latest ${latest.ts}`;
+}
 
 const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
 const events = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=500', '--format=json'));
@@ -56,25 +71,28 @@ const checks: Check[] = [
     return ready.jsonPayload.origin;
   } },
   { name: 'Cloud to laptop Gemma inference over the tunnel', run: () => {
-    const out = onInstance(`curl -s -m 100 http://127.0.0.1:11435/api/chat -d '{"model":"${MODEL}","stream":false,"think":false,"messages":[{"role":"user","content":"Reply with the single word LOCAL_OK"}]}'`);
-    if (!out.includes('LOCAL_OK')) throw new Error('no completed answer');
-    return 'answer LOCAL_OK';
+    const out = onInstance(`node --input-type=module <<'A3_PROBE'\nimport {probeGemma} from '/opt/a3/deploy/cloud-probes.ts'; console.log('A3_GEMMA='+JSON.stringify(await probeGemma({baseUrl:'http://127.0.0.1:11435',model:'${MODEL}'})));\nA3_PROBE`);
+    const line = out.split(/\r?\n/).find(line=>line.startsWith('A3_GEMMA='));
+    if (!line) throw Error('No completed model-verified inference');
+    const probe = JSON.parse(line.slice('A3_GEMMA='.length));
+    if (probe.outcome!=='ok'||probe.model!==MODEL) throw Error('Wrong local model');
+    return `${probe.model}, completed inference, ${probe.latency_ms} ms`;
   } },
   { name: 'Laptop: Ollama lists the model and power is connected', run: async () => {
     if (!await ollamaListsModel()) throw new Error('Ollama does not list ' + MODEL);
-    const battery = execFileSync('powershell', ['-NoProfile', '-Command', '(Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1).BatteryStatus'], { encoding: 'utf8' }).trim();
-    if (battery && battery !== '2') throw new Error(`on battery (status ${battery})`);
-    return battery ? 'on AC power' : 'no battery';
+    const power = execFileSync('powershell', ['-NoProfile', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).PowerOnline'], { encoding: 'utf8' }).trim();
+    if (power && power !== 'True') throw new Error('Laptop is on battery power');
+    return power ? 'on AC power' : 'no battery reported';
   } },
   { name: 'Tailscale: agent machine online, HTTPS enabled, tcp:443 grant present', run: async () => {
-    const peers = Object.values<any>(JSON.parse(execFileSync('tailscale', ['status', '--json'], { encoding: 'utf8' })).Peer);
+    const peers = Object.values<any>(JSON.parse(execFileSync(tailscaleExecutable(), ['status', '--json'], { encoding: 'utf8' })).Peer);
     const agent = peers.filter(peer => /^a3-agent/.test(peer.HostName) && peer.Online);
     if (agent.length !== 1) throw new Error(`online agent machines: ${agent.length}`);
     const headers = { Authorization: `Bearer ${ownerEnv('TAILSCALE_API_KEY')}` };
     const settings: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/settings', { headers })).json();
     const policy: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/acl', { headers: { ...headers, Accept: 'application/json' } })).json();
     if (settings.httpsEnabled !== true) throw new Error('HTTPS certificates are not enabled');
-    if (!policy.grants.some((grant: any) => grant.ip?.includes('tcp:443') && grant.src.includes('autogroup:shared'))) throw new Error('no tcp:443 grant for shared users');
+    if (!policy.grants.some((grant: any) => grant.ip?.includes('tcp:443') && grant.src.includes('autogroup:shared') && grant.dst?.includes('tag:hw3-agent'))) throw new Error('no tcp:443 grant to the agent for shared users');
     return `machine ${agent[0].HostName}`;
   } },
   { name: 'Latest poll completed without source or auth failures', run: () => {
@@ -82,22 +100,16 @@ const checks: Check[] = [
     const pacific = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
     const rows = [Date.now() - 86400000, Date.now()].flatMap(ms => {
       try { return gcloud('storage', 'cat', `${BUCKET}/journal-${pacific(ms)}.jsonl`, `--project=${PROJECT}`).trim().split('\n').map(line => JSON.parse(line)); } catch { return []; }
-    }).filter(row => row.type === 'poll_summary' && Date.parse(row.ts) <= Date.now()).sort((a, b) => a.ts.localeCompare(b.ts));
-    const latest = rows.at(-1);
-    if (!latest || Date.now() - Date.parse(latest.ts) > 25 * 60000) throw new Error('no poll summary in the last 25 minutes');
-    const failing = (latest.active_flags as string[]).filter(flag => POLL_FLAGS.includes(flag));
-    if (failing.length) throw new Error(`poll flags: ${failing.join(', ')}`);
-    return `latest ${latest.ts}`;
+    });
+    return verifyLatestPoll(rows);
   } },
   { name: `Google sign-ins younger than ${MAX_AGE_DAYS} days (pipeline and simulator)`, run: () => {
     const old = signInAges().filter(row => row.days >= MAX_AGE_DAYS);
     if (old.length) throw new Error(`renew: ${old.map(row => `${row.client} ${row.days.toFixed(1)} days`).join(', ')} (node deploy/local/renew-google.ts)`);
     return 'both fresh';
   } },
-  { name: 'Routing log shows local, cloud and held routes in the last 24 hours', run: () => {
-    const routes = new Set(routingLog(new Date(Date.now() - 24 * 3600000).toISOString()).map(line => line.route));
-    for (const route of ['local', 'cloud', 'held']) if (!routes.has(route)) throw new Error('missing route ' + route);
-    return [...routes].join(', ');
+  { name: 'Current primary-model inference succeeds without fallback', run: () => {
+    return verifyPrimaryTurn(sendAgentTurn('Explain why two plus two equals four. Reply in one sentence.'));
   } },
 ];
 

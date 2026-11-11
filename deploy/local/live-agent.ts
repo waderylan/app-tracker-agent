@@ -7,10 +7,16 @@ import { spawnSync } from 'node:child_process';
 import { gcloud } from './gcloud.ts';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
 
 export const root = resolve(import.meta.dirname, '../..');
 export const MODEL = 'gemma4:e4b';
 export const sleep = (ms: number) => new Promise<void>(done => setTimeout(done, ms));
+
+export function tailscaleExecutable() {
+  const installed = join(process.env.ProgramFiles ?? 'C:/Program Files', 'Tailscale', 'tailscale.exe');
+  return process.platform === 'win32' && existsSync(installed) ? installed : 'tailscale';
+}
 
 export async function ollamaListsModel(): Promise<boolean> {
   try {
