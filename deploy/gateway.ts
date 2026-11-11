@@ -12,11 +12,24 @@ export class GatewayRpcError extends Error {
     this.code = code;
     this.detailCode = typeof error?.details?.code === 'string' && /^[A-Z0-9_]{1,120}$/.test(error.details.code) ? error.details.code : undefined;
     if (!this.detailCode && code === 'UNAVAILABLE' && typeof error?.message === 'string' && error.message.includes('SqliteWorkerAdmissionTimeoutError: SQLite host admission timed out; retry after transaction rollback: code=admission-timeout')) this.detailCode = 'SQLITE_ADMISSION_TIMEOUT';
+    if (!this.detailCode && code === 'UNAVAILABLE' && typeof error?.message === 'string' && error.message.includes('SessionEntryChangedDuringReadError: Session entry changed during read')) this.detailCode = 'SESSION_ENTRY_CHANGED';
     this.retryable = typeof error?.retryable === 'boolean' ? error.retryable : undefined;
   }
 }
 
 type RegistrationOptions={deadline:number;signal:AbortSignal;onRetry:(job:string)=>Promise<void>};
+export async function ensureMainSession(rpc:{request:(method:string,params:any)=>Promise<any>},options:RegistrationOptions) {
+  while(true) {
+    options.signal.throwIfAborted();
+    if(Date.now()>=options.deadline)throw Error('Main session admission timed out');
+    try {return await rpc.request('sessions.create',{key:'agent:main:main',agentId:'main'});}
+    catch(error) {
+      if(!(error instanceof GatewayRpcError)||error.retryable===false||!['SESSION_ENTRY_CHANGED','SQLITE_ADMISSION_TIMEOUT'].includes(error.detailCode ?? ''))throw error;
+      await options.onRetry(error.detailCode!);
+      await sleep(Math.min(5000,Math.max(0,options.deadline-Date.now())),undefined,{signal:options.signal});
+    }
+  }
+}
 async function ensureJobs(rpc: { request: (method: string, params: any) => Promise<any> }, jobs:{name:string;schedule:any;argv:string[]}[], options:RegistrationOptions) {
   for (const job of jobs) {
     while (true) {

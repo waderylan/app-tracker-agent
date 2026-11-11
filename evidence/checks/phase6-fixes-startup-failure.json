@@ -1,0 +1,11 @@
+{
+  "ts": "2026-11-11T00:33:29.802417Z",
+  "boot_id": "91c4affe-a36f-4bdf-a465-9bf2084a1d91",
+  "image_source": "264766d",
+  "stage": "session_creation",
+  "status": "FAIL",
+  "rpc_code": "UNAVAILABLE",
+  "native_reason": "SessionEntryChangedDuringReadError: Session entry changed during read",
+  "preceding_event": "marked 1 startup-orphaned main session(s) for restart recovery",
+  "repair": "retry recognized idempotent main-session admission within startup deadline"
+}

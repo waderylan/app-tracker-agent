@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { clock } from '../pipeline/src/core/clock.ts';
 import { loadRuntime, renderConfig, validateOpenClaw, STARTUP_TIMEOUT_MS } from './config.ts';
-import { connectGateway, GatewayRpcError, ensureMaintenanceJobs, ensurePipelineJobs } from './gateway.ts';
+import { connectGateway, GatewayRpcError, ensureMaintenanceJobs, ensurePipelineJobs, ensureMainSession } from './gateway.ts';
 import { startForwarder } from './forwarder.ts';
 import { assertEffectiveTools, assertNoBackgroundJobs, assertOpenAIProbe, isolationReport } from './selfcheck.ts';
 import { snapshot, restoreLatest, exportLogs } from './persistence.ts';
@@ -300,7 +300,7 @@ export async function runBoot(env = process.env) {
     await event('background_job_inventory', { inventory_keys: Object.keys(automations ?? {}), jobs: (Array.isArray(automations) ? automations : automations?.jobs ?? []).map((job: any) => ({ id: job.id, name: job.name, enabled: job.enabled, kind: job.kind, payload_kind: job.payload?.kind })) });
     assertNoBackgroundJobs(automations);
     await step('session_creation');
-    await rpc.request('sessions.create', { key: 'agent:main:main', agentId: 'main' });
+    await ensureMainSession(rpc, {deadline:startupDeadline,signal:startup.signal,onRetry:detail=>event('session_admission_retry',{detail_code:detail,retry_in_ms:5000})});
     checkpoint();
     await step('effective_tools');
     const effective = await rpc.request('tools.effective', { sessionKey: 'agent:main:main' });

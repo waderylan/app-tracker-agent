@@ -1,0 +1,78 @@
+﻿TAP version 13
+# (node:13604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: proxy attribution uses its socket peer and fixed origin, never incoming identity claims
+ok 1 - proxy attribution uses its socket peer and fixed origin, never incoming identity claims
+  ---
+  duration_ms: 2.3192
+  type: 'test'
+  ...
+# Subtest: OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
+ok 2 - OAuth seed admits complete OpenAI profiles and excludes unrelated credentials
+  ---
+  duration_ms: 0.5801
+  type: 'test'
+  ...
+# Subtest: gateway is inaccessible until startup checks finish; health and forwarding track readiness
+ok 3 - gateway is inaccessible until startup checks finish; health and forwarding track readiness
+  ---
+  duration_ms: 126.9526
+  type: 'test'
+  ...
+# Subtest: restored startup waits for inspection and readiness even while liveness is already healthy
+ok 4 - restored startup waits for inspection and readiness even while liveness is already healthy
+  ---
+  duration_ms: 2055.047
+  type: 'test'
+  ...
+# Subtest: liveness fails within a bounded timeout when the gateway stops responding
+ok 5 - liveness fails within a bounded timeout when the gateway stops responding
+  ---
+  duration_ms: 2014.7844
+  type: 'test'
+  ...
+# Subtest: application watchdog resets on recovery and stops an unhealthy gateway once
+ok 6 - application watchdog resets on recovery and stops an unhealthy gateway once
+  ---
+  duration_ms: 105.8504
+  type: 'test'
+  ...
+# Subtest: closing the gate closes established websocket tunnels
+ok 7 - closing the gate closes established websocket tunnels
+  ---
+  duration_ms: 12.2022
+  type: 'test'
+  ...
+# Subtest: Tailscale identity lives on the durable mount and its socket on local disk
+ok 8 - Tailscale identity lives on the durable mount and its socket on local disk
+  ---
+  duration_ms: 0.5578
+  type: 'test'
+  ...
+# Subtest: an orphan-recovery conflict retries the same main identity then succeeds
+ok 9 - an orphan-recovery conflict retries the same main identity then succeeds
+  ---
+  duration_ms: 5012.6727
+  type: 'test'
+  ...
+# Subtest: permission failures and explicitly non-retryable conflicts are not retried
+ok 10 - permission failures and explicitly non-retryable conflicts are not retried
+  ---
+  duration_ms: 1.4603
+  type: 'test'
+  ...
+# Subtest: repeated admission conflict stops at the startup deadline and cancellation stops immediately
+ok 11 - repeated admission conflict stops at the startup deadline and cancellation stops immediately
+  ---
+  duration_ms: 40.4957
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5794.9968
