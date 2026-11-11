@@ -1,0 +1,35 @@
+{
+  "ts": "2026-11-11T10:32:51.850Z",
+  "kind": "Read-only search-poll outcome inspection; no query or model request is sent",
+  "outcomes": [
+    {
+      "ts": "2026-11-11T10:07:00.485Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T10:10:19.602Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T10:20:19.302Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T10:30:21.734Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    }
+  ],
+  "limits": "A blocked query proves policy enforcement; it does not establish a Tavily service outage. Runtime image/models/configuration remain frozen."
+}

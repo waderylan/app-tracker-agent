@@ -2,7 +2,9 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last healthy baseline before reseeding: **2026-11-11T08:00Z** ([receipt](../evidence/checks/phase6-run-v1-baseline.json)). Source `91ebfc5` runs at the immutable image below. The instance is deliberately stopped during the version-one seed; consult the [attempt state](../evidence/48h-run/v1-window.json) and [latest observation](../evidence/48h-run/v1-latest.json) for its current stage. No operating clock is recorded while setup is pending. Earlier boot `f463513f-a98f-4809-8512-bd79de2ce1b3` passed source-byte readback, controlled primary-429/Gemma completion, routing/security checks and preflight. Allocation, identity, mounts, secret/environment bindings and restart policy are unchanged ([deployment receipt](../evidence/checks/phase6-pre-run-deployment.json), [previous health](../evidence/checks/phase6-pre-run-health.json)). [The pre-run index](../evidence/checks/phase6-pre-run.json) retains failed attempts. PRODUCT_SPEC L67 owns the version-one authorization and deferred checks.
+Version one is **RUNNING** under PRODUCT_SPEC L67. Admission checks complete at **2026-11-11T10:09:45Z**; the [window record](../evidence/48h-run/v1-window.json) owns the exact actual start, 48-hour target and eventual actual end. The [start verification](../evidence/checks/phase6-run-v1-start.json) independently confirms the advancing simulator and successful scheduled observer. Source `91ebfc5` runs on the immutable image below (generation 68 at the first in-window observation). The [seed validation](../evidence/checks/phase6-run-v1-seed-validation.json) verifies uploaded bytes, the actual image, restored boot, zero-backlog production behavior and no seeded-mail/alert replay. Recovery takes 609,192 ms excluding seed maintenance. Restored memory, Telegram, eleven tools/five jobs, protection settings and both fresh preflights pass ([deployed state](../evidence/checks/phase6-run-v1-health-start.json), [start preflight](../evidence/48h-run/v1-preflight-start.txt)).
+
+Use [latest observations](../evidence/48h-run/v1-latest.json) for current health/image and [planned-restart receipts](../evidence/48h-run/planned-restarts.jsonl) for subsequent boot IDs; the admission boot below is a named checkpoint. A prep-search quality flag remains: generated queries are rejected before outbound search ([inspection](../evidence/checks/phase6-run-v1-prep-observation.json)). Protections remain enforced and the runtime stays frozen. Earlier controlled failover, routing/cold-warm, injection and approved-write results are reused from [the pre-run index](../evidence/checks/phase6-pre-run.json). L67 owns the deferred checks; they remain unverified. No completed 48-hour PASS is claimed.
 
 ## Version-one operating attempt
 
@@ -36,7 +38,7 @@ Last healthy baseline before reseeding: **2026-11-11T08:00Z** ([receipt](../evid
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
 | Implementation checkout | Branch `phase/6-pre-run`; the running image is built from commit `91ebfc5`. |
-| Latest verified healthy boot | `f463513f-a98f-4809-8512-bd79de2ce1b3` |
+| Boot verified at v1 admission | `b414a56f-aedd-4388-894f-f66ba20d5ed8` |
 
 Running application image:
 

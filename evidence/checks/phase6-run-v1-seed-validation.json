@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-11T10:09:52.115Z",
+  "checks": {
+    "seed_complete": true,
+    "history_imported": true,
+    "history_processed": true,
+    "all_processed_done": true,
+    "zero_pending": true,
+    "no_seed_notifications": true,
+    "no_seed_write_proposals": true,
+    "uploaded_bundle": true,
+    "restored_boot": true,
+    "image": true,
+    "not_reprocessed": true,
+    "no_historical_alert_replay": true,
+    "post_restore_production_poll": true
+  },
+  "seeded_history_emails": 423,
+  "processed_emails": 903,
+  "cached_emails": 903,
+  "ledger_emails": 903,
+  "cloud_payload_scans": 537,
+  "canary_blocks": 0,
+  "cloud_appended_rows": 2,
+  "post_restore_poll": {
+    "ts": "2026-11-11T10:07:00.606Z",
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "prep_search_unavailable",
+      "temporal_review"
+    ]
+  },
+  "allowed_provisional_rechecks": 0,
+  "reprocessed_seed_ids": 0,
+  "replayed_alert_keys": 0,
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "boot_id": "b414a56f-aedd-4388-894f-f66ba20d5ed8",
+  "recovery_elapsed_ms": 609192,
+  "files": [
+    {
+      "name": "actions-gw-2026-11-10.jsonl",
+      "bytes": 803,
+      "sha256": "a7bf4ae2dcd734c8dcf450c67e9d02f07f993608e65ce16865b3ba1992ad8c39",
+      "uploaded_prefix_matches": true
+    },
+    {
+      "name": "journal-2026-11-10.jsonl",
+      "bytes": 1959,
+      "sha256": "d2a36c0cc0768f899b5bed06f7f6f37776e5bd13c461b79d282e5c301dafb531",
+      "uploaded_prefix_matches": true
+    },
+    {
+      "name": "journal-2026-11-11.jsonl",
+      "bytes": 931677,
+      "sha256": "afbf53697560defe93969a5eab8353d730367c3edf3bf3d599b3bf438a80481c",
+      "uploaded_prefix_matches": true
+    },
+    {
+      "name": "ledger-2026-11-11.jsonl",
+      "bytes": 297087,
+      "sha256": "534d32dacb122cff83e93eac770d2d2cdeb03d9675a47186a7bff04849188e31",
+      "uploaded_prefix_matches": true
+    },
+    {
+      "name": "routing-poll-2026-11-11.jsonl",
+      "bytes": 856248,
+      "sha256": "f60aec0e710770be903c7e1460e6547095941ecc8520a64c8e9efd6fd9671912",
+      "uploaded_prefix_matches": true
+    }
+  ],
+  "status": "PASS"
+}

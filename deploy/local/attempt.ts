@@ -119,7 +119,7 @@ async function observe() {
   await check('simulator_progress', () => {
     const state = load(join(paths.state, 'state.json'));
     const receipts = readFileSync(join(paths.state, 'delivery.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
-    const live = receipts.filter(row => row.type === 'delivery' && Date.parse(row.planned_at) >= Date.parse(window.placement));
+    const live = receipts.filter(row => row.type === 'delivery' && row.gmail_message_id && Date.parse(row.planned_at) >= Date.parse(window.placement));
     // The simulator's showcase can end seconds before the independently measured observation window.
     const expectedCursor = Math.min(Date.now(), Date.parse(window.placement) + 48 * 3600000 - 1000);
     if (beforeEnd && expectedCursor - Date.parse(state.cursor) > 5 * 60000) throw Error();

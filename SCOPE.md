@@ -162,9 +162,9 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 
 | ID | Item | Rubric | Spec | Evidence | Status | Attended |
 | --- | --- | --- | --- | --- | --- | --- |
-| P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52 | `evidence/48h-run/preflight.txt` | in progress | no |
-| P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/coverage.md` | in progress | no |
-| P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt` | in progress | yes |
+| P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52, L67 | `evidence/48h-run/v1-preflight-start.txt` | in progress (v1 technical preflight PASS; named deferrals) | no |
+| P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/v1-coverage.md` | in progress | no |
+| P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt`; `evidence/checks/phase6-run-v1-seed-validation.json` | done | yes |
 | P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | done | yes |
 | P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | blocked (second Telegram identity) | yes |
 | P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
@@ -178,7 +178,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-14 | Tailscale state on the durable mount: `tailscalePaths` keeps `tailscaled.state` under `/mnt/agent-state/tailscale` and the socket on local disk | Security | 4.7; L58; F79 | `evidence/checks/tailscale-state.txt` | done | no |
 | P6-15 | Primary-model chat and jobs_stats summary verified without fallback; disable unintended utility-model calls (L66); corrected 403 diagnosis in DEPLOYMENT.md | Routing | 5.8, 5.9; L58 | `evidence/checks/primary-model-turn.txt` | done | no |
 
-Bounded repair verification is complete with explicit reseed/attendance limits in [the repair plan](reports/phase6-fix-plan.md#closeout-bounded-verification). P6-1/P6-3 stay in progress; the official 48-hour run remains not started.
+Bounded repair verification is recorded in [the repair plan](reports/phase6-fix-plan.md#closeout-bounded-verification). P6-3 now has real local seeding, uploaded-bundle, restored-memory and timed recovery evidence. The owner-authorized version-one window is active under L67; its bounds and current state are in [the window record](evidence/48h-run/v1-window.json) and [run report](reports/phase6-run-v1.md). This does not mark the original deferred checks passed or claim completed 48-hour coverage.
 
 The [remaining pre-run closeout](reports/phase6-pre-run.md) records P6-4 completion, the three deployed attacks, the P6-5 identity dependency and final fresh preflight. PRODUCT_SPEC L67 authorizes version one with its named deferred checks; this does not mark those checks passed.
 

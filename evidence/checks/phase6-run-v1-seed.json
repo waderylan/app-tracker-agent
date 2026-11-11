@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-11-11T08:02:07.767Z",
+  "finished_at": "2026-11-11T10:00:22.135Z",
+  "placement": "2026-11-11T10:00:00.000Z",
+  "command": "node deploy/local/seed-window.ts --showcase-start 2026-11-11T10:00:00.000Z",
+  "native_exit": 0,
+  "status": "PASS"
+}

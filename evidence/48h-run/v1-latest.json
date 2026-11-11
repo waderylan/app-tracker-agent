@@ -1,18 +1,88 @@
 {
-  "ts": "2026-11-11T09:54:12.834Z",
-  "status": "SETUP",
-  "imported_history_emails": 423,
-  "expected_history_emails": 423,
-  "processed_emails": 903,
-  "processed_versions": 941,
-  "seed_health": {
-    "replay_ts": "2026-11-11T09:59:59.999Z",
-    "pending_backlog": 0,
-    "gemma_ok": true,
-    "nim_ok": true,
-    "active_flags": [
-      "temporal_review"
-    ]
-  },
-  "note": "Setup/placement pending; operating clock has not started"
+  "ts": "2026-11-11T10:34:15.706Z",
+  "status": "HEALTHY",
+  "checks": [
+    {
+      "name": "google_age",
+      "result": "PASS",
+      "detail": [
+        {
+          "client": "pipeline",
+          "created_at": "2026-11-09T22:57:31Z",
+          "days": 1.4838189583333334
+        },
+        {
+          "client": "simulator",
+          "created_at": "2026-11-09T22:59:02Z",
+          "days": 1.4827667592592593
+        }
+      ]
+    },
+    {
+      "name": "cloud_credentials",
+      "result": "PASS",
+      "detail": "available"
+    },
+    {
+      "name": "running_image",
+      "result": "PASS",
+      "detail": {
+        "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+        "generation": "68"
+      }
+    },
+    {
+      "name": "/startupz",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "/readyz",
+      "result": "PASS",
+      "detail": 200
+    },
+    {
+      "name": "local_model",
+      "result": "PASS",
+      "detail": "gemma4:e4b installed"
+    },
+    {
+      "name": "ac_power",
+      "result": "PASS",
+      "detail": "connected"
+    },
+    {
+      "name": "last_nim_pipeline_result",
+      "result": "PASS",
+      "detail": {
+        "observed_in_poll": "2026-11-11T10:30:21.908Z",
+        "nim_ok": true
+      }
+    },
+    {
+      "name": "production_poll",
+      "result": "PASS",
+      "detail": {
+        "ts": "2026-11-11T10:30:21.908Z",
+        "pending_backlog": 0,
+        "gemma_ok": true,
+        "nim_ok": true,
+        "active_flags": [
+          "followup_recipient_blocked",
+          "prep_search_unavailable",
+          "temporal_review"
+        ]
+      }
+    },
+    {
+      "name": "simulator_progress",
+      "result": "PASS",
+      "detail": {
+        "cursor": "2026-11-11T10:34:15.267Z",
+        "delivered_live": 0,
+        "expected_live": 23,
+        "processed_live": 0
+      }
+    }
+  ]
 }

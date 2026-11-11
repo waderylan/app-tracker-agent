@@ -101,3 +101,16 @@
 {"ts":"2026-11-11T09:51:23.355Z","type":"setup_counter_corrected","old_semantics":"email_processed versions, including NIM rechecks","new_semantics":"unique processed email IDs","prior_observations_preserved":true}
 {"ts":"2026-11-11T09:51:23.718Z","type":"monitor_pending","status":"SETUP"}
 {"ts":"2026-11-11T09:54:12.836Z","type":"monitor_pending","status":"SETUP"}
+{"ts":"2026-11-11T09:59:12.849Z","type":"monitor_pending","status":"SETUP"}
+{"ts":"2026-11-11T10:00:00.602Z","type":"live_pending","status":"SETUP"}
+{"ts":"2026-11-11T10:04:12.864Z","type":"monitor_pending","status":"SETUP"}
+{"ts":"2026-11-11T10:07:27.134Z","type":"post_restore_poll","after":"2026-11-11T10:00:22.135Z","poll_at":"2026-11-11T10:07:00.606Z","pending_backlog":0}
+{"ts":"2026-11-11T10:08:14.014Z","type":"monitor_pending","status":"SETUP"}
+{"ts":"2026-11-11T10:08:32.827Z","type":"preflight","label":"setup","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-11T10:08:40.158Z","type":"setup_verified"}
+{"ts":"2026-11-11T10:08:59.480Z","type":"monitor_pending","status":"READY"}
+{"ts":"2026-11-11T10:09:12.848Z","type":"monitor_pending","status":"READY"}
+{"ts":"2026-11-11T10:09:38.153Z","type":"preflight","label":"start","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-11T10:09:45.330Z","type":"attempt_started","actual_start":"2026-11-11T10:09:45.329Z","planned_end":"2026-11-13T10:09:45.329Z"}
+{"ts":"2026-11-11T10:09:45.337Z","type":"simulator_launched"}
+{"ts":"2026-11-11T10:16:24.131Z","type":"email_delivery_counter_qualified","scope":"Read-only laptop observation count; frozen application image/models/configuration, simulation and restart cadence unchanged"}

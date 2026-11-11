@@ -1,0 +1,10 @@
+{
+  "ts": "2026-11-11T10:16:24.131Z",
+  "check": "Email delivery/processing progress excludes calendar-only fixture operations",
+  "history_deliveries": 470,
+  "history_emails": 423,
+  "calendar_only": 47,
+  "expected_history_emails": 423,
+  "status": "PASS",
+  "scope": "Read-only laptop observation count; frozen application image/models/configuration, simulation and restart cadence unchanged"
+}
