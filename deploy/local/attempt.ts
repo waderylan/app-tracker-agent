@@ -52,6 +52,7 @@ function runPreflight(label: string) {
 
 async function observe() {
   const window = load(manifestFile);
+  if (window.actual_end) return;
   if (!window.actual_start) {
     const paths = windowPaths(window.placement);
     const deliveries = lines(join(paths.state, 'delivery.jsonl'));
@@ -206,9 +207,9 @@ async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: n
 
 async function prepare() {
   const receipt = join(root, 'evidence/checks/phase6-run-v1-seed.json');
-  const until = Date.now() + 4 * 3600000;
+  const until = Date.now() + 10 * 3600000;
   while (!existsSync(receipt)) {
-    if (Date.now() >= until) throw Error('Seed completion receipt unavailable after four hours');
+    if (Date.now() >= until) throw Error('Seed completion receipt unavailable after ten hours');
     const processFile = join(scratch, 'seed-process.json');
     if (!existsSync(processFile)) throw Error('Seed process identity unavailable');
     const seed = load(processFile);

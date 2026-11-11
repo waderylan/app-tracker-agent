@@ -1,0 +1,6 @@
+{
+  "inspected_at": "2026-11-11T09:25:33Z",
+  "source": "https://status.ngc.nvidia.com/",
+  "published_status": "All Systems Operational; NVIDIA Build Operational; no incidents reported for November 11, 2026",
+  "limit": "The public status page does not explain or invalidate the actual inference failures observed with this project's configured endpoint and credential. A global provider outage or quota exhaustion is not established."
+}

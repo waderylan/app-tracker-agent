@@ -1,0 +1,15 @@
+{
+  "ts": "2026-11-11T09:34:40.132Z",
+  "checks": {
+    "preparation_running": true,
+    "preparation_limit": true,
+    "observer_duration": true,
+    "observer_interval": true,
+    "restart_duration": true,
+    "restart_interval": true,
+    "clock_not_started": true
+  },
+  "native_exit": 0,
+  "status": "PASS",
+  "note": "Only local preparation waiting and trigger availability changed. The actual operating clock, native inference limits and twelve-minute deployment recovery bound remain unchanged."
+}
