@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-11T08:13:38.147Z",
+  "checks": {
+    "reproduced_loss": false,
+    "retained_original_preferences": false,
+    "no_seed_processing_started": true
+  },
+  "active_preferences": 4,
+  "before_sha256": "4cef64aca878bb5318babe4786b8a02ed78173d4f9f14a203da7687b89e5ea70",
+  "empty_seed_sha256": "461b485e3d3a692782d4a7c485d223ad2b6993ff3e24233c96ba6d934c106272",
+  "preserved_sha256": "4cef64aca878bb5318babe4786b8a02ed78173d4f9f14a203da7687b89e5ea70",
+  "status": "FAIL"
+}

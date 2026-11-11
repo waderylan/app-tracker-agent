@@ -18,6 +18,7 @@ import { root } from './live-agent.ts';
 import { ENV_FILE } from './owner-env.ts';
 import { plannedRestart } from './planned-restart.ts';
 import { runtime } from '../../simulator/src/runtime.ts';
+import { preserveSeedMemory } from './seed-memory.ts';
 
 const PROJECT = 'csci-599-hw3', BUCKET = 'gs://csci-599-hw3-agent-state';
 export function windowPaths(showcaseStart: string, base = root) {
@@ -66,9 +67,9 @@ function upload(showcaseStart: string) {
   console.log(`archived to archive/${stamp}/, uploaded ${files.length} files`);
 }
 
-export async function seedWindow(showcaseStart: string, dependencies = { prepare: prepareWindow, restart: plannedRestart, seed, upload }) {
+export async function seedWindow(showcaseStart: string, dependencies: { prepare: typeof prepareWindow; restart: typeof plannedRestart; seed: typeof seed; upload: typeof upload; memory?: typeof preserveSeedMemory } = { prepare: prepareWindow, restart: plannedRestart, seed, upload, memory: preserveSeedMemory }) {
   await dependencies.prepare(showcaseStart);
-  return dependencies.restart('seed-window', () => { dependencies.seed(showcaseStart); dependencies.upload(showcaseStart); });
+  return dependencies.restart('seed-window', async () => { await dependencies.memory?.(join(windowPaths(showcaseStart).state, 'assistant/journal')); dependencies.seed(showcaseStart); dependencies.upload(showcaseStart); });
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {
