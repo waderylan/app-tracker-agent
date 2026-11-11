@@ -8,14 +8,14 @@
 //   3. starts Ollama, waits until it lists the model, sends request 4 (private), which must go local
 //   4. reads the routing log from Cloud Logging and compares each line with the expected route
 //
-// Requests run on the instance through the host-shell helper: the OpenClaw CLI as the
-// application user talks to the gateway on loopback with the supervisor's password, which is
-// read into the remote shell and never printed. This changes the laptop's Ollama state, so run
+// Requests use lightweight loopback RPC through the host shell, with the supervisor's
+// password read inside the remote process and never printed. This changes Ollama state, so run
 // it only outside the 48-hour window. Evidence: evidence/routing/agent-routing-live.json.
 import { mkdirSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { MODEL, root, sleep, ollamaListsModel, stopOllama, startOllama, waitForOllama, sendOnInstance, routingLog } from './live-agent.ts';
+import { MODEL, root, sleep, ollamaListsModel, stopOllama, startOllama, waitForOllama, routingLog } from './live-agent.ts';
+import { gatewayAgentTurn } from './gateway-turn.ts';
 
 const REQUESTS = [
   { n: 1, ollama: 'up', text: 'What is 12 times 9?', route: 'local', rule: 'simple_task' },
@@ -31,7 +31,7 @@ export async function liveRoutingCheck() {
     for (const request of REQUESTS) {
       if (request.ollama === 'down') { stopOllama(); await sleep(12000); if (await ollamaListsModel()) throw new Error('Ollama is still up'); }
       if (request.n === 4) { startOllama(); await waitForOllama(); await sleep(8000); }
-      try { sendOnInstance(request.text); }
+      try { gatewayAgentTurn(request.text); }
       catch (error) { if (request.route !== 'held') throw error; }
       console.log(`request ${request.n} sent`);
     }

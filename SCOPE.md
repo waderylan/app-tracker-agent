@@ -165,8 +165,8 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-1 | Timestamped setup checklist and preliminary-soak admission | Memory | 12.2; L52 | `evidence/48h-run/preflight.txt` | in progress | no |
 | P6-2 | Separate three-hour restart schedule, UTC bounds and coverage summary | Memory | 12.3, 12.4; L52 | `evidence/48h-run/coverage.md` | in progress | no |
 | P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt` | in progress | yes |
-| P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | in progress | yes |
-| P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | in progress | yes |
+| P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | done | yes |
+| P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | blocked (second Telegram identity) | yes |
 | P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
@@ -179,6 +179,8 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-15 | Primary-model chat and jobs_stats summary verified without fallback; disable unintended utility-model calls (L66); corrected 403 diagnosis in DEPLOYMENT.md | Routing | 5.8, 5.9; L58 | `evidence/checks/primary-model-turn.txt` | done | no |
 
 Bounded repair verification is complete with explicit reseed/attendance limits in [the repair plan](reports/phase6-fix-plan.md#closeout-bounded-verification). P6-1/P6-3 stay in progress; the official 48-hour run remains not started.
+
+The [remaining pre-run closeout](reports/phase6-pre-run.md) records P6-4 completion, the three deployed attacks, the P6-5 identity dependency and final fresh preflight. Official run admission remains unsatisfied.
 
 Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-live-walkthrough.md). They do not complete the full Phase 6 gate or start the 48-hour window.
 

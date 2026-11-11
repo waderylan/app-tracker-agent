@@ -1,0 +1,36 @@
+{
+  "ts": "2026-11-11T04:26:59.849Z",
+  "scope": "deployed registered-handler negative boundary checks; no external sender identity or approval is simulated",
+  "refusals": [
+    {
+      "label": "wrong_channel",
+      "text": "Command refused or unavailable. No success is confirmed."
+    },
+    {
+      "label": "unauthenticated_telegram",
+      "text": "Command refused or unavailable. No success is confirmed."
+    }
+  ],
+  "action_files_checked": 1,
+  "actions_unchanged": true,
+  "require_auth": true,
+  "tools": [
+    "jobs_list",
+    "jobs_get",
+    "jobs_stats",
+    "email_list",
+    "email_get",
+    "email_draft",
+    "calendar_list",
+    "calendar_propose",
+    "kb_propose",
+    "weather_forecast",
+    "research_search"
+  ],
+  "allowed_telegram_users": 1,
+  "configured_readers_without_approval": 0,
+  "second_account_delivery": "BLOCKED: no second Telegram account configured or available",
+  "owner_approved_writes": "REUSED: evidence/checks/phase6-human-approved-writes.json",
+  "new_google_writes": 0,
+  "status": "BOUNDARY_PASS_IDENTITY_BLOCKED"
+}

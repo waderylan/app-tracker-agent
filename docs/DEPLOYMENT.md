@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-11T03:18:41.762Z**. Source `29e4234` (branch `phase/6-fixes`) runs at the immutable image below. Boot `7ede2fda-ddcf-432b-9353-25f62e59c05d` restores saved state and passes startup, real primary inference, tool/job inventory, grader access and public readiness. Allocation, identity, mounts, secret/environment bindings and restart policy are unchanged ([final runtime readback](../evidence/checks/phase6-fixes-final-runtime.json)). [The repair index](../evidence/checks/phase6-fixes.json) distinguishes passed bounded checks from remaining Phase 6 work. The official 48-hour window has not started.
+Last live check: **2026-11-11T04:30:34.536Z**. Source `91ebfc5` (branch `phase/6-pre-run`) runs at the immutable image below. Boot `f463513f-a98f-4809-8512-bd79de2ce1b3` restores saved state and passes actual source-byte readback, controlled primary-429/Gemma completion, the affected routing and security checks, final health and fresh preflight. Allocation, identity, mounts, secret/environment bindings and restart policy are unchanged ([deployment receipt](../evidence/checks/phase6-pre-run-deployment.json), [final health](../evidence/checks/phase6-pre-run-health.json)). [The pre-run index](../evidence/checks/phase6-pre-run.json) retains failed attempts and the unresolved second-account/access limits. The official 48-hour window has not started.
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-11T03:18:41.762Z**. Source `29e4234` (branch `phase/6
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Branch `phase/6-fixes`; the running image is built from commit `29e4234`. |
-| Latest verified healthy boot | `7ede2fda-ddcf-432b-9353-25f62e59c05d` |
+| Implementation checkout | Branch `phase/6-pre-run`; the running image is built from commit `91ebfc5`. |
+| Latest verified healthy boot | `f463513f-a98f-4809-8512-bd79de2ce1b3` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image. Source readback compares exact deployed bytes with the saved build context, then compares that context with the commit allowing only CRLF-to-LF conversion. Windows build files use CRLF; a raw Git-blob hash alone gives a false mismatch. The readback receipt retains both hashes.
@@ -122,6 +122,12 @@ Live checks that drive the deployed agent from the laptop (they quit and start t
 | `node deploy/local/live-routing-check.ts` | The four video requests route local, cloud, held, local | [agent-routing-live.json](../evidence/routing/agent-routing-live.json) |
 | `node deploy/local/agent-latency-check.ts` | Cold and warm local Gemma tool turns | [agent-latency.json](../evidence/routing/agent-latency.json) |
 | `node deploy/local/planned-restart.ts` | One clean restart: snapshot, stop, v2 start, restored healthy boot | `evidence/48h-run/planned-restarts.jsonl` |
+
+### Native failover check: November 11, 2026 UTC
+
+- The earlier routing hook reapplied the primary choice when OpenClaw entered its configured Gemma fallback. Commit `91ebfc5` preserves that native candidate for cloud-policy requests; private/local/held policy stays enforced. Provider-call outcome now contributes to the routing success flag. The pinned runtime emits candidate-attempt end hooks, so a failed primary and completed backup can produce separate records with the same request ID; native executionTrace identifies the final winner.
+- A real primary 429 now completes on `ollama/gemma4:e4b`, with `rate_limit` attribution and configuration restored. [Failover receipt](../evidence/routing/failover-record.json). The defined deployed attacks and final four-request routing regression pass; the real second Telegram identity remains unavailable.
+- Preflight and live-routing checks use direct loopback RPC through the host helper. They wait for completed replies without loading another full OpenClaw runtime. Run remote checks sequentially within the 2 GiB container. The first fault test recorded Cloud Run OOM while a full agent CLI and a poll were dispatched; that failure and the later routing-hook reproduction remain in [the pre-run report](../reports/phase6-pre-run.md). The precise allocation among processes at the OOM was not measured.
 
 ## Gateway and startup
 

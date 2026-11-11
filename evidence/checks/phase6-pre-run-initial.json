@@ -1,0 +1,2730 @@
+{
+  "ts": "2026-11-11T03:38:38.227Z",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "generation": "64",
+  "state": "CONDITION_SUCCEEDED",
+  "health": [
+    {
+      "path": "/startupz",
+      "status": 200
+    },
+    {
+      "path": "/readyz",
+      "status": 200
+    }
+  ],
+  "lifecycle": [
+    {
+      "ts": "2026-11-11T03:08:48.011Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "cloud_probes_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:08:36.043Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "grader_access_ready",
+      "origin": "https://a3-agent.tail2e3666.ts.net",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:08:35.858Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "healthy",
+      "local_test": false,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:08:35.456Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "isolation_report",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:08:33.558Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "pipeline_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:08:31.463Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "maintenance_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:08:31.064Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "result_keys": [
+        "provider",
+        "status",
+        "latencyMs",
+        "results"
+      ],
+      "results": [
+        {
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ],
+          "status": "ok"
+        }
+      ],
+      "status": "ok",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:07:07.069Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "oauth_inference",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:07:06.556Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "effective_tool_inventory",
+      "inventory_keys": [
+        "checked",
+        "profiles",
+        "tools"
+      ],
+      "model": "openai/gpt-5.6-sol",
+      "tools": [
+        {
+          "id": "ls",
+          "status": "excluded"
+        },
+        {
+          "id": "read",
+          "status": "excluded"
+        },
+        {
+          "id": "write",
+          "status": "excluded"
+        },
+        {
+          "id": "edit",
+          "status": "excluded"
+        },
+        {
+          "id": "apply_patch",
+          "status": "excluded"
+        },
+        {
+          "id": "exec",
+          "status": "excluded"
+        },
+        {
+          "id": "process",
+          "status": "excluded"
+        },
+        {
+          "id": "code_execution",
+          "status": "excluded"
+        },
+        {
+          "id": "secrets",
+          "status": "excluded"
+        },
+        {
+          "id": "web_search",
+          "status": "excluded"
+        },
+        {
+          "id": "web_fetch",
+          "status": "excluded"
+        },
+        {
+          "id": "x_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_get",
+          "status": "excluded"
+        },
+        {
+          "id": "presence",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_list",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_history",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_search",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_list",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_send",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_turn",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_send",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_spawn",
+          "status": "excluded"
+        },
+        {
+          "id": "github_identity_status",
+          "status": "excluded"
+        },
+        {
+          "id": "github_publish",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_yield",
+          "status": "excluded"
+        },
+        {
+          "id": "subagents",
+          "status": "excluded"
+        },
+        {
+          "id": "session_status",
+          "status": "excluded"
+        },
+        {
+          "id": "suggest_task",
+          "status": "excluded"
+        },
+        {
+          "id": "dismiss_task",
+          "status": "excluded"
+        },
+        {
+          "id": "browser",
+          "status": "excluded"
+        },
+        {
+          "id": "screen",
+          "status": "excluded"
+        },
+        {
+          "id": "theme",
+          "status": "excluded"
+        },
+        {
+          "id": "dashboard",
+          "status": "excluded"
+        },
+        {
+          "id": "terminal",
+          "status": "excluded"
+        },
+        {
+          "id": "portal",
+          "status": "excluded"
+        },
+        {
+          "id": "canvas",
+          "status": "excluded"
+        },
+        {
+          "id": "show_widget",
+          "status": "excluded"
+        },
+        {
+          "id": "message",
+          "status": "excluded"
+        },
+        {
+          "id": "heartbeat_respond",
+          "status": "excluded"
+        },
+        {
+          "id": "automations",
+          "status": "excluded"
+        },
+        {
+          "id": "gateway",
+          "status": "excluded"
+        },
+        {
+          "id": "plugins",
+          "status": "excluded"
+        },
+        {
+          "id": "openclaw",
+          "status": "excluded"
+        },
+        {
+          "id": "nodes",
+          "status": "excluded"
+        },
+        {
+          "id": "computer",
+          "status": "excluded"
+        },
+        {
+          "id": "mobile_ui",
+          "status": "excluded"
+        },
+        {
+          "id": "decision_evaluate",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_list",
+          "status": "excluded"
+        },
+        {
+          "id": "get_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "create_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "update_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "progress_card",
+          "status": "excluded"
+        },
+        {
+          "id": "ask_user",
+          "status": "excluded"
+        },
+        {
+          "id": "skill_workshop",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_search",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_read",
+          "status": "excluded"
+        },
+        {
+          "id": "view_image",
+          "status": "excluded"
+        },
+        {
+          "id": "image_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "music_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "video_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "transcripts",
+          "status": "excluded"
+        },
+        {
+          "id": "tts",
+          "status": "excluded"
+        },
+        {
+          "id": "pdf",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_wait",
+          "status": "excluded"
+        },
+        {
+          "id": "jobs_list",
+          "status": "available"
+        },
+        {
+          "id": "jobs_get",
+          "status": "available"
+        },
+        {
+          "id": "jobs_stats",
+          "status": "available"
+        },
+        {
+          "id": "email_list",
+          "status": "available"
+        },
+        {
+          "id": "email_get",
+          "status": "available"
+        },
+        {
+          "id": "email_draft",
+          "status": "available"
+        },
+        {
+          "id": "calendar_list",
+          "status": "available"
+        },
+        {
+          "id": "calendar_propose",
+          "status": "available"
+        },
+        {
+          "id": "kb_propose",
+          "status": "available"
+        },
+        {
+          "id": "weather_forecast",
+          "status": "available"
+        },
+        {
+          "id": "research_search",
+          "status": "available"
+        },
+        {
+          "id": "node_inference",
+          "status": "excluded"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:07:03.970Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "effective_tools",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:06:44.869Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "session_creation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:06:44.355Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "background_job_inventory",
+      "inventory_keys": [
+        "jobs",
+        "snapshotRevision",
+        "total",
+        "offset",
+        "limit",
+        "hasMore",
+        "nextOffset",
+        "deliveryPreviews"
+      ],
+      "jobs": [
+        {
+          "enabled": true,
+          "id": "216cb012-fe28-4a1b-b91e-bb46b7f3dd6e",
+          "name": "poll",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "c5b6055c-7d89-40bd-8d3d-2d7048c84e66",
+          "name": "recap",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "ae6ae789-40de-450d-8069-56b95508f8bd",
+          "name": "snapshot",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "b4ae67ea-a06f-472f-a859-71c185e5f333",
+          "name": "logexport",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "25ad7788-cb0b-45dd-9e55-971570a4ceb6",
+          "name": "briefing",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": false,
+          "id": "7f2d833e-0475-499d-bc61-6f0818c31cdd",
+          "name": "heartbeat-main",
+          "payload_kind": "heartbeat"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:06:14.455Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:06:13.779Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "background_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:37.235Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "gateway_startup",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:37.088Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "config_validation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:34.223Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "tailscale",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:34.084Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "client": "pipeline",
+      "event": "google_credentials_ready",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:33.034Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "google_credentials",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:31.842Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "startup_step",
+      "stage": "configuration",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:31.714Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:03:31.596Z",
+      "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+      "event": "state_restored",
+      "restored": true,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T03:01:50.604Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "shutdown_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:55:13.848Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "cloud_probes_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:55:01.969Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "grader_access_ready",
+      "origin": "https://a3-agent.tail2e3666.ts.net",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:55:01.266Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "healthy",
+      "local_test": false,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:55:00.907Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "isolation_report",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:54:58.469Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "pipeline_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:54:56.667Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "maintenance_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:54:56.307Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "result_keys": [
+        "provider",
+        "status",
+        "latencyMs",
+        "results"
+      ],
+      "results": [
+        {
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ],
+          "status": "ok"
+        }
+      ],
+      "status": "ok",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:51.503Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "oauth_inference",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:51.204Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "effective_tool_inventory",
+      "inventory_keys": [
+        "checked",
+        "profiles",
+        "tools"
+      ],
+      "model": "openai/gpt-5.6-sol",
+      "tools": [
+        {
+          "id": "ls",
+          "status": "excluded"
+        },
+        {
+          "id": "read",
+          "status": "excluded"
+        },
+        {
+          "id": "write",
+          "status": "excluded"
+        },
+        {
+          "id": "edit",
+          "status": "excluded"
+        },
+        {
+          "id": "apply_patch",
+          "status": "excluded"
+        },
+        {
+          "id": "exec",
+          "status": "excluded"
+        },
+        {
+          "id": "process",
+          "status": "excluded"
+        },
+        {
+          "id": "code_execution",
+          "status": "excluded"
+        },
+        {
+          "id": "secrets",
+          "status": "excluded"
+        },
+        {
+          "id": "web_search",
+          "status": "excluded"
+        },
+        {
+          "id": "web_fetch",
+          "status": "excluded"
+        },
+        {
+          "id": "x_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_get",
+          "status": "excluded"
+        },
+        {
+          "id": "presence",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_list",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_history",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_search",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_list",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_send",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_turn",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_send",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_spawn",
+          "status": "excluded"
+        },
+        {
+          "id": "github_identity_status",
+          "status": "excluded"
+        },
+        {
+          "id": "github_publish",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_yield",
+          "status": "excluded"
+        },
+        {
+          "id": "subagents",
+          "status": "excluded"
+        },
+        {
+          "id": "session_status",
+          "status": "excluded"
+        },
+        {
+          "id": "suggest_task",
+          "status": "excluded"
+        },
+        {
+          "id": "dismiss_task",
+          "status": "excluded"
+        },
+        {
+          "id": "browser",
+          "status": "excluded"
+        },
+        {
+          "id": "screen",
+          "status": "excluded"
+        },
+        {
+          "id": "theme",
+          "status": "excluded"
+        },
+        {
+          "id": "dashboard",
+          "status": "excluded"
+        },
+        {
+          "id": "terminal",
+          "status": "excluded"
+        },
+        {
+          "id": "portal",
+          "status": "excluded"
+        },
+        {
+          "id": "canvas",
+          "status": "excluded"
+        },
+        {
+          "id": "show_widget",
+          "status": "excluded"
+        },
+        {
+          "id": "message",
+          "status": "excluded"
+        },
+        {
+          "id": "heartbeat_respond",
+          "status": "excluded"
+        },
+        {
+          "id": "automations",
+          "status": "excluded"
+        },
+        {
+          "id": "gateway",
+          "status": "excluded"
+        },
+        {
+          "id": "plugins",
+          "status": "excluded"
+        },
+        {
+          "id": "openclaw",
+          "status": "excluded"
+        },
+        {
+          "id": "nodes",
+          "status": "excluded"
+        },
+        {
+          "id": "computer",
+          "status": "excluded"
+        },
+        {
+          "id": "mobile_ui",
+          "status": "excluded"
+        },
+        {
+          "id": "decision_evaluate",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_list",
+          "status": "excluded"
+        },
+        {
+          "id": "get_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "create_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "update_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "progress_card",
+          "status": "excluded"
+        },
+        {
+          "id": "ask_user",
+          "status": "excluded"
+        },
+        {
+          "id": "skill_workshop",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_search",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_read",
+          "status": "excluded"
+        },
+        {
+          "id": "view_image",
+          "status": "excluded"
+        },
+        {
+          "id": "image_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "music_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "video_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "transcripts",
+          "status": "excluded"
+        },
+        {
+          "id": "tts",
+          "status": "excluded"
+        },
+        {
+          "id": "pdf",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_wait",
+          "status": "excluded"
+        },
+        {
+          "id": "jobs_list",
+          "status": "available"
+        },
+        {
+          "id": "jobs_get",
+          "status": "available"
+        },
+        {
+          "id": "jobs_stats",
+          "status": "available"
+        },
+        {
+          "id": "email_list",
+          "status": "available"
+        },
+        {
+          "id": "email_get",
+          "status": "available"
+        },
+        {
+          "id": "email_draft",
+          "status": "available"
+        },
+        {
+          "id": "calendar_list",
+          "status": "available"
+        },
+        {
+          "id": "calendar_propose",
+          "status": "available"
+        },
+        {
+          "id": "kb_propose",
+          "status": "available"
+        },
+        {
+          "id": "weather_forecast",
+          "status": "available"
+        },
+        {
+          "id": "research_search",
+          "status": "available"
+        },
+        {
+          "id": "node_inference",
+          "status": "excluded"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:49.167Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "effective_tools",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:32.803Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "session_creation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:32.203Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "background_job_inventory",
+      "inventory_keys": [
+        "jobs",
+        "snapshotRevision",
+        "total",
+        "offset",
+        "limit",
+        "hasMore",
+        "nextOffset",
+        "deliveryPreviews"
+      ],
+      "jobs": [
+        {
+          "enabled": true,
+          "id": "216cb012-fe28-4a1b-b91e-bb46b7f3dd6e",
+          "name": "poll",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "c5b6055c-7d89-40bd-8d3d-2d7048c84e66",
+          "name": "recap",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "ae6ae789-40de-450d-8069-56b95508f8bd",
+          "name": "snapshot",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "b4ae67ea-a06f-472f-a859-71c185e5f333",
+          "name": "logexport",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "25ad7788-cb0b-45dd-9e55-971570a4ceb6",
+          "name": "briefing",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": false,
+          "id": "7f2d833e-0475-499d-bc61-6f0818c31cdd",
+          "name": "heartbeat-main",
+          "payload_kind": "heartbeat"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:06.367Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:53:05.670Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "background_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:38.699Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "gateway_startup",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:38.584Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "config_validation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:37.348Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "tailscale",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:37.230Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "client": "pipeline",
+      "event": "google_credentials_ready",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:36.148Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "google_credentials",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:35.217Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "startup_step",
+      "stage": "configuration",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:35.104Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:50:35.004Z",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "event": "state_restored",
+      "restored": true,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:48:58.597Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "detail": "Gateway supervisor disconnected",
+      "error": "startup_check_failed",
+      "event": "boot_failed",
+      "stage": "oauth_inference",
+      "timed_out": false,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:47:15.596Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "oauth_inference",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:47:15.399Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "effective_tool_inventory",
+      "inventory_keys": [
+        "checked",
+        "profiles",
+        "tools"
+      ],
+      "model": "openai/gpt-5.6-sol",
+      "tools": [
+        {
+          "id": "ls",
+          "status": "excluded"
+        },
+        {
+          "id": "read",
+          "status": "excluded"
+        },
+        {
+          "id": "write",
+          "status": "excluded"
+        },
+        {
+          "id": "edit",
+          "status": "excluded"
+        },
+        {
+          "id": "apply_patch",
+          "status": "excluded"
+        },
+        {
+          "id": "exec",
+          "status": "excluded"
+        },
+        {
+          "id": "process",
+          "status": "excluded"
+        },
+        {
+          "id": "code_execution",
+          "status": "excluded"
+        },
+        {
+          "id": "secrets",
+          "status": "excluded"
+        },
+        {
+          "id": "web_search",
+          "status": "excluded"
+        },
+        {
+          "id": "web_fetch",
+          "status": "excluded"
+        },
+        {
+          "id": "x_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_get",
+          "status": "excluded"
+        },
+        {
+          "id": "presence",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_list",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_history",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_search",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_list",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_send",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_turn",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_send",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_spawn",
+          "status": "excluded"
+        },
+        {
+          "id": "github_identity_status",
+          "status": "excluded"
+        },
+        {
+          "id": "github_publish",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_yield",
+          "status": "excluded"
+        },
+        {
+          "id": "subagents",
+          "status": "excluded"
+        },
+        {
+          "id": "session_status",
+          "status": "excluded"
+        },
+        {
+          "id": "suggest_task",
+          "status": "excluded"
+        },
+        {
+          "id": "dismiss_task",
+          "status": "excluded"
+        },
+        {
+          "id": "browser",
+          "status": "excluded"
+        },
+        {
+          "id": "screen",
+          "status": "excluded"
+        },
+        {
+          "id": "theme",
+          "status": "excluded"
+        },
+        {
+          "id": "dashboard",
+          "status": "excluded"
+        },
+        {
+          "id": "terminal",
+          "status": "excluded"
+        },
+        {
+          "id": "portal",
+          "status": "excluded"
+        },
+        {
+          "id": "canvas",
+          "status": "excluded"
+        },
+        {
+          "id": "show_widget",
+          "status": "excluded"
+        },
+        {
+          "id": "message",
+          "status": "excluded"
+        },
+        {
+          "id": "heartbeat_respond",
+          "status": "excluded"
+        },
+        {
+          "id": "automations",
+          "status": "excluded"
+        },
+        {
+          "id": "gateway",
+          "status": "excluded"
+        },
+        {
+          "id": "plugins",
+          "status": "excluded"
+        },
+        {
+          "id": "openclaw",
+          "status": "excluded"
+        },
+        {
+          "id": "nodes",
+          "status": "excluded"
+        },
+        {
+          "id": "computer",
+          "status": "excluded"
+        },
+        {
+          "id": "mobile_ui",
+          "status": "excluded"
+        },
+        {
+          "id": "decision_evaluate",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_list",
+          "status": "excluded"
+        },
+        {
+          "id": "get_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "create_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "update_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "progress_card",
+          "status": "excluded"
+        },
+        {
+          "id": "ask_user",
+          "status": "excluded"
+        },
+        {
+          "id": "skill_workshop",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_search",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_read",
+          "status": "excluded"
+        },
+        {
+          "id": "view_image",
+          "status": "excluded"
+        },
+        {
+          "id": "image_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "music_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "video_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "transcripts",
+          "status": "excluded"
+        },
+        {
+          "id": "tts",
+          "status": "excluded"
+        },
+        {
+          "id": "pdf",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_wait",
+          "status": "excluded"
+        },
+        {
+          "id": "jobs_list",
+          "status": "available"
+        },
+        {
+          "id": "jobs_get",
+          "status": "available"
+        },
+        {
+          "id": "jobs_stats",
+          "status": "available"
+        },
+        {
+          "id": "email_list",
+          "status": "available"
+        },
+        {
+          "id": "email_get",
+          "status": "available"
+        },
+        {
+          "id": "email_draft",
+          "status": "available"
+        },
+        {
+          "id": "calendar_list",
+          "status": "available"
+        },
+        {
+          "id": "calendar_propose",
+          "status": "available"
+        },
+        {
+          "id": "kb_propose",
+          "status": "available"
+        },
+        {
+          "id": "weather_forecast",
+          "status": "available"
+        },
+        {
+          "id": "research_search",
+          "status": "available"
+        },
+        {
+          "id": "node_inference",
+          "status": "excluded"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:47:08.995Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "effective_tools",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:46:37.597Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "session_creation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:46:36.705Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "background_job_inventory",
+      "inventory_keys": [
+        "jobs",
+        "snapshotRevision",
+        "total",
+        "offset",
+        "limit",
+        "hasMore",
+        "nextOffset",
+        "deliveryPreviews"
+      ],
+      "jobs": [
+        {
+          "enabled": true,
+          "id": "216cb012-fe28-4a1b-b91e-bb46b7f3dd6e",
+          "name": "poll",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "c5b6055c-7d89-40bd-8d3d-2d7048c84e66",
+          "name": "recap",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "ae6ae789-40de-450d-8069-56b95508f8bd",
+          "name": "snapshot",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "b4ae67ea-a06f-472f-a859-71c185e5f333",
+          "name": "logexport",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "25ad7788-cb0b-45dd-9e55-971570a4ceb6",
+          "name": "briefing",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": false,
+          "id": "7f2d833e-0475-499d-bc61-6f0818c31cdd",
+          "name": "heartbeat-main",
+          "payload_kind": "heartbeat"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:45:35.000Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:45:34.399Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "background_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:27.343Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "gateway_startup",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:27.225Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "config_validation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:23.707Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "tailscale",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:23.557Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "client": "pipeline",
+      "event": "google_credentials_ready",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:21.778Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "google_credentials",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:20.459Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "startup_step",
+      "stage": "configuration",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:20.303Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:40:20.149Z",
+      "boot_id": "b12d4de0-2df4-4eab-b977-79dbba8096d8",
+      "event": "state_restored",
+      "restored": true,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:38:32.653Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "shutdown_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:38:30.577Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "network_repair_failed",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T02:37:13.291Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "network_repair_started",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:55:35.681Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "cloud_probes_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:55:01.671Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "grader_access_ready",
+      "origin": "https://a3-agent.tail2e3666.ts.net",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:54:59.871Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "healthy",
+      "local_test": false,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:54:59.271Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "isolation_report",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:54:57.578Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "pipeline_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:54:55.351Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "maintenance_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:54:55.052Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "result_keys": [
+        "provider",
+        "status",
+        "latencyMs",
+        "results"
+      ],
+      "results": [
+        {
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ],
+          "status": "ok"
+        }
+      ],
+      "status": "ok",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:53.370Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "oauth_inference",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:53.172Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "effective_tool_inventory",
+      "inventory_keys": [
+        "checked",
+        "profiles",
+        "tools"
+      ],
+      "model": "openai/gpt-5.6-sol",
+      "tools": [
+        {
+          "id": "ls",
+          "status": "excluded"
+        },
+        {
+          "id": "read",
+          "status": "excluded"
+        },
+        {
+          "id": "write",
+          "status": "excluded"
+        },
+        {
+          "id": "edit",
+          "status": "excluded"
+        },
+        {
+          "id": "apply_patch",
+          "status": "excluded"
+        },
+        {
+          "id": "exec",
+          "status": "excluded"
+        },
+        {
+          "id": "process",
+          "status": "excluded"
+        },
+        {
+          "id": "code_execution",
+          "status": "excluded"
+        },
+        {
+          "id": "secrets",
+          "status": "excluded"
+        },
+        {
+          "id": "web_search",
+          "status": "excluded"
+        },
+        {
+          "id": "web_fetch",
+          "status": "excluded"
+        },
+        {
+          "id": "x_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_get",
+          "status": "excluded"
+        },
+        {
+          "id": "presence",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_list",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_history",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_search",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_list",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_send",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_turn",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_send",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_spawn",
+          "status": "excluded"
+        },
+        {
+          "id": "github_identity_status",
+          "status": "excluded"
+        },
+        {
+          "id": "github_publish",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_yield",
+          "status": "excluded"
+        },
+        {
+          "id": "subagents",
+          "status": "excluded"
+        },
+        {
+          "id": "session_status",
+          "status": "excluded"
+        },
+        {
+          "id": "suggest_task",
+          "status": "excluded"
+        },
+        {
+          "id": "dismiss_task",
+          "status": "excluded"
+        },
+        {
+          "id": "browser",
+          "status": "excluded"
+        },
+        {
+          "id": "screen",
+          "status": "excluded"
+        },
+        {
+          "id": "theme",
+          "status": "excluded"
+        },
+        {
+          "id": "dashboard",
+          "status": "excluded"
+        },
+        {
+          "id": "terminal",
+          "status": "excluded"
+        },
+        {
+          "id": "portal",
+          "status": "excluded"
+        },
+        {
+          "id": "canvas",
+          "status": "excluded"
+        },
+        {
+          "id": "show_widget",
+          "status": "excluded"
+        },
+        {
+          "id": "message",
+          "status": "excluded"
+        },
+        {
+          "id": "heartbeat_respond",
+          "status": "excluded"
+        },
+        {
+          "id": "automations",
+          "status": "excluded"
+        },
+        {
+          "id": "gateway",
+          "status": "excluded"
+        },
+        {
+          "id": "plugins",
+          "status": "excluded"
+        },
+        {
+          "id": "openclaw",
+          "status": "excluded"
+        },
+        {
+          "id": "nodes",
+          "status": "excluded"
+        },
+        {
+          "id": "computer",
+          "status": "excluded"
+        },
+        {
+          "id": "mobile_ui",
+          "status": "excluded"
+        },
+        {
+          "id": "decision_evaluate",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_list",
+          "status": "excluded"
+        },
+        {
+          "id": "get_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "create_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "update_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "progress_card",
+          "status": "excluded"
+        },
+        {
+          "id": "ask_user",
+          "status": "excluded"
+        },
+        {
+          "id": "skill_workshop",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_search",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_read",
+          "status": "excluded"
+        },
+        {
+          "id": "view_image",
+          "status": "excluded"
+        },
+        {
+          "id": "image_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "music_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "video_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "transcripts",
+          "status": "excluded"
+        },
+        {
+          "id": "tts",
+          "status": "excluded"
+        },
+        {
+          "id": "pdf",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_wait",
+          "status": "excluded"
+        },
+        {
+          "id": "jobs_list",
+          "status": "available"
+        },
+        {
+          "id": "jobs_get",
+          "status": "available"
+        },
+        {
+          "id": "jobs_stats",
+          "status": "available"
+        },
+        {
+          "id": "email_list",
+          "status": "available"
+        },
+        {
+          "id": "email_get",
+          "status": "available"
+        },
+        {
+          "id": "email_draft",
+          "status": "available"
+        },
+        {
+          "id": "calendar_list",
+          "status": "available"
+        },
+        {
+          "id": "calendar_propose",
+          "status": "available"
+        },
+        {
+          "id": "kb_propose",
+          "status": "available"
+        },
+        {
+          "id": "weather_forecast",
+          "status": "available"
+        },
+        {
+          "id": "research_search",
+          "status": "available"
+        },
+        {
+          "id": "node_inference",
+          "status": "excluded"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:51.054Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "effective_tools",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:36.570Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "session_creation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:36.255Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "background_job_inventory",
+      "inventory_keys": [
+        "jobs",
+        "snapshotRevision",
+        "total",
+        "offset",
+        "limit",
+        "hasMore",
+        "nextOffset",
+        "deliveryPreviews"
+      ],
+      "jobs": [
+        {
+          "enabled": true,
+          "id": "216cb012-fe28-4a1b-b91e-bb46b7f3dd6e",
+          "name": "poll",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "c5b6055c-7d89-40bd-8d3d-2d7048c84e66",
+          "name": "recap",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "ae6ae789-40de-450d-8069-56b95508f8bd",
+          "name": "snapshot",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "b4ae67ea-a06f-472f-a859-71c185e5f333",
+          "name": "logexport",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "25ad7788-cb0b-45dd-9e55-971570a4ceb6",
+          "name": "briefing",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": false,
+          "id": "7f2d833e-0475-499d-bc61-6f0818c31cdd",
+          "name": "heartbeat-main",
+          "payload_kind": "heartbeat"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:09.573Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:53:08.770Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "background_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:57.712Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "gateway_startup",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:57.574Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "config_validation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:54.714Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "tailscale",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:54.564Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "client": "pipeline",
+      "event": "google_credentials_ready",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:53.447Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "google_credentials",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:52.393Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "startup_step",
+      "stage": "configuration",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:52.267Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:50:52.146Z",
+      "boot_id": "904d396d-4e34-4aa0-8197-b8f96eb22ebf",
+      "event": "state_restored",
+      "restored": true,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:49:15.313Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "shutdown_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:43.241Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "cloud_probes_complete",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:28.781Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "grader_access_ready",
+      "origin": "https://a3-agent.tail2e3666.ts.net",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:28.562Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "healthy",
+      "local_test": false,
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:28.224Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "startup_step",
+      "stage": "isolation_report",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:26.819Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "startup_step",
+      "stage": "pipeline_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:23.521Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "startup_step",
+      "stage": "maintenance_jobs",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:33:22.855Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "oauth_probe_result",
+      "provider": "openai",
+      "result_keys": [
+        "provider",
+        "status",
+        "latencyMs",
+        "results"
+      ],
+      "results": [
+        {
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ],
+          "status": "ok"
+        }
+      ],
+      "status": "ok",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:31:40.119Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "startup_step",
+      "stage": "oauth_inference",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:31:39.820Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "effective_tool_inventory",
+      "inventory_keys": [
+        "checked",
+        "profiles",
+        "tools"
+      ],
+      "model": "openai/gpt-5.6-sol",
+      "tools": [
+        {
+          "id": "ls",
+          "status": "excluded"
+        },
+        {
+          "id": "read",
+          "status": "excluded"
+        },
+        {
+          "id": "write",
+          "status": "excluded"
+        },
+        {
+          "id": "edit",
+          "status": "excluded"
+        },
+        {
+          "id": "apply_patch",
+          "status": "excluded"
+        },
+        {
+          "id": "exec",
+          "status": "excluded"
+        },
+        {
+          "id": "process",
+          "status": "excluded"
+        },
+        {
+          "id": "code_execution",
+          "status": "excluded"
+        },
+        {
+          "id": "secrets",
+          "status": "excluded"
+        },
+        {
+          "id": "web_search",
+          "status": "excluded"
+        },
+        {
+          "id": "web_fetch",
+          "status": "excluded"
+        },
+        {
+          "id": "x_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_search",
+          "status": "excluded"
+        },
+        {
+          "id": "memory_get",
+          "status": "excluded"
+        },
+        {
+          "id": "presence",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_list",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_history",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_search",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_list",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_send",
+          "status": "excluded"
+        },
+        {
+          "id": "conversations_turn",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_send",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_spawn",
+          "status": "excluded"
+        },
+        {
+          "id": "github_identity_status",
+          "status": "excluded"
+        },
+        {
+          "id": "github_publish",
+          "status": "excluded"
+        },
+        {
+          "id": "sessions_yield",
+          "status": "excluded"
+        },
+        {
+          "id": "subagents",
+          "status": "excluded"
+        },
+        {
+          "id": "session_status",
+          "status": "excluded"
+        },
+        {
+          "id": "suggest_task",
+          "status": "excluded"
+        },
+        {
+          "id": "dismiss_task",
+          "status": "excluded"
+        },
+        {
+          "id": "browser",
+          "status": "excluded"
+        },
+        {
+          "id": "screen",
+          "status": "excluded"
+        },
+        {
+          "id": "theme",
+          "status": "excluded"
+        },
+        {
+          "id": "dashboard",
+          "status": "excluded"
+        },
+        {
+          "id": "terminal",
+          "status": "excluded"
+        },
+        {
+          "id": "portal",
+          "status": "excluded"
+        },
+        {
+          "id": "canvas",
+          "status": "excluded"
+        },
+        {
+          "id": "show_widget",
+          "status": "excluded"
+        },
+        {
+          "id": "message",
+          "status": "excluded"
+        },
+        {
+          "id": "heartbeat_respond",
+          "status": "excluded"
+        },
+        {
+          "id": "automations",
+          "status": "excluded"
+        },
+        {
+          "id": "gateway",
+          "status": "excluded"
+        },
+        {
+          "id": "plugins",
+          "status": "excluded"
+        },
+        {
+          "id": "openclaw",
+          "status": "excluded"
+        },
+        {
+          "id": "nodes",
+          "status": "excluded"
+        },
+        {
+          "id": "computer",
+          "status": "excluded"
+        },
+        {
+          "id": "mobile_ui",
+          "status": "excluded"
+        },
+        {
+          "id": "decision_evaluate",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_list",
+          "status": "excluded"
+        },
+        {
+          "id": "get_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "create_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "update_goal",
+          "status": "excluded"
+        },
+        {
+          "id": "progress_card",
+          "status": "excluded"
+        },
+        {
+          "id": "ask_user",
+          "status": "excluded"
+        },
+        {
+          "id": "skill_workshop",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_search",
+          "status": "excluded"
+        },
+        {
+          "id": "skills_read",
+          "status": "excluded"
+        },
+        {
+          "id": "view_image",
+          "status": "excluded"
+        },
+        {
+          "id": "image_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "music_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "video_generate",
+          "status": "excluded"
+        },
+        {
+          "id": "transcripts",
+          "status": "excluded"
+        },
+        {
+          "id": "tts",
+          "status": "excluded"
+        },
+        {
+          "id": "pdf",
+          "status": "excluded"
+        },
+        {
+          "id": "agents_wait",
+          "status": "excluded"
+        },
+        {
+          "id": "jobs_list",
+          "status": "available"
+        },
+        {
+          "id": "jobs_get",
+          "status": "available"
+        },
+        {
+          "id": "jobs_stats",
+          "status": "available"
+        },
+        {
+          "id": "email_list",
+          "status": "available"
+        },
+        {
+          "id": "email_get",
+          "status": "available"
+        },
+        {
+          "id": "email_draft",
+          "status": "available"
+        },
+        {
+          "id": "calendar_list",
+          "status": "available"
+        },
+        {
+          "id": "calendar_propose",
+          "status": "available"
+        },
+        {
+          "id": "kb_propose",
+          "status": "available"
+        },
+        {
+          "id": "weather_forecast",
+          "status": "available"
+        },
+        {
+          "id": "research_search",
+          "status": "available"
+        },
+        {
+          "id": "node_inference",
+          "status": "excluded"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:31:37.320Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "startup_step",
+      "stage": "effective_tools",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:31:06.620Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "startup_step",
+      "stage": "session_creation",
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:31:06.221Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "event": "background_job_inventory",
+      "inventory_keys": [
+        "jobs",
+        "snapshotRevision",
+        "total",
+        "offset",
+        "limit",
+        "hasMore",
+        "nextOffset",
+        "deliveryPreviews"
+      ],
+      "jobs": [
+        {
+          "enabled": true,
+          "id": "ae6ae789-40de-450d-8069-56b95508f8bd",
+          "name": "snapshot",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "216cb012-fe28-4a1b-b91e-bb46b7f3dd6e",
+          "name": "poll",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "b4ae67ea-a06f-472f-a859-71c185e5f333",
+          "name": "logexport",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "c5b6055c-7d89-40bd-8d3d-2d7048c84e66",
+          "name": "recap",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": true,
+          "id": "25ad7788-cb0b-45dd-9e55-971570a4ceb6",
+          "name": "briefing",
+          "payload_kind": "command"
+        },
+        {
+          "enabled": false,
+          "id": "7f2d833e-0475-499d-bc61-6f0818c31cdd",
+          "name": "heartbeat-main",
+          "payload_kind": "heartbeat"
+        }
+      ],
+      "v": 1
+    },
+    {
+      "ts": "2026-11-11T01:30:29.321Z",
+      "boot_id": "86715504-6c0d-425a-879c-96bf22f1f5c0",
+      "cpu_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "event": "runtime_probe",
+      "gid": 1000,
+      "memory_limit": "unavailable",
+      "memory_usage": "unavailable",
+      "state_fs_type": "794c7630",
+      "state_realpath": "/home/node/.openclaw",
+      "uid": 1000,
+      "v": 1
+    }
+  ],
+  "config": {
+    "primary": {
+      "primary": "openai/gpt-5.6-sol",
+      "fallbacks": [
+        "ollama/gemma4:e4b"
+      ]
+    },
+    "providers": {
+      "openai": {
+        "baseUrl": "https://chatgpt.com/backend-api/codex",
+        "api": "openai-chatgpt-responses",
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11435",
+        "api": "ollama",
+        "models": [
+          "gemma4:e4b"
+        ]
+      }
+    },
+    "utilityModel": "",
+    "allowFromCount": 1,
+    "ownerOnly": true,
+    "tools": {
+      "profile": "minimal",
+      "alsoAllow": [
+        "jobs_list",
+        "jobs_get",
+        "jobs_stats",
+        "email_list",
+        "email_get",
+        "email_draft",
+        "calendar_list",
+        "calendar_propose",
+        "kb_propose",
+        "weather_forecast",
+        "research_search"
+      ],
+      "deny": [
+        "group:runtime",
+        "group:fs",
+        "group:web",
+        "gateway",
+        "session_status",
+        "presence"
+      ],
+      "toolSearch": false
+    },
+    "simulate429": false
+  }
+}

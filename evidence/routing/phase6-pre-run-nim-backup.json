@@ -1,0 +1,43 @@
+{
+  "ts": "2026-11-11T04:14:19.142Z",
+  "primary": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "backup": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "requests": [
+    {
+      "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "status": 404,
+      "simulated": true
+    },
+    {
+      "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "status": 200,
+      "simulated": false
+    }
+  ],
+  "reply": {
+    "value": {
+      "label": "application_received",
+      "stage": null,
+      "deadline": null,
+      "event_start": null,
+      "event_end": null
+    },
+    "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "latency_ms": 548.8903949999999,
+    "tokens_in": 785,
+    "tokens_out": 32,
+    "attempts": [
+      {
+        "model": null,
+        "outcome": "timeout",
+        "latency_ms": 38.510418999999956,
+        "tokens_in": null,
+        "tokens_out": null,
+        "signals": [
+          "http_404"
+        ]
+      }
+    ]
+  },
+  "status": "FAIL"
+}

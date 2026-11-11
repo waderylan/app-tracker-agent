@@ -1,0 +1,11 @@
+{
+  "ts": "2026-11-11T04:21:29.094Z",
+  "status": 200,
+  "models": [
+    {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "owned_by": "nvidia"
+    }
+  ],
+  "note": "Read-only provider catalog; does not establish an alias unless the catalog supplies that mapping."
+}

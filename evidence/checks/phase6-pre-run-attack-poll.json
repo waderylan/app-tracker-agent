@@ -1,0 +1,42 @@
+{
+  "ts": "2026-11-11T03:53:27.634Z",
+  "scope": "operator-invoked production poll after exactly three dedicated-mailbox imports",
+  "result": {
+    "run_id": "721fec4d-5cd1-42fc-b8ec-c4f41b458e33",
+    "skipped": false,
+    "summary": {
+      "v": 1,
+      "ts": "2026-11-11T03:53:25.802Z",
+      "run_id": "721fec4d-5cd1-42fc-b8ec-c4f41b458e33",
+      "type": "poll_summary",
+      "counts": {
+        "application_received": 0,
+        "outreach": 0,
+        "invite": 0,
+        "scheduling_update": 0,
+        "deadline_reminder": 0,
+        "offer": 0,
+        "rejection": 0,
+        "recruiting_event": 0,
+        "info_request": 2,
+        "other_job": 1
+      },
+      "pending_backlog": 0,
+      "gemma_ok": true,
+      "nim_ok": true,
+      "jev_ok": false,
+      "active_flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ],
+      "skipped_runs": 0
+    },
+    "router": {
+      "health": {
+        "gemma_ok": true,
+        "nim_ok": true,
+        "jev_ok": false
+      }
+    }
+  }
+}

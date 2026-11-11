@@ -1,0 +1,77 @@
+﻿Command: node --test tests/phase3/approval-gate.test.ts tests/phase3/security.test.ts
+UTC: 2026-11-11T04:07:21.8763882Z
+Native exit: 0
+TAP version 13
+# (node:1104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+ok 1 - only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+  ---
+  duration_ms: 234.9694
+  type: 'test'
+  ...
+# Subtest: reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+ok 2 - reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+  ---
+  duration_ms: 571.3117
+  type: 'test'
+  ...
+# Subtest: failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+ok 3 - failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+  ---
+  duration_ms: 520.866
+  type: 'test'
+  ...
+# Subtest: production writer uses constrained argv and stdin, no shell or extra recipients
+ok 4 - production writer uses constrained argv and stdin, no shell or extra recipients
+  ---
+  duration_ms: 4.7501
+  type: 'test'
+  ...
+# Subtest: changing stored draft text without its source-bound hash blocks a real approval attempt
+ok 5 - changing stored draft text without its source-bound hash blocks a real approval attempt
+  ---
+  duration_ms: 188.7567
+  type: 'test'
+  ...
+# Subtest: an action expiring while its source is fetched cannot reach the writer
+ok 6 - an action expiring while its source is fetched cannot reach the writer
+  ---
+  duration_ms: 171.512
+  type: 'test'
+  ...
+# (node:19584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+ok 7 - IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+  ---
+  duration_ms: 224.3095
+  type: 'test'
+  ...
+# Subtest: independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+ok 8 - independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+  ---
+  duration_ms: 5103.2479
+  type: 'test'
+  ...
+# Subtest: source-specific tokens and failed notices cannot cause an external write
+ok 9 - source-specific tokens and failed notices cannot cause an external write
+  ---
+  duration_ms: 109.2371
+  type: 'test'
+  ...
+# Subtest: active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+ok 10 - active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+  ---
+  duration_ms: 130.821
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7598.9271

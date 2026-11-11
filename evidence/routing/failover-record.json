@@ -1,0 +1,143 @@
+{
+  "ts": "2026-11-11T04:25:28.753Z",
+  "session": "agent:main:p6-failover-1794371084215",
+  "started_at": "2026-11-11T04:24:53.418Z",
+  "finished_at": "2026-11-11T04:25:29.266Z",
+  "native_exit": 0,
+  "hits": [
+    {
+      "ts": "2026-11-11T04:25:05.824Z",
+      "path": "/codex/responses",
+      "status": 429,
+      "request_bytes": 10370
+    }
+  ],
+  "config_restored": true,
+  "method": "provider baseUrl hot reload to loopback 429; original API/auth/fallback retained; no image or instance restart",
+  "run_id": "b01e95e9-77d0-490f-9019-f29add2fc7dd",
+  "agent_meta": {
+    "sessionId": "a13a1045-81fe-4fa9-a1fc-09949a071e2d",
+    "sessionFile": "agent:main:p6-failover-1794371084215",
+    "provider": "ollama",
+    "model": "gemma4:e4b",
+    "contextTokens": 29000,
+    "contextTokensSource": "resolved",
+    "agentHarnessId": "openclaw",
+    "credentialSource": {
+      "kind": "direct",
+      "evidence": "synthetic",
+      "authorization": "declared"
+    },
+    "usage": {
+      "input": 5234,
+      "output": 23,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 5257,
+      "cost": {
+        "total": 0
+      }
+    },
+    "lastCallUsage": {
+      "input": 5234,
+      "output": 23,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "cost": {
+        "total": 0
+      },
+      "contextUsage": {
+        "state": "available",
+        "promptTokens": 5234,
+        "totalTokens": 5257
+      },
+      "total": 5257
+    },
+    "promptTokens": 5234,
+    "contextBudgetStatus": {
+      "schemaVersion": 1,
+      "source": "pre-prompt-estimate",
+      "updatedAt": 1794371118496,
+      "provider": "ollama",
+      "model": "gemma4:e4b",
+      "route": "fits",
+      "shouldCompact": false,
+      "estimatedPromptTokens": 7092,
+      "contextTokenBudget": 29000,
+      "promptBudgetBeforeReserve": 21750,
+      "reserveTokens": 7250,
+      "effectiveReserveTokens": 7250,
+      "remainingPromptBudgetTokens": 14658,
+      "overflowTokens": 0,
+      "toolResultReducibleChars": 0,
+      "messageCount": 0,
+      "unwindowedMessageCount": 0,
+      "sessionId": "a13a1045-81fe-4fa9-a1fc-09949a071e2d"
+    },
+    "codeModeEngaged": false,
+    "assistantTurns": 1,
+    "terminalReceipt": {
+      "runId": "b01e95e9-77d0-490f-9019-f29add2fc7dd",
+      "sessionId": "a13a1045-81fe-4fa9-a1fc-09949a071e2d",
+      "turnId": "b01e95e9-77d0-490f-9019-f29add2fc7dd",
+      "requested": {
+        "provider": "openai",
+        "model": "gpt-5.6-sol"
+      },
+      "effective": {
+        "provider": "ollama",
+        "model": "gemma4:e4b",
+        "responseModel": "gemma4:e4b"
+      },
+      "successfulToolNames": [],
+      "rerouted": true,
+      "terminalDisposition": "visible"
+    },
+    "fallbackAttempts": [
+      {
+        "provider": "openai",
+        "model": "gpt-5.6-sol",
+        "error": "429: You have hit your ChatGPT usage limit.; Retry-After: 1 seconds",
+        "reason": "rate_limit",
+        "authMode": "oauth",
+        "status": 429,
+        "code": "rate_limit_exceeded"
+      }
+    ]
+  },
+  "execution_trace": {
+    "winnerProvider": "ollama",
+    "winnerModel": "gemma4:e4b",
+    "attempts": [
+      {
+        "provider": "openai",
+        "model": "gpt-5.6-sol",
+        "result": "candidate_failed",
+        "reason": "rate_limit",
+        "status": 429
+      },
+      {
+        "provider": "ollama",
+        "model": "gemma4:e4b",
+        "result": "success",
+        "stage": "assistant"
+      }
+    ],
+    "fallbackUsed": true,
+    "runner": "embedded"
+  },
+  "payloads": [
+    {
+      "text": "Twelve times nine equals one hundred eight because multiplication is repeated addition, where nine is added to itself twelve times.",
+      "mediaUrl": null
+    }
+  ],
+  "checks": {
+    "primary_429": true,
+    "restored": true,
+    "completed": true,
+    "actual_backup": true,
+    "fallback": true
+  },
+  "status": "PASS"
+}

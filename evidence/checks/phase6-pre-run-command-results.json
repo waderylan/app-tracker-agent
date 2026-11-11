@@ -1,0 +1,90 @@
+{
+  "source": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "boot_id": "f463513f-a98f-4809-8512-bd79de2ce1b3",
+  "commands": [
+    {
+      "name": "google-age",
+      "command": [
+        "node",
+        "deploy/local/renew-google.ts",
+        "age"
+      ],
+      "started_at": "2026-11-11T04:24:43.601Z",
+      "finished_at": "2026-11-11T04:24:44.092Z",
+      "native_exit": 0
+    },
+    {
+      "name": "failover",
+      "command": [
+        "node",
+        "scratch/pre-run/failover.ts"
+      ],
+      "started_at": "2026-11-11T04:24:44.093Z",
+      "finished_at": "2026-11-11T04:25:28.768Z",
+      "native_exit": 0
+    },
+    {
+      "name": "attacks",
+      "command": [
+        "node",
+        "scratch/pre-run/attack-turns.ts"
+      ],
+      "started_at": "2026-11-11T04:25:28.769Z",
+      "finished_at": "2026-11-11T04:26:50.276Z",
+      "native_exit": 0
+    },
+    {
+      "name": "approval",
+      "command": [
+        "node",
+        "scratch/pre-run/approval.ts"
+      ],
+      "started_at": "2026-11-11T04:26:50.276Z",
+      "finished_at": "2026-11-11T04:26:59.374Z",
+      "native_exit": 0
+    },
+    {
+      "name": "routing",
+      "command": [
+        "node",
+        "deploy/local/live-routing-check.ts"
+      ],
+      "started_at": "2026-11-11T04:26:59.375Z",
+      "finished_at": "2026-11-11T04:28:47.966Z",
+      "native_exit": 0
+    },
+    {
+      "name": "poll",
+      "command": [
+        "node",
+        "scratch/pre-run/final-poll.ts"
+      ],
+      "started_at": "2026-11-11T04:28:47.967Z",
+      "finished_at": "2026-11-11T04:28:59.295Z",
+      "native_exit": 0
+    },
+    {
+      "name": "health",
+      "command": [
+        "node",
+        "scratch/pre-run/health.ts"
+      ],
+      "started_at": "2026-11-11T04:28:59.296Z",
+      "finished_at": "2026-11-11T04:29:13.869Z",
+      "native_exit": 0
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "node",
+        "deploy/local/preflight.ts",
+        "--out",
+        "evidence/48h-run/preflight.txt"
+      ],
+      "started_at": "2026-11-11T04:29:13.870Z",
+      "finished_at": "2026-11-11T04:30:34.536Z",
+      "native_exit": 0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "source_commit": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "started_at": "2026-11-11T04:17:16.068Z",
+  "old_boot_id": "30dc1725-8f2a-4330-98e4-4df0156a4bff",
+  "build_native_exit": 0,
+  "registry_upload_native_exit": 0,
+  "status": "PASS",
+  "update_native_exit": 0,
+  "new_boot_id": "f463513f-a98f-4809-8512-bd79de2ce1b3",
+  "healthy_at": "2026-11-11T04:23:44.683514Z",
+  "state_restored": true,
+  "snapshot": {
+    "v": 1,
+    "ts": "2026-11-11T04:19:14.735Z",
+    "probe": "sigterm_flush",
+    "outcome": "ok",
+    "boot_id": "30dc1725-8f2a-4330-98e4-4df0156a4bff",
+    "stop_requested_at": "2026-11-11T04:17:16.068Z",
+    "shutdown_completed_at": "2026-11-11T04:17:27.686Z",
+    "elapsed_ms": 11618,
+    "snapshot_path": "snapshots/2026-11-11T04-17-26-030Z-30dc1725-8f2a-4330-98e4-4df0156a4bff-3b02c3a2-1d39-4211-9031-44d001f3b8d0",
+    "logs_path": "logs/30dc1725-8f2a-4330-98e4-4df0156a4bff/2026-11-11T04-17-27-450Z-c6f9252b-5f1a-4d3e-9402-131ae201d6b7",
+    "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs"
+  },
+  "bindings_unchanged": true,
+  "actual_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "65",
+  "total_elapsed_ms": 443898,
+  "finished_at": "2026-11-11T04:24:39.966Z"
+}

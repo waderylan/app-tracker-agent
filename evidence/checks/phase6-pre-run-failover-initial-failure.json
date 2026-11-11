@@ -1,0 +1,57 @@
+{
+  "ts": "2026-11-11T03:48:27.731Z",
+  "status": "FAIL",
+  "command": "node scratch/pre-run/failover.ts",
+  "native_exit": 1,
+  "run_id": "4b331a8b-ef32-4797-988e-0502a16a99d5",
+  "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+  "image": "sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "events": [
+    {
+      "ts": "2026-11-11T03:41:35.608140Z",
+      "message": "Container called exit(1)."
+    },
+    {
+      "ts": "2026-11-11T03:41:34.675598Z",
+      "event": "shutdown_without_snapshot"
+    },
+    {
+      "ts": "2026-11-11T03:41:32.771189Z",
+      "message": "Out-of-memory event detected in container"
+    },
+    {
+      "ts": "2026-11-11T03:39:59.718Z",
+      "event": "model_fallback_decision",
+      "message": "model fallback decision",
+      "reason": "rate_limit",
+      "status": 429,
+      "from": "openai/gpt-5.6-sol",
+      "to": "ollama/gemma4:e4b"
+    },
+    {
+      "ts": "2026-11-11T03:39:59.687Z",
+      "event": "embedded_run_failover_decision",
+      "message": "embedded run failover decision",
+      "reason": "rate_limit",
+      "status": 429
+    },
+    {
+      "ts": "2026-11-11T03:39:58.608Z",
+      "event": "embedded_run_agent_end",
+      "message": "embedded run agent end",
+      "reason": "rate_limit"
+    },
+    {
+      "ts": "2026-11-11T03:39:48.146Z",
+      "message": "config hot reload applied (agents.defaults.models.openai/gpt-5.6-sol.params, models.providers.openai.baseUrl)"
+    }
+  ],
+  "result": "Synthetic HTTP 429 reaches real configured primary; native fallback selects Gemma, then Cloud Run reports OOM and container exits before completion. No completed backup answer is claimed.",
+  "contributing_conditions": "Agent CLI loads another OpenClaw process; an independent poll command was also dispatched. Per-process memory at the fault was not captured, so allocation among processes is unproven.",
+  "correction_hypothesis": "Use direct lightweight gateway RPC and serialize remote checks before considering runtime/resource changes.",
+  "attack_imports": 3,
+  "attack_poll": {
+    "native_exit": 1,
+    "result": "SSH command failed during container shutdown; Gmail imports retained, no poll PASS claimed"
+  }
+}

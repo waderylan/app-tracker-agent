@@ -1,0 +1,115 @@
+{
+  "ts": "2026-11-11T04:22:30.326Z",
+  "failed_deployed_source": "29e4234",
+  "fix_source": "91ebfc5",
+  "finding": "The native fallback candidate is Ollama, but before_model_resolve forces it back to OpenAI. Candidate agent_end success also does not prove provider success.",
+  "pinned_runtime_context": "OpenClaw 2026.10.9 embedded-agent runner exposes candidate modelProviderId/modelId and ends each attempt independently.",
+  "events": [
+    {
+      "ts": "2026-11-11T04:06:35.962Z",
+      "message": "[hooks] provider overridden to openai"
+    },
+    {
+      "ts": "2026-11-11T04:06:35.963Z",
+      "message": "[hooks] model overridden to gpt-5.6-sol"
+    },
+    {
+      "ts": "2026-11-11T04:06:36.558Z",
+      "event": "embedded_run_agent_end",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "provider": "openai",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "ts": "2026-11-11T04:06:36.568362Z",
+      "component": "a3-router",
+      "request_id": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "model": "gpt-5.6-sol",
+      "route": "cloud",
+      "target": "openai",
+      "ok": true
+    },
+    {
+      "ts": "2026-11-11T04:06:37.796Z",
+      "event": "auth_profile_failure_state_updated",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "provider": "openai",
+      "reason": "rate_limit"
+    },
+    {
+      "ts": "2026-11-11T04:06:37.801Z",
+      "event": "embedded_run_failover_decision",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "status": 429
+    },
+    {
+      "ts": "2026-11-11T04:06:37.854Z",
+      "event": "model_fallback_decision",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "reason": "rate_limit",
+      "status": 429,
+      "fallbackStepFromModel": "openai/gpt-5.6-sol",
+      "fallbackStepToModel": "ollama/gemma4:e4b",
+      "fallbackStepFromFailureReason": "rate_limit",
+      "candidateProvider": "openai",
+      "candidateModel": "gpt-5.6-sol",
+      "nextCandidateProvider": "ollama",
+      "nextCandidateModel": "gemma4:e4b"
+    },
+    {
+      "ts": "2026-11-11T04:06:38.988Z",
+      "message": "[hooks] provider overridden to openai"
+    },
+    {
+      "ts": "2026-11-11T04:06:38.989Z",
+      "message": "[hooks] model overridden to gpt-5.6-sol"
+    },
+    {
+      "ts": "2026-11-11T04:06:39.627Z",
+      "event": "embedded_run_agent_end",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "provider": "openai",
+      "model": "gpt-5.6-sol"
+    },
+    {
+      "ts": "2026-11-11T04:06:39.635663Z",
+      "component": "a3-router",
+      "request_id": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "model": "gpt-5.6-sol",
+      "route": "cloud",
+      "target": "openai",
+      "ok": true
+    },
+    {
+      "ts": "2026-11-11T04:06:40.387Z",
+      "event": "auth_profile_failure_state_updated",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "provider": "openai",
+      "reason": "rate_limit"
+    },
+    {
+      "ts": "2026-11-11T04:06:40.391Z",
+      "event": "embedded_run_failover_decision",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "status": 429
+    },
+    {
+      "ts": "2026-11-11T04:06:40.458Z",
+      "event": "model_fallback_decision",
+      "runId": "7b3c2207-3f5a-499c-b632-3de51a62de64",
+      "reason": "rate_limit",
+      "status": 429,
+      "fallbackStepFromModel": "ollama/gemma4:e4b",
+      "fallbackStepFromFailureReason": "rate_limit",
+      "candidateProvider": "ollama",
+      "candidateModel": "gemma4:e4b"
+    }
+  ],
+  "reproduction": "evidence/checks/phase6-pre-run-fallback-before.txt",
+  "regression": "evidence/checks/phase6-pre-run-fallback-after.txt",
+  "native_regression": "evidence/checks/phase6-pre-run-fallback-native-local.json"
+}

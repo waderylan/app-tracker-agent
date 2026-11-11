@@ -1,0 +1,42 @@
+{
+  "ts": "2026-11-11T04:28:59.274Z",
+  "source": "91ebfc5",
+  "scope": "operator-invoked deployed production poll",
+  "run_id": "812188af-99c9-4bb7-b740-9b8090c54356",
+  "skipped": false,
+  "summary": {
+    "v": 1,
+    "ts": "2026-11-11T04:28:59.632Z",
+    "run_id": "812188af-99c9-4bb7-b740-9b8090c54356",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "router": {
+    "health": {
+      "gemma_ok": true,
+      "nim_ok": true,
+      "jev_ok": false
+    }
+  },
+  "status": "PASS"
+}

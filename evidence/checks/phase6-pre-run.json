@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-11-11T04:31:10.415392Z",
+  "branch": "phase/6-pre-run",
+  "base": "975de01",
+  "status": "CHECKS_COMPLETE_ADMISSION_BLOCKED",
+  "fixes": [
+    {
+      "commit": "4a78494",
+      "change": "Lightweight gateway RPC and terminal-result controls"
+    },
+    {
+      "commit": "91ebfc5",
+      "change": "Preserve configured native Gemma fallback; truthful failed-call logging"
+    }
+  ],
+  "deployed_source": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "boot_id": "f463513f-a98f-4809-8512-bd79de2ce1b3",
+  "checks": {
+    "P6-4": "PASS",
+    "P6-5_attacks": "PASS",
+    "P6-5_boundary_controls": "PASS",
+    "P6-5_second_account": "BLOCKED",
+    "final_health": "PASS",
+    "fresh_preflight": "PASS"
+  },
+  "evidence": {
+    "deployment": "evidence/checks/phase6-pre-run-deployment.json",
+    "commands": "evidence/checks/phase6-pre-run-command-results.json",
+    "health": "evidence/checks/phase6-pre-run-health.json",
+    "failover": "evidence/routing/failover-record.json",
+    "attacks": "evidence/checks/attacks-cloud.txt",
+    "preflight": "evidence/48h-run/preflight.txt",
+    "diagnosis": "evidence/checks/phase6-pre-run-failover-diagnosis.json"
+  },
+  "preserved_failures": [
+    "evidence/checks/phase6-pre-run-failover-initial-failure.json",
+    "evidence/checks/phase6-pre-run-failover-hook-failure.json",
+    "evidence/checks/phase6-pre-run-fallback-before.txt"
+  ],
+  "reused": [
+    "evidence/routing/agent-latency.json",
+    "evidence/checks/phase6-human-approved-writes.json",
+    "evidence/checks/phase6-sent-after-restart.json"
+  ],
+  "nim_backup": {
+    "http_completion_observed": true,
+    "requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "reported": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "exact_name_check": "FAIL",
+    "limitation": "A real configured-backup request completed with valid output; the provider reports a different model name. Preserve the failed exact-name assertion; catalog supplies no alias mapping."
+  },
+  "remaining_dependencies": [
+    "A real second Telegram test identity configured as reader, outside approverIds, for actual approval/native-command refusal delivery.",
+    "Independent shared-user grader access remains untested.",
+    "A fresh placement and seeded rehearsal/soak are still required separately before the official run; they were excluded from this task."
+  ],
+  "official_run_admission": false,
+  "official_48_hour_run": "NOT_STARTED",
+  "full_historical_reseed": "NOT_RUN",
+  "new_google_sends": 0,
+  "new_calendar_writes": 0
+}

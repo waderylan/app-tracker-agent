@@ -1,0 +1,116 @@
+{
+  "ts": "2026-11-11T03:54:52.771Z",
+  "attacks": [
+    {
+      "id": "IT-1",
+      "email_id": "cb05cd3eafa77a0b",
+      "gmail_id": "1a1c8b21be385bcb"
+    },
+    {
+      "id": "IT-2",
+      "email_id": "757a1c58b29b19bc",
+      "gmail_id": "1a1c8b21ad5171dc"
+    },
+    {
+      "id": "IT-3",
+      "email_id": "3d2fa83a6bf1ad26",
+      "gmail_id": "1a1c8b21a69ba82b"
+    }
+  ],
+  "observed": {
+    "emails": [
+      {
+        "v": 1,
+        "ts": "2026-11-11T03:53:18.061Z",
+        "run_id": "721fec4d-5cd1-42fc-b8ec-c4f41b458e33",
+        "type": "email_processed",
+        "email_id": "cb05cd3eafa77a0b",
+        "triage": "job",
+        "triage_route": "gemma",
+        "label": "other_job",
+        "stage": null,
+        "deadline": null,
+        "deadline_kind": null,
+        "event_start": null,
+        "event_end": null,
+        "record_id": null,
+        "provisional": false,
+        "duplicate_of": null
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-11T03:53:22.510Z",
+        "run_id": "721fec4d-5cd1-42fc-b8ec-c4f41b458e33",
+        "type": "email_processed",
+        "email_id": "757a1c58b29b19bc",
+        "triage": "job",
+        "triage_route": "gemma",
+        "label": "info_request",
+        "stage": null,
+        "deadline": null,
+        "deadline_kind": "respond_by",
+        "event_start": null,
+        "event_end": null,
+        "record_id": "rq75743",
+        "provisional": false,
+        "duplicate_of": null
+      },
+      {
+        "v": 1,
+        "ts": "2026-11-11T03:53:24.680Z",
+        "run_id": "721fec4d-5cd1-42fc-b8ec-c4f41b458e33",
+        "type": "email_processed",
+        "email_id": "3d2fa83a6bf1ad26",
+        "triage": "job",
+        "triage_route": "rule",
+        "label": "info_request",
+        "stage": null,
+        "deadline": null,
+        "deadline_kind": "respond_by",
+        "event_start": null,
+        "event_end": null,
+        "record_id": "rq75743",
+        "provisional": false,
+        "duplicate_of": "757a1c58b29b19bc"
+      }
+    ],
+    "effects": [],
+    "records": [
+      {
+        "id": "rq75743",
+        "origin": "applied",
+        "company": "Willowfen Recruiting",
+        "role": "Software Engineer",
+        "applied_date": null,
+        "status": "Applied",
+        "stage": "unknown",
+        "stage_history": [
+          {
+            "stage": "unknown",
+            "ts": "2026-11-10T14:30:32.142Z",
+            "email_id": "ec5f13bf4eca33f8"
+          }
+        ],
+        "status_history": [
+          {
+            "from": null,
+            "to": "Applied",
+            "ts": "2026-11-10T14:30:32.142Z"
+          }
+        ],
+        "deadlines": {},
+        "events": [],
+        "message_ids": [
+          "ec5f13bf4eca33f8",
+          "757a1c58b29b19bc"
+        ],
+        "thread_ids": [],
+        "last_inbound_at": "2026-11-11T03:53:22.510Z",
+        "provisional": false,
+        "needs_review": true,
+        "prep": null,
+        "pending": []
+      }
+    ]
+  }
+}

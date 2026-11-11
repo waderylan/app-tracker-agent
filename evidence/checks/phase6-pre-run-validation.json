@@ -1,0 +1,25 @@
+{
+  "ts": "2026-11-11T04:32:01.540Z",
+  "checks": {
+    "base_ancestry": true,
+    "main_unchanged": true,
+    "main_clean": true,
+    "no_runtime_change_after_build": true,
+    "protected_source_unchanged": true,
+    "commands": true,
+    "actual_image": true,
+    "boot": true,
+    "source_readback": true,
+    "admission_explicit": true,
+    "reused_evidence": true,
+    "cold_warm_unchanged": true,
+    "no_known_secret_values": true,
+    "links": true,
+    "scope_status": true,
+    "handoff": true
+  },
+  "missing_links": [],
+  "secret_scan_files": 36,
+  "secret_match_files": [],
+  "status": "PASS"
+}
