@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-10T07:21Z**. Source `ad4f8e8` (branch `phase/6`) runs at the immutable image below. Boot `fa6b3534-ff61-4720-9fd8-3114357baa05` restores state, passes the startup checks and reports `grader_access_ready`. Per-request routing, grader access over Tailscale and the restart/persistence test are verified ([routing](../evidence/routing/agent-routing-live.json), [grader access](../evidence/checks/grader-access.txt), [restart test](../evidence/persistence/restart-test.txt)). A rehearsal with the seeded history and the live simulator drip runs from 2026-11-10T07:22Z ([report](../reports/phase6-rehearsal.md)). The official 48-hour window has not started.
+Last live check: **2026-11-11T00:45:37Z**. Source `a4fc997` (branch `phase/6-fixes`) runs at the immutable image below. Boot `1d917037-0c10-41a4-a044-30974327f9d9` restores saved state, passes startup and reports grader access ready. Actual imported-image readback and public readiness 200 pass, with allocation, identity, mounts, secret/environment bindings and restart policy unchanged ([readback](../evidence/checks/phase6-fixes-deployment-admission.json)). Repair-specific chat, simulation and restart/memory checks are separate. The earlier rehearsal is historical; the official 48-hour window has not started.
 
 ## Current resources
 
@@ -21,13 +21,13 @@ Last live check: **2026-11-10T07:21Z**. Source `ad4f8e8` (branch `phase/6`) runs
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Branch `phase/6`; the running image is built from commit `ad4f8e8`. |
-| Latest verified healthy boot | `fa6b3534-ff61-4720-9fd8-3114357baa05` |
+| Implementation checkout | Branch `phase/6-fixes`; the running image is built from commit `a4fc997`. |
+| Latest verified healthy boot | `1d917037-0c10-41a4-a044-30974327f9d9` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:2c0e1ea1484d4bc7d7fa9ae65cd93598e1d42f676c85bd7363dbe033586f42d1
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:30e6a5293ebf762a9848530c6731f6fd5e124db02fe70b53ffc49ba987ca932a
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
@@ -36,7 +36,7 @@ The instance runs continuously, including idle time. Google describes its CPU al
 
 ## Runtime verification
 
-- The Phase 5 category/time validation and compact NIM-output repairs are deployed. Six runtime source-file hashes match merged source `6004076`. The image-only update preserves allocation, identity, bucket, mounts, environment/secret references, SSH and ingress settings. Jev remains disabled.
+- The Phase 5 category/time validation and compact NIM-output repairs are deployed. The repaired source/image readback is linked above. The image-only update preserves allocation, identity, bucket, mounts, environment/secret references, SSH and ingress settings. Jev remains disabled.
 - Runtime code validates the durable GCS FUSE mount, repairs confirmed Tailscale/forwarder transport failures and sets native Gemma context/thinking explicitly. The controlled Gemma recovery check verifies transport repair and queued local processing. Full P6-3/P6-4 acceptance, including the complete tool/failover and restart checks, remains separate.
 - Deployment uses the procedure below. PRODUCT_SPEC sections 12.2-12.4 define run admission and recovery acceptance. Snapshot restore clears device pairing; required external devices need approval before the window.
 
@@ -132,9 +132,26 @@ Live checks that drive the deployed agent from the laptop (they quit and start t
 - The supervisor validates static policy and starts the gateway, which performs native config validation. It uses one authenticated protocol-4 loopback connection to inspect jobs, ensure the main session, inspect effective tools and perform real OpenAI OAuth inference.
 - Effective tools must equal the eleven named plugin tools in the template. Minimal profile, explicit tool names and denied runtime/filesystem/web tools remain enforced. Heartbeat, dreaming and background memory writers are disabled. Disabled monitor rows may exist.
 - The supervisor converges all five active command jobs. Stable declaration keys prevent duplicates; poll, briefing and recap execute the packaged pipeline CLI without agent-model turns.
-- Initial read-only admission retries eligible transient unavailability within the startup deadline. Maintenance registration retries the recognized SQLite admission rollback with its declaration key. Other mutation and permission errors fail the check.
+- Main-session creation retries recognized session-recovery conflicts and SQLite admission rollback within the startup deadline, as documented below. Initial read-only admission retries eligible transient unavailability within that deadline. Maintenance registration retries the recognized SQLite admission rollback with its declaration key. Other mutation and permission errors fail the check.
 - The supervisor writes an isolation report, emits `healthy`, opens the gate and monitors loopback `/healthz` every 30 seconds. Three consecutive failures with a five-second request timeout stop the process nonzero for `OnFailure` recovery.
 - Automatic cloud checks then test bucket append visibility and actual Gemma inference. `cloud_probes_complete` records their completion. Public readiness alone does not prove current Gemma availability.
+
+### Restored chat blocks startup: November 11, 2026 UTC
+
+**Symptom:** Telegram reports `failed at session_creation (startup_check_failed)`. Lifecycle logs show `rpc_code=UNAVAILABLE`; the gateway log contains `SessionEntryChangedDuringReadError: Session entry changed during read`, alongside `marked 1 startup-orphaned main session(s) for restart recovery`.
+
+**Cause:** after an interrupted chat, OpenClaw repairs the saved main-session entry during startup. The supervisor simultaneously calls `sessions.create` for `agent:main:main`. The session changes during that read, so OpenClaw rejects the call temporarily. The former supervisor treated this conflict as fatal and shut down. Restoring the same interrupted state on the next boot repeated the collision.
+
+**Fix:** commit `a4fc997`, [gateway.ts](../deploy/gateway.ts) and [boot.ts](../deploy/boot.ts), recognizes the exact error as `SESSION_ENTRY_CHANGED` and retries main-session creation with the same key after five seconds. The existing SQLite admission rollback is also eligible. Retries remain within the original ten-minute startup deadline and honor cancellation. Permission errors, explicitly non-retryable errors and unrecognized errors still fail. Readiness opens only after the remaining checks pass. Saved sessions and databases are retained.
+
+**Live proof:** repaired boot `1d917037-0c10-41a4-a044-30974327f9d9` encounters the conflict at 00:43:16Z, logs `session_admission_retry`, and creates the session successfully at 00:43:31Z. Cloud OAuth inference, the eleven-tool policy and job registration then pass. The boot reaches `healthy` at 00:44:47Z and grader access at 00:44:48Z; public readiness is 200. [Image and readiness readback](../evidence/checks/phase6-fixes-deployment-admission.json), [startup lifecycle](../evidence/checks/phase6-fixes-startup-recovery.json), and [regression checks](../evidence/checks/phase6-fixes-startup-admission.txt) preserve the results. A separate controlled restart/memory check remains required; this result proves recovery from the observed conflict during deployment.
+
+**If the alert appears again:**
+
+1. Use **Read failures** below to inspect the named boot's lifecycle and gateway error. Compare the alert time with the current boot and actual imported image. Boot `2d8eac04-ae04-429a-b8f0-0f2476b49fbe` failed at 00:38:31Z, before the repaired image was imported at 00:38:52Z; that alert did not describe the repaired boot.
+2. For this exact error on the repaired image, require `session_admission_retry`, then `effective_tools`, `healthy` and `/readyz` 200 within the startup allowance. Allow the active boot to finish while it is progressing.
+3. If it exhausts the deadline or reports a different error, preserve the boot ID, digest and exact error. Stop repeated automatic boot attempts with the documented stop procedure, investigate that error, and make a targeted change or verified rollback. Do not repeat unchanged deployments, clear persisted state or extend the deadline to obtain a PASS.
+4. After startup, verify a real chat and a production poll. Startup readiness alone does not establish that every model/tool workflow works.
 
 ## Check the live instance
 
@@ -307,7 +324,7 @@ Each placement now uses `scratch/sim/windows/<UTC-start-with-colons-and-periods-
 
 The imports into the test inbox cannot be deleted. Keep the laptop plugged in with the lid open while `run-window.ts` runs: closing the lid sleeps the laptop, which stops the Gemma tunnel and the delivery. Running `run-window.ts` again with the same arguments resumes.
 
-The poll, the tools and the reports read each message from Gmail once and keep its metadata in `mail_seen` journal rows (PRODUCT_SPEC L64). The seed run writes those rows and `seed-window.ts` uploads them with the journal. A journal without them makes the first poll list the whole inbox, which exceeds Gmail's per-minute quota and raises `mail_source_failure`; fill them from the laptop with the seeding pipeline before the instance starts.
+Inbox discovery lists IDs without a receipt-date cutoff and caches fetched metadata in `mail_seen` journal rows (PRODUCT_SPEC L65). Each poll fetches metadata for at most its configured batch of new IDs; remaining IDs contribute to backlog. The seed uploads its metadata cache with the journal. A cold cache drains over bounded polls instead of fetching the entire inbox at once.
 
 After `gcloud beta run instances update ... --image`, compare v2 `containerStatuses.imageDigest` with the intended digest. A start after an update made while the instance is stopped retains the old container; the same update on the running instance applies the new image.
 

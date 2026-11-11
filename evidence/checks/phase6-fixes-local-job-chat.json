@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-11-11T00:45:49.968Z",
+  "finished_at": "2026-11-11T00:48:33.624Z",
+  "sessionKey": "agent:main:job-list-413e1d91-158f-4641-8f98-08283a784f4c",
+  "request_id": "c30cd13c-0eac-4dcd-9f18-4d372d7bffa2",
+  "provider": "ollama",
+  "model": "gemma4:e4b",
+  "tools": [
+    "jobs_list"
+  ],
+  "reply": "I have listed your application to Ambercairn. It is for the role of AI Engineer, was applied on 2026-11-10, and is currently in the \"Interviewing\" stage, specifically the \"technical\" stage.\n\nThere is a calendar event associated with it on 2026-11-11 from 00:39 to 01:09 UTC.\n\nIs there anything else I can do with this application, such as checking job history or drafting a follow-up?",
+  "fallback": false,
+  "status": "PASS"
+}

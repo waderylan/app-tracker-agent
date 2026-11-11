@@ -94,6 +94,16 @@
 
 ## Evidence for the repairs
 
+### Startup incident: November 11 UTC
+
+- Owner instruction: investigate documented failures before further deployments; avoid repeating unchanged recovery attempts.
+- Read first: DEPLOYMENT.md, Gateway and startup / Read failures / deployment procedures; reports/phase6-deployment-2026-11-07.md; WORK.md P1-6 and the startup repair brief. Earlier successful boots already required bounded SQLite admission retries.
+- Observed failure: interrupted main-session recovery races with `sessions.create`, returning `UNAVAILABLE` and `SessionEntryChangedDuringReadError`. Boot `91c4affe-a36f-4bdf-a465-9bf2084a1d91` fails this way. Boot `2d8eac04-ae04-429a-b8f0-0f2476b49fbe` starts at 00:35:15Z and fails at 00:38:31Z; the replacement image is imported at 00:38:52Z. This second alert predates the replacement and is not proof that the repair failed.
+- Current candidate: `a4fc997`, immutable digest `30e6a5293ebf762a9848530c6731f6fd5e124db02fe70b53ffc49ba987ca932a`. Its regression reproduces the exact error and retries the same main-session identity within the original startup budget. Permission errors and cancellation still fail.
+- Recovery sequence: verify actual image and boot lifecycle; allow the current candidate its existing ten-minute startup budget without another update; require restored state, healthy and public readiness. Then run the affected local job-list chat, a cloud tool turn, and a production poll before a controlled restart/memory test.
+- Stop condition: if this candidate fails, preserve its exact error and image, stop repeated automatic boot attempts, and inspect the pinned runtime/session state before another deployment. Do not clear databases, delete sessions, extend startup indefinitely or disable readiness checks to obtain a PASS. Use the last verified healthy image as the recovery candidate if no targeted repair is supported by the new evidence; verify rollback health rather than assuming it.
+- Complete the remaining routing/preflight checks only after startup and normal work pass. The official 48-hour window stays closed during repairs.
+
 - Use a repair index at `evidence/checks/phase6-fixes.json` when execution begins. It must name each repair, source commit, check command, UTC time, native exit, actual result, evidence path and any remaining limitation.
 - Use `evidence/checks/phase6-fixes-local.txt` for local checks and `evidence/checks/phase6-fixes-live.txt` for deployed checks. These are planned outputs; they do not exist or indicate PASS merely because this plan names them.
 - Keep detailed restart, primary-model, memory and routing results at their existing P6 evidence paths. The index links to them instead of copying their contents.

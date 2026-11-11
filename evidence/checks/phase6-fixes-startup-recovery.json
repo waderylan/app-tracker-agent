@@ -1,0 +1,123 @@
+{
+  "ts": "2026-11-11T00:49:10.572Z",
+  "boot_id": "1d917037-0c10-41a4-a044-30974327f9d9",
+  "source_commit": "a4fc997",
+  "image": "sha256:30e6a5293ebf762a9848530c6731f6fd5e124db02fe70b53ffc49ba987ca932a",
+  "events": [
+    {
+      "timestamp": "2026-11-11T00:40:20.691702Z",
+      "event": "state_restored",
+      "restored": true
+    },
+    {
+      "timestamp": "2026-11-11T00:40:20.782091Z",
+      "event": "runtime_probe"
+    },
+    {
+      "timestamp": "2026-11-11T00:40:20.926885Z",
+      "event": "startup_step",
+      "stage": "configuration"
+    },
+    {
+      "timestamp": "2026-11-11T00:40:21.911115Z",
+      "event": "startup_step",
+      "stage": "google_credentials"
+    },
+    {
+      "timestamp": "2026-11-11T00:40:22.833480Z",
+      "event": "google_credentials_ready"
+    },
+    {
+      "timestamp": "2026-11-11T00:40:22.983533Z",
+      "event": "startup_step",
+      "stage": "tailscale"
+    },
+    {
+      "timestamp": "2026-11-11T00:40:24.231261Z",
+      "event": "startup_step",
+      "stage": "config_validation"
+    },
+    {
+      "timestamp": "2026-11-11T00:40:24.390114Z",
+      "event": "startup_step",
+      "stage": "gateway_startup"
+    },
+    {
+      "timestamp": "2026-11-11T00:42:37.678212Z",
+      "event": "startup_step",
+      "stage": "background_jobs"
+    },
+    {
+      "timestamp": "2026-11-11T00:42:38.325726Z",
+      "event": "runtime_probe"
+    },
+    {
+      "timestamp": "2026-11-11T00:43:02.278228Z",
+      "event": "background_job_inventory"
+    },
+    {
+      "timestamp": "2026-11-11T00:43:02.775148Z",
+      "event": "startup_step",
+      "stage": "session_creation"
+    },
+    {
+      "timestamp": "2026-11-11T00:43:16.780712Z",
+      "event": "session_admission_retry",
+      "detail_code": "SESSION_ENTRY_CHANGED"
+    },
+    {
+      "timestamp": "2026-11-11T00:43:31.476793Z",
+      "event": "startup_step",
+      "stage": "effective_tools"
+    },
+    {
+      "timestamp": "2026-11-11T00:43:35.074775Z",
+      "event": "effective_tool_inventory"
+    },
+    {
+      "timestamp": "2026-11-11T00:43:35.377785Z",
+      "event": "startup_step",
+      "stage": "oauth_inference"
+    },
+    {
+      "timestamp": "2026-11-11T00:44:45.181107Z",
+      "event": "oauth_probe_result",
+      "status": "ok"
+    },
+    {
+      "timestamp": "2026-11-11T00:44:45.527012Z",
+      "event": "startup_step",
+      "stage": "maintenance_jobs"
+    },
+    {
+      "timestamp": "2026-11-11T00:44:45.728298Z",
+      "event": "startup_step",
+      "stage": "pipeline_jobs"
+    },
+    {
+      "timestamp": "2026-11-11T00:44:46.678292Z",
+      "event": "startup_step",
+      "stage": "isolation_report"
+    },
+    {
+      "timestamp": "2026-11-11T00:44:47.275574Z",
+      "event": "healthy"
+    },
+    {
+      "timestamp": "2026-11-11T00:44:48.725490Z",
+      "event": "grader_access_ready"
+    },
+    {
+      "timestamp": "2026-11-11T00:45:49.729924Z",
+      "event": "cloud_probes_complete"
+    }
+  ],
+  "checks": {
+    "restored": true,
+    "recognized_conflict_retried": true,
+    "healthy": true,
+    "grader_ready": true,
+    "no_boot_failure": true
+  },
+  "status": "PASS"
+}
