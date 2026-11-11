@@ -1,0 +1,45 @@
+{
+  "started_at": "2026-11-11T01:40:02.585Z",
+  "finished_at": "2026-11-11T01:40:44.686Z",
+  "scope": "diagnose failed recall; unchanged prompt in a separate session",
+  "session": "agent:main:check-ea1c9443-342f-44ab-ba14-02e2644c7a2c",
+  "provider": "ollama",
+  "expected": "Regards, VQVZWC",
+  "actual": "The saved sign-off is \"Best, William\".",
+  "saved_user_chars": 1250,
+  "injected_workspace": [
+    {
+      "name": "AGENTS.md",
+      "path": "/mnt/agent-state/workspace/AGENTS.md",
+      "missing": false,
+      "rawChars": 6449,
+      "injectedChars": 6449,
+      "truncated": false
+    },
+    {
+      "name": "SOUL.md",
+      "path": "/mnt/agent-state/workspace/SOUL.md",
+      "missing": false,
+      "rawChars": 1896,
+      "injectedChars": 1896,
+      "truncated": false
+    },
+    {
+      "name": "IDENTITY.md",
+      "path": "/mnt/agent-state/workspace/IDENTITY.md",
+      "missing": false,
+      "rawChars": 1453,
+      "injectedChars": 1453,
+      "truncated": false
+    },
+    {
+      "name": "USER.md",
+      "path": "/mnt/agent-state/workspace/USER.md",
+      "missing": false,
+      "rawChars": 1248,
+      "injectedChars": 1248,
+      "truncated": false
+    }
+  ],
+  "status": "DIAGNOSTIC"
+}

@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-11T01:35:09.273Z",
+  "status": "FAIL",
+  "image_source": "a4fc997",
+  "expected": "Regards, VQVZWC",
+  "actual": "Best, William",
+  "saved_entries": 3,
+  "teach_session": "agent:main:memory-teach-922f83dc-88b3-4c50-bef4-3771c432557b",
+  "recall_session": "agent:main:memory-recall-3be19598-f4f3-4f0c-b479-526a8d0a2e55",
+  "separate_session": true,
+  "diagnostic_evidence": "evidence/checks/phase6-fixes-memory-context.json",
+  "cause": "USER.md context presents seed and multiple learned scalar values without explicit precedence."
+}

@@ -37,8 +37,11 @@ export function kbActionEntries(action:any,journal:any[],dailyCap=5):any[] {
 }
 export async function writeLearned(file:string,journal:any[]) {
   let body:string;try{body=await readFile(file,'utf8');}catch(error:any){if(error.code!=='ENOENT')throw error;body='# USER\n';}
-  const rows=[...learnedPreferences(journal).values()];
-  const learned='## Learned\n\n'+(rows.length?rows.map(row=>`- [${row.kb_id}] ${row.key}: ${JSON.stringify(row.value).replace(/</g,'&lt;').replace(/>/g,'&gt;')}`).join('\n'):'')+'\n';
+  const active=[...learnedPreferences(journal).values()];
+  const latest=new Map(active.map(row=>[row.key,row.kb_id]));
+  const rows=active.filter(row=>['role_focus','location'].includes(row.key)||latest.get(row.key)===row.kb_id);
+  const guidance=rows.length?'For single-value preferences, these current owner values override matching seed preferences above. Role and location entries are additions.':'No learned overrides; use the seed preferences above.';
+  const learned='## Learned\n\n'+guidance+'\n\n'+rows.map(row=>`- [${row.kb_id}] ${row.key}: ${JSON.stringify(row.value).replace(/</g,'&lt;').replace(/>/g,'&gt;')}`).join('\n')+'\n';
   const marker=/^## Learned\s*\r?\n[\s\S]*?(?=^## |$(?![\s\S]))/m;
   const output=marker.test(body)?body.replace(marker,learned+'\n'):body.trimEnd()+'\n\n'+learned;
   if(output===body)return;

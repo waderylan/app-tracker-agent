@@ -998,6 +998,7 @@ Anything outside the keys or bounds is rejected by the tool.
 
 ### 9.4 How preferences change behavior
 
+- Learned scalar values (`start_window`, `tone`, `signoff`, `briefing_detail`) override matching seed values; the latest active value wins, as in the pipeline preference view. USER.md Learned presents only that current scalar entry with explicit precedence guidance. Forgetting it reveals the preceding active entry or the seed. Additive `role_focus` and `location` entries and the journal history remain intact.
 - Draft tone and sign-off in `email_draft` guidance and scheduled follow-up drafts.
 - Outreach ordering and the match flag in the briefing, using a keyword map from role title to role family.
 - Briefing length (`briefing_detail`).
