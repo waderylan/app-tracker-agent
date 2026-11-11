@@ -1,14 +1,18 @@
 {
-  "generated_at": "2026-11-11T17:31:28.647Z",
+  "generated_at": "2026-11-11T21:47:22.974Z",
   "from": "2026-11-11T10:09:45.329Z",
-  "through": "2026-11-11T17:31:10.925Z",
+  "through": "2026-11-11T21:46:57.034Z",
   "partial": true,
-  "polls": 44,
-  "expectedPolls": 44,
-  "gaps": 1,
-  "boots": 1,
-  "planned": 1,
+  "polls": 58,
+  "expectedPolls": 69,
+  "gaps": 2,
+  "boots": 3,
+  "planned": 2,
   "incidents": [
+    [
+      "boot_failed",
+      1
+    ],
     [
       "network_repair_started",
       1

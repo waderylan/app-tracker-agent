@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-11T21:45:57.157Z",
+  "status": "RECOVERED_WITH_INTERRUPTION",
+  "checks": {
+    "fresh_preflight": true,
+    "restored_state": true,
+    "post_restore_production": true,
+    "zero_backlog": true,
+    "gemma": true,
+    "nim": true,
+    "all_delivered_processed": true,
+    "live_triage_and_labels": true,
+    "cursor_current": true,
+    "same_image": true,
+    "same_clock": true
+  },
+  "boot_id": "a02096aa-4f3d-45ef-a03b-2636b8a4c760",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "76",
+  "poll": {
+    "v": 1,
+    "ts": "2026-11-11T21:44:34.170Z",
+    "run_id": "b0cdd1a4-2b7a-40c4-b2bc-fc6b7134d199",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 1,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "live_delivered": 12,
+  "live_processed": 12,
+  "cloud_stopped_at": "2026-11-11T19:45:48.150Z",
+  "manual_ready_at": "2026-11-11T21:37:16.496Z",
+  "stopped_to_ready_ms": 6688346,
+  "original_planned_restart_result": "FAIL",
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "Native/manual recovery and natural production polling verified. Earlier planned restart failure, observer pause and interrupted continuity remain; no new simulator or operating clock is created."
+}

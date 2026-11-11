@@ -127,3 +127,8 @@
 {"ts":"2026-11-11T18:10:45.4125981Z","type":"hidden_laptop_launch_verified","visible_owned_processes":0,"native_helpers_observed":3,"clock_preserved":true,"simulator_preserved":true,"scope":"Laptop launch only; existing interrupted-v1 qualification retained"}
 {"ts":"2026-11-11T19:45:10.577Z","type":"planned_restart_started"}
 {"ts":"2026-11-11T19:53:19.3149870Z","type":"owner_paused_periodic_watch","task":"A3-v1-observe","action":"Disable future periodic-watch triggers; no running process stopped"}
+{"ts":"2026-11-11T19:57:19.542Z","type":"operator_task_failed","action":"restart"}
+{"ts":"2026-11-11T21:25:41.122Z","type":"manual_recovery_started","failed_boot":"9f86ca3d-2f78-4809-9a8b-6644f269006c","hypothesis":"Completed configuration/tool/auth checks plus platform startup-probe exhaustion support transient cold-start latency, rather than an established configuration/auth failure. Test one resumption on the verified image/snapshot without extending any deadline."}
+{"ts":"2026-11-11T21:27:44.6485331Z","type":"owner_watch_resumed","task":"A3-v1-observe","existing_simulator_alive":true,"simulator_restarted":false,"cursor":"2026-11-11T21:27:42.785Z"}
+{"ts":"2026-11-11T21:30:07.528Z","type":"manual_recovery_started","failed_boot":"9f86ca3d-2f78-4809-9a8b-6644f269006c","hypothesis":"Completed configuration/tool/auth checks plus platform startup-probe exhaustion support transient cold-start latency, rather than an established configuration/auth failure. Test one resumption on the verified image/snapshot without extending any deadline."}
+{"ts":"2026-11-11T21:45:57.157Z","type":"watch_resumption_recovery_checked","status":"RECOVERED_WITH_INTERRUPTION","boot_id":"a02096aa-4f3d-45ef-a03b-2636b8a4c760","live_processed":12}

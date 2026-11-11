@@ -1,0 +1,88 @@
+{
+  "ts": "2026-11-11T21:45:42.959Z",
+  "jobs": [
+    {
+      "name": "poll",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 600000,
+        "anchorMs": 1793686814477
+      },
+      "state": {
+        "nextRunAtMs": 1794433814477,
+        "lastRunAtMs": 1794433464230,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "snapshot",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 3600000,
+        "anchorMs": 1793608686189
+      },
+      "state": {
+        "nextRunAtMs": 1794436452284,
+        "lastRunAtMs": 1794432852284,
+        "lastStatus": "error",
+        "lastError": "Agent main has not completed startup inspection and preparation. Inspection and writable admission continue after the Gateway listener binds.\nSessions remain unavailable until background inspection and preparation finish. If they cannot complete, stop the Gateway, run \"openclaw doctor --fix\", and restart."
+      }
+    },
+    {
+      "name": "logexport",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 3600000,
+        "anchorMs": 1793608688498
+      },
+      "state": {
+        "nextRunAtMs": 1794436456183,
+        "lastRunAtMs": 1794432856183,
+        "lastStatus": "error",
+        "lastError": "Agent main has not completed startup inspection and preparation. Inspection and writable admission continue after the Gateway listener binds.\nSessions remain unavailable until background inspection and preparation finish. If they cannot complete, stop the Gateway, run \"openclaw doctor --fix\", and restart."
+      }
+    },
+    {
+      "name": "recap",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15,30,45 18,19 * * *",
+        "tz": "America/Los_Angeles"
+      },
+      "state": {
+        "nextRunAtMs": 1794449700000,
+        "lastRunAtMs": 1794368831341,
+        "lastStatus": "error",
+        "lastError": "Agent main has not completed startup inspection and preparation. Inspection and writable admission continue after the Gateway listener binds.\nSessions remain unavailable until background inspection and preparation finish. If they cannot complete, stop the Gateway, run \"openclaw doctor --fix\", and restart."
+      }
+    },
+    {
+      "name": "briefing",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15,30,45 7,8 * * *",
+        "tz": "America/Los_Angeles"
+      },
+      "state": {
+        "nextRunAtMs": 1794496500000,
+        "lastRunAtMs": 1794415500020,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "heartbeat-main",
+      "enabled": false,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000,
+        "anchorMs": 1519580
+      },
+      "state": {}
+    }
+  ]
+}

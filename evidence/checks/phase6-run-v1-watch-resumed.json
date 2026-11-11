@@ -1,0 +1,63 @@
+{
+    "ts":  "2026-11-11T21:27:44.6485331Z",
+    "action":  "Owner resumes watch; Enable-ScheduledTask and Start-ScheduledTask for A3-v1-observe only",
+    "tasks":  [
+                  {
+                      "name":  "A3-v1-live",
+                      "state":  "Ready",
+                      "enabled":  true,
+                      "last_result":  3221225786,
+                      "last_run":  "2026-11-11T18:08:26.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-observe",
+                      "state":  "Ready",
+                      "enabled":  true,
+                      "last_result":  0,
+                      "last_run":  "2026-11-11T21:24:12.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-prepare",
+                      "state":  "Ready",
+                      "enabled":  true,
+                      "last_result":  0,
+                      "last_run":  "2026-11-11T09:29:48.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-restart",
+                      "state":  "Ready",
+                      "enabled":  true,
+                      "last_result":  3221225786,
+                      "last_run":  "2026-11-11T19:45:01.0000000Z"
+                  }
+              ],
+    "workers":  [
+                    {
+                        "Name":  "node.exe",
+                        "ProcessId":  13412,
+                        "ParentProcessId":  17224,
+                        "CreationDate":  "\/Date(1794420508646)\/"
+                    },
+                    {
+                        "Name":  "node.exe",
+                        "ProcessId":  20124,
+                        "ParentProcessId":  13412,
+                        "CreationDate":  "\/Date(1794420508822)\/"
+                    },
+                    {
+                        "Name":  "node.exe",
+                        "ProcessId":  24040,
+                        "ParentProcessId":  20124,
+                        "CreationDate":  "\/Date(1794428700699)\/"
+                    }
+                ],
+    "existing_supervisor_pid":  13412,
+    "existing_worker_pid":  20124,
+    "cursor":  "2026-11-11T21:27:42.785Z",
+    "cursor_age_seconds":  1.8687497,
+    "simulator_identity":  "03b6c08bd19713845b6fbaf36e04afcd2a7a335d5d380e721f6ba892a27c971a",
+    "simulator_run":  "eda906374019846a",
+    "simulator_restarted":  false,
+    "clock_reset":  false,
+    "limits":  "Ready is scheduler wrapper state, not proof of child exit. Original workers survive; no duplicate worker launched. Cloud restart failure and recovery are tracked separately."
+}

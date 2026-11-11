@@ -1,0 +1,185 @@
+{
+  "ts": "2026-11-11T21:32:09.898Z",
+  "generation": "76",
+  "observed_generation": "76",
+  "reconciling": true,
+  "condition": {
+    "type": "Running",
+    "state": "CONDITION_RECONCILING",
+    "message": "Waiting for instance to start.",
+    "lastTransitionTime": "2026-11-11T21:30:12.598657Z"
+  },
+  "conditions": [
+    {
+      "type": "ContainerReady",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Imported container image.",
+      "lastTransitionTime": "2026-11-11T07:51:19.847300Z"
+    },
+    {
+      "type": "ResourcesAvailable",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Provisioned imported containers in 13h38m51.42s.",
+      "lastTransitionTime": "2026-11-11T21:30:11.268781Z"
+    },
+    {
+      "type": "Retry",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "System will retry after 00:05 from lastTransitionTime for polling interval",
+      "lastTransitionTime": "2026-11-11T21:31:19.028449Z",
+      "severity": "INFO",
+      "reason": "WAITING_FOR_OPERATION"
+    }
+  ],
+  "update_time": "2026-11-11T21:30:11.034802Z",
+  "operations_http": 200,
+  "operations": [
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/4a26597b-5493-4cdb-826c-06039e347900",
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/cf2f3ce4-39ab-43b4-84e3-7a4c654e4d4f",
+      "done": true,
+      "error": {
+        "code": 4,
+        "message": "Deadline exceeded. Instance failed to start within expected timeframe, system will retry."
+      },
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/ffd40757-17bd-4c0b-b998-09fb33e4a2d9",
+      "done": true,
+      "error": {
+        "code": 4,
+        "message": "Deadline exceeded. Instance failed to start within expected timeframe, system will retry."
+      },
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/f045f460-2fd8-4482-91ec-69bf3e026a5c",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/22d93d87-8db2-4877-a3aa-cdceba74b760",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/63761546-1ef1-4ebc-94d1-8ced4e55773a",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/d9099a54-b03a-4d1d-8e8d-9cc372a7b5c2",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/17f27b05-a520-4f3a-b045-e6216d426437",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/e1fc45a4-bd88-498a-8ead-0e5f6844475c",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/5b30279a-c3a3-4c89-8aa2-5c429b8341a7",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/7334ea02-871a-498c-8ec9-d9665fac103b",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/04234172-50fb-41ad-b4f3-2a5683bb3652",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/a074fc2c-adac-4ccf-82b6-7b05e50c0168",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/452d3a98-fbb8-4ab9-a6e1-5368ce5a6a55",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/5133450a-2472-45da-9cdc-6ee4fc6ebd40",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/c153f4e1-c76a-4906-8f68-fcb87ad165d7",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/bc3518b3-35dd-41f7-9e65-12095db7454e",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/b15d9bb4-aecf-4ec2-9acf-3256c25b948d",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/1f438abf-6a24-476d-b4fb-2d47133e87d8",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    },
+    {
+      "name": "projects/csci-599-hw3/locations/us-west1/operations/53934fba-5197-465f-9703-2da8c8b12c4b",
+      "done": true,
+      "metadata": {
+        "createTime": "2026-11-02T08:54:04.911682Z"
+      }
+    }
+  ]
+}

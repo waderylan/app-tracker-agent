@@ -1,0 +1,25 @@
+{
+  "requested_at": "2026-11-11T21:23:51.200Z",
+  "hypothesis": "Completed configuration/tool/auth checks plus platform startup-probe exhaustion support transient cold-start latency, rather than an established configuration/auth failure. Test one resumption on the verified image/snapshot without extending any deadline.",
+  "failed_boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "start_requests": 0,
+  "snapshot": {
+    "v": 1,
+    "ts": "2026-11-11T21:23:55.988Z",
+    "probe": "sigterm_flush",
+    "outcome": "ok",
+    "boot_id": "ac8ad20d-5982-4ce2-8e28-4a067603df26",
+    "stop_requested_at": "2026-11-11T19:45:10.578Z",
+    "shutdown_completed_at": "2026-11-11T19:45:33.276Z",
+    "elapsed_ms": 22698,
+    "snapshot_path": "snapshots/2026-11-11T19-45-31-845Z-ac8ad20d-5982-4ce2-8e28-4a067603df26-88dfb0a0-2639-4a32-8517-510fae03647b",
+    "logs_path": "logs/ac8ad20d-5982-4ce2-8e28-4a067603df26/2026-11-11T19-45-33-041Z-6785eda6-4e8d-4458-9a99-888b6b7e823d",
+    "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs"
+  },
+  "status": "FAIL",
+  "error": "stop 400",
+  "completed_at": "2026-11-11T21:23:56.351Z",
+  "elapsed_ms": 7771
+}

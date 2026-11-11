@@ -1,0 +1,307 @@
+{
+  "ts": "2026-11-11T21:22:19.121Z",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "74",
+  "terminal_condition": {
+    "type": "Running",
+    "state": "CONDITION_FAILED",
+    "message": "Deadline exceeded. Instance failed to start within expected timeframe, system will retry.",
+    "lastTransitionTime": "2026-11-11T19:56:50.020222Z"
+  },
+  "health": [
+    {
+      "path": "/startupz",
+      "status": 404
+    },
+    {
+      "path": "/readyz",
+      "status": 404
+    }
+  ],
+  "entries": [
+    {
+      "ts": "2026-11-11T19:45:33.365268Z",
+      "event": "shutdown_complete",
+      "boot": "ac8ad20d-5982-4ce2-8e28-4a067603df26",
+      "keys": [
+        "event",
+        "ts",
+        "boot_id",
+        "v"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:48:58.192751Z",
+      "event": "state_restored",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "keys": [
+        "ts",
+        "event",
+        "restored",
+        "boot_id",
+        "v"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:48:58.355040Z",
+      "event": "runtime_probe",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "memory_usage": "unavailable",
+      "memory_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "keys": [
+        "state_realpath",
+        "uid",
+        "boot_id",
+        "state_fs_type",
+        "cpu_usage",
+        "gid",
+        "event",
+        "cpu_limit",
+        "v",
+        "ts",
+        "memory_usage",
+        "memory_limit"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:48:58.472963Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "configuration",
+      "keys": [
+        "stage",
+        "v",
+        "event",
+        "boot_id",
+        "ts"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:48:59.879378Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "google_credentials",
+      "keys": [
+        "ts",
+        "v",
+        "boot_id",
+        "stage",
+        "event"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:49:01.005364Z",
+      "event": "google_credentials_ready",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "keys": [
+        "client",
+        "ts",
+        "event",
+        "v",
+        "boot_id"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:49:01.135354Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "tailscale",
+      "keys": [
+        "ts",
+        "v",
+        "event",
+        "boot_id",
+        "stage"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:49:04.114319Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "config_validation",
+      "keys": [
+        "stage",
+        "event",
+        "v",
+        "ts",
+        "boot_id"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:49:04.243541Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "gateway_startup",
+      "keys": [
+        "stage",
+        "boot_id",
+        "event",
+        "ts",
+        "v"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:53:11.673119Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "background_jobs",
+      "keys": [
+        "boot_id",
+        "event",
+        "stage",
+        "ts",
+        "v"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:53:12.177607Z",
+      "event": "runtime_probe",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "memory_usage": "unavailable",
+      "memory_limit": "unavailable",
+      "cpu_usage": "unavailable",
+      "keys": [
+        "boot_id",
+        "uid",
+        "state_realpath",
+        "gid",
+        "memory_usage",
+        "memory_limit",
+        "v",
+        "state_fs_type",
+        "ts",
+        "cpu_limit",
+        "event",
+        "cpu_usage"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:53:59.973779Z",
+      "event": "background_job_inventory",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "keys": [
+        "boot_id",
+        "event",
+        "ts",
+        "jobs",
+        "v",
+        "inventory_keys"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:54:00.473666Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "session_creation",
+      "keys": [
+        "stage",
+        "event",
+        "ts",
+        "boot_id",
+        "v"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:54:35.873736Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "effective_tools",
+      "keys": [
+        "ts",
+        "v",
+        "event",
+        "boot_id",
+        "stage"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:54:56.473567Z",
+      "event": "effective_tool_inventory",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "keys": [
+        "tools",
+        "model",
+        "inventory_keys",
+        "event",
+        "boot_id",
+        "ts",
+        "v"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:54:56.673133Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "oauth_inference",
+      "keys": [
+        "stage",
+        "event",
+        "v",
+        "boot_id",
+        "ts"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:56:47.474821Z",
+      "event": "oauth_probe_result",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "status": "ok",
+      "probe_results": [
+        {
+          "status": "ok",
+          "result_keys": [
+            "profileId",
+            "label",
+            "status",
+            "latencyMs"
+          ]
+        }
+      ],
+      "keys": [
+        "boot_id",
+        "status",
+        "provider",
+        "event",
+        "result_keys",
+        "v",
+        "results",
+        "ts"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:56:47.936736Z",
+      "event": "startup_step",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "maintenance_jobs",
+      "keys": [
+        "stage",
+        "event",
+        "boot_id",
+        "v",
+        "ts"
+      ]
+    },
+    {
+      "ts": "2026-11-11T19:56:51.176351Z",
+      "event": "boot_failed",
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "stage": "maintenance_jobs",
+      "error": "startup_check_failed",
+      "detail": "Gateway supervisor disconnected",
+      "timed_out": false,
+      "keys": [
+        "boot_id",
+        "stage",
+        "v",
+        "error",
+        "detail",
+        "ts",
+        "event",
+        "timed_out"
+      ]
+    }
+  ],
+  "truncated": false
+}

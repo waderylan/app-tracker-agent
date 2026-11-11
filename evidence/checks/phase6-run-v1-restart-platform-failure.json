@@ -1,0 +1,48 @@
+{
+  "ts": "2026-11-11T21:22:49.430Z",
+  "entries": [
+    {
+      "ts": "2026-11-11T19:45:30.459473Z",
+      "log": "projects/csci-599-hw3/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+      "severity": "INFO",
+      "text": "Shutting down user disabled instance",
+      "detail": ""
+    },
+    {
+      "ts": "2026-11-11T19:49:18.523002Z",
+      "log": "projects/csci-599-hw3/logs/run.googleapis.com%2Frequests",
+      "severity": "ERROR",
+      "text": "The request was aborted after waiting too long for an available instance. Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#abort-request",
+      "detail": ""
+    },
+    {
+      "ts": "2026-11-11T19:49:28.640543Z",
+      "log": "projects/csci-599-hw3/logs/run.googleapis.com%2Frequests",
+      "severity": "ERROR",
+      "text": "The request was aborted after waiting too long for an available instance. Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#abort-request",
+      "detail": ""
+    },
+    {
+      "ts": "2026-11-11T19:56:50.037066Z",
+      "log": "projects/csci-599-hw3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+      "severity": "ERROR",
+      "text": "",
+      "detail": ""
+    },
+    {
+      "ts": "2026-11-11T19:56:50.526175Z",
+      "log": "projects/csci-599-hw3/logs/run.googleapis.com%2Frequests",
+      "severity": "ERROR",
+      "text": "",
+      "detail": ""
+    },
+    {
+      "ts": "2026-11-11T19:56:51.172609Z",
+      "log": "projects/csci-599-hw3/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+      "severity": "ERROR",
+      "text": "Default STARTUP HTTP probe failed 120 times consecutively for container \"assistant\" on port 8080 path \"/startupz\". The instance was not started.\nHTTP request returned status 503 Service Unavailable.\nContents: starting",
+      "detail": ""
+    }
+  ],
+  "truncated": false
+}
