@@ -1,0 +1,63 @@
+{
+  "ts": "2026-11-11T02:05:50.719Z",
+  "model": "gemma4:e4b",
+  "expected": "Best, William",
+  "messages": [
+    {
+      "role": "system",
+      "chars": 18438,
+      "contains_current": true,
+      "contains_seed": true,
+      "contains_precedence": true
+    },
+    {
+      "role": "user",
+      "chars": 98,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    },
+    {
+      "role": "assistant",
+      "chars": 2,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    },
+    {
+      "role": "tool",
+      "chars": 677,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    },
+    {
+      "role": "assistant",
+      "chars": 2,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    },
+    {
+      "role": "tool",
+      "chars": 2709,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    },
+    {
+      "role": "assistant",
+      "chars": 2,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    },
+    {
+      "role": "tool",
+      "chars": 58,
+      "contains_current": false,
+      "contains_seed": false,
+      "contains_precedence": false
+    }
+  ]
+}

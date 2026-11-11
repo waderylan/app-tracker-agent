@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-11-11T02:25:13.230Z",
+  "environment": "pinned OpenClaw Docker, actual laptop Gemma, isolated fixture state",
+  "real_google_writes": 0,
+  "real_telegram_sends": 0,
+  "checks": {
+    "explicit_owner_write": false
+  },
+  "status": "FAIL",
+  "error": "Native owner preference write was not accepted",
+  "finished_at": "2026-11-11T02:28:51.104Z"
+}

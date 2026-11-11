@@ -1,0 +1,14 @@
+{
+  "status": "FAILURE_DIAGNOSTIC",
+  "source_commit": "007aa9f",
+  "request_id": "6f54a194-66ab-4796-8ce8-21a0ffc2cb27",
+  "question": "Which email sign-off do I prefer? Reply with just the saved sign-off.",
+  "successful_tools": [
+    "jobs_get",
+    "kb_propose"
+  ],
+  "reply": "The saved sign-off is \"Best, William\".",
+  "incorrect_proposal": "k6jyy7",
+  "owner_cleanup": "Actual Telegram /forget k6jyy7 sent and acknowledged on 2026-11-10 at 18:11 America/Los_Angeles.",
+  "wire_evidence": "evidence/checks/phase6-fixes-memory-wire.json"
+}

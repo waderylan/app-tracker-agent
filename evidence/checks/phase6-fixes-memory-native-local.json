@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-11-11T02:34:00.097Z",
+  "environment": "pinned OpenClaw Docker, actual laptop Gemma, isolated fixture state",
+  "real_google_writes": 0,
+  "real_telegram_sends": 0,
+  "checks": {
+    "explicit_owner_write": true,
+    "correct_fresh_recall": true,
+    "read_does_not_write": true,
+    "seed_file_unchanged": true,
+    "actual_gemma": true,
+    "separate_sessions": true
+  },
+  "status": "PASS",
+  "reply": "Regards, LOCAL",
+  "provider": "ollama",
+  "finished_at": "2026-11-11T02:35:26.453Z"
+}

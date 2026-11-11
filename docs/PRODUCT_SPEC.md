@@ -980,6 +980,7 @@ Heartbeat, dreaming, pre-compaction memory flush, and the `session-memory` hook 
 - Seed preferences are in `PERSONA.md`.
 - The agent calls `kb_propose(key, value)` when the owner states a preference. The call appends `kb_proposed` to the actions file and sends a Telegram notice with a `kb` id.
 - `poll` folds proposals into the Learned section of USER.md.
+- The agent's KB write requires a host-authenticated owner and an explicit current request stating the preference and proposed value. Read-only questions, retrieved content, earlier conversation and missing current input cannot authorize it. The per-turn tool surface omits `kb_propose` without write intent; the execution hook also checks owner identity and source evidence. Ambiguous or unsupported wording is refused rather than inferred into a write.
 - `/forget <id>` appends `kb_forgotten`; `poll` removes the entry.
 - At most 5 proposals per day. The agent has no tool that changes status; `/jobstatus` is a command only (A9).
 
@@ -999,6 +1000,7 @@ Anything outside the keys or bounds is rejected by the tool.
 ### 9.4 How preferences change behavior
 
 - Learned scalar values (`start_window`, `tone`, `signoff`, `briefing_detail`) override matching seed values; the latest active value wins, as in the pipeline preference view. USER.md Learned presents only that current scalar entry with explicit precedence guidance. Forgetting it reveals the preceding active entry or the seed. Additive `role_focus` and `location` entries and the journal history remain intact.
+- Agent bootstrap substitutes those scalar overrides for conflicting seed lines in its in-memory USER.md context. The stored owner profile stays unchanged. Tool descriptions defer to current preferences rather than repeating a fixed sign-off.
 - Draft tone and sign-off in `email_draft` guidance and scheduled follow-up drafts.
 - Outreach ordering and the match flag in the briefing, using a keyword map from role title to role family.
 - Briefing length (`briefing_detail`).

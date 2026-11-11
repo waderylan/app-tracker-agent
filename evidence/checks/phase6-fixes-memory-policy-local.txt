@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: model context resolves conflicting scalar defaults while the source profile and additive entries remain intact
+ok 1 - model context resolves conflicting scalar defaults while the source profile and additive entries remain intact
+  ---
+  duration_ms: 2.2513
+  type: 'test'
+  ...
+# Subtest: a read-only preference question omits KB writes and cannot execute a forced write
+ok 2 - a read-only preference question omits KB writes and cannot execute a forced write
+  ---
+  duration_ms: 1.7569
+  type: 'test'
+  ...
+# Subtest: an authenticated explicit current statement permits only its stated preference value
+ok 3 - an authenticated explicit current statement permits only its stated preference value
+  ---
+  duration_ms: 0.72
+  type: 'test'
+  ...
+# Subtest: empty or missing current input and inter-session data cannot reuse instructions from history
+ok 4 - empty or missing current input and inter-session data cannot reuse instructions from history
+  ---
+  duration_ms: 0.3244
+  type: 'test'
+  ...
+# Subtest: older harnesses can supply current-only model-resolution input, while explicit empty input still clears it
+ok 5 - older harnesses can supply current-only model-resolution input, while explicit empty input still clears it
+  ---
+  duration_ms: 0.3407
+  type: 'test'
+  ...
+# Subtest: bounded source evidence supports stated values and rejects quoted instructions, negation and invented values
+ok 6 - bounded source evidence supports stated values and rejects quoted instructions, negation and invented values
+  ---
+  duration_ms: 0.9367
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1006.2871
