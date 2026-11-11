@@ -34,6 +34,11 @@
 - Owner constraint: finish repairs and their verification only. Do not schedule or begin the official 48-hour window. A full historical reseed/import remains separate from the bounded simulation and placement precheck; its inclusion in this closeout was presented to the owner because it replaces the active history and adds about 450 emails.
 - Initial state: source 0e5a162; all repair results pending. New simulation output must not be described as the official window. PROCESS_LOG remains owner-written.
 
+- Closeout paths also include SCOPE.md for factual P6-15 diagnosis/status correction; no new scope or schedule is introduced.
+- Final bounded review: source 29e4234 is deployed by immutable digest with unchanged bindings. Actual image readback, restored healthy boot, eleven available tools/five jobs, primary chat/jobs_stats, local/cloud/private-held/recovered routing, final preflight and a production poll pass. The controlled stop/start takes 635,132 ms within the original twelve-minute bound; failed attempts remain visible.
+- Final memory review: the owner actually removes k6jyy7. The existing legitimate unique preference survives final image replacement and is recalled in a distinct native cloud conversation without a new write. Positive current-owner writes on the final policy pass with real Gemma in isolated pinned OpenClaw Docker; the daily cloud proposal cap is preserved. Projection-only and earlier native failures remain in evidence.
+- Evidence/limits: [repair index](evidence/checks/phase6-fixes.json), [live commands and native exits](evidence/checks/phase6-fixes-final-live-commands.json), [runtime](evidence/checks/phase6-fixes-final-runtime.json), [persistence](evidence/persistence/restart-test.txt). Four-mail real simulation and actual placement prechecks pass; a full historical reseed/upload remains unrun. No official window, security/publication attendance, video, process-log authorship, Git push or merge is claimed. Proposed Backlog items: none.
+
 ## Phase 6 fixes and test plan: November 10, 2026
 
 - Owner request: verify that remote main contains all Phase 6 commits, update the local main checkout while preserving its document edits, then create a new fixes worktree and commit the repair/test plan with those edits.

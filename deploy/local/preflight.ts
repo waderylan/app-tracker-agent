@@ -1,10 +1,10 @@
-// Preflight before the 48-hour window (PRODUCT_SPEC 12.2, L52): read-only checks of the running
+// Preflight before the 48-hour window (PRODUCT_SPEC 12.2, L52): checks of the running
 // system, each with a UTC time and PASS or FAIL. The window starts only when every line passes.
 //
 //   node deploy/local/preflight.ts [--out path]
 //
-// Evidence: evidence/48h-run/preflight.txt. It sends one short local inference through the
-// tunnel and reads logs and settings; it changes nothing. No secret value is printed.
+// Evidence: evidence/48h-run/preflight.txt. It sends local inference through the tunnel and
+// a primary-model agent turn, and reads logs/settings. It does not start the window. No secret value is printed.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

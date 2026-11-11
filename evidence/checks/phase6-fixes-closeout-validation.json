@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-11T03:20:04.536Z",
+  "branch": "phase/6-fixes",
+  "deployed_source": "29e4234",
+  "files_scanned": 28,
+  "secret_values_checked": 7,
+  "relative_links_checked": 130,
+  "main_clean": true,
+  "official_window": "NOT_STARTED",
+  "full_reseed": "NOT_RUN",
+  "failures": [],
+  "status": "PASS"
+}

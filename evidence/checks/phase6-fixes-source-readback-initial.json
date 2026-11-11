@@ -1,0 +1,65 @@
+{
+  "ts": "2026-11-11T03:17:35.218Z",
+  "source_commit": "29e4234",
+  "operator_helper_commit": "85b2bb7",
+  "source_hashes": {
+    "plugin/memory.ts": "155fbbc40c225e10485aa13188338076298511fb1e7519ed7fdf46d1e6445708",
+    "pipeline/src/core/kb.ts": "3746fc3cdc8b485aaf43339f323be6a9c84bc41c1fbc98f7830f2491163c09ae",
+    "plugin/service.ts": "5874ef1271aa806cf0a55c1e09fac6cb6804779c56a69d8b6853bbad5472f2b2",
+    "pipeline/src/adapters/sources.ts": "cbcef340543a304b7f112fb14f2b3dc0ac378575253c2d8a705eddc5cde421f2",
+    "pipeline/src/mailmeta.ts": "ec08ea8bdadf2ad7ec10339fd2fc95d08ef38fefe8c2314e24bd0ca68a0cbc86",
+    "deploy/openclaw.template.json": "789daca663dac922a53322c48ded2b932ffbb84b257d30d9a107944c221dc691",
+    "deploy/boot.ts": "dd76af253d473056be185d9bcc4c4f53e2b9547777c77306668865b4cef17d60",
+    "deploy/gateway.ts": "aacfb53aeb97e500997a4921815b64be9850afe9996cce170febef358f20abc7"
+  },
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+  "generation": "64",
+  "healthy_at": "2026-11-11T03:08:35.858358Z",
+  "post_restart_poll": {
+    "v": 1,
+    "ts": "2026-11-11T03:11:25.362Z",
+    "run_id": "dd2d9c02-55f9-49ca-bb79-af39d85a93e9",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "checks": {
+    "source_hashes": false,
+    "actual_image": true,
+    "running": true,
+    "bindings_unchanged": true,
+    "state_restored": true,
+    "healthy": true,
+    "public_ready": true,
+    "eleven_available_tools": true,
+    "five_command_jobs": true,
+    "primary_inference": true,
+    "grader_ready": true,
+    "cloud_probes_complete": true,
+    "post_restart_poll": true,
+    "zero_backlog": true
+  },
+  "status": "FAIL",
+  "diagnosis": "Exact deployed bytes match the Windows build context. Context and Git blobs match after CRLF-to-LF conversion only; the initial raw Git-blob comparison did not account for build-context line endings.",
+  "native_exit": 1
+}

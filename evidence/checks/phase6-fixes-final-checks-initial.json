@@ -1,0 +1,13 @@
+{
+  "ts": "2026-11-11T03:14:47.324464+00:00",
+  "command": [
+    "node",
+    "scratch/fixes/final-checks.ts"
+  ],
+  "native_exit": 1,
+  "failed_stage": "optional historical preflight backup",
+  "cause": "No preflight.txt exists in this worktree; copyFileSync raised ENOENT before remaining checks started.",
+  "routing_check_native_exit": 0,
+  "correction": "Copy historical evidence only if it exists; preserve completed routing receipt and run only remaining checks.",
+  "application_failure": false
+}

@@ -1,0 +1,60 @@
+{
+  "source_commit": "29e4234",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "previous_attempts": [
+    {
+      "name": "runtime",
+      "command": [
+        "node",
+        "scratch/fixes/final-runtime.ts"
+      ],
+      "started_at": "2026-11-11T03:17:12.082Z",
+      "finished_at": "2026-11-11T03:17:35.242Z",
+      "native_exit": 1
+    }
+  ],
+  "commands": [
+    {
+      "name": "routing",
+      "command": [
+        "node",
+        "deploy/local/live-routing-check.ts"
+      ],
+      "started_at": "2026-11-11T03:11:47.435Z",
+      "finished_at": "2026-11-11T03:14:20.051Z",
+      "native_exit": 0
+    },
+    {
+      "name": "primary-stats",
+      "command": [
+        "node",
+        "scratch/fixes/stats-final.ts"
+      ],
+      "started_at": "2026-11-11T03:14:47.596Z",
+      "finished_at": "2026-11-11T03:15:10.560Z",
+      "native_exit": 0
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "node",
+        "deploy/local/preflight.ts",
+        "--out",
+        "evidence/48h-run/preflight.txt"
+      ],
+      "started_at": "2026-11-11T03:14:47.573Z",
+      "finished_at": "2026-11-11T03:17:12.081Z",
+      "native_exit": 0
+    },
+    {
+      "name": "runtime",
+      "command": [
+        "node",
+        "scratch/fixes/final-runtime.ts"
+      ],
+      "started_at": "2026-11-11T03:18:27.164Z",
+      "finished_at": "2026-11-11T03:18:41.790Z",
+      "native_exit": 0
+    }
+  ]
+}

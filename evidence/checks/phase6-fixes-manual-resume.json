@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-11-11T00:58:44.528Z",
+  "ts": "2026-11-11T00:59:10.187Z",
+  "scope": "manual recovery after recorded automated snapshot-verification failure",
+  "snapshot": {
+    "v": 1,
+    "ts": "2026-11-11T00:59:09.489Z",
+    "probe": "sigterm_flush",
+    "outcome": "ok",
+    "boot_id": "1d917037-0c10-41a4-a044-30974327f9d9",
+    "stop_requested_at": "2026-11-11T00:50:56.614Z",
+    "shutdown_completed_at": "2026-11-11T00:51:26.520Z",
+    "elapsed_ms": 29906,
+    "snapshot_path": "snapshots/2026-11-11T00-51-25-199Z-1d917037-0c10-41a4-a044-30974327f9d9-625b978e-4a2a-4077-b89c-e231f421149a",
+    "logs_path": "logs/1d917037-0c10-41a4-a044-30974327f9d9/2026-11-11T00-51-26-337Z-81b6a2f5-9b5f-416f-b48b-2a22d2d75ee2",
+    "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs"
+  },
+  "start_http": 200,
+  "readiness": "PASS",
+  "status": "RECOVERED_MANUALLY",
+  "boot_id": "c181538f-6b2b-4c8b-b686-0061531c5c98",
+  "healthy_at": "2026-11-11T01:08:49.231Z",
+  "grader_access_ready_at": "2026-11-11T01:08:49.435Z",
+  "cloud_probes_complete_at": "2026-11-11T01:09:07.272Z",
+  "limitation": "Manual recovery does not change the failed automated restart result; the first accepted start request left the instance stopped, and a second request at 01:03:10Z produced this boot."
+}

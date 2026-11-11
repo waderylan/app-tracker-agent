@@ -1,0 +1,37 @@
+{
+  "ts": "2026-11-11T03:09:09.656Z",
+  "source_commit": "29e4234",
+  "scope": "operator-invoked deployed production poll",
+  "event": "job_completed",
+  "job": "poll",
+  "skipped": false,
+  "run_id": "41a4f46e-1e3b-4001-b1c9-733e23883d21",
+  "summary": {
+    "v": 1,
+    "ts": "2026-11-11T03:09:09.454Z",
+    "run_id": "41a4f46e-1e3b-4001-b1c9-733e23883d21",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "seeding": false
+}

@@ -1,0 +1,130 @@
+{
+  "ts": "2026-11-11T03:18:41.762Z",
+  "source_commit": "29e4234",
+  "operator_helper_commit": "85b2bb7",
+  "source_hashes": {
+    "plugin/memory.ts": "155fbbc40c225e10485aa13188338076298511fb1e7519ed7fdf46d1e6445708",
+    "pipeline/src/core/kb.ts": "3746fc3cdc8b485aaf43339f323be6a9c84bc41c1fbc98f7830f2491163c09ae",
+    "plugin/service.ts": "5874ef1271aa806cf0a55c1e09fac6cb6804779c56a69d8b6853bbad5472f2b2",
+    "pipeline/src/adapters/sources.ts": "cbcef340543a304b7f112fb14f2b3dc0ac378575253c2d8a705eddc5cde421f2",
+    "pipeline/src/mailmeta.ts": "ec08ea8bdadf2ad7ec10339fd2fc95d08ef38fefe8c2314e24bd0ca68a0cbc86",
+    "deploy/openclaw.template.json": "789daca663dac922a53322c48ded2b932ffbb84b257d30d9a107944c221dc691",
+    "deploy/boot.ts": "dd76af253d473056be185d9bcc4c4f53e2b9547777c77306668865b4cef17d60",
+    "deploy/gateway.ts": "aacfb53aeb97e500997a4921815b64be9850afe9996cce170febef358f20abc7"
+  },
+  "source_readback": {
+    "plugin/memory.ts": {
+      "deployed_sha256": "155fbbc40c225e10485aa13188338076298511fb1e7519ed7fdf46d1e6445708",
+      "build_context_sha256": "155fbbc40c225e10485aa13188338076298511fb1e7519ed7fdf46d1e6445708",
+      "git_lf_sha256": "025445e7179f652dedec669994bbe9f753efb230c22d45191117855fb34b3a40",
+      "context_lf_sha256": "025445e7179f652dedec669994bbe9f753efb230c22d45191117855fb34b3a40",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "pipeline/src/core/kb.ts": {
+      "deployed_sha256": "3746fc3cdc8b485aaf43339f323be6a9c84bc41c1fbc98f7830f2491163c09ae",
+      "build_context_sha256": "3746fc3cdc8b485aaf43339f323be6a9c84bc41c1fbc98f7830f2491163c09ae",
+      "git_lf_sha256": "2979d564959c5cb3ca78a9f6dada2c4ee320d17fc631f0d555c09e59270edd36",
+      "context_lf_sha256": "2979d564959c5cb3ca78a9f6dada2c4ee320d17fc631f0d555c09e59270edd36",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "plugin/service.ts": {
+      "deployed_sha256": "5874ef1271aa806cf0a55c1e09fac6cb6804779c56a69d8b6853bbad5472f2b2",
+      "build_context_sha256": "5874ef1271aa806cf0a55c1e09fac6cb6804779c56a69d8b6853bbad5472f2b2",
+      "git_lf_sha256": "14de44113d23277ed4498e5ff225119c4e66144eab0397c24241cdcd934988e3",
+      "context_lf_sha256": "14de44113d23277ed4498e5ff225119c4e66144eab0397c24241cdcd934988e3",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "pipeline/src/adapters/sources.ts": {
+      "deployed_sha256": "cbcef340543a304b7f112fb14f2b3dc0ac378575253c2d8a705eddc5cde421f2",
+      "build_context_sha256": "cbcef340543a304b7f112fb14f2b3dc0ac378575253c2d8a705eddc5cde421f2",
+      "git_lf_sha256": "080fe5ad1a6931b1fca3ae6911941c4ccf485543621cca40c0abf66169827f5d",
+      "context_lf_sha256": "080fe5ad1a6931b1fca3ae6911941c4ccf485543621cca40c0abf66169827f5d",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "pipeline/src/mailmeta.ts": {
+      "deployed_sha256": "ec08ea8bdadf2ad7ec10339fd2fc95d08ef38fefe8c2314e24bd0ca68a0cbc86",
+      "build_context_sha256": "ec08ea8bdadf2ad7ec10339fd2fc95d08ef38fefe8c2314e24bd0ca68a0cbc86",
+      "git_lf_sha256": "2e5c5ddeb921437d61aa80d9e39271568d5934d949c042b75261040437331116",
+      "context_lf_sha256": "2e5c5ddeb921437d61aa80d9e39271568d5934d949c042b75261040437331116",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "deploy/openclaw.template.json": {
+      "deployed_sha256": "789daca663dac922a53322c48ded2b932ffbb84b257d30d9a107944c221dc691",
+      "build_context_sha256": "789daca663dac922a53322c48ded2b932ffbb84b257d30d9a107944c221dc691",
+      "git_lf_sha256": "8310da9ef1932c39ad61ca91d7acca26708885bf4e36fc372438f1c04a3efb67",
+      "context_lf_sha256": "8310da9ef1932c39ad61ca91d7acca26708885bf4e36fc372438f1c04a3efb67",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "deploy/boot.ts": {
+      "deployed_sha256": "dd76af253d473056be185d9bcc4c4f53e2b9547777c77306668865b4cef17d60",
+      "build_context_sha256": "dd76af253d473056be185d9bcc4c4f53e2b9547777c77306668865b4cef17d60",
+      "git_lf_sha256": "124ad8267e0df8246a723500b773609cf77981ac92fc9902e17d0d1bf92c8a0d",
+      "context_lf_sha256": "124ad8267e0df8246a723500b773609cf77981ac92fc9902e17d0d1bf92c8a0d",
+      "exact_build_match": true,
+      "git_text_match": true
+    },
+    "deploy/gateway.ts": {
+      "deployed_sha256": "aacfb53aeb97e500997a4921815b64be9850afe9996cce170febef358f20abc7",
+      "build_context_sha256": "aacfb53aeb97e500997a4921815b64be9850afe9996cce170febef358f20abc7",
+      "git_lf_sha256": "decfdd3458bffd49ada907b0778e6acb376282ce718357cf513f61274b8ebd45",
+      "context_lf_sha256": "decfdd3458bffd49ada907b0778e6acb376282ce718357cf513f61274b8ebd45",
+      "exact_build_match": true,
+      "git_text_match": true
+    }
+  },
+  "source_hash_policy": "Exact deployed bytes equal build context; context matches Git commit after CRLF-to-LF conversion only.",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+  "generation": "64",
+  "healthy_at": "2026-11-11T03:08:35.858358Z",
+  "post_restart_poll": {
+    "v": 1,
+    "ts": "2026-11-11T03:11:25.362Z",
+    "run_id": "dd2d9c02-55f9-49ca-bb79-af39d85a93e9",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "checks": {
+    "source_hashes": true,
+    "actual_image": true,
+    "running": true,
+    "bindings_unchanged": true,
+    "state_restored": true,
+    "healthy": true,
+    "public_ready": true,
+    "eleven_available_tools": true,
+    "five_command_jobs": true,
+    "primary_inference": true,
+    "grader_ready": true,
+    "cloud_probes_complete": true,
+    "post_restart_poll": true,
+    "zero_backlog": true
+  },
+  "status": "PASS"
+}

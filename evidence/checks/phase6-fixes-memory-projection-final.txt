@@ -1,0 +1,84 @@
+TAP version 13
+# (node:37360) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
+ok 1 - actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
+  ---
+  duration_ms: 498.986
+  type: 'test'
+  ...
+# Subtest: weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
+ok 2 - weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
+  ---
+  duration_ms: 942.7634
+  type: 'test'
+  ...
+# Subtest: agent context shows one current scalar override without dropping additive preferences or history
+ok 3 - agent context shows one current scalar override without dropping additive preferences or history
+  ---
+  duration_ms: 36.9833
+  type: 'test'
+  ...
+# Subtest: forgetting the current scalar reveals its prior active value, then falls back to the seed
+ok 4 - forgetting the current scalar reveals its prior active value, then falls back to the seed
+  ---
+  duration_ms: 44.8685
+  type: 'test'
+  ...
+# (node:21740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
+ok 5 - processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
+  ---
+  duration_ms: 1145.2706
+  type: 'test'
+  ...
+# (node:52924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+ok 6 - bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+  ---
+  duration_ms: 1136.1987
+  type: 'test'
+  ...
+# Subtest: Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+ok 7 - Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+  ---
+  duration_ms: 252.9655
+  type: 'test'
+  ...
+# Subtest: fresh workspaces and the original heading-only USER placeholder receive the seed profile
+ok 8 - fresh workspaces and the original heading-only USER placeholder receive the seed profile
+  ---
+  duration_ms: 139.0827
+  type: 'test'
+  ...
+# Subtest: existing approval instructions migrate without replacing owner rules or Learned memory
+ok 9 - existing approval instructions migrate without replacing owner rules or Learned memory
+  ---
+  duration_ms: 133.3147
+  type: 'test'
+  ...
+# (node:45620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
+ok 10 - actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
+  ---
+  duration_ms: 521.4987
+  type: 'test'
+  ...
+# Subtest: seeding cannot send a briefing or recap or create a daily sent marker
+ok 11 - seeding cannot send a briefing or recap or create a daily sent marker
+  ---
+  duration_ms: 15.7243
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6033.4756

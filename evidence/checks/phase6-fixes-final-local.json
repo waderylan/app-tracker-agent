@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-11-11T01:26:42.851Z",
+  "finished_at": "2026-11-11T01:27:30.481Z",
+  "source_commit": "85b2bb7759c93c8ce86d2492efdd502dc6428936",
+  "command": [
+    "node",
+    "--test",
+    "tests/sim-advance/window-run.test.ts",
+    "tests/sim-advance/live-cli.test.ts",
+    "tests/config/config.test.ts",
+    "tests/cloud/preflight.test.ts",
+    "tests/cloud/planned-restart.test.ts",
+    "tests/cloud/snapshot-download.test.ts",
+    "tests/cloud/cloud.test.ts",
+    "tests/sources/sources.test.ts",
+    "tests/poll-fixture/poll-fixture.test.ts",
+    "tests/persistence/memory-conversation.test.ts",
+    "tests/boot/session-admission.test.ts",
+    "tests/phase3/tools-calendar.test.ts",
+    "tests/agent-route/agent-route.test.ts",
+    "tests/agent-route/routing-hooks.test.ts"
+  ],
+  "native_exit": 0,
+  "signal": null,
+  "status": "PASS"
+}

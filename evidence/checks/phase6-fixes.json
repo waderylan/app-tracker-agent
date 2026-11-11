@@ -1,0 +1,132 @@
+{
+  "recorded_at": "2026-11-11T03:18:58.446987Z",
+  "branch": "phase/6-fixes",
+  "status": "BOUNDED_VERIFICATION_PASS_WITH_LIMITS",
+  "official_48_hour_run": "NOT_STARTED",
+  "full_historical_reseed": "NOT_RUN",
+  "local_check": "evidence/checks/phase6-fixes-final-local.json",
+  "local_result": "PASS",
+  "local_native_exit": 0,
+  "repairs": [
+    {
+      "id": 1,
+      "name": "Separate simulation placement and validate before stop",
+      "commits": [
+        "414595b"
+      ],
+      "result": "LOCAL_AND_ACTUAL_PRECHECK_PASS",
+      "evidence": [
+        "evidence/checks/phase6-fixes-run-setup.txt",
+        "evidence/checks/phase6-fixes-placement-precheck.json"
+      ],
+      "limit": "Full historical reseed and active-root upload have not been run."
+    },
+    {
+      "id": 2,
+      "name": "Correct the 403 diagnosis and disable unintended utility inference",
+      "commits": [
+        "e74446e",
+        "d3aaf94"
+      ],
+      "result": "LIVE_PASS",
+      "evidence": [
+        "evidence/checks/phase6-fixes-primary-baseline.json",
+        "evidence/checks/primary-model-turn.txt"
+      ],
+      "limit": "The historical rejection names Luna; unintended utility routing is disabled. Fresh primary chat succeeds without fallback. Independent shared-user access remains untested."
+    },
+    {
+      "id": 3,
+      "name": "Verify shutdown files and record timed recovery",
+      "commits": [
+        "cb444c5",
+        "85b2bb7"
+      ],
+      "result": "TIMED_LIVE_PASS",
+      "evidence": [
+        "evidence/checks/phase6-fixes-restart-local.txt",
+        "evidence/checks/phase6-fixes-snapshot-download.json",
+        "evidence/48h-run/planned-restarts.jsonl"
+      ],
+      "limit": "Earlier failed automated attempt and manual recovery are preserved."
+    },
+    {
+      "id": 4,
+      "name": "Require fresh successful inference in preflight",
+      "commits": [
+        "5cc62b4"
+      ],
+      "result": "LOCAL_AND_LIVE_PASS",
+      "evidence": [
+        "evidence/checks/phase6-fixes-preflight-local.txt",
+        "evidence/checks/phase6-fixes-tailscale.json",
+        "evidence/48h-run/preflight.txt",
+        "evidence/routing/agent-routing-live.json"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Discover older newly visible inbox mail with bounded reads",
+      "commits": [
+        "33b52b8"
+      ],
+      "result": "LOCAL_AND_LIVE_PASS",
+      "evidence": [
+        "evidence/checks/phase6-fixes-mail-after.txt",
+        "evidence/checks/phase6-fixes-mail-google.json",
+        "evidence/checks/phase6-fixes-simulation.json"
+      ],
+      "limit": "Bounded operator-invoked simulation; not the operating window."
+    },
+    {
+      "id": 6,
+      "name": "Recall saved memory after restart in a separate conversation",
+      "commits": [
+        "7866110",
+        "007aa9f",
+        "29e4234"
+      ],
+      "result": "LOCAL_AND_LIVE_PASS",
+      "evidence": [
+        "evidence/checks/phase6-fixes-memory-local.txt",
+        "evidence/persistence/restart-test.txt",
+        "evidence/checks/phase6-fixes-memory-failure.json",
+        "evidence/checks/phase6-fixes-memory-projection-final.json",
+        "evidence/checks/phase6-fixes-memory-native-local.json",
+        "evidence/checks/phase6-fixes-deployment-policy.json"
+      ],
+      "limit": "The existing unique value is reused after the owner removed the unauthorized override. No new proposal bypasses the five-per-day cap; positive writes on the new policy are separately verified with actual Gemma in isolated Docker state."
+    }
+  ],
+  "additional_fixes": [
+    {
+      "name": "Avoid unrelated calendar reads in filtered job requests",
+      "commit": "264766d",
+      "result": "LOCAL_AND_LIVE_PASS",
+      "evidence": "evidence/checks/phase6-fixes-local-job-chat.json"
+    },
+    {
+      "name": "Retry the recognized restored-session startup conflict",
+      "commit": "a4fc997",
+      "result": "LOCAL_AND_LIVE_PASS",
+      "evidence": "evidence/checks/phase6-fixes-startup-recovery.json"
+    },
+    {
+      "name": "Prevent read-only chat from changing saved preferences",
+      "commit": "29e4234",
+      "result": "LOCAL_AND_LIVE_PASS",
+      "evidence": "evidence/checks/phase6-fixes-memory-native-local.json"
+    }
+  ],
+  "local_additional_check": "evidence/checks/phase6-fixes-memory-projection-final.json",
+  "deployed_source": "29e4234",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+  "live_commands": "evidence/checks/phase6-fixes-final-live-commands.json",
+  "limits": [
+    "No official 48-hour run or full historical reseed/upload was performed.",
+    "The real four-email simulation ran on d3aaf94. Mail discovery/classification/calendar code is unchanged; learned-preference projection and agent/startup handling changed.",
+    "Cloud recall reuses a preserved real teaching receipt to respect the five-proposal daily cap; positive writes on the final policy are verified with actual Gemma in isolated Docker.",
+    "Full Phase 6 acceptance, independent shared-user access, attended security checks, ClawHub, video and submission remain separate."
+  ]
+}

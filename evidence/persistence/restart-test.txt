@@ -1,7 +1,54 @@
-UTC 2026-11-09T22:04:29.562Z: online agent machines before: a3-agent
-taught the preference: sign-off Cheers, William
-UTC 2026-11-09T22:04:52.876Z: Learned entry present in bucket USER.md
-restart PASS: old boot 70086209-7cfb-47fa-ac0d-f87a88bf8e5d, new boot 0979100f-a2e4-4fc7-9c28-7ec611b70d40, state_restored true
-new conversation recalls the preference: true
-online agent machines after: a3-agent
+{
+  "ts": "2026-11-11T03:11:27.489Z",
+  "mode": "preserved real teaching receipt, verified image-replacement restart, fresh recall",
+  "value": "Regards, RWLRTJ",
+  "teaching_proposal": "ks0kv6",
+  "taught_at": "2026-11-11T01:48:31.983Z",
+  "teach_session": "agent:main:memory-teach-a5a35e7f-819b-4db8-adc2-2fa28eba810f",
+  "teach_session_id": "ef3d9a5c-9e63-4b77-8b08-2161dac08412",
+  "recall_session": "agent:main:check-7a27e71a-88fa-4c83-98a7-42fa6d30ccc7",
+  "recall_session_id": "a9029e56-829d-4b49-b8ac-47a35755406e",
+  "reply": "Regards, RWLRTJ",
+  "checks": {
+    "saved_before_restart": true,
+    "saved_after_restart": true,
+    "owner_profile_unchanged": true,
+    "separate_conversation": true,
+    "correct_recall": true,
+    "actual_local_model": true,
+    "no_write_tool": true,
+    "no_new_preference": true
+  },
+  "restart": {
+    "kind": "image_replacement",
+    "source_commit": "29e4234",
+    "started_at": "2026-11-11T03:01:38.022Z",
+    "old_boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+    "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+    "result": "PASS",
+    "new_boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+    "state_restored": true,
+    "healthy_at": "2026-11-11T03:08:35.858358Z",
+    "ready_at": "2026-11-11T03:08:55.885Z",
+    "snapshot": {
+      "v": 1,
+      "ts": "2026-11-11T03:03:43.209Z",
+      "probe": "sigterm_flush",
+      "outcome": "ok",
+      "boot_id": "218946bd-8a08-451b-bd86-dcf8298c6471",
+      "stop_requested_at": "2026-11-11T03:01:38.022Z",
+      "shutdown_completed_at": "2026-11-11T03:01:50.510Z",
+      "elapsed_ms": 12488,
+      "snapshot_path": "snapshots/2026-11-11T03-01-49-216Z-218946bd-8a08-451b-bd86-dcf8298c6471-1b3db16d-2ce8-4f91-9262-bb357de9013a",
+      "logs_path": "logs/218946bd-8a08-451b-bd86-dcf8298c6471/2026-11-11T03-01-50-315Z-f7199b28-96a3-42b5-8918-8bc38cb8eac6",
+      "limitation": "Receipt proves application flush completion; confirm actual Cloud Run SIGTERM and grace period from platform logs"
+    },
+    "bindings_unchanged": true,
+    "generation": "64",
+    "total_elapsed_ms": 437863,
+    "completed_at": "2026-11-11T03:08:55.886Z"
+  },
+  "status": "PASS",
+  "limit": "The existing unique value is reused after the owner removed the unauthorized override. No new proposal bypasses the five-per-day cap; positive writes on the new policy are separately verified with actual Gemma in isolated Docker state."
+}
 PASS

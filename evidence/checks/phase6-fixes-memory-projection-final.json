@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-11-11T01:53:04.367Z",
+  "finished_at": "2026-11-11T01:53:10.525Z",
+  "source_commit": "007aa9f",
+  "command": [
+    "node",
+    "--test",
+    "tests/persistence/learned-projection.test.ts",
+    "tests/phase3/tools-kb.test.ts",
+    "tests/phase3/workspace-upgrade.test.ts",
+    "tests/phase3/demo.test.ts",
+    "tests/briefing/briefing.test.ts",
+    "tests/recap/recap.test.ts"
+  ],
+  "native_exit": 0,
+  "status": "PASS"
+}

@@ -2,7 +2,7 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
-Last live check: **2026-11-11T00:45:37Z**. Source `a4fc997` (branch `phase/6-fixes`) runs at the immutable image below. Boot `1d917037-0c10-41a4-a044-30974327f9d9` restores saved state, passes startup and reports grader access ready. Actual imported-image readback and public readiness 200 pass, with allocation, identity, mounts, secret/environment bindings and restart policy unchanged ([readback](../evidence/checks/phase6-fixes-deployment-admission.json)). Repair-specific chat, simulation and restart/memory checks are separate. The earlier rehearsal is historical; the official 48-hour window has not started.
+Last live check: **2026-11-11T03:18:41.762Z**. Source `29e4234` (branch `phase/6-fixes`) runs at the immutable image below. Boot `7ede2fda-ddcf-432b-9353-25f62e59c05d` restores saved state and passes startup, real primary inference, tool/job inventory, grader access and public readiness. Allocation, identity, mounts, secret/environment bindings and restart policy are unchanged ([final runtime readback](../evidence/checks/phase6-fixes-final-runtime.json)). [The repair index](../evidence/checks/phase6-fixes.json) distinguishes passed bounded checks from remaining Phase 6 work. The official 48-hour window has not started.
 
 ## Current resources
 
@@ -21,16 +21,16 @@ Last live check: **2026-11-11T00:45:37Z**. Source `a4fc997` (branch `phase/6-fix
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Branch `phase/6-fixes`; the running image is built from commit `a4fc997`. |
-| Latest verified healthy boot | `1d917037-0c10-41a4-a044-30974327f9d9` |
+| Implementation checkout | Branch `phase/6-fixes`; the running image is built from commit `29e4234`. |
+| Latest verified healthy boot | `7ede2fda-ddcf-432b-9353-25f62e59c05d` |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:30e6a5293ebf762a9848530c6731f6fd5e124db02fe70b53ffc49ba987ca932a
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51
 ```
 
-The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image.
+The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image. Source readback compares exact deployed bytes with the saved build context, then compares that context with the commit allowing only CRLF-to-LF conversion. Windows build files use CRLF; a raw Git-blob hash alone gives a false mismatch. The readback receipt retains both hashes.
 
 The instance runs continuously, including idle time. Google describes its CPU allocation as shared capacity with bursting; configured CPU count does not measure continuously available dedicated cores. See [CPU allocation](https://docs.cloud.google.com/run/docs/configuring/instances/cpu) and the **Instances** section of [pricing](https://cloud.google.com/run/pricing).
 
@@ -43,7 +43,7 @@ The instance runs continuously, including idle time. Google describes its CPU al
 ## Gemma operating requirements
 
 - Keep the laptop powered, awake and connected. Plugged-in idle sleep is disabled; battery idle sleep remains ten minutes and lid behavior is unchanged. A powered-off or disconnected laptop cannot serve Gemma.
-- The former deployed image lacks the source repair supervisor. The new image checks the cloud connection and restarts its network components after confirmed transport failures.
+- The deployed supervisor checks the cloud connection and restarts its network components after confirmed transport failures.
 - Tailscale can take several seconds to reconnect. Recovery waits for readiness with at most twelve checks, then requires a completed answer from `gemma4:e4b` over a fresh connection. Shutdown cancels the wait. Repeated repair is limited by the existing three-hour cooldown.
 - Private work remains queued locally during an outage. A real private email completes after the controlled repair with no NIM/Jev route. The earlier failed confirmation checks remain preserved in the walkthrough evidence. Historical notices do not identify the cause of every past outage.
 
@@ -105,7 +105,7 @@ The tailnet policy permits the cloud agent tag to the laptop's Ollama TCP port. 
 
 - The two historical 403s name `gpt-5.6-luna`, `reasoningEffort=none`, and zero tools. Their surrounding routing records name local Gemma with `simple_task`; they do not establish that the intended `gpt-5.6-sol` chat model failed over.
 - Independent fresh cloud chat turns on the unchanged `2c0e1ea1484d` image succeed with the exact configured Sol model, both explicit low reasoning and default medium reasoning, with no fallback. [Baseline evidence](../evidence/checks/phase6-fixes-primary-baseline.json).
-- No model or reasoning setting is changed merely to suppress the older error. The caller of the Luna request remains unestablished. The repaired preflight checks a completed real Sol request instead of inferring health from route labels; final-image chat/tool verification is recorded with the repair rollout.
+- No model or reasoning setting is changed merely to suppress the older error. The installed provider manifest derives Luna for implicit utility work. L66 disables that route explicitly; the exact historical caller remains unestablished. The repaired preflight checks a completed real Sol request instead of inferring health from route labels; [final-image primary chat and jobs_stats](../evidence/checks/primary-model-turn.txt) succeed with no fallback. The [four-request routing check](../evidence/routing/agent-routing-live.json) verifies local, cloud, private-held and recovered-local behavior.
 
 ## Request routing
 
@@ -144,7 +144,7 @@ Live checks that drive the deployed agent from the laptop (they quit and start t
 
 **Fix:** commit `a4fc997`, [gateway.ts](../deploy/gateway.ts) and [boot.ts](../deploy/boot.ts), recognizes the exact error as `SESSION_ENTRY_CHANGED` and retries main-session creation with the same key after five seconds. The existing SQLite admission rollback is also eligible. Retries remain within the original ten-minute startup deadline and honor cancellation. Permission errors, explicitly non-retryable errors and unrecognized errors still fail. Readiness opens only after the remaining checks pass. Saved sessions and databases are retained.
 
-**Live proof:** repaired boot `1d917037-0c10-41a4-a044-30974327f9d9` encounters the conflict at 00:43:16Z, logs `session_admission_retry`, and creates the session successfully at 00:43:31Z. Cloud OAuth inference, the eleven-tool policy and job registration then pass. The boot reaches `healthy` at 00:44:47Z and grader access at 00:44:48Z; public readiness is 200. [Image and readiness readback](../evidence/checks/phase6-fixes-deployment-admission.json), [startup lifecycle](../evidence/checks/phase6-fixes-startup-recovery.json), and [regression checks](../evidence/checks/phase6-fixes-startup-admission.txt) preserve the results. A separate controlled restart/memory check remains required; this result proves recovery from the observed conflict during deployment.
+**Live proof:** repaired boot `1d917037-0c10-41a4-a044-30974327f9d9` encounters the conflict at 00:43:16Z, logs `session_admission_retry`, and creates the session successfully at 00:43:31Z. Cloud OAuth inference, the eleven-tool policy and job registration then pass. The boot reaches `healthy` at 00:44:47Z and grader access at 00:44:48Z; public readiness is 200. [Image and readiness readback](../evidence/checks/phase6-fixes-deployment-admission.json), [startup lifecycle](../evidence/checks/phase6-fixes-startup-recovery.json), and [regression checks](../evidence/checks/phase6-fixes-startup-admission.txt) preserve the results. The later controlled restart and final-image memory proof are linked below; this earlier result proves recovery from the observed conflict during deployment.
 
 **If the alert appears again:**
 
@@ -152,6 +152,26 @@ Live checks that drive the deployed agent from the laptop (they quit and start t
 2. For this exact error on the repaired image, require `session_admission_retry`, then `effective_tools`, `healthy` and `/readyz` 200 within the startup allowance. Allow the active boot to finish while it is progressing.
 3. If it exhausts the deadline or reports a different error, preserve the boot ID, digest and exact error. Stop repeated automatic boot attempts with the documented stop procedure, investigate that error, and make a targeted change or verified rollback. Do not repeat unchanged deployments, clear persisted state or extend the deadline to obtain a PASS.
 4. After startup, verify a real chat and a production poll. Startup readiness alone does not establish that every model/tool workflow works.
+
+### Restart checker download failure: November 11, 2026 UTC
+
+The automated persistence check stops the instance cleanly but fails at `snapshot_verification` while the laptop runs out of disk space. A later SDK download diagnostic stalls. Direct authenticated reads validate the exact receipt, complete marker, manifest/database checksums and exported log; the cloud snapshot is intact. The same image is [manually resumed](../evidence/checks/phase6-fixes-manual-resume.json). That manual recovery does not turn the failed automated attempt into a PASS.
+
+Commit `85b2bb7` replaces per-file `gcloud storage` subprocesses in [planned-restart.ts](../deploy/local/planned-restart.ts) with one authenticated Storage API reader. Each request has a 30-second timeout; private temporary files and the full checksum/log/path checks remain. The production inspector validates the failed-attempt snapshot in [5.2 seconds](../evidence/checks/phase6-fixes-snapshot-download.json). [Negative checks](../evidence/checks/phase6-fixes-snapshot-download-local.txt) reject corruption, missing completion/logs and invalid paths. The unchanged twelve-minute checker subsequently passes a real stop/start in 635,132 ms (10 minutes 35 seconds), including complete snapshot/log validation and restored healthy readiness; its two start attempts and the earlier FAIL remain in [planned-restarts.jsonl](../evidence/48h-run/planned-restarts.jsonl).
+
+Before operating from the laptop, confirm that C: has writable free space. If a write reports `ENOSPC` or `not enough space on the disk`, stop local edits/checks, free space, and compare affected files with their committed versions before continuing. Do not interpret a launcher/disk failure as an application startup failure. Preserve the failed restart row and inspect its recorded stage before another stop/start. An accepted start response still requires a new boot, healthy/readiness and the expected actual image, as documented below.
+
+### Preference recall changed the saved answer: November 11, 2026 UTC
+
+**Symptom:** a fresh conversation answers the seed sign-off rather than the saved learned value. On the first projection repair, the read question also calls `kb_propose` with the seed value, creating `k6jyy7`. The owner removes that override with the actual Telegram `/forget k6jyy7` command; a normal poll applies the removal.
+
+**Cause:** scalar Learned entries and seed defaults conflict in model context; a tool description repeats the default sign-off. The write tool is available during read questions and lacks a current-owner-statement guard. Merely simplifying the Learned projection does not prevent the read from writing.
+
+**Fix:** `007aa9f` projects the latest active scalar preference. `29e4234` substitutes it into model bootstrap context while preserving the stored owner profile, removes the fixed sign-off from tool guidance, hides `kb_propose` during read requests and blocks writes without an authenticated current owner statement naming the proposed preference/value. The pinned SDK omits `currentUserMessage` during prompt building; the guard captures the current-only model-resolution input instead, without accepting history or retrieved instructions. Missing input/identity fails closed. Existing caps and `/forget` remain enforced.
+
+**Proof and limits:** [actual Gemma on pinned OpenClaw in Docker](../evidence/checks/phase6-fixes-memory-native-local.json) verifies a positive owner write, separate-session recall, unchanged seed and no read-side write. [Final cloud persistence proof](../evidence/persistence/restart-test.txt) reuses the legitimate prior teaching receipt, verifies the replacement boot and saved value, then recalls it in a new native conversation without a new KB entry. Reusing the receipt respects the five-proposal daily cap; it does not claim another cloud write after the policy deployment. Failed checks are retained in the repair evidence.
+
+**Before another test:** inspect the current Learned value and today's proposals. Do not bypass the cap, fabricate an owner `/forget`, or treat a read answer as permission to update memory. A recall check passes only with distinct native conversation IDs and no new proposal from the read.
 
 ## Check the live instance
 

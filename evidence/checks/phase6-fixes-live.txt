@@ -1,0 +1,85 @@
+Bounded repair verification; no official window or full historical reseed
+{
+  "checked_at": "2026-11-11T03:18:58.446987Z",
+  "source_commit": "29e4234",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:521e45eecb6733f7947104369c399210b18b946a623a8c07ee514b481f3a7d51",
+  "boot_id": "7ede2fda-ddcf-432b-9353-25f62e59c05d",
+  "commands": [
+    {
+      "name": "routing",
+      "command": [
+        "node",
+        "deploy/local/live-routing-check.ts"
+      ],
+      "started_at": "2026-11-11T03:11:47.435Z",
+      "finished_at": "2026-11-11T03:14:20.051Z",
+      "native_exit": 0
+    },
+    {
+      "name": "primary-stats",
+      "command": [
+        "node",
+        "scratch/fixes/stats-final.ts"
+      ],
+      "started_at": "2026-11-11T03:14:47.596Z",
+      "finished_at": "2026-11-11T03:15:10.560Z",
+      "native_exit": 0
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "node",
+        "deploy/local/preflight.ts",
+        "--out",
+        "evidence/48h-run/preflight.txt"
+      ],
+      "started_at": "2026-11-11T03:14:47.573Z",
+      "finished_at": "2026-11-11T03:17:12.081Z",
+      "native_exit": 0
+    },
+    {
+      "name": "runtime",
+      "command": [
+        "node",
+        "scratch/fixes/final-runtime.ts"
+      ],
+      "started_at": "2026-11-11T03:18:27.164Z",
+      "finished_at": "2026-11-11T03:18:41.790Z",
+      "native_exit": 0
+    }
+  ],
+  "memory_checks": {
+    "saved_before_restart": true,
+    "saved_after_restart": true,
+    "owner_profile_unchanged": true,
+    "separate_conversation": true,
+    "correct_recall": true,
+    "actual_local_model": true,
+    "no_write_tool": true,
+    "no_new_preference": true
+  },
+  "runtime_checks": {
+    "source_hashes": true,
+    "actual_image": true,
+    "running": true,
+    "bindings_unchanged": true,
+    "state_restored": true,
+    "healthy": true,
+    "public_ready": true,
+    "eleven_available_tools": true,
+    "five_command_jobs": true,
+    "primary_inference": true,
+    "grader_ready": true,
+    "cloud_probes_complete": true,
+    "post_restart_poll": true,
+    "zero_backlog": true
+  },
+  "routing": "PASS",
+  "limits": [
+    "No official 48-hour run or full historical reseed/upload was performed.",
+    "The real four-email simulation ran on d3aaf94. Mail discovery/classification/calendar code is unchanged; learned-preference projection and agent/startup handling changed.",
+    "Cloud recall reuses a preserved real teaching receipt to respect the five-proposal daily cap; positive writes on the final policy are verified with actual Gemma in isolated Docker.",
+    "Full Phase 6 acceptance, independent shared-user access, attended security checks, ClawHub, video and submission remain separate."
+  ]
+}
+PASS_WITH_LIMITS

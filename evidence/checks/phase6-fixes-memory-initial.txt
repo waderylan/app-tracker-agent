@@ -1,0 +1,6 @@
+{
+  "ts": "2026-11-11T00:54:40.535Z",
+  "status": "FAIL",
+  "error": "Restart failed during snapshot_verification; inspect the recorded attempt"
+}
+FAIL
