@@ -88,3 +88,25 @@ test('internal sessions such as the startup probe are never routed or logged', a
   r.handlers.agent_end({ success: true, durationMs: 1 }, ctx);
   assert.deepEqual(r.lines, []);
 });
+
+test('a native Gemma fallback is not overridden back to the failed cloud primary', async () => {
+  const r=rig(true),prompt='Explain why 12 times 9 equals 108.',base={runId:'native-fallback',sessionKey:'agent:main:fallback'};
+  await r.handlers.before_model_resolve({prompt},{...base,modelProviderId:'openai',modelId:'gpt-5.6-sol'});
+  r.handlers.model_call_ended({...targets.cloud,outcome:'error'},{...base});
+  // The pinned runtime ends each candidate attempt before entering its configured fallback.
+  r.handlers.agent_end({success:true,durationMs:100},base);
+  assert.equal(await r.handlers.before_model_resolve({prompt},{...base,modelProviderId:'ollama',modelId:'gemma4:e4b'}),undefined);
+  r.handlers.model_call_ended({...targets.local,outcome:'completed'},base);
+  r.handlers.agent_end({success:true,durationMs:100},base);
+  assert.equal(r.lines[0].ok,false);
+  assert.deepEqual([r.lines[1].route,r.lines[1].model,r.lines[1].fallback_from,r.lines[1].ok],['local','gemma4:e4b','cloud',true]);
+});
+
+test('native candidates cannot move a private request to cloud or bypass held admission', async () => {
+  const prompt='Analyze this confidential report.',ctx={runId:'private-fallback',modelProviderId:'openai',modelId:'gpt-5.6-sol'};
+  const online=rig(true);
+  assert.deepEqual(await online.handlers.before_model_resolve({prompt},ctx),{providerOverride:'ollama',modelOverride:'gemma4:e4b'});
+  const offline=rig(false);
+  assert.equal(await offline.handlers.before_model_resolve({prompt},ctx),undefined);
+  assert.equal((await offline.handlers.before_agent_run({prompt},ctx)).outcome,'block');
+});

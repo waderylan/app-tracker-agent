@@ -1,0 +1,95 @@
+Command: node --test tests/agent-route/routing-hooks.test.ts
+UTC: 2026-11-11T04:11:14.1317421Z
+Native exit: 1
+TAP version 13
+# Subtest: a simple task is overridden to local Gemma and logged as local
+ok 1 - a simple task is overridden to local Gemma and logged as local
+  ---
+  duration_ms: 3.8166
+  type: 'test'
+  ...
+# Subtest: a reasoning task is overridden to the cloud model
+ok 2 - a reasoning task is overridden to the cloud model
+  ---
+  duration_ms: 0.5511
+  type: 'test'
+  ...
+# Subtest: a private task while Gemma is down is blocked before any model and logged as held
+ok 3 - a private task while Gemma is down is blocked before any model and logged as held
+  ---
+  duration_ms: 0.3682
+  type: 'test'
+  ...
+# Subtest: a cloud request answered by Gemma after a provider failure is logged with its fallback origin
+ok 4 - a cloud request answered by Gemma after a provider failure is logged with its fallback origin
+  ---
+  duration_ms: 0.2591
+  type: 'test'
+  ...
+# Subtest: a failed turn is logged with ok false
+ok 5 - a failed turn is logged with ok false
+  ---
+  duration_ms: 0.2859
+  type: 'test'
+  ...
+# Subtest: log lines carry the decision and never the message text
+ok 6 - log lines carry the decision and never the message text
+  ---
+  duration_ms: 0.3208
+  type: 'test'
+  ...
+# Subtest: local health reports up only when Ollama lists the model, and caches briefly
+ok 7 - local health reports up only when Ollama lists the model, and caches briefly
+  ---
+  duration_ms: 24.8202
+  type: 'test'
+  ...
+# Subtest: internal sessions such as the startup probe are never routed or logged
+ok 8 - internal sessions such as the startup probe are never routed or logged
+  ---
+  duration_ms: 0.3058
+  type: 'test'
+  ...
+# Subtest: a native Gemma fallback is not overridden back to the failed cloud primary
+not ok 9 - a native Gemma fallback is not overridden back to the failed cloud primary
+  ---
+  duration_ms: 1.7747
+  type: 'test'
+  location: 'C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-pre-run\\tests\\agent-route\\routing-hooks.test.ts:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + {
+    +   modelOverride: 'gpt-5.6-sol',
+    +   providerOverride: 'openai'
+    + }
+    - undefined
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    providerOverride: 'openai'
+    modelOverride: 'gpt-5.6-sol'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Rylan%20Wade/Desktop/CS599-AAI/hw3-wt/phase-6-pre-run/tests/agent-route/routing-hooks.test.ts:98:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: native candidates cannot move a private request to cloud or bypass held admission
+ok 10 - native candidates cannot move a private request to cloud or bypass held admission
+  ---
+  duration_ms: 0.6417
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 178.9353

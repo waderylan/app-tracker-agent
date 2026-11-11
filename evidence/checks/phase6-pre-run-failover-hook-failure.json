@@ -1,0 +1,31 @@
+{
+  "ts": "2026-11-11T04:06:41.339Z",
+  "session": "agent:main:p6-failover-1794369979755",
+  "started_at": "2026-11-11T04:06:26.815Z",
+  "finished_at": "2026-11-11T04:06:41.888Z",
+  "native_exit": 1,
+  "hits": [
+    {
+      "ts": "2026-11-11T04:06:36.505Z",
+      "path": "/codex/responses",
+      "status": 429,
+      "request_bytes": 10371
+    },
+    {
+      "ts": "2026-11-11T04:06:39.598Z",
+      "path": "/codex/responses",
+      "status": 429,
+      "request_bytes": 10385
+    }
+  ],
+  "config_restored": true,
+  "method": "provider baseUrl hot reload to loopback 429; original API/auth/fallback retained; no image or instance restart",
+  "checks": {
+    "primary_429": true,
+    "restored": true,
+    "completed": false,
+    "actual_backup": false,
+    "fallback": false
+  },
+  "status": "FAIL"
+}

@@ -44,7 +44,7 @@ export function createLocalHealth(options: { url: string; model: string; fetch?:
   };
 }
 
-type RunState = { route: Route; rule: string; model?: Target; calls: number };
+type RunState = { route: Route; rule: string; model?: Target; calls: number; completed?: boolean };
 
 type Api = { on: (hook: string, handler: (event: any, ctx: any) => any) => void };
 type Deps = { targets: RoutingTargets; localUp: () => Promise<boolean>; write: (line: object) => void; now: () => Date };
@@ -78,6 +78,7 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
     if (internal(ctx)) return undefined;
     const state = await decide(String(event?.prompt ?? ''), key(ctx));
     if (state.route === 'held') return undefined;
+    if (state.route === 'cloud' && ctx.modelProviderId === targets.local.provider && ctx.modelId === targets.local.model) return undefined;
     const target = state.route === 'local' ? targets.local : targets.cloud;
     return { providerOverride: target.provider, modelOverride: target.model };
   });
@@ -96,6 +97,7 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
     if (!state) return;
     state.calls += 1;
     state.model = { provider: String(event?.provider), model: String(event?.model) };
+    state.completed = event?.outcome === 'completed';
   });
 
   api.on('agent_end', (event, ctx) => {
@@ -108,7 +110,7 @@ export function registerRouting(api: Api, deps: Partial<Deps> = {}) {
       route: actual,
       target: state.model?.provider ?? 'none',
       model: state.model?.model ?? null,
-      ok: event?.success === true,
+      ok: event?.success === true && state.completed === true,
       ...(actual !== state.route ? { fallback_from: state.route } : {}),
       model_calls: state.calls,
       duration_ms: typeof event?.durationMs === 'number' ? event.durationMs : null,
