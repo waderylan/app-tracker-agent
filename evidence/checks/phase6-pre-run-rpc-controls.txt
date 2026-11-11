@@ -1,0 +1,43 @@
+﻿Command: node --test tests/cloud/gateway-turn.test.ts tests/cloud/preflight.test.ts
+UTC: 2026-11-11T04:05:41.1075061Z
+Native exit: 0
+TAP version 13
+# Subtest: gateway check waits beyond acceptance and preserves the completed result
+ok 1 - gateway check waits beyond acceptance and preserves the completed result
+  ---
+  duration_ms: 149.3071
+  type: 'test'
+  ...
+# Subtest: accepted-only and failed turns never become completed evidence
+ok 2 - accepted-only and failed turns never become completed evidence
+  ---
+  duration_ms: 308.5704
+  type: 'test'
+  ...
+# Subtest: gateway request keeps shell text encoded and rejects unsafe session keys
+ok 3 - gateway request keeps shell text encoded and rejects unsafe session keys
+  ---
+  duration_ms: 0.7005
+  type: 'test'
+  ...
+# Subtest: only a completed intended-model reply without failed attempts proves cloud health
+ok 4 - only a completed intended-model reply without failed attempts proves cloud health
+  ---
+  duration_ms: 2.7322
+  type: 'test'
+  ...
+# Subtest: future seed rows cannot hide source failure and stale polls fail
+ok 5 - future seed rows cannot hide source failure and stale polls fail
+  ---
+  duration_ms: 1.1856
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 683.3734

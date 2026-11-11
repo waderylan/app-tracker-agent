@@ -9,7 +9,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { gcloud } from './gcloud.ts';
-import { MODEL, root, onInstance, ollamaListsModel, sendAgentTurn, tailscaleExecutable } from './live-agent.ts';
+import { MODEL, root, onInstance, ollamaListsModel, tailscaleExecutable } from './live-agent.ts';
+import { gatewayAgentTurn as sendAgentTurn } from './gateway-turn.ts';
 import { ownerEnv } from './owner-env.ts';
 import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
 

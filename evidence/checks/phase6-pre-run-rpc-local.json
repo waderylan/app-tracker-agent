@@ -1,0 +1,11 @@
+{
+  "ts": "2026-11-11T04:04:44.195Z",
+  "environment": "pinned OpenClaw Docker; synthetic model",
+  "session": "agent:main:rpc-prerun",
+  "run_id": "33666cfa-df7e-452c-804c-286ed3a92f52",
+  "status": "ok",
+  "provider": "stub",
+  "model": "stub-1",
+  "requests": 1,
+  "result": "PASS"
+}
