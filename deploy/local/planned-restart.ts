@@ -1,5 +1,5 @@
 // A clean restart verifies saved state before starting and records every outcome.
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { gcloud } from './gcloud.ts';
@@ -20,33 +20,55 @@ type RestartIO = {
   record(row: any): void;
 };
 const token = () => gcloud('auth', 'print-access-token', `--project=${PROJECT}`).trim();
-const BUCKET = 'gs://csci-599-hw3-agent-state';
 
-export async function inspectCloudShutdown(boot: string, since: string) {
+type SnapshotReader = { read(path: string): Promise<Uint8Array>; list(prefix: string): Promise<string[]> };
+function cloudSnapshotReader(): SnapshotReader {
+  const headers = { Authorization: `Bearer ${token()}` };
+  const base = 'https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o';
+  const request = async (url: string) => {
+    const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(30000) });
+    if (!response.ok) throw Error(`Snapshot read failed (HTTP ${response.status})`);
+    return response;
+  };
+  return {
+    async read(path) { return new Uint8Array(await (await request(`${base}/${encodeURIComponent(path)}?alt=media`)).arrayBuffer()); },
+    async list(prefix) {
+      const names: string[] = []; let page = '';
+      do {
+        const query = new URLSearchParams({ prefix, fields: 'items(name),nextPageToken', maxResults: '1000', ...(page ? { pageToken: page } : {}) });
+        const result: any = await (await request(`${base}?${query}`)).json();
+        names.push(...(result.items ?? []).map((row: any) => row.name)); page = result.nextPageToken ?? '';
+      } while (page);
+      return names;
+    },
+  };
+}
+export async function inspectCloudShutdown(boot: string, since: string, reader?: SnapshotReader) {
   if (!/^[a-zA-Z0-9_-]{1,100}$/.test(boot)) throw Error('Invalid boot ID');
+  const source = reader ?? cloudSnapshotReader();
   const directory = mkdtempSync(join(tmpdir(), 'a3-restart-'));
-  const download = (path: string) => {
+  const download = async (path: string) => {
     if (!path || path.includes('\\') || path.split('/').some(part => !part || part === '.' || part === '..')) throw Error('Invalid shutdown artifact path');
     const target = resolve(directory, path);
     if (!target.startsWith(resolve(directory) + sep)) throw Error('Invalid shutdown artifact path');
     mkdirSync(dirname(target), { recursive: true, mode: 0o700 });
-    gcloud('storage', 'cp', `${BUCKET}/${path}`, target, `--project=${PROJECT}`);
+    writeFileSync(target, await source.read(path), { mode: 0o600 });
     return target;
   };
   try {
-    const receipt = JSON.parse(readFileSync(download(`logs/${boot}/shutdown.json`), 'utf8'));
+    const receipt = JSON.parse(readFileSync(await download(`logs/${boot}/shutdown.json`), 'utf8'));
     if (!/^snapshots\/[a-zA-Z0-9_-]+$/.test(receipt.snapshot_path ?? '') || !new RegExp(`^logs/${boot}/[a-zA-Z0-9_-]+$`).test(receipt.logs_path ?? '')) throw Error('Invalid shutdown artifact locations');
-    const manifest = JSON.parse(readFileSync(download(`${receipt.snapshot_path}/manifest.json`), 'utf8'));
-    download(`${receipt.snapshot_path}/complete.json`);
+    const manifest = JSON.parse(readFileSync(await download(`${receipt.snapshot_path}/manifest.json`), 'utf8'));
+    await download(`${receipt.snapshot_path}/complete.json`);
     if (!Array.isArray(manifest.files) || !manifest.files.length) throw Error('Missing snapshot files');
     for (const file of manifest.files) {
       if (!/^(?:state\/openclaw\.sqlite|agents\/[a-z0-9][a-z0-9_-]*\/agent\/openclaw-agent\.sqlite)$/.test(file.path)) throw Error('Invalid database path');
-      download(`${receipt.snapshot_path}/${file.path}`);
+      await download(`${receipt.snapshot_path}/${file.path}`);
     }
-    const logs = gcloud('storage', 'ls', `${BUCKET}/${receipt.logs_path}/`, `--project=${PROJECT}`).split(/\r?\n/);
-    const log = logs.find(path => path.startsWith(`${BUCKET}/${receipt.logs_path}/`) && /\/openclaw-\d{4}-\d{2}-\d{2}\.log(?:\.\d+)?$/.test(path));
+    const logs = await source.list(`${receipt.logs_path}/`);
+    const log = logs.find(path => path.startsWith(`${receipt.logs_path}/`) && /\/openclaw-\d{4}-\d{2}-\d{2}\.log(?:\.\d+)?$/.test(path));
     if (!log) throw Error('Missing shutdown log export');
-    download(log.slice(BUCKET.length + 1));
+    await download(log);
     return await inspectShutdown({ bucketDir: directory, bootId: boot, stopRequestedAt: since });
   } finally {
     if (!resolve(directory).startsWith(resolve(tmpdir()) + sep)) throw Error('Invalid temporary directory');
