@@ -101,13 +101,11 @@ cloud gateway -> loopback forwarder :11435 -> Tailscale SOCKS :1055
 
 The tailnet policy permits the cloud agent tag to the laptop's Ollama TCP port. Ollama listens on laptop loopback. The configured provider uses the native API, without a `/v1` suffix.
 
-### Open issue: primary model rejected with 403
+### Primary-model verification and earlier 403 attribution
 
-- The only two primary-model requests in the last 14 hours of Cloud Logging (06:29Z, and 16:55Z for `/stats`) both returned `status=403 code=reasoning_effort_not_allowed`: "This reasoning level isn't available for the selected model in your workspace. Choose an available reasoning level or another model." Each turn then ran on the local fallback.
-- The request names model `gpt-5.6-luna`. The configuration declares only `gpt-5.6-sol`; where `luna` comes from is not established.
-- Effect: chat replies come from `gemma4:e4b`, which hedges on large tool results and is slower. Pipeline jobs use their own routes; the 07:30 PT briefing ran on NIM.
-- Read the evidence in Cloud Logging: filter `model-fetch` and look at `status=` and `code=`.
-- Candidate fixes, none tried: set a lower `agents.defaults.thinkingDefault` or turn the model's `reasoning` flag off in [openclaw.template.json](../deploy/openclaw.template.json), or change the primary model id. A fix needs an image rebuild, so apply it after the 48-hour window decision.
+- The two historical 403s name `gpt-5.6-luna`, `reasoningEffort=none`, and zero tools. Their surrounding routing records name local Gemma with `simple_task`; they do not establish that the intended `gpt-5.6-sol` chat model failed over.
+- Independent fresh cloud chat turns on the unchanged `2c0e1ea1484d` image succeed with the exact configured Sol model, both explicit low reasoning and default medium reasoning, with no fallback. [Baseline evidence](../evidence/checks/phase6-fixes-primary-baseline.json).
+- No model or reasoning setting is changed merely to suppress the older error. The caller of the Luna request remains unestablished. The repaired preflight checks a completed real Sol request instead of inferring health from route labels; final-image chat/tool verification is recorded with the repair rollout.
 
 ## Request routing
 

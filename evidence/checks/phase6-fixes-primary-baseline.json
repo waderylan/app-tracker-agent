@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "environment": "deployed image 2c0e1ea1484d before repair rollout",
+  "requests": [
+    {
+      "started_at": "2026-11-10T23:56:48.030Z",
+      "session_key": "agent:main:check-6e07a0db-5577-4693-9c52-d1ac44a3940f",
+      "request_id": "18d2e94e-9823-45bc-a3d6-97670af83845",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "thinking": "low",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.6-sol",
+          "result": "success",
+          "stage": "assistant"
+        }
+      ]
+    },
+    {
+      "started_at": "2026-11-10T23:57:53.237Z",
+      "session_key": "agent:main:check-b8cc9a9f-d54f-4191-bad2-7e2b1c8dd283",
+      "request_id": "b9592ad7-cc39-4e84-9ebd-fb3504b8320b",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "thinking": "medium",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.6-sol",
+          "result": "success",
+          "stage": "assistant"
+        }
+      ]
+    }
+  ],
+  "limit": "The earlier luna/none rejection is not a reproduced failure of these sol chat turns; its caller is not established."
+}
