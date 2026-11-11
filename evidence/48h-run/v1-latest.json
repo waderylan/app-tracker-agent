@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-11T11:09:16.216Z",
+  "ts": "2026-11-11T17:31:10.794Z",
   "status": "HEALTHY",
   "checks": [
     {
@@ -9,12 +9,12 @@
         {
           "client": "pipeline",
           "created_at": "2026-11-09T22:57:31Z",
-          "days": 1.5081254513888889
+          "days": 1.7733021412037038
         },
         {
           "client": "simulator",
           "created_at": "2026-11-09T22:59:02Z",
-          "days": 1.5070735879629629
+          "days": 1.772250462962963
         }
       ]
     },
@@ -55,7 +55,7 @@
       "name": "last_nim_pipeline_result",
       "result": "PASS",
       "detail": {
-        "observed_in_poll": "2026-11-11T11:00:49.623Z",
+        "observed_in_poll": "2026-11-11T17:30:45.985Z",
         "nim_ok": true
       }
     },
@@ -63,13 +63,12 @@
       "name": "production_poll",
       "result": "PASS",
       "detail": {
-        "ts": "2026-11-11T11:00:49.623Z",
+        "ts": "2026-11-11T17:30:45.985Z",
         "pending_backlog": 0,
         "gemma_ok": true,
         "nim_ok": true,
         "active_flags": [
           "followup_recipient_blocked",
-          "prep_search_unavailable",
           "temporal_review"
         ]
       }
@@ -78,10 +77,10 @@
       "name": "simulator_progress",
       "result": "PASS",
       "detail": {
-        "cursor": "2026-11-11T11:09:15.733Z",
-        "delivered_live": 1,
+        "cursor": "2026-11-11T17:31:09.819Z",
+        "delivered_live": 8,
         "expected_live": 23,
-        "processed_live": 1
+        "processed_live": 8
       }
     }
   ]

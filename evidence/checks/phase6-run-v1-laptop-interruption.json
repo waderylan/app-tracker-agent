@@ -1,0 +1,138 @@
+{
+    "ts":  "2026-11-11T17:24:41.8914095Z",
+    "status":  "INTERRUPTED",
+    "actual_start":  "2026-11-11T10:09:45.329Z",
+    "planned_end":  "2026-11-13T10:09:45.329Z",
+    "last_observation":  {
+                             "ts":  "2026-11-11T17:24:20.163Z",
+                             "status":  "ATTENTION",
+                             "checks":  [
+                                            {
+                                                "name":  "google_age",
+                                                "result":  "PASS",
+                                                "detail":  [
+                                                               {
+                                                                   "client":  "pipeline",
+                                                                   "created_at":  "2026-11-09T22:57:31Z",
+                                                                   "days":  1.7685415856481481
+                                                               },
+                                                               {
+                                                                   "client":  "simulator",
+                                                                   "created_at":  "2026-11-09T22:59:02Z",
+                                                                   "days":  1.767490173611111
+                                                               }
+                                                           ]
+                                            },
+                                            {
+                                                "name":  "cloud_credentials",
+                                                "result":  "PASS",
+                                                "detail":  "available"
+                                            },
+                                            {
+                                                "name":  "running_image",
+                                                "result":  "PASS",
+                                                "detail":  {
+                                                               "image":  "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+                                                               "generation":  "71"
+                                                           }
+                                            },
+                                            {
+                                                "name":  "/startupz",
+                                                "result":  "PASS",
+                                                "detail":  200
+                                            },
+                                            {
+                                                "name":  "/readyz",
+                                                "result":  "PASS",
+                                                "detail":  200
+                                            },
+                                            {
+                                                "name":  "local_model",
+                                                "result":  "PASS",
+                                                "detail":  "gemma4:e4b installed"
+                                            },
+                                            {
+                                                "name":  "ac_power",
+                                                "result":  "PASS",
+                                                "detail":  "connected"
+                                            },
+                                            {
+                                                "name":  "production_poll",
+                                                "result":  "FAIL"
+                                            },
+                                            {
+                                                "name":  "simulator_progress",
+                                                "result":  "FAIL"
+                                            }
+                                        ]
+                         },
+    "cursor":  "2026-11-11T11:17:14.800Z",
+    "tasks":  [
+                  {
+                      "name":  "A3-v1-live",
+                      "state":  "Ready",
+                      "last_result":  3221225786,
+                      "last_run":  "2026-11-11T17:22:18.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-observe",
+                      "state":  "Ready",
+                      "last_result":  0,
+                      "last_run":  "2026-11-11T17:24:12.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-prepare",
+                      "state":  "Ready",
+                      "last_result":  0,
+                      "last_run":  "2026-11-11T09:29:48.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-restart",
+                      "state":  "Ready",
+                      "last_result":  0,
+                      "last_run":  "2026-11-11T10:45:00.0000000Z"
+                  }
+              ],
+    "windows_events":  [
+                           {
+                               "ts":  "2026-11-11T11:21:13.9329829Z",
+                               "id":  12,
+                               "provider":  "Microsoft-Windows-Kernel-General"
+                           },
+                           {
+                               "ts":  "2026-11-11T11:20:48.2213895Z",
+                               "id":  13,
+                               "provider":  "Microsoft-Windows-Kernel-General"
+                           },
+                           {
+                               "ts":  "2026-11-11T11:19:35.9371425Z",
+                               "id":  12,
+                               "provider":  "Microsoft-Windows-Kernel-General"
+                           },
+                           {
+                               "ts":  "2026-11-11T11:19:16.6323490Z",
+                               "id":  13,
+                               "provider":  "Microsoft-Windows-Kernel-General"
+                           }
+                       ],
+    "limits":  "User32 event 1074 establishes planned Windows OS-servicing restarts. This does not establish an OOM or idle-sleep cause. Exact termination cause of the later logon-triggered task remains unknown. Original clock and interrupted coverage are preserved.",
+    "restart_requests":  [
+                             {
+                                 "ts":  "2026-11-11T11:20:19.1881737Z",
+                                 "provider":  "User32",
+                                 "id":  1074,
+                                 "process":  "TrustedInstaller.exe",
+                                 "reason_code":  "0x80020003",
+                                 "planned_os_servicing":  true
+                             },
+                             {
+                                 "ts":  "2026-11-11T11:17:14.9657454Z",
+                                 "provider":  "User32",
+                                 "id":  1074,
+                                 "process":  "MoUsoCoreWorker.exe",
+                                 "reason_code":  "0x80020010",
+                                 "planned_os_servicing":  true
+                             }
+                         ],
+    "diagnosed_at":  "2026-11-11T17:28:53.1206363Z"
+}

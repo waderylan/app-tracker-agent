@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-11T11:07:16.579Z",
+  "ts": "2026-11-11T17:31:56.793Z",
   "kind": "Read-only search-poll outcome inspection; no query or model request is sent",
   "outcomes": [
     {
@@ -43,6 +43,83 @@
       "credits": 0,
       "result_count": 0,
       "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:10:21.935Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:10:23.616Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:20:24.753Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:20:28.138Z",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "query_kind": "validated_technology_query"
+    },
+    {
+      "ts": "2026-11-11T11:20:29.824Z",
+      "outcome": "ok",
+      "credits": 1,
+      "result_count": 5,
+      "query_kind": "validated_technology_query"
+    },
+    {
+      "ts": "2026-11-11T11:30:24.401Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:40:24.704Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:50:24.449Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T12:00:25.186Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T12:10:24.649Z",
+      "outcome": "ok",
+      "credits": 0,
+      "result_count": 5,
+      "query_kind": "validated_technology_query"
+    },
+    {
+      "ts": "2026-11-11T12:10:24.832Z",
+      "outcome": "ok",
+      "credits": 0,
+      "result_count": 5,
+      "query_kind": "validated_technology_query"
     }
   ],
   "limits": "A blocked query proves policy enforcement; it does not establish a Tavily service outage. Runtime image/models/configuration remain frozen."
