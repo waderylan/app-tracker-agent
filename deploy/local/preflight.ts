@@ -81,12 +81,12 @@ const checks: Check[] = [
   } },
   { name: 'Laptop: Ollama lists the model and power is connected', run: async () => {
     if (!await ollamaListsModel()) throw new Error('Ollama does not list ' + MODEL);
-    const power = execFileSync('powershell', ['-NoProfile', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).PowerOnline'], { encoding: 'utf8' }).trim();
+    const power = execFileSync('powershell', ['-NoProfile', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).PowerOnline'], { encoding: 'utf8', windowsHide: true }).trim();
     if (power && power !== 'True') throw new Error('Laptop is on battery power');
     return power ? 'on AC power' : 'no battery reported';
   } },
   { name: 'Tailscale: agent machine online, HTTPS enabled, tcp:443 grant present', run: async () => {
-    const peers = Object.values<any>(JSON.parse(execFileSync(tailscaleExecutable(), ['status', '--json'], { encoding: 'utf8' })).Peer);
+    const peers = Object.values<any>(JSON.parse(execFileSync(tailscaleExecutable(), ['status', '--json'], { encoding: 'utf8', windowsHide: true })).Peer);
     const agent = peers.filter(peer => /^a3-agent/.test(peer.HostName) && peer.Online);
     if (agent.length !== 1) throw new Error(`online agent machines: ${agent.length}`);
     const headers = { Authorization: `Bearer ${ownerEnv('TAILSCALE_API_KEY')}` };

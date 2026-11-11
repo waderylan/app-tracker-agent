@@ -1,0 +1,39 @@
+{
+    "ts":  "2026-11-11T18:07:39.8575453Z",
+    "changes":  [
+                    {
+                        "name":  "A3-v1-live",
+                        "unchanged_non_action_definition":  true,
+                        "before_sha256":  "439c7640d674d885a749fb8af9583e184931679af0d3c354629b79a06d9e872a",
+                        "after_sha256":  "439c7640d674d885a749fb8af9583e184931679af0d3c354629b79a06d9e872a",
+                        "execute":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                        "arguments":  "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.ps1\" -Mode live"
+                    },
+                    {
+                        "name":  "A3-v1-observe",
+                        "unchanged_non_action_definition":  true,
+                        "before_sha256":  "5a7bcb3db1b692ee3c51a84e4acaef7cc421c7871b91c00807531f680ac16003",
+                        "after_sha256":  "5a7bcb3db1b692ee3c51a84e4acaef7cc421c7871b91c00807531f680ac16003",
+                        "execute":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                        "arguments":  "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.ps1\" -Mode observe"
+                    },
+                    {
+                        "name":  "A3-v1-restart",
+                        "unchanged_non_action_definition":  true,
+                        "before_sha256":  "64fd4b55af2dba5f49b0d412f49e7341e723222f905133862b501802b8d55db2",
+                        "after_sha256":  "64fd4b55af2dba5f49b0d412f49e7341e723222f905133862b501802b8d55db2",
+                        "execute":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                        "arguments":  "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.ps1\" -Mode restart"
+                    },
+                    {
+                        "name":  "A3-v1-prepare",
+                        "unchanged_non_action_definition":  true,
+                        "before_sha256":  "f70e52a79686048c7180c8178c51fb041d114e4118ddb035700470e5bad053fe",
+                        "after_sha256":  "f70e52a79686048c7180c8178c51fb041d114e4118ddb035700470e5bad053fe",
+                        "execute":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                        "arguments":  "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.ps1\" -Mode prepare"
+                    }
+                ],
+    "status":  "PASS",
+    "limits":  "Only task launch actions change. Triggers, cadence, principal, settings and existing running instance are retained."
+}

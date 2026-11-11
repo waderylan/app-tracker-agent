@@ -41,7 +41,7 @@ async function main() {
   let child: ChildProcess, stopping = false;
   // The simulator exits when it cannot read a poll summary; it resumes from its state, so start it again.
   function start() {
-    child = spawn('node', ['simulator/src/cli.ts', 'live', ...simulatorArguments(showcaseStart), '--journal-dir', MIRROR], { cwd: root, stdio: ['ignore', log, log] });
+    child = spawn('node', ['simulator/src/cli.ts', 'live', ...simulatorArguments(showcaseStart), '--journal-dir', MIRROR], { cwd: root, stdio: ['ignore', log, log], windowsHide: true });
     child.on('exit', code => {
       if (code !== 0 && !stopping) { setTimeout(start, 30000); return; }
       clearInterval(timer); closeSync(log); console.log(`simulator live exited with code ${code}`); process.exitCode = code ?? 1;

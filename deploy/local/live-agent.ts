@@ -25,7 +25,7 @@ export async function ollamaListsModel(): Promise<boolean> {
   } catch { return false; }
 }
 
-const powershell = (command: string) => spawnSync('powershell', ['-NoProfile', '-Command', command], { encoding: 'utf8' }).stdout;
+const powershell = (command: string) => spawnSync('powershell', ['-NoProfile', '-Command', command], { encoding: 'utf8', windowsHide: true }).stdout;
 
 export function stopOllama() {
   powershell("Get-Process 'ollama app','ollama' -ErrorAction SilentlyContinue | Stop-Process -Force");
@@ -51,7 +51,7 @@ export async function unloadModel() {
 // Runs a shell script on the instance as root and returns its combined output.
 export function onInstance(script: string, timeoutMs = 600000): string {
   const wrapped = `echo ${Buffer.from(script).toString('base64')} | base64 -d | sh`;
-  const result = spawnSync('python', [join(root, 'deploy/local/gateway-host.py'), wrapped], { encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'] });
+  const result = spawnSync('python', [join(root, 'deploy/local/gateway-host.py'), wrapped], { encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
   if (result.error || result.status !== 0) throw new Error('Instance command failed or timed out');
   return (result.stdout ?? '') + (result.stderr ?? '');
 }

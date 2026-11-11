@@ -1,10 +1,11 @@
 param([Parameter(Mandatory=$true)][datetime]$FirstRun, [Parameter(Mandatory=$true)][datetime]$FirstRestart)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$node = (Get-Command node).Source
+$taskShell = (Get-Command powershell).Source
+$launcher = Join-Path $PSScriptRoot 'attempt-task.ps1'
 $principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 foreach ($mode in @('live', 'observe', 'restart', 'prepare')) {
-  $action = New-ScheduledTaskAction -Execute $node -Argument "deploy/local/attempt.ts $mode" -WorkingDirectory $repo
+  $action = New-ScheduledTaskAction -Execute $taskShell -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$launcher`" -Mode $mode" -WorkingDirectory $repo
   if ($mode -eq 'live') {
     $trigger = @(New-ScheduledTaskTrigger -Once -At $FirstRun; New-ScheduledTaskTrigger -AtLogOn -User $principal.UserId)
     $limit = New-TimeSpan -Hours 50

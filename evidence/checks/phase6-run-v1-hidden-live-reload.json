@@ -1,0 +1,32 @@
+{
+    "requested_at":  "2026-11-11T18:08:25.8698978Z",
+    "old_processes":  [
+                          {
+                              "Name":  "node.exe",
+                              "ProcessId":  20544,
+                              "ParentProcessId":  3648
+                          },
+                          {
+                              "Name":  "conhost.exe",
+                              "ProcessId":  17624,
+                              "ParentProcessId":  20544
+                          },
+                          {
+                              "Name":  "node.exe",
+                              "ProcessId":  7116,
+                              "ParentProcessId":  20544
+                          },
+                          {
+                              "Name":  "node.exe",
+                              "ProcessId":  14624,
+                              "ParentProcessId":  7116
+                          }
+                      ],
+    "actual_start":  "2026-11-11T10:09:45.329Z",
+    "planned_end":  "2026-11-13T10:09:45.329Z",
+    "before_cursor":  "2026-11-11T18:08:25.622Z",
+    "simulator_identity":  "03b6c08bd19713845b6fbaf36e04afcd2a7a335d5d380e721f6ba892a27c971a",
+    "simulator_run":  "eda906374019846a",
+    "reason":  "Reload laptop-only hidden child launch settings; preserve frozen runtime and existing simulation state.",
+    "resumed_at":  "2026-11-11T18:08:26.6956554Z"
+}

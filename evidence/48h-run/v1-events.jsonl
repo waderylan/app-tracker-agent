@@ -122,3 +122,6 @@
 {"ts":"2026-11-11T17:24:43.9022791Z","type":"laptop_interruption_observed","last_cursor":"2026-11-11T11:17:14.800Z","action":"Resume original run; do not reset clock or reseed"}
 {"ts":"2026-11-11T17:24:44.328Z","type":"simulator_launched"}
 {"ts":"2026-11-11T17:31:52.588Z","type":"laptop_resume_verified","operator_assisted":true,"poll_at":"2026-11-11T17:30:45.985Z","live_delivered":8,"live_processed":8,"qualification":"Recovery acceptance only. Operator-assisted resume; no continuous-operation PASS, no reset, reseed, runtime/configuration change or additional cloud restart."}
+{"ts":"2026-11-11T18:08:25.8698978Z","type":"local_supervisor_reload_started","reason":"Reload laptop-only hidden child launch settings; preserve frozen runtime and existing simulation state."}
+{"ts":"2026-11-11T18:08:28.825Z","type":"simulator_launched"}
+{"ts":"2026-11-11T18:10:45.4125981Z","type":"hidden_laptop_launch_verified","visible_owned_processes":0,"native_helpers_observed":3,"clock_preserved":true,"simulator_preserved":true,"scope":"Laptop launch only; existing interrupted-v1 qualification retained"}

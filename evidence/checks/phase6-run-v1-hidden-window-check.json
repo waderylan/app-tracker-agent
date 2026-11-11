@@ -1,0 +1,21 @@
+{
+    "from":  "2026-11-11T18:09:33.4515123Z",
+    "through":  "2026-11-11T18:10:45.4125981Z",
+    "samples":  102,
+    "native_helper_processes_observed":  3,
+    "visible_owned_processes":  0,
+    "checks":  {
+                   "no_visible_owned_windows":  true,
+                   "native_helpers_observed":  true,
+                   "live_running":  true,
+                   "observer_exit_zero":  true,
+                   "recent_health":  true,
+                   "same_clock":  true,
+                   "same_simulator":  true,
+                   "cursor_advancing":  true
+               },
+    "status":  "PASS",
+    "latest_health_at":  "2026-11-11T18:09:18.972Z",
+    "cursor":  "2026-11-11T18:10:43.478Z",
+    "limits":  "Samples visible top-level windows owned by the project task process trees during real helper calls. Does not inspect window titles or unrelated application windows. Historical interruption remains."
+}
