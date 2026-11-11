@@ -1,0 +1,54 @@
+{
+  "ts": "2026-11-11T11:03:44.087Z",
+  "planned_at": "2026-11-11T11:00:00.000Z",
+  "delivered_at": "2026-11-11T11:00:04.802Z",
+  "email_id": "2c703bafcafc6349",
+  "actual_google_insert": true,
+  "expected": {
+    "triage": "job",
+    "label": "invite",
+    "stage": "onsite"
+  },
+  "actual": {
+    "ts": "2026-11-11T11:00:43.433Z",
+    "triage": "job",
+    "label": "invite",
+    "stage": "onsite",
+    "provisional": false,
+    "duplicate_of": null
+  },
+  "ledger_state": "done",
+  "routing": [
+    {
+      "route": "rule",
+      "task": "triage",
+      "model": null,
+      "outcome": "ok",
+      "signals": [
+        "tracked_thread"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "route": "nim",
+      "task": "classify",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "signals": [
+        "jev:gate_closed"
+      ],
+      "latency_ms": 1888.1153869999998
+    },
+    {
+      "route": "nim",
+      "task": "prep_queries",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "signals": [],
+      "latency_ms": 1146.0031949999993
+    }
+  ],
+  "alerts": [],
+  "classification_matches_truth": true,
+  "status": "PROCESSED"
+}

@@ -1,0 +1,69 @@
+{
+  "ts": "2026-11-11T11:06:59.826Z",
+  "checks": {
+    "restart_pass": true,
+    "bound_unchanged": true,
+    "verified_shutdown": true,
+    "restored": true,
+    "new_boot": true,
+    "post_restore_poll": true,
+    "fresh_preflight": true,
+    "deployed_state": true,
+    "memory": true,
+    "configuration": true,
+    "actual_image": true,
+    "full_chain_verified": true,
+    "clock_preserved": true
+  },
+  "restart": {
+    "v": 1,
+    "note": "v1-scheduled",
+    "requested_at": "2026-11-11T10:45:06.074Z",
+    "start_attempts": 2,
+    "old_boot_id": "b414a56f-aedd-4388-894f-f66ba20d5ed8",
+    "resumed_stopped": false,
+    "stopped_at": "2026-11-11T10:45:38.685Z",
+    "shutdown_receipt": {
+      "ts": "2026-11-11T10:45:25.758Z",
+      "snapshot_path": "snapshots/2026-11-11T10-45-24-514Z-b414a56f-aedd-4388-894f-f66ba20d5ed8-665dc248-43cb-433e-b6ce-0fa4410c591b",
+      "snapshot_complete": true
+    },
+    "maintenance_ms": 0,
+    "start_requested_at": "2026-11-11T10:46:19.772Z",
+    "new_boot_id": "ac8ad20d-5982-4ce2-8e28-4a067603df26",
+    "state_restored": true,
+    "healthy_at": "2026-11-11T10:53:49.134876Z",
+    "ready_at": "2026-11-11T10:54:03.180Z",
+    "new_boot_differs": true,
+    "total_elapsed_ms": 537106,
+    "recovery_elapsed_ms": 537106,
+    "final_start_to_ready_ms": 463408,
+    "result": "PASS",
+    "completed_at": "2026-11-11T10:54:03.180Z"
+  },
+  "image": {
+    "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+    "generation": "71"
+  },
+  "post_restart_health": {
+    "ts": "2026-11-11T11:02:21.487Z",
+    "checks": {
+      "tools": true,
+      "jobs": true,
+      "owner_memory": true,
+      "no_fault": true,
+      "no_replay": true,
+      "jev_disabled": true,
+      "telegram": true,
+      "configuration": true,
+      "no_duplicate_alerts": true
+    },
+    "learned_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+    "configuration_sha256": "8ab77ad21efd6b89640f6e1c63b5664ffe0db3a71b92a7561dffd0c716fff1c9",
+    "status": "PASS"
+  },
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "status": "PASS",
+  "limits": "One scheduled in-window recovery is verified; subsequent recoveries and full 48-hour coverage remain pending."
+}

@@ -1,0 +1,42 @@
+{
+    "ts":  "2026-11-11T11:10:56.7908677Z",
+    "tasks":  [
+                  {
+                      "name":  "A3-v1-live",
+                      "state":  "Running",
+                      "last_run":  "2026-11-11T10:08:40.0000000Z",
+                      "last_result":  267009,
+                      "next_run":  null
+                  },
+                  {
+                      "name":  "A3-v1-observe",
+                      "state":  "Ready",
+                      "last_run":  "2026-11-11T11:09:12.0000000Z",
+                      "last_result":  0,
+                      "next_run":  "2026-11-11T11:14:11.0000000Z"
+                  },
+                  {
+                      "name":  "A3-v1-prepare",
+                      "state":  "Ready",
+                      "last_run":  "2026-11-11T09:29:48.0000000Z",
+                      "last_result":  0,
+                      "next_run":  null
+                  },
+                  {
+                      "name":  "A3-v1-restart",
+                      "state":  "Ready",
+                      "last_run":  "2026-11-11T10:45:00.0000000Z",
+                      "last_result":  0,
+                      "next_run":  "2026-11-11T13:45:00.0000000Z"
+                  }
+              ],
+    "checks":  {
+                   "live_running":  true,
+                   "observer_exit_zero":  true,
+                   "restart_exit_zero":  true,
+                   "preparation_exit_zero":  true,
+                   "no_private_task_error":  true
+               },
+    "status":  "PASS",
+    "limits":  "Live task result 267009 means currently running. This receipt does not claim 48-hour completion."
+}

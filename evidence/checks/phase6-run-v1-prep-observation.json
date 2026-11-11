@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-11T10:32:51.850Z",
+  "ts": "2026-11-11T11:07:16.579Z",
   "kind": "Read-only search-poll outcome inspection; no query or model request is sent",
   "outcomes": [
     {
@@ -25,6 +25,20 @@
     },
     {
       "ts": "2026-11-11T10:30:21.734Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:00:47.405Z",
+      "outcome": "blocked",
+      "credits": 0,
+      "result_count": 0,
+      "query_kind": "privacy_policy_block"
+    },
+    {
+      "ts": "2026-11-11T11:00:49.472Z",
       "outcome": "blocked",
       "credits": 0,
       "result_count": 0,

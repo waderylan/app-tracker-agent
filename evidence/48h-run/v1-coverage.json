@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-11T10:14:27.707Z",
+  "generated_at": "2026-11-11T11:07:14.809Z",
   "from": "2026-11-11T10:09:45.329Z",
-  "through": "2026-11-11T10:14:16.102Z",
+  "through": "2026-11-11T11:06:59.816Z",
   "partial": true,
-  "polls": 1,
-  "expectedPolls": 0,
-  "gaps": 0,
-  "boots": 0,
-  "planned": 0,
+  "polls": 5,
+  "expectedPolls": 5,
+  "gaps": 1,
+  "boots": 1,
+  "planned": 1,
   "incidents": []
 }

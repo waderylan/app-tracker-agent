@@ -1,0 +1,49 @@
+{
+  "ts": "2026-11-11T10:47:01.415Z",
+  "from": "2026-11-11T10:09:45.329Z",
+  "kind": "Read-only native deployed routing observation; no model call or fault injection",
+  "rows": [
+    {
+      "ts": "2026-11-11T10:10:19.271Z",
+      "email_id": "1f09db5aea550953",
+      "route": "nim",
+      "task": "prep_queries",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "latency_ms": 1016.0009949999994,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-11T10:20:18.959Z",
+      "email_id": "1f09db5aea550953",
+      "route": "nim",
+      "task": "prep_queries",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "latency_ms": 1109.2889469999996,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-11T10:30:21.348Z",
+      "email_id": "1f09db5aea550953",
+      "route": "nim",
+      "task": "prep_queries",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "ok",
+      "latency_ms": 3397.217033,
+      "signals": []
+    },
+    {
+      "ts": "2026-11-11T10:40:18.165Z",
+      "email_id": "1f09db5aea550953",
+      "route": "nim",
+      "task": "prep_queries",
+      "model": null,
+      "outcome": "timeout",
+      "latency_ms": 127.71304900000041,
+      "signals": [
+        "http_503"
+      ]
+    }
+  ]
+}

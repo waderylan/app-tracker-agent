@@ -114,3 +114,7 @@
 {"ts":"2026-11-11T10:09:45.330Z","type":"attempt_started","actual_start":"2026-11-11T10:09:45.329Z","planned_end":"2026-11-13T10:09:45.329Z"}
 {"ts":"2026-11-11T10:09:45.337Z","type":"simulator_launched"}
 {"ts":"2026-11-11T10:16:24.131Z","type":"email_delivery_counter_qualified","scope":"Read-only laptop observation count; frozen application image/models/configuration, simulation and restart cadence unchanged"}
+{"ts":"2026-11-11T10:45:06.073Z","type":"planned_restart_started"}
+{"ts":"2026-11-11T11:01:10.109Z","type":"post_restore_poll","after":"2026-11-11T10:54:03.180Z","poll_at":"2026-11-11T11:00:49.623Z","pending_backlog":0}
+{"ts":"2026-11-11T11:02:12.832Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-11T11:02:20.925Z","type":"planned_restart_verified","boot_id":"ac8ad20d-5982-4ce2-8e28-4a067603df26"}
