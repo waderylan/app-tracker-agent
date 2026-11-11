@@ -2,6 +2,8 @@
 
 ## Version-one 48-hour setup and observation
 
+- Owner watch pause, 2026-11-11T19:53:19Z: disable only A3-v1-observe future triggers until requested to resume. Stop no process, change no other task, and perform no further live watch or worker restart during this pause. The live task reports Ready at the pause; do not assert that its worker is running from that state. Record the monitoring gap. Evidence: evidence/checks/phase6-run-v1-watch-pause.json; operating handoff updated.
+
 - Owner instruction: perform all setup, start version one and monitor unattended. Authority and deferred admission checks are owned by PRODUCT_SPEC L67. Base: phase/6-pre-run at 1ab3a77, including deployed source 91ebfc5. Worktree/branch: phase/6-run-v1. No Git push, merge or main change.
 - P6-1/P6-3 brief: read prior rehearsal/failure records; check Google ages and live immutable image/health; prepare a separate simulator placement; use real dedicated-account history/calendar imports and the actual local pipeline in seeding mode; verify complete processed/cache/ledger output, upload with old-state archive and restore. Confirm zero backlog, no historical notification replay and current preflight before the actual start. Preserve failed evidence; do not loosen checks.
 - P6-2/P6-7 brief: freeze the verified image/configuration, record actual UTC bounds and the fixed placement, run live delivery at 1x, install and test persistent local restart/monitor execution, inspect every planned recovery and collect periodic coverage, delivery/processing and daily report evidence. Scheduled jobs may not approve assistant writes. Failed windows remain failed; unplanned changes cannot silently reset their start.

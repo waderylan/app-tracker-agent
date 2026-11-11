@@ -1,0 +1,30 @@
+{
+    "ts":  "2026-11-11T19:53:19.3149870Z",
+    "type":  "owner_paused_periodic_watch",
+    "task":  "A3-v1-observe",
+    "action":  "Disable future periodic-watch triggers; no running process stopped",
+    "resume":  "Owner requests resumption; re-enable this task",
+    "tasks":  [
+                  {
+                      "name":  "A3-v1-live",
+                      "state":  "Ready",
+                      "enabled":  true
+                  },
+                  {
+                      "name":  "A3-v1-observe",
+                      "state":  "Disabled",
+                      "enabled":  false
+                  },
+                  {
+                      "name":  "A3-v1-prepare",
+                      "state":  "Ready",
+                      "enabled":  true
+                  },
+                  {
+                      "name":  "A3-v1-restart",
+                      "state":  "Ready",
+                      "enabled":  true
+                  }
+              ],
+    "limits":  "No running process stopped and no other task definition changed. Other tasks remain enabled. Live task reports Ready at pause; cloud/model/process health is not rechecked. Restart verification remains part of its existing task. Preserve the periodic observation gap."
+}
