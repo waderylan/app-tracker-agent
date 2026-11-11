@@ -1,5 +1,14 @@
 # WORK
 
+## Version-one 48-hour setup and observation
+
+- Owner instruction: perform all setup, start version one and monitor unattended. Authority and deferred admission checks are owned by PRODUCT_SPEC L67. Base: phase/6-pre-run at 1ab3a77, including deployed source 91ebfc5. Worktree/branch: phase/6-run-v1. No Git push, merge or main change.
+- P6-1/P6-3 brief: read prior rehearsal/failure records; check Google ages and live immutable image/health; prepare a separate simulator placement; use real dedicated-account history/calendar imports and the actual local pipeline in seeding mode; verify complete processed/cache/ledger output, upload with old-state archive and restore. Confirm zero backlog, no historical notification replay and current preflight before the actual start. Preserve failed evidence; do not loosen checks.
+- P6-2/P6-7 brief: freeze the verified image/configuration, record actual UTC bounds and the fixed placement, run live delivery at 1x, install and test persistent local restart/monitor execution, inspect every planned recovery and collect periodic coverage, delivery/processing and daily report evidence. Scheduled jobs may not approve assistant writes. Failed windows remain failed; unplanned changes cannot silently reset their start.
+- Allowed paths: deploy/local/ operational setup/restart/coverage/monitor helpers and relevant tests/cloud/ or tests/sim-advance/; simulator/ adapter fixes only when a reproduced setup failure requires them; runtime changes only when required for these P6 items and followed by rebuild/deploy/affected retests before freezing. Shared records: WORK.md, SCOPE.md, docs/DEPLOYMENT.md, reports/phase6-run-v1.md, evidence/48h-run/, evidence/checks/phase6-run-v1*. One-off programs, private configuration, backups and raw output stay in ignored scratch/.
+- Targets: existing csci-599-hw3 instance, registry, state bucket/secrets, dedicated test Gmail/calendar, configured model providers, owner Telegram notification channel and laptop Ollama/Tailscale/Windows task scheduler. Keep existing inbox/history and prior run evidence. No new identity, fabricated approval, mailbox send, unrelated cleanup, benchmark or process-log writing.
+- Review: setup in progress. Proposed Backlog items: none.
+
 ## Phase 6 remaining pre-run checks: November 11, 2026 UTC
 
 - Owner authorization: finish P6-4 controlled cloud failure with an actual backup completion, P6-5 deployed IT-1/IT-2/IT-3 and approval separation, then final deployed health and fresh preflight. Branch `phase/6-pre-run`, separate worktree, fetched `origin/main` at `975de01`. No main changes, push, merge, full reseed or operating window.

@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-10: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-11: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -147,6 +147,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L64 | Date-limited Gmail discovery with cached metadata; vetoed by L65 on 2026-11-10 after older-message omission was reproduced | 4.3 |
 | L65 | Discover every current inbox message regardless of receipt date; retain cached metadata and bound new-message reads per poll | 4.3 |
 | L66 | Disable automatic utility-model routing so background title/progress inference cannot bypass the chat routing policy | 9.2 |
+| L67 | Owner-authorized version-one 48-hour attempt with deferred account/access checks; unattended setup and observation | 12.2, 12.3 |
 
 ## 1. Overview
 
@@ -1203,6 +1204,12 @@ The rows below map the original five items to their sources.
 ### 12.2 Before the 48-hour window
 
 L52: P6-1 records pass/fail, UTC check time and artifact paths for the setup guide's section 5 checklist. No secret values enter the record.
+
+L67, owner instruction on 2026-11-11 UTC:
+
+- Begin version one after the necessary reseed, restoration and technical preflight. The missing second Telegram identity, independently shared grader-access check and recorded NIM response-name discrepancy do not block this attempt. Their evidence remains unresolved; this authorization does not turn them into passing grading checks.
+- Complete setup and observation unattended, including dedicated-test-account history imports/calendar fixtures, persistent local simulator execution, scheduled clean restarts and monitoring. Existing human approval for assistant email sends/calendar proposals stays enforced.
+- Record actual UTC start and end, preserve failed attempts and use the existing frozen-image and incident-accounting rules. The earlier requirement to resolve those deferred admission checks before starting is superseded for version one only. A preliminary observation period is part of this attempt, rather than a separate prerequisite.
 
 - Record platform/runtime/dependency versions, deployed digest, allocation and effective configuration. Run relevant local checks; identify skipped checks.
 - Complete real inference with every configured cloud model and backup. Verify independent cloud OAuth refresh and Google authorization lifetime through the window; renew Testing-mode grants when needed. Check the Tailscale boot key's remaining lifetime.

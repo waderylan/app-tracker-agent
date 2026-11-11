@@ -168,7 +168,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | done | yes |
 | P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | blocked (second Telegram identity) | yes |
 | P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
-| P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12 | `evidence/48h-run/` | not started | yes |
+| P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12; L67 | `evidence/48h-run/` | in progress | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
 | P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
 | P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | done | yes |
@@ -180,7 +180,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 
 Bounded repair verification is complete with explicit reseed/attendance limits in [the repair plan](reports/phase6-fix-plan.md#closeout-bounded-verification). P6-1/P6-3 stay in progress; the official 48-hour run remains not started.
 
-The [remaining pre-run closeout](reports/phase6-pre-run.md) records P6-4 completion, the three deployed attacks, the P6-5 identity dependency and final fresh preflight. Official run admission remains unsatisfied.
+The [remaining pre-run closeout](reports/phase6-pre-run.md) records P6-4 completion, the three deployed attacks, the P6-5 identity dependency and final fresh preflight. PRODUCT_SPEC L67 authorizes version one with its named deferred checks; this does not mark those checks passed.
 
 Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-live-walkthrough.md). They do not complete the full Phase 6 gate or start the 48-hour window.
 
