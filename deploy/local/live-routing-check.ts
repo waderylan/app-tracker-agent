@@ -12,7 +12,7 @@
 // application user talks to the gateway on loopback with the supervisor's password, which is
 // read into the remote shell and never printed. This changes the laptop's Ollama state, so run
 // it only outside the 48-hour window. Evidence: evidence/routing/agent-routing-live.json.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MODEL, root, sleep, ollamaListsModel, stopOllama, startOllama, waitForOllama, sendOnInstance, routingLog } from './live-agent.ts';
@@ -31,7 +31,8 @@ export async function liveRoutingCheck() {
     for (const request of REQUESTS) {
       if (request.ollama === 'down') { stopOllama(); await sleep(12000); if (await ollamaListsModel()) throw new Error('Ollama is still up'); }
       if (request.n === 4) { startOllama(); await waitForOllama(); await sleep(8000); }
-      sendOnInstance(request.text);
+      try { sendOnInstance(request.text); }
+      catch (error) { if (request.route !== 'held') throw error; }
       console.log(`request ${request.n} sent`);
     }
   } finally { if (!await ollamaListsModel()) { try { startOllama(); } catch { /* reported below */ } } }
@@ -43,12 +44,14 @@ export async function liveRoutingCheck() {
     if (!line) failures.push(`request ${request.n}: no routing line`);
     else if (line.route !== request.route || line.rule !== request.rule) failures.push(`request ${request.n}: logged ${line.route}/${line.rule}`);
     else if (request.route === 'local' && line.model !== MODEL) failures.push(`request ${request.n}: model ${line.model}`);
-    else if (request.route === 'held' ? line.ok !== false : line.ok !== true) failures.push(`request ${request.n}: ok=${line.ok}`);
+    else if (request.route === 'held' ? line.ok !== false || line.target !== 'none' || line.model !== null : line.ok !== true) failures.push(`request ${request.n}: invalid completion or held result`);
     if (JSON.stringify(line ?? {}).includes(request.text.slice(0, 20))) failures.push(`request ${request.n}: log line holds message text`);
   }
   if (lines.length !== REQUESTS.length) failures.push(`expected ${REQUESTS.length} routing lines, found ${lines.length}`);
   const status = failures.length ? 'FAIL' : 'PASS';
   mkdirSync(join(root, 'evidence/routing'), { recursive: true });
+  const prior = join(root, 'evidence/routing/agent-routing-live-before-fixes.json');
+  if (existsSync(join(root, 'evidence/routing/agent-routing-live.json')) && !existsSync(prior)) copyFileSync(join(root, 'evidence/routing/agent-routing-live.json'), prior);
   writeFileSync(join(root, 'evidence/routing/agent-routing-live.json'), JSON.stringify({ environment: 'cloud-run-instance job-assistant, laptop Ollama toggled', started_at: startedAt, routing_log: lines, failures, status }, null, 2) + '\n');
   console.log(failures.length ? failures.join('\n') : 'Four routed requests on the deployed agent: PASS');
   if (failures.length) process.exitCode = 1;
