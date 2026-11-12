@@ -139,3 +139,24 @@
 {"ts":"2026-11-12T02:02:25.134Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
 {"ts":"2026-11-12T02:02:33.179Z","type":"planned_restart_verified","boot_id":"4db72dce-7e6d-4828-8aa6-49004dfe5abc"}
 {"ts":"2026-11-12T02:31:20.416Z","type":"evening_checkpoint_verified","status":"HEALTHY_WITH_RECORDED_GAPS","boot_id":"4db72dce-7e6d-4828-8aa6-49004dfe5abc","live_processed":13,"morning_delivered":true,"evening_delivered":true,"qualification":"Historical gaps and failed/incomplete recoveries retained"}
+{"ts":"2026-11-12T04:45:10.744Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T05:00:50.187Z","type":"post_restore_poll","after":"2026-11-12T04:52:40.705Z","poll_at":"2026-11-12T05:00:25.037Z","pending_backlog":0}
+{"ts":"2026-11-12T05:02:12.474Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-12T05:02:21.054Z","type":"planned_restart_verified","boot_id":"2c16344f-eede-464a-bcb1-8eef7f1b0313"}
+{"ts":"2026-11-12T07:45:10.142Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T08:00:51.284Z","type":"post_restore_poll","after":"2026-11-12T07:53:44.079Z","poll_at":"2026-11-12T08:00:43.841Z","pending_backlog":0}
+{"ts":"2026-11-12T08:02:02.110Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-12T08:02:09.900Z","type":"planned_restart_verified","boot_id":"6c8b0697-dd11-49c7-9017-d190fcb7aaca"}
+{"ts":"2026-11-12T10:45:09.123Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T11:00:33.079Z","type":"post_restore_poll","after":"2026-11-12T10:53:29.258Z","poll_at":"2026-11-12T11:00:33.000Z","pending_backlog":0}
+{"ts":"2026-11-12T11:01:35.678Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-12T11:01:45.500Z","type":"planned_restart_verified","boot_id":"0a54c0a0-4926-43dd-aafc-77b85a18ea82"}
+{"ts":"2026-11-12T13:45:08.666Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T14:00:35.938Z","type":"post_restore_poll","after":"2026-11-12T13:53:32.077Z","poll_at":"2026-11-12T14:00:32.558Z","pending_backlog":0}
+{"ts":"2026-11-12T14:01:39.044Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-12T14:01:48.821Z","type":"planned_restart_verified","boot_id":"f77f10eb-d3a5-44bd-9427-cdcd42fb6ef0"}
+{"ts":"2026-11-12T16:45:08.867Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T17:00:44.618Z","type":"post_restore_poll","after":"2026-11-12T16:53:10.177Z","poll_at":"2026-11-12T17:00:37.521Z","pending_backlog":0}
+{"ts":"2026-11-12T17:02:15.633Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-12T17:02:23.322Z","type":"planned_restart_verified","boot_id":"b5468d8b-dcf5-45b1-bd20-58eb1c221c0e"}
+{"ts":"2026-11-12T17:37:45.8892357Z","type":"owner_announced_wifi_disconnect","planned_start":"2026-11-12T20:00:00.000Z","planned_end":"2026-11-13T00:00:00.000Z","actual_outage_observed":false,"tasks_changed":false}
