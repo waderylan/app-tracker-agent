@@ -1,0 +1,6 @@
+{
+  "ts": "2026-11-12T21:57:09.136Z",
+  "outcome": "ok",
+  "model": "gemma4:e4b",
+  "latency_ms": 17558
+}

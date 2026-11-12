@@ -1,18 +1,31 @@
 {
-    "reported_at":  "2026-11-12T17:37:45.8892357Z",
-    "type":  "owner_announced_wifi_disconnect",
-    "timezone":  "America/Los_Angeles",
-    "planned_start":  "2026-11-12T20:00:00.000Z",
-    "planned_end":  "2026-11-13T00:00:00.000Z",
-    "alternate_internet":  "unspecified",
-    "actual_start":  null,
-    "actual_end":  null,
-    "tasks_changed":  false,
-    "clock_reset":  false,
-    "monitoring":  "Existing task remains enabled; record actual connectivity results",
-    "affected_checks":  [
-                            "11:45 Pacific restart follow-up may cross noon",
-                            "14:45 Pacific scheduled restart check needs laptop connectivity"
-                        ],
-    "limits":  "Announcement is not proof of an actual outage. Hotspot or Ethernet may preserve connectivity. Retain observed gaps and late deliveries; no reset, reseed or passing label for unavailable checks."
+  "reported_at": "2026-11-12T17:37:45.8892357Z",
+  "type": "owner_announced_wifi_disconnect",
+  "timezone": "America/Los_Angeles",
+  "planned_start": "2026-11-12T20:00:00.000Z",
+  "planned_end": "2026-11-13T00:00:00.000Z",
+  "alternate_internet": "unspecified",
+  "actual_start": null,
+  "actual_end": null,
+  "tasks_changed": false,
+  "clock_reset": false,
+  "monitoring": "Existing task remains enabled; record actual connectivity results",
+  "affected_checks": [
+    "11:45 Pacific restart follow-up may cross noon",
+    "14:45 Pacific scheduled restart check needs laptop connectivity"
+  ],
+  "limits": "Announcement is not proof of an actual outage. Hotspot or Ethernet may preserve connectivity. Retain observed gaps and late deliveries; no reset, reseed or passing label for unavailable checks.",
+  "owner_updates": [
+    {
+      "recorded_at": "2026-11-12T19:52:16.003Z",
+      "report": "Laptop on hotspot and intended to stay on while driving",
+      "actual_disconnect_bounds": null
+    },
+    {
+      "recorded_at": "2026-11-12T21:54:53.692Z",
+      "report": "Laptop lost Wi-Fi and is now reconnected",
+      "actual_disconnect_bounds": null
+    }
+  ],
+  "current_connectivity_evidence": "evidence/checks/phase6-run-v1-reconnect-network.json"
 }

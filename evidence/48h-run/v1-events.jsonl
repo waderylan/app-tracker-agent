@@ -160,3 +160,7 @@
 {"ts":"2026-11-12T17:02:15.633Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
 {"ts":"2026-11-12T17:02:23.322Z","type":"planned_restart_verified","boot_id":"b5468d8b-dcf5-45b1-bd20-58eb1c221c0e"}
 {"ts":"2026-11-12T17:37:45.8892357Z","type":"owner_announced_wifi_disconnect","planned_start":"2026-11-12T20:00:00.000Z","planned_end":"2026-11-13T00:00:00.000Z","actual_outage_observed":false,"tasks_changed":false}
+{"ts":"2026-11-12T19:45:10.362Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T19:54:48.670Z","type":"operator_task_failed","action":"restart"}
+{"ts":"2026-11-12T21:58:10.895Z","type":"owner_network_reconnection_verified","cloud_to_laptop_inference":true,"actual_outage_bounds":null,"automatic_poll_recovery":"pending","tasks_changed":false,"clock_changed":false,"runtime_changed":false}
+{"ts":"2026-11-12T22:01:29.730Z","type":"network_reconnection_natural_poll_verified","poll_at":"2026-11-12T22:00:18.167Z","gemma_ok":true,"nim_ok":true,"pending_backlog":0,"ac_power":"not_connected","actual_outage_bounds":null,"clock_changed":false,"runtime_changed":false}

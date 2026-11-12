@@ -1,5 +1,15 @@
 # WORK
 
+## V1 network reconnection observation: November 12, 2026
+
+- Owner reports hotspot use while driving, then Wi-Fi loss and reconnection. Preserve the original clock, runtime and earlier gaps. Actual disconnection bounds are unavailable; poll observations do not establish exact physical outage times.
+- At 21:54Z the actual immutable image matches the frozen window, generation 100, and public startup/readiness return 200. Local Ollama and Tailscale respond; the latest production poll still reports Gemma unreachable. Do not equate local reachability with cloud model recovery.
+- At 21:55Z the cloud forwarder reaches the actual laptop tags endpoint in 163 ms. At 21:57Z real cloud-to-laptop gemma4:e4b inference completes in 17,558 ms. Nine restored-state checks pass, including saved learned memory/configuration hashes, eleven tools/five jobs, Telegram, duplicate protection and no fault/replay override. No corrective restart, model/configuration change or simulator launch occurs.
+- The 21:57Z source comparison verifies 22/23 live emails delivered and processed with matching classifications. The latest 21:50Z poll has zero backlog and NIM healthy, but Gemma unavailable. Nine failing Gemma poll observations span 20:10Z-21:50Z; preserve them. The independent 22:00:18Z production poll subsequently has Gemma/NIM healthy and zero backlog, confirming normal polling recovered. [Checkpoint](evidence/checks/phase6-run-v1-reconnect-checkpoint.json) records battery qualification without changing the failed AC check. Evidence: evidence/checks/phase6-run-v1-reconnect-*.json.
+- The 19:45Z scheduled restart reaches readiness in 466,440 ms on the same image. Its follow-up fails at 19:54:48Z with TypeError fetch failed in waitForProductionPoll. Later journal reads return 200; the transport failure's cause is unestablished. Preserve that failed follow-up; later state checks do not retroactively complete it. Initial/later hotspot receipts remain separate. Battery is 83% at 21:54Z; the existing AC-power check remains failed.
+- Scope: existing v1 operating brief and allowed paths. Observation/evidence only; no runtime fix or redeployment, reseed, approval, account write, merge or push. Scheduled observation/live/restart tasks remain enabled; original Node simulator workers remain alive. Interrupted-continuity qualification and named admission deferrals remain.
+- Closeout: recovered checkpoint verifies nine current checks and unchanged bounds. Battery readback is 76%; AC check remains failed. The normal 22:00Z poll, network, real inference and state receipts establish present recovery, not uninterrupted historical operation.
+
 ## P6-9 demo planning: November 12, 2026
 
 - Owner request: plan a clear Zoom demo with email/pipeline proof, Gmail, Calendar and Telegram, grounded in the professor's repository documents. Planning only; implementation and recording are separate work.

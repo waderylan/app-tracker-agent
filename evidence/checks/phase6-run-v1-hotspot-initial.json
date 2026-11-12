@@ -1,0 +1,124 @@
+{
+  "ts": "2026-11-12T19:52:16.003Z",
+  "owner_report": "Laptop on hotspot and intended to stay on while driving",
+  "network_claim": "Hotspot is owner-reported; successful probes establish connectivity at check time only",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "100",
+  "terminal_condition": {
+    "type": "Running",
+    "state": "CONDITION_RECONCILING",
+    "message": "Waiting for instance to start.",
+    "lastTransitionTime": "2026-11-12T19:46:36.411067Z"
+  },
+  "health": [
+    {
+      "path": "/startupz",
+      "http_status": 500
+    },
+    {
+      "path": "/readyz",
+      "http_status": 500
+    }
+  ],
+  "local": {
+    "http_status": 200,
+    "gemma_installed": true
+  },
+  "tailscale": {
+    "backend_state": "Running",
+    "self_online": true
+  },
+  "observation": {
+    "ts": "2026-11-12T19:49:35.864Z",
+    "status": "ATTENTION",
+    "checks": [
+      {
+        "name": "google_age",
+        "result": "PASS",
+        "detail": [
+          {
+            "client": "pipeline",
+            "created_at": "2026-11-09T22:57:31Z",
+            "days": 2.869233275462963
+          },
+          {
+            "client": "simulator",
+            "created_at": "2026-11-09T22:59:02Z",
+            "days": 2.8681812152777777
+          }
+        ]
+      },
+      {
+        "name": "cloud_credentials",
+        "result": "PASS",
+        "detail": "available"
+      },
+      {
+        "name": "running_image",
+        "result": "FAIL"
+      },
+      {
+        "name": "/startupz",
+        "result": "FAIL"
+      },
+      {
+        "name": "/readyz",
+        "result": "FAIL"
+      },
+      {
+        "name": "local_model",
+        "result": "PASS",
+        "detail": "gemma4:e4b installed"
+      },
+      {
+        "name": "ac_power",
+        "result": "PASS",
+        "detail": "connected"
+      },
+      {
+        "name": "last_nim_pipeline_result",
+        "result": "PASS",
+        "detail": {
+          "observed_in_poll": "2026-11-12T19:40:18.221Z",
+          "nim_ok": true
+        }
+      },
+      {
+        "name": "production_poll",
+        "result": "PASS",
+        "detail": {
+          "ts": "2026-11-12T19:40:18.221Z",
+          "pending_backlog": 0,
+          "gemma_ok": true,
+          "nim_ok": true,
+          "active_flags": [
+            "followup_recipient_blocked",
+            "temporal_review"
+          ]
+        }
+      },
+      {
+        "name": "simulator_progress",
+        "result": "PASS",
+        "detail": {
+          "cursor": "2026-11-12T19:49:35.181Z",
+          "delivered_live": 22,
+          "expected_live": 23,
+          "processed_live": 22
+        }
+      }
+    ]
+  },
+  "latest_completed_restart": {
+    "requested_at": "2026-11-12T16:45:08.868Z",
+    "ready_at": "2026-11-12T16:53:10.177Z",
+    "boot_id": "b5468d8b-dcf5-45b1-bd20-58eb1c221c0e",
+    "recovery_elapsed_ms": 481309,
+    "result": "PASS",
+    "full_followup_verified": true
+  },
+  "original_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "No uninterrupted-coverage claim. No additional restart, configuration change, simulator launch or test-account write by this check."
+}

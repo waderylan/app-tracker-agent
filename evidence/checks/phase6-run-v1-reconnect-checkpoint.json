@@ -1,0 +1,41 @@
+{
+  "ts": "2026-11-12T22:01:29.721Z",
+  "status": "RECOVERED_ON_BATTERY",
+  "checks": {
+    "frozen_image": true,
+    "cloud_ready": true,
+    "cloud_to_laptop_network": true,
+    "actual_local_inference": true,
+    "restored_state": true,
+    "fresh_automatic_poll": true,
+    "delivered_sources_processed": true,
+    "tasks_enabled": true,
+    "one_original_simulator_pair": true
+  },
+  "live_delivered": 22,
+  "live_processed": 22,
+  "expected_live": 23,
+  "last_poll": "2026-11-12T22:00:18.167Z",
+  "source": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "100",
+  "battery": {
+    "EstimatedChargeRemaining": 76,
+    "BatteryStatus": 1
+  },
+  "observed_gemma_unavailability": {
+    "polls": 9,
+    "first": "2026-11-12T20:10:25.969Z",
+    "last": "2026-11-12T21:50:23.480Z"
+  },
+  "actual_outage_bounds": null,
+  "original_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "latest_scheduled_recovery": {
+    "cloud_recovery": "PASS",
+    "recovery_elapsed_ms": 466440,
+    "full_followup": "FAIL: transport fetch failed; retained"
+  },
+  "official_uninterrupted_admission": false,
+  "limits": "Current network, inference, state and natural polling recovered. AC-power check stays failed; original identity/access/model-name deferrals and historical gaps remain. No runtime/configuration/clock change or additional restart."
+}

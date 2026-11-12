@@ -1,0 +1,52 @@
+{
+  "ts": "2026-11-12T21:59:54.0901100Z",
+  "tasks": [
+    {
+      "task": "A3-v1-live",
+      "enabled": true,
+      "state": "Ready",
+      "start_on_battery": true,
+      "continue_on_battery": true,
+      "last_result": 3221225786
+    },
+    {
+      "task": "A3-v1-observe",
+      "enabled": true,
+      "state": "Ready",
+      "start_on_battery": true,
+      "continue_on_battery": true,
+      "last_result": 0
+    },
+    {
+      "task": "A3-v1-prepare",
+      "enabled": true,
+      "state": "Ready",
+      "start_on_battery": true,
+      "continue_on_battery": true,
+      "last_result": 0
+    },
+    {
+      "task": "A3-v1-restart",
+      "enabled": true,
+      "state": "Ready",
+      "start_on_battery": true,
+      "continue_on_battery": true,
+      "last_result": 1
+    }
+  ],
+  "simulator_workers": [
+    {
+      "ProcessId": 13412,
+      "ParentProcessId": 17224
+    },
+    {
+      "ProcessId": 20124,
+      "ParentProcessId": 13412
+    }
+  ],
+  "battery": {
+    "EstimatedChargeRemaining": 76,
+    "BatteryStatus": 1
+  },
+  "limits": "Read-only settings and worker check; no duplicate simulator or task mutation"
+}

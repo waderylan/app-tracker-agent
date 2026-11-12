@@ -1,0 +1,43 @@
+{
+  "ts": "2026-11-12T21:54:53.322Z",
+  "original_checker_failure": {
+    "at": "2026-11-12T19:54:48.667Z",
+    "transport_fetch_failed": true,
+    "stage": "waitForProductionPoll",
+    "http_status_retained": false,
+    "cause": "Transport fetch failed; hotspot handover is not established as its cause"
+  },
+  "http_status": 200,
+  "date": "2026-11-12",
+  "rows": 98,
+  "polls": 76,
+  "last_poll": {
+    "v": 1,
+    "ts": "2026-11-12T21:50:23.480Z",
+    "run_id": "becf51bb-ec4a-4963-a1ca-01502e77722f",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": false,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "gemma_unreachable",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "last_processed_time": "2026-11-12T19:00:20.065Z"
+}
