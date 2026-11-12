@@ -1,5 +1,13 @@
 # WORK
 
+## P6-9 demo planning: November 12, 2026
+
+- Owner request: plan a clear Zoom demo with email/pipeline proof, Gmail, Calendar and Telegram, grounded in the professor's repository documents. Planning only; implementation and recording are separate work.
+- Traceability: SCOPE P6-9; PRODUCT_SPEC 11.5/12.2; SIMULATOR_SPEC 16. Allowed paths for this planning item: WORK.md and reports/phase6-demo-plan.md; ignored scratch/run-v1/ for local PDF extraction. No owning-spec change or new scope row.
+- Sources inspected: both professor video PDFs, OpenClaw Video_Steps.txt/routing_log.sh, description sections 5/7, product/simulator specs, deployment handoff, existing UI/server and report/alert entrypoints.
+- Review: [demo plan](reports/phase6-demo-plan.md) maps all sixteen steps to an eleven-minute target, a receipt-backed UI proposal, source application cross-checks and preparation dependencies. Existing UI capability is distinguished from proposed stage visualization. Manual report entrypoint keeps daily deduplication; the interview alert requires a linked Interviewing record and poll-aligned future event.
+- Validation: source review only. No rehearsal, live check, UI launch/build, account write, report invocation, Ollama outage, deployment or trial change performed. P6-9 remains not started for attended acceptance. Timing and production viewer wiring remain unverified. Proposed Backlog items: none.
+
 ## Version-one 48-hour setup and observation
 
 - Owner announces laptop off Wi-Fi November 12, noon–16:00 Pacific, and asks monitoring to continue. Record planned bounds only; alternate internet is unspecified and actual outage times must be observed. Leave tasks/cadence enabled. Full disconnection affects Gemma, simulated Google deliveries and laptop checks; 11:45 restart verification can overlap noon and 14:45 checks require connectivity. Preserve failures, late deliveries and original clock. Reconnection requires actual health/catch-up verification, with no reset/reseed or protection change. Evidence: phase6-run-v1-planned-laptop-offline.json.
