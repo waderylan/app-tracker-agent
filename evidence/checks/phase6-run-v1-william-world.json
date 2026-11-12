@@ -1,0 +1,280 @@
+{
+  "ts": "2026-11-12T02:39:02.053Z",
+  "kind": "Read-only deployed tracker and actual delivered-recap inspection; no model request or state mutation",
+  "stats": {
+    "records": 187,
+    "active": 84,
+    "status_counts": {
+      "Applied": 57,
+      "Interviewing": 20,
+      "Offer": 7,
+      "Rejected": 29,
+      "Ghosted": 63,
+      "Withdrawn": 0
+    }
+  },
+  "live_emails": 13,
+  "live_label_counts": {
+    "invite": 2,
+    "deadline_reminder": 2,
+    "rejection": 1,
+    "not_job": 2,
+    "info_request": 3,
+    "other_job": 1,
+    "offer": 1,
+    "application_received": 1
+  },
+  "current_cases": [
+    {
+      "company": "Alderwake Systems",
+      "role": "Applied AI Engineer",
+      "label": "invite",
+      "status": "Interviewing",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": "2026-11-12T15:00:00.000Z",
+      "event_end": "2026-11-12T16:00:00.000Z",
+      "prep_available": true
+    },
+    {
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "label": "deadline_reminder",
+      "status": "Offer",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "label": "invite",
+      "status": "Offer",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": "2026-11-12T17:30:00.000Z",
+      "event_end": "2026-11-12T18:30:00.000Z",
+      "prep_available": false
+    },
+    {
+      "company": "Vellumreach Systems",
+      "role": "Software Engineer",
+      "label": "rejection",
+      "status": "Rejected",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Ternhollow Infrastructure",
+      "role": "Member of Technical Staff",
+      "label": "info_request",
+      "status": "Interviewing",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Cinderquay Analytics",
+      "role": "ML Engineer",
+      "label": "offer",
+      "status": "Offer",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Willowfen Recruiting",
+      "role": "Software Engineer",
+      "label": "info_request",
+      "status": "Applied",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Willowfen Recruiting",
+      "role": "Software Engineer",
+      "label": "info_request",
+      "status": "Applied",
+      "needs_review": true,
+      "duplicate_of": "7102fb3c914deb88",
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Ashenquay Systems",
+      "role": "Software Engineer - Platform",
+      "label": "deadline_reminder",
+      "status": "Interviewing",
+      "needs_review": true,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    },
+    {
+      "company": "Ternhollow Infrastructure",
+      "role": "Software Engineer - Product",
+      "label": "application_received",
+      "status": "Applied",
+      "needs_review": false,
+      "duplicate_of": null,
+      "event_start": null,
+      "event_end": null,
+      "prep_available": false
+    }
+  ],
+  "upcoming_deadlines": [
+    {
+      "company": "Ternhollow Infrastructure",
+      "role": "Member of Technical Staff",
+      "status": "Interviewing",
+      "stage": "recruiter_screen",
+      "kind": "respond_by",
+      "at": "2026-11-12T19:00:00.000Z",
+      "current_live_record": true
+    },
+    {
+      "company": "Ashenquay Systems",
+      "role": "Software Engineer - Platform",
+      "status": "Interviewing",
+      "stage": "oa",
+      "kind": "oa_expiry",
+      "at": "2026-11-12T20:00:00.000Z",
+      "current_live_record": true
+    },
+    {
+      "company": "Morrowfen Robotics",
+      "role": "Forward Deployed Engineer",
+      "status": "Offer",
+      "stage": "offer",
+      "kind": "offer_decision",
+      "at": "2026-11-12T21:00:00.000Z",
+      "current_live_record": true
+    },
+    {
+      "company": "Cinderquay Analytics",
+      "role": "ML Engineer",
+      "status": "Offer",
+      "stage": "offer",
+      "kind": "offer_decision",
+      "at": "2026-11-16T22:00:00.000Z",
+      "current_live_record": true
+    }
+  ],
+  "pending_actions": 0,
+  "alerts": [
+    {
+      "ts": "2026-11-11T11:00:37.939Z",
+      "kind": "interview",
+      "company": "Alderwake Systems",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T11:40:15.233Z",
+      "kind": "health",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T16:30:15.701Z",
+      "kind": "interview",
+      "company": "Thistlemere Data",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T17:30:16.002Z",
+      "kind": "deadline",
+      "company": "Morrowfen Robotics",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T17:30:16.002Z",
+      "kind": "rejection",
+      "company": "Vellumreach Systems",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T17:30:16.002Z",
+      "kind": "action_needed",
+      "company": "Ternhollow Infrastructure",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T17:30:16.002Z",
+      "kind": "offer",
+      "company": "Cinderquay Analytics",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T18:00:16.019Z",
+      "kind": "action_needed",
+      "company": "Willowfen Recruiting",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T21:44:25.257Z",
+      "kind": "deadline",
+      "company": "Ashenquay Systems",
+      "telegram_delivered": true
+    },
+    {
+      "ts": "2026-11-11T21:44:25.257Z",
+      "kind": "deadline",
+      "company": "Morrowfen Robotics",
+      "telegram_delivered": true
+    }
+  ],
+  "flags": [
+    "followup_recipient_blocked",
+    "temporal_review"
+  ],
+  "recap_delivery": {
+    "date": "2026-11-11",
+    "ids": [
+      "183",
+      "184"
+    ]
+  },
+  "content_observations": [
+    {
+      "item": "Today section includes imported history",
+      "observed_recap_counts": {
+        "application_received": 206,
+        "invite": 100,
+        "applications_created": 187
+      },
+      "live_counts": {
+        "application_received": 1,
+        "invite": 2
+      },
+      "source": "pipeline/src/reports.ts recapText filters processing timestamps; seeding records share the current processing day. These are not all new events during the live window.",
+      "qualification": "Delivery PASS does not establish correct day attribution."
+    },
+    {
+      "item": "Morrowfen offer and later technical invite require review",
+      "current_status": "Offer",
+      "needs_review": true,
+      "invite_start": "2026-11-12T17:30:00.000Z",
+      "invite_end": "2026-11-12T18:30:00.000Z",
+      "pending_calendar_proposals": 0,
+      "confirmed_tomorrow_calendar_in_recap": [
+        "Alderwake Systems onsite"
+      ],
+      "source": "pipeline/src/calendar.ts only proposes calendar entries for Interviewing records; Morrowfen is retained as Offer.",
+      "qualification": "Do not describe the email-only technical invite as a confirmed calendar event."
+    }
+  ],
+  "limits": "Fictional persona/test data. Tracker totals include imported history and retained earlier fixtures. Runtime remains frozen; observations are not repairs or a clean-run acceptance."
+}
