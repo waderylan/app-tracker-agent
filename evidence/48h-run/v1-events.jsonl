@@ -132,3 +132,10 @@
 {"ts":"2026-11-11T21:27:44.6485331Z","type":"owner_watch_resumed","task":"A3-v1-observe","existing_simulator_alive":true,"simulator_restarted":false,"cursor":"2026-11-11T21:27:42.785Z"}
 {"ts":"2026-11-11T21:30:07.528Z","type":"manual_recovery_started","failed_boot":"9f86ca3d-2f78-4809-9a8b-6644f269006c","hypothesis":"Completed configuration/tool/auth checks plus platform startup-probe exhaustion support transient cold-start latency, rather than an established configuration/auth failure. Test one resumption on the verified image/snapshot without extending any deadline."}
 {"ts":"2026-11-11T21:45:57.157Z","type":"watch_resumption_recovery_checked","status":"RECOVERED_WITH_INTERRUPTION","boot_id":"a02096aa-4f3d-45ef-a03b-2636b8a4c760","live_processed":12}
+{"ts":"2026-11-11T22:45:12.298Z","type":"planned_restart_started"}
+{"ts":"2026-11-11T23:00:53.158Z","type":"operator_task_failed","action":"restart"}
+{"ts":"2026-11-12T01:45:11.417Z","type":"planned_restart_started"}
+{"ts":"2026-11-12T02:01:10.133Z","type":"post_restore_poll","after":"2026-11-12T01:53:31.927Z","poll_at":"2026-11-12T02:00:45.441Z","pending_backlog":0}
+{"ts":"2026-11-12T02:02:25.134Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-12T02:02:33.179Z","type":"planned_restart_verified","boot_id":"4db72dce-7e6d-4828-8aa6-49004dfe5abc"}
+{"ts":"2026-11-12T02:31:20.416Z","type":"evening_checkpoint_verified","status":"HEALTHY_WITH_RECORDED_GAPS","boot_id":"4db72dce-7e6d-4828-8aa6-49004dfe5abc","live_processed":13,"morning_delivered":true,"evening_delivered":true,"qualification":"Historical gaps and failed/incomplete recoveries retained"}

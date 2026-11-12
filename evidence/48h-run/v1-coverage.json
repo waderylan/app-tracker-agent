@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-11-11T21:47:22.974Z",
+  "generated_at": "2026-11-12T02:31:05.655Z",
   "from": "2026-11-11T10:09:45.329Z",
-  "through": "2026-11-11T21:46:57.034Z",
+  "through": "2026-11-12T02:30:39.288Z",
   "partial": true,
-  "polls": 58,
-  "expectedPolls": 69,
-  "gaps": 2,
-  "boots": 3,
-  "planned": 2,
+  "polls": 85,
+  "expectedPolls": 98,
+  "gaps": 4,
+  "boots": 5,
+  "planned": 4,
   "incidents": [
     [
       "boot_failed",

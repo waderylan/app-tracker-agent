@@ -1,0 +1,128 @@
+{
+  "ts": "2026-11-12T02:31:20.416Z",
+  "status": "HEALTHY_WITH_RECORDED_GAPS",
+  "checks": {
+    "current_health": true,
+    "all_live_processed": true,
+    "triage_labels_match": true,
+    "latest_restart_bound": true,
+    "full_followup": true,
+    "restored_state": true,
+    "preflight": true,
+    "image_unchanged": true,
+    "original_clock": true,
+    "last_recorded_job_outcomes": true,
+    "morning_delivery": true,
+    "evening_delivery": true,
+    "health_belongs_to_latest_recovery": true,
+    "preflight_belongs_to_latest_recovery": true
+  },
+  "elapsed_hours": 16.359746666666666,
+  "source": "91ebfc5",
+  "image": {
+    "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+    "generation": "82"
+  },
+  "generation": "82",
+  "boot_id": "4db72dce-7e6d-4828-8aa6-49004dfe5abc",
+  "latest_observation": "2026-11-12T02:30:47.111Z",
+  "live_delivered": 13,
+  "live_processed": 13,
+  "expected_live": 23,
+  "briefings": [
+    {
+      "ts": "2026-11-11T15:30:07.611Z",
+      "type": "briefing_sent",
+      "date": "2026-11-11",
+      "telegram_message_ids": [
+        "174"
+      ],
+      "delivered_chunks": 1
+    }
+  ],
+  "recaps": [
+    {
+      "ts": "2026-11-12T02:30:05.465Z",
+      "type": "recap_sent",
+      "date": "2026-11-11",
+      "telegram_message_ids": [
+        "183",
+        "184"
+      ],
+      "delivered_chunks": 2
+    }
+  ],
+  "latest_restart": {
+    "v": 1,
+    "note": "v1-scheduled",
+    "requested_at": "2026-11-12T01:45:11.421Z",
+    "start_attempts": 2,
+    "old_boot_id": "5dc1139b-43cc-4aaf-9eb4-a26ad58055c5",
+    "resumed_stopped": false,
+    "stopped_at": "2026-11-12T01:45:49.085Z",
+    "shutdown_receipt": {
+      "ts": "2026-11-12T01:45:36.997Z",
+      "snapshot_path": "snapshots/2026-11-12T01-45-35-501Z-5dc1139b-43cc-4aaf-9eb4-a26ad58055c5-b0f8c181-c262-4c3a-9a59-958bc4d53092",
+      "snapshot_complete": true
+    },
+    "maintenance_ms": 0,
+    "start_requested_at": "2026-11-12T01:46:37.716Z",
+    "new_boot_id": "4db72dce-7e6d-4828-8aa6-49004dfe5abc",
+    "state_restored": true,
+    "healthy_at": "2026-11-12T01:53:13.192354Z",
+    "ready_at": "2026-11-12T01:53:31.927Z",
+    "new_boot_differs": true,
+    "total_elapsed_ms": 500506,
+    "recovery_elapsed_ms": 500506,
+    "final_start_to_ready_ms": 414211,
+    "result": "PASS",
+    "completed_at": "2026-11-12T01:53:31.927Z"
+  },
+  "planned_restart_totals": {
+    "recorded": 4,
+    "cloud_recovery_pass": 3,
+    "full_followups_verified": 2,
+    "restart_checker_errors": [
+      {
+        "ts": "2026-11-11T19:57:19.542Z",
+        "action": "restart"
+      },
+      {
+        "ts": "2026-11-11T23:00:53.158Z",
+        "action": "restart"
+      }
+    ]
+  },
+  "coverage": {
+    "generated_at": "2026-11-12T02:31:05.655Z",
+    "from": "2026-11-11T10:09:45.329Z",
+    "through": "2026-11-12T02:30:39.288Z",
+    "partial": true,
+    "polls": 85,
+    "expectedPolls": 98,
+    "gaps": 4,
+    "boots": 5,
+    "planned": 4,
+    "incidents": [
+      [
+        "boot_failed",
+        1
+      ],
+      [
+        "network_repair_started",
+        1
+      ],
+      [
+        "network_repair_complete",
+        1
+      ],
+      [
+        "local_peer_offline",
+        729
+      ]
+    ]
+  },
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "Current health and the latest complete recovery are verified. Earlier outages, missed restarts, failed startup and 14:45 journal-read followup failure remain; no uninterrupted 48-hour PASS or original full admission is claimed. Last job outcomes do not replace actual report sent markers."
+}

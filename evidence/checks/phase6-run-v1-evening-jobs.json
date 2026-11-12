@@ -1,0 +1,85 @@
+{
+  "ts": "2026-11-12T02:30:58.700Z",
+  "jobs": [
+    {
+      "name": "snapshot",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 3600000,
+        "anchorMs": 1793608686189
+      },
+      "state": {
+        "nextRunAtMs": 1794451086245,
+        "lastRunAtMs": 1794447486245,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "logexport",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 3600000,
+        "anchorMs": 1793608688498
+      },
+      "state": {
+        "nextRunAtMs": 1794451088555,
+        "lastRunAtMs": 1794447488555,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "poll",
+      "enabled": true,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 600000,
+        "anchorMs": 1793686814477
+      },
+      "state": {
+        "nextRunAtMs": 1794451214523,
+        "lastRunAtMs": 1794450614523,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "recap",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15,30,45 18,19 * * *",
+        "tz": "America/Los_Angeles"
+      },
+      "state": {
+        "nextRunAtMs": 1794451500000,
+        "lastRunAtMs": 1794450600017,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "briefing",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15,30,45 7,8 * * *",
+        "tz": "America/Los_Angeles"
+      },
+      "state": {
+        "nextRunAtMs": 1794496500000,
+        "lastRunAtMs": 1794415500020,
+        "lastStatus": "ok"
+      }
+    },
+    {
+      "name": "heartbeat-main",
+      "enabled": false,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 1800000,
+        "anchorMs": 1102847
+      },
+      "state": {}
+    }
+  ]
+}
