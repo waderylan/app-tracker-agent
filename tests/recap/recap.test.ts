@@ -8,7 +8,7 @@ import { cloudText } from '../../router/clients.ts';
 const weather={async forecast(){return {forecast:[{low:12,high:22,precipitation_chance:10,condition:'clear'}]};}};
 test('actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text',async()=>{
  const f=await pollFixture([{...fixtureMail,body:fixtureBodies.offer}]);try{
-  await f.run({seeding:true});
+  await f.run();
   f.time.value=new Date('2026-11-03T02:30:00Z');
   await f.store.append('journal',{v:1,ts:'2026-11-02T23:00:00Z',type:'kb_written',kb_id:'k12345',key:'tone',value:'warm'});
   await f.store.append('ledger',{v:1,ts:f.time.now().toISOString(),type:'ledger',email_id:'0123456789abcdef',state:'pending',reason:'gemma_unreachable',run_id:'pending'});
@@ -34,5 +34,17 @@ test('seeding cannot send a briefing or recap or create a daily sent marker',asy
   const options={...f.options,weather,seeding:true};
   assert.equal((await briefing(options)).reason,'seeding');assert.equal((await recap(options)).reason,'seeding');
   assert.equal((await f.store.readAll(['briefing','recap'])).length,0);
+ }finally{await f.close();}
+});
+
+test('same-day seed imports and older receipts do not become new daily activity',async()=>{
+ const old={...fixtureMail,receivedAt:'2026-10-01T12:00:00.000Z',body:fixtureBodies.offer};
+ const f=await pollFixture([old]);try{
+  await f.run({seeding:true});
+  f.time.value=new Date('2026-11-03T02:30:00Z');
+  await recap({...f.options,weather});
+  const text=(await readFile(f.telegramPath,'utf8')).trim().split('\n').map(line=>JSON.parse(line).text).join('\n');
+  assert.match(text,/Applications created: 0/);assert.match(text,/Status changes recorded: 0/);
+  assert.doesNotMatch(text,/offer: 1/);assert.match(text,/Applications: 1/);
  }finally{await f.close();}
 });

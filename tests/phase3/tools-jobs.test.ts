@@ -41,3 +41,12 @@ test('recent-mail job filters use source receipt time rather than November proce
   assert.equal((await f.tool('email_list'))[0].received_at,old.receivedAt);
  }finally{await f.close();}
 });
+
+test('statistics default to all time; date-only bounds are inclusive Pacific days',async()=>{
+ const f=await fixture();try{
+  const all=await f.tool('jobs_stats');assert.equal(all.scope.cohort,'all tracked records');assert.equal(all.scope.since,null);
+  const day=await f.tool('jobs_stats',{since:'2026-11-02',until:'2026-11-02'});
+  assert.equal(day.scope.since,'2026-11-02T08:00:00.000Z');assert.equal(day.scope.until,'2026-11-03T07:59:59.999Z');assert.equal(day.applications,1);
+  assert.equal((await f.call('jobs_stats',{since:'2026-11-02T12:00:00'})).isError,true);
+ }finally{await f.close();}
+});

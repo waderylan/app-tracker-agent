@@ -1,6 +1,6 @@
 import { jsonl } from '../pipeline/src/core/jsonl.ts';
 import { clock } from '../pipeline/src/core/clock.ts';
-import { readState,range,sourceMail } from './state.ts';
+import { readState,range,statisticsRange,sourceMail } from './state.ts';
 import { seenMail } from '../pipeline/src/mailmeta.ts';
 import { statuses,stages,origins } from '../pipeline/src/core/enums.ts';
 import { redact,redactMail } from '../pipeline/src/core/redaction.ts';
@@ -58,7 +58,7 @@ export function createService(options:any) {
       if(name==='jobs_list')return safe(selected.map(({status_history,stage_history,message_ids,prep,...summary})=>summary));
       if(name==='jobs_get')return safe(selected[0]);
       if(name==='jobs_stats') {
-        const bounds=input.since||input.until?range(input,now):null;
+        const bounds=statisticsRange(input,now);
         return jobStats(records,now,bounds);
       }
       if(name==='email_get') {

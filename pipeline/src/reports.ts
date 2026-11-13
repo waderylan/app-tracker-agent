@@ -48,11 +48,16 @@ async function narrative(router:ReturnType<typeof createRouter>,emails:any[],rec
     return restore(result.value.text,id,result.source);
   } catch(error){if(!(error instanceof ModelError)&&!(error instanceof Error&&/Unresolved redaction token/.test(error.message)))throw error;return fallback.join(' ');}
 }
+export function activityTime(journal:any[]) {
+  const sources=new Map(journal.filter(row=>row.type==='mail_seen').map(row=>[row.email_id,row]));
+  return (row:any)=>{const source=row.email_id?sources.get(row.email_id):null;return source?.seeded?NaN:Date.parse(source?.received_at ?? row.ts);};
+}
 async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>,router:ReturnType<typeof createRouter>,now:Date) {
   const state=await loadReportState(options,store,now),today=dayRange(now),records=[...state.records.values()];
   const recaps=(await store.readAll(['recap'])).filter(row=>Date.parse(row.ts)<=now.getTime());
   const since=recaps.at(-1)?.ts ?? new Date(now.getTime()-86400000).toISOString();
-  const incoming=effectiveEmails(state.journal).filter(row=>Date.parse(row.ts)>Date.parse(since)&&Date.parse(row.ts)<=now.getTime());
+  const at=activityTime(state.journal);
+  const incoming=effectiveEmails(state.journal).filter(row=>at(row)>Date.parse(since)&&at(row)<=now.getTime());
   const jobs=incoming.filter(row=>row.triage==='job'&&!row.duplicate_of);
   const deadlines=records.flatMap(r=>openDeadlines(r).filter(([kind])=>['oa_expiry','take_home_due','offer_decision'].includes(kind)).map(([kind,d])=>({...d,kind,company:r.company,role:r.role,record_id:r.id}))).filter(d=>Date.parse(d.at)>now.getTime()&&Date.parse(d.at)<=now.getTime()+7*86400000).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   const targets=[...deadlines.map(d=>({at:d.at,description:`${d.company} ${d.kind}`})),...records.flatMap(r=>r.events.map(e=>({at:e.event_start,description:`${r.company} ${r.stage}`})))].filter(target=>Date.parse(target.at)>now.getTime());
@@ -80,13 +85,14 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
 async function recapText(options:ReportOptions,store:ReturnType<typeof jsonl>,router:ReturnType<typeof createRouter>,now:Date) {
   const state=await loadReportState(options,store,now),today=dayRange(now),tomorrow=dayRange(now,1),records=[...state.records.values()];
   const inDay=(row:any)=>Date.parse(row.ts)>=Date.parse(today.since)&&Date.parse(row.ts)<=now.getTime();
-  const emails=effectiveEmails(state.journal).filter(inDay),jobs=emails.filter(e=>e.triage==='job'&&!e.duplicate_of);
+  const at=activityTime(state.journal),activityInDay=(row:any)=>at(row)>=Date.parse(today.since)&&at(row)<=now.getTime();
+  const emails=effectiveEmails(state.journal).filter(activityInDay),jobs=emails.filter(e=>e.triage==='job'&&!e.duplicate_of);
   const deadlines=records.flatMap(r=>openDeadlines(r).map(([kind,d])=>({...d,kind,company:r.company,role:r.role}))).filter(d=>Date.parse(d.at)>=Date.parse(tomorrow.since)&&Date.parse(d.at)<Date.parse(tomorrow.until)).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   const schedule=scheduleView(state.events,tomorrow.since,tomorrow.until),stats=jobStats(records,now);
   const ledger=await store.readAll(['ledger']),pending=pendingWork(ledger);
   const summaries=[...new Map(state.journal.filter(row=>row.type==='poll_summary'&&inDay(row)).map(row=>[row.run_id,row])).values()],latest=summaries.at(-1);
   const happened=labels.map(label=>`${label}: ${jobs.filter(e=>e.label===label).length}`).filter(line=>!line.endsWith(': 0'));
-  happened.push(`Other emails processed: ${emails.filter(e=>e.triage==='not_job').length}.`,`Status changes recorded: ${state.journal.filter(e=>e.type==='status_changed'&&inDay(e)).length}.`,`Applications created: ${state.journal.filter(e=>e.type==='record_created'&&inDay(e)).length}.`,await narrative(router,jobs,state.records,deadlines));
+  happened.push(`Other emails processed: ${emails.filter(e=>e.triage==='not_job').length}.`,`Status changes recorded: ${state.journal.filter(e=>e.type==='status_changed'&&activityInDay(e)).length}.`,`Applications created: ${state.journal.filter(e=>e.type==='record_created'&&activityInDay(e)).length}.`,await narrative(router,jobs,state.records,deadlines));
   const important=jobs.filter(e=>['offer','rejection'].includes(e.label)).map(e=>`${e.provisional?'Provisional ':''}${e.label}: ${state.records.get(e.record_id)?.company ?? 'Unlinked'}, ${state.records.get(e.record_id)?.role ?? 'review message'}.`);
   const provisional=records.filter(r=>r.provisional).map(r=>`${r.company}, ${r.role} (${r.id}).`);
   const rechecks=state.journal.filter(e=>e.type==='provisional_recheck'&&inDay(e));

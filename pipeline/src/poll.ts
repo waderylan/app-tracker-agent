@@ -100,7 +100,7 @@ export async function poll(options:PollOptions):Promise<any> {
       undiscovered=unseen.length;
       for(const id of unseen.slice(0,batch)) {
         const source=await options.mail.get(id),prior=priorEmails.get(emailId(source.messageId));
-        await write('journal',entry('mail_seen',seenFields(source,prior?.triage==='job'?sourceTimes(source,prior).review ?? []:[])));
+        await write('journal',entry('mail_seen',{...seenFields(source,prior?.triage==='job'?sourceTimes(source,prior).review ?? []:[]),...(options.seeding?{seeded:true}:{})}));
         undiscovered--;
       }
     } catch(error) {if(!(error instanceof SourceError))throw error;sourceFailed=true;flags.add(error.kind==='auth'?'mail_auth_failure':'mail_source_failure');}

@@ -1,3 +1,4 @@
+import { zonedMidnight } from '../pipeline/src/adapters/sources.ts';
 import { jsonl } from '../pipeline/src/core/jsonl.ts';
 import { reduceRecords } from '../pipeline/src/core/reducer.ts';
 import { pendingCalendarProposals } from '../pipeline/src/calendar.ts';
@@ -50,4 +51,19 @@ export function range(input:any,now:Date) {
   const since=input.since ?? new Date(now.getTime()-86400000).toISOString(),until=input.until ?? new Date(now.getTime()+7*86400000).toISOString();
   if(!Number.isFinite(Date.parse(since))||!Number.isFinite(Date.parse(until))||Date.parse(until)<Date.parse(since))throw new Error('Invalid date range');
   return {since,until};
+}
+
+export function statisticsRange(input:any,now:Date) {
+  if(!input.since&&!input.until)return null;
+  const bound=(value:string,end=false)=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      if(!/(?:Z|[+-]\d{2}:\d{2})$/i.test(value))throw Error('Timestamp needs an explicit timezone');
+      return value;
+    }
+    const start=zonedMidnight(value);
+    if(!end)return start;
+    const next=new Date(Date.parse(value+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+    return new Date(Date.parse(zonedMidnight(next))-1).toISOString();
+  };
+  return range({since:input.since?bound(input.since):'0001-01-01T00:00:00.000Z',until:input.until?bound(input.until,true):now.toISOString()},now);
 }
