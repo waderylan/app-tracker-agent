@@ -1,0 +1,1072 @@
+{
+  "ts": "2026-11-13T04:04:26.104Z",
+  "record_count": 189,
+  "unfiltered": {
+    "applications": 189,
+    "active": 82,
+    "ghosted": 67,
+    "response_rate": 0.30158730158730157,
+    "counts": {
+      "Applied": 55,
+      "Interviewing": 19,
+      "Offer": 8,
+      "Rejected": 29,
+      "Ghosted": 67,
+      "Withdrawn": 0
+    },
+    "funnel": {
+      "applied": 131,
+      "sourced": 12,
+      "oa": 6,
+      "recruiter_screen": 6,
+      "technical": 15,
+      "take_home": 2,
+      "onsite": 4,
+      "work_trial": 0,
+      "offer": 8,
+      "unknown": 34
+    },
+    "time_in_stage": {
+      "applied": {
+        "records": 131,
+        "avg_hours": 40.1
+      },
+      "sourced": {
+        "records": 12,
+        "avg_hours": 38.6
+      },
+      "oa": {
+        "records": 12,
+        "avg_hours": 21
+      },
+      "recruiter_screen": {
+        "records": 10,
+        "avg_hours": 16.9
+      },
+      "technical": {
+        "records": 25,
+        "avg_hours": 18.5
+      },
+      "take_home": {
+        "records": 4,
+        "avg_hours": 0
+      },
+      "onsite": {
+        "records": 10,
+        "avg_hours": 3.2
+      },
+      "work_trial": {
+        "records": 0,
+        "avg_hours": 0
+      },
+      "offer": {
+        "records": 8,
+        "avg_hours": 37.9
+      },
+      "unknown": {
+        "records": 41,
+        "avg_hours": 23.6
+      }
+    }
+  },
+  "today_pacific": {
+    "bounds": {
+      "date": "2026-11-12",
+      "since": "2026-11-12T08:00:00.000Z",
+      "until": "2026-11-13T08:00:00.000Z"
+    },
+    "stats": {
+      "applications": 4,
+      "active": 1,
+      "ghosted": 3,
+      "response_rate": 0.25,
+      "counts": {
+        "Applied": 0,
+        "Interviewing": 0,
+        "Offer": 1,
+        "Rejected": 0,
+        "Ghosted": 3,
+        "Withdrawn": 0
+      },
+      "funnel": {
+        "applied": 3,
+        "sourced": 0,
+        "oa": 0,
+        "recruiter_screen": 1,
+        "technical": 1,
+        "take_home": 1,
+        "onsite": 1,
+        "work_trial": 0,
+        "offer": 1,
+        "unknown": 0
+      },
+      "time_in_stage": {
+        "applied": {
+          "records": 3,
+          "avg_hours": 42.1
+        },
+        "sourced": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "oa": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "recruiter_screen": {
+          "records": 2,
+          "avg_hours": 0.5
+        },
+        "technical": {
+          "records": 2,
+          "avg_hours": 0
+        },
+        "take_home": {
+          "records": 2,
+          "avg_hours": 0
+        },
+        "onsite": {
+          "records": 4,
+          "avg_hours": 8
+        },
+        "work_trial": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "offer": {
+          "records": 1,
+          "avg_hours": 9.1
+        },
+        "unknown": {
+          "records": 0,
+          "avg_hours": 0
+        }
+      }
+    }
+  },
+  "literal_nov12": {
+    "bounds": {
+      "since": "2026-11-12",
+      "until": "2026-11-20T04:04:26.104Z"
+    },
+    "stats": {
+      "applications": 8,
+      "active": 4,
+      "ghosted": 4,
+      "response_rate": 0.125,
+      "counts": {
+        "Applied": 3,
+        "Interviewing": 0,
+        "Offer": 1,
+        "Rejected": 0,
+        "Ghosted": 4,
+        "Withdrawn": 0
+      },
+      "funnel": {
+        "applied": 7,
+        "sourced": 0,
+        "oa": 0,
+        "recruiter_screen": 1,
+        "technical": 1,
+        "take_home": 1,
+        "onsite": 1,
+        "work_trial": 0,
+        "offer": 1,
+        "unknown": 0
+      },
+      "time_in_stage": {
+        "applied": {
+          "records": 7,
+          "avg_hours": 34.5
+        },
+        "sourced": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "oa": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "recruiter_screen": {
+          "records": 2,
+          "avg_hours": 0.5
+        },
+        "technical": {
+          "records": 2,
+          "avg_hours": 0
+        },
+        "take_home": {
+          "records": 2,
+          "avg_hours": 0
+        },
+        "onsite": {
+          "records": 4,
+          "avg_hours": 8
+        },
+        "work_trial": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "offer": {
+          "records": 1,
+          "avg_hours": 9.1
+        },
+        "unknown": {
+          "records": 0,
+          "avg_hours": 0
+        }
+      }
+    }
+  },
+  "history_keys": [
+    "sessionKey",
+    "sessionId",
+    "messages",
+    "activity",
+    "nextOffset",
+    "hasMore",
+    "totalMessages",
+    "pendingInputs",
+    "deltaCursor",
+    "defaults",
+    "sessionInfo"
+  ],
+  "history": [
+    {
+      "role": "assistant",
+      "ts": 1794258786073,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "jobs_list",
+          "argument_keys": []
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794258788398,
+      "toolName": "jobs_list",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 56,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794258789466,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 102,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794258827758,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794258841506,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "weather_forecast",
+          "argument_keys": [
+            "days"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794258841544,
+      "toolName": "weather_forecast",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 288,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794258842594,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 272,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794258875128,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794258879032,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "weather_forecast",
+          "argument_keys": [
+            "days"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794258879091,
+      "toolName": "weather_forecast",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 288,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794258880631,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 272,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794259208161,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794259224788,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "kb_propose",
+          "argument_keys": [
+            "key",
+            "value"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794259226166,
+      "toolName": "kb_propose",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 24,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794259226967,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 139,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794259250109,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794259252425,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "kb_propose",
+          "argument_keys": [
+            "key",
+            "value"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794259253819,
+      "toolName": "kb_propose",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 24,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794259254440,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 139,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794261808705,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794261827569,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 15,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794261843632,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794261845228,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 15,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794261881521,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794261883209,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "kb_propose",
+          "argument_keys": [
+            "key",
+            "value"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794261885578,
+      "toolName": "kb_propose",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 24,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794261886312,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 139,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794262882023,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794262905815,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 15,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794292185000,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794292210343,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "jobs_stats",
+          "argument_keys": [
+            "since"
+          ],
+          "since": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794292229353,
+      "toolName": "jobs_stats",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 56,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794292234534,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 104,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794329735000,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794329764654,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "jobs_stats",
+          "argument_keys": [
+            "since"
+          ],
+          "since": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794329765088,
+      "toolName": "jobs_stats",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 8000,
+          "reported_111": true,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794329775126,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 875,
+          "reported_111": true,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794542118204,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794542194522,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 199,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794542239226,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794542243008,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 150,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "ts": 1794542270451,
+      "blocks": []
+    },
+    {
+      "role": "assistant",
+      "ts": 1794542272667,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "toolCall",
+          "name": "jobs_stats",
+          "argument_keys": [
+            "since"
+          ],
+          "since": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "role": "toolResult",
+      "ts": 1794542273409,
+      "toolName": "jobs_stats",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 702,
+          "stats_reply": {
+            "applications": 8,
+            "active": 4,
+            "ghosted": 4,
+            "response_rate": 0.125,
+            "counts": {
+              "Applied": 3,
+              "Interviewing": 0,
+              "Offer": 1,
+              "Rejected": 0,
+              "Ghosted": 4,
+              "Withdrawn": 0
+            },
+            "funnel": {
+              "applied": 7,
+              "sourced": 0,
+              "oa": 0,
+              "recruiter_screen": 1,
+              "technical": 1,
+              "take_home": 1,
+              "onsite": 1,
+              "work_trial": 0,
+              "offer": 1,
+              "unknown": 0
+            },
+            "time_in_stage": {
+              "applied": {
+                "records": 7,
+                "avg_hours": 34.4
+              },
+              "sourced": {
+                "records": 0,
+                "avg_hours": 0
+              },
+              "oa": {
+                "records": 0,
+                "avg_hours": 0
+              },
+              "recruiter_screen": {
+                "records": 2,
+                "avg_hours": 0.5
+              },
+              "technical": {
+                "records": 2,
+                "avg_hours": 0
+              },
+              "take_home": {
+                "records": 2,
+                "avg_hours": 0
+              },
+              "onsite": {
+                "records": 4,
+                "avg_hours": 8
+              },
+              "work_trial": {
+                "records": 0,
+                "avg_hours": 0
+              },
+              "offer": {
+                "records": 1,
+                "avg_hours": 9
+              },
+              "unknown": {
+                "records": 0,
+                "avg_hours": 0
+              }
+            }
+          },
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "ts": 1794542276517,
+      "model": "gemma4:e4b",
+      "blocks": [
+        {
+          "type": "text",
+          "length": 1018,
+          "reported_111": false,
+          "reported_8": false,
+          "stats_slash_prompt": false
+        }
+      ]
+    }
+  ],
+  "reproduced_calls": [
+    {
+      "ts": 1794292210343,
+      "input": {
+        "since": "2026-11-09"
+      },
+      "effective_bounds": {
+        "since": "2026-11-09",
+        "until": "2026-11-20T04:04:26.104Z"
+      },
+      "stats": {
+        "applications": 178,
+        "active": 82,
+        "ghosted": 67,
+        "response_rate": 0.3202247191011236,
+        "counts": {
+          "Applied": 55,
+          "Interviewing": 19,
+          "Offer": 8,
+          "Rejected": 29,
+          "Ghosted": 67,
+          "Withdrawn": 0
+        },
+        "funnel": {
+          "applied": 131,
+          "sourced": 1,
+          "oa": 6,
+          "recruiter_screen": 6,
+          "technical": 15,
+          "take_home": 2,
+          "onsite": 4,
+          "work_trial": 0,
+          "offer": 8,
+          "unknown": 34
+        },
+        "time_in_stage": {
+          "applied": {
+            "records": 131,
+            "avg_hours": 40.1
+          },
+          "sourced": {
+            "records": 1,
+            "avg_hours": 0
+          },
+          "oa": {
+            "records": 12,
+            "avg_hours": 21
+          },
+          "recruiter_screen": {
+            "records": 10,
+            "avg_hours": 16.9
+          },
+          "technical": {
+            "records": 25,
+            "avg_hours": 18.5
+          },
+          "take_home": {
+            "records": 4,
+            "avg_hours": 0
+          },
+          "onsite": {
+            "records": 10,
+            "avg_hours": 3.2
+          },
+          "work_trial": {
+            "records": 0,
+            "avg_hours": 0
+          },
+          "offer": {
+            "records": 8,
+            "avg_hours": 37.9
+          },
+          "unknown": {
+            "records": 41,
+            "avg_hours": 23.6
+          }
+        }
+      }
+    },
+    {
+      "ts": 1794329764654,
+      "input": {
+        "since": "2026-11-09"
+      },
+      "effective_bounds": {
+        "since": "2026-11-09",
+        "until": "2026-11-20T04:04:26.104Z"
+      },
+      "stats": {
+        "applications": 178,
+        "active": 82,
+        "ghosted": 67,
+        "response_rate": 0.3202247191011236,
+        "counts": {
+          "Applied": 55,
+          "Interviewing": 19,
+          "Offer": 8,
+          "Rejected": 29,
+          "Ghosted": 67,
+          "Withdrawn": 0
+        },
+        "funnel": {
+          "applied": 131,
+          "sourced": 1,
+          "oa": 6,
+          "recruiter_screen": 6,
+          "technical": 15,
+          "take_home": 2,
+          "onsite": 4,
+          "work_trial": 0,
+          "offer": 8,
+          "unknown": 34
+        },
+        "time_in_stage": {
+          "applied": {
+            "records": 131,
+            "avg_hours": 40.1
+          },
+          "sourced": {
+            "records": 1,
+            "avg_hours": 0
+          },
+          "oa": {
+            "records": 12,
+            "avg_hours": 21
+          },
+          "recruiter_screen": {
+            "records": 10,
+            "avg_hours": 16.9
+          },
+          "technical": {
+            "records": 25,
+            "avg_hours": 18.5
+          },
+          "take_home": {
+            "records": 4,
+            "avg_hours": 0
+          },
+          "onsite": {
+            "records": 10,
+            "avg_hours": 3.2
+          },
+          "work_trial": {
+            "records": 0,
+            "avg_hours": 0
+          },
+          "offer": {
+            "records": 8,
+            "avg_hours": 37.9
+          },
+          "unknown": {
+            "records": 41,
+            "avg_hours": 23.6
+          }
+        }
+      }
+    },
+    {
+      "ts": 1794542272667,
+      "input": {
+        "since": "2026-11-12"
+      },
+      "effective_bounds": {
+        "since": "2026-11-12",
+        "until": "2026-11-20T04:04:26.104Z"
+      },
+      "stats": {
+        "applications": 8,
+        "active": 4,
+        "ghosted": 4,
+        "response_rate": 0.125,
+        "counts": {
+          "Applied": 3,
+          "Interviewing": 0,
+          "Offer": 1,
+          "Rejected": 0,
+          "Ghosted": 4,
+          "Withdrawn": 0
+        },
+        "funnel": {
+          "applied": 7,
+          "sourced": 0,
+          "oa": 0,
+          "recruiter_screen": 1,
+          "technical": 1,
+          "take_home": 1,
+          "onsite": 1,
+          "work_trial": 0,
+          "offer": 1,
+          "unknown": 0
+        },
+        "time_in_stage": {
+          "applied": {
+            "records": 7,
+            "avg_hours": 34.5
+          },
+          "sourced": {
+            "records": 0,
+            "avg_hours": 0
+          },
+          "oa": {
+            "records": 0,
+            "avg_hours": 0
+          },
+          "recruiter_screen": {
+            "records": 2,
+            "avg_hours": 0.5
+          },
+          "technical": {
+            "records": 2,
+            "avg_hours": 0
+          },
+          "take_home": {
+            "records": 2,
+            "avg_hours": 0
+          },
+          "onsite": {
+            "records": 4,
+            "avg_hours": 8
+          },
+          "work_trial": {
+            "records": 0,
+            "avg_hours": 0
+          },
+          "offer": {
+            "records": 1,
+            "avg_hours": 9.1
+          },
+          "unknown": {
+            "records": 0,
+            "avg_hours": 0
+          }
+        }
+      }
+    }
+  ],
+  "limits": "Read-only native history metadata and deterministic stats recomputation; no LLM call, application fix, approvals or configuration change. User/chat bodies and job records are excluded.",
+  "findings": {
+    "historical_111_reply_at": "2026-11-10T16:56:15.126Z",
+    "current_scope_input": {
+      "since": "2026-11-12"
+    },
+    "current_literal_since_parses_as_utc": "2026-11-12T00:00:00.000Z",
+    "pacific_day_since": "2026-11-12T08:00:00.000Z",
+    "reported_cohort_matches_actual_tool": true,
+    "all_time_record_count": 189,
+    "today_pacific_cohort_count": 4,
+    "unknown_status_records": 11,
+    "semantics": "Date range selects records with a status-history entry in the interval, not new applications submitted in that interval. Funnel counts whether each record ever visited a stage; its rows overlap. time_in_stage.records counts stage-history entries/visits, not unique applications.",
+    "limits": "Old 111 response is historical and is not revalidated against the replaced dataset. The owner supplied /stats with no date, but the observed model tool call supplied a since date. Current numbers agree for that input; date choice, UTC/local-day interpretation and labels require independent review."
+  }
+}

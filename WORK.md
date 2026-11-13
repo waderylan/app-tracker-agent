@@ -1,5 +1,12 @@
 # WORK
 
+## V1 owner browser statistics review: November 13, 2026 UTC
+
+- Owner supplies browser replies with 111 applications and later /stats reporting eight. Read-only native chat history dates the 111 reply to November 10 before the current seed; it is saved conversation, not a live counter. Its old tool input used since November 9. Do not revalidate that old dataset from current state.
+- The recent real jobs_stats call supplies since 2026-11-12. Its actual 702-character structured result and deterministic current recomputation agree on eight records, four active, four ghosted and 12.5% response rate. The visible bare /stats was interpreted by the model, not dispatched by a project stats command; COMMAND_NAMES has no stats entry.
+- Scope ambiguity: literal 2026-11-12 is UTC midnight, while the Pacific day begins 08:00Z. The same current metric returns four records for the Pacific-day interval. Unfiltered current stats return 189 tracker records. Date filtering selects status-history changes, not necessarily new submissions. Funnel counts historical visits across stages; time_in_stage.records counts entries/visits, not unique applications. Eleven current records lack a listed status; record this observation without assuming its cause.
+- Evidence: evidence/checks/phase6-run-v1-browser-stats.json. No model request, fix, scope/spec change, data rewrite, setting change or command addition. Preserve for the requested independent audit before repairs.
+
 ## V1 owner browser latency observation: November 13, 2026 UTC
 
 - Owner reports a successful browser identity question on local Gemma taking about 43 seconds. Read-only routing inspection finds a matching-time successful gemma4:e4b local turn at 03:56:34Z: 40,011 ms, one model call. Following observed turns are 1,659 ms/one call and 4,651 ms/two calls.
