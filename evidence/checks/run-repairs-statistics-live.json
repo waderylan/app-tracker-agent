@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-11-13T19:19:18.612Z",
+  "checks": {
+    "used_stats": true,
+    "no_invented_filter": true,
+    "unfiltered_output": true
+  },
+  "calls": [
+    {
+      "name": "jobs_stats",
+      "input": {}
+    }
+  ],
+  "results": [
+    {
+      "scope": {
+        "since": null,
+        "until": "2026-11-13T19:19:07.803Z",
+        "timezone": "all time",
+        "cohort": "all tracked records",
+        "funnel": "distinct records per stage; stages overlap",
+        "stage_duration": "records counts visits, not unique applications"
+      },
+      "unclassified": 0,
+      "applications": 189,
+      "active": 84,
+      "ghosted": 76,
+      "response_rate": 0.30158730158730157,
+      "counts": {
+        "Applied": 57,
+        "Interviewing": 19,
+        "Offer": 8,
+        "Rejected": 29,
+        "Ghosted": 76,
+        "Withdrawn": 0
+      },
+      "funnel": {
+        "applied": 131,
+        "sourced": 12,
+        "oa": 6,
+        "recruiter_screen": 6,
+        "technical": 15,
+        "take_home": 2,
+        "onsite": 4,
+        "work_trial": 0,
+        "offer": 8,
+        "unknown": 34
+      },
+      "time_in_stage": {
+        "applied": {
+          "records": 131,
+          "avg_hours": 54.7
+        },
+        "sourced": {
+          "records": 12,
+          "avg_hours": 52.5
+        },
+        "oa": {
+          "records": 12,
+          "avg_hours": 28.7
+        },
+        "recruiter_screen": {
+          "records": 10,
+          "avg_hours": 23
+        },
+        "technical": {
+          "records": 25,
+          "avg_hours": 25.2
+        },
+        "take_home": {
+          "records": 4,
+          "avg_hours": 0
+        },
+        "onsite": {
+          "records": 10,
+          "avg_hours": 3.2
+        },
+        "work_trial": {
+          "records": 0,
+          "avg_hours": 0
+        },
+        "offer": {
+          "records": 8,
+          "avg_hours": 53.2
+        },
+        "unknown": {
+          "records": 41,
+          "avg_hours": 32.2
+        }
+      }
+    }
+  ],
+  "reply": "I have fetched your job application statistics.\n\nHere is a summary of your progress:\n\n**Overall Totals:**\n*   **Total Applications:** 189\n*   **Currently Active:** 84\n*   **Ghosted:** 76\n*   **Response Rate:** 30.16%\n\n**Counts by Stage:**\n*   Applied: 57\n*   Interviewing: 19\n*   Offer: 8\n*   Rejected: 29\n*   Ghosted: 76\n*   Withdrawn: 0\n\n**Funnel Breakdown (Distinct records per stage):**\n*   Applied: 131\n*   Sourced: 12\n*   On Application (OA): 6\n*   Recruiter Screen: 6\n*   Technical: 15\n*   Take Home: 2\n*   Onsite: 4\n*   Offer: 8\n*   Unknown: 34\n\nLet me know if you'd like a deeper dive into any specific stage or a more filtered view!",
+  "history_keys": [
+    "sessionKey",
+    "sessionId",
+    "messages",
+    "activity",
+    "hasMore",
+    "totalMessages",
+    "pendingInputs",
+    "deltaCursor",
+    "defaults",
+    "sessionInfo"
+  ],
+  "status": "PASS"
+}

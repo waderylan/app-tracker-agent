@@ -1,28 +1,28 @@
-Suite: sim-ui
-Node: v22.23.2
-TAP version 13
-# LOCALHOST_UI=PASS; CSRF/Host checks and actual core controls exercised; no external account calls
-# Subtest: dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
-ok 1 - dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
-  ---
-  duration_ms: 13041.9474
-  type: 'test'
-  ...
-# Simulator: http://127.0.0.1:62893 (saved export; assistant not connected)
-# Subtest: saved export viewer serves receipt-linked observations and refuses every write
-ok 2 - saved export viewer serves receipt-linked observations and refuses every write
-  ---
-  duration_ms: 11086.2488
-  type: 'test'
-  ...
-1..2
-# tests 2
-# suites 0
-# pass 2
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 25612.409
-
-PASS
+Suite: sim-ui
+Node: v22.23.2
+TAP version 13
+# LOCALHOST_UI=PASS; CSRF/Host checks and actual core controls exercised; no external account calls
+# Subtest: dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
+ok 1 - dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
+  ---
+  duration_ms: 13041.9474
+  type: 'test'
+  ...
+# Simulator: http://127.0.0.1:62893 (saved export; assistant not connected)
+# Subtest: saved export viewer serves receipt-linked observations and refuses every write
+ok 2 - saved export viewer serves receipt-linked observations and refuses every write
+  ---
+  duration_ms: 11086.2488
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25612.409
+
+PASS

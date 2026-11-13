@@ -171,14 +171,14 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12; L67 | `evidence/48h-run/` | in progress | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
 | P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
-| P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | done | yes |
+| P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | in progress (configuration verified; independent shared-user test missing) | yes |
 | P6-11 | Per-request routing (simple local, reasoning cloud, private local, held or cloud when Gemma is down) with Cloud Logging record, `gcloud logging read` command and README policy | Routing | 5.8; L58 | `evidence/routing/agent-routing-live.json`, `agent-routing-local.json` | done | yes |
 | P6-12 | Submission package: README policy check, ZIP, grader-readiness checks, Brightspace comment block, upload, hold until regrades close | Docs, Security | 8.9, 12.6; L58 | `evidence/checks/submission-checklist.txt` | in progress | yes |
 | P6-13 | `PROCESS_LOG.md` written by Rylan Wade in the owner's own voice: AI tools used, development narrative of 200-300 words, AI-generated code attribution, verification narrative, what was learned | Docs | description section 6 | `PROCESS_LOG.md` | not started | yes |
 | P6-14 | Tailscale state on the durable mount: `tailscalePaths` keeps `tailscaled.state` under `/mnt/agent-state/tailscale` and the socket on local disk | Security | 4.7; L58; F79 | `evidence/checks/tailscale-state.txt` | done | no |
 | P6-15 | Primary-model chat and jobs_stats summary verified without fallback; disable unintended utility-model calls (L66); corrected 403 diagnosis in DEPLOYMENT.md | Routing | 5.8, 5.9; L58 | `evidence/checks/primary-model-turn.txt` | done | no |
 
-Bounded repair verification is recorded in [the repair plan](reports/phase6-fix-plan.md#closeout-bounded-verification). P6-3 now has real local seeding, uploaded-bundle, restored-memory and timed recovery evidence. The owner-authorized version-one window is active under L67; its bounds and current state are in [the window record](evidence/48h-run/v1-window.json) and [run report](reports/phase6-run-v1.md). This does not mark the original deferred checks passed or claim completed 48-hour coverage.
+Bounded repair verification is recorded in [the repair plan](reports/phase6-fix-plan.md#closeout-bounded-verification). P6-3 now has real local seeding, uploaded-bundle, restored-memory and timed recovery evidence. The owner-authorized version-one window completed with interrupted continuity under L67; its bounds and current state are in [the window record](evidence/48h-run/v1-window.json) and [run report](reports/phase6-run-v1.md). This does not mark the original deferred checks passed or establish qualifying continuous coverage. Post-v1 repairs and their checks are in [the repair review](reports/phase6-run-repairs.md).
 
 The [remaining pre-run closeout](reports/phase6-pre-run.md) records P6-4 completion, the three deployed attacks, the P6-5 identity dependency and final fresh preflight. PRODUCT_SPEC L67 authorizes version one with its named deferred checks; this does not mark those checks passed.
 
@@ -186,7 +186,7 @@ Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-li
 
 ### Left to do
 
-Done with evidence: P6-10 (grader access), P6-11 (per-request routing and log), P6-14 (Tailscale state on the mount); the restart and persistence test and the cold/warm local tool-turn latency (parts of P6-3 and P6-4); the preflight, coverage, restart, renewal and packaging tools. The rehearsal (seeded history and live simulator drip) is logged in [reports/phase6-rehearsal.md](reports/phase6-rehearsal.md).
+Current Phase 6 item status is recorded in the table above. Named rehearsal results are in [reports/phase6-rehearsal.md](reports/phase6-rehearsal.md); post-v1 repair results and unresolved admission dependencies are in [reports/phase6-run-repairs.md](reports/phase6-run-repairs.md).
 
 | Owner | Item | When | Notes |
 | --- | --- | --- | --- |

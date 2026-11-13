@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "status": "SETUP",
+  "admission_verified": false,
+  "placement": "2026-11-14T04:00:00.000Z",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a2bca668c47319fe3a1716732ab8190f5d104d0ad965688f74184ed562d21d45",
+  "expected_source": "8681e07",
+  "history_emails": 422,
+  "live_emails": 24
+}

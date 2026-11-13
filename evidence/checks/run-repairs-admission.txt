@@ -1,96 +1,96 @@
-TAP version 13
-# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
-ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
-  ---
-  duration_ms: 1.7908
-  type: 'test'
-  ...
-# Subtest: scheduled restart cannot stop the deployment before admission or after the window
-ok 2 - scheduled restart cannot stop the deployment before admission or after the window
-  ---
-  duration_ms: 0.3489
-  type: 'test'
-  ...
-# Subtest: a new attempt uses distinct manifests, evidence and private state
-ok 3 - a new attempt uses distinct manifests, evidence and private state
-  ---
-  duration_ms: 0.5218
-  type: 'test'
-  ...
-# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
-ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
-  ---
-  duration_ms: 0.4727
-  type: 'test'
-  ...
-# Subtest: verified restart requires restored boot and public readiness
-ok 5 - verified restart requires restored boot and public readiness
-  ---
-  duration_ms: 4.7068
-  type: 'test'
-  ...
-# Subtest: failed snapshot verification records FAIL and never requests start
-ok 6 - failed snapshot verification records FAIL and never requests start
-  ---
-  duration_ms: 1.074
-  type: 'test'
-  ...
-# Subtest: maintenance failure cannot report a successful restart
-ok 7 - maintenance failure cannot report a successful restart
-  ---
-  duration_ms: 0.477
-  type: 'test'
-  ...
-# Subtest: acknowledged but stopped start is retried promptly
-ok 8 - acknowledged but stopped start is retried promptly
-  ---
-  duration_ms: 1.2866
-  type: 'test'
-  ...
-# Subtest: unavailable readiness cannot pass and total recovery is bounded
-ok 9 - unavailable readiness cannot pass and total recovery is bounded
-  ---
-  duration_ms: 4.2556
-  type: 'test'
-  ...
-# Subtest: start refusal and missing boot are recorded as failures
-ok 10 - start refusal and missing boot are recorded as failures
-  ---
-  duration_ms: 0.8564
-  type: 'test'
-  ...
-# Subtest: already stopped resumption checks the prior receipt against the original boot
-ok 11 - already stopped resumption checks the prior receipt against the original boot
-  ---
-  duration_ms: 0.6264
-  type: 'test'
-  ...
-# Subtest: a probe completing beyond its budget cannot pass readiness
-ok 12 - a probe completing beyond its budget cannot pass readiness
-  ---
-  duration_ms: 0.5918
-  type: 'test'
-  ...
-# Subtest: HTTP failures retain status without retaining response text
-ok 13 - HTTP failures retain status without retaining response text
-  ---
-  duration_ms: 0.7836
-  type: 'test'
-  ...
-# Subtest: explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
-ok 14 - explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
-  ---
-  duration_ms: 0.9626
-  type: 'test'
-  ...
-1..14
-# tests 14
-# suites 0
-# pass 14
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 392.0197
+TAP version 13
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 1.7908
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 2 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 0.3489
+  type: 'test'
+  ...
+# Subtest: a new attempt uses distinct manifests, evidence and private state
+ok 3 - a new attempt uses distinct manifests, evidence and private state
+  ---
+  duration_ms: 0.5218
+  type: 'test'
+  ...
+# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
+ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
+  ---
+  duration_ms: 0.4727
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 5 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 4.7068
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 6 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 1.074
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 7 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 0.477
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 8 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 1.2866
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 9 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 4.2556
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 10 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 0.8564
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 11 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 0.6264
+  type: 'test'
+  ...
+# Subtest: a probe completing beyond its budget cannot pass readiness
+ok 12 - a probe completing beyond its budget cannot pass readiness
+  ---
+  duration_ms: 0.5918
+  type: 'test'
+  ...
+# Subtest: HTTP failures retain status without retaining response text
+ok 13 - HTTP failures retain status without retaining response text
+  ---
+  duration_ms: 0.7836
+  type: 'test'
+  ...
+# Subtest: explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
+ok 14 - explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
+  ---
+  duration_ms: 0.9626
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 392.0197
 
 PASS

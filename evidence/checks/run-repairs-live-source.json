@@ -1,0 +1,109 @@
+{
+  "checked_at": "2026-11-13T19:28:41.248Z",
+  "checks": {
+    "source_hashes": true,
+    "status_categories_complete": true,
+    "unfiltered_scope": true
+  },
+  "health_status": "PASS",
+  "hashes": {
+    "pipeline/src/core/reducer.ts": "eadd8ea6819ee9806d51e213a9f83ce172d1d0780adc7f3c243e2bcd36bec2ec",
+    "pipeline/src/reports.ts": "19554d7fef1f494f82908fd5d91a880ec282244dfaa36429b4985dbee84e8fee",
+    "pipeline/src/core/contracts.ts": "04634081c7490e6bc4fbcc24ef7535fdc0c9aaae277c471fa81333fab1f25421",
+    "pipeline/src/poll.ts": "ca3d876e97f262f435ee2756f527f80d8fd3b6ac0ecc793576f3a04fef303c09",
+    "plugin/definitions.ts": "440899d4dff77f87df047e8898cbca877c228a44416e990cf081c9ce1a2e7be3",
+    "plugin/service.ts": "d838cd5164e79a5d47d517fe5aeb6f0323b609eb20735bc72ef56dfd86047934",
+    "plugin/state.ts": "d86fbfc4d061325715c7e72e9c7b2a982829420853aea3c68ed65648f124a993",
+    "pipeline/src/prep.ts": "fe47394ac45224daa662312f559490373ada04d790491797d830ddd74b0197a4",
+    "router/clients.ts": "376b64b059c4f0a239c6e32f959cd3f31d618eaa1a24a76826e518f0df398767",
+    "router/router.ts": "a1bfce0e2acf1ef0865f402c2e9bafee0a1bd773db0cc9af79fec52451e221f5"
+  },
+  "stats": {
+    "scope": {
+      "since": null,
+      "until": "2026-11-13T19:28:33.133Z",
+      "timezone": "all time",
+      "cohort": "all tracked records",
+      "funnel": "distinct records per stage; stages overlap",
+      "stage_duration": "records counts visits, not unique applications"
+    },
+    "unclassified": 0,
+    "applications": 189,
+    "active": 84,
+    "ghosted": 76,
+    "response_rate": 0.30158730158730157,
+    "counts": {
+      "Applied": 57,
+      "Interviewing": 19,
+      "Offer": 8,
+      "Rejected": 29,
+      "Ghosted": 76,
+      "Withdrawn": 0
+    },
+    "funnel": {
+      "applied": 131,
+      "sourced": 12,
+      "oa": 6,
+      "recruiter_screen": 6,
+      "technical": 15,
+      "take_home": 2,
+      "onsite": 4,
+      "work_trial": 0,
+      "offer": 8,
+      "unknown": 34
+    },
+    "time_in_stage": {
+      "applied": {
+        "records": 131,
+        "avg_hours": 54.9
+      },
+      "sourced": {
+        "records": 12,
+        "avg_hours": 52.7
+      },
+      "oa": {
+        "records": 12,
+        "avg_hours": 28.7
+      },
+      "recruiter_screen": {
+        "records": 10,
+        "avg_hours": 23.1
+      },
+      "technical": {
+        "records": 25,
+        "avg_hours": 25.3
+      },
+      "take_home": {
+        "records": 4,
+        "avg_hours": 0
+      },
+      "onsite": {
+        "records": 10,
+        "avg_hours": 3.2
+      },
+      "work_trial": {
+        "records": 0,
+        "avg_hours": 0
+      },
+      "offer": {
+        "records": 8,
+        "avg_hours": 53.4
+      },
+      "unknown": {
+        "records": 41,
+        "avg_hours": 32.2
+      }
+    }
+  },
+  "latest_poll": {
+    "ts": "2026-11-13T19:20:19.043Z",
+    "gemma_ok": true,
+    "nim_ok": true,
+    "pending_backlog": 0,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ]
+  },
+  "status": "PASS"
+}

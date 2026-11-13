@@ -1,74 +1,74 @@
-TAP version 13
-# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
-ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
-  ---
-  duration_ms: 1.8529
-  type: 'test'
-  ...
-# Subtest: scheduled restart cannot stop the deployment before admission or after the window
-ok 2 - scheduled restart cannot stop the deployment before admission or after the window
-  ---
-  duration_ms: 0.3365
-  type: 'test'
-  ...
-# Subtest: a new attempt uses distinct manifests, evidence and private state
-ok 3 - a new attempt uses distinct manifests, evidence and private state
-  ---
-  duration_ms: 1.7834
-  type: 'test'
-  ...
-# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
-ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
-  ---
-  duration_ms: 0.4797
-  type: 'test'
-  ...
-# (node:31272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: a hung helper and its descendant are terminated without printing their output
-ok 5 - a hung helper and its descendant are terminated without printing their output
-  ---
-  duration_ms: 2851.9331
-  type: 'test'
-  ...
-# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
-ok 6 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
-  ---
-  duration_ms: 17.4948
-  type: 'test'
-  ...
-# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
-ok 7 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
-  ---
-  duration_ms: 0.99
-  type: 'test'
-  ...
-# Subtest: an existing live supervisor prevents a second writer for the same placement
-ok 8 - an existing live supervisor prevents a second writer for the same placement
-  ---
-  duration_ms: 39.7371
-  type: 'test'
-  ...
-# Subtest: helper children do not inherit incompatible Python paths or expose raw stderr in errors
-ok 9 - helper children do not inherit incompatible Python paths or expose raw stderr in errors
-  ---
-  duration_ms: 323.0908
-  type: 'test'
-  ...
-# Subtest: new scenario admission detects older sources sharing an application record
-ok 10 - new scenario admission detects older sources sharing an application record
-  ---
-  duration_ms: 1.4155
-  type: 'test'
-  ...
-1..10
-# tests 10
-# suites 0
-# pass 10
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 3474.7334
+TAP version 13
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 1.8529
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 2 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 0.3365
+  type: 'test'
+  ...
+# Subtest: a new attempt uses distinct manifests, evidence and private state
+ok 3 - a new attempt uses distinct manifests, evidence and private state
+  ---
+  duration_ms: 1.7834
+  type: 'test'
+  ...
+# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
+ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
+  ---
+  duration_ms: 0.4797
+  type: 'test'
+  ...
+# (node:31272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a hung helper and its descendant are terminated without printing their output
+ok 5 - a hung helper and its descendant are terminated without printing their output
+  ---
+  duration_ms: 2851.9331
+  type: 'test'
+  ...
+# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
+ok 6 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
+  ---
+  duration_ms: 17.4948
+  type: 'test'
+  ...
+# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
+ok 7 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
+  ---
+  duration_ms: 0.99
+  type: 'test'
+  ...
+# Subtest: an existing live supervisor prevents a second writer for the same placement
+ok 8 - an existing live supervisor prevents a second writer for the same placement
+  ---
+  duration_ms: 39.7371
+  type: 'test'
+  ...
+# Subtest: helper children do not inherit incompatible Python paths or expose raw stderr in errors
+ok 9 - helper children do not inherit incompatible Python paths or expose raw stderr in errors
+  ---
+  duration_ms: 323.0908
+  type: 'test'
+  ...
+# Subtest: new scenario admission detects older sources sharing an application record
+ok 10 - new scenario admission detects older sources sharing an application record
+  ---
+  duration_ms: 1.4155
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3474.7334
 
 PASS

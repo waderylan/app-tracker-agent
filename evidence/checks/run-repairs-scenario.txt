@@ -1,32 +1,32 @@
-Suite: simulator
-Node: v22.23.2
-TAP version 13
-# Subtest: seeded story preserves coverage, five offers, independent rounds and overlapping traffic
-ok 1 - seeded story preserves coverage, five offers, independent rounds and overlapping traffic
-  ---
-  duration_ms: 3642.2048
-  type: 'test'
-  ...
-# Subtest: calendar conversion respects daylight saving and stable IDs survive extra noise
-ok 2 - calendar conversion respects daylight saving and stable IDs survive extra noise
-  ---
-  duration_ms: 3459.4755
-  type: 'test'
-  ...
-# Subtest: showcase reminder and invitation precede Morrowfen offer and retain take-home stage
-ok 3 - showcase reminder and invitation precede Morrowfen offer and retain take-home stage
-  ---
-  duration_ms: 1682.9288
-  type: 'test'
-  ...
-1..3
-# tests 3
-# suites 0
-# pass 3
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 10102.16
-
-PASS
+Suite: simulator
+Node: v22.23.2
+TAP version 13
+# Subtest: seeded story preserves coverage, five offers, independent rounds and overlapping traffic
+ok 1 - seeded story preserves coverage, five offers, independent rounds and overlapping traffic
+  ---
+  duration_ms: 3642.2048
+  type: 'test'
+  ...
+# Subtest: calendar conversion respects daylight saving and stable IDs survive extra noise
+ok 2 - calendar conversion respects daylight saving and stable IDs survive extra noise
+  ---
+  duration_ms: 3459.4755
+  type: 'test'
+  ...
+# Subtest: showcase reminder and invitation precede Morrowfen offer and retain take-home stage
+ok 3 - showcase reminder and invitation precede Morrowfen offer and retain take-home stage
+  ---
+  duration_ms: 1682.9288
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10102.16
+
+PASS

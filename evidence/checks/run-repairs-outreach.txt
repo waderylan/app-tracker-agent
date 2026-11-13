@@ -1,26 +1,26 @@
-Suite: reducer
-Node: v22.23.2
-TAP version 13
-# Subtest: new outreach receives an initial status; legacy outreach is projected without rewriting history
-ok 1 - new outreach receives an initial status; legacy outreach is projected without rewriting history
-  ---
-  duration_ms: 2.642
-  type: 'test'
-  ...
-# Subtest: journal replay, persisted ghost threshold, inbound recovery and owner correction
-ok 2 - journal replay, persisted ghost threshold, inbound recovery and owner correction
-  ---
-  duration_ms: 8.3731
-  type: 'test'
-  ...
-1..2
-# tests 2
-# suites 0
-# pass 2
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 817.7875
-
-PASS
+Suite: reducer
+Node: v22.23.2
+TAP version 13
+# Subtest: new outreach receives an initial status; legacy outreach is projected without rewriting history
+ok 1 - new outreach receives an initial status; legacy outreach is projected without rewriting history
+  ---
+  duration_ms: 2.642
+  type: 'test'
+  ...
+# Subtest: journal replay, persisted ghost threshold, inbound recovery and owner correction
+ok 2 - journal replay, persisted ghost threshold, inbound recovery and owner correction
+  ---
+  duration_ms: 8.3731
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 817.7875
+
+PASS

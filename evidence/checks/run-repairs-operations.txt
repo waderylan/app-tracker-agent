@@ -1,36 +1,38 @@
-TAP version 13
-# (node:14068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: a hung helper and its descendant are terminated without printing their output
-ok 1 - a hung helper and its descendant are terminated without printing their output
-  ---
-  duration_ms: 6296.2804
-  type: 'test'
-  ...
-# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
-ok 2 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
-  ---
-  duration_ms: 673.9577
-  type: 'test'
-  ...
-# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
-ok 3 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
-  ---
-  duration_ms: 140.6061
-  type: 'test'
-  ...
-# Subtest: an existing live supervisor prevents a second writer for the same placement
-ok 4 - an existing live supervisor prevents a second writer for the same placement
-  ---
-  duration_ms: 306.3259
-  type: 'test'
-  ...
-1..4
-# tests 4
-# suites 0
-# pass 4
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 9555.2923
+TAP version 13
+# (node:14068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a hung helper and its descendant are terminated without printing their output
+ok 1 - a hung helper and its descendant are terminated without printing their output
+  ---
+  duration_ms: 6296.2804
+  type: 'test'
+  ...
+# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
+ok 2 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
+  ---
+  duration_ms: 673.9577
+  type: 'test'
+  ...
+# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
+ok 3 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
+  ---
+  duration_ms: 140.6061
+  type: 'test'
+  ...
+# Subtest: an existing live supervisor prevents a second writer for the same placement
+ok 4 - an existing live supervisor prevents a second writer for the same placement
+  ---
+  duration_ms: 306.3259
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9555.2923
+
+PASS

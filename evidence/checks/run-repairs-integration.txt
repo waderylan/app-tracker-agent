@@ -1,840 +1,840 @@
-TAP version 13
-# (node:35816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
-ok 1 - actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
-  ---
-  duration_ms: 6698.4024
-  type: 'test'
-  ...
-# Subtest: weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
-ok 2 - weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
-  ---
-  duration_ms: 7131.0762
-  type: 'test'
-  ...
-# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
-ok 3 - actual operating clock cannot be backdated, started early, or reset on resume
-  ---
-  duration_ms: 10.7516
-  type: 'test'
-  ...
-# Subtest: scheduled restart cannot stop the deployment before admission or after the window
-ok 4 - scheduled restart cannot stop the deployment before admission or after the window
-  ---
-  duration_ms: 1.7113
-  type: 'test'
-  ...
-# Subtest: login helper opens only the official OAuth flow with the expected local callback
-ok 5 - login helper opens only the official OAuth flow with the expected local callback
-  ---
-  duration_ms: 7.7091
-  type: 'test'
-  ...
-# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
-ok 6 - instance manifest binds secret references and rejects public inference targets and mismatched origins
-  ---
-  duration_ms: 102.8707
-  type: 'test'
-  ...
-# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
-ok 7 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
-  ---
-  duration_ms: 31.9796
-  type: 'test'
-  ...
-# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
-ok 8 - append probe checks new writer process visibility after each append and removes only its synthetic file
-  ---
-  duration_ms: 2696.6603
-  type: 'test'
-  ...
-# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
-ok 9 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
-  ---
-  duration_ms: 562.213
-  type: 'test'
-  ...
-# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
-ok 10 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
-  ---
-  duration_ms: 3724.4484
-  type: 'test'
-  ...
-# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
-ok 11 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
-  ---
-  duration_ms: 336.7724
-  type: 'test'
-  ...
-# Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
-ok 12 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
-  ---
-  duration_ms: 14.5459
-  type: 'test'
-  ...
-# Subtest: gateway check waits beyond acceptance and preserves the completed result
-ok 13 - gateway check waits beyond acceptance and preserves the completed result
-  ---
-  duration_ms: 1024.7724
-  type: 'test'
-  ...
-# Subtest: accepted-only and failed turns never become completed evidence
-ok 14 - accepted-only and failed turns never become completed evidence
-  ---
-  duration_ms: 2487.4464
-  type: 'test'
-  ...
-# Subtest: gateway request keeps shell text encoded and rejects unsafe session keys
-ok 15 - gateway request keeps shell text encoded and rejects unsafe session keys
-  ---
-  duration_ms: 1.4958
-  type: 'test'
-  ...
-# Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
-ok 16 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
-  ---
-  duration_ms: 337.483
-  type: 'test'
-  ...
-# Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
-ok 17 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
-  ---
-  duration_ms: 112.1883
-  type: 'test'
-  ...
-# Subtest: verified restart requires restored boot and public readiness
-ok 18 - verified restart requires restored boot and public readiness
-  ---
-  duration_ms: 20.5326
-  type: 'test'
-  ...
-# Subtest: failed snapshot verification records FAIL and never requests start
-ok 19 - failed snapshot verification records FAIL and never requests start
-  ---
-  duration_ms: 5.6472
-  type: 'test'
-  ...
-# Subtest: maintenance failure cannot report a successful restart
-ok 20 - maintenance failure cannot report a successful restart
-  ---
-  duration_ms: 42.6453
-  type: 'test'
-  ...
-# Subtest: acknowledged but stopped start is retried promptly
-ok 21 - acknowledged but stopped start is retried promptly
-  ---
-  duration_ms: 39.5073
-  type: 'test'
-  ...
-# Subtest: unavailable readiness cannot pass and total recovery is bounded
-ok 22 - unavailable readiness cannot pass and total recovery is bounded
-  ---
-  duration_ms: 21.8516
-  type: 'test'
-  ...
-# Subtest: start refusal and missing boot are recorded as failures
-ok 23 - start refusal and missing boot are recorded as failures
-  ---
-  duration_ms: 43.3706
-  type: 'test'
-  ...
-# Subtest: already stopped resumption checks the prior receipt against the original boot
-ok 24 - already stopped resumption checks the prior receipt against the original boot
-  ---
-  duration_ms: 3.4293
-  type: 'test'
-  ...
-# Subtest: a probe completing beyond its budget cannot pass readiness
-ok 25 - a probe completing beyond its budget cannot pass readiness
-  ---
-  duration_ms: 7.116
-  type: 'test'
-  ...
-# Subtest: only a completed intended-model reply without failed attempts proves cloud health
-ok 26 - only a completed intended-model reply without failed attempts proves cloud health
-  ---
-  duration_ms: 10.5842
-  type: 'test'
-  ...
-# Subtest: future seed rows cannot hide source failure and stale polls fail
-ok 27 - future seed rows cannot hide source failure and stale polls fail
-  ---
-  duration_ms: 3.7134
-  type: 'test'
-  ...
-# (node:33820) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: a hung helper and its descendant are terminated without printing their output
-ok 28 - a hung helper and its descendant are terminated without printing their output
-  ---
-  duration_ms: 7225.3586
-  type: 'test'
-  ...
-# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
-ok 29 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
-  ---
-  duration_ms: 293.1128
-  type: 'test'
-  ...
-# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
-ok 30 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
-  ---
-  duration_ms: 30.8112
-  type: 'test'
-  ...
-# Subtest: an existing live supervisor prevents a second writer for the same placement
-ok 31 - an existing live supervisor prevents a second writer for the same placement
-  ---
-  duration_ms: 257.6498
-  type: 'test'
-  ...
-# Subtest: reseed retains original teachings, forgets and cap history without reviving write approvals
-ok 32 - reseed retains original teachings, forgets and cap history without reviving write approvals
-  ---
-  duration_ms: 140.2764
-  type: 'test'
-  ...
-# Subtest: downloaded artifacts still require the full receipt, manifest, database checksum and log proof
-ok 33 - downloaded artifacts still require the full receipt, manifest, database checksum and log proof
-  ---
-  duration_ms: 1355.0504
-  type: 'test'
-  ...
-# Subtest: missing completion and missing exported logs cannot pass
-ok 34 - missing completion and missing exported logs cannot pass
-  ---
-  duration_ms: 770.4899
-  type: 'test'
-  ...
-# Subtest: receipt paths cannot download outside the intended snapshot and boot
-ok 35 - receipt paths cannot download outside the intended snapshot and boot
-  ---
-  duration_ms: 93.648
-  type: 'test'
-  ...
-# Subtest: stream contracts accept typed fixtures and reject raw-body fields and malformed entries
-ok 36 - stream contracts accept typed fixtures and reject raw-body fields and malformed entries
-  ---
-  duration_ms: 185.2227
-  type: 'test'
-  ...
-# Subtest: Message-ID normalization is stable and generated IDs fit stream contracts
-ok 37 - Message-ID normalization is stable and generated IDs fit stream contracts
-  ---
-  duration_ms: 5.7099
-  type: 'test'
-  ...
-# Subtest: header > thread > company/role and two roles stay separate
-ok 38 - header > thread > company/role and two roles stay separate
-  ---
-  duration_ms: 38.1796
-  type: 'test'
-  ...
-# Subtest: ATS organization keys isolate tenants and display names
-ok 39 - ATS organization keys isolate tenants and display names
-  ---
-  duration_ms: 5.3735
-  type: 'test'
-  ...
-# Subtest: semantic duplicate window is inclusive and never spans unrelated threads or labels
-ok 40 - semantic duplicate window is inclusive and never spans unrelated threads or labels
-  ---
-  duration_ms: 3.3
-  type: 'test'
-  ...
-# Subtest: distinct bodies in one thread survive; missing legacy hashes cannot establish duplication
-ok 41 - distinct bodies in one thread survive; missing legacy hashes cannot establish duplication
-  ---
-  duration_ms: 1.4575
-  type: 'test'
-  ...
-# (node:19152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
-ok 42 - only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
-  ---
-  duration_ms: 7777.4995
-  type: 'test'
-  ...
-# Subtest: reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
-ok 43 - reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
-  ---
-  duration_ms: 12057.4922
-  type: 'test'
-  ...
-# Subtest: failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
-ok 44 - failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
-  ---
-  duration_ms: 6471.1662
-  type: 'test'
-  ...
-# Subtest: production writer uses constrained argv and stdin, no shell or extra recipients
-ok 45 - production writer uses constrained argv and stdin, no shell or extra recipients
-  ---
-  duration_ms: 10.0241
-  type: 'test'
-  ...
-# Subtest: changing stored draft text without its source-bound hash blocks a real approval attempt
-ok 46 - changing stored draft text without its source-bound hash blocks a real approval attempt
-  ---
-  duration_ms: 1743.7789
-  type: 'test'
-  ...
-# Subtest: an action expiring while its source is fetched cannot reach the writer
-ok 47 - an action expiring while its source is fetched cannot reach the writer
-  ---
-  duration_ms: 2468.77
-  type: 'test'
-  ...
-# (node:22000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
-ok 48 - processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
-  ---
-  duration_ms: 10368.3205
-  type: 'test'
-  ...
-# (node:35752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
-ok 49 - IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
-  ---
-  duration_ms: 2764.5611
-  type: 'test'
-  ...
-# Subtest: independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
-ok 50 - independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
-  ---
-  duration_ms: 70421.2035
-  type: 'test'
-  ...
-# Subtest: source-specific tokens and failed notices cannot cause an external write
-ok 51 - source-specific tokens and failed notices cannot cause an external write
-  ---
-  duration_ms: 1958.3815
-  type: 'test'
-  ...
-# Subtest: active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
-ok 52 - active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
-  ---
-  duration_ms: 1813.7829
-  type: 'test'
-  ...
-# (node:21952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
-ok 53 - calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
-  ---
-  duration_ms: 7186.4968
-  type: 'test'
-  ...
-# Subtest: pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
-ok 54 - pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
-  ---
-  duration_ms: 9551.8808
-  type: 'test'
-  ...
-# Subtest: weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
-ok 55 - weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
-  ---
-  duration_ms: 16.1705
-  type: 'test'
-  ...
-# Subtest: production calendar adapter uses pinned creation command without attendees or updates
-ok 56 - production calendar adapter uses pinned creation command without attendees or updates
-  ---
-  duration_ms: 2.7001
-  type: 'test'
-  ...
-# Subtest: job records reconcile deleted and rescheduled linked events without changing historical journal entries
-ok 57 - job records reconcile deleted and rescheduled linked events without changing historical journal entries
-  ---
-  duration_ms: 2382.3986
-  type: 'test'
-  ...
-# Subtest: job lookup and filtered lists never refresh unrelated calendar records
-ok 58 - job lookup and filtered lists never refresh unrelated calendar records
-  ---
-  duration_ms: 1654.8167
-  type: 'test'
-  ...
-# Subtest: calendar refresh concurrency is bounded for a record with multiple event IDs
-ok 59 - calendar refresh concurrency is bounded for a record with multiple event IDs
-  ---
-  duration_ms: 2992.5961
-  type: 'test'
-  ...
-# (node:16748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: draft validates source-bound restoration, allowlist, full notice and supersession without external effects
-ok 60 - draft validates source-bound restoration, allowlist, full notice and supersession without external effects
-  ---
-  duration_ms: 3799.6942
-  type: 'test'
-  ...
-# Subtest: recipient tokens restore only against the selected job source and are allowlisted twice
-ok 61 - recipient tokens restore only against the selected job source and are allowlisted twice
-  ---
-  duration_ms: 3790.4712
-  type: 'test'
-  ...
-# (node:20604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
-ok 62 - registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
-  ---
-  duration_ms: 2508.2386
-  type: 'test'
-  ...
-# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: registered job handlers use actual poll projection and filter/history statistics
-ok 63 - registered job handlers use actual poll projection and filter/history statistics
-  ---
-  duration_ms: 2349.3027
-  type: 'test'
-  ...
-# Subtest: funnel counts each reached stage once and measures response and elapsed stage time
-ok 64 - funnel counts each reached stage once and measures response and elapsed stage time
-  ---
-  duration_ms: 3188.7891
-  type: 'test'
-  ...
-# Subtest: recent-mail job filters use source receipt time rather than November processing of October mail
-ok 65 - recent-mail job filters use source receipt time rather than November processing of October mail
-  ---
-  duration_ms: 1271.4316
-  type: 'test'
-  ...
-# Subtest: statistics default to all time; date-only bounds are inclusive Pacific days
-ok 66 - statistics default to all time; date-only bounds are inclusive Pacific days
-  ---
-  duration_ms: 1094.8296
-  type: 'test'
-  ...
-# (node:26040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: bounded preferences, daily cap, notifications, fold, forgetting and human status correction
-ok 67 - bounded preferences, daily cap, notifications, fold, forgetting and human status correction
-  ---
-  duration_ms: 9633.6657
-  type: 'test'
-  ...
-# (node:34804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
-ok 68 - shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
-  ---
-  duration_ms: 7588.4148
-  type: 'test'
-  ...
-# Subtest: 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
-ok 69 - 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
-  ---
-  duration_ms: 4438.9817
-  type: 'test'
-  ...
-# (node:25660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: shared LA forecast validates days, response and day cache; failures recover without fabricated weather
-ok 70 - shared LA forecast validates days, response and day cache; failures recover without fabricated weather
-  ---
-  duration_ms: 1933.7039
-  type: 'test'
-  ...
-# Subtest: Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
-ok 71 - Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
-  ---
-  duration_ms: 588.3035
-  type: 'test'
-  ...
-# Subtest: fresh workspaces and the original heading-only USER placeholder receive the seed profile
-ok 72 - fresh workspaces and the original heading-only USER placeholder receive the seed profile
-  ---
-  duration_ms: 331.7125
-  type: 'test'
-  ...
-# Subtest: existing approval instructions migrate without replacing owner rules or Learned memory
-ok 73 - existing approval instructions migrate without replacing owner rules or Learned memory
-  ---
-  duration_ms: 280.6967
-  type: 'test'
-  ...
-# (node:29160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
-ok 74 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
-  ---
-  duration_ms: 9656.3341
-  type: 'test'
-  ...
-# Subtest: pending private work retries in bounded batches after local recovery
-ok 75 - pending private work retries in bounded batches after local recovery
-  ---
-  duration_ms: 2225.2654
-  type: 'test'
-  ...
-# Subtest: interrupted offer commits recover missing effects without another model call
-ok 76 - interrupted offer commits recover missing effects without another model call
-  ---
-  duration_ms: 12063.5678
-  type: 'test'
-  ...
-# Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
-ok 77 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
-  ---
-  duration_ms: 3145.7967
-  type: 'test'
-  ...
-# Subtest: overlap skips writes and stale dead-process lock is recovered
-ok 78 - overlap skips writes and stale dead-process lock is recovered
-  ---
-  duration_ms: 1058.4606
-  type: 'test'
-  ...
-# Subtest: actions and bounded knowledge fold once while preserving other USER sections
-ok 79 - actions and bounded knowledge fold once while preserving other USER sections
-  ---
-  duration_ms: 1937.631
-  type: 'test'
-  ...
-# Subtest: notification failure retries its saved intent next run and source auth failure skips
-ok 80 - notification failure retries its saved intent next run and source auth failure skips
-  ---
-  duration_ms: 1440.7744
-  type: 'test'
-  ...
-# Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
-ok 81 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
-  ---
-  duration_ms: 4861.4795
-  type: 'test'
-  ...
-# Subtest: two processes racing to recover a stale lock retain exactly one writer
-ok 82 - two processes racing to recover a stale lock retain exactly one writer
-  ---
-  duration_ms: 1682.6806
-  type: 'test'
-  ...
-# Subtest: a malformed fetched source enters failed state and retries successfully after repair
-ok 83 - a malformed fetched source enters failed state and retries successfully after repair
-  ---
-  duration_ms: 967.2283
-  type: 'test'
-  ...
-# Subtest: a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
-ok 84 - a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
-  ---
-  duration_ms: 25288.9326
-  type: 'test'
-  ...
-# Subtest: newly visible older mail is discovered after a newer message was cached
-ok 85 - newly visible older mail is discovered after a newer message was cached
-  ---
-  duration_ms: 1671.3055
-  type: 'test'
-  ...
-# Subtest: cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
-ok 86 - cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
-  ---
-  duration_ms: 118986.8041
-  type: 'test'
-  ...
-# (node:10968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert
-ok 87 - actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert
-  ---
-  duration_ms: 3569.4777
-  type: 'test'
-  ...
-# Subtest: past seed events, invalid private search queries and failed note models cannot produce fake prep
-ok 88 - past seed events, invalid private search queries and failed note models cannot produce fake prep
-  ---
-  duration_ms: 4423.5653
-  type: 'test'
-  ...
-# Subtest: a first live poll caches prep after its source classification when the clock advances
-ok 89 - a first live poll caches prep after its source classification when the clock advances
-  ---
-  duration_ms: 1825.6883
-  type: 'test'
-  ...
-# Subtest: invalid generated query sets are regenerated before any external search
-ok 90 - invalid generated query sets are regenerated before any external search
-  ---
-  duration_ms: 1391.6809
-  type: 'test'
-  ...
-# (node:31640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
-ok 91 - actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
-  ---
-  duration_ms: 5182.3774
-  type: 'test'
-  ...
-# Subtest: seeding cannot send a briefing or recap or create a daily sent marker
-ok 92 - seeding cannot send a briefing or recap or create a daily sent marker
-  ---
-  duration_ms: 504.7656
-  type: 'test'
-  ...
-# Subtest: same-day seed imports and older receipts do not become new daily activity
-ok 93 - same-day seed imports and older receipts do not become new daily activity
-  ---
-  duration_ms: 5362.9191
-  type: 'test'
-  ...
-# (node:8200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: new mail cannot header-link to a record removed by a provisional correction
-ok 94 - new mail cannot header-link to a record removed by a provisional correction
-  ---
-  duration_ms: 4893.0042
-  type: 'test'
-  ...
-# Subtest: NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal
-ok 95 - NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal
-  ---
-  duration_ms: 3958.1793
-  type: 'test'
-  ...
-# Subtest: stage/time corrections invalidate the old poll proposal while retaining later human status corrections
-ok 96 - stage/time corrections invalidate the old poll proposal while retaining later human status corrections
-  ---
-  duration_ms: 4174.1401
-  type: 'test'
-  ...
-# Subtest: rechecking a provisional outreach as an application corrects its origin
-ok 97 - rechecking a provisional outreach as an application corrects its origin
-  ---
-  duration_ms: 1176.7472
-  type: 'test'
-  ...
-# Subtest: a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls
-ok 98 - a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls
-  ---
-  duration_ms: 4870.3158
-  type: 'test'
-  ...
-# Subtest: corrected replay preserves later real messages and removes a record created solely by a wrong provisional label
-ok 99 - corrected replay preserves later real messages and removes a record created solely by a wrong provisional label
-  ---
-  duration_ms: 1618.1604
-  type: 'test'
-  ...
-# Subtest: new outreach receives an initial status; legacy outreach is projected without rewriting history
-ok 100 - new outreach receives an initial status; legacy outreach is projected without rewriting history
-  ---
-  duration_ms: 118.6035
-  type: 'test'
-  ...
-# Subtest: journal replay, persisted ghost threshold, inbound recovery and owner correction
-ok 101 - journal replay, persisted ghost threshold, inbound recovery and owner correction
-  ---
-  duration_ms: 69.0557
-  type: 'test'
-  ...
-# (node:3972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# DAY_REPLAY=PASS; real engine → fixture mail/calendar → native HTTP clients → poll/prep/alert → briefing/recap; repeated ticks and reset checked; no external account writes
-# Subtest: a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
-ok 102 - a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
-  ---
-  duration_ms: 52275.7488
-  type: 'test'
-  ...
-# (node:19656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: benchmark and production classification send the same enforced answer schema
-ok 103 - benchmark and production classification send the same enforced answer schema
-  ---
-  duration_ms: 1571.7123
-  type: 'test'
-  ...
-# Subtest: NIM rejects template-shaped answers and retains safe reasons and usage through retries
-ok 104 - NIM rejects template-shaped answers and retains safe reasons and usage through retries
-  ---
-  duration_ms: 15.8218
-  type: 'test'
-  ...
-# {"event":"cloud_payload_scan","email_id":"0123456789abcdef","hit":false}
-# Subtest: the production job factory configures the same strict NIM transport
-ok 105 - the production job factory configures the same strict NIM transport
-  ---
-  duration_ms: 87.4602
-  type: 'test'
-  ...
-# Subtest: NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content
-ok 106 - NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content
-  ---
-  duration_ms: 10.9722
-  type: 'test'
-  ...
-# Subtest: format enforcement applies to temporal and production writing schemas
-ok 107 - format enforcement applies to temporal and production writing schemas
-  ---
-  duration_ms: 28.9853
-  type: 'test'
-  ...
-# Subtest: provider-unsupported query uniqueness remains mandatory in local validation
-ok 108 - provider-unsupported query uniqueness remains mandatory in local validation
-  ---
-  duration_ms: 6.2852
-  type: 'test'
-  ...
-# Subtest: NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors
-ok 109 - NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors
-  ---
-  duration_ms: 12.032
-  type: 'test'
-  ...
-# (node:30072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: a whitespace loop triggers one changed-format retry through the shared task path
-ok 110 - a whitespace loop triggers one changed-format retry through the shared task path
-  ---
-  duration_ms: 384.0899
-  type: 'test'
-  ...
-# Subtest: complete pretty JSON and legitimate string whitespace remain valid; other truncation is separate
-ok 111 - complete pretty JSON and legitimate string whitespace remain valid; other truncation is separate
-  ---
-  duration_ms: 13.3315
-  type: 'test'
-  ...
-# Subtest: persistent loops and provider refusals fall to provisional Gemma or the privacy-preserving queue
-ok 112 - persistent loops and provider refusals fall to provisional Gemma or the privacy-preserving queue
-  ---
-  duration_ms: 1316.7188
-  type: 'test'
-  ...
-# Subtest: the real poll and later recheck retain source-supported offers after a NIM failure
-ok 113 - the real poll and later recheck retain source-supported offers after a NIM failure
-  ---
-  duration_ms: 770.8937
-  type: 'test'
-  ...
-# (node:30020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
-ok 114 - explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
-  ---
-  duration_ms: 11.1524
-  type: 'test'
-  ...
-# Subtest: native Ollama controls, NIM thinking switch, response identity and 404 backup
-ok 115 - native Ollama controls, NIM thinking switch, response identity and 404 backup
-  ---
-  duration_ms: 227.6634
-  type: 'test'
-  ...
-# Subtest: schema failure and timeouts produce sanitized failures
-ok 116 - schema failure and timeouts produce sanitized failures
-  ---
-  duration_ms: 77.6955
-  type: 'test'
-  ...
-# Subtest: flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
-ok 117 - flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
-  ---
-  duration_ms: 106.6225
-  type: 'test'
-  ...
-# LIVE_CLI=PASS; real wall clock, file delivery, external scripted health, native exit 0; no cloud cron or provider accuracy claim
-# Subtest: live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
-ok 118 - live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
-  ---
-  duration_ms: 9505.0778
-  type: 'test'
-  ...
-# Subtest: local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
-ok 119 - local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
-  ---
-  duration_ms: 4897.4589
-  type: 'test'
-  ...
-# Replay/seed contract checked with fixture callbacks; actual Phase 2 wiring is checked in sim-integration
-# Subtest: seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
-ok 120 - seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
-  ---
-  duration_ms: 2145.7092
-  type: 'test'
-  ...
-# FULL_SCENARIO=501 events delivered once to file fixtures; actual assistant processing not claimed
-# Subtest: the complete saved scenario delivers once and calendar cancellations and reschedules persist
-ok 121 - the complete saved scenario delivers once and calendar cancellations and reschedules persist
-  ---
-  duration_ms: 10173.465
-  type: 'test'
-  ...
-# Subtest: placements use separate state, mirror and clock paths and resume canonically
-ok 122 - placements use separate state, mirror and clock paths and resume canonically
-  ---
-  duration_ms: 6.3442
-  type: 'test'
-  ...
-# Subtest: bad input or mismatched existing state cannot stop the instance
-ok 123 - bad input or mismatched existing state cannot stop the instance
-  ---
-  duration_ms: 1.185
-  type: 'test'
-  ...
-# Subtest: seed and upload failures are propagated and never reported complete
-ok 124 - seed and upload failures are propagated and never reported complete
-  ---
-  duration_ms: 1.3426
-  type: 'test'
-  ...
-# LOCALHOST_UI=PASS; CSRF/Host checks and actual core controls exercised; no external account calls
-# Subtest: dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
-ok 125 - dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
-  ---
-  duration_ms: 2070.9065
-  type: 'test'
-  ...
-# Simulator: http://127.0.0.1:51681 (saved export; read-only saved observations)
-# Subtest: saved export viewer serves receipt-linked observations and refuses every write
-ok 126 - saved export viewer serves receipt-linked observations and refuses every write
-  ---
-  duration_ms: 1945.3502
-  type: 'test'
-  ...
-# ARTIFACTS=452; OWNER_REVIEW=recorded in simulator/authoring/REVIEW.md; no LLM endpoints used
-# Subtest: committed scenario matches the approved planner and every email validates without model access
-ok 127 - committed scenario matches the approved planner and every email validates without model access
-  ---
-  duration_ms: 1736.9745
-  type: 'test'
-  ...
-# Subtest: seeded story preserves coverage, five offers, independent rounds and overlapping traffic
-ok 128 - seeded story preserves coverage, five offers, independent rounds and overlapping traffic
-  ---
-  duration_ms: 1602.4822
-  type: 'test'
-  ...
-# Subtest: calendar conversion respects daylight saving and stable IDs survive extra noise
-ok 129 - calendar conversion respects daylight saving and stable IDs survive extra noise
-  ---
-  duration_ms: 879.7919
-  type: 'test'
-  ...
-# Subtest: showcase reminder and invitation precede Morrowfen offer and retain take-home stage
-ok 130 - showcase reminder and invitation precede Morrowfen offer and retain take-home stage
-  ---
-  duration_ms: 556.9368
-  type: 'test'
-  ...
-1..130
-# tests 130
-# suites 0
-# pass 130
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 551772.6553
-
-PASS
+TAP version 13
+# (node:35816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
+ok 1 - actual briefing has ten ordered sections, source-time followups, private summaries and only job facts in NIM
+  ---
+  duration_ms: 6698.4024
+  type: 'test'
+  ...
+# Subtest: weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
+ok 2 - weather and NIM failures use truthful fallback; partial delivery resumes without resending acknowledged chunks
+  ---
+  duration_ms: 7131.0762
+  type: 'test'
+  ...
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 3 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 10.7516
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 4 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 1.7113
+  type: 'test'
+  ...
+# Subtest: login helper opens only the official OAuth flow with the expected local callback
+ok 5 - login helper opens only the official OAuth flow with the expected local callback
+  ---
+  duration_ms: 7.7091
+  type: 'test'
+  ...
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 6 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 102.8707
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 7 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 31.9796
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 8 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 2696.6603
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 9 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 562.213
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 10 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 3724.4484
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 11 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 336.7724
+  type: 'test'
+  ...
+# Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+ok 12 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+  ---
+  duration_ms: 14.5459
+  type: 'test'
+  ...
+# Subtest: gateway check waits beyond acceptance and preserves the completed result
+ok 13 - gateway check waits beyond acceptance and preserves the completed result
+  ---
+  duration_ms: 1024.7724
+  type: 'test'
+  ...
+# Subtest: accepted-only and failed turns never become completed evidence
+ok 14 - accepted-only and failed turns never become completed evidence
+  ---
+  duration_ms: 2487.4464
+  type: 'test'
+  ...
+# Subtest: gateway request keeps shell text encoded and rejects unsafe session keys
+ok 15 - gateway request keeps shell text encoded and rejects unsafe session keys
+  ---
+  duration_ms: 1.4958
+  type: 'test'
+  ...
+# Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+ok 16 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+  ---
+  duration_ms: 337.483
+  type: 'test'
+  ...
+# Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+ok 17 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+  ---
+  duration_ms: 112.1883
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 18 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 20.5326
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 19 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 5.6472
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 20 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 42.6453
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 21 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 39.5073
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 22 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 21.8516
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 23 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 43.3706
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 24 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 3.4293
+  type: 'test'
+  ...
+# Subtest: a probe completing beyond its budget cannot pass readiness
+ok 25 - a probe completing beyond its budget cannot pass readiness
+  ---
+  duration_ms: 7.116
+  type: 'test'
+  ...
+# Subtest: only a completed intended-model reply without failed attempts proves cloud health
+ok 26 - only a completed intended-model reply without failed attempts proves cloud health
+  ---
+  duration_ms: 10.5842
+  type: 'test'
+  ...
+# Subtest: future seed rows cannot hide source failure and stale polls fail
+ok 27 - future seed rows cannot hide source failure and stale polls fail
+  ---
+  duration_ms: 3.7134
+  type: 'test'
+  ...
+# (node:33820) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a hung helper and its descendant are terminated without printing their output
+ok 28 - a hung helper and its descendant are terminated without printing their output
+  ---
+  duration_ms: 7225.3586
+  type: 'test'
+  ...
+# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
+ok 29 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
+  ---
+  duration_ms: 293.1128
+  type: 'test'
+  ...
+# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
+ok 30 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
+  ---
+  duration_ms: 30.8112
+  type: 'test'
+  ...
+# Subtest: an existing live supervisor prevents a second writer for the same placement
+ok 31 - an existing live supervisor prevents a second writer for the same placement
+  ---
+  duration_ms: 257.6498
+  type: 'test'
+  ...
+# Subtest: reseed retains original teachings, forgets and cap history without reviving write approvals
+ok 32 - reseed retains original teachings, forgets and cap history without reviving write approvals
+  ---
+  duration_ms: 140.2764
+  type: 'test'
+  ...
+# Subtest: downloaded artifacts still require the full receipt, manifest, database checksum and log proof
+ok 33 - downloaded artifacts still require the full receipt, manifest, database checksum and log proof
+  ---
+  duration_ms: 1355.0504
+  type: 'test'
+  ...
+# Subtest: missing completion and missing exported logs cannot pass
+ok 34 - missing completion and missing exported logs cannot pass
+  ---
+  duration_ms: 770.4899
+  type: 'test'
+  ...
+# Subtest: receipt paths cannot download outside the intended snapshot and boot
+ok 35 - receipt paths cannot download outside the intended snapshot and boot
+  ---
+  duration_ms: 93.648
+  type: 'test'
+  ...
+# Subtest: stream contracts accept typed fixtures and reject raw-body fields and malformed entries
+ok 36 - stream contracts accept typed fixtures and reject raw-body fields and malformed entries
+  ---
+  duration_ms: 185.2227
+  type: 'test'
+  ...
+# Subtest: Message-ID normalization is stable and generated IDs fit stream contracts
+ok 37 - Message-ID normalization is stable and generated IDs fit stream contracts
+  ---
+  duration_ms: 5.7099
+  type: 'test'
+  ...
+# Subtest: header > thread > company/role and two roles stay separate
+ok 38 - header > thread > company/role and two roles stay separate
+  ---
+  duration_ms: 38.1796
+  type: 'test'
+  ...
+# Subtest: ATS organization keys isolate tenants and display names
+ok 39 - ATS organization keys isolate tenants and display names
+  ---
+  duration_ms: 5.3735
+  type: 'test'
+  ...
+# Subtest: semantic duplicate window is inclusive and never spans unrelated threads or labels
+ok 40 - semantic duplicate window is inclusive and never spans unrelated threads or labels
+  ---
+  duration_ms: 3.3
+  type: 'test'
+  ...
+# Subtest: distinct bodies in one thread survive; missing legacy hashes cannot establish duplication
+ok 41 - distinct bodies in one thread survive; missing legacy hashes cannot establish duplication
+  ---
+  duration_ms: 1.4575
+  type: 'test'
+  ...
+# (node:19152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+ok 42 - only authenticated Telegram approver commands send; concurrent and repeated calls consume one intent
+  ---
+  duration_ms: 7777.4995
+  type: 'test'
+  ...
+# Subtest: reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+ok 43 - reject, expiry, supersession, changed allowlist, source changes and draft tampering block sends
+  ---
+  duration_ms: 12057.4922
+  type: 'test'
+  ...
+# Subtest: failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+ok 44 - failed external operation and restart cannot repeat an uncertain effect; cap reserves uncertain intents
+  ---
+  duration_ms: 6471.1662
+  type: 'test'
+  ...
+# Subtest: production writer uses constrained argv and stdin, no shell or extra recipients
+ok 45 - production writer uses constrained argv and stdin, no shell or extra recipients
+  ---
+  duration_ms: 10.0241
+  type: 'test'
+  ...
+# Subtest: changing stored draft text without its source-bound hash blocks a real approval attempt
+ok 46 - changing stored draft text without its source-bound hash blocks a real approval attempt
+  ---
+  duration_ms: 1743.7789
+  type: 'test'
+  ...
+# Subtest: an action expiring while its source is fetched cannot reach the writer
+ok 47 - an action expiring while its source is fetched cannot reach the writer
+  ---
+  duration_ms: 2468.77
+  type: 'test'
+  ...
+# (node:22000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
+ok 48 - processed synthetic mail flows through actual registry, notices, commands, folds and recorded effects
+  ---
+  duration_ms: 10368.3205
+  type: 'test'
+  ...
+# (node:35752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+ok 49 - IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forwarding preference or credential output
+  ---
+  duration_ms: 2764.5611
+  type: 'test'
+  ...
+# Subtest: independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+ok 50 - independent processes cannot repeat effects; killed approval intent stays consumed after lock recovery
+  ---
+  duration_ms: 70421.2035
+  type: 'test'
+  ...
+# Subtest: source-specific tokens and failed notices cannot cause an external write
+ok 51 - source-specific tokens and failed notices cannot cause an external write
+  ---
+  duration_ms: 1958.3815
+  type: 'test'
+  ...
+# Subtest: active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+ok 52 - active poll excludes gateway approval so concurrent pipeline supersession cannot race the check
+  ---
+  duration_ms: 1813.7829
+  type: 'test'
+  ...
+# (node:21952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
+ok 53 - calendar proposals, fresh conflict check, approval and repeated/concurrent creation use actual selectors
+  ---
+  duration_ms: 7186.4968
+  type: 'test'
+  ...
+# Subtest: pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
+ok 54 - pipeline proposals share approval path; matching invitations, rejection, cancellation and failed creation stay safe
+  ---
+  duration_ms: 9551.8808
+  type: 'test'
+  ...
+# Subtest: weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
+ok 55 - weekday gaps merge busy intervals, respect all-day, transparency and DST date boundaries
+  ---
+  duration_ms: 16.1705
+  type: 'test'
+  ...
+# Subtest: production calendar adapter uses pinned creation command without attendees or updates
+ok 56 - production calendar adapter uses pinned creation command without attendees or updates
+  ---
+  duration_ms: 2.7001
+  type: 'test'
+  ...
+# Subtest: job records reconcile deleted and rescheduled linked events without changing historical journal entries
+ok 57 - job records reconcile deleted and rescheduled linked events without changing historical journal entries
+  ---
+  duration_ms: 2382.3986
+  type: 'test'
+  ...
+# Subtest: job lookup and filtered lists never refresh unrelated calendar records
+ok 58 - job lookup and filtered lists never refresh unrelated calendar records
+  ---
+  duration_ms: 1654.8167
+  type: 'test'
+  ...
+# Subtest: calendar refresh concurrency is bounded for a record with multiple event IDs
+ok 59 - calendar refresh concurrency is bounded for a record with multiple event IDs
+  ---
+  duration_ms: 2992.5961
+  type: 'test'
+  ...
+# (node:16748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: draft validates source-bound restoration, allowlist, full notice and supersession without external effects
+ok 60 - draft validates source-bound restoration, allowlist, full notice and supersession without external effects
+  ---
+  duration_ms: 3799.6942
+  type: 'test'
+  ...
+# Subtest: recipient tokens restore only against the selected job source and are allowlisted twice
+ok 61 - recipient tokens restore only against the selected job source and are allowlisted twice
+  ---
+  duration_ms: 3790.4712
+  type: 'test'
+  ...
+# (node:20604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
+ok 62 - registered reads resolve only processed job IDs; source-bound canonical redaction never returns non-job data
+  ---
+  duration_ms: 2508.2386
+  type: 'test'
+  ...
+# (node:13784) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registered job handlers use actual poll projection and filter/history statistics
+ok 63 - registered job handlers use actual poll projection and filter/history statistics
+  ---
+  duration_ms: 2349.3027
+  type: 'test'
+  ...
+# Subtest: funnel counts each reached stage once and measures response and elapsed stage time
+ok 64 - funnel counts each reached stage once and measures response and elapsed stage time
+  ---
+  duration_ms: 3188.7891
+  type: 'test'
+  ...
+# Subtest: recent-mail job filters use source receipt time rather than November processing of October mail
+ok 65 - recent-mail job filters use source receipt time rather than November processing of October mail
+  ---
+  duration_ms: 1271.4316
+  type: 'test'
+  ...
+# Subtest: statistics default to all time; date-only bounds are inclusive Pacific days
+ok 66 - statistics default to all time; date-only bounds are inclusive Pacific days
+  ---
+  duration_ms: 1094.8296
+  type: 'test'
+  ...
+# (node:26040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+ok 67 - bounded preferences, daily cap, notifications, fold, forgetting and human status correction
+  ---
+  duration_ms: 9633.6657
+  type: 'test'
+  ...
+# (node:34804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
+ok 68 - shared search validates private queries, bounds untrusted results, logs and caches for 24h across callers
+  ---
+  duration_ms: 7588.4148
+  type: 'test'
+  ...
+# Subtest: 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
+ok 69 - 429/432/433 and malformed responses do not retry or cache; reserved budget survives failures
+  ---
+  duration_ms: 4438.9817
+  type: 'test'
+  ...
+# (node:25660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared LA forecast validates days, response and day cache; failures recover without fabricated weather
+ok 70 - shared LA forecast validates days, response and day cache; failures recover without fabricated weather
+  ---
+  duration_ms: 1933.7039
+  type: 'test'
+  ...
+# Subtest: Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+ok 71 - Phase 1 placeholders upgrade to current rules/persona while Learned data survives repeated boots
+  ---
+  duration_ms: 588.3035
+  type: 'test'
+  ...
+# Subtest: fresh workspaces and the original heading-only USER placeholder receive the seed profile
+ok 72 - fresh workspaces and the original heading-only USER placeholder receive the seed profile
+  ---
+  duration_ms: 331.7125
+  type: 'test'
+  ...
+# Subtest: existing approval instructions migrate without replacing owner rules or Learned memory
+ok 73 - existing approval instructions migrate without replacing owner rules or Learned memory
+  ---
+  duration_ms: 280.6967
+  type: 'test'
+  ...
+# (node:29160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
+ok 74 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
+  ---
+  duration_ms: 9656.3341
+  type: 'test'
+  ...
+# Subtest: pending private work retries in bounded batches after local recovery
+ok 75 - pending private work retries in bounded batches after local recovery
+  ---
+  duration_ms: 2225.2654
+  type: 'test'
+  ...
+# Subtest: interrupted offer commits recover missing effects without another model call
+ok 76 - interrupted offer commits recover missing effects without another model call
+  ---
+  duration_ms: 12063.5678
+  type: 'test'
+  ...
+# Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
+ok 77 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
+  ---
+  duration_ms: 3145.7967
+  type: 'test'
+  ...
+# Subtest: overlap skips writes and stale dead-process lock is recovered
+ok 78 - overlap skips writes and stale dead-process lock is recovered
+  ---
+  duration_ms: 1058.4606
+  type: 'test'
+  ...
+# Subtest: actions and bounded knowledge fold once while preserving other USER sections
+ok 79 - actions and bounded knowledge fold once while preserving other USER sections
+  ---
+  duration_ms: 1937.631
+  type: 'test'
+  ...
+# Subtest: notification failure retries its saved intent next run and source auth failure skips
+ok 80 - notification failure retries its saved intent next run and source auth failure skips
+  ---
+  duration_ms: 1440.7744
+  type: 'test'
+  ...
+# Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+ok 81 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
+  ---
+  duration_ms: 4861.4795
+  type: 'test'
+  ...
+# Subtest: two processes racing to recover a stale lock retain exactly one writer
+ok 82 - two processes racing to recover a stale lock retain exactly one writer
+  ---
+  duration_ms: 1682.6806
+  type: 'test'
+  ...
+# Subtest: a malformed fetched source enters failed state and retries successfully after repair
+ok 83 - a malformed fetched source enters failed state and retries successfully after repair
+  ---
+  duration_ms: 967.2283
+  type: 'test'
+  ...
+# Subtest: a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+ok 84 - a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+  ---
+  duration_ms: 25288.9326
+  type: 'test'
+  ...
+# Subtest: newly visible older mail is discovered after a newer message was cached
+ok 85 - newly visible older mail is discovered after a newer message was cached
+  ---
+  duration_ms: 1671.3055
+  type: 'test'
+  ...
+# Subtest: cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+ok 86 - cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+  ---
+  duration_ms: 118986.8041
+  type: 'test'
+  ...
+# (node:10968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert
+ok 87 - actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert
+  ---
+  duration_ms: 3569.4777
+  type: 'test'
+  ...
+# Subtest: past seed events, invalid private search queries and failed note models cannot produce fake prep
+ok 88 - past seed events, invalid private search queries and failed note models cannot produce fake prep
+  ---
+  duration_ms: 4423.5653
+  type: 'test'
+  ...
+# Subtest: a first live poll caches prep after its source classification when the clock advances
+ok 89 - a first live poll caches prep after its source classification when the clock advances
+  ---
+  duration_ms: 1825.6883
+  type: 'test'
+  ...
+# Subtest: invalid generated query sets are regenerated before any external search
+ok 90 - invalid generated query sets are regenerated before any external search
+  ---
+  duration_ms: 1391.6809
+  type: 'test'
+  ...
+# (node:31640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
+ok 91 - actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
+  ---
+  duration_ms: 5182.3774
+  type: 'test'
+  ...
+# Subtest: seeding cannot send a briefing or recap or create a daily sent marker
+ok 92 - seeding cannot send a briefing or recap or create a daily sent marker
+  ---
+  duration_ms: 504.7656
+  type: 'test'
+  ...
+# Subtest: same-day seed imports and older receipts do not become new daily activity
+ok 93 - same-day seed imports and older receipts do not become new daily activity
+  ---
+  duration_ms: 5362.9191
+  type: 'test'
+  ...
+# (node:8200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new mail cannot header-link to a record removed by a provisional correction
+ok 94 - new mail cannot header-link to a record removed by a provisional correction
+  ---
+  duration_ms: 4893.0042
+  type: 'test'
+  ...
+# Subtest: NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal
+ok 95 - NIM-only disagreement removes the provisional offer/deadline, deduplicates tools and preserves the original journal
+  ---
+  duration_ms: 3958.1793
+  type: 'test'
+  ...
+# Subtest: stage/time corrections invalidate the old poll proposal while retaining later human status corrections
+ok 96 - stage/time corrections invalidate the old poll proposal while retaining later human status corrections
+  ---
+  duration_ms: 4174.1401
+  type: 'test'
+  ...
+# Subtest: rechecking a provisional outreach as an application corrects its origin
+ok 97 - rechecking a provisional outreach as an application corrects its origin
+  ---
+  duration_ms: 1176.7472
+  type: 'test'
+  ...
+# Subtest: a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls
+ok 98 - a revision durable before its audit recovers without another NIM call; rechecks are bounded across polls
+  ---
+  duration_ms: 4870.3158
+  type: 'test'
+  ...
+# Subtest: corrected replay preserves later real messages and removes a record created solely by a wrong provisional label
+ok 99 - corrected replay preserves later real messages and removes a record created solely by a wrong provisional label
+  ---
+  duration_ms: 1618.1604
+  type: 'test'
+  ...
+# Subtest: new outreach receives an initial status; legacy outreach is projected without rewriting history
+ok 100 - new outreach receives an initial status; legacy outreach is projected without rewriting history
+  ---
+  duration_ms: 118.6035
+  type: 'test'
+  ...
+# Subtest: journal replay, persisted ghost threshold, inbound recovery and owner correction
+ok 101 - journal replay, persisted ghost threshold, inbound recovery and owner correction
+  ---
+  duration_ms: 69.0557
+  type: 'test'
+  ...
+# (node:3972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# DAY_REPLAY=PASS; real engine → fixture mail/calendar → native HTTP clients → poll/prep/alert → briefing/recap; repeated ticks and reset checked; no external account writes
+# Subtest: a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
+ok 102 - a simulator day drives actual HTTP routing, prep, alerts and reports; reset permits a clean second day replay
+  ---
+  duration_ms: 52275.7488
+  type: 'test'
+  ...
+# (node:19656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: benchmark and production classification send the same enforced answer schema
+ok 103 - benchmark and production classification send the same enforced answer schema
+  ---
+  duration_ms: 1571.7123
+  type: 'test'
+  ...
+# Subtest: NIM rejects template-shaped answers and retains safe reasons and usage through retries
+ok 104 - NIM rejects template-shaped answers and retains safe reasons and usage through retries
+  ---
+  duration_ms: 15.8218
+  type: 'test'
+  ...
+# {"event":"cloud_payload_scan","email_id":"0123456789abcdef","hit":false}
+# Subtest: the production job factory configures the same strict NIM transport
+ok 105 - the production job factory configures the same strict NIM transport
+  ---
+  duration_ms: 87.4602
+  type: 'test'
+  ...
+# Subtest: NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content
+ok 106 - NIM distinguishes bad JSON, schema mismatch and invalid dates without logging returned content
+  ---
+  duration_ms: 10.9722
+  type: 'test'
+  ...
+# Subtest: format enforcement applies to temporal and production writing schemas
+ok 107 - format enforcement applies to temporal and production writing schemas
+  ---
+  duration_ms: 28.9853
+  type: 'test'
+  ...
+# Subtest: provider-unsupported query uniqueness remains mandatory in local validation
+ok 108 - provider-unsupported query uniqueness remains mandatory in local validation
+  ---
+  duration_ms: 6.2852
+  type: 'test'
+  ...
+# Subtest: NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors
+ok 109 - NIM keeps strict format on 404 backup and never downgrades on unsupported-format errors
+  ---
+  duration_ms: 12.032
+  type: 'test'
+  ...
+# (node:30072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a whitespace loop triggers one changed-format retry through the shared task path
+ok 110 - a whitespace loop triggers one changed-format retry through the shared task path
+  ---
+  duration_ms: 384.0899
+  type: 'test'
+  ...
+# Subtest: complete pretty JSON and legitimate string whitespace remain valid; other truncation is separate
+ok 111 - complete pretty JSON and legitimate string whitespace remain valid; other truncation is separate
+  ---
+  duration_ms: 13.3315
+  type: 'test'
+  ...
+# Subtest: persistent loops and provider refusals fall to provisional Gemma or the privacy-preserving queue
+ok 112 - persistent loops and provider refusals fall to provisional Gemma or the privacy-preserving queue
+  ---
+  duration_ms: 1316.7188
+  type: 'test'
+  ...
+# Subtest: the real poll and later recheck retain source-supported offers after a NIM failure
+ok 113 - the real poll and later recheck retain source-supported offers after a NIM failure
+  ---
+  duration_ms: 770.8937
+  type: 'test'
+  ...
+# (node:30020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
+ok 114 - explicit timestamp offsets canonicalize to UTC while invalid dates and missing zones fail
+  ---
+  duration_ms: 11.1524
+  type: 'test'
+  ...
+# Subtest: native Ollama controls, NIM thinking switch, response identity and 404 backup
+ok 115 - native Ollama controls, NIM thinking switch, response identity and 404 backup
+  ---
+  duration_ms: 227.6634
+  type: 'test'
+  ...
+# Subtest: schema failure and timeouts produce sanitized failures
+ok 116 - schema failure and timeouts produce sanitized failures
+  ---
+  duration_ms: 77.6955
+  type: 'test'
+  ...
+# Subtest: flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
+ok 117 - flag short-circuits both cloud providers, reverses on removal, and emits inspected routing evidence
+  ---
+  duration_ms: 106.6225
+  type: 'test'
+  ...
+# LIVE_CLI=PASS; real wall clock, file delivery, external scripted health, native exit 0; no cloud cron or provider accuracy claim
+# Subtest: live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
+ok 118 - live CLI refuses unseeded history, pauses backlog, delivers by real time and deduplicates a restart
+  ---
+  duration_ms: 9505.0778
+  type: 'test'
+  ...
+# Subtest: local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
+ok 119 - local replay dispatches scheduled jobs at their clock times, pauses and resumes backlog
+  ---
+  duration_ms: 4897.4589
+  type: 'test'
+  ...
+# Replay/seed contract checked with fixture callbacks; actual Phase 2 wiring is checked in sim-integration
+# Subtest: seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
+ok 120 - seeding suppresses actions and requires a pipeline; no fixture accuracy is presented as a real replay
+  ---
+  duration_ms: 2145.7092
+  type: 'test'
+  ...
+# FULL_SCENARIO=501 events delivered once to file fixtures; actual assistant processing not claimed
+# Subtest: the complete saved scenario delivers once and calendar cancellations and reschedules persist
+ok 121 - the complete saved scenario delivers once and calendar cancellations and reschedules persist
+  ---
+  duration_ms: 10173.465
+  type: 'test'
+  ...
+# Subtest: placements use separate state, mirror and clock paths and resume canonically
+ok 122 - placements use separate state, mirror and clock paths and resume canonically
+  ---
+  duration_ms: 6.3442
+  type: 'test'
+  ...
+# Subtest: bad input or mismatched existing state cannot stop the instance
+ok 123 - bad input or mismatched existing state cannot stop the instance
+  ---
+  duration_ms: 1.185
+  type: 'test'
+  ...
+# Subtest: seed and upload failures are propagated and never reported complete
+ok 124 - seed and upload failures are propagated and never reported complete
+  ---
+  duration_ms: 1.3426
+  type: 'test'
+  ...
+# LOCALHOST_UI=PASS; CSRF/Host checks and actual core controls exercised; no external account calls
+# Subtest: dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
+ok 125 - dashboard binds loopback, rejects foreign control requests and delegates stepping and reset
+  ---
+  duration_ms: 2070.9065
+  type: 'test'
+  ...
+# Simulator: http://127.0.0.1:51681 (saved export; read-only saved observations)
+# Subtest: saved export viewer serves receipt-linked observations and refuses every write
+ok 126 - saved export viewer serves receipt-linked observations and refuses every write
+  ---
+  duration_ms: 1945.3502
+  type: 'test'
+  ...
+# ARTIFACTS=452; OWNER_REVIEW=recorded in simulator/authoring/REVIEW.md; no LLM endpoints used
+# Subtest: committed scenario matches the approved planner and every email validates without model access
+ok 127 - committed scenario matches the approved planner and every email validates without model access
+  ---
+  duration_ms: 1736.9745
+  type: 'test'
+  ...
+# Subtest: seeded story preserves coverage, five offers, independent rounds and overlapping traffic
+ok 128 - seeded story preserves coverage, five offers, independent rounds and overlapping traffic
+  ---
+  duration_ms: 1602.4822
+  type: 'test'
+  ...
+# Subtest: calendar conversion respects daylight saving and stable IDs survive extra noise
+ok 129 - calendar conversion respects daylight saving and stable IDs survive extra noise
+  ---
+  duration_ms: 879.7919
+  type: 'test'
+  ...
+# Subtest: showcase reminder and invitation precede Morrowfen offer and retain take-home stage
+ok 130 - showcase reminder and invitation precede Morrowfen offer and retain take-home stage
+  ---
+  duration_ms: 556.9368
+  type: 'test'
+  ...
+1..130
+# tests 130
+# suites 0
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 551772.6553
+
+PASS
