@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-11-13T11:00:01.033Z",
+  "completed_at": "2026-11-13T11:07:09.919Z",
+  "status": "COMPLETE",
+  "independent_review_completed": true,
+  "audit_started_at": "2026-11-13T11:00:20.094Z",
+  "audit_native_exit": 0,
+  "audit_error": null,
+  "actual_end": "2026-11-13T10:14:17.388Z",
+  "elapsed_hours": 48.07557194444444,
+  "collection_errors": [],
+  "report": "reports/phase6-run-v1-summary.md",
+  "report_sha256": "1cac825cefc9cae67c23afabe0a2a69d5289306b2cefea461f1ed01be9068f83",
+  "runtime_changes": false,
+  "automatic_repairs": false
+}

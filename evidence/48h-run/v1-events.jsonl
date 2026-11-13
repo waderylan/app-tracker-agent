@@ -176,3 +176,12 @@
 {"ts":"2026-11-13T02:20:49.430Z","type":"late_scheduled_recovery_verified","boot_id":"a3e1a175-3b59-42ee-b94a-62ed0558d824","scheduled_result_preserved":"FAIL","later_preflight_preserved":"FAIL_stale_poll","fresh_poll_retest":"PASS","poll_at":"2026-11-13T02:17:47.633Z","state":"PASS","operator_restart":false,"runtime_changed":false,"clock_changed":false}
 {"ts":"2026-11-13T07:07:51.231Z","type":"operator_task_failed","action":"restart"}
 {"ts":"2026-11-13T07:12:11.123Z","type":"night_reconnection_and_all_live_complete","live_delivered":23,"live_processed":23,"poll_at":"2026-11-13T07:10:17.716Z","gemma_ok":true,"nim_ok":true,"backlog":0,"power_online":false,"operator_restart":false,"runtime_changed":false,"clock_changed":false}
+{"ts":"2026-11-13T07:45:11.499Z","type":"planned_restart_started"}
+{"ts":"2026-11-13T08:01:34.716Z","type":"post_restore_poll","after":"2026-11-13T07:53:56.616Z","poll_at":"2026-11-13T08:01:21.747Z","pending_backlog":0}
+{"ts":"2026-11-13T08:04:17.893Z","type":"preflight","label":"restart-latest","native_exit":0,"result":"PASS"}
+{"ts":"2026-11-13T08:07:18.122Z","type":"operator_task_failed","action":"restart"}
+{"ts":"2026-11-13T10:00:11.446Z","type":"simulator_exit","native_exit":0}
+{"ts":"2026-11-13T10:14:17.391Z","type":"observation_complete"}
+{"ts":"2026-11-13T10:45:02.263Z","type":"restart_skipped","status":"OBSERVATION_COMPLETE"}
+{"ts":"2026-11-13T13:45:02.272Z","type":"restart_skipped","status":"OBSERVATION_COMPLETE"}
+{"ts":"2026-11-13T16:45:02.278Z","type":"restart_skipped","status":"OBSERVATION_COMPLETE"}

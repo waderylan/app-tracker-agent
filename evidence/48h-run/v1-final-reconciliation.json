@@ -1,0 +1,843 @@
+{
+  "generated_at": "2026-11-13T11:00:09.831Z",
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "actual_end": "2026-11-13T10:14:17.388Z",
+  "collection_window_end": "2026-11-13T10:14:17.388Z",
+  "elapsed_hours": 48.07557194444444,
+  "completion_recorded": true,
+  "pacific_dates": [
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13"
+  ],
+  "expected_live_emails": 23,
+  "delivered_live": 23,
+  "processed_live": 23,
+  "live": [
+    {
+      "email_id": "2c703bafcafc6349",
+      "gmail_message_id": "1a1ca43bec56aa01",
+      "planned_at": "2026-11-11T11:00:00.000Z",
+      "delivered_at": "2026-11-11T11:00:04.802Z",
+      "late_minutes": 0.08003333333333333,
+      "truth": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "onsite",
+        "app": "a0000"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T11:00:43.433Z",
+          "run_id": "f3edc517-034a-440a-84f7-104cd9594171",
+          "type": "email_processed",
+          "email_id": "2c703bafcafc6349",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "invite",
+          "stage": "onsite",
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": "2026-11-12T15:00:00.000Z",
+          "event_end": "2026-11-12T16:00:00.000Z",
+          "record_id": "ryv1dkk",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "674a6ced9cc93ece",
+      "gmail_message_id": "1a1ca7aaf76082d3",
+      "planned_at": "2026-11-11T12:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:00.880Z",
+      "late_minutes": 325.01466666666664,
+      "truth": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "app": "a0001"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:25.351Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "674a6ced9cc93ece",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "deadline_reminder",
+          "stage": null,
+          "deadline": "2026-11-12T21:00:00.000Z",
+          "deadline_kind": "offer_decision",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "rgexazb",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "48963e7ebb7040b7",
+      "gmail_message_id": "1a1cab19c048c8f4",
+      "planned_at": "2026-11-11T13:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:02.683Z",
+      "late_minutes": 265.04471666666666,
+      "truth": {
+        "triage": "job",
+        "label": "invite",
+        "stage": "technical",
+        "app": "a0001"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:32.220Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "48963e7ebb7040b7",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "invite",
+          "stage": "technical",
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": "2026-11-12T17:30:00.000Z",
+          "event_end": "2026-11-12T18:30:00.000Z",
+          "record_id": "rgexazb",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "d2a863988a9db0a5",
+      "gmail_message_id": "1a1cb1f7850fd498",
+      "planned_at": "2026-11-11T15:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:05.524Z",
+      "late_minutes": 145.09206666666665,
+      "truth": {
+        "triage": "job",
+        "label": "rejection",
+        "stage": null,
+        "app": "a0005"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:33.997Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "d2a863988a9db0a5",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "rejection",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": null,
+          "event_end": null,
+          "record_id": "rpamqec",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "450f0d624a92216a",
+      "gmail_message_id": "1a1cb2b6164e555c",
+      "planned_at": "2026-11-11T15:13:00.000Z",
+      "delivered_at": "2026-11-11T17:25:07.062Z",
+      "late_minutes": 132.1177,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:36.316Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "450f0d624a92216a",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Mintfen Brokerage credited $125.00 to account ACCT-927b3b2b763654."
+        }
+      ]
+    },
+    {
+      "email_id": "b66419bcc529f46d",
+      "gmail_message_id": "1a1cb5669005fc2a",
+      "planned_at": "2026-11-11T16:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:08.887Z",
+      "late_minutes": 85.14811666666667,
+      "truth": {
+        "triage": "job",
+        "label": "info_request",
+        "stage": null,
+        "app": "a0004"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:38.889Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "b66419bcc529f46d",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "info_request",
+          "stage": null,
+          "deadline": "2026-11-12T19:00:00.000Z",
+          "deadline_kind": "respond_by",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "rpgzz3v",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "419c3739ef269097",
+      "gmail_message_id": "1a1cb8d578f67783",
+      "planned_at": "2026-11-11T17:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:11.428Z",
+      "late_minutes": 25.190466666666666,
+      "truth": {
+        "triage": "job",
+        "label": "other_job",
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:41.551Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "419c3739ef269097",
+          "triage": "job",
+          "triage_route": "gemma",
+          "label": "other_job",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": null,
+          "event_end": null,
+          "record_id": null,
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "f7e5d162fec3b62e",
+      "gmail_message_id": "1a1cb9bfd6edd4e3",
+      "planned_at": "2026-11-11T17:16:00.000Z",
+      "delivered_at": "2026-11-11T17:25:13.392Z",
+      "late_minutes": 9.2232,
+      "truth": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "app": "a0003"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T17:30:44.144Z",
+          "run_id": "81a2ffe3-1fa1-4b3b-a8f4-18cc721204a3",
+          "type": "email_processed",
+          "email_id": "f7e5d162fec3b62e",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-11-16T22:00:00.000Z",
+          "deadline_kind": "offer_decision",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "rwyajxf",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "7102fb3c914deb88",
+      "gmail_message_id": "1a1cbc445e6cef96",
+      "planned_at": "2026-11-11T18:00:00.000Z",
+      "delivered_at": "2026-11-11T18:00:02.725Z",
+      "late_minutes": 0.04541666666666667,
+      "truth": {
+        "triage": "job",
+        "label": "info_request",
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T18:00:28.988Z",
+          "run_id": "319572ba-86fa-467e-b681-7d0dba8a9374",
+          "type": "email_processed",
+          "email_id": "7102fb3c914deb88",
+          "triage": "job",
+          "triage_route": "gemma",
+          "label": "info_request",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": "respond_by",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "r4bvdrw",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "5071f881024bbec8",
+      "gmail_message_id": "1a1cbfb3312855da",
+      "planned_at": "2026-11-11T19:00:00.000Z",
+      "delivered_at": "2026-11-11T19:00:02.730Z",
+      "late_minutes": 0.0455,
+      "truth": {
+        "triage": "job",
+        "label": "info_request",
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T19:00:19.891Z",
+          "run_id": "69e347c9-cd61-480e-8ece-fcb2520d5454",
+          "type": "email_processed",
+          "email_id": "5071f881024bbec8",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "info_request",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": "respond_by",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "r4bvdrw",
+          "provisional": false,
+          "duplicate_of": "7102fb3c914deb88"
+        }
+      ]
+    },
+    {
+      "email_id": "3c7a84991df882d8",
+      "gmail_message_id": "1a1cc32238e54e86",
+      "planned_at": "2026-11-11T20:00:00.000Z",
+      "delivered_at": "2026-11-11T20:00:02.583Z",
+      "late_minutes": 0.04305,
+      "truth": {
+        "triage": "job",
+        "label": "deadline_reminder",
+        "stage": null,
+        "app": "a0010"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T21:44:30.232Z",
+          "run_id": "b0cdd1a4-2b7a-40c4-b2bc-fc6b7134d199",
+          "type": "email_processed",
+          "email_id": "3c7a84991df882d8",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "deadline_reminder",
+          "stage": null,
+          "deadline": "2026-11-12T20:00:00.000Z",
+          "deadline_kind": "oa_expiry",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "raspcf5",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "c229e71456bedd37",
+      "gmail_message_id": "1a1cc522d569434d",
+      "planned_at": "2026-11-11T20:35:00.000Z",
+      "delivered_at": "2026-11-11T20:35:02.703Z",
+      "late_minutes": 0.04505,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-11T21:44:32.523Z",
+          "run_id": "b0cdd1a4-2b7a-40c4-b2bc-fc6b7134d199",
+          "type": "email_processed",
+          "email_id": "c229e71456bedd37",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "The Roleweald Digest has a new issue featuring job listings for AI engineer, infrastructure engineer, and technical solutions engineer."
+        }
+      ]
+    },
+    {
+      "email_id": "2d4631eceffc952d",
+      "gmail_message_id": "1a1cd58054ff8be5",
+      "planned_at": "2026-11-12T01:21:00.000Z",
+      "delivered_at": "2026-11-12T01:21:02.891Z",
+      "late_minutes": 0.048183333333333335,
+      "truth": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "app": "a0065"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T01:30:35.575Z",
+          "run_id": "cba2e23e-a7c5-4fdc-abb7-2b27cd7d0ded",
+          "type": "email_processed",
+          "email_id": "2d4631eceffc952d",
+          "triage": "job",
+          "triage_route": "gemma",
+          "label": "application_received",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": null,
+          "event_end": null,
+          "record_id": "r09k6yk",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "a7e90db1731d7fae",
+      "gmail_message_id": "1a1cdaa6b0354908",
+      "planned_at": "2026-11-12T02:51:00.000Z",
+      "delivered_at": "2026-11-12T02:51:03.016Z",
+      "late_minutes": 0.05026666666666667,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T03:00:40.802Z",
+          "run_id": "aef6556e-acf6-4a61-a1a8-8ac573971e22",
+          "type": "email_processed",
+          "email_id": "a7e90db1731d7fae",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Fairwayfen Club confirmed a recreational golf tee time for 07:20 on Saturday."
+        }
+      ]
+    },
+    {
+      "email_id": "b90bd7c47d48089b",
+      "gmail_message_id": "1a1cdf83c47624f5",
+      "planned_at": "2026-11-12T04:16:00.000Z",
+      "delivered_at": "2026-11-12T04:16:02.578Z",
+      "late_minutes": 0.04296666666666667,
+      "truth": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "app": "a0041"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T04:20:32.736Z",
+          "run_id": "d719c0a2-64d8-4550-bfb1-e449a9a0c5c5",
+          "type": "email_processed",
+          "email_id": "b90bd7c47d48089b",
+          "triage": "job",
+          "triage_route": "gemma",
+          "label": "application_received",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": null,
+          "event_end": null,
+          "record_id": "rs85drb",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "0cebb3d3cdbf2508",
+      "gmail_message_id": "1a1ce2602421c399",
+      "planned_at": "2026-11-12T05:06:00.000Z",
+      "delivered_at": "2026-11-12T05:06:03.021Z",
+      "late_minutes": 0.05035,
+      "truth": {
+        "triage": "job",
+        "label": "application_received",
+        "stage": null,
+        "app": "a0047"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T05:10:20.855Z",
+          "run_id": "cc04ba62-d244-4946-8f2e-43c16e69e814",
+          "type": "email_processed",
+          "email_id": "0cebb3d3cdbf2508",
+          "triage": "job",
+          "triage_route": "gemma",
+          "label": "application_received",
+          "stage": null,
+          "deadline": null,
+          "deadline_kind": null,
+          "event_start": null,
+          "event_end": null,
+          "record_id": "rs0jm34",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "51f06f22fa22f007",
+      "gmail_message_id": "1a1cf3b6b4574b23",
+      "planned_at": "2026-11-12T10:09:00.000Z",
+      "delivered_at": "2026-11-12T10:09:02.230Z",
+      "late_minutes": 0.03716666666666667,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T10:10:52.908Z",
+          "run_id": "8b12d4d4-d2b8-451d-a2db-5c61c4389159",
+          "type": "email_processed",
+          "email_id": "51f06f22fa22f007",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Mintfen Brokerage credited $125.00 to account ACCT-d6b3bdee6f8d08."
+        }
+      ]
+    },
+    {
+      "email_id": "3d7657d1dbb3b8f7",
+      "gmail_message_id": "1a1cf7f2b6ba6635",
+      "planned_at": "2026-11-12T11:23:00.000Z",
+      "delivered_at": "2026-11-12T11:23:02.820Z",
+      "late_minutes": 0.047,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T11:30:26.759Z",
+          "run_id": "a1ab250d-9693-489b-9127-40d1d705829a",
+          "type": "email_processed",
+          "email_id": "3d7657d1dbb3b8f7",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Parcelwold Store shipped an order for two folders totaling USD 11.90."
+        }
+      ]
+    },
+    {
+      "email_id": "a0226c195ed71e81",
+      "gmail_message_id": "1a1cfafb1c48dbb2",
+      "planned_at": "2026-11-12T12:16:00.000Z",
+      "delivered_at": "2026-11-12T12:16:02.608Z",
+      "late_minutes": 0.04346666666666667,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T12:20:26.520Z",
+          "run_id": "a41482d7-957d-4a05-b1e2-09137fabf6db",
+          "type": "email_processed",
+          "email_id": "a0226c195ed71e81",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Parcelwold Store refunded $8.40 for a returned notebook cover."
+        }
+      ]
+    },
+    {
+      "email_id": "edd7377bd90b61b0",
+      "gmail_message_id": "1a1d0bdc585ff4bb",
+      "planned_at": "2026-11-12T17:11:00.000Z",
+      "delivered_at": "2026-11-12T17:11:02.618Z",
+      "late_minutes": 0.043633333333333336,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T17:20:25.719Z",
+          "run_id": "1847f3e2-04e0-47ef-b62e-02bff28f6f66",
+          "type": "email_processed",
+          "email_id": "edd7377bd90b61b0",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Roleweald Digest sent a job-alert newsletter with new software engineering listings."
+        }
+      ]
+    },
+    {
+      "email_id": "51621f8220a66564",
+      "gmail_message_id": "1a1d0e262380dffc",
+      "planned_at": "2026-11-12T17:51:00.000Z",
+      "delivered_at": "2026-11-12T17:51:02.496Z",
+      "late_minutes": 0.0416,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T18:00:29.593Z",
+          "run_id": "b64c593a-228c-4dc2-bb42-d8c94c097545",
+          "type": "email_processed",
+          "email_id": "51621f8220a66564",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "Stackmere Letter published a new issue discussing testing data pipelines, including input contracts, stale caches, and retry storms."
+        }
+      ]
+    },
+    {
+      "email_id": "f28f2bbe30e276ef",
+      "gmail_message_id": "1a1d1218e8242e00",
+      "planned_at": "2026-11-12T19:00:00.000Z",
+      "delivered_at": "2026-11-12T19:00:02.707Z",
+      "late_minutes": 0.045116666666666666,
+      "truth": {
+        "triage": "job",
+        "label": "offer",
+        "stage": null,
+        "app": "a0000"
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-12T19:00:20.065Z",
+          "run_id": "0a5b060c-b4b9-4dfb-95e9-4375dec3c5a6",
+          "type": "email_processed",
+          "email_id": "f28f2bbe30e276ef",
+          "triage": "job",
+          "triage_route": "rule",
+          "label": "offer",
+          "stage": null,
+          "deadline": "2026-11-17T22:00:00.000Z",
+          "deadline_kind": "offer_decision",
+          "event_start": null,
+          "event_end": null,
+          "record_id": "ryv1dkk",
+          "provisional": false,
+          "duplicate_of": null
+        }
+      ]
+    },
+    {
+      "email_id": "fbea89bcfa6c24cd",
+      "gmail_message_id": "1a1d32157da7a9ef",
+      "planned_at": "2026-11-13T04:19:00.000Z",
+      "delivered_at": "2026-11-13T04:19:01.703Z",
+      "late_minutes": 0.028383333333333333,
+      "truth": {
+        "triage": "not_job",
+        "label": null,
+        "stage": null,
+        "app": null
+      },
+      "processed": [
+        {
+          "v": 1,
+          "ts": "2026-11-13T04:20:30.436Z",
+          "run_id": "d31abd4b-7e57-4425-99dc-31c429bcdb25",
+          "type": "email_processed",
+          "email_id": "fbea89bcfa6c24cd",
+          "triage": "not_job",
+          "triage_route": "gemma",
+          "summary": "The Stackmere Letter discusses tracing approaches, incident note utility, and provides a community reading list on model serving."
+        }
+      ]
+    }
+  ],
+  "polls": 259,
+  "poll_gaps_over_15m": [
+    {
+      "from": "2026-11-11T10:40:18.354Z",
+      "to": "2026-11-11T11:00:49.623Z",
+      "minutes": 20.52115
+    },
+    {
+      "from": "2026-11-11T19:40:19.026Z",
+      "to": "2026-11-11T21:44:34.170Z",
+      "minutes": 124.2524
+    },
+    {
+      "from": "2026-11-11T22:40:17.647Z",
+      "to": "2026-11-11T23:00:37.308Z",
+      "minutes": 20.327683333333333
+    },
+    {
+      "from": "2026-11-12T01:40:18.455Z",
+      "to": "2026-11-12T02:00:45.441Z",
+      "minutes": 20.449766666666665
+    },
+    {
+      "from": "2026-11-12T04:40:18.160Z",
+      "to": "2026-11-12T05:00:25.037Z",
+      "minutes": 20.114616666666667
+    },
+    {
+      "from": "2026-11-12T07:40:18.167Z",
+      "to": "2026-11-12T08:00:43.841Z",
+      "minutes": 20.4279
+    },
+    {
+      "from": "2026-11-12T10:40:17.852Z",
+      "to": "2026-11-12T11:00:33.000Z",
+      "minutes": 20.252466666666667
+    },
+    {
+      "from": "2026-11-12T13:40:18.385Z",
+      "to": "2026-11-12T14:00:32.558Z",
+      "minutes": 20.236216666666667
+    },
+    {
+      "from": "2026-11-12T16:40:18.356Z",
+      "to": "2026-11-12T17:00:37.521Z",
+      "minutes": 20.319416666666665
+    },
+    {
+      "from": "2026-11-12T18:40:18.325Z",
+      "to": "2026-11-12T19:00:22.872Z",
+      "minutes": 20.075783333333334
+    },
+    {
+      "from": "2026-11-12T19:40:18.221Z",
+      "to": "2026-11-12T20:10:25.969Z",
+      "minutes": 30.129133333333332
+    },
+    {
+      "from": "2026-11-12T20:20:23.811Z",
+      "to": "2026-11-12T20:40:24.083Z",
+      "minutes": 20.004533333333335
+    },
+    {
+      "from": "2026-11-12T21:10:24.153Z",
+      "to": "2026-11-12T21:30:22.834Z",
+      "minutes": 19.978016666666665
+    },
+    {
+      "from": "2026-11-13T00:30:23.186Z",
+      "to": "2026-11-13T00:50:23.566Z",
+      "minutes": 20.006333333333334
+    },
+    {
+      "from": "2026-11-13T01:40:17.830Z",
+      "to": "2026-11-13T02:17:47.633Z",
+      "minutes": 37.496716666666664
+    },
+    {
+      "from": "2026-11-13T04:40:19.222Z",
+      "to": "2026-11-13T05:01:35.287Z",
+      "minutes": 21.26775
+    },
+    {
+      "from": "2026-11-13T07:20:17.982Z",
+      "to": "2026-11-13T07:40:17.939Z",
+      "minutes": 19.999283333333334
+    },
+    {
+      "from": "2026-11-13T07:40:17.939Z",
+      "to": "2026-11-13T08:01:21.747Z",
+      "minutes": 21.063466666666667
+    }
+  ],
+  "report_rows": [
+    {
+      "v": 1,
+      "ts": "2026-11-11T15:30:07.611Z",
+      "type": "briefing_sent",
+      "date": "2026-11-11",
+      "run_id": "42753110-d5d2-4223-8fce-6f172d129fd2",
+      "telegram_message_ids": [
+        "174"
+      ]
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-12T15:30:04.741Z",
+      "type": "briefing_sent",
+      "date": "2026-11-12",
+      "run_id": "e0f119ef-e75f-4f63-a260-f271fab177f4",
+      "telegram_message_ids": [
+        "188"
+      ]
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-12T02:30:05.465Z",
+      "type": "recap_sent",
+      "date": "2026-11-11",
+      "run_id": "51bfd8e6-ae7c-4917-a86e-e1fc459ef643",
+      "telegram_message_ids": [
+        "183",
+        "184"
+      ]
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-13T02:30:03.627Z",
+      "type": "recap_sent",
+      "date": "2026-11-12",
+      "run_id": "dba693ae-9981-4125-958f-2ced2bc9ae4c",
+      "telegram_message_ids": [
+        "192"
+      ]
+    }
+  ],
+  "classification_linking_status_audit": "Fresh reviewer must independently compare source truth; processed count alone is not acceptance."
+}

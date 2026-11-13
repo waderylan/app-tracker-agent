@@ -1,0 +1,2 @@
+# Preserve the exported bytes used by the final manifest's SHA-256 receipts.
+* -text

@@ -1,0 +1,277 @@
+{
+  "name": "projects/csci-599-hw3/locations/us-west1/instances/job-assistant",
+  "uid": "93d6944a-1c0a-4d2c-b0e3-588032bbb3f9",
+  "generation": "109",
+  "createTime": "2026-11-02T08:54:04.911682Z",
+  "updateTime": "2026-11-13T07:46:34.546948Z",
+  "creator": "rylanwwade@gmail.com",
+  "lastModifier": "rylanwwade@gmail.com",
+  "client": "gcloud",
+  "clientVersion": "587.0.0",
+  "launchStage": "GA",
+  "serviceAccount": "agent-runtime@csci-599-hw3.iam.gserviceaccount.com",
+  "containers": [
+    {
+      "name": "assistant",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+      "env": [
+        {
+          "name": "GATEWAY_PASSWORD",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-gateway-password",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "TELEGRAM_BOT_TOKEN",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-telegram-bot-token",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "TAILSCALE_AUTHKEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-tailscale-auth",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "GOG_KEYRING_PASSWORD",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-gog-keyring-password",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "NVIDIA_API_KEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-nvidia-api-key",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "TAVILY_API_KEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-tavily-api-key",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "AI_GATEWAY_API_KEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "a3-ai-gateway-api-key",
+              "version": "latest"
+            }
+          }
+        },
+        {
+          "name": "RUNTIME_CONFIG",
+          "value": "/run/secrets/runtime/config.json"
+        },
+        {
+          "name": "OPENAI_AUTH_FILE",
+          "value": "/run/secrets/openai/auth.json"
+        },
+        {
+          "name": "GOOGLE_PIPELINE_FILE",
+          "value": "/run/secrets/google/pipeline.json"
+        },
+        {
+          "name": "PUBLIC_ORIGIN",
+          "value": "https://job-assistant-533271794884.us-west1.run.app"
+        },
+        {
+          "name": "OLLAMA_TAILNET_HOST",
+          "value": "100.66.43.79"
+        },
+        {
+          "name": "GOG_KEYRING_BACKEND",
+          "value": "file"
+        },
+        {
+          "name": "NVIDIA_MODEL_ID",
+          "value": "nvidia/nemotron-3.5-lightning-30b-a3b"
+        },
+        {
+          "name": "NVIDIA_BACKUP_MODEL_ID",
+          "value": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+        },
+        {
+          "name": "PHASE1_PROBES",
+          "value": "1"
+        },
+        {
+          "name": "GRADER_ORIGIN",
+          "value": "https://a3-agent.tail2e3666.ts.net"
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "2Gi"
+        }
+      },
+      "ports": [
+        {
+          "name": "http1",
+          "containerPort": 8080
+        }
+      ],
+      "volumeMounts": [
+        {
+          "name": "state",
+          "mountPath": "/mnt/agent-state"
+        },
+        {
+          "name": "runtime",
+          "mountPath": "/run/secrets/runtime"
+        },
+        {
+          "name": "openai",
+          "mountPath": "/run/secrets/openai"
+        },
+        {
+          "name": "google",
+          "mountPath": "/run/secrets/google"
+        },
+        {
+          "name": "canaries",
+          "mountPath": "/run/secrets/canaries"
+        }
+      ],
+      "startupProbe": {
+        "timeoutSeconds": 3,
+        "periodSeconds": 5,
+        "failureThreshold": 120,
+        "httpGet": {
+          "path": "/startupz",
+          "port": 8080
+        }
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "name": "state",
+      "gcs": {
+        "bucket": "csci-599-hw3-agent-state",
+        "mountOptions": [
+          "uid=1000",
+          "gid=1000",
+          "file-mode=600",
+          "dir-mode=700"
+        ]
+      }
+    },
+    {
+      "name": "runtime",
+      "secret": {
+        "secret": "a3-runtime",
+        "items": [
+          {
+            "path": "config.json",
+            "version": "latest"
+          }
+        ],
+        "defaultMode": 292
+      }
+    },
+    {
+      "name": "openai",
+      "secret": {
+        "secret": "a3-openai-auth",
+        "items": [
+          {
+            "path": "auth.json",
+            "version": "latest"
+          }
+        ],
+        "defaultMode": 292
+      }
+    },
+    {
+      "name": "google",
+      "secret": {
+        "secret": "a3-google-pipeline",
+        "items": [
+          {
+            "path": "pipeline.json",
+            "version": "latest"
+          }
+        ],
+        "defaultMode": 292
+      }
+    },
+    {
+      "name": "canaries",
+      "secret": {
+        "secret": "a3-canaries",
+        "items": [
+          {
+            "path": "list.json",
+            "version": "latest"
+          }
+        ],
+        "defaultMode": 292
+      }
+    }
+  ],
+  "ingress": "INGRESS_TRAFFIC_ALL",
+  "invokerIamDisabled": true,
+  "sshEnabled": true,
+  "restartPolicy": "ON_FAILURE",
+  "observedGeneration": "109",
+  "logUri": "https://console.cloud.google.com/logs/viewer?project=csci-599-hw3&advancedFilter=resource.type%3D%22cloud_run_instance%22%0Aresource.labels.location%3D%22us-west1%22%0Aresource.labels.instance_name%3D%22job-assistant%22",
+  "terminalCondition": {
+    "type": "Running",
+    "state": "CONDITION_SUCCEEDED",
+    "message": "Started instance in 9.62s.",
+    "lastTransitionTime": "2026-11-13T07:46:45.670673Z"
+  },
+  "conditions": [
+    {
+      "type": "ContainerReady",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Imported container image.",
+      "lastTransitionTime": "2026-11-13T04:47:00.809475Z"
+    },
+    {
+      "type": "ResourcesAvailable",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Provisioned imported containers in 2h59m34.01s.",
+      "lastTransitionTime": "2026-11-13T07:46:34.824491Z"
+    },
+    {
+      "type": "Retry",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "System will retry after 30:00 from lastTransitionTime for polling interval",
+      "lastTransitionTime": "2026-11-13T08:43:26.251818Z",
+      "severity": "INFO",
+      "reason": "WAITING_FOR_OPERATION"
+    }
+  ],
+  "containerStatuses": [
+    {
+      "name": "assistant",
+      "imageDigest": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c"
+    }
+  ],
+  "urls": [
+    "https://job-assistant-533271794884.us-west1.run.app"
+  ],
+  "etag": "\"CNqA29cGEKCH54QC/cHJvamVjdHMvY3NjaS01OTktaHczL2xvY2F0aW9ucy91cy13ZXN0MS9pbnN0YW5jZXMvam9iLWFzc2lzdGFudA\""
+}

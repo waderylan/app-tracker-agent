@@ -1,0 +1,415 @@
+{
+  "started_at": "2026-11-13T11:00:01.033Z",
+  "collected_at": "2026-11-13T11:00:10.040Z",
+  "actual_window": {
+    "version": 1,
+    "decision": "L67",
+    "status": "OBSERVATION_COMPLETE",
+    "setup_started_at": "2026-11-11T08:01:35.214Z",
+    "placement": "2026-11-11T10:00:00.000Z",
+    "actual_start": "2026-11-11T10:09:45.329Z",
+    "planned_end": "2026-11-13T10:09:45.329Z",
+    "actual_end": "2026-11-13T10:14:17.388Z",
+    "expected_source": "91ebfc5",
+    "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+    "history_emails": 423,
+    "live_emails": 23,
+    "deferred": [
+      "Second Telegram reader identity",
+      "Independent shared-user grader access",
+      "NIM reported-model name difference"
+    ],
+    "notes": "Owner-authorized attempt; missing checks remain unresolved, not passed.",
+    "ready_at": "2026-11-11T10:08:40.157Z",
+    "result": "REVIEW_REQUIRED"
+  },
+  "google_age_native_exit": 0,
+  "deployed_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "deployed_condition": {
+    "type": "Running",
+    "state": "CONDITION_SUCCEEDED",
+    "message": "Started instance in 9.62s.",
+    "lastTransitionTime": "2026-11-13T07:46:45.670673Z"
+  },
+  "git": {
+    "branch": "phase/6-run-v1",
+    "head": "a66ee194191d3dbdb5557ce4ca76f1fccc8ef31a",
+    "origin_main": "975de011b543ed070cfac04d31b40d6e3bb382b5",
+    "ahead_of_origin_main": 29,
+    "commits": "a66ee19 Schedule v1 closeout and independent run review\n15cd761 Record final email processing and nighttime reconnection\nf85f0cc Verify all-time browser statistics against tool receipts\n6944757 Record browser statistics scope and history evidence\n5b945e7 Record observed browser Gemma latency\n97e7856 Record late cloud recovery and verified resumed polling\nc0abbbb Prevent terminal flashes from scheduled monitoring\n69f061c Verify restored power and fresh deployed health\n9cc7300 Record laptop sleep interval and resumed background recovery\n0aa13e5 Record network reconnection and recovered hybrid polling\n261732e Plan professor-aligned Zoom demonstration\nb7762eb Record announced laptop Wi-Fi outage window\n8fab24e Record William's live tracker state and recap caveats\n2a57121 Record evening report delivery and latest recovery checks\n87e303c Resume observation and verify same-image cloud recovery\n59f6872 Record owner-requested pause of periodic laptop watch\n2564171 Hide unattended laptop task and helper consoles\n38eb594 Record Windows-update interruption and verified v1 resumption\nd9a2e4d Record first unattended recovery and live delivery\nb06e503 Validate real seeding and activate the frozen version-one window\n7070b94 Count unique processed sources in setup observations\nfce1e7f Keep preparation and monitoring available through delayed setup\ne13bd86 Record NIM setup outage and expose degraded provider health\ne7a06e7 Install guarded unattended version-one operation and observation\nbfe821b Preserve owner preference provenance through history reseeding\n1029c8d Spec: authorize version-one 48-hour attempt\n1ab3a77 Record verified Phase 6 pre-run checks and admission blockers\n91ebfc5 Preserve native Gemma fallback during request routing\n4a78494 Use lightweight gateway RPC for deployed checks"
+  },
+  "files": [
+    {
+      "file": "evidence/48h-run/v1-export/google-age.txt",
+      "sha256": "cb5ad2dfb91a70e33ea88efa69f705c639cb2cfa9ecacdde1ef766c7a56d4a2a",
+      "bytes": 113,
+      "source": {
+        "native_exit": 0,
+        "collected_at": "2026-11-13T11:00:01.785Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/deployed-instance.json",
+      "sha256": "94c2773ec4bf8e69bb0d9e995a3057e5bedb5abc212a80ec914ca1b7804ae9bd",
+      "bytes": 7235,
+      "source": {
+        "collected_at": "2026-11-13T11:00:06.064Z",
+        "api": "run.googleapis.com/v2"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/health-readyz.json",
+      "sha256": "90d140141d1d8458313a744204d099070cf51b50bba084ee21501a379d3a513f",
+      "bytes": 51,
+      "source": {
+        "kind": "deployed HTTP read"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/health-startupz.json",
+      "sha256": "eae43cdf3662aa611010618d3ed7ac0c0ac4b492f649959062a22359598dbfe4",
+      "bytes": 51,
+      "source": {
+        "kind": "deployed HTTP read"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket-root-inventory.json",
+      "sha256": "32ffbfbb68b5b01ecb37d66522ea394a6875eb0fff180793836e20e511087c34",
+      "bytes": 3500,
+      "source": {
+        "collected_at": "2026-11-13T11:00:06.423Z",
+        "paginated": true
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/briefing-2026-11-11.jsonl",
+      "sha256": "0838ab56c232cf34829ef3fa9b4064e397cc2876a214e0b12ed9614c489fcee0",
+      "bytes": 162,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "briefing-2026-11-11.jsonl",
+        "generation": "1794411007714831",
+        "updated": "2026-11-11T15:30:07.719Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/journal-2026-11-10.jsonl",
+      "sha256": "d2a36c0cc0768f899b5bed06f7f6f37776e5bd13c461b79d282e5c301dafb531",
+      "bytes": 1959,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "journal-2026-11-10.jsonl",
+        "generation": "1794390694744757",
+        "updated": "2026-11-11T09:51:34.750Z",
+        "scope": "seed-baseline"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/actions-gw-2026-11-10.jsonl",
+      "sha256": "a7bf4ae2dcd734c8dcf450c67e9d02f07f993608e65ce16865b3ba1992ad8c39",
+      "bytes": 803,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "actions-gw-2026-11-10.jsonl",
+        "generation": "1794390694686932",
+        "updated": "2026-11-11T09:51:34.691Z",
+        "scope": "seed-baseline"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/briefing-2026-11-12.jsonl",
+      "sha256": "e874a01a96b89b2f7c9e47211298ff70ecef71a20635cb155d159dac8f5ac0f6",
+      "bytes": 162,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "briefing-2026-11-12.jsonl",
+        "generation": "1794497404825468",
+        "updated": "2026-11-12T15:30:04.829Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/journal-2026-11-13.jsonl",
+      "sha256": "d5a98bbed22e284cdc3be7eb8ceea69d2f5d076300f6e015f6744c8811ccdf80",
+      "bytes": 7848,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "journal-2026-11-13.jsonl",
+        "generation": "1794567018787043",
+        "updated": "2026-11-13T10:50:18.798Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/journal-2026-11-12.jsonl",
+      "sha256": "e1754fa6d03a69ac6bf871f755576ec25086622b8afd130d4e8f00f3e6536e97",
+      "bytes": 65984,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "journal-2026-11-12.jsonl",
+        "generation": "1794555618063698",
+        "updated": "2026-11-13T07:40:18.072Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/recap-2026-11-11.jsonl",
+      "sha256": "c654ee46fb7413313731d663e2eff0b2de8b506b7737ef2640f188b461f19e66",
+      "bytes": 165,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "recap-2026-11-11.jsonl",
+        "generation": "1794450605548293",
+        "updated": "2026-11-12T02:30:05.552Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/ledger-2026-11-11.jsonl",
+      "sha256": "4bfa2cdfff71a94f25059f0f11172bd1806896174582ef75e0c6466567b95f47",
+      "bytes": 302351,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "ledger-2026-11-11.jsonl",
+        "generation": "1794460221499377",
+        "updated": "2026-11-12T05:10:21.509Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/journal-2026-11-11.jsonl",
+      "sha256": "9f91059350fb78d51287a5de0884ec399a1653754e8ee3aa8e51bd1c45e20a31",
+      "bytes": 1005894,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "journal-2026-11-11.jsonl",
+        "generation": "1794469218309863",
+        "updated": "2026-11-12T07:40:18.325Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/ledger-2026-11-12.jsonl",
+      "sha256": "35853c069c1b5c395ae1b82cb55ab3a6f94a3f915ebab49860991a7f77a9a99f",
+      "bytes": 2303,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "ledger-2026-11-12.jsonl",
+        "generation": "1794543630771890",
+        "updated": "2026-11-13T04:20:30.785Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/recap-2026-11-12.jsonl",
+      "sha256": "35c20d6527b7c07f41ff7c28c656c4d863cf13ab878c63fb9af28fc25cf8dfd8",
+      "bytes": 159,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "recap-2026-11-12.jsonl",
+        "generation": "1794537003722546",
+        "updated": "2026-11-13T02:30:03.728Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/routing-briefing-2026-11-11.jsonl",
+      "sha256": "b42038f19860c11f4f3f56c9ef693be40e8746b3aab9fcb434e13cb4c6515dac",
+      "bytes": 434,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "routing-briefing-2026-11-11.jsonl",
+        "generation": "1794411006965010",
+        "updated": "2026-11-11T15:30:06.970Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/routing-briefing-2026-11-12.jsonl",
+      "sha256": "3200fc7059b475585d1b6999f1ce8fed73ccf80583436861d9b90c19911e0f70",
+      "bytes": 432,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "routing-briefing-2026-11-12.jsonl",
+        "generation": "1794497404135697",
+        "updated": "2026-11-12T15:30:04.142Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/routing-poll-2026-11-12.jsonl",
+      "sha256": "062c3af463ce7e4656ae4d8e58c8d65b15a18ffa29e084aec1c5e80e5e8447b9",
+      "bytes": 5637,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "routing-poll-2026-11-12.jsonl",
+        "generation": "1794543630419055",
+        "updated": "2026-11-13T04:20:30.430Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/routing-recap-2026-11-12.jsonl",
+      "sha256": "6bbff1ab671cd13c96dd56f23d9f97c3d192c313dfa47f76cfb8009bb65e0fa3",
+      "bytes": 431,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "routing-recap-2026-11-12.jsonl",
+        "generation": "1794537002938694",
+        "updated": "2026-11-13T02:30:02.942Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/routing-recap-2026-11-11.jsonl",
+      "sha256": "bb405bc03394bfdb231782a3fdea7dd005230e93cf10f62f93e0c764cb7801a9",
+      "bytes": 434,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "routing-recap-2026-11-11.jsonl",
+        "generation": "1794450604098325",
+        "updated": "2026-11-12T02:30:04.106Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/search-poll-2026-11-11.jsonl",
+      "sha256": "7974ab91526601c4005317bfd409678cb0288505a3d7dc43b4a72a6889eb238f",
+      "bytes": 3340,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "search-poll-2026-11-11.jsonl",
+        "generation": "1794399024964372",
+        "updated": "2026-11-11T12:10:24.974Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/bucket/routing-poll-2026-11-11.jsonl",
+      "sha256": "690c915c7f06a75c42e287fb14e70304ac5758e4a695d761c19c002a204bf925",
+      "bytes": 879070,
+      "source": {
+        "bucket": "csci-599-hw3-agent-state",
+        "object": "routing-poll-2026-11-11.jsonl",
+        "generation": "1794460220626429",
+        "updated": "2026-11-12T05:10:20.639Z",
+        "scope": "window-day"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/platform-warnings.jsonl",
+      "sha256": "2b1c124a0ccb3d545fdd17eb1a9d6626ebfc361b36473ce0cf8c88b3278f1cf2",
+      "bytes": 52079,
+      "source": {
+        "paginated": true,
+        "pages": 1,
+        "entries": 45,
+        "filter": "resource.type=\"cloud_run_instance\" AND resource.labels.instance_name=\"job-assistant\" AND severity>=WARNING",
+        "start": "2026-11-11T10:09:45.329Z",
+        "end": "2026-11-13T10:14:17.388Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/routing.jsonl",
+      "sha256": "3b1430e722d688abd11fdce2ff70fd727e39f32ac32b3c0c97b59a3840ed8dc5",
+      "bytes": 14262,
+      "source": {
+        "paginated": true,
+        "pages": 1,
+        "entries": 18,
+        "filter": "resource.type=\"cloud_run_instance\" AND resource.labels.instance_name=\"job-assistant\" AND jsonPayload.component=\"a3-router\"",
+        "start": "2026-11-11T10:09:45.329Z",
+        "end": "2026-11-13T10:14:17.388Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/instance-audit.jsonl",
+      "sha256": "6eac29508a4ed86f868ad90b108901d755427564cd9d5b4618f662ebc8dadf3c",
+      "bytes": 307876,
+      "source": {
+        "paginated": true,
+        "pages": 1,
+        "entries": 86,
+        "filter": "protoPayload.serviceName=\"run.googleapis.com\" AND (protoPayload.resourceName:\"instances/job-assistant\" OR protoPayload.resourceName:\"operations/\")",
+        "start": "2026-11-11T10:09:45.329Z",
+        "end": "2026-11-13T10:14:17.388Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/lifecycle.jsonl",
+      "sha256": "7874f84e2cc1d8dd83de3984af3081466e414216bbd1829f5f4fac6a3433da60",
+      "bytes": 1327620,
+      "source": {
+        "paginated": true,
+        "pages": 2,
+        "entries": 1843,
+        "filter": "resource.type=\"cloud_run_instance\" AND resource.labels.instance_name=\"job-assistant\" AND jsonPayload.event:*",
+        "start": "2026-11-11T10:09:45.329Z",
+        "end": "2026-11-13T10:14:17.388Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/simulator-delivery.jsonl",
+      "sha256": "265219fff6701b3ed3a0b0a97b64df1f8e374a9729153e4956135556c3b5fd33",
+      "bytes": 310125,
+      "source": {
+        "kind": "dedicated simulator delivery receipts",
+        "collected_at": "2026-11-13T11:00:09.785Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/simulator-state.json",
+      "sha256": "f25a82954d9a19399217ebbd1b69f2bd9881e124671d9ba07863cd7360fa5af1",
+      "bytes": 193,
+      "source": {
+        "kind": "simulator state, no account configuration",
+        "collected_at": "2026-11-13T11:00:09.789Z"
+      },
+      "redacted": false
+    },
+    {
+      "file": "evidence/48h-run/v1-export/simulator-operations.jsonl",
+      "sha256": "16108b7d5dec08660457bf4e486d9ed573170ec332dd645449edcb14e5e4b8a3",
+      "bytes": 3648,
+      "source": {
+        "kind": "simulator state, no account configuration",
+        "collected_at": "2026-11-13T11:00:09.801Z"
+      },
+      "redacted": false
+    }
+  ],
+  "redactions": [],
+  "errors": [],
+  "scope": "All touched Pacific dates plus baseline state journals. JSONL date files can include rows outside the exact window; reconciliation filters timestamps. Snapshot databases/credentials are excluded.",
+  "collection_complete": true
+}

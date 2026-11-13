@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-13T17:38:25.599Z",
+  "scope": "Closeout execution and saved evidence integrity only; not continuous-operation acceptance or Phase 6 admission.",
+  "checks": [
+    {
+      "name": "completed_fresh_independent_audit",
+      "pass": true
+    },
+    {
+      "name": "final_report_matches_receipt",
+      "pass": true
+    },
+    {
+      "name": "all_export_hashes_match",
+      "pass": true,
+      "files": 30,
+      "mismatches": []
+    },
+    {
+      "name": "all_touched_pacific_dates",
+      "pass": true
+    },
+    {
+      "name": "actual_observed_end_and_48_elapsed_hours",
+      "pass": true
+    },
+    {
+      "name": "all_live_sources_processed",
+      "pass": true
+    },
+    {
+      "name": "no_collection_errors",
+      "pass": true
+    },
+    {
+      "name": "configured_secret_scan",
+      "pass": true,
+      "files": 34,
+      "matches": 0
+    },
+    {
+      "name": "no_automatic_repairs_or_runtime_changes",
+      "pass": true
+    }
+  ],
+  "status": "PASS",
+  "continuous_run_qualification": "NOT_SATISFIED",
+  "repair_work_started": false
+}
