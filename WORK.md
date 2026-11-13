@@ -1,5 +1,12 @@
 # WORK
 
+## Merged-main deployment: owner authorization November 13, 2026
+
+- Request: merge phase/6-run-repairs into main, deploy the merged source to the existing Google Cloud instance, and verify success. No new run, inbox cleanup, simulator delivery or attended identity test is authorized by this step.
+- Allowed paths: docs/DEPLOYMENT.md, WORK.md and evidence/checks/main-deploy-*. Deployment drivers and private configuration/build output stay under scratch/main-deploy/.
+- Acceptance: actual immutable image matches the merged source build; runtime bindings and learned memory are preserved; new boot loads the renewed Google grant; fresh readiness, source checks, production polling, model inference, tools/jobs and Telegram verification pass. Preserve earlier repair and v1 receipts.
+- Review: pending.
+
 ## Post-v1 repairs: owner authorization November 13, 2026
 
 - Owner requests prior-agent merge/push, a new worktree from main, implementation of the consolidated repair inventory with one commit per group, and Google consent URLs as the last step. Main fast-forward/push is complete at ab438e6. Work branch: phase/6-run-repairs. No repair branch push/merge is requested.
