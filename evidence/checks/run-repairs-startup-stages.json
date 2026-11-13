@@ -1,0 +1,270 @@
+{
+  "checked_at": "2026-11-13T19:08:26.096Z",
+  "truncated": false,
+  "entries": [
+    {
+      "at": "2026-11-13T19:01:57.567266Z",
+      "event": "state_restored",
+      "keys": [
+        "v",
+        "event",
+        "boot_id",
+        "ts",
+        "restored"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:01:57.691880Z",
+      "event": "runtime_probe",
+      "keys": [
+        "uid",
+        "cpu_usage",
+        "cpu_limit",
+        "memory_usage",
+        "state_fs_type",
+        "boot_id",
+        "event",
+        "gid",
+        "memory_limit",
+        "state_realpath",
+        "v",
+        "ts"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:01:57.828861Z",
+      "event": "startup_step",
+      "step": "configuration",
+      "keys": [
+        "v",
+        "boot_id",
+        "stage",
+        "ts",
+        "event"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:01:59.104011Z",
+      "event": "startup_step",
+      "step": "google_credentials",
+      "keys": [
+        "v",
+        "ts",
+        "boot_id",
+        "event",
+        "stage"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:02:00.238193Z",
+      "event": "google_credentials_ready",
+      "keys": [
+        "event",
+        "client",
+        "ts",
+        "v",
+        "boot_id"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:02:00.374417Z",
+      "event": "startup_step",
+      "step": "tailscale",
+      "keys": [
+        "v",
+        "boot_id",
+        "event",
+        "stage",
+        "ts"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:02:01.922716Z",
+      "event": "startup_step",
+      "step": "config_validation",
+      "keys": [
+        "v",
+        "ts",
+        "event",
+        "boot_id",
+        "stage"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:02:02.056803Z",
+      "event": "startup_step",
+      "step": "gateway_startup",
+      "keys": [
+        "ts",
+        "v",
+        "event",
+        "stage",
+        "boot_id"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:05:27.801757Z",
+      "event": "startup_step",
+      "step": "background_jobs",
+      "keys": [
+        "ts",
+        "v",
+        "event",
+        "boot_id",
+        "stage"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:05:28.775911Z",
+      "event": "runtime_probe",
+      "keys": [
+        "cpu_usage",
+        "ts",
+        "cpu_limit",
+        "v",
+        "uid",
+        "memory_limit",
+        "state_realpath",
+        "boot_id",
+        "state_fs_type",
+        "gid",
+        "event",
+        "memory_usage"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:06:02.181464Z",
+      "event": "background_job_inventory",
+      "keys": [
+        "inventory_keys",
+        "boot_id",
+        "ts",
+        "v",
+        "jobs",
+        "event"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:06:02.582728Z",
+      "event": "startup_step",
+      "step": "session_creation",
+      "keys": [
+        "boot_id",
+        "ts",
+        "stage",
+        "event",
+        "v"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:06:27.194720Z",
+      "event": "startup_step",
+      "step": "effective_tools",
+      "keys": [
+        "stage",
+        "v",
+        "event",
+        "ts",
+        "boot_id"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:06:29.697190Z",
+      "event": "effective_tool_inventory",
+      "keys": [
+        "tools",
+        "inventory_keys",
+        "boot_id",
+        "ts",
+        "v",
+        "model",
+        "event"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:06:29.975480Z",
+      "event": "startup_step",
+      "step": "oauth_inference",
+      "keys": [
+        "boot_id",
+        "v",
+        "stage",
+        "event",
+        "ts"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:08:02.393353Z",
+      "event": "oauth_probe_result",
+      "status": "ok",
+      "keys": [
+        "status",
+        "boot_id",
+        "provider",
+        "v",
+        "event",
+        "results",
+        "ts",
+        "result_keys"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:08:02.795428Z",
+      "event": "startup_step",
+      "step": "maintenance_jobs",
+      "keys": [
+        "event",
+        "v",
+        "stage",
+        "ts",
+        "boot_id"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:08:05.594085Z",
+      "event": "startup_step",
+      "step": "pipeline_jobs",
+      "keys": [
+        "ts",
+        "boot_id",
+        "stage",
+        "v",
+        "event"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:08:08.620864Z",
+      "event": "startup_step",
+      "step": "isolation_report",
+      "keys": [
+        "ts",
+        "stage",
+        "v",
+        "event",
+        "boot_id"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:08:08.890786Z",
+      "event": "healthy",
+      "keys": [
+        "local_test",
+        "v",
+        "boot_id",
+        "ts",
+        "event"
+      ]
+    },
+    {
+      "at": "2026-11-13T19:08:09.294210Z",
+      "event": "grader_access_ready",
+      "keys": [
+        "event",
+        "boot_id",
+        "ts",
+        "v",
+        "origin"
+      ]
+    }
+  ]
+}

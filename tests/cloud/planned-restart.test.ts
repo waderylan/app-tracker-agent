@@ -64,3 +64,16 @@ test('a probe completing beyond its budget cannot pass readiness',async()=>{
  await assert.rejects(plannedRestart('test',undefined,f.io),/public_readiness/);
  assert.equal(f.records[0].result,'FAIL');assert.ok(f.records[0].attempt_id);
 });
+
+test('HTTP failures retain status without retaining response text',async()=>{
+ const f=rig();f.io.state=async()=>{throw Object.assign(Error('PRIVATE_RESPONSE_SENTINEL'),{httpStatus:503,code:'HTTP_ERROR'});};
+ await assert.rejects(plannedRestart('test',undefined,f.io),/inspect_current_boot/);
+ assert.equal(f.records[0].http_status,503);assert.equal(f.records[0].error_code,'HTTP_ERROR');assert.ok(!JSON.stringify(f.records).includes('PRIVATE_RESPONSE_SENTINEL'));
+});
+
+test('explicit immediate-retry advice on a still-stopped start avoids a blind boot wait',async()=>{
+ const f=rig();let attempts=0;
+ const operations={...f.io,start:async()=>{attempts++;return {status:200,stopped:attempts===1,retryImmediately:attempts===1};}};
+ const result=await plannedRestart('test',undefined,operations);
+ assert.equal(attempts,2);assert.equal(result.total_elapsed_ms,0);assert.equal(result.start_responses[0].retry_immediately,true);
+});

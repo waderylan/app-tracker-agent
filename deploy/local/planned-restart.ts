@@ -15,7 +15,7 @@ const stopped = (state: any) => state.terminalCondition?.reason === 'INSTANCE_ST
 
 type RestartIO = {
   now(): number; sleep(ms: number): Promise<void>;
-  state(): Promise<any>; stop(): void | Promise<void>; start(): Promise<number>;
+  state(): Promise<any>; stop(): void | Promise<void>; start(): Promise<number | {status:number;stopped:boolean;retryImmediately:boolean}>;
   events(filter: string): any[];
   inspect(boot: string, since: string): Promise<any>;
   ready(): Promise<boolean>;
@@ -29,7 +29,7 @@ function cloudSnapshotReader(): SnapshotReader {
   const base = 'https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o';
   const request = async (url: string) => {
     const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(commandTimeout(30000)) });
-    if (!response.ok) throw Error(`Snapshot read failed (HTTP ${response.status})`);
+    if (!response.ok) throw Object.assign(Error('Snapshot read failed'),{httpStatus:response.status,code:'HTTP_ERROR'});
     return response;
   };
   return {
@@ -81,12 +81,15 @@ const io: RestartIO = {
   now: Date.now, sleep: ms => new Promise(done => setTimeout(done, ms)),
   async state() {
     const response = await fetch(INSTANCE_URL, { headers: { Authorization: `Bearer ${token()}` }, signal: AbortSignal.timeout(commandTimeout(30000)) });
-    if (!response.ok) throw Error('Instance read failed');
+    if (!response.ok) throw Object.assign(Error('Instance read failed'),{httpStatus:response.status,code:'HTTP_ERROR'});
     return response.json();
   },
   stop() { gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet'); },
   async start() {
-    return (await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(commandTimeout(30000)) })).status;
+    const response=await fetch(`${INSTANCE_URL}:start`,{method:'POST',headers:{Authorization:`Bearer ${token()}`,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(commandTimeout(30000))});
+    if(!response.ok){await response.body?.cancel();return {status:response.status,stopped:false,retryImmediately:false};}
+    const payload=await response.json(),state=payload.response ?? payload;
+    return {status:response.status,stopped:stopped(state),retryImmediately:(state.conditions ?? []).some((condition:any)=>condition.type==='Retry'&&condition.reason==='IMMEDIATE_RETRY')};
   },
   events(filter) {
     return JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=500', '--format=json'));
@@ -118,7 +121,7 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
       finally {if(timer)clearTimeout(timer);probeTimes.push({stage:name,elapsed_ms:operations.now()-at});}
       if(operations.now()>until)throw Error(name+' deadline exceeded');
       if (value !== undefined) return value;
-      await operations.sleep(10000);
+      await operations.sleep(Math.max(0,Math.min(10000,until-operations.now())));
     }
     throw Error(name + ' timeout');
   }
@@ -142,7 +145,10 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
     stage = 'start'; let newBoot: any;
     for (let attempt = 1; attempt <= 4 && !newBoot && operations.now() < deadline; attempt++) {
       record.start_attempts = attempt; record.start_requested_at = iso();
-      const status = await operations.start();
+      const response=await operations.start();
+      const status=typeof response==='number'?response:response.status;
+      record.start_responses ??= [];record.start_responses.push({at:iso(),http_status:status,...(typeof response==='number'?{}:{stopped:response.stopped,retry_immediately:response.retryImmediately})});
+      if(typeof response!=='number'&&status>=200&&status<300&&response.stopped&&response.retryImmediately)continue;
       if (status < 200 || status >= 300) { record.last_start_http = status; await operations.sleep(10000); continue; }
       const probe = () => operations.events(`timestamp>="${record.start_requested_at}" AND jsonPayload.event="state_restored"`).find(row => row.jsonPayload.boot_id !== boot);
       newBoot = await wait('boot', probe, Math.min(deadline, operations.now() + 30000)).catch(() => undefined);
@@ -152,7 +158,7 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
     record.new_boot_id = newBoot.jsonPayload.boot_id; record.state_restored = newBoot.jsonPayload.restored === true;
     if (!record.state_restored) throw Error('State not restored');
     stage = 'healthy';
-    const healthy = await wait('healthy', () => operations.events(`jsonPayload.boot_id="${record.new_boot_id}" AND jsonPayload.event="healthy"`).at(-1), deadline);
+    const healthy = await wait('healthy', () => operations.events(`timestamp>="${newBoot.timestamp}" AND jsonPayload.boot_id="${record.new_boot_id}" AND jsonPayload.event="healthy"`).at(-1), deadline);
     record.healthy_at = healthy.timestamp;
     stage = 'public_readiness';
     await wait('public readiness', async () => await operations.ready() ? true : undefined, deadline);
@@ -163,6 +169,7 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
     record.result = 'PASS';
     return record;
   } catch(error:any) {
+    record.http_status=error.httpStatus ?? null;record.error_name=error.name;
     record.error_code=error.code ?? (error.name==='TimeoutError'?'HTTP_TIMEOUT':'RECOVERY_FAILED');
     record.result = 'FAIL'; record.failure_stage = stage; record.total_elapsed_ms = operations.now() - began;
     throw Error(`Restart failed during ${stage}; inspect the recorded attempt`);
