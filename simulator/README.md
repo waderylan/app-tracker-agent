@@ -122,3 +122,10 @@ node simulator/integration.ts verify
 The gate distinguishes local fixture evidence from actual account delivery and complete real scored results. [EVALUATION.md](../EVALUATION.md) records current coverage and blockers. The stopped benchmark retains its native reservation/checkpoints and an explicitly partial snapshot; independent Jev completion is separate. A combined observed record is analysis, not complete three-model evidence. Phase 4 acceptance is checked by `node pipeline/phase4.ts gate`. Historical integration probes remain in evidence/checks/phase2-5-integration.txt and phase2-5-live.json.
 
 `node simulator/integration.ts verify` reruns Phase 2, Phase 1 regressions and simulator/integration suites locally. `node simulator/integration.ts gate` checks their saved evidence, the two-email live result and ancestry of both source branches. Neither command makes new account writes or launches a full model benchmark.
+
+## Read-only run evidence viewer
+
+- `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/v1-export --port 4315`
+- Opens only on `127.0.0.1`. Select a delivered email to inspect exact source, processing-run, model, record, calendar and Telegram receipts.
+- Viewer mode constructs no delivery adapter and refuses every POST. It reads an export copy; refresh the copy through the authorized exporter for newer observations.
+- Observation time and age are visible. Authored previews are templates, not Gmail readbacks. A missing receipt is displayed explicitly. Rule-based triage need not have a model receipt.

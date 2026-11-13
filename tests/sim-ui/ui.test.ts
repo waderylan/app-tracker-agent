@@ -4,7 +4,7 @@ import { mkdtemp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runtime } from '../../simulator/src/runtime.ts';
-import { createUI } from '../../simulator/src/ui.ts';
+import { createUI,serveExport } from '../../simulator/src/ui.ts';
 
 test('dashboard binds loopback, rejects foreign control requests and delegates stepping and reset', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'a3-ui-'));
@@ -32,4 +32,16 @@ test('dashboard binds loopback, rejects foreign control requests and delegates s
     assert.equal((await fetch(origin + '/api/email?id=../../private')).status, 404);
     console.log('LOCALHOST_UI=PASS; CSRF/Host checks and actual core controls exercised; no external account calls');
   } finally { ui.pause(); await new Promise<void>(resolve => ui.server.close(() => resolve())); }
+});
+
+test('saved export viewer serves receipt-linked observations and refuses every write',async()=>{
+ const ui=await serveExport('evidence/48h-run/v1-export',{port:0});
+ const origin='http://127.0.0.1:'+((ui.server.address() as any).port);
+ try {
+  const state=await (await fetch(origin+'/api/state')).json();assert.equal(state.readonly,true);assert.equal(state.writable,false);assert.ok(state.observed_at);
+  const trace=await (await fetch(origin+'/api/trace?id=e'+ 'placeholder')).json().catch(()=>null);assert.equal(trace,null);
+  const delivered=state.deliveries.find(e=>e.actual==='invite');assert.ok(delivered);
+  const real=await (await fetch(origin+'/api/trace?id='+delivered.id)).json();assert.ok(real.email_id);assert.ok(real.stages.find(s=>s.name==='Email processing').receipts.length);
+  assert.equal((await fetch(origin+'/api/control',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,'X-Simulator-Token':ui.token},body:JSON.stringify({action:'reset',confirm:'RESET TEST SCENARIO'})})).status,403);
+ }finally{await new Promise<void>(resolve=>ui.server.close(()=>resolve()));}
 });

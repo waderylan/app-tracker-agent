@@ -13,7 +13,7 @@ export async function journalEntries(directory?: string) {
   if (!directory) return [];
   const files = await readdir(directory);
   const rows = [];
-  for (const file of files.sort()) if (/^(journal|actions-(gw|poll)|briefing|recap)-\d{4}-\d{2}-\d{2}\.jsonl$/.test(file)) rows.push(...await readLines(join(directory, file)));
+  for (const file of files.sort()) if (/^(journal|actions-(gw|poll)|routing-(poll|briefing|recap)|briefing|recap)-\d{4}-\d{2}-\d{2}\.jsonl$/.test(file)) rows.push(...await readLines(join(directory, file)));
   return rows.sort((a, b) => a.ts.localeCompare(b.ts));
 }
 export async function moduleFrom(path: string) { return import(pathToFileURL(resolve(path)).href); }

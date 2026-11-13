@@ -62,6 +62,7 @@ export async function main(values = process.argv.slice(2)) {
     console.log(JSON.stringify({ status: report.status, fixture: report.fixture, summary: report.summary })); return;
   }
   if (command === 'gate') { const { gate } = await import('./gate.ts'); return gate(); }
+  if(command==='ui'&&args['viewer-export']){const {serveExport}=await import('./ui.ts');return serveExport(resolve(args['viewer-export']),args);}
   const app = await runtime(args);
   if (command === 'show') { console.log(JSON.stringify(await app.core.show(Number(args.limit ?? 20)), null, 2)); return; }
   if (command === 'seed') { console.log(JSON.stringify(await app.core.seed())); return; }

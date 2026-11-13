@@ -1,6 +1,6 @@
 # Phase 6 Zoom demo plan
 
-- Requested by Rylan Wade on November 12, 2026. Planning only; recording and UI changes remain unperformed.
+- Requested by Rylan Wade on November 12, 2026; local viewer implemented under the November 13 repair request. Recording and attended rehearsal remain unperformed.
 - Traceability: P6-9; PRODUCT_SPEC 11.5 and 12.2; simulator presentation under SIMULATOR_SPEC 16.
 - Story: one fictional interview email becomes a tracked application, a linked calendar event and an unsolicited Telegram reminder. Show the source, processing receipts and delivered result.
 - Target: 11 minutes, with one minute of reserve. Keep the professor's 16 steps in order.
@@ -76,7 +76,7 @@ Delivered | Processed | Backlog  Cloud / laptop model observations + age
 | Timeline, upcoming queue, authored preview | Implemented in `simulator/ui/index.html`. | Choose a readable view and stable showcase message. |
 | Delivered expected/actual comparison and funnel | Implemented in `simulator/src/ui.ts`; reads deliveries and exported journal entries. | Connect the correct run directory and fresh, sanitized, read-only production exports. Confirm IDs join correctly. |
 | Backlog/Gemma strip | Implemented from simulator health observations. | Expose observation age clearly; verify the source before recording. |
-| Per-email stage path and receipt drill-down | Proposed presentation; not currently implemented in the inspected UI. | Add only after implementation is requested; use actual receipts and existing data sources. |
+| Per-email stage path and receipt drill-down | Implemented local read-only export viewer; see simulator/README.md. | Select a source and verify freshness against the recording scenario. API/causal-link checks: evidence/checks/run-repairs-viewer.txt; browser screenshot blocked by automatic policy. |
 | Full Gmail, Calendar and Telegram views | Separate applications. | Open dedicated test account tabs and bot chat in advance. |
 
 - Existing UI safety checks are saved in `evidence/checks/sim-ui.txt`; those fixture checks do not prove a current production-data connection or the proposed stage view.

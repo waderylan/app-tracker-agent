@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { emailTrace } from './trace.ts';
 import { compare } from './compare.ts';
 import { day, iso, render, shifted } from './model.ts';
 import { journalEntries, root } from './runtime.ts';
@@ -11,15 +12,16 @@ export function createUI(app: any, args: Record<string, any> = {}) {
   const token = randomBytes(24).toString('hex');
   let playing = false, generation = 0;
   let lastError: string | null = null;
-  const writable = app.mode === 'fixture' || !!args['pipeline-adapter'];
+  const writable = !args.readonly && (app.mode === 'fixture' || !!args['pipeline-adapter']);
+  const deliveries=()=>readLines(app.deliveryFile ?? join(app.directory,'delivery.jsonl'));
   async function snapshot() {
     const state = await app.core.show(25);
-    const receipts = (await readLines(join(app.directory, 'delivery.jsonl'))).filter(r => r.type === 'delivery');
+    const receipts = (await deliveries()).filter(r => r.type === 'delivery');
     const rows = await journalEntries(app.journalDir ?? args['journal-dir']);
     const actual = new Map(rows.filter(r => r.type === 'email_processed').map(r => [r.email_id, r]));
     const report = compare(receipts, rows, rows, state.cursor);
     const plannedByDay = Array.from({ length: app.plan.config.weeks * 7 }, (_, i) => ({ at: iso(Date.parse(app.plan.start) + app.offset + i * day), count: app.plan.events.filter(e => e.kind === 'email' && Math.floor((Date.parse(e.at) - Date.parse(app.plan.start)) / day) === i).length }));
-    return { ...state, playing, writable, assistant_connected: !!app.pipeline, error: lastError, total: app.plan.events.filter(e => e.kind === 'email').length, delivered: receipts.filter(r => r.email_id).length, end: iso(Date.parse(app.plan.end) + app.offset), showcase: { start: iso(Date.parse(app.plan.showcase.start) + app.offset), end: iso(Date.parse(app.plan.showcase.end) + app.offset) }, plannedByDay, report, deliveries: receipts.filter(r => r.email_id).slice(-50).reverse().map(r => ({ id: r.event_id, at: r.planned_at, truth: r.true_label ?? 'not_job', actual: actual.get(r.email_id)?.label ?? actual.get(r.email_id)?.triage ?? null, company: app.plan.events.find(e => e.id === r.event_id)?.company ?? '' })), funnel: { planned: app.plan.applications.reduce((out, a) => { out[a.expected_outcome] = (out[a.expected_outcome] ?? 0) + 1; return out; }, {}), actual: report.final_statuses.reduce((out, a) => { if (a.actual) out[a.actual] = (out[a.actual] ?? 0) + 1; return out; }, {}) } };
+    return { ...state, readonly:!!args.readonly, observed_at:rows.filter(r=>r.type==='poll_summary').at(-1)?.ts ?? null, playing, writable, assistant_connected: !!app.pipeline, error: lastError, total: app.plan.events.filter(e => e.kind === 'email').length, delivered: receipts.filter(r => r.email_id).length, end: iso(Date.parse(app.plan.end) + app.offset), showcase: { start: iso(Date.parse(app.plan.showcase.start) + app.offset), end: iso(Date.parse(app.plan.showcase.end) + app.offset) }, plannedByDay, report, deliveries: receipts.filter(r => r.email_id).slice(-50).reverse().map(r => ({ id: r.event_id, at: r.planned_at, truth: r.true_label ?? 'not_job', actual: actual.get(r.email_id)?.label ?? actual.get(r.email_id)?.triage ?? null, company: app.plan.events.find(e => e.id === r.event_id)?.company ?? '' })), funnel: { planned: app.plan.applications.reduce((out, a) => { out[a.expected_outcome] = (out[a.expected_outcome] ?? 0) + 1; return out; }, {}), actual: report.final_statuses.reduce((out, a) => { if (a.actual) out[a.actual] = (out[a.actual] ?? 0) + 1; return out; }, {}) } };
   }
   async function tick() {
     const state = await app.core.state();
@@ -57,12 +59,17 @@ export function createUI(app: any, args: Record<string, any> = {}) {
         response.end((await readFile(join(root, 'simulator/ui/index.html'), 'utf8')).replace('__TOKEN__', token)); return;
       }
       if (request.method === 'GET' && url.pathname === '/api/state') { response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify(await snapshot())); return; }
+      if(request.method==='GET'&&url.pathname==='/api/trace') {
+        const id=url.searchParams.get('id');if(!app.plan.events.some(e=>e.id===id)){response.writeHead(404).end();return;}
+        response.setHeader('Content-Type','application/json');response.end(JSON.stringify(emailTrace(id!,await deliveries(),await journalEntries(app.journalDir ?? args['journal-dir']))));return;
+      }
       if (request.method === 'GET' && url.pathname === '/api/email') {
         const e = app.plan.events.find(e => e.id === url.searchParams.get('id') && e.kind === 'email');
         if (!e) { response.writeHead(404).end(); return; }
         const event = shifted(e, app.offset); const a = app.artifacts.get(e.id);
         response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify({ subject: render(a.subject, event), body: render(a.body, event), label: event.label, id: e.id })); return;
       }
+      if(args.readonly&&request.method==='POST'){response.writeHead(403).end();return;}
       if (request.method !== 'POST' || url.pathname !== '/api/control') { response.writeHead(404).end(); return; }
       if (request.headers.origin !== origin || request.headers['x-simulator-token'] !== token || request.headers['content-type'] !== 'application/json') { response.writeHead(403).end(); return; }
       let body = '';
@@ -98,8 +105,23 @@ export async function serve(app: any, args: Record<string, any>) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid local port');
   await new Promise<void>((resolve, reject) => { ui.server.once('error', reject); ui.server.listen(port, '127.0.0.1', resolve); });
   const address = ui.server.address() as any;
-  console.log(`Simulator: http://127.0.0.1:${address.port} (${app.mode}; assistant ${args['pipeline-adapter'] || args['journal-dir'] ? 'connected through configured adapter or journal' : 'not connected'})`);
+  console.log(`Simulator: http://127.0.0.1:${address.port} (${app.mode}; ${args.readonly?'read-only saved observations':args['pipeline-adapter'] || args['journal-dir']?'configured assistant adapter or journal':'assistant not connected'})`);
   const stop = () => { ui.pause(); ui.server.close(); };
   process.once('SIGINT', stop); process.once('SIGTERM', stop);
   return ui;
+}
+
+export async function serveExport(directory:string,options:Record<string,any>={}) {
+ const plan=JSON.parse(await readFile(join(root,'simulator/data/plan.json'),'utf8'));
+ const receipts=(await readLines(join(directory,'simulator-delivery.jsonl'))).filter(r=>r.type==='delivery');
+ const first=receipts.find(r=>plan.events.some(e=>e.id===r.event_id));
+ const offset=first?Date.parse(first.planned_at)-Date.parse(plan.events.find(e=>e.id===first.event_id).at):0;
+ const artifacts=new Map();
+ for(const e of plan.events.filter(e=>e.kind==='email'))artifacts.set(e.id,JSON.parse(await readFile(join(root,'simulator/data/emails',e.id+'.json'),'utf8')));
+ const app={plan,artifacts,offset,directory,mode:'saved export',journalDir:join(directory,'bucket'),deliveryFile:join(directory,'simulator-delivery.jsonl'),core:{async show(){
+   const state=JSON.parse(await readFile(join(directory,'simulator-state.json'),'utf8'));
+   const rows=await journalEntries(join(directory,'bucket')),latest=rows.filter(r=>r.type==='poll_summary').at(-1);
+   return {...state,mode:'saved export',upcoming:[],health:latest?{pending_backlog:latest.pending_backlog,gemma_ok:latest.gemma_ok}:null};
+ }}};
+ return serve(app,{...options,readonly:true});
 }
