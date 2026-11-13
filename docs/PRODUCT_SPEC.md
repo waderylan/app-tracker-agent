@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-11: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-13: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -148,6 +148,12 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L65 | Discover every current inbox message regardless of receipt date; retain cached metadata and bound new-message reads per poll | 4.3 |
 | L66 | Disable automatic utility-model routing so background title/progress inference cannot bypass the chat routing policy | 9.2 |
 | L67 | Owner-authorized version-one 48-hour attempt with deferred account/access checks; unattended setup and observation | 12.2, 12.3 |
+| L68 | Post-v1 daily activity excludes seed imports | 3.4 |
+| L69 | Statistics default to all time and state cohort/timezone semantics | 10.3 |
+| L70 | Content-verified cross-message deduplication | 6.6 |
+| L71 | Bounded recovery, dated verification and complete window observations | 12.3 |
+| L72 | Scenario chronology and provenance reconciliation before another run | SIMULATOR_SPEC 11 |
+| L73 | Local read-only per-email evidence viewer | SIMULATOR_SPEC 16 |
 
 ## 1. Overview
 
@@ -267,6 +273,8 @@ If the weather call fails, the section says so and the rest sends.
 ### 3.4 End-of-day recap
 
 Sent by the `recap` job at 18:30. Sections:
+
+L68: seed imports remain available as historical state but are excluded from new activity in briefings and recaps. Source-bound activity uses cached receipt time; seed processing time is not a new recruiting event. Owner corrections and genuine runtime actions retain their own timestamps.
 
 1. What happened today: emails processed by label, status changes, records created.
 2. Rejections and offers received today.
@@ -692,7 +700,7 @@ If no link is found for an `invite`, `scheduling_update`, `deadline_reminder`, `
 Dedupe:
 
 - Message-ID ledger: a processed Message-ID is never processed again.
-- A second message with the same thread, label, normalized subject, and a 24-hour window is logged as a duplicate and ignored.
+- L70: a second message is ignored only when thread, label, normalized subject, normalized-body hash and the 24-hour window match. Distinct bodies are processed. Store only the digest, never the raw body. Older metadata without a digest cannot establish a content duplicate.
 
 ### 6.7 Deadlines and events
 
@@ -1065,6 +1073,8 @@ Each step down changes the skills inventory; the five-skill count is rechecked a
 | `weather_forecast` | days | forecast | |
 | `research_search` | query (technology and interview-type terms) | up to 5 results (title, url, content, score) | Tavily; capped and logged (section 10.5) |
 
+L69: broad statistics requests use no date filter. Date-only bounds mean Los Angeles midnight, with an inclusive end date. Responses include actual bounds, timezone and cohort semantics: date filters select status-history activity; stage funnels overlap and stage-duration counts are visits. Unknown legacy statuses are reported explicitly. Do not infer new submissions from status-history counts.
+
 Tool list stays short for speed on the local fallback (Deployment Reference notes tool-list size affects turn time).
 
 ### 10.4 Email skill and the credential boundary
@@ -1232,6 +1242,8 @@ L67, owner instruction on 2026-11-11 UTC:
 - Network recovery is defined in section 4.7. Poll summaries, lifecycle checks and successful inference establish application health; disabled model heartbeat automation does not remove monitoring.
 - Missed jobs are measured from poll summaries, report sent-markers and lifecycle events; cron history corroborates them. Durable evidence is in place before the window starts.
 - SIGTERM exports logs and a checksummed snapshot. Export/snapshot object names include the boot ID. The restart scheduler waits for the receipt; configurable grace duration remains U (F68).
+
+L71: bound each external process and the complete recovery operation. Record each verification stage with its attempt/boot and timestamps; a cloud-ready result does not pass failed follow-up checks. Record sanitized transport/HTTP diagnostics. Observe all Pacific dates intersecting actual window bounds, include empty UTC hours, and classify boots from lifecycle and restart receipts. Keep original v1 evidence immutable.
 
 ### 12.4 Evidence capture
 

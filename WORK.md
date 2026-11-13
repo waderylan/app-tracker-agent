@@ -1,5 +1,19 @@
 # WORK
 
+## Post-v1 repairs: owner authorization November 13, 2026
+
+- Owner requests prior-agent merge/push, a new worktree from main, implementation of the consolidated repair inventory with one commit per group, and Google consent URLs as the last step. Main fast-forward/push is complete at ab438e6. Work branch: phase/6-run-repairs. No repair branch push/merge is requested.
+- Scope-change plan accepted by the implementation request: L68-L73 in the owning report, statistics, dedupe, recovery and simulator sections. Existing P6-2/P6-3/P6-7/P6-8/P6-9 and P5-8 cover these repairs. No new platform verification claim. Existing owner-attended identities, approvals, publication, process log and recording stay attended.
+- R1 outreach/status: pipeline/src/core/reducer.ts, tests/reducer/, evidence/checks/run-repairs-*. Acceptance: fresh outreach and legacy null-status projection are correct without replacing explicit status history.
+- R2 reports/statistics: pipeline/src/reports.ts, views.ts, plugin tools/schema, skills/job-tracker/, workspace/SOUL.md, tests/recap/, briefing/, tools-jobs/, evidence/checks/run-repairs-*. Acceptance: seeded history is excluded from daily activity; all-time default and Pacific date bounds are explicit.
+- R3 dedupe/scenario: pipeline/src/core/linking.ts and mail metadata producers/contracts, simulator planner/validation and authoring data only when required, tests/linking/, sim-validate/, simulator/, evidence/checks/run-repairs-*. Acceptance: distinct messages survive; identical bodies dedupe; showcase history is chronological; v1 records are reconciled read-only.
+- R4 recovery/monitoring: deploy/local/, tests/cloud/, evidence/checks/run-repairs-*. Acceptance: real hung subprocess terminates, recovery deadline holds, failed follow-up has fresh attempt-bound proof, all window dates and empty hours included; v1 artifacts remain unchanged.
+- R5 laptop readiness: deploy/local/, tests/cloud/, docs/DEPLOYMENT.md, evidence/checks/run-repairs-*. Acceptance: saved settings, readiness diagnostics, hidden keep-awake and exact process/cursor checks; no Windows reboot or signout during this task.
+- R6 prep/provider/latency: pipeline/src/prep.ts, writing.ts, router/ diagnostics if reproduced, existing related tests, evidence/checks/run-repairs-*, reports/phase6-run-repairs.md. Reproduce from saved data; no speculative provider/model tuning, no fabricated identity or alias equivalence.
+- R7 local viewer: simulator/src/ui.ts, simulator/ui/, simulator/src/cli.ts, tests/sim-ui/, simulator/README.md, reports/phase6-demo-plan.md, evidence/checks/run-repairs-*. Acceptance: exact-source receipt trace, explicit freshness/missing stages, loopback read-only mode, no account writes or second simulator.
+- R8 closeout: WORK.md, SCOPE.md existing status pointers, docs/DEPLOYMENT.md, reports/phase6-run-repairs.md, evidence/checks/run-repairs-*. Run relevant integration checks, preserve v1 integrity, report attended/unresolved requirements. Final action launches pipeline and simulator Google consent; no live deployment/preflight before consent freshness allows it. Leave PROCESS_LOG.md untouched.
+
+
 ## V1 03:00 closeout and project handoff: November 13, 2026
 
 - Owner explicitly requests a 03:00 Pacific event after the operating window, a consolidated account of all observations/successes/failures/repairs and tonight's discussion, and a handoff usable as the next project prompt. Earlier owner instruction requires an independent whole-run audit before repairs.

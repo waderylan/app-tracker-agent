@@ -277,6 +277,8 @@ The pipeline reads time only through a clock abstraction (`PRODUCT_SPEC.md` 4.5)
 - OpenClaw cron drives the deployed pipeline. No clock file is set.
 - The 48-hour evidence run uses live mode only, on the showcase window.
 
+L72: validate that the showcase continues its authored application history: no assessment/interview after an offer or rejection unless a supported reopening exists. Reconcile each authored application to observed source IDs and tracker records; retain unrelated old fixtures as explicit unmatched history. New placements never reuse a completed run clock or rewrite prior evidence.
+
 ## 12. Seeding
 
 - Months of history are backfilled before the 48-hour window.
@@ -358,6 +360,8 @@ Lowest priority in the spec. The harness is complete without it. It is built aft
 | Delivered log | Delivered emails beside the pipeline's classification of each, with mismatches highlighted. This is live accuracy and the centerpiece view for the demo video |
 | Health strip | Pipeline backlog, Gemma reachability, throttle state |
 | Funnel | Counts by stage: plan truth next to the pipeline's current records |
+
+L73: a read-only demo viewer selects a delivered email and shows observed Gmail, processing, model-routing, record, calendar-link and alert receipts by exact IDs. Show source timestamps, freshness and missing evidence. Bind to loopback, disable mutation endpoints in viewer mode, and use a separate export copy without a delivery adapter.
 
 ### 16.3 Data sources
 
