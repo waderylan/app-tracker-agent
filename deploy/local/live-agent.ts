@@ -8,6 +8,7 @@ import { gcloud } from './gcloud.ts';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import { boundedProcess } from './bounded-process.ts';
 
 export const root = resolve(import.meta.dirname, '../..');
 export const MODEL = 'gemma4:e4b';
@@ -51,9 +52,7 @@ export async function unloadModel() {
 // Runs a shell script on the instance as root and returns its combined output.
 export function onInstance(script: string, timeoutMs = 600000): string {
   const wrapped = `echo ${Buffer.from(script).toString('base64')} | base64 -d | sh`;
-  const result = spawnSync('python', [join(root, 'deploy/local/gateway-host.py'), wrapped], { encoding: 'utf8', timeout: timeoutMs, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
-  if (result.error || result.status !== 0) throw new Error('Instance command failed or timed out');
-  return (result.stdout ?? '') + (result.stderr ?? '');
+  return boundedProcess('python', [join(root, 'deploy/local/gateway-host.py'), wrapped], timeoutMs);
 }
 
 export function agentScript(text: string, sessionKey: string, thinking?: string) {

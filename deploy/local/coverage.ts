@@ -1,98 +1,59 @@
-// Coverage report for an operating window (PRODUCT_SPEC 12.3, 12.4; assignment: "timestamp
-// coverage should show the full 48-hour window, not just the start and end").
-//
-//   node deploy/local/coverage.ts --start 2026-11-12T02:00:00Z --end 2026-11-14T02:00:00Z --out evidence/48h-run/coverage.md
-//   node deploy/local/coverage.ts --start ISO --out scratch/mini-soak/coverage.md     (end defaults to now)
-//
-// Sources: poll summaries and report sent-markers in the bucket journal, lifecycle events and
-// router lines in Cloud Logging, and the planned-restart record. It reads and prints only
-// timestamps, counts and event names, never message content.
-import { mkdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { mkdirSync,readFileSync,existsSync,writeFileSync } from 'node:fs';
+import { dirname,join,resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { Temporal } from '@js-temporal/polyfill';
 import { gcloud } from './gcloud.ts';
 import { root } from './live-agent.ts';
+import { windowDates } from './window-dates.ts';
 
-const PROJECT = 'csci-599-hw3', BUCKET = 'gs://csci-599-hw3-agent-state';
-const POLL_MS = 600000, GAP_MS = 900000;
-const arg = (name: string) => process.argv.includes(`--${name}`) ? process.argv[process.argv.indexOf(`--${name}`) + 1] : undefined;
-const iso = (ms: number) => new Date(ms).toISOString().replace('.000Z', 'Z');
-const pacificDate = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
-
-function journal(day: string, prefix: string): any[] {
-  try { return gcloud('storage', 'cat', `${BUCKET}/${prefix}-${day}.jsonl`, `--project=${PROJECT}`).trim().split('\n').filter(Boolean).map(line => JSON.parse(line)); } catch { return []; }
+const POLL_MS=600000;
+type Inputs={journal:any[];reports:any[];lifecycle:any[];planned:any[];routes:any[]};
+export function buildCoverage(startIso:string,endIso:string,data:Inputs) {
+ const days=windowDates(startIso,endIso),start=Date.parse(startIso),end=Date.parse(endIso);
+ const inside=(ts:string)=>Date.parse(ts)>=start&&Date.parse(ts)<=end;
+ const polls=[...new Map(data.journal.filter(row=>row.type==='poll_summary'&&inside(row.ts)).map(row=>[row.run_id ?? row.ts,row])).values()].sort((a,b)=>a.ts.localeCompare(b.ts));
+ const hourly=new Map<string,{polls:number;expected:number;flags:Set<string>}>();
+ for(let at=Math.floor(start/3600000)*3600000;at<=end;at+=3600000)hourly.set(new Date(at).toISOString(),{polls:0,expected:0,flags:new Set()});
+ let expectedPolls=0;
+ for(let at=Math.ceil(start/POLL_MS)*POLL_MS;at<=end;at+=POLL_MS){expectedPolls++;hourly.get(new Date(Math.floor(at/3600000)*3600000).toISOString())!.expected++;}
+ for(const row of polls){const slot=hourly.get(new Date(Math.floor(Date.parse(row.ts)/3600000)*3600000).toISOString())!;slot.polls++;for(const flag of row.active_flags ?? [])slot.flags.add(flag);}
+ const gaps:any[]=[];let previous=start;
+ for(const at of [...polls.map(row=>Date.parse(row.ts)),end]){if(at-previous>900000)gaps.push({from:new Date(previous).toISOString(),to:new Date(at).toISOString(),minutes:Math.round((at-previous)/60000*100)/100});previous=at;}
+ const reports=['briefing','recap'].map(kind=>{
+  const due=days.map(date=>Temporal.ZonedDateTime.from({timeZone:'America/Los_Angeles',...Object.fromEntries(['year','month','day'].map((key,i)=>[key,Number(date.split('-')[i])])),hour:kind==='briefing'?7:18,minute:30}).toInstant().toString()).filter(inside);
+  const sent=data.reports.filter(row=>row.type===kind+'_sent'&&inside(row.ts));return {kind,due,sent};
+ });
+ const lifecycle=data.lifecycle.filter(row=>inside(row.timestamp)).sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
+ const event=(name:string)=>lifecycle.filter(row=>row.jsonPayload?.event===name);
+ const planned=data.planned.filter(row=>inside(row.requested_at));
+ const boots=event('state_restored').map((row,index,all)=>{
+  const id=row.jsonPayload.boot_id,prior=all[index-1]?.jsonPayload.boot_id;
+  const exact=planned.find(p=>p.new_boot_id===id);
+  const pending=planned.find(p=>p.old_boot_id===prior&&Date.parse(row.timestamp)>=Date.parse(p.requested_at)&&Date.parse(row.timestamp)<=Date.parse(p.completed_at));
+  const network=event('network_repair_failed').some(e=>e.jsonPayload.boot_id===prior&&Date.parse(e.timestamp)<Date.parse(row.timestamp));
+  return {boot:id,at:row.timestamp,cause:exact?'scheduled':pending?'scheduled_unverified':network?'automatic_network_repair':'unclassified',healthy:event('healthy').some(e=>e.jsonPayload.boot_id===id)};
+ });
+ const incidents=['boot_failed','gateway_unhealthy','flush_failed','network_repair_started','network_repair_failed','network_repair_complete','network_repair_verification_failed','local_peer_offline','grader_access_failed'].map(name=>[name,event(name).length]).filter(([,n])=>n);
+ const hours=[...hourly].map(([hour,slot])=>({hour,polls:slot.polls,expected:slot.expected,flags:[...slot.flags]}));
+ const routes=Object.fromEntries([...new Set(data.routes.map(row=>row.jsonPayload?.route))].filter(Boolean).map(route=>[route,data.routes.filter(row=>row.jsonPayload?.route===route&&inside(row.timestamp)).length]));
+ const summary={routes,polls:polls.length,expectedPolls,gaps:gaps.length,boots:boots.length,planned:planned.length,incidents,hourly:hours,boot_causes:boots,reports:reports.map(r=>({kind:r.kind,expected:r.due.length,delivered:r.sent.length,due:r.due}))};
+ const markdown=['# Coverage','',`Window: ${startIso} to ${endIso}.`,'','Nominal ten-minute slots are coverage expectations, not individually diagnosed failed jobs. Startup success is separate from complete follow-up verification.','',`Poll summaries: ${polls.length}; nominal slots: ${expectedPolls}; gaps over 15 minutes: ${gaps.length}.`,...reports.map(r=>`${r.kind}: ${r.sent.length} delivered; ${r.due.length} due.`),'','## Hourly polls','','| Hour UTC | Polls | Nominal slots | Flags |','| --- | --- | --- | --- |',...hours.map(h=>`| ${h.hour} | ${h.polls} | ${h.expected} | ${h.flags.join(', ')||'-'} |`),'','## Boots','','| Boot | UTC | Cause | Healthy |','| --- | --- | --- | --- |',...boots.map(b=>`| ${b.boot} | ${b.at} | ${b.cause} | ${b.healthy} |`),'','## Poll gaps','','| From | To | Minutes |','| --- | --- | --- |',...gaps.map(g=>`| ${g.from} | ${g.to} | ${g.minutes} |`),''].join('\n');
+ return {markdown,summary};
 }
-const logging = (filter: string): any[] => JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="job-assistant" AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=5000', '--format=json'));
-
-export function coverage(startIso: string, endIso: string) {
-  const start = Date.parse(startIso), end = Date.parse(endIso);
-  // Journal files are named by Pacific date, so a UTC window can touch an extra file at either end.
-  const days = [...new Set(Array.from({ length: Math.ceil((end - start) / 3600000) + 2 }, (_, hour) => pacificDate(start + hour * 3600000)))];
-  const inWindow = (ts: string) => Date.parse(ts) >= start && Date.parse(ts) <= end;
-
-  // Polls: one summary per 10 minutes; report each gap longer than 15 minutes.
-  const polls = days.flatMap(day => journal(day, 'journal')).filter(row => row.type === 'poll_summary' && inWindow(row.ts)).sort((a, b) => a.ts.localeCompare(b.ts));
-  const gaps: { from: string; to: string; minutes: number }[] = [];
-  let previous = start;
-  for (const row of [...polls, { ts: iso(end) }]) {
-    const time = Date.parse(row.ts);
-    if (time - previous > GAP_MS) gaps.push({ from: iso(previous), to: iso(time), minutes: Math.round((time - previous) / 60000) });
-    previous = time;
-  }
-  const hourly = new Map<string, { polls: number; flags: Set<string> }>();
-  for (const row of polls) {
-    const hour = row.ts.slice(0, 13) + ':00Z';
-    const slot = hourly.get(hour) ?? { polls: 0, flags: new Set<string>() };
-    slot.polls++;
-    for (const flag of row.active_flags ?? []) slot.flags.add(flag);
-    hourly.set(hour, slot);
-  }
-
-  // Reports: one briefing and one recap per Pacific day that lies inside the window.
-  const reports = ['briefing', 'recap'].map(kind => {
-    const sent = days.flatMap(day => journal(day, kind)).filter(row => row.type === `${kind}_sent` && inWindow(row.ts));
-    const expectedDays = new Set<string>();
-    for (let t = start; t <= end; t += 3600000) expectedDays.add(pacificDate(t));
-    return { kind, sent: sent.map(row => `${row.date} at ${row.ts}`), days: [...expectedDays] };
-  });
-
-  // Lifecycle: boots, planned restarts, network incidents.
-  const lifecycle = logging(`jsonPayload.event:* AND timestamp>="${iso(start)}" AND timestamp<="${iso(end)}"`);
-  const events = (name: string) => lifecycle.filter(row => row.jsonPayload.event === name);
-  const boots = events('state_restored').map(row => ({ boot: String(row.jsonPayload.boot_id).slice(0, 8), at: row.timestamp }));
-  const healthy = events('healthy').length, shutdowns = events('shutdown_complete').map(row => row.timestamp);
-  const planned = existsSync(join(root, 'evidence/48h-run/planned-restarts.jsonl')) ? readFileSync(join(root, 'evidence/48h-run/planned-restarts.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line)).filter(row => inWindow(row.requested_at)) : [];
-  const incidents = ['boot_failed', 'gateway_unhealthy', 'flush_failed', 'network_repair_started', 'network_repair_failed', 'network_repair_complete', 'network_repair_verification_failed', 'local_peer_offline', 'grader_access_failed'].map(name => [name, events(name).length] as const).filter(([, count]) => count > 0);
-  const routes = new Map<string, number>();
-  for (const row of logging(`jsonPayload.component="a3-router" AND timestamp>="${iso(start)}" AND timestamp<="${iso(end)}"`)) routes.set(row.jsonPayload.route, (routes.get(row.jsonPayload.route) ?? 0) + 1);
-
-  const hours = Math.round((end - start) / 3600000 * 10) / 10;
-  const expectedPolls = Math.floor((end - start) / POLL_MS);
-  const out: string[] = [
-    '# Coverage', '',
-    `Window: ${iso(start)} to ${iso(end)} (${hours} hours). Generated ${iso(Date.now())}.`, '',
-    '| Measure | Value |', '| --- | --- |',
-    `| Poll summaries | ${polls.length} of about ${expectedPolls} expected (one per 10 minutes) |`,
-    `| Poll gaps over 15 minutes | ${gaps.length}${gaps.length ? `, longest ${Math.max(...gaps.map(gap => gap.minutes))} minutes` : ''} |`,
-    ...reports.map(report => `| ${report.kind} delivered | ${report.sent.length} (Pacific days in window: ${report.days.join(', ')}) |`),
-    `| Boots (state restored) | ${boots.length}, healthy ${healthy} |`,
-    `| Shutdowns with receipt | ${shutdowns.length} |`,
-    `| Planned restarts recorded | ${planned.length} (${planned.filter(row => row.result === 'PASS').length} passed) |`,
-    `| Unplanned boots | ${Math.max(0, boots.length - planned.length)} (boots minus planned restarts; the first boot of a deployment counts) |`,
-    `| Router lines | ${[...routes].map(([route, count]) => `${route} ${count}`).join(', ') || 'none'} |`,
-    `| Incident events | ${incidents.map(([name, count]) => `${name} ${count}`).join(', ') || 'none'} |`, '',
-    '## Boots', '', '| UTC | Boot |', '| --- | --- |', ...boots.map(boot => `| ${boot.at} | ${boot.boot} |`), '',
-    '## Poll gaps', '', gaps.length ? '| From | To | Minutes |\n| --- | --- | --- |\n' + gaps.map(gap => `| ${gap.from} | ${gap.to} | ${gap.minutes} |`).join('\n') : 'None.', '',
-    '## Hourly polls', '', '| Hour (UTC) | Polls (6 expected) | Flags raised |', '| --- | --- | --- |',
-    ...[...hourly].map(([hour, slot]) => `| ${hour} | ${slot.polls} | ${[...slot.flags].join(', ') || '-'} |`), '',
-  ];
-  return { markdown: out.join('\n'), summary: { polls: polls.length, expectedPolls, gaps: gaps.length, boots: boots.length, planned: planned.length, incidents } };
+export function coverage(start:string,end:string) {
+ const days=windowDates(start,end),bucket='gs://csci-599-hw3-agent-state';
+ const journal=(prefix:string)=>days.flatMap(day=>{
+  try{return gcloud('storage','cat',`${bucket}/${prefix}-${day}.jsonl`,'--project=csci-599-hw3').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line));}
+  catch(error:any){if(/matched no objects|No URLs matched|404|not found/i.test(error.stderr ?? ''))return [];throw error;}
+ });
+ const logs=(filter:string)=>{const rows=JSON.parse(gcloud('logging','read',`resource.type="cloud_run_instance" AND resource.labels.instance_name="job-assistant" AND timestamp>="${start}" AND timestamp<="${end}" AND ${filter}`,'--project=csci-599-hw3','--order=asc','--limit=5000','--format=json'));if(rows.length>=5000)throw Error('Logging export may be truncated; paginate before claiming complete coverage');return rows;};
+ const plannedFile=join(root,'evidence/48h-run/planned-restarts.jsonl');
+ return buildCoverage(start,end,{journal:journal('journal'),reports:[...journal('briefing'),...journal('recap')],lifecycle:logs('jsonPayload.event:*'),routes:logs('jsonPayload.component="a3-router"'),planned:existsSync(plannedFile)?readFileSync(plannedFile,'utf8').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)):[]});
 }
-
-if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {
-  const start = arg('start');
-  if (!start) throw new Error('Usage: coverage.ts --start ISO [--end ISO] [--out path]');
-  const result = coverage(start, arg('end') ?? new Date().toISOString());
-  const output = arg('out');
-  if (output) { mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, result.markdown + '\n'); }
-  console.log(JSON.stringify(result.summary));
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+ const arg=(name:string)=>process.argv[process.argv.indexOf('--'+name)+1];
+ if(!process.argv.includes('--start'))throw Error('Use --start ISO --end ISO [--out FILE]');
+ const result=coverage(arg('start'),process.argv.includes('--end')?arg('end'):new Date().toISOString());
+ if(process.argv.includes('--out')){mkdirSync(dirname(arg('out')),{recursive:true});writeFileSync(arg('out'),result.markdown);}
+ console.log(JSON.stringify(result.summary));
 }

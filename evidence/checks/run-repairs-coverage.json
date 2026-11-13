@@ -1,0 +1,610 @@
+{
+  "routes": {
+    "cloud": 13,
+    "local": 5
+  },
+  "polls": 259,
+  "expectedPolls": 289,
+  "gaps": 18,
+  "boots": 16,
+  "planned": 13,
+  "incidents": [
+    [
+      "boot_failed",
+      1
+    ],
+    [
+      "network_repair_started",
+      3
+    ],
+    [
+      "network_repair_failed",
+      2
+    ],
+    [
+      "network_repair_complete",
+      1
+    ],
+    [
+      "local_peer_offline",
+      1472
+    ]
+  ],
+  "hourly": [
+    {
+      "hour": "2026-11-11T10:00:00.000Z",
+      "polls": 4,
+      "expected": 5,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_search_unavailable",
+        "temporal_review",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-11T11:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_search_unavailable",
+        "temporal_review",
+        "gemma_unreachable"
+      ]
+    },
+    {
+      "hour": "2026-11-11T12:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "prep_search_unavailable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T13:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T14:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T15:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T16:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T17:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T18:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T19:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T20:00:00.000Z",
+      "polls": 0,
+      "expected": 6,
+      "flags": []
+    },
+    {
+      "hour": "2026-11-11T21:00:00.000Z",
+      "polls": 2,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T22:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-11T23:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T00:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T01:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T02:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T03:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T04:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T05:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T06:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T07:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T08:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T09:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T10:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T11:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T12:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T13:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T14:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T15:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T16:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T17:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T18:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T19:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T20:00:00.000Z",
+      "polls": 4,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T21:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-12T22:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review",
+        "gemma_unreachable"
+      ]
+    },
+    {
+      "hour": "2026-11-12T23:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T00:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T01:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T02:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T03:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T04:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T05:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T06:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T07:00:00.000Z",
+      "polls": 4,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "gemma_unreachable",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T08:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T09:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    },
+    {
+      "hour": "2026-11-13T10:00:00.000Z",
+      "polls": 2,
+      "expected": 2,
+      "flags": [
+        "followup_recipient_blocked",
+        "temporal_review"
+      ]
+    }
+  ],
+  "boot_causes": [
+    {
+      "boot": "ac8ad20d-5982-4ce2-8e28-4a067603df26",
+      "at": "2026-11-11T10:47:58.570448Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "9f86ca3d-2f78-4809-9a8b-6644f269006c",
+      "at": "2026-11-11T19:48:58.192751Z",
+      "cause": "scheduled",
+      "healthy": false
+    },
+    {
+      "boot": "a02096aa-4f3d-45ef-a03b-2636b8a4c760",
+      "at": "2026-11-11T21:32:05.826621Z",
+      "cause": "unclassified",
+      "healthy": true
+    },
+    {
+      "boot": "5dc1139b-43cc-4aaf-9eb4-a26ad58055c5",
+      "at": "2026-11-11T22:48:30.019818Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "4db72dce-7e6d-4828-8aa6-49004dfe5abc",
+      "at": "2026-11-12T01:48:37.723208Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "2c16344f-eede-464a-bcb1-8eef7f1b0313",
+      "at": "2026-11-12T04:48:30.648730Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "6c8b0697-dd11-49c7-9017-d190fcb7aaca",
+      "at": "2026-11-12T07:48:25.527678Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "0a54c0a0-4926-43dd-aafc-77b85a18ea82",
+      "at": "2026-11-12T10:48:18.142635Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "f77f10eb-d3a5-44bd-9427-cdcd42fb6ef0",
+      "at": "2026-11-12T13:48:29.003796Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "b5468d8b-dcf5-45b1-bd20-58eb1c221c0e",
+      "at": "2026-11-12T16:48:37.601196Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "25dd3481-90f6-44e9-85f2-09b154146b69",
+      "at": "2026-11-12T19:48:42.870419Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "940bd806-72e1-46af-8b04-2986dde81ef0",
+      "at": "2026-11-12T19:59:34.448143Z",
+      "cause": "automatic_network_repair",
+      "healthy": true
+    },
+    {
+      "boot": "4ac65936-af1a-44c9-b3ba-fc227212c2fe",
+      "at": "2026-11-13T00:37:39.340508Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "a3e1a175-3b59-42ee-b94a-62ed0558d824",
+      "at": "2026-11-13T02:06:08.737776Z",
+      "cause": "scheduled_unverified",
+      "healthy": true
+    },
+    {
+      "boot": "2b1622a7-7f06-4330-952d-ffa5214b2a18",
+      "at": "2026-11-13T04:48:51.389684Z",
+      "cause": "automatic_network_repair",
+      "healthy": true
+    },
+    {
+      "boot": "fcbd0ecf-f7e4-438e-9974-df1e7ccada75",
+      "at": "2026-11-13T07:48:31.992227Z",
+      "cause": "scheduled",
+      "healthy": true
+    }
+  ],
+  "reports": [
+    {
+      "kind": "briefing",
+      "expected": 2,
+      "delivered": 2,
+      "due": [
+        "2026-11-11T15:30:00Z",
+        "2026-11-12T15:30:00Z"
+      ]
+    },
+    {
+      "kind": "recap",
+      "expected": 2,
+      "delivered": 2,
+      "due": [
+        "2026-11-12T02:30:00Z",
+        "2026-11-13T02:30:00Z"
+      ]
+    }
+  ]
+}

@@ -57,3 +57,10 @@ test('already stopped resumption checks the prior receipt against the original b
   const r = await plannedRestart('test', undefined, f.io);
   assert.equal(r.resumed_stopped, true); assert.equal(cutoff, '2026-11-10T11:59:00.000Z');
 });
+
+test('a probe completing beyond its budget cannot pass readiness',async()=>{
+ const f=rig();const sleep=f.io.sleep;
+ f.io.ready=async()=>{await sleep(721000);return true;};
+ await assert.rejects(plannedRestart('test',undefined,f.io),/public_readiness/);
+ assert.equal(f.records[0].result,'FAIL');assert.ok(f.records[0].attempt_id);
+});

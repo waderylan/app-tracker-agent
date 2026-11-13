@@ -11,10 +11,11 @@
 //
 // `pipeline` adds a new version of the Secret Manager secret a3-google-pipeline. The instance
 // reads it at boot, so the next restart (the 3-hour schedule, or --apply) uses it. No secret value is printed.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { boundedProcess } from './bounded-process.ts';
 import { gcloud } from './gcloud.ts';
 import { plannedRestart } from './planned-restart.ts';
 
@@ -28,7 +29,7 @@ const GRANTS = {
 } as const;
 type Client = keyof typeof GRANTS;
 
-const gog = (client: Client, ...args: string[]) => execFileSync('gog', ['--client', client, ...args], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+const gog = (client: Client, ...args: string[]) => boundedProcess('gog', ['--client', client, ...args],60000);
 // Each client has exactly one signed-in account: the test account.
 const account = (client: Client) => JSON.parse(gog(client, 'auth', 'list', '--json')).accounts[0];
 

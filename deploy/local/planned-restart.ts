@@ -2,6 +2,8 @@
 import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
+import { commandDeadline,commandTimeout } from './bounded-process.ts';
+import { randomUUID } from 'node:crypto';
 import { gcloud } from './gcloud.ts';
 import { root } from './live-agent.ts';
 import { inspectShutdown } from '../cloud-probes.ts';
@@ -26,7 +28,7 @@ function cloudSnapshotReader(): SnapshotReader {
   const headers = { Authorization: `Bearer ${token()}` };
   const base = 'https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o';
   const request = async (url: string) => {
-    const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(30000) });
+    const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(commandTimeout(30000)) });
     if (!response.ok) throw Error(`Snapshot read failed (HTTP ${response.status})`);
     return response;
   };
@@ -78,20 +80,20 @@ export async function inspectCloudShutdown(boot: string, since: string, reader?:
 const io: RestartIO = {
   now: Date.now, sleep: ms => new Promise(done => setTimeout(done, ms)),
   async state() {
-    const response = await fetch(INSTANCE_URL, { headers: { Authorization: `Bearer ${token()}` }, signal: AbortSignal.timeout(30000) });
+    const response = await fetch(INSTANCE_URL, { headers: { Authorization: `Bearer ${token()}` }, signal: AbortSignal.timeout(commandTimeout(30000)) });
     if (!response.ok) throw Error('Instance read failed');
     return response.json();
   },
   stop() { gcloud('beta', 'run', 'instances', 'stop', INSTANCE, `--project=${PROJECT}`, `--region=${REGION}`, '--quiet'); },
   async start() {
-    return (await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(30000) })).status;
+    return (await fetch(`${INSTANCE_URL}:start`, { method: 'POST', headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(commandTimeout(30000)) })).status;
   },
   events(filter) {
     return JSON.parse(gcloud('logging', 'read', `resource.type="cloud_run_instance" AND resource.labels.instance_name="${INSTANCE}" AND jsonPayload.event:* AND ${filter}`, `--project=${PROJECT}`, '--order=asc', '--limit=500', '--format=json'));
   },
   inspect: inspectCloudShutdown,
   async ready() {
-    try { return (await fetch('https://job-assistant-533271794884.us-west1.run.app/readyz', { signal: AbortSignal.timeout(10000) })).status === 200; }
+    try { return (await fetch('https://job-assistant-533271794884.us-west1.run.app/readyz', { signal: AbortSignal.timeout(commandTimeout(10000)) })).status === 200; }
     catch { return false; }
   },
   record(row) {
@@ -103,11 +105,18 @@ const io: RestartIO = {
 
 export async function plannedRestart(note = 'planned', whileStopped?: () => Promise<void> | void, operations: RestartIO = io) {
   const began = operations.now(), iso = () => new Date(operations.now()).toISOString();
-  const record: any = { v: 1, note, requested_at: iso(), start_attempts: 0 };
+  const record: any = { v: 1, attempt_id:randomUUID(), note, requested_at: iso(), start_attempts: 0 };
   let stage = 'inspect_current_boot', maintenance = 0;
+  let releaseDeadline=commandDeadline(Date.now()+MAX_RECOVERY_MS);
+  const probeTimes:any[]=[];
   async function wait<T>(name: string, probe: () => Promise<T | undefined> | T | undefined, until: number): Promise<T> {
     while (operations.now() < until) {
-      const value = await probe();
+      const remaining=until-operations.now(),at=operations.now();
+      let timer:ReturnType<typeof setTimeout>|undefined;
+      let value:T|undefined;
+      try {value=await Promise.race([Promise.resolve().then(probe),new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error(name+' timeout')),remaining);})]);}
+      finally {if(timer)clearTimeout(timer);probeTimes.push({stage:name,elapsed_ms:operations.now()-at});}
+      if(operations.now()>until)throw Error(name+' deadline exceeded');
       if (value !== undefined) return value;
       await operations.sleep(10000);
     }
@@ -126,9 +135,10 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
     const check = await operations.inspect(boot, record.resumed_stopped ? before.timestamp : record.requested_at);
     if (check.outcome !== 'ok' || check.boot_id !== boot) throw Error('Snapshot verification failed');
     record.shutdown_receipt = { ts: check.shutdown_completed_at, snapshot_path: check.snapshot_path, snapshot_complete: true };
-    if (whileStopped) { stage = 'maintenance'; const at = operations.now(); await whileStopped(); maintenance = operations.now() - at; }
+    if (whileStopped) { releaseDeadline();stage = 'maintenance'; const at = operations.now(); await whileStopped(); maintenance = operations.now() - at; }
     record.maintenance_ms = maintenance;
     const deadline = began + maintenance + MAX_RECOVERY_MS;
+    releaseDeadline();releaseDeadline=commandDeadline(Date.now()+Math.max(1,deadline-operations.now()));
     stage = 'start'; let newBoot: any;
     for (let attempt = 1; attempt <= 4 && !newBoot && operations.now() < deadline; attempt++) {
       record.start_attempts = attempt; record.start_requested_at = iso();
@@ -152,10 +162,11 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
     if (record.recovery_elapsed_ms > MAX_RECOVERY_MS) throw Error('Recovery limit exceeded');
     record.result = 'PASS';
     return record;
-  } catch {
+  } catch(error:any) {
+    record.error_code=error.code ?? (error.name==='TimeoutError'?'HTTP_TIMEOUT':'RECOVERY_FAILED');
     record.result = 'FAIL'; record.failure_stage = stage; record.total_elapsed_ms = operations.now() - began;
     throw Error(`Restart failed during ${stage}; inspect the recorded attempt`);
-  } finally { record.completed_at = iso(); operations.record(record); }
+  } finally { releaseDeadline();record.probe_timings=probeTimes;record.completed_at = iso(); operations.record(record); }
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {

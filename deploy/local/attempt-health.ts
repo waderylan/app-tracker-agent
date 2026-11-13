@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { root, onInstance } from './live-agent.ts';
@@ -43,12 +43,13 @@ try {
  console.log('A3_V1_HEALTH='+JSON.stringify({ts:new Date().toISOString(),tools:tools.toolAccess.tools.filter(t=>t.status==='available').map(t=>t.name??t.id),jobs:jobs.jobs.map(j=>({name:j.name,enabled:j.enabled,kind:j.payload?.kind})),channels,duplicate_alerts:duplicateAlerts,learned_sha256:hash(learned),configuration_sha256:hash(JSON.stringify(freeze)),no_fault:!fs.existsSync(config.paths.flagFile),no_replay:config.paths.clockFile===null,primary:oc.agents.defaults.model,jev_disabled:config.jev.gatePassed===false}));
 } finally {client.close()}
 A3_ATTEMPT_HEALTH`;
+  mkdirSync(join(root,'scratch/run-v1'),{recursive:true});
   const output = onInstance(script, 180000);
   const line = output.split(/\r?\n/).find(line => line.startsWith('A3_V1_HEALTH='));
   if (!line) throw Error('No deployed health receipt');
   const actual = JSON.parse(line.slice('A3_V1_HEALTH='.length));
   writeFileSync(join(root, `scratch/run-v1/health-${label}-private.json`), JSON.stringify(actual, null, 2));
-  const before = readFileSync(join(root, 'scratch/run-v1/user-before.md'), 'utf8');
+  const before = priorMemory ? '' : readFileSync(join(root, 'scratch/run-v1/user-before.md'), 'utf8');
   const learned = before.slice(before.indexOf('## Learned')).trim();
   const expectedLearned = priorMemory ?? createHash('sha256').update(learned).digest('hex');
   const freezeFile = join(root, 'scratch/run-v1/frozen-configuration.txt');

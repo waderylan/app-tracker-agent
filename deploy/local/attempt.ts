@@ -9,6 +9,9 @@ import { plannedRestart } from './planned-restart.ts';
 import { windowPaths } from './seed-window.ts';
 import { verifyLatestPoll } from './preflight.ts';
 import { coverage } from './coverage.ts';
+import { boundedProcess } from './bounded-process.ts';
+import { windowDates } from './window-dates.ts';
+import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth, currentLearnedHash } from './attempt-health.ts';
 
 const directory = join(root, 'evidence/48h-run');
@@ -44,9 +47,10 @@ function runPreflight(label: string) {
   const output = join(directory, `v1-preflight-${label}.txt`);
   const log = openSync(join(scratch, `preflight-${label}.log`), 'a');
   try {
-    const result = spawnSync(process.execPath, ['deploy/local/preflight.ts', '--out', output], { cwd: root, stdio: ['ignore', log, log], timeout: 15 * 60000, windowsHide: true });
-    event('preflight', { label, native_exit: result.status, result: !result.error && result.status === 0 ? 'PASS' : 'FAIL' });
-    if (result.error || result.status !== 0) throw Error('Preflight failed; inspect its saved receipt');
+    try {
+      const transcript=boundedProcess(process.execPath,['deploy/local/preflight.ts','--out',output],5*60000);
+      writeFileSync(log,transcript);event('preflight',{label,result:'PASS',native_exit:0});
+    } catch(error) {event('preflight',{label,result:'FAIL'});throw error;}
   } finally { closeSync(log); }
 }
 
@@ -105,7 +109,7 @@ async function observe() {
   const paths = windowPaths(window.placement);
   let rows: any[] = [];
   await check('production_poll', async () => {
-    for (const date of [...new Set([pacific(Date.now() - 86400000), pacific(Date.now())])]) {
+    for (const date of windowDates(window.actual_start,new Date(Math.min(Date.now(),Date.parse(window.actual_end ?? window.planned_end))).toISOString())) {
       const response = await request(`https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o/${encodeURIComponent(`journal-${date}.jsonl`)}?alt=media`, true);
       if (response) rows.push(...(await response.text()).trim().split('\n').filter(Boolean).map(line => JSON.parse(line)));
     }
@@ -175,13 +179,16 @@ async function restart() {
   if (!canRestart(window)) { event('restart_skipped', { status: window.status }); return; }
   const ages = signInAges();
   if (ages.some(row => !Number.isFinite(row.days) || row.days >= MAX_AGE_DAYS)) throw Error('Google consent renewal is required');
-  const memory = currentLearnedHash();
-  event('planned_restart_started');
-  const recovery = await plannedRestart('v1-scheduled');
-  await waitForProductionPoll(recovery.ready_at, false, 15 * 60000);
-  runPreflight('restart-latest');
-  deployedHealth('restart-latest', memory);
-  event('planned_restart_verified', { boot_id: recovery.new_boot_id });
+  let memory:string|undefined,recovery:any;
+  const label='restart-'+Date.now();
+  await verifyRecovery([
+    {name:'memory_before',run:()=>{memory=currentLearnedHash();return {sha256:memory};}},
+    {name:'cloud_recovery',run:async()=>{event('planned_restart_started');recovery=await plannedRestart('scheduled');return recovery;}},
+    {name:'production_poll',run:()=>waitForProductionPoll(recovery.ready_at,false,15*60000)},
+    {name:'preflight',run:()=>{runPreflight(label);return {label,boot_id:recovery.new_boot_id};}},
+    {name:'restored_state',run:()=>deployedHealth(label,memory)},
+  ],receipt=>save(join(directory,'recovery-followup-latest.json'),receipt));
+  event('planned_restart_verified',{boot_id:recovery.new_boot_id});
   await observe();
 }
 
@@ -200,7 +207,7 @@ async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: n
         event('post_restore_poll', { after, poll_at: poll.ts, pending_backlog: poll.pending_backlog });
         return poll;
       }
-    } else if (response.status !== 404) throw Error('Post-restore journal read failed');
+    } else if (response.status !== 404) {const error:any=Error('Post-restore journal read failed');error.httpStatus=response.status;throw error;}
     await new Promise(done => setTimeout(done, 30000));
   }
   throw Error('No completed post-restore production poll within the observation deadline');
