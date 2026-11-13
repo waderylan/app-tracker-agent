@@ -27,3 +27,9 @@ test('scheduled restart cannot stop the deployment before admission or after the
 test('a new attempt uses distinct manifests, evidence and private state',()=>{
  const old=attemptPaths('v1'),next=attemptPaths('v2');assert.notEqual(old.manifest,next.manifest);assert.notEqual(old.scratch,next.scratch);assert.notEqual(old.directory,next.directory);assert.throws(()=>attemptPaths('../v1'));
 });
+
+test('technical readiness cannot bypass missing full-admission checks on a new attempt',()=>{
+ const now=Date.parse('2026-11-13T20:00:00Z'),window={status:'READY',placement:new Date(now).toISOString(),admission_verified:false};
+ assert.throws(()=>startBounds(window,now),/admission checks/);
+ assert.equal(canRestart({...window,status:'RUNNING',actual_start:new Date(now).toISOString(),planned_end:new Date(now+172800000).toISOString()},now),false);
+});

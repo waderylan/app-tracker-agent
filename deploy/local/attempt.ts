@@ -42,10 +42,11 @@ function lines(file: string): any[] {
   return text.slice(0, text.lastIndexOf('\n') + 1).split('\n').filter(Boolean).map(line => JSON.parse(line));
 }
 export function canRestart(window: any, now = Date.now()) {
-  return window.status === 'RUNNING' && Number.isFinite(Date.parse(window.actual_start)) &&
+  return window.admission_verified !== false && window.status === 'RUNNING' && Number.isFinite(Date.parse(window.actual_start)) &&
     Number.isFinite(Date.parse(window.planned_end)) && now >= Date.parse(window.actual_start) && now < Date.parse(window.planned_end);
 }
 export function startBounds(window: any, now = Date.now()) {
+  if(window.admission_verified===false)throw Error('Full admission checks remain unverified');
   if (window.actual_start) throw Error('The actual start is already recorded; resume without resetting it');
   if (window.status !== 'READY' || !Number.isFinite(Date.parse(window.placement)) || now < Date.parse(window.placement)) throw Error('Attempt is not ready or placement is not due');
   return { ...window, status: 'RUNNING', actual_start: new Date(now).toISOString(), planned_end: new Date(now + 48 * 3600000).toISOString() };
@@ -240,6 +241,7 @@ async function prepare() {
   const memory=currentLearnedHash();
   const expected=readFileSync(join(scratch,'memory-before.txt'),'utf8').trim();if(memory!==expected)throw Error('Seed changed learned memory');
   health('setup',expected);
+  if(window.admission_verified===false){window.status='TECHNICALLY_READY';window.technical_ready_at=iso();save(manifestFile,window);event('admission_blocked');throw Error('Technical checks pass, but full admission proof is still missing');}
   window.status = 'READY'; window.ready_at = iso(); save(manifestFile, window); event('setup_verified');
   // A late seed keeps its real start time; it never backdates the operating clock.
   if (Date.now() >= Date.parse(window.placement)) {
@@ -260,7 +262,7 @@ async function main() {
       const plan=load(join(root,'simulator/data/plan.json'));
       writeFileSync(join(scratch,'memory-before.txt'),currentLearnedHash()+'\n');
       const emails=plan.events.filter(row=>row.kind==='email');
-      save(manifestFile,{version:1,status:'SETUP',placement:new Date(placement).toISOString(),expected_image:image,expected_source:source,history_emails:emails.filter(row=>row.at<plan.showcase.start).length,live_emails:emails.filter(row=>row.at>=plan.showcase.start&&row.at<plan.showcase.end).length});
+      save(manifestFile,{version:1,status:'SETUP',admission_verified:false,placement:new Date(placement).toISOString(),expected_image:image,expected_source:source,history_emails:emails.filter(row=>row.at<plan.showcase.start).length,live_emails:emails.filter(row=>row.at>=plan.showcase.start&&row.at<plan.showcase.end).length});
       console.log('SETUP only; seed, verify and admit before live operation');break;
     }
     case 'live': await live(); break;
