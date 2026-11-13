@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "e7ba58ff0370a52b",
-  "fingerprint": "8cd71c48651aa15ad2d0b134c3152a4fd54ef5cbe05c6f763f43efd18c6de104",
+  "fingerprint": "7141884f732b61af893b4a455ff3d8a768a873e3b1721e31b9b46dd4fadb7321",
   "subject": "Re: Morrowfen Robotics: Forward Deployed Engineer",
   "sender_name": "Morrowfen Robotics recruiting",
   "body": "Hello William,\n\nWe are pleased to offer you the {{role}} position at {{company}}. The annual base salary is $142,000, with a $12,000 signing payment. Please send your decision by {{deadline}}. We can discuss the start date after you have reviewed the terms.\n\nReference 7ba58ff0370a52b. Details: https://hirewold.example/reference/e7ba58ff0370a52b\nRecruiting team"

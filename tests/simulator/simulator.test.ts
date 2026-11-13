@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makePlan } from '../../simulator/src/plan.ts';
+import { makePlan,validateChronology } from '../../simulator/src/plan.ts';
 import { localTime, localDay, shifted, hour } from '../../simulator/src/model.ts';
 
 test('seeded story preserves coverage, five offers, independent rounds and overlapping traffic', () => {
@@ -41,4 +41,13 @@ test('calendar conversion respects daylight saving and stable IDs survive extra 
   const late = a.events.find(e => e.applied_at && new Date(e.applied_at).getUTCHours() === 6 && e.applied_date)!;
   const moved = shifted(late, 10 * hour);
   assert.equal(moved.applied_date, localDay(moved.applied_at!));
+});
+
+test('showcase reminder and invitation precede Morrowfen offer and retain take-home stage',()=>{
+ const plan=makePlan();validateChronology(plan);
+ const events=plan.events.filter(e=>e.app==='a0001').sort((a,b)=>a.at.localeCompare(b.at));
+ const reminder=events.findIndex(e=>e.label==='deadline_reminder');
+ assert.equal(events.slice(0,reminder).filter(e=>e.label==='invite').at(-1)?.stage,'take_home');
+ const broken=structuredClone(plan);broken.events.find(e=>e.app==='a0001'&&e.label==='offer')!.at=plan.start;
+ assert.throws(()=>validateChronology(broken),/Contradictory post-offer/);
 });

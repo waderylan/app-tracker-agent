@@ -86,6 +86,11 @@ export function makePlan(options: Partial<Plan['config']> & { seed?: string } = 
   const earlyOffer = events.find(e => e.app === showcaseApp.id && e.label === 'offer')!;
   earlyOffer.at = at(showcaseDay + 1, 15); earlyOffer.deadline = at(showcaseDay + 6, 17);
   invite(applications[1], 'email-only', showcaseDay, 'technical', 'Technical follow-up', { at: at(showcaseDay, 9), calendar: null, planted_case: 'email_only' });
+  const followupOffer=events.find(e=>e.app===applications[1].id&&e.label==='offer')!;
+  followupOffer.at=at(showcaseDay+1,16);followupOffer.deadline=at(showcaseDay+6,17);
+  const takehome=events.find(e=>e.app===applications[1].id&&e.stage==='take_home')!;
+  takehome.at=at(showcaseDay-1,8);takehome.deadline=at(showcaseDay+1,17);
+  takehome.event_start=at(showcaseDay-1,10);takehome.event_end=at(showcaseDay-1,11);
   add(applications[1], 'takehome-reminder', at(showcaseDay, 8), 'deadline_reminder', null, { deadline: at(showcaseDay + 1, 17), deadline_kind: 'take_home_due' });
   add(applications[4], 'information', at(showcaseDay, 12), 'info_request', null, { deadline: at(showcaseDay + 1, 15), deadline_kind: 'respond_by', deliverable: true });
   add(applications[6], 'duplicate', events.find(e => e.app === applications[6].id)!.at, 'application_received', null, { planted_case: 'duplicate_confirmation', reply: null });
@@ -124,4 +129,13 @@ export function makePlan(options: Partial<Plan['config']> & { seed?: string } = 
     app.expected_outcome = status;
   }
   return { v: 1, seed, config, start: at(0, 0), end: at(totalDays, 0), showcase, companies, applications, events };
+}
+
+export function validateChronology(plan:Plan) {
+ const terminal=new Map<string,string>();
+ for(const event of [...plan.events].sort((a,b)=>a.at.localeCompare(b.at))) {
+  if(!event.app)continue;
+  if(terminal.has(event.app)&&['invite','deadline_reminder'].includes(event.label ?? ''))throw Error(`Contradictory post-${terminal.get(event.app)} event: ${event.id}`);
+  if(['offer','rejection'].includes(event.label ?? ''))terminal.set(event.app,event.label!);
+ }
 }

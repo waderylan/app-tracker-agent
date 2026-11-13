@@ -37,7 +37,7 @@ export const journalSchemas = {
   kb_written: entry('kb_written', { kb_id: aid, key: text, value: Type.Union([text, list()]) }),
   kb_removed: entry('kb_removed', { kb_id: aid, key: text, value: Type.Union([text, list()]) }),
   action_folded: entry('action_folded', { action_id: aid, action_type: text }),
-  mail_seen: entry('mail_seen', { email_id: eid, gmail_id: text, message_id: text, thread_id: text, sender: text, subject: text, received_at: timestamp, review: list(), seeded: Type.Optional(Type.Boolean()) }),
+  mail_seen: entry('mail_seen', { email_id: eid, gmail_id: text, message_id: text, thread_id: text, sender: text, subject: text, received_at: timestamp, review: list(), seeded: Type.Optional(Type.Boolean()), body_hash: Type.Optional(Type.String({pattern:'^[0-9a-f]{64}$'})) }),
   poll_summary: entry('poll_summary', { counts, pending_backlog: count, gemma_ok: bool, jev_ok: bool, nim_ok: bool, active_flags: list(), skipped_runs: count }),
 };
 export const actionSchemas = {

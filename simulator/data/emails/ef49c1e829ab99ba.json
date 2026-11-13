@@ -1,7 +1,7 @@
 {
   "v": 1,
   "event_id": "ef49c1e829ab99ba",
-  "fingerprint": "db2f6da7aaadb7b4defebbe9b3baa70dfec99ada770111226e2805b4b9fb8bb8",
+  "fingerprint": "ec903432126587c6d749778ad4cf50fc423fa2166599afaf3744a074f8293375",
   "subject": "Re: Morrowfen Robotics: Forward Deployed Engineer",
   "sender_name": "Morrowfen Robotics recruiting",
   "body": "Hi William,\n\nA reminder about your {{role}} process at {{company}}: the take-home submission is due {{deadline}}. This is the same deadline previously shared, not a new assessment. Please complete the work before the cutoff if you want to continue.\n\nReference f49c1e829ab99ba. Details: https://hirewold.example/reference/ef49c1e829ab99ba\nTalent coordinator"

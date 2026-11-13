@@ -1,10 +1,11 @@
+import { createHash } from 'node:crypto';
 import { emailId } from './ids.ts';
 
 export type Mail = {
   id: string; messageId: string; threadId: string; from: string; subject: string; receivedAt: string;
   inReplyTo?: string; references?: string[]; body: string;
 };
-export type LinkMessage = { emailId: string; recordId: string | null; messageId: string; threadId: string; subject: string; label: string; receivedAt: string; duplicateOf?: string | null };
+export type LinkMessage = { emailId: string; recordId: string | null; messageId: string; threadId: string; subject: string; label: string; receivedAt: string; duplicateOf?: string | null; bodyHash?: string };
 export type LinkRecord = { id: string; company: string; role: string; since?: string };
 export function normalizeCompany(value: string): string {
   return value.toLowerCase().replace(/\b(?:incorporated|inc|llc|ltd|corp|corporation)\b/g, '').replace(/[^a-z0-9]/g, '');
@@ -52,7 +53,8 @@ export function linkMail(mail: Mail, company: string, role: string, messages: Li
 export function normalizedSubject(value: string): string {
   return value.replace(/^(?:(?:re|fw|fwd):\s*)+/i, '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
+export function bodyHash(body:string) {return createHash('sha256').update(body.replace(/\r\n/g,'\n').trim()).digest('hex');}
 export function duplicateMail(mail: Mail, label: string, messages: LinkMessage[]): string | null {
   if (!mail.threadId) return null;
-  return messages.find(m => !m.duplicateOf && m.emailId !== emailId(mail.messageId) && m.threadId === mail.threadId && m.label === label && normalizedSubject(m.subject) === normalizedSubject(mail.subject) && Math.abs(Date.parse(m.receivedAt)-Date.parse(mail.receivedAt)) <= 86400000)?.emailId ?? null;
+  return messages.find(m => !m.duplicateOf && m.emailId !== emailId(mail.messageId) && m.threadId === mail.threadId && m.label === label && m.bodyHash === bodyHash(mail.body) && normalizedSubject(m.subject) === normalizedSubject(mail.subject) && Math.abs(Date.parse(m.receivedAt)-Date.parse(mail.receivedAt)) <= 86400000)?.emailId ?? null;
 }

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makePlan } from './plan.ts';
+import { makePlan,validateChronology } from './plan.ts';
 import { makeCorpus } from './corpus.ts';
 import { loadValidated } from './artifacts.ts';
 import { iso } from './model.ts';
@@ -37,6 +37,7 @@ export async function main(values = process.argv.slice(2)) {
   }
   if (command === 'validate') {
     const p = JSON.parse(await readFile(args.plan ?? join(root, 'simulator/data/plan.json'), 'utf8'));
+    validateChronology(p);
     const artifacts = await loadValidated(p.events, args.artifacts ?? join(root, 'simulator/data/emails'), join(root, 'simulator/authoring/blocklist.txt'));
     console.log(`PASS ${artifacts.size} authored emails`); return;
   }

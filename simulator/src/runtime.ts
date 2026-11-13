@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validateChronology } from './plan.ts';
 import { engine } from './engine.ts';
 import { assertTargets, fixtureDelivery, googleDelivery } from './delivery.ts';
 import { loadValidated } from './artifacts.ts';
@@ -19,6 +20,7 @@ export async function moduleFrom(path: string) { return import(pathToFileURL(res
 export async function runtime(args: Record<string, any>) {
   const planPath = resolve(args.plan ?? join(root, 'simulator/data/plan.json'));
   const plan = JSON.parse(await readFile(planPath, 'utf8'));
+  validateChronology(plan);
   const artifacts = await loadValidated(plan.events, resolve(args.artifacts ?? join(root, 'simulator/data/emails')), join(root, 'simulator/authoring/blocklist.txt'));
   const config = JSON.parse(await readFile(resolve(args.config ?? join(root, 'simulator/config.example.json')), 'utf8'));
   const targets = config.targets;
