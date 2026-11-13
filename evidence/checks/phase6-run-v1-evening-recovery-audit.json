@@ -1,0 +1,193 @@
+{
+  "ts": "2026-11-13T02:18:28.861Z",
+  "entries": [
+    {
+      "ts": "2026-11-13T01:48:21.688730Z",
+      "method": "google.cloud.run.v1.Instances.StopInstance",
+      "status_code": 0,
+      "response_keys": [],
+      "metadata_keys": []
+    },
+    {
+      "ts": "2026-11-13T01:48:32.598228Z",
+      "method": "/Instances.StopInstance",
+      "status_code": 0,
+      "response_kind": "type.googleapis.com/google.cloud.run.v2.Instance",
+      "response_generation": "104",
+      "response_condition": {
+        "type": "Running",
+        "state": "CONDITION_FAILED",
+        "message": "Instance stopped.",
+        "lastTransitionTime": "2026-11-13T01:48:31.371308Z",
+        "instanceReason": "INSTANCE_STOPPED"
+      },
+      "response_conditions": [
+        {
+          "type": "ContainerReady",
+          "state": "CONDITION_SUCCEEDED"
+        },
+        {
+          "type": "ResourcesAvailable",
+          "state": "CONDITION_SUCCEEDED"
+        }
+      ],
+      "response_keys": [
+        "generation",
+        "creator",
+        "terminalCondition",
+        "containerStatuses",
+        "sshEnabled",
+        "volumes",
+        "lastModifier",
+        "updateTime",
+        "serviceAccount",
+        "launchStage",
+        "clientVersion",
+        "restartPolicy",
+        "uid",
+        "ingress",
+        "urls",
+        "createTime",
+        "invokerIamDisabled",
+        "name",
+        "client",
+        "containers",
+        "etag",
+        "conditions",
+        "observedGeneration",
+        "logUri",
+        "@type"
+      ],
+      "metadata_keys": []
+    },
+    {
+      "ts": "2026-11-13T01:53:05.988898Z",
+      "method": "google.cloud.run.v2.Instances.StartInstance",
+      "status_code": 0,
+      "response_keys": [],
+      "metadata_keys": []
+    },
+    {
+      "ts": "2026-11-13T01:53:06.650199Z",
+      "method": "/Instances.StartInstance",
+      "status_code": 0,
+      "response_kind": "type.googleapis.com/google.cloud.run.v2.Instance",
+      "response_generation": "105",
+      "response_condition": {
+        "type": "Running",
+        "state": "CONDITION_FAILED",
+        "message": "Instance stopped.",
+        "lastTransitionTime": "2026-11-13T01:48:31.371308Z",
+        "instanceReason": "INSTANCE_STOPPED"
+      },
+      "response_conditions": [
+        {
+          "type": "ContainerReady",
+          "state": "CONDITION_SUCCEEDED"
+        },
+        {
+          "type": "ResourcesAvailable",
+          "state": "CONDITION_SUCCEEDED"
+        },
+        {
+          "type": "Retry",
+          "state": "CONDITION_SUCCEEDED",
+          "reason": "IMMEDIATE_RETRY"
+        }
+      ],
+      "response_keys": [
+        "generation",
+        "creator",
+        "terminalCondition",
+        "containerStatuses",
+        "sshEnabled",
+        "volumes",
+        "lastModifier",
+        "updateTime",
+        "serviceAccount",
+        "launchStage",
+        "clientVersion",
+        "restartPolicy",
+        "uid",
+        "ingress",
+        "urls",
+        "createTime",
+        "invokerIamDisabled",
+        "name",
+        "client",
+        "containers",
+        "etag",
+        "conditions",
+        "observedGeneration",
+        "logUri",
+        "@type"
+      ],
+      "metadata_keys": []
+    },
+    {
+      "ts": "2026-11-13T02:03:46.883540Z",
+      "method": "google.cloud.run.v2.Instances.StartInstance",
+      "status_code": 0,
+      "response_keys": [],
+      "metadata_keys": []
+    },
+    {
+      "ts": "2026-11-13T02:09:56.769392Z",
+      "method": "/Instances.StartInstance",
+      "status_code": 0,
+      "response_kind": "type.googleapis.com/google.cloud.run.v2.Instance",
+      "response_generation": "106",
+      "response_condition": {
+        "type": "Running",
+        "state": "CONDITION_SUCCEEDED",
+        "message": "Started instance in 7s.",
+        "lastTransitionTime": "2026-11-13T02:03:55.445139Z"
+      },
+      "response_conditions": [
+        {
+          "type": "ContainerReady",
+          "state": "CONDITION_SUCCEEDED"
+        },
+        {
+          "type": "ResourcesAvailable",
+          "state": "CONDITION_SUCCEEDED"
+        },
+        {
+          "type": "Retry",
+          "state": "CONDITION_SUCCEEDED",
+          "reason": "WAITING_FOR_OPERATION"
+        }
+      ],
+      "response_keys": [
+        "generation",
+        "creator",
+        "terminalCondition",
+        "containerStatuses",
+        "sshEnabled",
+        "volumes",
+        "lastModifier",
+        "updateTime",
+        "serviceAccount",
+        "launchStage",
+        "clientVersion",
+        "restartPolicy",
+        "uid",
+        "ingress",
+        "urls",
+        "createTime",
+        "invokerIamDisabled",
+        "name",
+        "client",
+        "containers",
+        "etag",
+        "conditions",
+        "observedGeneration",
+        "logUri",
+        "@type"
+      ],
+      "metadata_keys": []
+    }
+  ],
+  "truncated": false,
+  "limits": "Sanitized native Cloud Run audit timing only; no actor identities, request bodies, tokens or environment values."
+}

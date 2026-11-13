@@ -1,0 +1,50 @@
+{
+  "ts": "2026-11-13T02:13:35.703Z",
+  "jobs": [
+    {
+      "name": "recap",
+      "enabled": true,
+      "state": {
+        "lastRunAtMs": 1794455100015,
+        "lastStatus": "ok",
+        "nextRunAtMs": 1794536100000
+      }
+    },
+    {
+      "name": "poll",
+      "enabled": true,
+      "state": {
+        "lastRunAtMs": 1794535663097,
+        "lastStatus": "error",
+        "nextRunAtMs": 1794536263097
+      }
+    },
+    {
+      "name": "snapshot",
+      "enabled": true,
+      "state": {
+        "lastRunAtMs": 1794533999537,
+        "lastStatus": "ok",
+        "nextRunAtMs": 1794537486189
+      }
+    },
+    {
+      "name": "logexport",
+      "enabled": true,
+      "state": {
+        "lastRunAtMs": 1794534003106,
+        "lastStatus": "ok",
+        "nextRunAtMs": 1794537488498
+      }
+    },
+    {
+      "name": "briefing",
+      "enabled": true,
+      "state": {
+        "lastRunAtMs": 1794501900014,
+        "lastStatus": "ok",
+        "nextRunAtMs": 1794582900000
+      }
+    }
+  ]
+}

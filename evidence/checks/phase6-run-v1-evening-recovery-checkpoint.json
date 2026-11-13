@@ -1,0 +1,48 @@
+{
+  "ts": "2026-11-13T02:20:49.394Z",
+  "status": "CURRENT_BEHAVIOR_RECOVERED_WITH_FAILED_RESTART",
+  "checks": {
+    "image_unchanged": true,
+    "public_ready": true,
+    "state_restored": true,
+    "other_preflight_checks_pass": true,
+    "fresh_poll_retest": true,
+    "models_in_normal_poll": true,
+    "backlog_empty": true,
+    "live_classifications": true,
+    "failed_restart_preserved": true
+  },
+  "source": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "106",
+  "boot_id": "a3e1a175-3b59-42ee-b94a-62ed0558d824",
+  "requested_restart": "2026-11-13T01:46:05.383Z",
+  "failed_checker_at": "2026-11-13T02:08:47.905Z",
+  "healthy_at": "2026-11-13T02:09:50.118842Z",
+  "request_to_healthy_ms": 1424735,
+  "first_start_audit": "2026-11-13T01:53:05.988898Z",
+  "first_start_returned_state": {
+    "type": "Running",
+    "state": "CONDITION_FAILED",
+    "message": "Instance stopped.",
+    "lastTransitionTime": "2026-11-13T01:48:31.371308Z",
+    "instanceReason": "INSTANCE_STOPPED"
+  },
+  "second_start_local_marker": "2026-11-13T01:56:42.237Z",
+  "second_start_audit": "2026-11-13T02:03:46.883540Z",
+  "second_start_marker_to_server_ms": 424646,
+  "fresh_poll_retest": {
+    "result": "PASS",
+    "verifier": "deploy/local/preflight.ts verifyLatestPoll (unchanged)",
+    "detail": "latest 2026-11-13T02:17:47.633Z"
+  },
+  "latest_poll": "2026-11-13T02:17:47.633Z",
+  "live_delivered": 22,
+  "live_processed": 22,
+  "live_expected": 23,
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "why_known": "Scheduled stop succeeded; first accepted start returned INSTANCE_STOPPED/IMMEDIATE_RETRY. The later start response reports the replacement running after the 12-minute budget. Native audit timings establish this sequence, without resolving provider internals.",
+  "why_unknown": "Provider reason for the first still-stopped response and the roughly seven-minute local-marker/server-audit gap are not established. Individual local CLI/auth call durations were not instrumented. No matching Windows sleep/wake events were found in this interval; no OOM cause is established.",
+  "limits": "Original scheduled recovery remains FAIL and original later preflight remains FAIL on its then-stale poll. The exact failed poll check is retested successfully against the new natural poll. All earlier gaps/deferrals remain. No operator restart, runtime/configuration change, reseed, weakened limit or clock reset."
+}

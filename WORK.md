@@ -1,5 +1,12 @@
 # WORK
 
+## V1 evening failed restart and late recovery: November 13, 2026 UTC
+
+- Owner requests status, then a clear explanation of the failure and cause. Existing v1 operating brief/allowed paths apply. Inspect the saved failed row, previous start failures, native resource, audit/lifecycle and power records before any recovery action.
+- Resource is already ready on a later boot; no additional restart is performed. Native audits establish an initial accepted start still returning stopped, a delayed later request and eventual healthy restored boot beyond the original recovery budget. Provider reason and individual local/credential/network delays remain unestablished; no OOM attribution.
+- Actual late preflight passes ten checks and fails only stale polling. After the independent next poll succeeds, retest the unchanged verifyLatestPoll against that source; Gemma/NIM healthy and zero backlog. Restored-state checks and all 22 delivered email classifications pass. Preserve both original failures. [Detailed timeline](reports/phase6-run-v1.md#november-12-evening-late-scheduled-recovery), [current checkpoint](evidence/checks/phase6-run-v1-evening-recovery-checkpoint.json).
+- No code fix, limits change, redeployment, reseed, duplicate simulator or run-clock change. Handoff/evidence updated; earlier outages and admission deferrals remain. The cloud and laptop model recovered; no claim of uninterrupted 48-hour PASS. Proposed Backlog items: none.
+
 ## V1 recurring terminal popup diagnosis: November 13, 2026 UTC
 
 - Owner reports windows opening/closing every five minutes. Existing v1 operational brief and allowed paths apply; inspect documented prior launcher correction and visibility-check limits before diagnosing. Allowed implementation: deploy/local/ credential-read/launcher correction only, with relevant evidence/checks/phase6-run-v1-popup*, handoff/report and this review. No cloud runtime, cadence, limits, simulator identity or run-clock change.

@@ -1,0 +1,58 @@
+{
+  "ts": "2026-11-13T02:11:24.856Z",
+  "events": [
+    {
+      "ts": "2026-11-13T01:48:26.589988Z",
+      "event": "shutdown_complete",
+      "boot_id": "4ac65936-af1a-44c9-b3ba-fc227212c2fe"
+    },
+    {
+      "ts": "2026-11-13T02:06:08.737776Z",
+      "event": "state_restored",
+      "boot_id": "a3e1a175-3b59-42ee-b94a-62ed0558d824",
+      "restored": true
+    },
+    {
+      "ts": "2026-11-13T02:09:50.118842Z",
+      "event": "healthy",
+      "boot_id": "a3e1a175-3b59-42ee-b94a-62ed0558d824"
+    },
+    {
+      "ts": "2026-11-13T02:09:50.289307Z",
+      "event": "grader_access_ready",
+      "boot_id": "a3e1a175-3b59-42ee-b94a-62ed0558d824"
+    }
+  ],
+  "truncated": false,
+  "reports": [
+    {
+      "ts": "2026-11-12T15:30:04.741Z",
+      "type": "briefing_sent",
+      "date": "2026-11-12",
+      "delivered_chunks": 1,
+      "telegram_message_ids": [
+        "188"
+      ]
+    },
+    {
+      "ts": "2026-11-11T15:30:07.611Z",
+      "type": "briefing_sent",
+      "date": "2026-11-11",
+      "delivered_chunks": 1,
+      "telegram_message_ids": [
+        "174"
+      ]
+    },
+    {
+      "ts": "2026-11-12T02:30:05.465Z",
+      "type": "recap_sent",
+      "date": "2026-11-11",
+      "delivered_chunks": 2,
+      "telegram_message_ids": [
+        "183",
+        "184"
+      ]
+    }
+  ],
+  "limits": "Native lifecycle and report receipts only. Failed scheduled recovery remains failed; no operator restart, code or clock change."
+}
