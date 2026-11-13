@@ -42,7 +42,7 @@ export function signInAges() {
 
 function renew(client: Client, email: string) {
   const before = account(client);
-  const result = spawnSync('gog', ['--client', client, 'auth', 'add', email, '--force-consent', ...GRANTS[client]], { stdio: 'inherit' });
+  const result = spawnSync('gog', ['--client', client, 'auth', 'add', email, '--force-consent', '--timeout=15m', ...GRANTS[client]], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('gog sign-in failed or was cancelled');
   const after = account(client);
   if (!after || (before && JSON.stringify([...after.scopes].sort()) !== JSON.stringify([...before.scopes].sort()))) throw new Error('The renewed grant has different scopes; tick every box on the consent page');

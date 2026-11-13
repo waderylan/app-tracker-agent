@@ -391,7 +391,7 @@ node deploy/local/renew-google.ts pipeline [--apply]   # consent, then a new ver
 node deploy/local/renew-google.ts simulator            # consent for the simulator client (laptop only)
 ```
 
-Each renewal opens Google's consent page. The owner signs in as the test account, chooses **Advanced**, then **Go to … (unsafe)**, ticks every permission box and clicks **Continue**. The command compares the scopes with the previous grant and fails when they differ. `pipeline` stores the new token in Secret Manager without printing it. The instance reads that secret at boot, so the next restart uses it: the 3-hour planned restart, or `--apply`, which runs `planned-restart.ts`. Confirm with the next poll summary (no auth flags) or with [preflight](../deploy/local/preflight.ts), which fails when a sign-in is 4 days old or older.
+Each renewal opens Google's consent page and keeps its local callback listener available for up to 15 minutes. Complete consent while the command is running; after a timeout, rerun the command and use the new tab because the old callback address no longer has a listener. The owner signs in as the test account, chooses **Advanced**, then **Go to … (unsafe)**, ticks every permission box and clicks **Continue**. The command compares the scopes with the previous grant and fails when they differ. `pipeline` stores the new token in Secret Manager without printing it. The instance reads that secret at boot, so the next restart uses it: the 3-hour planned restart, or `--apply`, which runs `planned-restart.ts`. Confirm with the next poll summary (no auth flags) or with [preflight](../deploy/local/preflight.ts), which fails when a sign-in is 4 days old or older.
 
 ## Post-v1 repair operation
 
