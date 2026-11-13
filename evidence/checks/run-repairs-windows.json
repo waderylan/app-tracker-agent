@@ -1,0 +1,29 @@
+﻿{
+    "after":  {
+                  "settings_saved":  false,
+                  "workers":  [
+
+                              ],
+                  "ac_power":  true,
+                  "standby_ac_seconds":  0,
+                  "requires_owner":  "Finish pending Windows updates/reboots before admission; keep lid open and network connected. Check cursor progress separately. No update service is disabled.",
+                  "pending_reboot":  false,
+                  "hibernate_ac_seconds":  0,
+                  "checked_at":  "2026-11-13T18:03:21.4969493Z"
+              },
+    "settings_restored":  true,
+    "before":  {
+                   "settings_saved":  false,
+                   "workers":  [
+
+                               ],
+                   "ac_power":  true,
+                   "standby_ac_seconds":  0,
+                   "requires_owner":  "Finish pending Windows updates/reboots before admission; keep lid open and network connected. Check cursor progress separately. No update service is disabled.",
+                   "pending_reboot":  false,
+                   "hibernate_ac_seconds":  0,
+                   "checked_at":  "2026-11-13T18:02:56.7009692Z"
+               },
+    "status":  "PASS",
+    "hold_alive":  true
+}

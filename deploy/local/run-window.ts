@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { gcloud } from './gcloud.ts';
 import { root } from './live-agent.ts';
 import { simulatorArguments, prepareWindow } from './seed-window.ts';
+import { claimSupervisor } from './supervisor-lock.ts';
 
 const PROJECT = 'csci-599-hw3', BUCKET = 'gs://csci-599-hw3-agent-state';
 let MIRROR: string, STAGING: string;
@@ -32,6 +33,8 @@ async function main() {
   const showcaseStart = process.argv[process.argv.indexOf('--showcase-start') + 1];
   if (!showcaseStart || !Number.isFinite(Date.parse(showcaseStart))) throw new Error('Usage: run-window.ts --showcase-start ISO');
   const paths = await prepareWindow(showcaseStart);
+  const lease=claimSupervisor(join(paths.state,'live-supervisor.lock'));
+  process.once('exit',()=>lease.release());
   MIRROR = paths.mirror; STAGING = paths.staging;
   mkdirSync(MIRROR, { recursive: true });
   mkdirSync(STAGING, { recursive: true });

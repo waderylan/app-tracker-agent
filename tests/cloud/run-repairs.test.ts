@@ -1,3 +1,4 @@
+import { claimSupervisor } from '../../deploy/local/supervisor-lock.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync,readFileSync,rmSync } from 'node:fs';
@@ -30,4 +31,10 @@ test('failed follow-up replaces stale acceptance with a fresh failed stage recei
  const saves:any[]=[];
  await assert.rejects(verifyRecovery([{name:'cloud_recovery',run:()=>({new_boot_id:'new'})},{name:'restored_state',run:()=>{const error:any=Error('private details');error.httpStatus=503;throw error;}}],row=>saves.push(structuredClone(row))));
  const final=saves.at(-1);assert.equal(final.status,'FAIL');assert.ok(final.attempt_id);assert.equal(final.stages[0].detail.new_boot_id,'new');assert.equal(final.stages[1].error.http_status,503);assert.ok(!JSON.stringify(final).includes('private details'));
+});
+
+test('an existing live supervisor prevents a second writer for the same placement',()=>{
+ const directory=mkdtempSync(join(tmpdir(),'a3-supervisor-')),file=join(directory,'lease');
+ try {const first=claimSupervisor(file);assert.throws(()=>claimSupervisor(file),/already alive/);first.release();const resumed=claimSupervisor(file);resumed.release();}
+ finally{rmSync(directory,{recursive:true,force:true});}
 });
