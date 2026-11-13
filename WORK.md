@@ -1,5 +1,12 @@
 # WORK
 
+## V1 restored power and fresh acceptance: November 13, 2026 UTC
+
+- Owner checks in online. Actual Windows readback confirms external power and charging; battery initially reads 7%. Existing v1 operating brief/allowed paths apply. No extra restart, runtime/configuration change, reseed or clock reset.
+- The background recovery reaches ready at 00:43:28Z in 565,342 ms, boot 4ac65936-af1a-44c9-b3ba-fc227212c2fe, unchanged image/generation 103. Independent 00:50Z and 01:00Z polls have Gemma/NIM healthy and zero backlog. All 22 then-delivered live emails are processed with matching classifications.
+- Original scheduled preflight fails only AC power (one of eleven); preserve it as evidence/48h-run/v1-preflight-laptop-return.txt. The real charger connection is new evidence permitting a fresh preflight, rather than repeating an unchanged failure. Fresh v1-preflight-power-restored.txt passes all eleven checks and phase6-run-v1-health-power-restored.json passes nine state checks, including frozen config/memory, tools/jobs, Telegram and duplicate protection.
+- Saved the current checkpoint and updated operating handoff. The earlier scheduled follow-up remains failed; later acceptance does not erase it, the sleep/outage history or identity/access/model-name deferrals. No claim of uninterrupted 48-hour PASS.
+
 ## V1 laptop return: November 13, 2026 UTC
 
 - Owner checks in after returning online. Windows reports SleepTime 23:05:26Z and WakeTime 00:33:36Z; this does not establish all physical network outage bounds. Saved sanitized event fields in evidence/checks/phase6-run-v1-return-power.json.

@@ -1,0 +1,34 @@
+{
+  "ts": "2026-11-13T01:10:15.120Z",
+  "status": "HEALTHY",
+  "checks": {
+    "fresh_preflight": true,
+    "restored_state": true,
+    "external_power": true,
+    "charging": true,
+    "frozen_image": true,
+    "live_processed": true,
+    "normal_poll": true
+  },
+  "power": {
+    "ts": "2026-11-13T01:10:14.3609849Z",
+    "battery_percent": 13,
+    "power": {
+      "PowerOnline": true,
+      "Charging": true,
+      "Discharging": false
+    }
+  },
+  "source": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "103",
+  "boot_id": "4ac65936-af1a-44c9-b3ba-fc227212c2fe",
+  "recovery_elapsed_ms": 565342,
+  "live_delivered": 22,
+  "live_processed": 22,
+  "live_expected": 23,
+  "latest_poll": "2026-11-13T01:00:19.175Z",
+  "original_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "New preflight/state checks pass after external power returns. Earlier scheduled follow-up failed on battery and stays failed; earlier outages, missed checks and admission deferrals remain. No new restart, image/configuration change, reseed or clock reset."
+}

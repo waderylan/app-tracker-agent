@@ -166,3 +166,7 @@
 {"ts":"2026-11-12T22:01:29.730Z","type":"network_reconnection_natural_poll_verified","poll_at":"2026-11-12T22:00:18.167Z","gemma_ok":true,"nim_ok":true,"pending_backlog":0,"ac_power":"not_connected","actual_outage_bounds":null,"clock_changed":false,"runtime_changed":false}
 {"ts":"2026-11-13T00:34:03.493Z","type":"planned_restart_started"}
 {"ts":"2026-11-13T00:36:58.193Z","type":"laptop_return_observed","sleep_time":"2026-11-12T23:05:26.5231625Z","wake_time":"2026-11-13T00:33:36.8449478Z","cloud_stage":"scheduled_recovery_in_progress","simulator_advancing":true,"live_processed":22,"clock_changed":false,"operator_restart":false}
+{"ts":"2026-11-13T00:50:34.780Z","type":"post_restore_poll","after":"2026-11-13T00:43:28.836Z","poll_at":"2026-11-13T00:50:23.566Z","pending_backlog":0}
+{"ts":"2026-11-13T00:52:06.154Z","type":"preflight","label":"restart-latest","native_exit":1,"result":"FAIL"}
+{"ts":"2026-11-13T00:52:06.168Z","type":"operator_task_failed","action":"restart"}
+{"ts":"2026-11-13T01:10:15.128Z","type":"external_power_restored_verification","boot_id":"4ac65936-af1a-44c9-b3ba-fc227212c2fe","preflight":"PASS","restored_state":"PASS","power_online":true,"earlier_failed_preflight_preserved":true,"operator_restart":false,"clock_changed":false}
