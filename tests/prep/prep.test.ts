@@ -51,3 +51,12 @@ test('a first live poll caches prep after its source classification when the clo
   assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='prep_cached').length,1);
  }finally{await f.close();}
 });
+
+test('invalid generated query sets are regenerated before any external search',async()=>{
+ const f=await pollFixture([{...fixtureMail,body:fixtureBodies.technical}]);try{
+  const base=f.nim.complete.bind(f.nim);let generated=0,searches=0;
+  const nim=scriptedClient(req=>req.task==='prep_queries'?{queries:++generated===1?['Fable engineer interview','Python practice']:['Python technical interview','system design practice']}:req.task==='prep_notes'?{notes:'Practice Python and system design.'}:base(req).then(r=>r.value));
+  await f.run({clients:{...f.options.clients,nim},search:{async searchMany(queries){searches++;assert.ok(queries.every(q=>!q.includes('Fable')));return [[]];}}});
+  assert.equal(generated,2);assert.equal(searches,1);assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='prep_cached').length,1);
+ }finally{await f.close();}
+});

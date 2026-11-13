@@ -35,7 +35,7 @@ export function createRouter(options: { clients: { gemma: ModelClient; nim: Mode
         catch { throw new ModelError('invalid_json',{attempts:[...(reply.attempts ?? []),{model:reply.model,outcome:'invalid_json',latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out}]}); }
         health[`${route}_ok`] = true;
         for (const attempt of reply.attempts ?? []) await log(request,route,decision.property,{...fields,...attempt});
-        await log(request,route,decision.property,{...fields,model:reply.model,latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out,confidence:reply.confidence ?? null,escalated:decision.escalated || (reply.confidence !== undefined && threshold !== undefined && reply.confidence < threshold)});
+        await log(request,route,decision.property,{...fields,signals:[...(fields.signals ?? []),...(reply.signals ?? [])],model:reply.model,latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out,confidence:reply.confidence ?? null,escalated:decision.escalated || (reply.confidence !== undefined && threshold !== undefined && reply.confidence < threshold)});
         return reply;
       } catch (error) {
         if (error instanceof CanaryHit) throw error;

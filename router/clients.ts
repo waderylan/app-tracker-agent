@@ -4,7 +4,7 @@ import { isRedacted, type Redacted } from '../pipeline/src/core/redaction.ts';
 
 export type ModelRequest = { task: string; instruction: string; input: string | Redacted; privacy: 'unknown' | 'not_job' | 'job'; schema: any; emailId: string | null; validateValue?: (value: any) => void };
 export type Attempt = { model: string | null; outcome: 'ok' | 'invalid_json' | '429' | 'timeout'; latency_ms: number; tokens_in: number | null; tokens_out: number | null; signals?: string[] };
-export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[] };
+export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[]; signals?:string[] };
 export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply>; probe?(): Promise<boolean> }
 export class ModelError extends Error {
   outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[]; reason?: 'invalid_response_json'|'invalid_json_text'|'output_schema_mismatch'|'invalid_date'|'missing_model_identity'|'json_whitespace_loop';
@@ -88,13 +88,14 @@ export function createNimClient(options: { apiKey: string; model?: string; backu
       const start = performance.now();
       let model: string | null = null;
       let tokens_in: number | null = null, tokens_out: number | null = null;
-      const signals: string[] = [];
+      const signals: string[] = ['requested_model:'+requestedModel];
       try {
         const body = await postJson(endpoint(options.baseUrl ?? 'https://integrate.api.nvidia.com/v1','/chat/completions'),payload,{Authorization:`Bearer ${options.apiKey}`},options.timeoutMs ?? 60000, options.fetcher);
         tokens_in=tokenCount(body?.usage?.prompt_tokens); tokens_out=tokenCount(body?.usage?.completion_tokens);
         const finish=body?.choices?.[0]?.finish_reason;
         if(['stop','length','content_filter','tool_calls'].includes(finish))signals.push(`finish_reason:${finish}`);
         model = modelIdentity(body);
+        if(model!==requestedModel)signals.push('reported_model_differs');
         const content=body.choices?.[0]?.message?.content;
         let value:any;
         try {value=decoded(content,request.schema);}
@@ -102,7 +103,7 @@ export function createNimClient(options: { apiKey: string; model?: string; backu
           if(error instanceof ModelError&&error.reason==='invalid_json_text'&&finish==='length'&&typeof content==='string'&&/\s{64,}$/.test(content))throw new ModelError('invalid_json',{reason:'json_whitespace_loop'});
           throw error;
         }
-        return {value,model,latency_ms:performance.now()-start,tokens_in,tokens_out,attempts};
+        return {value,model,latency_ms:performance.now()-start,tokens_in,tokens_out,attempts,signals};
       } catch (error) {
         const failure = error instanceof ModelError ? error : new ModelError('timeout');
         attempts.push({model,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in,tokens_out,signals:[...signals,...(failure.reason?[failure.reason]:[]),...(failure.status?[`http_${failure.status}`]:[])]});

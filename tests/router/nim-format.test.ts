@@ -85,7 +85,7 @@ test('NIM distinguishes bad JSON, schema mismatch and invalid dates without logg
  for(const [content,reason]of [['{broken','invalid_json_text'],[JSON.stringify({properties:classification}),'output_schema_mismatch'],[JSON.stringify({...classification,deadline:'2026-02-31T18:00:00Z'}),'invalid_date']]){
   const nim=createNimClient({apiKey:'fixture-secret',scan:canaryGuard([]),fetcher:async()=>new Response(JSON.stringify({model:'fixture-nim',choices:[{message:{content},finish_reason:'untrusted private reason'}],usage:{prompt_tokens:120,completion_tokens:35}}))});
   await assert.rejects(()=>nim.complete(request),(error:any)=>{
-   assert.equal(error.reason,reason);assert.equal(error.attempts[0].tokens_out,35);assert.deepEqual(error.attempts[0].signals,[reason]);assert.ok(!JSON.stringify(error.attempts).includes(content));return true;
+   assert.equal(error.reason,reason);assert.equal(error.attempts[0].tokens_out,35);assert.deepEqual(error.attempts[0].signals,['requested_model:nvidia/nemotron-3.5-lightning-30b-a3b','reported_model_differs',reason]);assert.ok(!JSON.stringify(error.attempts).includes(content));return true;
   });
  }
 });
