@@ -42,6 +42,8 @@ test('same-day seed imports and older receipts do not become new daily activity'
  const f=await pollFixture([old]);try{
   await f.run({seeding:true});
   f.time.value=new Date('2026-11-03T02:30:00Z');
+  const record=(await f.store.readAll(['journal'])).find(r=>r.type==='record_created');
+  await f.store.append('journal',{v:1,ts:f.time.now().toISOString(),type:'status_changed',record_id:record.record_id,from:'Offer',to:'Rejected',reason:'label',email_id:null,seeded:true});
   await recap({...f.options,weather});
   const text=(await readFile(f.telegramPath,'utf8')).trim().split('\n').map(line=>JSON.parse(line).text).join('\n');
   assert.match(text,/Applications created: 0/);assert.match(text,/Status changes recorded: 0/);

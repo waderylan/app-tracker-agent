@@ -38,3 +38,11 @@ test('an existing live supervisor prevents a second writer for the same placemen
  try {const first=claimSupervisor(file);assert.throws(()=>claimSupervisor(file),/already alive/);first.release();const resumed=claimSupervisor(file);resumed.release();}
  finally{rmSync(directory,{recursive:true,force:true});}
 });
+
+test('helper children do not inherit incompatible Python paths or expose raw stderr in errors',()=>{
+ const before=process.env.PYTHONPATH;process.env.PYTHONPATH='PRIVATE_PATH_SENTINEL';
+ try {
+  assert.equal(boundedProcess(process.execPath,['-e','console.log(process.env.PYTHONPATH ?? "clean")']).trim(),'clean');
+  assert.throws(()=>boundedProcess(process.execPath,['-e','console.error("PRIVATE_ERROR_SENTINEL");process.exit(2)']),error=>error.exitCode===2&&!JSON.stringify(error).includes('PRIVATE_ERROR_SENTINEL'));
+ }finally{if(before===undefined)delete process.env.PYTHONPATH;else process.env.PYTHONPATH=before;}
+});

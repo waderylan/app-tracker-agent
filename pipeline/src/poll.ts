@@ -36,7 +36,7 @@ export async function poll(options:PollOptions):Promise<any> {
   const journal=await store.readAll(['journal']);const ledger=await store.readAll(['ledger']);const actions=orderedActions(await store.readAll(['actions-gw','actions-poll']));
   const flags=new Set<string>();
   const write=async(stream:any,row:any)=>{await lock.assertOwned();await store.append(stream,row);if(stream==='journal')journal.push(row);if(stream==='ledger')ledger.push(row);if(stream==='actions-poll')actions.push(row);};
-  const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...fields});
+  const entry=(type:string,fields:any,ts=time.now().toISOString())=>({v:1,ts,run_id:runId,type,...(options.seeding?{seeded:true}:{}),...fields});
   const priorHealth=journal.filter(row=>row.type==='poll_summary').at(-1);
   let gemmaChecked=false;
   const router=createRouter({clients:options.clients,clock:time,runId,flagFile:config.paths.flagFile,initialHealth:priorHealth?{gemma_ok:priorHealth.gemma_ok,nim_ok:priorHealth.nim_ok,jev_ok:priorHealth.jev_ok}:undefined,append:row=>{if(row.route==='gemma')gemmaChecked=true;return write('routing-poll',row);}});

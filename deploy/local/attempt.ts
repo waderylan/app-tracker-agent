@@ -14,9 +14,16 @@ import { windowDates } from './window-dates.ts';
 import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth, currentLearnedHash } from './attempt-health.ts';
 
-const directory = join(root, 'evidence/48h-run');
-const manifestFile = join(directory, 'v1-window.json');
-const scratch = join(root, 'scratch/run-v1');
+export function attemptPaths(name:string,base=root) {
+ if(!/^v[1-9][0-9]*$/.test(name))throw Error('Run name must be v1, v2, ...');
+ const directory=join(base,'evidence/48h-run',name==='v1'?'':name),prefix=name==='v1'?'v1-':'';
+ return {directory,prefix,manifest:join(directory,prefix+'window.json'),scratch:join(base,'scratch/run-'+name)};
+}
+const runIndex=process.argv.indexOf('--run'),runName=runIndex<0?'v1':process.argv[runIndex+1];
+const paths=attemptPaths(runName),directory=paths.directory,manifestFile=paths.manifest,scratch=paths.scratch;
+const artifact=(name:string)=>join(directory,paths.prefix+name);
+const seedReceipt=runName==='v1'?join(root,'evidence/checks/phase6-run-v1-seed.json'):artifact('seed.json');
+const health=(label:string,memory?:string)=>deployedHealth(label,memory,{privateDir:scratch,evidenceDir:directory,prefix:runName+'-health-'});
 const project = 'csci-599-hw3';
 const origin = 'https://job-assistant-533271794884.us-west1.run.app';
 const iso = () => new Date().toISOString();
@@ -26,7 +33,7 @@ function save(file: string, row: any) {
   writeFileSync(temp, JSON.stringify(row, null, 2) + '\n'); renameSync(temp, file);
 }
 function event(type: string, fields: any = {}) {
-  appendFileSync(join(directory, 'v1-events.jsonl'), JSON.stringify({ ts: iso(), type, ...fields }) + '\n');
+  appendFileSync(artifact('events.jsonl'), JSON.stringify({ ts: iso(), type, ...fields }) + '\n');
 }
 const pacific = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(ms);
 function lines(file: string): any[] {
@@ -44,7 +51,7 @@ export function startBounds(window: any, now = Date.now()) {
   return { ...window, status: 'RUNNING', actual_start: new Date(now).toISOString(), planned_end: new Date(now + 48 * 3600000).toISOString() };
 }
 function runPreflight(label: string) {
-  const output = join(directory, `v1-preflight-${label}.txt`);
+  const output = artifact(`preflight-${label}.txt`);
   const log = openSync(join(scratch, `preflight-${label}.log`), 'a');
   try {
     try {
@@ -69,8 +76,8 @@ async function observe() {
       expected_history_emails: window.history_emails, processed_emails: new Set(processed.map(row => row.email_id)).size, processed_versions: processed.length,
       seed_health: poll ? { replay_ts: poll.ts, pending_backlog: poll.pending_backlog, gemma_ok: poll.gemma_ok, nim_ok: poll.nim_ok, active_flags: poll.active_flags } : null,
       note: 'Setup/placement pending; operating clock has not started' };
-    appendFileSync(join(directory, 'v1-observations.jsonl'), JSON.stringify(pending) + '\n');
-    save(join(directory, 'v1-latest.json'), pending); event('monitor_pending', { status: window.status }); return;
+    appendFileSync(artifact('observations.jsonl'), JSON.stringify(pending) + '\n');
+    save(artifact('latest.json'), pending); event('monitor_pending', { status: window.status }); return;
   }
   const checks: any[] = [];
   const check = async (name: string, fn: () => any) => {
@@ -131,8 +138,8 @@ async function observe() {
       processed_live: live.filter(row => rows.some(item => item.type === 'email_processed' && item.email_id === row.email_id)).length };
   });
   const latest = { ts: iso(), status: checks.every(row => row.result === 'PASS') ? 'HEALTHY' : 'ATTENTION', checks };
-  appendFileSync(join(directory, 'v1-observations.jsonl'), JSON.stringify(latest) + '\n');
-  save(join(directory, 'v1-latest.json'), latest);
+  appendFileSync(artifact('observations.jsonl'), JSON.stringify(latest) + '\n');
+  save(artifact('latest.json'), latest);
   console.log(JSON.stringify(latest));
   if (!beforeEnd && !window.actual_end) {
     window.actual_end = iso(); window.status = 'OBSERVATION_COMPLETE';
@@ -142,9 +149,9 @@ async function observe() {
   if (Date.now() - previous >= 3600000 || !beforeEnd) {
     const end = window.actual_end ?? iso();
     try {
-      const result = coverage(window.actual_start, end);
-      writeFileSync(join(directory, 'v1-coverage.md'), result.markdown + '\n');
-      save(join(directory, 'v1-coverage.json'), { generated_at: iso(), from: window.actual_start, through: end, partial: beforeEnd, ...result.summary });
+      const result = coverage(window.actual_start, end,join(directory,'planned-restarts.jsonl'));
+      writeFileSync(artifact('coverage.md'), result.markdown + '\n');
+      save(artifact('coverage.json'), { generated_at: iso(), from: window.actual_start, through: end, partial: beforeEnd, ...result.summary });
       writeFileSync(join(scratch, 'coverage-at.txt'), String(Date.now()));
     } catch { event('coverage_failed'); }
   }
@@ -156,11 +163,11 @@ async function live() {
   if (!window.actual_start) {
     // A task can be exercised before admission without launching a simulator or writing a clock.
     if (window.status !== 'READY' || Date.now() < Date.parse(window.placement)) { event('live_pending', { status: window.status }); return; }
-    if (load(join(root, 'evidence/checks/phase6-run-v1-seed.json')).status !== 'PASS') throw Error('No successful seed receipt');
+    if (load(seedReceipt).status !== 'PASS') throw Error('No successful seed receipt');
     const readyAt = Date.parse(window.ready_at);
     if (!Number.isFinite(readyAt) || Date.now() - readyAt > 2 * 3600000) throw Error('Setup verification is stale');
     runPreflight('start');
-    deployedHealth('start');
+    health('start',readFileSync(join(scratch,'memory-before.txt'),'utf8').trim());
     window = startBounds(window); save(manifestFile, window); event('attempt_started', { actual_start: window.actual_start, planned_end: window.planned_end });
   } else if (!canRestart(window)) { throw Error('Attempt is not running'); }
   const log = openSync(join(scratch, 'live-supervisor.log'), 'a');
@@ -183,10 +190,10 @@ async function restart() {
   const label='restart-'+Date.now();
   await verifyRecovery([
     {name:'memory_before',run:()=>{memory=currentLearnedHash();return {sha256:memory};}},
-    {name:'cloud_recovery',run:async()=>{event('planned_restart_started');recovery=await plannedRestart('scheduled');return recovery;}},
+    {name:'cloud_recovery',run:async()=>{event('planned_restart_started');recovery=await plannedRestart('scheduled',undefined,undefined,join(directory,'planned-restarts.jsonl'));return recovery;}},
     {name:'production_poll',run:()=>waitForProductionPoll(recovery.ready_at,false,15*60000)},
     {name:'preflight',run:()=>{runPreflight(label);return {label,boot_id:recovery.new_boot_id};}},
-    {name:'restored_state',run:()=>deployedHealth(label,memory)},
+    {name:'restored_state',run:()=>health(label,memory)},
   ],receipt=>save(join(directory,'recovery-followup-latest.json'),receipt));
   event('planned_restart_verified',{boot_id:recovery.new_boot_id});
   await observe();
@@ -214,7 +221,7 @@ async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: n
 }
 
 async function prepare() {
-  const receipt = join(root, 'evidence/checks/phase6-run-v1-seed.json');
+  const receipt = seedReceipt;
   const until = Date.now() + 10 * 3600000;
   while (!existsSync(receipt)) {
     if (Date.now() >= until) throw Error('Seed completion receipt unavailable after ten hours');
@@ -230,11 +237,13 @@ async function prepare() {
   // Wait for a real post-restore production poll, not the replay summaries.
   await waitForProductionPoll(load(receipt).finished_at, true, 30 * 60000);
   runPreflight('setup');
-  deployedHealth('setup');
+  const memory=currentLearnedHash();
+  const expected=readFileSync(join(scratch,'memory-before.txt'),'utf8').trim();if(memory!==expected)throw Error('Seed changed learned memory');
+  health('setup',expected);
   window.status = 'READY'; window.ready_at = iso(); save(manifestFile, window); event('setup_verified');
   // A late seed keeps its real start time; it never backdates the operating clock.
   if (Date.now() >= Date.parse(window.placement)) {
-    const result = spawnSync('powershell', ['-NoProfile', '-Command', "Start-ScheduledTask -TaskName 'A3-v1-live'"], { encoding: 'utf8', timeout: 30000, windowsHide: true });
+    const result = spawnSync('powershell', ['-NoProfile', '-Command', `Start-ScheduledTask -TaskName 'A3-${runName}-live'`], { encoding: 'utf8', timeout: 30000, windowsHide: true });
     if (result.status !== 0) throw Error('Live task launch failed');
   }
 }
@@ -242,11 +251,23 @@ async function prepare() {
 async function main() {
   mkdirSync(directory, { recursive: true }); mkdirSync(scratch, { recursive: true });
   switch (process.argv[2]) {
+    case 'init': {
+      if(existsSync(manifestFile))throw Error('Run manifest already exists; resume without resetting it');
+      const arg=(name:string)=>process.argv[process.argv.indexOf('--'+name)+1];
+      const placement=arg('placement'),image=arg('image'),source=arg('source');
+      if(!Number.isFinite(Date.parse(placement))||Date.parse(placement)<=Date.now()||!/@sha256:[0-9a-f]{64}$/.test(image)||!source)throw Error('Use future --placement UTC, --image immutable digest and --source revision');
+      const ages=signInAges();if(ages.some(row=>row.days>=MAX_AGE_DAYS))throw Error('Google renewal required');
+      const plan=load(join(root,'simulator/data/plan.json'));
+      writeFileSync(join(scratch,'memory-before.txt'),currentLearnedHash()+'\n');
+      const emails=plan.events.filter(row=>row.kind==='email');
+      save(manifestFile,{version:1,status:'SETUP',placement:new Date(placement).toISOString(),expected_image:image,expected_source:source,history_emails:emails.filter(row=>row.at<plan.showcase.start).length,live_emails:emails.filter(row=>row.at>=plan.showcase.start&&row.at<plan.showcase.end).length});
+      console.log('SETUP only; seed, verify and admit before live operation');break;
+    }
     case 'live': await live(); break;
     case 'observe': await observe(); break;
     case 'restart': await restart(); break;
     case 'prepare': await prepare(); break;
-    default: throw Error('Usage: attempt.ts prepare|live|observe|restart');
+    default: throw Error('Usage: attempt.ts init|prepare|live|observe|restart [--run v2]');
   }
 }
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) main().catch(error => {

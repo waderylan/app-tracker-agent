@@ -103,7 +103,7 @@ const io: RestartIO = {
   },
 };
 
-export async function plannedRestart(note = 'planned', whileStopped?: () => Promise<void> | void, operations: RestartIO = io) {
+export async function plannedRestart(note = 'planned', whileStopped?: () => Promise<void> | void, operations: RestartIO = io,receiptFile?:string) {
   const began = operations.now(), iso = () => new Date(operations.now()).toISOString();
   const record: any = { v: 1, attempt_id:randomUUID(), note, requested_at: iso(), start_attempts: 0 };
   let stage = 'inspect_current_boot', maintenance = 0;
@@ -166,7 +166,7 @@ export async function plannedRestart(note = 'planned', whileStopped?: () => Prom
     record.error_code=error.code ?? (error.name==='TimeoutError'?'HTTP_TIMEOUT':'RECOVERY_FAILED');
     record.result = 'FAIL'; record.failure_stage = stage; record.total_elapsed_ms = operations.now() - began;
     throw Error(`Restart failed during ${stage}; inspect the recorded attempt`);
-  } finally { releaseDeadline();record.probe_timings=probeTimes;record.completed_at = iso(); operations.record(record); }
+  } finally { releaseDeadline();record.probe_timings=probeTimes;record.completed_at = iso(); if(receiptFile){mkdirSync(dirname(receiptFile),{recursive:true});appendFileSync(receiptFile,JSON.stringify(record)+'\n');}else operations.record(record); }
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {

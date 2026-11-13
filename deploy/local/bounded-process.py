@@ -11,7 +11,10 @@ if os.name == 'nt':
     options['creationflags'] = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
 else:
     options['start_new_session'] = True
-child = subprocess.Popen(request['argv'], **options)
+environment=os.environ.copy()
+for key in ['PYTHONHOME','PYTHONPATH']:
+    environment.pop(key,None)
+child = subprocess.Popen(request['argv'], env=environment, **options)
 timed_out = False
 try:
     out, err = child.communicate(timeout=request['timeout_ms'] / 1000)

@@ -1,11 +1,11 @@
-param([Parameter(Mandatory=$true)][datetime]$FirstRun, [Parameter(Mandatory=$true)][datetime]$FirstRestart)
+param([Parameter(Mandatory=$true)][datetime]$FirstRun, [Parameter(Mandatory=$true)][datetime]$FirstRestart,[ValidatePattern('^v[1-9][0-9]*$')][string]$RunName='v1')
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $taskShell = Join-Path $env:WINDIR 'System32\wscript.exe'
 $launcher = Join-Path $PSScriptRoot 'attempt-task.vbs'
 $principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 foreach ($mode in @('live', 'observe', 'restart', 'prepare')) {
-  $action = New-ScheduledTaskAction -Execute $taskShell -Argument "//B //Nologo `"$launcher`" $mode" -WorkingDirectory $repo
+  $action = New-ScheduledTaskAction -Execute $taskShell -Argument "//B //Nologo `"$launcher`" $mode $RunName" -WorkingDirectory $repo
   if ($mode -eq 'live') {
     $trigger = @(New-ScheduledTaskTrigger -Once -At $FirstRun; New-ScheduledTaskTrigger -AtLogOn -User $principal.UserId)
     $limit = New-TimeSpan -Hours 50
@@ -21,6 +21,6 @@ foreach ($mode in @('live', 'observe', 'restart', 'prepare')) {
     $limit = New-TimeSpan -Hours 12
   }
   $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit $limit -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-  Register-ScheduledTask -TaskName "A3-v1-$mode" -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description "CSCI 599 HW3 version-one operating attempt: $mode" -Force | Out-Null
+  Register-ScheduledTask -TaskName "A3-$RunName-$mode" -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description "CSCI 599 HW3 version-one operating attempt: $mode" -Force | Out-Null
 }
-Get-ScheduledTask -TaskName 'A3-v1-*' | Select-Object TaskName, State
+Get-ScheduledTask -TaskName "A3-$RunName-*" | Select-Object TaskName, State

@@ -40,14 +40,13 @@ export function buildCoverage(startIso:string,endIso:string,data:Inputs) {
  const markdown=['# Coverage','',`Window: ${startIso} to ${endIso}.`,'','Nominal ten-minute slots are coverage expectations, not individually diagnosed failed jobs. Startup success is separate from complete follow-up verification.','',`Poll summaries: ${polls.length}; nominal slots: ${expectedPolls}; gaps over 15 minutes: ${gaps.length}.`,...reports.map(r=>`${r.kind}: ${r.sent.length} delivered; ${r.due.length} due.`),'','## Hourly polls','','| Hour UTC | Polls | Nominal slots | Flags |','| --- | --- | --- | --- |',...hours.map(h=>`| ${h.hour} | ${h.polls} | ${h.expected} | ${h.flags.join(', ')||'-'} |`),'','## Boots','','| Boot | UTC | Cause | Healthy |','| --- | --- | --- | --- |',...boots.map(b=>`| ${b.boot} | ${b.at} | ${b.cause} | ${b.healthy} |`),'','## Poll gaps','','| From | To | Minutes |','| --- | --- | --- |',...gaps.map(g=>`| ${g.from} | ${g.to} | ${g.minutes} |`),''].join('\n');
  return {markdown,summary};
 }
-export function coverage(start:string,end:string) {
+export function coverage(start:string,end:string,plannedFile=join(root,'evidence/48h-run/planned-restarts.jsonl')) {
  const days=windowDates(start,end),bucket='gs://csci-599-hw3-agent-state';
  const journal=(prefix:string)=>days.flatMap(day=>{
   try{return gcloud('storage','cat',`${bucket}/${prefix}-${day}.jsonl`,'--project=csci-599-hw3').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line));}
   catch(error:any){if(/matched no objects|No URLs matched|404|not found/i.test(error.stderr ?? ''))return [];throw error;}
  });
  const logs=(filter:string)=>{const rows=JSON.parse(gcloud('logging','read',`resource.type="cloud_run_instance" AND resource.labels.instance_name="job-assistant" AND timestamp>="${start}" AND timestamp<="${end}" AND ${filter}`,'--project=csci-599-hw3','--order=asc','--limit=5000','--format=json'));if(rows.length>=5000)throw Error('Logging export may be truncated; paginate before claiming complete coverage');return rows;};
- const plannedFile=join(root,'evidence/48h-run/planned-restarts.jsonl');
  return buildCoverage(start,end,{journal:journal('journal'),reports:[...journal('briefing'),...journal('recap')],lifecycle:logs('jsonPayload.event:*'),routes:logs('jsonPayload.component="a3-router"'),planned:existsSync(plannedFile)?readFileSync(plannedFile,'utf8').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)):[]});
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

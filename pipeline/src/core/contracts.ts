@@ -15,7 +15,7 @@ const nullable = (schema: any) => Type.Union([schema, Type.Null()]);
 const opt = (schema: any) => Type.Optional(schema);
 const list = (schema = text) => Type.Array(schema);
 const object = (fields: Record<string, any>) => Type.Object(fields, { additionalProperties: false });
-const envelope = { v: Type.Literal(1), ts: timestamp, run_id: opt(text) };
+const envelope = { v: Type.Literal(1), ts: timestamp, run_id: opt(text), seeded: opt(bool) };
 const entry = (type: string, fields: Record<string, any>) => object({ ...envelope, type: Type.Literal(type), ...fields });
 const counts = object(Object.fromEntries(labels.map(label => [label, count])));
 const status = choice(statuses);

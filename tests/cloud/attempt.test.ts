@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canRestart, startBounds } from '../../deploy/local/attempt.ts';
+import { canRestart, startBounds, attemptPaths } from '../../deploy/local/attempt.ts';
 
 test('actual operating clock cannot be backdated, started early, or reset on resume', () => {
   const due = Date.parse('2026-11-11T10:00:00Z');
@@ -22,4 +22,8 @@ test('scheduled restart cannot stop the deployment before admission or after the
   assert.equal(canRestart(running, Date.parse(running.planned_end)), false);
   assert.equal(canRestart({ ...running, status: 'OBSERVATION_COMPLETE' }, now + 1), false);
   assert.equal(canRestart({ status: 'SETUP' }, now), false);
+});
+
+test('a new attempt uses distinct manifests, evidence and private state',()=>{
+ const old=attemptPaths('v1'),next=attemptPaths('v2');assert.notEqual(old.manifest,next.manifest);assert.notEqual(old.scratch,next.scratch);assert.notEqual(old.directory,next.directory);assert.throws(()=>attemptPaths('../v1'));
 });

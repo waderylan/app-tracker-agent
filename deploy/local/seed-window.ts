@@ -10,9 +10,9 @@
 //
 // Needs the simulator sign-in (renew-google.ts age), the private config scratch/sim/config.json,
 // and the owner's authorization for the inbox inserts, which cannot be deleted. Run output goes to scratch/sim/.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join,dirname } from 'node:path';
 import { gcloud } from './gcloud.ts';
 import { root } from './live-agent.ts';
 import { ENV_FILE } from './owner-env.ts';
@@ -67,13 +67,15 @@ function upload(showcaseStart: string) {
   console.log(`archived to archive/${stamp}/, uploaded ${files.length} files`);
 }
 
-export async function seedWindow(showcaseStart: string, dependencies: { prepare: typeof prepareWindow; restart: typeof plannedRestart; seed: typeof seed; upload: typeof upload; memory?: typeof preserveSeedMemory } = { prepare: prepareWindow, restart: plannedRestart, seed, upload, memory: preserveSeedMemory }) {
+export async function seedWindow(showcaseStart: string, dependencies: { prepare: typeof prepareWindow; restart: typeof plannedRestart; seed: typeof seed; upload: typeof upload; memory?: typeof preserveSeedMemory } = { prepare: prepareWindow, restart: plannedRestart, seed, upload, memory: preserveSeedMemory },receiptFile?:string) {
   await dependencies.prepare(showcaseStart);
-  return dependencies.restart('seed-window', async () => { await dependencies.memory?.(join(windowPaths(showcaseStart).state, 'assistant/journal')); dependencies.seed(showcaseStart); dependencies.upload(showcaseStart); });
+  return dependencies.restart('seed-window', async () => { await dependencies.memory?.(join(windowPaths(showcaseStart).state, 'assistant/journal')); dependencies.seed(showcaseStart); dependencies.upload(showcaseStart); },undefined,receiptFile);
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll('\\', '/')}`).href) {
   const showcaseStart = process.argv[process.argv.indexOf('--showcase-start') + 1];
   if (!showcaseStart || !Number.isFinite(Date.parse(showcaseStart))) throw new Error('Usage: seed-window.ts --showcase-start ISO');
-  seedWindow(showcaseStart).catch(error => { console.error(error.message); process.exitCode = 1; });
+  const outIndex=process.argv.indexOf('--out'),output=outIndex>=0?process.argv[outIndex+1]:undefined;
+  if(output&&existsSync(output))throw Error('Seed receipt exists; inspect or resume instead of repeating inserts');
+  seedWindow(showcaseStart,undefined,output?join(dirname(output),'planned-restarts.jsonl'):undefined).then(result=>{const at=process.argv.indexOf('--out');if(at>=0){const output=process.argv[at+1];mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify({status:'PASS',scope:'Seed import/upload and cloud restart only; post-restore poll, memory comparison and preflight remain required',finished_at:new Date().toISOString(),recovery:result},null,2)+'\n');}}).catch(error => { console.error(error.message); process.exitCode = 1; });
 }

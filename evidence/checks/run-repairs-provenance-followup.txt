@@ -1,0 +1,64 @@
+TAP version 13
+# (node:5352) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a hung helper and its descendant are terminated without printing their output
+ok 1 - a hung helper and its descendant are terminated without printing their output
+  ---
+  duration_ms: 5569.0482
+  type: 'test'
+  ...
+# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
+ok 2 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
+  ---
+  duration_ms: 455.0243
+  type: 'test'
+  ...
+# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
+ok 3 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
+  ---
+  duration_ms: 19.6642
+  type: 'test'
+  ...
+# Subtest: an existing live supervisor prevents a second writer for the same placement
+ok 4 - an existing live supervisor prevents a second writer for the same placement
+  ---
+  duration_ms: 244.8718
+  type: 'test'
+  ...
+# Subtest: helper children do not inherit incompatible Python paths or expose raw stderr in errors
+ok 5 - helper children do not inherit incompatible Python paths or expose raw stderr in errors
+  ---
+  duration_ms: 4756.5025
+  type: 'test'
+  ...
+# (node:30420) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
+ok 6 - actual recap covers local-day state, next-day schedule, applied preferences and backlog without cloud non-job text
+  ---
+  duration_ms: 2491.4581
+  type: 'test'
+  ...
+# Subtest: seeding cannot send a briefing or recap or create a daily sent marker
+ok 7 - seeding cannot send a briefing or recap or create a daily sent marker
+  ---
+  duration_ms: 82.6811
+  type: 'test'
+  ...
+# Subtest: same-day seed imports and older receipts do not become new daily activity
+ok 8 - same-day seed imports and older receipts do not become new daily activity
+  ---
+  duration_ms: 3843.2649
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40852.8457
+
+PASS

@@ -50,7 +50,7 @@ async function narrative(router:ReturnType<typeof createRouter>,emails:any[],rec
 }
 export function activityTime(journal:any[]) {
   const sources=new Map(journal.filter(row=>row.type==='mail_seen').map(row=>[row.email_id,row]));
-  return (row:any)=>{const source=row.email_id?sources.get(row.email_id):null;return source?.seeded?NaN:Date.parse(source?.received_at ?? row.ts);};
+  return (row:any)=>{const source=row.email_id?sources.get(row.email_id):null;return row.seeded||source?.seeded?NaN:Date.parse(source?.received_at ?? row.ts);};
 }
 async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>,router:ReturnType<typeof createRouter>,now:Date) {
   const state=await loadReportState(options,store,now),today=dayRange(now),records=[...state.records.values()];
@@ -84,7 +84,7 @@ async function briefingText(options:ReportOptions,store:ReturnType<typeof jsonl>
 }
 async function recapText(options:ReportOptions,store:ReturnType<typeof jsonl>,router:ReturnType<typeof createRouter>,now:Date) {
   const state=await loadReportState(options,store,now),today=dayRange(now),tomorrow=dayRange(now,1),records=[...state.records.values()];
-  const inDay=(row:any)=>Date.parse(row.ts)>=Date.parse(today.since)&&Date.parse(row.ts)<=now.getTime();
+  const inDay=(row:any)=>!row.seeded&&Date.parse(row.ts)>=Date.parse(today.since)&&Date.parse(row.ts)<=now.getTime();
   const at=activityTime(state.journal),activityInDay=(row:any)=>at(row)>=Date.parse(today.since)&&at(row)<=now.getTime();
   const emails=effectiveEmails(state.journal).filter(activityInDay),jobs=emails.filter(e=>e.triage==='job'&&!e.duplicate_of);
   const deadlines=records.flatMap(r=>openDeadlines(r).map(([kind,d])=>({...d,kind,company:r.company,role:r.role}))).filter(d=>Date.parse(d.at)>=Date.parse(tomorrow.since)&&Date.parse(d.at)<Date.parse(tomorrow.until)).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));

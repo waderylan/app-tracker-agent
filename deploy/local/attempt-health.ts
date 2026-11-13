@@ -18,7 +18,7 @@ A3_MEMORY_HASH`, 120000);
 }
 
 // Read actual restored configuration through the gateway, without loading the full CLI.
-export function deployedHealth(label: string, priorMemory?: string) {
+export function deployedHealth(label: string, priorMemory?: string,paths={privateDir:join(root,'scratch/run-v1'),evidenceDir:join(root,'evidence/checks'),prefix:'phase6-run-v1-health-'}) {
   const script = `node --input-type=module <<'A3_ATTEMPT_HEALTH'\n` + String.raw`
 import fs from 'node:fs'; import crypto from 'node:crypto';
 for(const entry of fs.readFileSync('/proc/1/environ','utf8').split('\0')) {
@@ -43,16 +43,16 @@ try {
  console.log('A3_V1_HEALTH='+JSON.stringify({ts:new Date().toISOString(),tools:tools.toolAccess.tools.filter(t=>t.status==='available').map(t=>t.name??t.id),jobs:jobs.jobs.map(j=>({name:j.name,enabled:j.enabled,kind:j.payload?.kind})),channels,duplicate_alerts:duplicateAlerts,learned_sha256:hash(learned),configuration_sha256:hash(JSON.stringify(freeze)),no_fault:!fs.existsSync(config.paths.flagFile),no_replay:config.paths.clockFile===null,primary:oc.agents.defaults.model,jev_disabled:config.jev.gatePassed===false}));
 } finally {client.close()}
 A3_ATTEMPT_HEALTH`;
-  mkdirSync(join(root,'scratch/run-v1'),{recursive:true});
+  mkdirSync(paths.privateDir,{recursive:true});mkdirSync(paths.evidenceDir,{recursive:true});
   const output = onInstance(script, 180000);
   const line = output.split(/\r?\n/).find(line => line.startsWith('A3_V1_HEALTH='));
   if (!line) throw Error('No deployed health receipt');
   const actual = JSON.parse(line.slice('A3_V1_HEALTH='.length));
-  writeFileSync(join(root, `scratch/run-v1/health-${label}-private.json`), JSON.stringify(actual, null, 2));
-  const before = priorMemory ? '' : readFileSync(join(root, 'scratch/run-v1/user-before.md'), 'utf8');
+  writeFileSync(join(paths.privateDir,`health-${label}-private.json`), JSON.stringify(actual, null, 2));
+  const before = priorMemory ? '' : readFileSync(join(paths.privateDir,'user-before.md'), 'utf8');
   const learned = before.slice(before.indexOf('## Learned')).trim();
   const expectedLearned = priorMemory ?? createHash('sha256').update(learned).digest('hex');
-  const freezeFile = join(root, 'scratch/run-v1/frozen-configuration.txt');
+  const freezeFile = join(paths.privateDir,'frozen-configuration.txt');
   const telegram = actual.channels.channelAccounts?.telegram ?? [];
   const checks = {
     tools: actual.tools.length === 11,
@@ -64,7 +64,7 @@ A3_ATTEMPT_HEALTH`;
     no_duplicate_alerts: actual.duplicate_alerts === 0,
   };
   const result = { ts: actual.ts, checks, learned_sha256: actual.learned_sha256, configuration_sha256: actual.configuration_sha256, status: Object.values(checks).every(Boolean) ? 'PASS' : 'FAIL' };
-  writeFileSync(join(root, `evidence/checks/phase6-run-v1-health-${label}.json`), JSON.stringify(result, null, 2) + '\n');
+  writeFileSync(join(paths.evidenceDir,paths.prefix+label+'.json'), JSON.stringify(result, null, 2) + '\n');
   if (result.status !== 'PASS') throw Error('Deployed restored-state check failed; inspect its saved receipt');
   if (!existsSync(freezeFile)) writeFileSync(freezeFile, actual.configuration_sha256 + '\n');
   return result;
