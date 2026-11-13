@@ -5,11 +5,11 @@
 - Request: merge phase/6-run-repairs into main, deploy the merged source to the existing Google Cloud instance, and verify success. No new run, inbox cleanup, simulator delivery or attended identity test is authorized by this step.
 - Allowed paths: docs/DEPLOYMENT.md, WORK.md and evidence/checks/main-deploy-*. Deployment drivers and private configuration/build output stay under scratch/main-deploy/.
 - Acceptance: actual immutable image matches the merged source build; runtime bindings and learned memory are preserved; new boot loads the renewed Google grant; fresh readiness, source checks, production polling, model inference, tools/jobs and Telegram verification pass. Preserve earlier repair and v1 receipts.
-- Review: pending.
+- Review: PASS. Main fast-forwarded to 82164d7; its image, renewed Google grant and all stage checks are verified in evidence/checks/main-deploy-verification.json. No new run was started; historical-source/attended admission dependencies remain. Deployment documentation and sanitized evidence are committed on main after verification.
 
 ## Post-v1 repairs: owner authorization November 13, 2026
 
-- Owner requests prior-agent merge/push, a new worktree from main, implementation of the consolidated repair inventory with one commit per group, and Google consent URLs as the last step. Main fast-forward/push is complete at ab438e6. Work branch: phase/6-run-repairs. No repair branch push/merge is requested.
+- Owner requests prior-agent merge/push, a new worktree from main, implementation of the consolidated repair inventory with one commit per group, and Google consent URLs as the last step. Main fast-forward/push is complete at ab438e6. Work branch: phase/6-run-repairs. This branch was subsequently merged into main under the deployment authorization above.
 - Scope-change plan accepted by the implementation request: L68-L73 in the owning report, statistics, dedupe, recovery and simulator sections. Existing P6-2/P6-3/P6-7/P6-8/P6-9 and P5-8 cover these repairs. No new platform verification claim. Existing owner-attended identities, approvals, publication, process log and recording stay attended.
 - R1 outreach/status: pipeline/src/core/reducer.ts, tests/reducer/, evidence/checks/run-repairs-*. Acceptance: fresh outreach and legacy null-status projection are correct without replacing explicit status history.
 - R1 review: run-repairs-outreach.txt PASS; fresh and legacy outreach retain Applied status and explicit corrections.

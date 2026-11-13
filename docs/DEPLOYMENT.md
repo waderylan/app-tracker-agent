@@ -2,11 +2,15 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
+**Merged-main deployment verified, 2026-11-13T20:42:02.069Z:** image built from main commit `82164d7e41cd6f631c74d439ab7ec909fc907b62` is running at the immutable digest below, generation 117, boot `f274f216-374a-4f93-a2cc-a2c5954c864b`. Rollout readiness completed in 493072 ms. Both public probes return 200; the deployed source hashes match all 91 checked build inputs. Instance bindings, learned memory, shutdown snapshot and restored state are verified. The mounted Google pipeline grant matches the renewed grant and the live keyring matches that mount. Fresh production polling, primary/local inference, tools/jobs, Telegram and duplicate checks pass. [Stage verification](../evidence/checks/main-deploy-verification.json), [rollout](../evidence/checks/main-deploy-rollout.json), [source and Google grant](../evidence/checks/main-deploy-source.json), [preflight](../evidence/checks/main-deploy-preflight.txt).
+
+- Both Google clients renewed on November 13; the pipeline renewal is applied by this boot. No new 48-hour run, seed, inbox cleanup or simulator schedule was started. The earlier repair attempts and interrupted v1 evidence remain separate.
+
 **Post-v1 repair verification, 2026-11-13T19:30:15.549Z:** actual image matches the current resource table, generation 116, boot `9870ea46-7250-41b3-bd3f-4d3333d78e49`. Public startup/readiness return 200; exact deployed source hashes and complete unfiltered status categories pass. The controlled restart completes cloud recovery in 459196 ms and its real post-restore poll, preflight, learned-memory/configuration, Telegram, eleven tools/five jobs and duplicate checks pass. [Deployment/source verification](../evidence/checks/run-repairs-deployment.json), [full recovery](../evidence/checks/run-repairs-recovery-live.json), [preflight](../evidence/checks/run-repairs-preflight-live.txt), [agent statistics trace](../evidence/checks/run-repairs-statistics-live.json).
 
 - The initial repair rehearsal times out at its original twelve-minute limit and remains FAIL; its boot becomes healthy afterward. The successful retest does not replace that failure. [Initial receipt](../evidence/checks/run-repairs-recovery-live-initial.json), [startup stages](../evidence/checks/run-repairs-startup-stages.json).
 - New-attempt preparation is SETUP only under `evidence/48h-run/v2/`; no actual start, new simulator drip, new scheduler or inbox/calendar write occurred. Technical readiness does not waive attended admission checks. Mixed older-run scenario history is detected and blocks admission; see [repair review](../reports/phase6-run-repairs.md).
-- Google consent renewal is the final owner action. Current verification precedes that renewal; a newly stored pipeline grant applies only after a subsequent controlled restart. Current application image and the completed v1 evidence remain separate.
+- This earlier repair verification preceded Google renewal. The merged-main checkpoint above verifies the later boot and renewed grant; completed v1 evidence remains separate.
 
 **V1 closeout verified, November 13, 2026, 17:38Z:** the one-shot `A3-v1-closeout` ran at 03:00 Pacific and completed at 03:07 with native exit zero; Task Scheduler has no next trigger. The [execution receipt](../evidence/checks/phase6-run-v1-closeout-result.json) confirms a completed fresh independent read-only audit and no collection errors, automatic repairs or runtime changes. The [consolidated run summary](../reports/phase6-run-v1-summary.md) contains the incident findings, observed successes, remaining dependencies, owner discussion and finishing prompt. The [window record](../evidence/48h-run/v1-window.json) owns the actual completion; its result remains REVIEW_REQUIRED. The audit does not qualify this interrupted evidence as a clean continuous 48-hour run or admit the next run.
 
@@ -81,13 +85,13 @@ Use [v1 observations](../evidence/48h-run/v1-latest.json) for historical health/
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Branch `phase/6-run-repairs`; application image built from `8681e07`. Later helper/documentation commits do not change that image. |
+| Implementation checkout | Main; application image built from `82164d7`. Later documentation/evidence commits do not change that image. |
 | Current boot verification | See the post-v1 verification checkpoint above and its linked stage receipt. |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a2bca668c47319fe3a1716732ab8190f5d104d0ad965688f74184ed562d21d45
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image. Source readback compares exact deployed bytes with the saved build context, then compares that context with the commit allowing only CRLF-to-LF conversion. Windows build files use CRLF; a raw Git-blob hash alone gives a false mismatch. The readback receipt retains both hashes.

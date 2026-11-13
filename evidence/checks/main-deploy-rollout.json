@@ -1,0 +1,184 @@
+{
+  "source": "82164d7e41cd6f631c74d439ab7ec909fc907b62",
+  "requested_at": "2026-11-13T20:30:24.321Z",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+  "previous_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a2bca668c47319fe3a1716732ab8190f5d104d0ad965688f74184ed562d21d45",
+  "old_boot_id": "9870ea46-7250-41b3-bd3f-4d3333d78e49",
+  "status": "PASS",
+  "observations": [
+    {
+      "at": "2026-11-13T20:30:29.660Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a2bca668c47319fe3a1716732ab8190f5d104d0ad965688f74184ed562d21d45",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": 503,
+        "/readyz": 503
+      }
+    },
+    {
+      "at": "2026-11-13T20:30:45.286Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": 500,
+        "/readyz": 500
+      }
+    },
+    {
+      "at": "2026-11-13T20:31:20.620Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:31:56.117Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:32:31.529Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:33:06.876Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:33:42.205Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:34:17.528Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:34:52.860Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:35:28.207Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:36:03.532Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:36:38.928Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:37:14.255Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:37:49.577Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": "TimeoutError",
+        "/readyz": "TimeoutError"
+      }
+    },
+    {
+      "at": "2026-11-13T20:38:06.315Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": 200,
+        "/readyz": 200
+      }
+    },
+    {
+      "at": "2026-11-13T20:38:21.874Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_RECONCILING",
+      "health": {
+        "/startupz": 200,
+        "/readyz": 200
+      }
+    },
+    {
+      "at": "2026-11-13T20:38:37.393Z",
+      "generation": "117",
+      "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+      "condition": "CONDITION_SUCCEEDED",
+      "health": {
+        "/startupz": 200,
+        "/readyz": 200
+      }
+    }
+  ],
+  "new_boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+  "ready_at": "2026-11-13T20:38:37.393Z",
+  "elapsed_ms": 493072,
+  "configuration_preserved": true
+}

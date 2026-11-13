@@ -1,0 +1,13 @@
+Preflight 2026-11-13T20:40:28.468Z
+2026-11-13T20:40:31.640Z  PASS  Instance running on a pinned image: generation 117, sha256:a55adad180b8...
+2026-11-13T20:40:31.780Z  PASS  Public readiness (/startupz, /readyz): both 200
+2026-11-13T20:40:50.588Z  PASS  Latest boot healthy; no failure events since it started: boot f274f216, healthy 2026-11-13T20:37:58.079447Z
+2026-11-13T20:41:00.635Z  PASS  Grader access: Serve route live and tailnet URL answers: route present, URL 200
+2026-11-13T20:41:13.745Z  PASS  Grader access announced by the latest boot: https://a3-agent.tail2e3666.ts.net
+2026-11-13T20:41:23.716Z  PASS  Cloud to laptop Gemma inference over the tunnel: gemma4:e4b, completed inference, 420 ms
+2026-11-13T20:41:24.607Z  PASS  Laptop: Ollama lists the model and power is connected: on AC power
+2026-11-13T20:41:26.053Z  PASS  Tailscale: agent machine online, HTTPS enabled, tcp:443 grant present: machine a3-agent
+2026-11-13T20:41:32.776Z  PASS  Latest poll completed without source or auth failures: latest 2026-11-13T20:40:18.824Z
+2026-11-13T20:41:33.351Z  PASS  Google sign-ins younger than 4 days (pipeline and simulator): both fresh
+2026-11-13T20:41:52.474Z  PASS  Current primary-model inference succeeds without fallback: session agent:main:check-4f04637f-122a-45eb-9d15-27e1b77c8dec, request 89267399-12d0-4209-88ec-c7c39e621641, openai/gpt-5.6-sol, no fallback
+PASS

@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-11-13T20:42:14.979Z",
+  "events": [
+    {
+      "timestamp": "2026-11-13T20:30:33.595237Z",
+      "event": "shutdown_complete",
+      "boot_id": "9870ea46-7250-41b3-bd3f-4d3333d78e49"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:00.326451Z",
+      "event": "state_restored",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:00.436628Z",
+      "event": "runtime_probe",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:00.565218Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "configuration"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:01.766324Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "google_credentials"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:02.725953Z",
+      "event": "google_credentials_ready",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:02.835562Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "tailscale"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:05.674359Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "config_validation"
+    },
+    {
+      "timestamp": "2026-11-13T20:33:05.820641Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "gateway_startup"
+    },
+    {
+      "timestamp": "2026-11-13T20:35:28.034761Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "background_jobs"
+    },
+    {
+      "timestamp": "2026-11-13T20:35:28.434719Z",
+      "event": "runtime_probe",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:36:01.731816Z",
+      "event": "background_job_inventory",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:36:01.931669Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "session_creation"
+    },
+    {
+      "timestamp": "2026-11-13T20:36:21.904389Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "effective_tools"
+    },
+    {
+      "timestamp": "2026-11-13T20:36:24.331978Z",
+      "event": "effective_tool_inventory",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:36:24.700620Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "oauth_inference"
+    },
+    {
+      "timestamp": "2026-11-13T20:37:53.901472Z",
+      "event": "oauth_probe_result",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "status": "ok"
+    },
+    {
+      "timestamp": "2026-11-13T20:37:54.231557Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "maintenance_jobs"
+    },
+    {
+      "timestamp": "2026-11-13T20:37:56.701401Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "pipeline_jobs"
+    },
+    {
+      "timestamp": "2026-11-13T20:37:57.732936Z",
+      "event": "startup_step",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b",
+      "stage": "isolation_report"
+    },
+    {
+      "timestamp": "2026-11-13T20:37:58.079447Z",
+      "event": "healthy",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:37:58.455058Z",
+      "event": "grader_access_ready",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    },
+    {
+      "timestamp": "2026-11-13T20:38:12.200779Z",
+      "event": "cloud_probes_complete",
+      "boot_id": "f274f216-374a-4f93-a2cc-a2c5954c864b"
+    }
+  ]
+}
