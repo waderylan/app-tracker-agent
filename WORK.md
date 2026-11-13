@@ -1,5 +1,12 @@
 # WORK
 
+## V1 laptop return: November 13, 2026 UTC
+
+- Owner checks in after returning online. Windows reports SleepTime 23:05:26Z and WakeTime 00:33:36Z; this does not establish all physical network outage bounds. Saved sanitized event fields in evidence/checks/phase6-run-v1-return-power.json.
+- Original simulator worker pair remains alive and advances. All 22 delivered live emails are processed with matching classification; the 00:30Z cloud poll has zero backlog/NIM healthy but Gemma unavailable. Local Ollama/Tailscale respond.
+- Existing scheduled restart enters at 00:34Z after wake and is reconciling at the 00:36Z check, frozen image unchanged, generation 103. Preserve pending readiness/full follow-up; no operator restart, runtime/configuration change, duplicate simulator, reseed or clock reset. Battery is 50% at initial return. Delayed entry cause remains unestablished.
+- Existing v1 brief/allowed paths apply. Evidence: evidence/checks/phase6-run-v1-return-*.json. Handoff updated with current maintenance state; original gaps and admission deferrals remain. No completed-recovery or uninterrupted-48-hour PASS is claimed.
+
 ## V1 network reconnection observation: November 12, 2026
 
 - Owner reports hotspot use while driving, then Wi-Fi loss and reconnection. Preserve the original clock, runtime and earlier gaps. Actual disconnection bounds are unavailable; poll observations do not establish exact physical outage times.

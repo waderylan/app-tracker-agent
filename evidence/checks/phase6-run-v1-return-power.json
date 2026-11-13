@@ -1,0 +1,37 @@
+{
+  "ts": "2026-11-13T00:35:47.1666933Z",
+  "power_events_since_local_1400": [
+    {
+      "ts": "2026-11-13T00:33:40.6685266Z",
+      "provider": "Microsoft-Windows-Power-Troubleshooter",
+      "id": 1,
+      "data": {
+        "TargetState": "5",
+        "WakeTime": "2026-11-13T00:33:36.8449478Z",
+        "SleepTime": "2026-11-12T23:05:26.5231625Z",
+        "EffectiveState": "5",
+        "WakeSourceType": "0"
+      }
+    },
+    {
+      "ts": "2026-11-12T23:05:30.8815166Z",
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "id": 107,
+      "data": {
+        "EffectiveState": "5",
+        "TargetState": "5"
+      }
+    },
+    {
+      "ts": "2026-11-12T23:05:28.6291619Z",
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "id": 42,
+      "data": {
+        "TargetState": "5",
+        "EffectiveState": "5",
+        "Reason": "13"
+      }
+    }
+  ],
+  "limits": "Windows sleep/wake event data; exact network outage bounds remain unknown"
+}

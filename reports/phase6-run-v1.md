@@ -1,5 +1,7 @@
 # Version-one operating attempt
 
+- Laptop return at 00:36Z November 13: Windows sleep/wake bounds are retained; simulator advances with 22 delivered/processed matching live sources. Cloud polls continued with zero backlog and local Gemma unavailable. The existing background restart is currently reconciling on the same image; full recovery remains pending. [Return observation](../evidence/checks/phase6-run-v1-return-checkpoint.json).
+
 - Reconnection verified by 22:00Z on November 12: actual cloud-to-laptop Gemma inference and restored-state checks pass without intervention. The independent 22:00:18Z production poll has Gemma/NIM healthy and zero backlog; nine earlier Gemma-unavailable observations span 20:10Z-21:50Z. All 22 delivered live emails are processed with matching classifications. The 19:45Z planned recovery meets its bound but its transport-failed follow-up stays incomplete. Battery operation remains flagged. [Reconnection evidence](../evidence/checks/phase6-run-v1-reconnect-progress.json), [current operating handoff](../docs/DEPLOYMENT.md).
 
 - Owner authority: PRODUCT_SPEC L67. Branch `phase/6-run-v1`, based on the verified pre-run branch; main remains untouched. Runtime source `91ebfc5`; image and actual bounds are owned by [the window record](../evidence/48h-run/v1-window.json). No push or merge.

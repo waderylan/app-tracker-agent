@@ -1,0 +1,71 @@
+{
+  "ts": "2026-11-13T00:36:58.175Z",
+  "status": "SCHEDULED_RECOVERY_IN_PROGRESS",
+  "actual_image_matches": true,
+  "generation": "103",
+  "cloud_condition": {
+    "type": "Running",
+    "state": "CONDITION_RECONCILING",
+    "message": "Waiting for instance to start.",
+    "lastTransitionTime": "2026-11-13T00:35:32.987383Z"
+  },
+  "health": [
+    {
+      "path": "/startupz",
+      "http_status": 500
+    },
+    {
+      "path": "/readyz",
+      "http_status": 500
+    }
+  ],
+  "local": {
+    "http_status": 200,
+    "gemma_installed": true
+  },
+  "tailscale": {
+    "backend_state": "Running",
+    "self_online": true
+  },
+  "windows_reported_sleep": {
+    "sleep_time": "2026-11-12T23:05:26.5231625Z",
+    "wake_time": "2026-11-13T00:33:36.8449478Z",
+    "effective_state": "5"
+  },
+  "simulator_cursor": "2026-11-13T00:34:41.626Z",
+  "live_delivered": 22,
+  "live_processed": 22,
+  "all_classifications_match": true,
+  "last_premaintenance_poll": {
+    "v": 1,
+    "ts": "2026-11-13T00:30:23.186Z",
+    "run_id": "7323db3d-0579-455e-b44f-562935e7ea67",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": false,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "gemma_unreachable",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "battery_percent_at_initial_check": 50,
+  "limits": "Background scheduled restart enters at 00:34Z after wake; exact reason for delayed entry is unestablished. Image unchanged; no operator restart, clock reset, reseed or duplicate simulator. Current local reachability is not post-restart cloud inference or a passing full follow-up. Exact network outage bounds are unknown; interrupted-continuity qualification remains."
+}

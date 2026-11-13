@@ -1,0 +1,200 @@
+{
+  "ts": "2026-11-13T00:34:42.293Z",
+  "cursor": "2026-11-13T00:34:41.626Z",
+  "live_delivered": 22,
+  "live_processed": 22,
+  "live_expected": 23,
+  "all_classifications_match": true,
+  "live": [
+    {
+      "email_id": "2c703bafcafc6349",
+      "planned_at": "2026-11-11T11:00:00.000Z",
+      "delivered_at": "2026-11-11T11:00:04.802Z",
+      "processed_at": "2026-11-11T11:00:43.433Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "674a6ced9cc93ece",
+      "planned_at": "2026-11-11T12:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:00.880Z",
+      "processed_at": "2026-11-11T17:30:25.351Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "48963e7ebb7040b7",
+      "planned_at": "2026-11-11T13:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:02.683Z",
+      "processed_at": "2026-11-11T17:30:32.220Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "d2a863988a9db0a5",
+      "planned_at": "2026-11-11T15:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:05.524Z",
+      "processed_at": "2026-11-11T17:30:33.997Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "450f0d624a92216a",
+      "planned_at": "2026-11-11T15:13:00.000Z",
+      "delivered_at": "2026-11-11T17:25:07.062Z",
+      "processed_at": "2026-11-11T17:30:36.316Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "b66419bcc529f46d",
+      "planned_at": "2026-11-11T16:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:08.887Z",
+      "processed_at": "2026-11-11T17:30:38.889Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "419c3739ef269097",
+      "planned_at": "2026-11-11T17:00:00.000Z",
+      "delivered_at": "2026-11-11T17:25:11.428Z",
+      "processed_at": "2026-11-11T17:30:41.551Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "f7e5d162fec3b62e",
+      "planned_at": "2026-11-11T17:16:00.000Z",
+      "delivered_at": "2026-11-11T17:25:13.392Z",
+      "processed_at": "2026-11-11T17:30:44.144Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "7102fb3c914deb88",
+      "planned_at": "2026-11-11T18:00:00.000Z",
+      "delivered_at": "2026-11-11T18:00:02.725Z",
+      "processed_at": "2026-11-11T18:00:28.988Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "5071f881024bbec8",
+      "planned_at": "2026-11-11T19:00:00.000Z",
+      "delivered_at": "2026-11-11T19:00:02.730Z",
+      "processed_at": "2026-11-11T19:00:19.891Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "3c7a84991df882d8",
+      "planned_at": "2026-11-11T20:00:00.000Z",
+      "delivered_at": "2026-11-11T20:00:02.583Z",
+      "processed_at": "2026-11-11T21:44:30.232Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "c229e71456bedd37",
+      "planned_at": "2026-11-11T20:35:00.000Z",
+      "delivered_at": "2026-11-11T20:35:02.703Z",
+      "processed_at": "2026-11-11T21:44:32.523Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "2d4631eceffc952d",
+      "planned_at": "2026-11-12T01:21:00.000Z",
+      "delivered_at": "2026-11-12T01:21:02.891Z",
+      "processed_at": "2026-11-12T01:30:35.575Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "a7e90db1731d7fae",
+      "planned_at": "2026-11-12T02:51:00.000Z",
+      "delivered_at": "2026-11-12T02:51:03.016Z",
+      "processed_at": "2026-11-12T03:00:40.802Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "b90bd7c47d48089b",
+      "planned_at": "2026-11-12T04:16:00.000Z",
+      "delivered_at": "2026-11-12T04:16:02.578Z",
+      "processed_at": "2026-11-12T04:20:32.736Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "0cebb3d3cdbf2508",
+      "planned_at": "2026-11-12T05:06:00.000Z",
+      "delivered_at": "2026-11-12T05:06:03.021Z",
+      "processed_at": "2026-11-12T05:10:20.855Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "51f06f22fa22f007",
+      "planned_at": "2026-11-12T10:09:00.000Z",
+      "delivered_at": "2026-11-12T10:09:02.230Z",
+      "processed_at": "2026-11-12T10:10:52.908Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "3d7657d1dbb3b8f7",
+      "planned_at": "2026-11-12T11:23:00.000Z",
+      "delivered_at": "2026-11-12T11:23:02.820Z",
+      "processed_at": "2026-11-12T11:30:26.759Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "a0226c195ed71e81",
+      "planned_at": "2026-11-12T12:16:00.000Z",
+      "delivered_at": "2026-11-12T12:16:02.608Z",
+      "processed_at": "2026-11-12T12:20:26.520Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "edd7377bd90b61b0",
+      "planned_at": "2026-11-12T17:11:00.000Z",
+      "delivered_at": "2026-11-12T17:11:02.618Z",
+      "processed_at": "2026-11-12T17:20:25.719Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "51621f8220a66564",
+      "planned_at": "2026-11-12T17:51:00.000Z",
+      "delivered_at": "2026-11-12T17:51:02.496Z",
+      "processed_at": "2026-11-12T18:00:29.593Z",
+      "classification_matches": true
+    },
+    {
+      "email_id": "f28f2bbe30e276ef",
+      "planned_at": "2026-11-12T19:00:00.000Z",
+      "delivered_at": "2026-11-12T19:00:02.707Z",
+      "processed_at": "2026-11-12T19:00:20.065Z",
+      "classification_matches": true
+    }
+  ],
+  "last_poll": {
+    "v": 1,
+    "ts": "2026-11-13T00:30:23.186Z",
+    "run_id": "7323db3d-0579-455e-b44f-562935e7ea67",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": false,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "gemma_unreachable",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "gemma_unavailable_after_restart": {
+    "polls": 23,
+    "first": "2026-11-12T20:10:25.969Z",
+    "last": "2026-11-13T00:30:23.186Z"
+  },
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "Observed poll failures do not establish exact laptop offline bounds. Preserve all earlier interruptions; no uninterrupted 48-hour PASS."
+}

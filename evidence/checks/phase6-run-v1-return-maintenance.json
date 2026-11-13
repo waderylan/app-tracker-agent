@@ -1,0 +1,111 @@
+{
+  "ts": "2026-11-13T00:36:00.150Z",
+  "owner_report": "Back online checking in; current network type unspecified",
+  "network_claim": "Successful probes establish connectivity only at their check times; previous hotspot use is historical owner context",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "103",
+  "terminal_condition": {
+    "type": "Running",
+    "state": "CONDITION_RECONCILING",
+    "message": "Waiting for instance to start.",
+    "lastTransitionTime": "2026-11-13T00:35:32.987383Z"
+  },
+  "health": [
+    {
+      "path": "/startupz",
+      "http_status": 500
+    },
+    {
+      "path": "/readyz",
+      "http_status": 500
+    }
+  ],
+  "local": {
+    "http_status": 200,
+    "gemma_installed": true
+  },
+  "tailscale": {
+    "backend_state": "Running",
+    "self_online": true
+  },
+  "observation": {
+    "ts": "2026-11-13T00:33:58.625Z",
+    "status": "ATTENTION",
+    "checks": [
+      {
+        "name": "google_age",
+        "result": "PASS",
+        "detail": [
+          {
+            "client": "pipeline",
+            "created_at": "2026-11-09T22:57:31Z",
+            "days": 3.0055076967592593
+          },
+          {
+            "client": "simulator",
+            "created_at": "2026-11-09T22:59:02Z",
+            "days": 3.004495902777778
+          }
+        ]
+      },
+      {
+        "name": "cloud_credentials",
+        "result": "PASS",
+        "detail": "available"
+      },
+      {
+        "name": "running_image",
+        "result": "PASS",
+        "detail": {
+          "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+          "generation": "100"
+        }
+      },
+      {
+        "name": "/startupz",
+        "result": "PASS",
+        "detail": 200
+      },
+      {
+        "name": "/readyz",
+        "result": "PASS",
+        "detail": 200
+      },
+      {
+        "name": "local_model",
+        "result": "PASS",
+        "detail": "gemma4:e4b installed"
+      },
+      {
+        "name": "ac_power",
+        "result": "FAIL"
+      },
+      {
+        "name": "production_poll",
+        "result": "FAIL"
+      },
+      {
+        "name": "simulator_progress",
+        "result": "PASS",
+        "detail": {
+          "cursor": "2026-11-13T00:33:58.140Z",
+          "delivered_live": 22,
+          "expected_live": 23,
+          "processed_live": 22
+        }
+      }
+    ]
+  },
+  "latest_completed_restart": {
+    "requested_at": "2026-11-12T19:45:10.364Z",
+    "ready_at": "2026-11-12T19:52:56.804Z",
+    "boot_id": "25dd3481-90f6-44e9-85f2-09b154146b69",
+    "recovery_elapsed_ms": 466440,
+    "result": "PASS",
+    "full_followup_verified": false
+  },
+  "original_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "No uninterrupted-coverage claim. No additional restart, configuration change, simulator launch or test-account write by this check."
+}
