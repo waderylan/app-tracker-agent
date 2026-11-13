@@ -1,5 +1,12 @@
 # WORK
 
+## V1 final email and nighttime reconnection: November 13, 2026 UTC
+
+- Owner returns online. At the 07:10Z check all 23 planned live emails are delivered and processed with matching classifications. The independent 07:10:17Z production poll has Gemma/NIM healthy and zero backlog. Cloud-to-laptop tags request passes in 157 ms; image remains frozen, generation 106.
+- Windows reports SleepTime 05:45:13Z and WakeTime 07:07:42Z (21:45-23:07 Pacific). Existing worker pair remains alive. The 20:45 scheduled task fails at 07:07Z in currentLearnedHash/onInstance before planned_restart_started; it never enters cloud stop/start. Exact preceding host-read timeout cause is unmeasured. Preserve the missed/failed scheduled check and laptop availability gap.
+- Battery is 93%, external power disconnected. Do not turn this into an all-green power result. New checkpoint, power evidence and native source comparison saved under evidence/checks/phase6-run-v1-night-return-*.json. Current handoff updated. No code/configuration fix, extra restart, reseed, approval or clock reset; independent audit still precedes repairs.
+- Audit note from static source inspection, not an observed failure yet: attempt.ts observe reads only yesterday/today journal files. This 48-hour window touches three Pacific dates at midnight; its processed-live display can then omit day-one receipts. Final source reconciliation/export must enumerate every date in the actual window, as coverage.ts already does. Do not interpret a later rolling-window count drop as lost processing. No running-helper change is made.
+
 ## V1 owner browser statistics review: November 13, 2026 UTC
 
 - Follow-up explicit all-time prompt produces an actual jobs_stats call with empty arguments. Tool and visible reply agree on 189 tracked records, 82 active, 67 ghosted and 30.16% response rate. Status categories sum to 178, leaving eleven records unaccounted for by those categories. This gap exists in the tool data; record it for independent audit without assuming a cause or changing definitions. Evidence: evidence/checks/phase6-run-v1-browser-alltime-stats.json.

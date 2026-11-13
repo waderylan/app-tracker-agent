@@ -1,0 +1,66 @@
+{
+  "ts": "2026-11-13T07:12:11.115Z",
+  "status": "RECOVERED_ON_BATTERY",
+  "checks": {
+    "all_live_delivered": true,
+    "all_live_processed": true,
+    "all_classifications_match": true,
+    "normal_poll": true,
+    "cloud_to_laptop_transport": true,
+    "frozen_image": true
+  },
+  "live_delivered": 23,
+  "live_processed": 23,
+  "live_expected": 23,
+  "final_email": {
+    "email_id": "fbea89bcfa6c24cd",
+    "planned_at": "2026-11-13T04:19:00.000Z",
+    "delivered_at": "2026-11-13T04:19:01.703Z",
+    "processed_at": "2026-11-13T04:20:30.436Z",
+    "classification_matches": true
+  },
+  "last_poll": {
+    "v": 1,
+    "ts": "2026-11-13T07:10:17.716Z",
+    "run_id": "80dee421-a7b2-45a9-a84d-90fc3140595d",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "source": "91ebfc5",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:3eb22ba4915e10b0cde072a50b1b6a64f9a6c4bd654faddf5c7469cbb791760c",
+  "generation": "106",
+  "sleep_time": "2026-11-13T05:45:13.4317437Z",
+  "wake_time": "2026-11-13T07:07:42.7425492Z",
+  "power_online": false,
+  "battery_percent_at_check": 93,
+  "failed_restart_check": {
+    "at": "2026-11-13T07:07:45.745Z",
+    "stage": "currentLearnedHash before planned_restart_started",
+    "error": "Instance command failed or timed out",
+    "cloud_stop_not_reached": true,
+    "root_cause": "Exact host-read delay/timeout cause is unmeasured; retained sleep/wake interval does not explain all elapsed time"
+  },
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "limits": "Recovered natural polling after reconnection; AC-power check remains failed. All earlier gaps and failed checks remain. No new restart, code/configuration repair, reseed, approval or clock reset before the requested independent audit."
+}

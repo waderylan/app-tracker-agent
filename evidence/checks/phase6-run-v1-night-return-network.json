@@ -1,0 +1,27 @@
+{
+  "ts": "2026-11-13T07:09:26.237Z",
+  "owner_report": "Laptop lost Wi-Fi and is now reconnected; outage bounds unspecified",
+  "laptop": {
+    "backend": "Running",
+    "online": true,
+    "cloud_peers": [
+      {
+        "online": true,
+        "active": true,
+        "last_seen": "0001-01-01T00:00:00Z"
+      }
+    ],
+    "serve_tcp_11434": {
+      "TCPForward": "127.0.0.1:11434"
+    }
+  },
+  "cloud": {
+    "ts": "2026-11-13T07:09:27.118Z",
+    "forwarder": {
+      "http_status": 200,
+      "gemma_present": true,
+      "elapsed_ms": 157
+    }
+  },
+  "limits": "Read-only tags request, not inference or a successful production poll. No network configuration, process, runtime or clock change."
+}

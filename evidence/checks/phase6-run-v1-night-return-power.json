@@ -1,0 +1,36 @@
+{
+  "ts": "2026-11-13T07:09:19.0367272Z",
+  "events": [
+    {
+      "ts": "2026-11-13T07:07:44.3378450Z",
+      "provider": "Microsoft-Windows-Power-Troubleshooter",
+      "id": 1,
+      "data": {
+        "TargetState": "5",
+        "WakeTime": "2026-11-13T07:07:42.7425492Z",
+        "SleepTime": "2026-11-13T05:45:13.4317437Z",
+        "EffectiveState": "5"
+      }
+    },
+    {
+      "ts": "2026-11-13T05:45:20.6869443Z",
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "id": 107,
+      "data": {
+        "EffectiveState": "5",
+        "TargetState": "5"
+      }
+    },
+    {
+      "ts": "2026-11-13T05:45:16.3803870Z",
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "id": 42,
+      "data": {
+        "TargetState": "5",
+        "EffectiveState": "5",
+        "Reason": "13"
+      }
+    }
+  ],
+  "limits": "Windows power records do not establish exact network outage bounds"
+}

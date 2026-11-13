@@ -1,5 +1,7 @@
 # Version-one operating attempt
 
+- Night reconnection: all 23 live emails complete with matching classifications. The 07:10Z natural poll restores Gemma/NIM health and zero backlog after the recorded 21:45-23:07 Pacific Windows sleep interval. The 20:45 scheduled restart check fails before cloud stop/start; the cloud image/generation remains unchanged. Battery operation remains flagged. [Night checkpoint](../evidence/checks/phase6-run-v1-night-return-checkpoint.json). Earlier failures and original bounds remain; no repairs before independent audit.
+
 - Latest evening checkpoint: current behavior recovered after a failed, late scheduled restart. [Incident timeline and cause limits](#november-12-evening-late-scheduled-recovery). Original image/bounds and failed results remain.
 
 - Recurring terminal flashes: native events trace the five-minute popup to Windows Terminal opening before the scheduled PowerShell launcher hides itself. A windowless outer launcher fixes the actual observer run and next automatic observation interval; separate lifecycle capture verifies a complete task execution. Task definitions outside actions, workers, runtime image and original clock are unchanged. The initially missed capture stays recorded. [Native acceptance](../evidence/checks/phase6-run-v1-popup-checkpoint.json), [operating handoff](../docs/DEPLOYMENT.md).
