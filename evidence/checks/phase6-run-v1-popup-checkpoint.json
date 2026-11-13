@@ -1,0 +1,55 @@
+{
+  "ts": "2026-11-13T01:30:37.7868992Z",
+  "checks": {
+    "baseline_popup_reproduced": true,
+    "same_task_retest_no_window_events": true,
+    "natural_tick_no_window_events_during_execution": true,
+    "natural_tick_inside_probe": true,
+    "natural_tick_exit_zero": true,
+    "fresh_health": true,
+    "non_action_definitions_unchanged": true,
+    "same_clock": true,
+    "original_workers": true,
+    "full_task_exit_zero": true,
+    "full_task_lifecycle_captured": true,
+    "full_task_no_window_events": true
+  },
+  "status": "PASS",
+  "root_cause": "Scheduled PowerShell console activation precedes its -WindowStyle Hidden argument; Windows Terminal host opens before the shell hides itself",
+  "rejected_hypothesis": "Controlled hidden Node signInAges created no visible gog console; no credential-reader change",
+  "natural_tick_start": "2026-11-13T01:29:12.0000000Z",
+  "natural_tick_completed": "2026-11-13T01:29:17.482Z",
+  "periodic_events_during_execution": [],
+  "other_periodic_events": [
+    {
+      "event": "show",
+      "pid": 31192,
+      "parent_pid": 15972,
+      "name": "powershell.exe",
+      "class": "PseudoConsoleWindow",
+      "observed_at": 1794533378.101
+    }
+  ],
+  "other_events_limit": "The retained PowerShell PseudoConsoleWindow event occurs after the automatic observation marker and has WindowsTerminal as parent. Exact task exit was not recorded by that periodic capture; no source attribution is claimed for this event. Separate exact task-lifecycle capture spans before launch through Task Scheduler Ready/exit zero, with no window events.",
+  "workers": [
+    {
+      "ProcessId": 13412,
+      "ParentProcessId": 17224
+    },
+    {
+      "ProcessId": 20124,
+      "ParentProcessId": 13412
+    }
+  ],
+  "actual_start": "2026-11-11T10:09:45.329Z",
+  "planned_end": "2026-11-13T10:09:45.329Z",
+  "runtime_changed": false,
+  "limits": "Before/after actual task launches reproduce and resolve the popup. The periodic capture covers automatic launch through its observation marker; a separate exact task-lifecycle capture verifies a complete execution. All raw console events outside the observation interval and the initial timing failure remain. Triggers, principals, limits, overlap, workers, image and clock stay unchanged.",
+  "full_task_lifecycle": {
+    "from": "2026-11-13T01:32:10.9340986Z",
+    "started": "2026-11-13T01:32:10.0000000Z",
+    "completed": "2026-11-13T01:32:16.7954390Z",
+    "exit": 0,
+    "state": "Ready"
+  }
+}

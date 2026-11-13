@@ -1,0 +1,53 @@
+{
+  "ts": "2026-11-13T01:22:18Z",
+  "mode": "actual scheduled observer",
+  "native_exit": 0,
+  "elapsed_seconds": 18.017,
+  "sample_interval_ms": 10,
+  "samples": 568,
+  "owned_gog": [],
+  "visible_gog_consoles": 0,
+  "window_events": [
+    {
+      "event": "show",
+      "pid": 15972,
+      "parent_pid": 1724,
+      "name": "WindowsTerminal.exe",
+      "class": "Windows.UI.Composition.DesktopWindowContentBridge",
+      "observed_at": 1794532921.393
+    },
+    {
+      "event": "show",
+      "pid": 15972,
+      "parent_pid": 1724,
+      "name": "WindowsTerminal.exe",
+      "class": "CASCADIA_HOSTING_WINDOW_CLASS",
+      "observed_at": 1794532921.439
+    },
+    {
+      "event": "show",
+      "pid": 15972,
+      "parent_pid": 1724,
+      "name": "WindowsTerminal.exe",
+      "class": "DRAG_BAR_WINDOW_CLASS",
+      "observed_at": 1794532921.449
+    },
+    {
+      "event": "show",
+      "pid": 30404,
+      "parent_pid": 3648,
+      "name": "powershell.exe",
+      "class": "PseudoConsoleWindow",
+      "observed_at": 1794532921.487
+    },
+    {
+      "event": "hide",
+      "pid": 30404,
+      "parent_pid": 3648,
+      "name": "powershell.exe",
+      "class": "PseudoConsoleWindow",
+      "observed_at": 1794532921.596
+    }
+  ],
+  "limits": "Uses native show/hide events for console process names; no window titles/content. Console attachment checks controlled descendants only. Task mode invokes the existing overlap-protected observer without changing its definition."
+}

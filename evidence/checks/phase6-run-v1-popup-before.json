@@ -1,0 +1,27 @@
+{
+  "ts": "2026-11-13T01:21:00Z",
+  "native_exit": 0,
+  "elapsed_seconds": 0.528,
+  "sample_interval_ms": 10,
+  "samples": 17,
+  "owned_gog": [
+    {
+      "pid": 26056,
+      "parent_pid": 32076,
+      "name": "gog.exe",
+      "samples": 5,
+      "console_attached": true,
+      "visible_console": false
+    },
+    {
+      "pid": 23436,
+      "parent_pid": 32076,
+      "name": "gog.exe",
+      "samples": 5,
+      "console_attached": true,
+      "visible_console": false
+    }
+  ],
+  "visible_gog_consoles": 0,
+  "limits": "Inspects only descendants of a controlled hidden Node signInAges invocation. Reads Google account ages without printing credentials. Attaches the diagnostic process briefly to each gog console; never hides or closes the target window."
+}

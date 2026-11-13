@@ -1,0 +1,21 @@
+{
+  "ts": "2026-11-13T01:32:28Z",
+  "from_epoch": 1794533530.2120996,
+  "through_epoch": 1794533548.2154512,
+  "mode": "actual scheduled observer",
+  "native_exit": 0,
+  "elapsed_seconds": 18.003,
+  "sample_interval_ms": 10,
+  "samples": 577,
+  "owned_gog": [],
+  "visible_gog_consoles": 0,
+  "window_events": [],
+  "limits": "Uses native show/hide events for console process names; no window titles/content. Console attachment checks controlled descendants only. Task mode invokes the existing overlap-protected observer without changing its definition. Periodic mode launches no monitoring task and observes the existing trigger.",
+  "task_lifecycle": {
+    "from": "2026-11-13T01:32:10.9340986Z",
+    "started": "2026-11-13T01:32:10.0000000Z",
+    "completed": "2026-11-13T01:32:16.7954390Z",
+    "exit": 0,
+    "state": "Ready"
+  }
+}

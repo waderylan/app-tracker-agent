@@ -1,0 +1,23 @@
+{
+  "ts": "2026-11-13T01:30:24Z",
+  "from_epoch": 1794533214.2351437,
+  "through_epoch": 1794533424.2428422,
+  "mode": "natural periodic observer",
+  "native_exit": 0,
+  "elapsed_seconds": 210.008,
+  "sample_interval_ms": 10,
+  "samples": 13449,
+  "owned_gog": [],
+  "visible_gog_consoles": 0,
+  "window_events": [
+    {
+      "event": "show",
+      "pid": 31192,
+      "parent_pid": 15972,
+      "name": "powershell.exe",
+      "class": "PseudoConsoleWindow",
+      "observed_at": 1794533378.101
+    }
+  ],
+  "limits": "Uses native show/hide events for console process names; no window titles/content. Console attachment checks controlled descendants only. Task mode invokes the existing overlap-protected observer without changing its definition. Periodic mode launches no monitoring task and observes the existing trigger."
+}

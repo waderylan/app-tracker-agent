@@ -1,0 +1,12 @@
+{
+  "ts": "2026-11-13T01:23:50Z",
+  "mode": "actual scheduled observer",
+  "native_exit": 0,
+  "elapsed_seconds": 18.026,
+  "sample_interval_ms": 10,
+  "samples": 574,
+  "owned_gog": [],
+  "visible_gog_consoles": 0,
+  "window_events": [],
+  "limits": "Uses native show/hide events for console process names; no window titles/content. Console attachment checks controlled descendants only. Task mode invokes the existing overlap-protected observer without changing its definition."
+}

@@ -1,5 +1,7 @@
 # Version-one operating attempt
 
+- Recurring terminal flashes: native events trace the five-minute popup to Windows Terminal opening before the scheduled PowerShell launcher hides itself. A windowless outer launcher fixes the actual observer run and next automatic observation interval; separate lifecycle capture verifies a complete task execution. Task definitions outside actions, workers, runtime image and original clock are unchanged. The initially missed capture stays recorded. [Native acceptance](../evidence/checks/phase6-run-v1-popup-checkpoint.json), [operating handoff](../docs/DEPLOYMENT.md).
+
 - Power restored at the 01:10Z November 13 check: actual charger/charging readback, all eleven fresh preflight checks and nine restored-state checks pass. The latest scheduled recovery reached ready in 9m25s; its earlier battery-only preflight failure is preserved separately. Natural polls have Gemma/NIM healthy, zero backlog and 22/23 matching delivered/processed live emails. [Current checkpoint](../evidence/checks/phase6-run-v1-power-restored-checkpoint.json). Runtime and original bounds remain frozen; interrupted-continuity qualification remains.
 
 - Laptop return at 00:36Z November 13: Windows sleep/wake bounds are retained; simulator advances with 22 delivered/processed matching live sources. Cloud polls continued with zero backlog and local Gemma unavailable. The existing background restart is currently reconciling on the same image; full recovery remains pending. [Return observation](../evidence/checks/phase6-run-v1-return-checkpoint.json).

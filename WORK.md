@@ -1,5 +1,15 @@
 # WORK
 
+## V1 recurring terminal popup diagnosis: November 13, 2026 UTC
+
+- Owner reports windows opening/closing every five minutes. Existing v1 operational brief and allowed paths apply; inspect documented prior launcher correction and visibility-check limits before diagnosing. Allowed implementation: deploy/local/ credential-read/launcher correction only, with relevant evidence/checks/phase6-run-v1-popup*, handoff/report and this review. No cloud runtime, cadence, limits, simulator identity or run-clock change.
+- Hypothesis: observe invokes signInAges twice through native gog processes without windowsHide, while the parent Node is detached. Reproduce the native console association/visibility before correction; then repeat the same launch and observe a real scheduled check. The earlier 500 ms top-level-window sampling does not establish whether short-lived consoles were visible.
+
+- Diagnosis: the controlled hidden signInAges run has no visible gog console; that hypothesis is rejected. The actual scheduled observer produces native Windows Terminal show events and a PowerShell PseudoConsoleWindow show/hide interval of about 109 ms. The parent starts before its -WindowStyle Hidden argument takes effect. Earlier 500 ms project-tree visibility sampling did not cover this external Terminal host race.
+- Correction: attempt-task.vbs uses the verified Windows Script Host to start the existing PowerShell/Node launcher hidden from creation and propagate its exit. Installer and all four existing task actions use wscript.exe. Non-action XML hashes match before/after for all four tasks; triggers, principals, limits and overlap remain unchanged. No worker restart, runtime/image change or run-clock change.
+- Acceptance: actual observer before/after native window-event capture, launcher engine/invalid-mode checks, real observer exit zero and HEALTHY, original simulator workers/clock retained. First periodic capture misses the tick and its timing failure remains in popup-checkpoint-initial.json/popup-periodic-missed-tick.json. A longer capture covers the next natural launch through its observation marker. A separate exact task-lifecycle capture spans before launch through Task Scheduler Ready/exit zero with zero window events. All twelve native checks pass. Periodic console events after the observation marker stay in raw evidence without claiming their source. No tests or guards were weakened.
+- Review: laptop-only fix validated; no cloud rebuild/redeploy required because deployed application code is unchanged. Source 91ebfc5 and immutable image remain frozen. Earlier run gaps, failed follow-ups and admission deferrals remain. Proposed Backlog items: none.
+
 ## V1 restored power and fresh acceptance: November 13, 2026 UTC
 
 - Owner checks in online. Actual Windows readback confirms external power and charging; battery initially reads 7%. Existing v1 operating brief/allowed paths apply. No extra restart, runtime/configuration change, reseed or clock reset.

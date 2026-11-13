@@ -1,0 +1,41 @@
+{
+    "ts":  "2026-11-13T01:23:32.1902493Z",
+    "changes":  [
+                    {
+                        "name":  "A3-v1-live",
+                        "before_non_action_sha256":  "439c7640d674d885a749fb8af9583e184931679af0d3c354629b79a06d9e872a",
+                        "after_non_action_sha256":  "439c7640d674d885a749fb8af9583e184931679af0d3c354629b79a06d9e872a",
+                        "unchanged_non_action_definition":  true,
+                        "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                        "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.vbs\" live"
+                    },
+                    {
+                        "name":  "A3-v1-observe",
+                        "before_non_action_sha256":  "5a7bcb3db1b692ee3c51a84e4acaef7cc421c7871b91c00807531f680ac16003",
+                        "after_non_action_sha256":  "5a7bcb3db1b692ee3c51a84e4acaef7cc421c7871b91c00807531f680ac16003",
+                        "unchanged_non_action_definition":  true,
+                        "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                        "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.vbs\" observe"
+                    },
+                    {
+                        "name":  "A3-v1-restart",
+                        "before_non_action_sha256":  "64fd4b55af2dba5f49b0d412f49e7341e723222f905133862b501802b8d55db2",
+                        "after_non_action_sha256":  "64fd4b55af2dba5f49b0d412f49e7341e723222f905133862b501802b8d55db2",
+                        "unchanged_non_action_definition":  true,
+                        "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                        "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.vbs\" restart"
+                    },
+                    {
+                        "name":  "A3-v1-prepare",
+                        "before_non_action_sha256":  "f70e52a79686048c7180c8178c51fb041d114e4118ddb035700470e5bad053fe",
+                        "after_non_action_sha256":  "f70e52a79686048c7180c8178c51fb041d114e4118ddb035700470e5bad053fe",
+                        "unchanged_non_action_definition":  true,
+                        "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                        "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\deploy\\local\\attempt-task.vbs\" prepare"
+                    }
+                ],
+    "clock_unchanged":  true,
+    "runtime_changed":  false,
+    "workers_stopped":  false,
+    "status":  "PASS"
+}

@@ -170,3 +170,4 @@
 {"ts":"2026-11-13T00:52:06.154Z","type":"preflight","label":"restart-latest","native_exit":1,"result":"FAIL"}
 {"ts":"2026-11-13T00:52:06.168Z","type":"operator_task_failed","action":"restart"}
 {"ts":"2026-11-13T01:10:15.128Z","type":"external_power_restored_verification","boot_id":"4ac65936-af1a-44c9-b3ba-fc227212c2fe","preflight":"PASS","restored_state":"PASS","power_online":true,"earlier_failed_preflight_preserved":true,"operator_restart":false,"clock_changed":false}
+{"ts":"2026-11-13T01:30:37.954Z","type":"task_launcher_window_race_corrected","acceptance":"PASS","natural_tick_completed":"2026-11-13T01:29:17.482Z","non_action_definitions_unchanged":true,"workers_stopped":false,"runtime_changed":false,"clock_changed":false}

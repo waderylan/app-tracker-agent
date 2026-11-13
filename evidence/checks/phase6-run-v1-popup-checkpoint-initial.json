@@ -1,0 +1,47 @@
+{
+    "ts":  "2026-11-13T01:26:13.2797472Z",
+    "checks":  {
+                   "baseline_popup_reproduced":  true,
+                   "same_task_retest_no_window_events":  true,
+                   "natural_tick_no_window_events_during_execution":  true,
+                   "natural_tick_inside_probe":  false,
+                   "natural_tick_exit_zero":  true,
+                   "fresh_health":  true,
+                   "non_action_definitions_unchanged":  true,
+                   "same_clock":  true,
+                   "original_workers":  true
+               },
+    "status":  "FAIL",
+    "root_cause":  "Scheduled PowerShell console activation precedes its -WindowStyle Hidden argument; Windows Terminal host opens before the shell hides itself",
+    "rejected_hypothesis":  "Controlled hidden Node signInAges created no visible gog console; no credential-reader change",
+    "natural_tick_start":  "2026-11-13T01:24:12.0000000Z",
+    "natural_tick_completed":  "2026-11-13T01:24:16.966Z",
+    "periodic_events_during_execution":  [
+
+                                         ],
+    "other_periodic_events":  [
+                                  {
+                                      "event":  "show",
+                                      "pid":  25656,
+                                      "parent_pid":  15972,
+                                      "name":  "powershell.exe",
+                                      "class":  "PseudoConsoleWindow",
+                                      "observed_at":  1794533073.776
+                                  }
+                              ],
+    "other_events_limit":  "The retained PowerShell PseudoConsoleWindow event occurs after the observer completed and has WindowsTerminal as parent. It is outside the monitored task execution, not suppressed from raw evidence.",
+    "workers":  [
+                    {
+                        "ProcessId":  13412,
+                        "ParentProcessId":  17224
+                    },
+                    {
+                        "ProcessId":  20124,
+                        "ParentProcessId":  13412
+                    }
+                ],
+    "actual_start":  "2026-11-11T10:09:45.329Z",
+    "planned_end":  "2026-11-13T10:09:45.329Z",
+    "runtime_changed":  false,
+    "limits":  "Event observation is bounded to the two actual monitor executions and one natural tick. Task triggers, principals, limits, overlap and existing workers remain unchanged; earlier run failures remain."
+}
