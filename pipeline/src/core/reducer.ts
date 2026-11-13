@@ -73,6 +73,10 @@ export function reduceRecords(journal: any[], actions: any[] = [], metadata: Map
     } else if (e.type === 'deadline_set') r.deadlines[e.kind] = { at: e.at, email_id: e.email_id };
     else if (e.type === 'event_recorded' && !r.events.some(event => event.calendar_event_id === e.calendar_event_id && event.event_start === e.event_start)) r.events.push(e);
     else if (e.type === 'email_processed' && e.triage === 'job' && !e.duplicate_of) {
+      if (r.origin === 'sourced' && r.status === null && e.label === 'outreach') {
+        r.status = 'Applied';
+        r.status_history.push({ from: null, to: 'Applied', ts: e.ts });
+      }
       if(replay.revised.has(r.id)) {
         const result=transition({label:e.label,stage:e.stage,status:r.status,currentStage:r.stage,hasTrackedThread:r.message_ids.length>0,history:r.status_history});
         if(result.status!==r.status){r.status_history.push({from:r.status,to:result.status,ts:e.ts});r.status=result.status;}
@@ -113,7 +117,7 @@ export function ghostEntries(records: Iterable<JobRecord>, now: Date, days = 21)
 }
 
 export function transitionEntries(record: JobRecord, label: string, stage: string | null, emailId: string, ts: string): any[] {
-  const result = transition({ label, stage, status: record.status, currentStage: record.stage, hasTrackedThread: true, history: record.status_history });
+  const result = transition({ label, stage, status: record.status, currentStage: record.stage, hasTrackedThread: record.message_ids.length > 0, history: record.status_history });
   const rows: any[] = [];
   if (result.status !== record.status) rows.push({ type: 'status_changed', record_id: record.id, from: record.status, to: result.status, reason: 'label', email_id: emailId });
   if (result.effects.includes('stage') || record.stage === null) rows.push({ type: 'stage_changed', record_id: record.id, stage: result.stage ?? (record.origin === 'sourced' ? 'sourced' : 'applied'), email_id: emailId });
