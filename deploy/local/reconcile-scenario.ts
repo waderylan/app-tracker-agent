@@ -3,6 +3,10 @@ import { join,resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { reduceRecords } from '../../pipeline/src/core/reducer.ts';
 
+export function assertScenarioIsolation(result:ReturnType<typeof reconcileScenario>) {
+  if(!result.isolation_ok)throw Error('Scenario records contain older fixture history or conflicting application identities; resolve provenance before admission');
+}
+
 export function reconcileScenario(plan:any,deliveries:any[],journal:any[]) {
   const events=new Map(plan.events.map((event:any)=>[event.id,event]));
   const sources=new Map(deliveries.filter(row=>row.type==='delivery'&&row.email_id).map(row=>[row.email_id,events.get(row.event_id)]));
@@ -14,7 +18,10 @@ export function reconcileScenario(plan:any,deliveries:any[],journal:any[]) {
   }
   const linked=new Set([...associations.values()].flatMap(ids=>[...ids]));
   const applications=plan.applications.map((app:any)=>({application_id:app.id,company:app.company,role:app.role,record_ids:[...(associations.get(app.id) ?? [])]}));
-  return {scope:'Read-only provenance reconciliation; no records or inbox messages changed',planned_applications:applications.length,
+  const mixed_history_records=[...records.values()].filter(record=>linked.has(record.id)&&record.message_ids.some(id=>!sources.has(id))).map(record=>({record_id:record.id,foreign_source_ids:record.message_ids.filter(id=>!sources.has(id))}));
+  const merged_applications=[...linked].map(id=>({record_id:id,applications:applications.filter((app:any)=>app.record_ids.includes(id)).map((app:any)=>app.application_id)})).filter(row=>row.applications.length>1);
+  const isolation_ok=!mixed_history_records.length&&!merged_applications.length&&applications.every((app:any)=>app.record_ids.length<=1);
+  return {isolation_ok,mixed_history_records,merged_applications,scope:'Read-only provenance reconciliation; no records or inbox messages changed',planned_applications:applications.length,
     tracker_records:records.size,matched_sources:matchedSources.size,applications,
     split_applications:applications.filter((app:any)=>app.record_ids.length>1).map((app:any)=>app.application_id),
     unlinked_applications:applications.filter((app:any)=>!app.record_ids.length).map((app:any)=>app.application_id),
@@ -30,5 +37,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const plan=JSON.parse(readFileSync(new URL('../../simulator/data/plan.json',import.meta.url),'utf8'));
   const result=reconcileScenario(plan,lines(join(directory,'simulator-delivery.jsonl')),journal);
   writeFileSync(resolve(arg('out')),JSON.stringify(result,null,2)+'\n');
-  console.log(JSON.stringify({planned:result.planned_applications,tracked:result.tracker_records,unmatched:result.unmatched_records.length,splits:result.split_applications.length}));
+  console.log(JSON.stringify({planned:result.planned_applications,tracked:result.tracker_records,unmatched:result.unmatched_records.length,splits:result.split_applications.length,mixed:result.mixed_history_records.length,isolation_ok:result.isolation_ok}));
 }

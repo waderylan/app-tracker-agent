@@ -1,4 +1,327 @@
 {
+  "isolation_ok": false,
+  "mixed_history_records": [
+    {
+      "record_id": "rwyajxf",
+      "foreign_source_ids": [
+        "cc415230fcbf15ab",
+        "d1c54580f6d186c4",
+        "dcbeb64e1df797c0",
+        "9b7528a792c236d1",
+        "adc5c8ece51d5798",
+        "f766ff711cbbafd5"
+      ]
+    },
+    {
+      "record_id": "rpamqec",
+      "foreign_source_ids": [
+        "dbb8ae89ef131919",
+        "c3482f8917fa8edd",
+        "5e7078a8648d0881",
+        "63b9056ee536b1a5",
+        "81d9826e75d67f38"
+      ]
+    },
+    {
+      "record_id": "raspcf5",
+      "foreign_source_ids": [
+        "3da2f105e9273a51",
+        "84914cc496d51414",
+        "3f3ab951145edaf1",
+        "efcbf33845314ea2"
+      ]
+    },
+    {
+      "record_id": "ryv1dkk",
+      "foreign_source_ids": [
+        "9f47014c7eb91bab",
+        "b25da727cca3f8f0",
+        "95e5809cfabd05d6",
+        "89c3e0a093b30694",
+        "c4c72a3696098a05",
+        "8d4827e7527433f2"
+      ]
+    },
+    {
+      "record_id": "rgexazb",
+      "foreign_source_ids": [
+        "d75d9f1805a7ee7b",
+        "414a140dad672996",
+        "484bfc1676e84aab",
+        "07df1da8bfb0cff6",
+        "db209501ba0da7d7",
+        "e976ab837d7d4b5b",
+        "945ce9c1c3e039f5",
+        "61e720d92241be42"
+      ]
+    },
+    {
+      "record_id": "rpgzz3v",
+      "foreign_source_ids": [
+        "a810b16eea17b4a8",
+        "02d9fdb7aea1eaad",
+        "4d5b542c969af95a",
+        "6dc3ea210d2900b6",
+        "24ab1518fac83edc",
+        "a53ef4f8af55a854"
+      ]
+    },
+    {
+      "record_id": "rsw5tnj",
+      "foreign_source_ids": [
+        "9323645ae63cdab5"
+      ]
+    },
+    {
+      "record_id": "r07kcds",
+      "foreign_source_ids": [
+        "4b5c9dd4645276d2",
+        "afc2b9733857093c",
+        "bcaafaf18805f737"
+      ]
+    },
+    {
+      "record_id": "r8x47ds",
+      "foreign_source_ids": [
+        "d76459e4188c072f",
+        "a0788177dfd4d916"
+      ]
+    },
+    {
+      "record_id": "ra4spkb",
+      "foreign_source_ids": [
+        "919d8bc6aea25a84",
+        "8c81c51fb6df96d4",
+        "a1c4bd3fa0e57b19",
+        "39b8e26f29640fd9",
+        "381e5bf699ca5006",
+        "db3be1514ab8ea0a",
+        "29055d027c7f9b12",
+        "248c7eb4e8e7bc4c",
+        "c29716194a1e1840",
+        "c9fdffc9a74ccecf"
+      ]
+    },
+    {
+      "record_id": "rv8wf3x",
+      "foreign_source_ids": [
+        "b5b517e44bb63c3a",
+        "b7bd14212deaeb91"
+      ]
+    },
+    {
+      "record_id": "rfmnk11",
+      "foreign_source_ids": [
+        "dccaf5cadfe8d1bf",
+        "b765f375160cd811"
+      ]
+    },
+    {
+      "record_id": "ryjjwed",
+      "foreign_source_ids": [
+        "0d50bc8a28a7af9a",
+        "e461fe56c8a3bfec",
+        "6e63f5557e9228fb"
+      ]
+    },
+    {
+      "record_id": "rb1v0z2",
+      "foreign_source_ids": [
+        "33ef3183eb6e459e"
+      ]
+    },
+    {
+      "record_id": "ry7v34h",
+      "foreign_source_ids": [
+        "23ab81472b229ac3",
+        "b10efe87428639a2",
+        "fde170a9f174d53a",
+        "62e761bd04a11ec5"
+      ]
+    },
+    {
+      "record_id": "r9cp1m7",
+      "foreign_source_ids": [
+        "b97a2877dac76fd3",
+        "b743c70b42dc8697"
+      ]
+    },
+    {
+      "record_id": "r0bkqa4",
+      "foreign_source_ids": [
+        "3e9cee9d10f50fbf",
+        "a5c36b32879c4893",
+        "cd4b65151a7c3292"
+      ]
+    },
+    {
+      "record_id": "rffyykk",
+      "foreign_source_ids": [
+        "c9d9bfa6278ae9f0",
+        "56ec57a22ae4b288",
+        "75436247c64702d4",
+        "ce5b50aa4c86e023",
+        "e59bd862bde8b7db",
+        "4e89722f7d70a1de",
+        "b172151bafae390c",
+        "c703025c15a1a487",
+        "77e2e2cecad7b4f5",
+        "679964e784cb4a11"
+      ]
+    },
+    {
+      "record_id": "r5vy93p",
+      "foreign_source_ids": [
+        "66f8b6d3b73c5dc6",
+        "33518a5997c98925",
+        "867310be47a1c50e",
+        "f54e08c76700572a"
+      ]
+    },
+    {
+      "record_id": "r5fckxh",
+      "foreign_source_ids": [
+        "a37062bac51876cd"
+      ]
+    },
+    {
+      "record_id": "rn65fsk",
+      "foreign_source_ids": [
+        "ea6571f515fb26cb",
+        "6c4d4d6bbcd95d80",
+        "0df4c6d140669329"
+      ]
+    },
+    {
+      "record_id": "r78rc67",
+      "foreign_source_ids": [
+        "3805ed87d58b59cd",
+        "949ca7dbf2a79d21",
+        "3bd6119eb6a09fa9",
+        "38f6f930167ee7a4"
+      ]
+    },
+    {
+      "record_id": "rxnz437",
+      "foreign_source_ids": [
+        "5ebebe7421e293bc",
+        "fc2c7061d72f1024",
+        "bf2ec7adb2b6255b",
+        "bd7900fc81fb4da2"
+      ]
+    },
+    {
+      "record_id": "ra8wqa8",
+      "foreign_source_ids": [
+        "236e05e4f10a0cdc",
+        "a328add96e9655bc"
+      ]
+    },
+    {
+      "record_id": "rbdpdc9",
+      "foreign_source_ids": [
+        "b78d38d726eecad9",
+        "461b1e135d79a3ac"
+      ]
+    },
+    {
+      "record_id": "r87ewg0",
+      "foreign_source_ids": [
+        "ab3b01586fb95fae"
+      ]
+    },
+    {
+      "record_id": "rrvrysa",
+      "foreign_source_ids": [
+        "890effcf9704d70d"
+      ]
+    },
+    {
+      "record_id": "rz7qn6e",
+      "foreign_source_ids": [
+        "9a2d53ffe14f4b8e"
+      ]
+    },
+    {
+      "record_id": "rhdqcmq",
+      "foreign_source_ids": [
+        "a286ffcbef721f57"
+      ]
+    },
+    {
+      "record_id": "r9z9xj5",
+      "foreign_source_ids": [
+        "dc40ac350be032d6"
+      ]
+    },
+    {
+      "record_id": "ryad9dd",
+      "foreign_source_ids": [
+        "0b2a92ca3181a7b0"
+      ]
+    },
+    {
+      "record_id": "rfwkpxj",
+      "foreign_source_ids": [
+        "bb55898c760a6cb6"
+      ]
+    },
+    {
+      "record_id": "rks60jh",
+      "foreign_source_ids": [
+        "e0cfd781a03ac551"
+      ]
+    },
+    {
+      "record_id": "rexvw6p",
+      "foreign_source_ids": [
+        "3cdb2e18c30d6a3b",
+        "c64307464c8c6dfe"
+      ]
+    },
+    {
+      "record_id": "rc5z2yh",
+      "foreign_source_ids": [
+        "e198ca58ba218c75",
+        "193f1ef9da13bba4",
+        "63b481289e22821d"
+      ]
+    },
+    {
+      "record_id": "rwgq968",
+      "foreign_source_ids": [
+        "99cf6014d08af093",
+        "9d0084a75516f8f2"
+      ]
+    },
+    {
+      "record_id": "rnzmfn6",
+      "foreign_source_ids": [
+        "957da827ecb0a9f5",
+        "54da225789ab665c"
+      ]
+    },
+    {
+      "record_id": "rrney0a",
+      "foreign_source_ids": [
+        "a261f1b678b94336",
+        "f7484353206163d3"
+      ]
+    },
+    {
+      "record_id": "r046223",
+      "foreign_source_ids": [
+        "ae76bc577e4220ff"
+      ]
+    },
+    {
+      "record_id": "r4e2s9w",
+      "foreign_source_ids": [
+        "9dc045fccf5f36f3"
+      ]
+    }
+  ],
+  "merged_applications": [],
   "scope": "Read-only provenance reconciliation; no records or inbox messages changed",
   "planned_applications": 108,
   "tracker_records": 189,

@@ -1,3 +1,4 @@
+import { reconcileScenario,assertScenarioIsolation } from '../../deploy/local/reconcile-scenario.ts';
 import { claimSupervisor } from '../../deploy/local/supervisor-lock.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -45,4 +46,15 @@ test('helper children do not inherit incompatible Python paths or expose raw std
   assert.equal(boundedProcess(process.execPath,['-e','console.log(process.env.PYTHONPATH ?? "clean")']).trim(),'clean');
   assert.throws(()=>boundedProcess(process.execPath,['-e','console.error("PRIVATE_ERROR_SENTINEL");process.exit(2)']),error=>error.exitCode===2&&!JSON.stringify(error).includes('PRIVATE_ERROR_SENTINEL'));
  }finally{if(before===undefined)delete process.env.PYTHONPATH;else process.env.PYTHONPATH=before;}
+});
+
+test('new scenario admission detects older sources sharing an application record',()=>{
+ const ts='2026-11-13T12:00:00.000Z';
+ const plan={events:[{id:'event',app:'application'}],applications:[{id:'application',company:'Example',role:'Engineer'}]};
+ const deliveries=[{type:'delivery',event_id:'event',email_id:'new'}];
+ const created={type:'record_created',record_id:'r000001',origin:'applied',company:'Example',role:'Engineer',ts};
+ const source=(id:string)=>({type:'email_processed',record_id:'r000001',email_id:id,triage:'job',label:'application_received',ts,duplicate_of:null});
+ const mixed=reconcileScenario(plan,deliveries,[created,source('old'),source('new')]);
+ assert.deepEqual(mixed.mixed_history_records[0].foreign_source_ids,['old']);assert.throws(()=>assertScenarioIsolation(mixed),/older fixture history/);
+ assert.doesNotThrow(()=>assertScenarioIsolation(reconcileScenario(plan,deliveries,[created,source('new')])));
 });

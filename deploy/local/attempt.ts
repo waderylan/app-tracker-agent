@@ -1,6 +1,6 @@
 // Laptop tasks for the owner-authorized operating attempt (PRODUCT_SPEC 12.2-12.4, L67).
 import { spawn, spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, openSync, closeSync, renameSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, appendFileSync, mkdirSync, existsSync, openSync, closeSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, ollamaListsModel } from './live-agent.ts';
 import { gcloud } from './gcloud.ts';
@@ -10,6 +10,7 @@ import { windowPaths } from './seed-window.ts';
 import { verifyLatestPoll } from './preflight.ts';
 import { coverage } from './coverage.ts';
 import { boundedProcess } from './bounded-process.ts';
+import { reconcileScenario,assertScenarioIsolation } from './reconcile-scenario.ts';
 import { windowDates } from './window-dates.ts';
 import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth, currentLearnedHash } from './attempt-health.ts';
@@ -233,6 +234,12 @@ async function prepare() {
     await new Promise(done => setTimeout(done, 30000));
   }
   if (load(receipt).status !== 'PASS') throw Error('Seed failed; no automatic retry or admission');
+  if(runName!=='v1') {
+    const seed=windowPaths(load(manifestFile).placement).state,journal=join(seed,'assistant/journal');
+    const rows=readdirSync(journal).filter(name=>/^journal-.*\.jsonl$/.test(name)).flatMap(name=>lines(join(journal,name)));
+    const provenance=reconcileScenario(load(join(root,'simulator/data/plan.json')),lines(join(seed,'delivery.jsonl')),rows);
+    save(artifact('scenario-provenance.json'),provenance);assertScenarioIsolation(provenance);
+  }
   const window = load(manifestFile);
   if (window.actual_start) return;
   // Wait for a real post-restore production poll, not the replay summaries.
