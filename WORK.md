@@ -1,5 +1,11 @@
 # WORK
 
+## V1 owner browser latency observation: November 13, 2026 UTC
+
+- Owner reports a successful browser identity question on local Gemma taking about 43 seconds. Read-only routing inspection finds a matching-time successful gemma4:e4b local turn at 03:56:34Z: 40,011 ms, one model call. Following observed turns are 1,659 ms/one call and 4,651 ms/two calls.
+- Actual Ollama log shows model loading from 19:56:16.914 to 19:56:29.271 Pacific (12,357 ms) during the slow turn. Its chat handler reports 19.26 seconds; remaining full-agent time is not attributed. This supports a first-turn loading/warm-up contribution, not a claim that all 43 seconds were model load or that every local turn takes that long.
+- Evidence: evidence/checks/phase6-run-v1-browser-latency.json. No artificial benchmark/request, model/context/keep-alive change, inference retry or application fix. Preserve the observation for the requested independent audit before repairs.
+
 ## V1 evening failed restart and late recovery: November 13, 2026 UTC
 
 - Owner requests status, then a clear explanation of the failure and cause. Existing v1 operating brief/allowed paths apply. Inspect the saved failed row, previous start failures, native resource, audit/lifecycle and power records before any recovery action.

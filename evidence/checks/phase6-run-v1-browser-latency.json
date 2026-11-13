@@ -1,0 +1,287 @@
+{
+  "ts": "2026-11-13T03:59:36.916Z",
+  "owner_report": "Browser who are you request, local Gemma selected, successful after approximately 43 seconds",
+  "routes": [
+    {
+      "ts": "2026-11-13T03:57:56.580564Z",
+      "request_id": "d3c98164-6138-4fe8-a376-e67983d8b88d",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "model": "gemma4:e4b",
+      "ok": true,
+      "duration_ms": 4651,
+      "model_calls": 2
+    },
+    {
+      "ts": "2026-11-13T03:57:23.035747Z",
+      "request_id": "d8bb65da-06e3-42c4-92d4-5a9ed9ed926b",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "model": "gemma4:e4b",
+      "ok": true,
+      "duration_ms": 1659,
+      "model_calls": 1
+    },
+    {
+      "ts": "2026-11-13T03:56:34.570195Z",
+      "request_id": "ca3a5aa1-6f22-47bd-9a68-6175f05e3089",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "model": "gemma4:e4b",
+      "ok": true,
+      "duration_ms": 40011,
+      "model_calls": 1
+    }
+  ],
+  "truncated": false,
+  "local_loaded_model": [
+    {
+      "name": "gemma4:e4b",
+      "expires_at": "2026-11-12T20:02:55.4615453-08:00",
+      "size": 375149034,
+      "size_vram": 375149034,
+      "context_length": 29000
+    }
+  ],
+  "ollama_request_timings": [
+    {
+      "time": "2026/11/12 - 19:49:16",
+      "status": "200",
+      "duration": "14.16ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:49:22",
+      "status": "200",
+      "duration": "21.43ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:49:52",
+      "status": "200",
+      "duration": "17.53ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:50:14",
+      "status": "200",
+      "duration": "16.21ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:50:22",
+      "status": "200",
+      "duration": "20.89ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:50:52",
+      "status": "200",
+      "duration": "12.28ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:51:22",
+      "status": "200",
+      "duration": "15.27ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:51:52",
+      "status": "200",
+      "duration": "7.24ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:52:22",
+      "status": "200",
+      "duration": "17.15ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:52:52",
+      "status": "200",
+      "duration": "22.27ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:53:22",
+      "status": "200",
+      "duration": "24.64ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:53:52",
+      "status": "200",
+      "duration": "8.86ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:54:17",
+      "status": "200",
+      "duration": "21.14ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:54:22",
+      "status": "200",
+      "duration": "25.24ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:54:52",
+      "status": "200",
+      "duration": "8.49ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:55:21",
+      "status": "200",
+      "duration": "21.62ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:55:22",
+      "status": "200",
+      "duration": "18.07ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:55:53",
+      "status": "200",
+      "duration": "12.72ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:56:22",
+      "status": "200",
+      "duration": "24.16ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:56:33",
+      "status": "200",
+      "duration": "19.26s",
+      "endpoint": "chat"
+    },
+    {
+      "time": "2026/11/12 - 19:56:52",
+      "status": "200",
+      "duration": "17.36ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:57:19",
+      "status": "200",
+      "duration": "27.73ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:57:21",
+      "status": "200",
+      "duration": "882.44ms",
+      "endpoint": "chat"
+    },
+    {
+      "time": "2026/11/12 - 19:57:22",
+      "status": "200",
+      "duration": "23.54ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:57:50",
+      "status": "200",
+      "duration": "18.64ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:57:51",
+      "status": "200",
+      "duration": "599.77ms",
+      "endpoint": "chat"
+    },
+    {
+      "time": "2026/11/12 - 19:57:52",
+      "status": "200",
+      "duration": "12.08ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:57:55",
+      "status": "200",
+      "duration": "2.99s",
+      "endpoint": "chat"
+    },
+    {
+      "time": "2026/11/12 - 19:57:57",
+      "status": "200",
+      "duration": "9.93ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:57:57",
+      "status": "200",
+      "duration": "14.24ms",
+      "endpoint": "show"
+    },
+    {
+      "time": "2026/11/12 - 19:58:22",
+      "status": "200",
+      "duration": "17.65ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:58:29",
+      "status": "200",
+      "duration": "2.27ms",
+      "endpoint": "ps"
+    },
+    {
+      "time": "2026/11/12 - 19:58:52",
+      "status": "200",
+      "duration": "10.31ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:59:16",
+      "status": "200",
+      "duration": "12.12ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:59:22",
+      "status": "200",
+      "duration": "14.41ms",
+      "endpoint": "tags"
+    },
+    {
+      "time": "2026/11/12 - 19:59:36",
+      "status": "200",
+      "duration": "0s",
+      "endpoint": "ps"
+    }
+  ],
+  "ollama_load_events": [
+    {
+      "time": "2026-11-12T19:56:29.271-08:00",
+      "marker": "runner_status"
+    }
+  ],
+  "limits": "Read-only diagnostics; no benchmark, inference request, model/context/configuration change or application fix. Routing has no message text; Ollama log content is reduced to request timing and load markers.",
+  "verified_runner_load": [
+    {
+      "time": "2026-11-12T19:56:16.914-08:00",
+      "message": "loading model via llama-server"
+    },
+    {
+      "time": "2026-11-12T19:56:29.271-08:00",
+      "message": "loaded runners"
+    }
+  ],
+  "runner_load_interval_ms": 12357,
+  "observation": "Successful local turn at 03:56:34Z took 40,011 ms with one model call. Ollama logged model loading during that turn; two later turns took 1,659 and 4,651 ms. This is a cold-versus-warm observation, not a steady-state latency benchmark.",
+  "unattributed": "Ollama records 19.26 seconds for its first chat request, versus 40.011 seconds for the full agent turn. The remaining agent/transport/setup time has not been profiled; model loading alone does not explain all elapsed time."
+}
