@@ -14,7 +14,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join,resolve,sep } from 'node:path';
 import { boundedProcess } from './bounded-process.ts';
 import { gcloud } from './gcloud.ts';
 import { plannedRestart } from './planned-restart.ts';
@@ -59,7 +59,7 @@ function storeForCloud(email: string) {
     writeFileSync(payloadFile, JSON.stringify({ ...current, token: JSON.parse(readFileSync(tokenFile, 'utf8')) }), { mode: 0o600 });
     gcloud('secrets', 'versions', 'add', SECRET, `--data-file=${payloadFile}`, `--project=${PROJECT}`);
     console.log(`Stored a new version of ${SECRET}. The next boot uses it.`);
-  } finally { rmSync(directory, { recursive: true, force: true }); }
+  } finally { if(!resolve(directory).startsWith(resolve(tmpdir())+sep))throw Error('Invalid token temporary directory');rmSync(directory, { recursive: true, force: true }); }
 }
 
 async function main() {

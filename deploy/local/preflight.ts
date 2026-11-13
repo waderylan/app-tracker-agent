@@ -5,9 +5,9 @@
 //
 // Evidence: evidence/48h-run/preflight.txt. It sends local inference through the tunnel and
 // a primary-model agent turn, and reads logs/settings. It does not start the window. No secret value is printed.
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { boundedProcess } from './bounded-process.ts';
 import { gcloud } from './gcloud.ts';
 import { MODEL, root, onInstance, ollamaListsModel, tailscaleExecutable } from './live-agent.ts';
 import { gatewayAgentTurn as sendAgentTurn } from './gateway-turn.ts';
@@ -40,13 +40,13 @@ type Check = { name: string; run: () => Promise<string> | string };
 
 const checks: Check[] = [
   { name: 'Instance running on a pinned image', run: async () => {
-    const state: any = await (await fetch(`https://run.googleapis.com/v2/projects/${PROJECT}/locations/us-west1/instances/${INSTANCE}`, { headers: { Authorization: `Bearer ${token()}` } })).json();
+    const state: any = await (await fetch(`https://run.googleapis.com/v2/projects/${PROJECT}/locations/us-west1/instances/${INSTANCE}`, { headers: { Authorization: `Bearer ${token()}` },signal:AbortSignal.timeout(30000) })).json();
     const digest = state.containerStatuses?.[0]?.imageDigest;
     if (state.terminalCondition?.state !== 'CONDITION_SUCCEEDED' || !/@sha256:[0-9a-f]{64}$/.test(digest ?? '')) throw new Error('not running on a digest-pinned image');
     return `generation ${state.generation}, ${digest.slice(digest.indexOf('@') + 1, digest.indexOf('@') + 20)}...`;
   } },
   { name: 'Public readiness (/startupz, /readyz)', run: async () => {
-    const codes = await Promise.all(['/startupz', '/readyz'].map(async path => (await fetch(ORIGIN + path)).status));
+    const codes = await Promise.all(['/startupz', '/readyz'].map(async path => (await fetch(ORIGIN + path,{signal:AbortSignal.timeout(15000)})).status));
     if (codes.some(code => code !== 200)) throw new Error(`status ${codes.join(', ')}`);
     return 'both 200';
   } },
@@ -61,7 +61,7 @@ const checks: Check[] = [
   { name: 'Grader access: Serve route live and tailnet URL answers', run: async () => {
     const out = onInstance('tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock serve status --json');
     if (!out.includes('"Proxy": "http://127.0.0.1:')) throw new Error('no managed Serve route on the instance');
-    const status = (await fetch('https://a3-agent.tail2e3666.ts.net/')).status;
+    const status = (await fetch('https://a3-agent.tail2e3666.ts.net/',{signal:AbortSignal.timeout(15000)})).status;
     if (status !== 200) throw new Error(`tailnet URL status ${status}`);
     return 'route present, URL 200';
   } },
@@ -81,17 +81,17 @@ const checks: Check[] = [
   } },
   { name: 'Laptop: Ollama lists the model and power is connected', run: async () => {
     if (!await ollamaListsModel()) throw new Error('Ollama does not list ' + MODEL);
-    const power = execFileSync('powershell', ['-NoProfile', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).PowerOnline'], { encoding: 'utf8', windowsHide: true }).trim();
+    const power = boundedProcess('powershell', ['-NoProfile', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop | Select-Object -First 1).PowerOnline'],15000).trim();
     if (power && power !== 'True') throw new Error('Laptop is on battery power');
     return power ? 'on AC power' : 'no battery reported';
   } },
   { name: 'Tailscale: agent machine online, HTTPS enabled, tcp:443 grant present', run: async () => {
-    const peers = Object.values<any>(JSON.parse(execFileSync(tailscaleExecutable(), ['status', '--json'], { encoding: 'utf8', windowsHide: true })).Peer);
+    const peers = Object.values<any>(JSON.parse(boundedProcess(tailscaleExecutable(), ['status', '--json'],15000)).Peer);
     const agent = peers.filter(peer => /^a3-agent/.test(peer.HostName) && peer.Online);
     if (agent.length !== 1) throw new Error(`online agent machines: ${agent.length}`);
     const headers = { Authorization: `Bearer ${ownerEnv('TAILSCALE_API_KEY')}` };
-    const settings: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/settings', { headers })).json();
-    const policy: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/acl', { headers: { ...headers, Accept: 'application/json' } })).json();
+    const settings: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/settings', { headers,signal:AbortSignal.timeout(15000) })).json();
+    const policy: any = await (await fetch('https://api.tailscale.com/api/v2/tailnet/-/acl', { headers: { ...headers, Accept: 'application/json' },signal:AbortSignal.timeout(15000) })).json();
     if (settings.httpsEnabled !== true) throw new Error('HTTPS certificates are not enabled');
     if (!policy.grants.some((grant: any) => grant.ip?.includes('tcp:443') && grant.src.includes('autogroup:shared') && grant.dst?.includes('tag:hw3-agent'))) throw new Error('no tcp:443 grant to the agent for shared users');
     return `machine ${agent[0].HostName}`;
@@ -116,6 +116,12 @@ const checks: Check[] = [
 
 export async function preflight() {
   const lines: string[] = [`Preflight ${new Date().toISOString()}`];
+  const ages=signInAges();
+  if(ages.some(row=>!Number.isFinite(row.days)||row.days>=MAX_AGE_DAYS)) {
+    const output=process.argv.includes('--out')?process.argv[process.argv.indexOf('--out')+1]:join(root,'evidence/48h-run/preflight.txt');
+    mkdirSync(dirname(output),{recursive:true});writeFileSync(output,lines.join('\n')+'\nFAIL Google consent renewal required before live checks\n');
+    console.log('FAIL Google consent renewal required before live checks');process.exitCode=1;return;
+  }
   let failed = 0;
   for (const check of checks) {
     let line: string;
