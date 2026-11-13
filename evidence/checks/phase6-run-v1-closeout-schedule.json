@@ -1,0 +1,73 @@
+{
+    "checked_at":  "2026-11-13T08:22:47.2658848+00:00",
+    "task_name":  "A3-v1-closeout",
+    "scheduled_local":  "2026-11-13T03:00:00-08:00",
+    "scheduled_utc":  "2026-11-13T11:00:00.0000000Z",
+    "next_run_local":  "2026-11-13T03:00:00.0000000-08:00",
+    "timezone":  "Pacific Standard Time",
+    "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+    "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v1\\scratch\\run-v1\\finalize-v1.vbs\"",
+    "logon_type":  "Interactive",
+    "settings":  {
+                     "StartWhenAvailable":  true,
+                     "WakeToRun":  true,
+                     "ExecutionTimeLimit":  "PT2H",
+                     "MultipleInstances":  "IgnoreNew"
+                 },
+    "original_task_comparison":  [
+                                     {
+                                         "reference_sha256":  "439c7640d674d885a749fb8af9583e184931679af0d3c354629b79a06d9e872a",
+                                         "unchanged":  true,
+                                         "current_sha256":  "439c7640d674d885a749fb8af9583e184931679af0d3c354629b79a06d9e872a",
+                                         "task_name":  "A3-v1-live",
+                                         "actions_match":  true
+                                     },
+                                     {
+                                         "reference_sha256":  "5a7bcb3db1b692ee3c51a84e4acaef7cc421c7871b91c00807531f680ac16003",
+                                         "unchanged":  true,
+                                         "current_sha256":  "5a7bcb3db1b692ee3c51a84e4acaef7cc421c7871b91c00807531f680ac16003",
+                                         "task_name":  "A3-v1-observe",
+                                         "actions_match":  true
+                                     },
+                                     {
+                                         "reference_sha256":  "64fd4b55af2dba5f49b0d412f49e7341e723222f905133862b501802b8d55db2",
+                                         "unchanged":  true,
+                                         "current_sha256":  "64fd4b55af2dba5f49b0d412f49e7341e723222f905133862b501802b8d55db2",
+                                         "task_name":  "A3-v1-restart",
+                                         "actions_match":  true
+                                     },
+                                     {
+                                         "reference_sha256":  "f70e52a79686048c7180c8178c51fb041d114e4118ddb035700470e5bad053fe",
+                                         "unchanged":  true,
+                                         "current_sha256":  "f70e52a79686048c7180c8178c51fb041d114e4118ddb035700470e5bad053fe",
+                                         "task_name":  "A3-v1-prepare",
+                                         "actions_match":  true
+                                     }
+                                 ],
+    "existing_tasks_unchanged":  true,
+    "early_invocation_native_exit":  0,
+    "early_invocation_guard":  {
+                                   "checked_at":  "2026-11-13T08:17:56.752Z",
+                                   "scheduled_at":  "2026-11-13T11:00:00.000Z",
+                                   "status":  "WAITING_NOT_DUE",
+                                   "no_collection_or_audit_started":  true
+                               },
+    "early_launch_elapsed_seconds":  117.752,
+    "initial_short_wait_failed":  true,
+    "original_invocation_later_completed":  true,
+    "drivers":  [
+                    {
+                        "sha256":  "d24cc37127ff9903006b6f396aa6caf4f43ee952d068d6d2d18269f91b20132b",
+                        "path":  "scratch/run-v1/finalize-v1.ts"
+                    },
+                    {
+                        "sha256":  "cb128341013c7db9a0191f15424d0ab4bfb53a3aed305a53322a0f2d79489807",
+                        "path":  "scratch/run-v1/finalize-v1.ps1"
+                    },
+                    {
+                        "sha256":  "8458171b96fe9b31faf00374412dd2b48d58988f050ae8863f9ca40ca3948bd6",
+                        "path":  "scratch/run-v1/finalize-v1.vbs"
+                    }
+                ],
+    "status":  "PASS"
+}

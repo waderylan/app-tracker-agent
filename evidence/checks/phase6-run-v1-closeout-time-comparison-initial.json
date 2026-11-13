@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "check": "Initial reporting-task UTC comparison",
+  "observed_literal_cast": "2026-11-13T03:00:00.0000000-08:00",
+  "observed_literal_kind": "Local",
+  "actual_trigger_local": "2026-11-13T03:00:00.0000000-08:00",
+  "actual_trigger_utc": "2026-11-13T11:00:00.0000000Z",
+  "cause": "PowerShell DateTime cast converted the Z literal to Local before comparison with an explicitly UTC value.",
+  "correction": "Compare actual UTC with DateTimeOffset.Parse(...).UtcDateTime. Do not reschedule or rerun the task.",
+  "runtime_changed": false
+}

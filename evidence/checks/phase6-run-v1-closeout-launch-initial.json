@@ -1,0 +1,9 @@
+{
+    "task_started_at":  "2026-11-13T08:15:59.0000000Z",
+    "later_guard_at":  "2026-11-13T08:17:56.7520000Z",
+    "check":  "initial_45_second_launcher_wait",
+    "changed_hypothesis":  "Observed WScript then PowerShell child creation was delayed; inspected the original execution to completion without retrying it.",
+    "later_task_exit":  0,
+    "reason":  "Task had not completed inside the reporting harness 45-second allowance; no task failure exit was observed at that point.",
+    "status":  "FAIL"
+}

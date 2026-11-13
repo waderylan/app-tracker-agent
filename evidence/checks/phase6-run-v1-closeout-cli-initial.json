@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "stage": "inline_shell_quoting",
+  "reason": "PowerShell altered embedded JavaScript quotes; Node rejected the script before executing it.",
+  "cli_launched": false,
+  "app_changed": false,
+  "correction": "Run an explicit ignored TypeScript file with structured child-process arguments."
+}
