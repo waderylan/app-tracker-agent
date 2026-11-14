@@ -11,6 +11,7 @@
 - Assumptions: retain existing 2026-11-14T04:00:00Z scenario placement even if operation starts later; record that lateness. Retain deployed model policy unless a diagnosed operational failure requires a documented repair.
 - V2-D review: PASS. Setup/start preflights and restored-state checks pass, primary pipeline inference recovers, hidden scheduler execution returns zero, and live simulator cursor advances. Actual start/end and immutable identity/history baseline are saved. Clock-reset, export-boundary, sanitization, stale-lock and recovery regressions pass. Human admission remains false under the separate owner authorization.
 - V2-E review: RUNNING. Supervisor owns ongoing observations, serialized repair, fixed-end export/verification and closeout commits. Original placement lateness and task-readback diagnostic are recorded; no replacement run is authorized. See reports/phase6-run-v2.md and the live run receipts.
+- Logging repair review: PASS. Mirror errors and simulator exits now retain private diagnostics and sanitized transport receipts. The first local reload guard refuses before any process stop because parent creation precedes child launch; the corrected child identity/creation check permits only the recorded worker tree. Local reload preserves the actual clock, simulator identity and all 422 completed history receipts; cursor recovery is verified in evidence/48h-run/v2/local-logging-reload.json. Cloud configuration is unchanged.
 
 ## V2 preparation: owner authorization November 13, 2026
 

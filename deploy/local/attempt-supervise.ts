@@ -115,6 +115,7 @@ async function closeout(window: any) {
       `- Poll summaries: ${receipt.summary.polls}/${receipt.summary.expectedPolls} nominal slots; gaps over 15 minutes: ${receipt.summary.gaps}.`,
       ...receipt.summary.reports.map((r: any) => `- ${r.kind}: ${r.delivered} delivered / ${r.expected} due.`),
       `- Source comparison: ${receipt.accuracy.processed}/${receipt.accuracy.expected_emails} delivered sources processed, including seeded context; ${receipt.accuracy.mismatches} triage/label/stage/deadline mismatches.`,
+      `- Live-only comparison at the cutoff: ${receipt.live_accuracy.processed}/${receipt.live_accuracy.expected_emails} sources processed; ${receipt.live_accuracy.mismatches.length} triage/label/stage/deadline mismatches.`,
       ...Object.entries(receipt.accuracy.fields).map(([name, counts]: any) => `- ${name}: ${counts.correct}/${counts.total} scored source fields correct.`),
       `- Verification: ${Object.entries(receipt.checks).map(([key, value]) => `${key}=${value}`).join('; ')}.`,
       '- Incident receipts: [incidents](../evidence/48h-run/v2/incidents.jsonl); all observations, failed restart attempts and recovery stages remain in the run directory.',
@@ -164,7 +165,7 @@ async function main() {
       if (Date.now() < scenarioEnd && Date.now() - Date.parse(state.cursor) > 15 * 60000 && poll && poll.pending_backlog < 100) {
         const worker = load(join(scratch, 'live-process.json'));
         const started = new Date(Date.parse(worker.ts) - 10000).toISOString();
-        const result = powershell(`$all=@(Get-CimInstance Win32_Process);$parent=$all|Where-Object {$_.ProcessId -eq ${Number(worker.pid)}};if($parent -and $parent.Name -eq 'node.exe' -and $parent.CommandLine -like '*attempt.ts*live*--run v2*' -and $parent.CreationDate.ToUniversalTime() -ge [datetime]'${started}') {$ids=@([int]$parent.ProcessId);do{$new=@($all|Where-Object {$_.ParentProcessId -in $ids -and $_.ProcessId -notin $ids}|ForEach-Object {[int]$_.ProcessId});$ids+= $new}while($new.Count -gt 0);foreach($id in ($ids|Sort-Object -Descending)){Stop-Process -Id $id -Force -ErrorAction SilentlyContinue};'stopped'}else{'identity-mismatch-or-absent'}`);
+        const result = powershell(`$all=@(Get-CimInstance Win32_Process);$parent=$all|Where-Object {$_.ProcessId -eq ${Number(worker.pid)}};$child=$all|Where-Object {$_.ProcessId -eq ${Number(worker.child_pid)}};if($parent -and $child -and $parent.Name -eq 'node.exe' -and $parent.CommandLine -like '*attempt.ts*live*--run v2*' -and $child.ParentProcessId -eq $parent.ProcessId -and $child.CommandLine -like '*run-window.ts*${window.placement}*' -and $child.CreationDate.ToUniversalTime() -ge [datetime]'${started}') {$ids=@([int]$parent.ProcessId);do{$new=@($all|Where-Object {$_.ParentProcessId -in $ids -and $_.ProcessId -notin $ids}|ForEach-Object {[int]$_.ProcessId});$ids+= $new}while($new.Count -gt 0);foreach($id in ($ids|Sort-Object -Descending)){Stop-Process -Id $id -Force -ErrorAction SilentlyContinue};'stopped'}else{'identity-mismatch-or-absent'}`);
         incident('Simulator cursor stalled with a drained production backlog', 'Checked process identity and creation time; ' + result.trim(), 'Existing placement, cursor and Message-ID receipts retained; repeating task resumes');
       }
     }

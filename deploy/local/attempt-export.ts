@@ -101,6 +101,7 @@ export async function exportAttempt(window: any) {
   const deliveries = lines(join(paths.state, 'delivery.jsonl')), simulator = read(join(paths.state, 'state.json'));
   write('simulator-state.json', simulator); write('simulator-delivery.jsonl', deliveries, true);
   write('simulator-operations.jsonl', boundedRows(lines(join(paths.state, 'operations.jsonl')), window.actual_start, window.planned_end), true);
+  write('simulator-transport.jsonl', boundedRows(lines(join(paths.state, 'transport-events.jsonl')), window.actual_start, window.planned_end), true);
   const sourceJournal = all.journal.filter(row => Date.parse(row.ts) <= end);
   const sourceDeliveries = deliveries.filter(row => Date.parse(row.delivered_at) <= end);
   const actions = [...sourceJournal, ...all['actions-gw'].filter(row => Date.parse(row.ts) <= end)];
@@ -114,8 +115,13 @@ export async function exportAttempt(window: any) {
   const coverage = buildCoverage(window.actual_start, window.planned_end, { journal: all.journal, reports: [...all.briefing, ...all.recap], lifecycle, routes, planned });
   write('coverage.json', coverage.summary);
   writeFileSync(join(destination, 'coverage.md'), coverage.markdown + '\n');
+  writeFileSync(join(directory, 'coverage.md'), coverage.markdown + '\n');
+  writeFileSync(join(directory, 'coverage.json'), JSON.stringify({ generated_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, partial: false, ...coverage.summary }, null, 2) + '\n');
   files.push({ path: 'coverage.md', bytes: Buffer.byteLength(coverage.markdown + '\n'), sha256: createHash('sha256').update(coverage.markdown + '\n').digest('hex') });
   const live = sourceDeliveries.filter(row => row.type === 'delivery' && row.gmail_message_id && Date.parse(row.planned_at) >= Date.parse(window.placement));
+  const liveCompared = compare(live, sourceJournal, actions, window.planned_end);
+  const liveAccuracy = { scope: 'Only live deliveries processed by the original scheduled cutoff', expected_emails: liveCompared.expected_emails, processed: liveCompared.processed, triage: liveCompared.triage, fields: liveCompared.fields, mismatches: liveCompared.mismatches };
+  write('live-accuracy.json', liveAccuracy);
   const processed = new Set(sourceJournal.filter(row => row.type === 'email_processed').map(row => row.email_id));
   const target = read(join(root, 'scratch/sim/config.json')).targets;
   const readback: any[] = [];
@@ -154,7 +160,7 @@ export async function exportAttempt(window: any) {
     post_window_memory_configuration_jobs_telegram: finalHealth.status === 'PASS',
     export_hashes_and_secrets: filesVerified };
   const accuracy = { expected_emails: comparison.expected_emails, processed: comparison.processed, triage: comparison.triage, fields: comparison.fields, mismatches: comparison.mismatches.length, invitations: comparison.invitations, final_statuses_correct: comparison.final_statuses.filter(row => row.correct).length, final_statuses_total: comparison.final_statuses.length };
-  const receipt = { exported_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, directory: 'exports/' + stamp, checks, files, missing_optional_objects: missing, status: Object.values(checks).every(Boolean) ? 'EXPORTED_WITH_LIMITATIONS' : 'REVIEW_REQUIRED', human_checks: 'UNVERIFIED', continuity: coverage.summary.gaps ? 'GAPS_RECORDED' : 'NO_GAPS_OVER_15_MINUTES', summary: coverage.summary, accuracy };
+  const receipt = { exported_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, directory: 'exports/' + stamp, checks, files, missing_optional_objects: missing, status: Object.values(checks).every(Boolean) ? 'EXPORTED_WITH_LIMITATIONS' : 'REVIEW_REQUIRED', human_checks: 'UNVERIFIED', continuity: coverage.summary.gaps ? 'GAPS_RECORDED' : 'NO_GAPS_OVER_15_MINUTES', summary: coverage.summary, accuracy, live_accuracy: liveAccuracy };
   write('verification.json', receipt);
   writeFileSync(join(directory, 'export-latest.json'), JSON.stringify(receipt, null, 2) + '\n');
   appendFileSync(join(directory, 'exports.jsonl'), JSON.stringify(receipt) + '\n');

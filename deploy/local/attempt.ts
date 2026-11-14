@@ -182,7 +182,7 @@ async function live() {
   } else if (!canRestart(window)) { throw Error('Attempt is not running'); }
   const log = openSync(join(scratch, 'live-supervisor.log'), 'a');
   const child = spawn(process.execPath, ['deploy/local/run-window.ts', '--showcase-start', window.placement], { cwd: root, stdio: ['ignore', log, log], windowsHide: true });
-  save(join(scratch, 'live-process.json'), { pid: process.pid, child_pid: child.pid, ts: iso() });
+  save(join(scratch, 'live-process.json'), { pid: process.pid, parent_started_at: new Date(performance.timeOrigin).toISOString(), child_pid: child.pid, ts: iso() });
   event('simulator_launched');
   try {
     const code = await new Promise<number | null>((resolve, reject) => { child.once('error', reject); child.once('exit', resolve); });

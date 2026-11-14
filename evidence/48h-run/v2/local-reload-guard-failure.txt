@@ -1,0 +1,6 @@
+Operator diagnostic retained from the first reload attempt, before the 2026-11-14T04:37:06Z process inspection.
+FAIL first local logging reload: Live process identity changed.
+No process was stopped and no clock or delivery state was changed.
+Cause: the parent starts before preflight; live-process.json records its later child launch.
+Correction: require the recorded child's PID, parent relationship, placement, command and launch timestamp instead of comparing the parent's earlier creation with the child launch.
+The original running process identity was inspected before the corrected reload.

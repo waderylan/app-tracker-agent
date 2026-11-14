@@ -1,0 +1,23 @@
+{
+  "impact": "Same window, placement and delivery receipts retained; cloud image and application configuration unchanged",
+  "fix": "Capture private transport errors and append sanitized retry/exit receipts; reload only the identified local simulator tree",
+  "requested_at": "2026-11-14T04:37:49.4826727Z",
+  "prior_pids": [
+    31640,
+    15296,
+    24376,
+    22680
+  ],
+  "status": "PASS",
+  "relaunched_at": "2026-11-14T04:37:49.9579476Z",
+  "actual_start": "2026-11-14T04:25:43.943Z",
+  "planned_end": "2026-11-16T04:25:43.943Z",
+  "issue": "Existing mirror helper discarded transport failure diagnostics",
+  "verified_at": "2026-11-14T04:38:45.893Z",
+  "checks": {
+    "same_clock": true,
+    "same_identity": true,
+    "all_completed_receipts_preserved": true,
+    "cursor_advancing": true
+  }
+}

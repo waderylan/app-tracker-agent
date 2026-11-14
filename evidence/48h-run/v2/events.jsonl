@@ -46,3 +46,4 @@
 {"ts":"2026-11-14T04:25:35.015Z","type":"preflight","label":"start-1794630265130","result":"PASS","native_exit":0}
 {"ts":"2026-11-14T04:25:43.945Z","type":"attempt_started","actual_start":"2026-11-14T04:25:43.943Z","planned_end":"2026-11-16T04:25:43.943Z"}
 {"ts":"2026-11-14T04:25:43.953Z","type":"simulator_launched"}
+{"ts":"2026-11-14T04:37:51.141Z","type":"simulator_launched"}
