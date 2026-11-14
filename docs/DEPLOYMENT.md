@@ -410,6 +410,10 @@ Each renewal opens Google's consent page and keeps its local callback listener a
 - Saved-data presentation: `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/v1-export --port 4315`. This reads an export copy, binds to loopback and rejects writes; observation time is not current health.
 - Renew Google using the existing [Google sign-in](#google-sign-in) procedure. A pipeline renewal without `--apply` is stored for the next controlled restart; it is not proof the running instance loaded the new grant.
 
+### Retained mailbox history during a reseed
+
+The seed helper carries forward original completed ledger entries and their mail discovery cache, together with owner preference provenance. It does not copy prior scenario records, status histories, approvals, alert receipts or report markers into the rebuilt tracker. Prior pending/claimed/failed mail blocks the reseed until resolved. Mail remains in the test inbox; the retained receipts prevent rediscovery and reprocessing while the new placement builds its own records. The original cloud JSONL files are archived before the seed bundle is uploaded. Reconcile the new delivery receipts against the rebuilt journal before admission.
+
 ## Seed and run a window
 
 Run from the `phase/6` worktree on the laptop. `SHOWCASE_START` is one fixed UTC time reused by every step (SIMULATOR_SPEC section 11); `scratch/sim/config.json` (ignored) holds the test mailbox, the dedicated test calendar and the recipient address.
