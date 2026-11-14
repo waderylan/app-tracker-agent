@@ -25,7 +25,7 @@ test('reseed retains original teachings, forgets and cap history without revivin
 
 test('reseed keeps completed discovery receipts without recreating prior scenario records', async () => {
   const prior = await pollFixture([fixtureMail]);
-  const fresh = {...fixtureMail,id:'new-gmail',messageId:'<new-placement@simulator.example>',threadId:'new-thread'};
+  const fresh = {...fixtureMail,id:'new-gmail',messageId:'<new-placement@simulator.example>'};
   const next = await pollFixture([fixtureMail,fresh]);
   try {
     await prior.run({seeding:true});

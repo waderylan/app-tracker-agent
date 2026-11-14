@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 2.3517
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 2 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 1.5764
+  type: 'test'
+  ...
+# Subtest: a new attempt uses distinct manifests, evidence and private state
+ok 3 - a new attempt uses distinct manifests, evidence and private state
+  ---
+  duration_ms: 0.753
+  type: 'test'
+  ...
+# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
+ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
+  ---
+  duration_ms: 0.6296
+  type: 'test'
+  ...
+# (node:14148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reseed retains original teachings, forgets and cap history without reviving write approvals
+ok 5 - reseed retains original teachings, forgets and cap history without reviving write approvals
+  ---
+  duration_ms: 4.7364
+  type: 'test'
+  ...
+# Subtest: reseed keeps completed discovery receipts without recreating prior scenario records
+ok 6 - reseed keeps completed discovery receipts without recreating prior scenario records
+  ---
+  duration_ms: 493.7702
+  type: 'test'
+  ...
+# Subtest: reseed refuses pending prior work instead of inventing completion
+ok 7 - reseed refuses pending prior work instead of inventing completion
+  ---
+  duration_ms: 0.9135
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2295.8277
+
+PASS
