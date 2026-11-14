@@ -1,5 +1,5 @@
 import { COMMAND_NAMES } from './command-names.ts';
-import { entry,locked,allowRecipient,draftHash } from './actions.ts';
+import { entry,locked,allowRecipient,draftHash,discardGmailDraft } from './actions.ts';
 import { readState,sourceMail,unexpired } from './state.ts';
 import { redactMail,restore } from '../pipeline/src/core/redaction.ts';
 import { localDate } from '../pipeline/src/core/clock.ts';
@@ -34,7 +34,7 @@ export async function command(options:any,name:string,context:any) {
   if(!a)throw new Error('Unknown action');
   if(!s.pending.some(e=>e.action_id===actionId))return 'Already handled, expired or superseded.';
   const type=a.type==='draft_created'?'draft':'calendar';
-  if(name==='reject'){await store.append('actions-gw',entry(time,type+'_rejected',{action_id:actionId}));return `Rejected ${actionId}.`;}
+  if(name==='reject'){await store.append('actions-gw',entry(time,type+'_rejected',{action_id:actionId}));await discardGmailDraft(options.writes,a);return `Rejected ${actionId}.`;}
   if(type==='calendar')return approveCalendar(options,a,s);
   const source=redactMail(await sourceMail(options.mail,s.journal,a.source_email_id));
   if(draftHash(a,source)!==a.hash)throw new Error('Draft integrity mismatch');
@@ -50,6 +50,7 @@ export async function command(options:any,name:string,context:any) {
   try {gmailMessageId=await options.writes.send({to,subject,body});}
   catch {await store.append('actions-gw',entry(time,'send_result',{action_id:actionId,gmail_message_id:null,ok:false}));return `Outcome uncertain for ${actionId}; action consumed. Check the mailbox before creating a replacement.`;}
   await store.append('actions-gw',entry(time,'send_result',{action_id:actionId,gmail_message_id:gmailMessageId,ok:true}));
+  await discardGmailDraft(options.writes,a);
   return `Sent ${actionId}.`;
  });
 }

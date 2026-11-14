@@ -28,25 +28,35 @@ export function allowRecipient(value:string,config:any) {
 export async function notice(telegram:any,text:string,key:string) {
   for(let i=0;i<text.length;i+=4000)await telegram.send(text.slice(i,i+4000),key+':'+i);
 }
+export async function discardGmailDraft(writes:any,action:any) {
+  if(!action.gmail_draft_id)return;
+  try{await writes.deleteDraft(action.gmail_draft_id);}catch{}
+}
 export async function draft(options:any,input:any) {
- const {config,time,store,mail,telegram}=options;
+ const {config,time,store,mail,telegram,writes}=options;
  return locked(config,time,async()=>{
   const s=await readState(store,time.now()),record=s.records.get(input.record_id);
   if(!record)throw new Error('Unknown record');
   const row=s.journal.filter(e=>e.type==='email_processed'&&e.triage==='job'&&e.record_id===record.id&&!e.duplicate_of).at(-1);
   if(!row)throw new Error('No job source');
-  const source=redactMail(await sourceMail(mail,s.journal,row.email_id));
-  const to=restore(input.to,row.email_id,source);allowRecipient(to,config);
+  const original=await sourceMail(mail,s.journal,row.email_id),source=redactMail(original);
+  const to=restore(input.to,row.email_id,source);
+  if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(to))throw new Error('Invalid recipient');
   if(/[\r\n]/.test(input.subject)||redact(row.email_id,input.subject).text!==input.subject||redact(row.email_id,input.body).text!==input.body)throw new Error('Draft must use redacted source tokens');
   const a=entry(time,'draft_created',{action_id:actionId('g'),source_email_id:row.email_id,to:input.to,subject:input.subject,draft_text:input.body,expires_at:new Date(time.now().getTime()+Math.min(24,config.thresholds.expiryHours)*3600000).toISOString()});
   a.hash=draftHash(a,source);
   const subject=restore(a.subject,row.email_id,source),body=restore(a.draft_text,row.email_id,source);
   for(const previous of activeDrafts(s.actions,s.journal,time.now())) {
-    if(record.message_ids.includes(previous.source_email_id))await store.append('actions-gw',entry(time,'draft_superseded',{action_id:previous.action_id}));
+    if(!record.message_ids.includes(previous.source_email_id))continue;
+    await store.append('actions-gw',entry(time,'draft_superseded',{action_id:previous.action_id}));
+    await discardGmailDraft(writes,previous);
   }
+  // The Gmail copy is for review only. /jobapprove sends the stored, hash-checked text, never the Gmail draft.
+  try{a.gmail_draft_id=await writes.draft({to,subject,body,replyTo:original.id});}catch{a.gmail_draft_id=null;}
   await store.append('actions-gw',a);
-  await notice(telegram,`To: ${to}\nSubject: ${subject}\n\n${body}\n\nExpires: ${a.expires_at}\n/${COMMAND_NAMES.approve} ${a.action_id}\n/${COMMAND_NAMES.reject} ${a.action_id}`,a.action_id);
-  return {action_id:a.action_id,subject:a.subject,draft_text:a.draft_text,expires_at:a.expires_at};
+  let sendable=true;try{allowRecipient(to,config);}catch{sendable=false;}
+  await notice(telegram,`To: ${to}\nSubject: ${subject}\n\n${body}\n\n${a.gmail_draft_id?'Saved to Gmail Drafts.':'Gmail draft not saved.'}${sendable?'':' The recipient is not on the send allowlist, so approval will be refused.'}\nExpires: ${a.expires_at}\n/${COMMAND_NAMES.approve} ${a.action_id}\n/${COMMAND_NAMES.reject} ${a.action_id}`,a.action_id);
+  return {action_id:a.action_id,subject:a.subject,draft_text:a.draft_text,expires_at:a.expires_at,gmail_draft_saved:!!a.gmail_draft_id,sendable};
  });
 }
 export async function preference(options:any,input:any) {

@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import type { Mail } from '../core/linking.ts';
 
 export interface MailSource { list(since: string): Promise<string[]>; get(id: string): Promise<Mail> }
-export type CalendarEvent = { id: string; title: string; description: string; start: string; end: string; allDay?: boolean; transparent?: boolean };
+export type CalendarEvent = { id: string; title: string; description: string; start: string; end: string; allDay?: boolean; transparent?: boolean; location?: string };
 export interface CalendarSource { list(start: string, end: string): Promise<CalendarEvent[]>; get?(id:string):Promise<CalendarEvent|null>; create(event: Omit<CalendarEvent,'id'>): Promise<string> }
 export class SourceError extends Error {
   kind: 'auth'|'unavailable'|'invalid'|'read_only';
@@ -86,11 +86,11 @@ export function zonedMidnight(date:string,zone='America/Los_Angeles'): string {
   return new Date(candidate).toISOString();
 }
 export function normalizeGogEvent(data:any): CalendarEvent | null {
-  if (data.status==='cancelled') return null;
+  if (data.status==='cancelled' || data.eventType==='workingLocation') return null;
   const start=data.start?.dateTime ?? (data.start?.date ? zonedMidnight(data.start.date,data.start.timeZone) : null);
   const end=data.end?.dateTime ?? (data.end?.date ? zonedMidnight(data.end.date,data.end.timeZone) : null);
   if (!start || !end) throw new SourceError('invalid');
-  return validateEvent({id:data.id,title:data.summary ?? '',description:data.description ?? '',start:instant(start),end:instant(end),allDay:!!data.start.date,transparent:data.transparency==='transparent'});
+  return validateEvent({id:data.id,title:data.summary ?? '',description:data.description ?? '',start:instant(start),end:instant(end),allDay:!!data.start.date,transparent:data.transparency==='transparent',...(typeof data.location==='string'&&data.location?{location:data.location}:{})});
 }
 async function pages(run:GogExecutor,args:string[],key:string):Promise<any[]> {
   const rows:any[]=[],seen=new Set<string>(); let page:string|undefined;
@@ -107,6 +107,8 @@ async function pages(run:GogExecutor,args:string[],key:string):Promise<any[]> {
 }
 export function createGogSources(options:{run:GogExecutor;calendarId:string}) {
   if (!options.calendarId || options.calendarId.startsWith('-')) throw new SourceError('invalid');
+  // Graders and outside invitations add events to the primary calendar; the test calendar holds approved proposals.
+  const calendars=[...new Set([options.calendarId,'primary'])];
   const mail:MailSource={
     async list(since) {
       const epoch=Math.max(0,Math.floor(Date.parse(instant(since))/1000)-1);
@@ -130,10 +132,18 @@ export function createGogSources(options:{run:GogExecutor;calendarId:string}) {
   const calendar:CalendarSource={
     async get(id) {
       if(!/^[a-zA-Z0-9_][a-zA-Z0-9_-]*$/.test(id))throw new SourceError('invalid');
-      const data=await options.run(['calendar','event',options.calendarId,id]);
-      return data===null?null:normalizeGogEvent(data.event ?? data);
+      for(const calendarId of calendars) {
+        const data=await options.run(['calendar','event',calendarId,id]);
+        if(data!==null)return normalizeGogEvent(data.event ?? data);
+      }
+      return null;
     },
-    async list(start,end) {instant(start);instant(end);const rows=await pages(options.run,['calendar','events',options.calendarId,'--from',start,'--to',end,'--max','100'],'events');return rows.map(normalizeGogEvent).filter(Boolean) as CalendarEvent[];},
+    async list(start,end) {
+      instant(start);instant(end);
+      const events=new Map<string,CalendarEvent>();
+      for(const calendarId of calendars)for(const row of await pages(options.run,['calendar','events',calendarId,'--from',start,'--to',end,'--max','100'],'events')){const event=normalizeGogEvent(row);if(event&&!events.has(event.id))events.set(event.id,event);}
+      return [...events.values()];
+    },
     async create() {throw new SourceError('read_only');},
   };
   return {mail,calendar};

@@ -12,6 +12,8 @@ export function localService(config:any,file:string) {
  const time=clock(config.paths.clockFile ?? undefined),effects=join(config.paths.stateDir,'phase3-effects.jsonl');
  return createService({config,...sources,clock:time,telegram:createFileTelegramSink(join(config.paths.stateDir,'phase3-notices.jsonl'),{clock:time}),writes:{
   async send(message:any){await appendFile(effects,JSON.stringify({kind:'mail',...message})+'\n',{mode:0o600});return 'recorded-runtime-mail';},
+  async draft(message:any){await appendFile(effects,JSON.stringify({kind:'gmail_draft',...message})+'\n',{mode:0o600});return 'recorded-runtime-draft';},
+  async deleteDraft(){},
   async create(event:any){const id=await sources.calendar.create(event);await appendFile(effects,JSON.stringify({kind:'calendar',...event})+'\n',{mode:0o600});return id;}
  }});
 }

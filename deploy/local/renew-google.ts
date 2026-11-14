@@ -24,7 +24,7 @@ const PROJECT = 'csci-599-hw3', SECRET = 'a3-google-pipeline';
 
 // What each client was granted at its first sign-in; a renewal must request the same scopes.
 const GRANTS = {
-  pipeline: ['--services', 'gmail,calendar', '--gmail-scope', 'read-send'],
+  pipeline: ['--services', 'gmail,calendar', '--gmail-scope', 'read-send', '--extra-scopes', 'https://www.googleapis.com/auth/gmail.compose'],
   simulator: ['--services', 'gmail,calendar', '--gmail-scope', 'readonly', '--extra-scopes', 'https://www.googleapis.com/auth/gmail.insert'],
 } as const;
 type Client = keyof typeof GRANTS;

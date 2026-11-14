@@ -160,10 +160,10 @@ export async function poll(options:PollOptions):Promise<any> {
       if(review?.length){flags.add('temporal_review');const record=records.get(row.record_id)!;await notice(`temporal_review:${row.email_id}`,`Review time details for ${record.company}, ${record.role}: the source is missing or ambiguous. Uncertain times were withheld.`,record.id);}
     }
     for(const row of ghostEntries(records.values(),now,config.thresholds.ghostDays))await write('journal',{...row,run_id:runId});
-    let snapshot:any[]=[];
+    let snapshot:any[]=[],calendarRead=false;
     try {
       const calendar=await reconcileCalendar({source:options.calendar,telegram:options.telegram,records:reduceRecords(journal,actions,metadata),journal,actions,clock:time,runId,expiryHours:config.thresholds.expiryHours,seeding:options.seeding ?? false,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:write});
-      snapshot=calendar.snapshot;calendar.flags.forEach(flag=>flags.add(flag));
+      snapshot=calendar.snapshot;calendarRead=true;calendar.flags.forEach(flag=>flags.add(flag));
     } catch(error) {if(!(error instanceof SourceError||error instanceof TelegramSendError))throw error;flags.add(error instanceof TelegramSendError?'calendar_notice_pending':'calendar_source_failure');}
     if(options.search) {
       const prepFlags=await prepareInterviews({journal,records:currentRecordEvents(reduceRecords(journal,actions,metadata),snapshot),now:time.now(),seeding:options.seeding ?? false,router,search:options.search,runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;},append:row=>write('journal',row)});
@@ -183,7 +183,7 @@ export async function poll(options:PollOptions):Promise<any> {
     const pending=[...activeDrafts(orderedActions(actions),journal,now),...pendingCalendarProposals(actions,journal,now).filter(a=>!actions.some(row=>row.action_id===a.action_id&&row.type==='calendar_approved'))];
     for(const record of projected.values())record.pending=pending.filter(a=>a.record_id===record.id||record.message_ids.includes(a.source_email_id)).map(a=>a.action_id);
     try {
-      await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
+      await deliverAlerts({journal,records:projected,now,thresholds:config.thresholds,fallbackAccuracy:options.fallbackAccuracy,events:calendarRead?snapshot:undefined,telegram:options.telegram,seeding:options.seeding ?? false,append:row=>write('journal',row),runId,getMail:async id=>{const meta=metadata.get(id);return meta?options.mail.get(meta.id):null;}});
     }catch(error){if(!(error instanceof TelegramSendError))throw error;flags.add('alert_notice_pending');summary.active_flags=[...flags].sort();await write('journal',summary);}
     return {skipped:false,run_id:runId,summary,records:projected,calendarSnapshot:snapshot,router};
   } catch(error) {if(reportFailure)await reportFailure().catch(()=>{});throw error;}

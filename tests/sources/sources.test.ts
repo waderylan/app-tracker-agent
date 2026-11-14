@@ -71,3 +71,16 @@ test('read-only linked-event lookup normalizes reschedules, missing/cancelled ev
  const run=gogExecutor({account:'fixture@example.com',executable:'must-not-run'});
  for(const method of ['gmail.users.messages.send','gmail.users.messages.delete','gmail.users.getProfile']) await assert.rejects(run(['api','call','gmail','v1',method]),(e:any)=>e.kind==='read_only');
  });
+
+test('calendar reads merge the test and primary calendars and linked lookups fall back to primary',async()=>{
+ const calls:string[][]=[];
+ const event=(id:string,summary:string)=>({id,summary,start:{dateTime:'2026-11-03T12:00:00Z'},end:{dateTime:'2026-11-03T13:00:00Z'}});
+ const source=createGogSources({calendarId:'test-calendar',run:async args=>{
+  calls.push(args);
+  if(args[1]==='events')return {events:args[2]==='primary'?[event('grader-event','Grader meeting'),event('shared','Same event'),{...event('desk','Office'),eventType:'workingLocation'}]:[event('shared','Same event')]};
+  return args[2]==='primary'?{event:event(args[3],'Outside invitation')}:null;
+ }}).calendar;
+ assert.deepEqual((await source.list('2026-11-01T00:00:00Z','2026-11-05T00:00:00Z')).map(e=>e.id),['shared','grader-event']);
+ assert.deepEqual(calls.map(args=>args[2]),['test-calendar','primary']);
+ assert.equal((await source.get!('outside'))!.title,'Outside invitation');
+});

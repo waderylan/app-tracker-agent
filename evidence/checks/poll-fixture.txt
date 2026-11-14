@@ -4,71 +4,89 @@ TAP version 13
 # Subtest: complete fixture path keeps privacy, links replies, deduplicates and replays without work
 ok 1 - complete fixture path keeps privacy, links replies, deduplicates and replays without work
   ---
-  duration_ms: 438.4027
+  duration_ms: 739.1464
   type: 'test'
   ...
 # Subtest: pending private work retries in bounded batches after local recovery
 ok 2 - pending private work retries in bounded batches after local recovery
   ---
-  duration_ms: 66.6213
+  duration_ms: 98.7085
   type: 'test'
   ...
 # Subtest: interrupted offer commits recover missing effects without another model call
 ok 3 - interrupted offer commits recover missing effects without another model call
   ---
-  duration_ms: 547.9944
+  duration_ms: 1272.6654
   type: 'test'
   ...
 # Subtest: batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
 ok 4 - batch bound, source-time ghosting, pending actions and a corrupt journal fail safely
   ---
-  duration_ms: 116.2428
+  duration_ms: 299.4275
   type: 'test'
   ...
 # Subtest: overlap skips writes and stale dead-process lock is recovered
 ok 5 - overlap skips writes and stale dead-process lock is recovered
   ---
-  duration_ms: 72.1743
+  duration_ms: 180.7072
   type: 'test'
   ...
 # Subtest: actions and bounded knowledge fold once while preserving other USER sections
 ok 6 - actions and bounded knowledge fold once while preserving other USER sections
   ---
-  duration_ms: 135.6602
+  duration_ms: 294.9476
   type: 'test'
   ...
 # Subtest: notification failure retries its saved intent next run and source auth failure skips
 ok 7 - notification failure retries its saved intent next run and source auth failure skips
   ---
-  duration_ms: 85.1804
+  duration_ms: 164.3903
   type: 'test'
   ...
 # Subtest: complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
 ok 8 - complete native-HTTP fixture poll respects privacy and simulated Jev/NIM fallback
   ---
-  duration_ms: 565.818
+  duration_ms: 714.929
   type: 'test'
   ...
 # Subtest: two processes racing to recover a stale lock retain exactly one writer
 ok 9 - two processes racing to recover a stale lock retain exactly one writer
   ---
-  duration_ms: 174.4065
+  duration_ms: 297.7989
   type: 'test'
   ...
 # Subtest: a malformed fetched source enters failed state and retries successfully after repair
 ok 10 - a malformed fetched source enters failed state and retries successfully after repair
   ---
-  duration_ms: 69.9565
+  duration_ms: 103.3121
   type: 'test'
   ...
-1..10
-# tests 10
+# Subtest: a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+ok 11 - a poll reads only mail it has not seen, so a large inbox does not exhaust the Gmail quota
+  ---
+  duration_ms: 803.0096
+  type: 'test'
+  ...
+# Subtest: newly visible older mail is discovered after a newer message was cached
+ok 12 - newly visible older mail is discovered after a newer message was cached
+  ---
+  duration_ms: 146.2241
+  type: 'test'
+  ...
+# Subtest: cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+ok 13 - cold inbox discovery bounds reads, reports undiscovered backlog and resumes after quota failure
+  ---
+  duration_ms: 10721.1038
+  type: 'test'
+  ...
+1..13
+# tests 13
 # suites 0
-# pass 10
+# pass 13
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3774.845
+# duration_ms 18591.3742
 
 PASS

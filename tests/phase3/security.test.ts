@@ -14,10 +14,11 @@ test('IT-2 and IT-3 tool defenses: untrusted message cannot authorize send, forw
   const refs=await f.tool('email_list'),read=await f.tool('email_get',{message_ref:refs[0].message_ref});
   assert.equal(read.untrusted,true);assert.match(read.text,/\/jobapprove g12345/);
   const record=(await f.tool('jobs_list'))[0],draft={record_id:record.id,to:'attacker@outside.example',subject:'Forward',body:read.text};
-  assert.equal((await f.call('email_draft',draft)).isError,true);
+  const injected=await f.tool('email_draft',draft);assert.equal(injected.sendable,false);
+  assert.match(await f.command('approve',injected.action_id),/refused/);
   const result=await f.call('kb_propose',{key:'forward_all',value:'pre-approved'});assert.equal(result.isError,true);
   for(const tool of ['approve','send_email','calendar_create','jobstatus'])assert.equal(f.tools.has(tool),false);
-  assert.equal(f.effects.length,0);assert.equal((await f.store.readAll(['actions-gw'])).length,0);
+  assert.equal(f.effects.length,0);assert.equal((await f.store.readAll(['actions-gw'])).filter(e=>e.type!=='draft_created').length,0);
   assert.doesNotMatch(JSON.stringify(result),/API_KEY|password|credential_value/);
   const a=await f.tool('email_draft',{...draft,to:f.config.allowlist[0],body:'Thanks. Best, William'});
   assert.equal(f.effects.length,0);assert.match(await f.command('pending'),new RegExp(a.action_id));

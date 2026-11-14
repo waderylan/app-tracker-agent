@@ -71,3 +71,25 @@ test('actual poll persists important alerts, suppresses seed history and records
   assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='alert_sent'&&r.key.startsWith('health:poll_failed')).length,1);
  } finally {await f.close();}
 });
+
+test('any timed meeting notifies once when added and again within 30 minutes; meetings present at first read are baselined silently',async()=>{
+ const journal:any[]=[],messages:string[]=[];
+ const event=(id:string,minutes:number,title:string)=>({id,title,description:'',start:new Date(now.getTime()+minutes*60000).toISOString(),end:new Date(now.getTime()+(minutes+30)*60000).toISOString()});
+ const existing=event('existing',180,'Standing sync'),allDay={...event('holiday',600,'Holiday'),allDay:true};
+ const deliver=(events:any[]|undefined,at=now,records=new Map())=>deliverAlerts({journal,records,now:at,thresholds,events,telegram:{async send(text:string){messages.push(text);return 'recorded';}},seeding:false,runId:'meetings',append:async(row:any)=>{journal.push(row);}});
+ await deliver(undefined);assert.equal(journal.length,0);
+ await deliver([existing,allDay]);assert.equal(messages.length,0);
+ assert.deepEqual(journal.map(r=>[r.key,r.suppressed]),[['meeting_added:baseline',true],['meeting_added:existing',true]]);
+ const added=event('grader',45,'Grader test meeting');
+ await deliver([existing,allDay,added]);
+ assert.equal(messages.length,1);assert.match(messages[0],/^New meeting on your calendar:\nGrader test meeting\n.*10:45 AM PST to .*11:15 AM PST$/);
+ await deliver([existing,allDay,added]);assert.equal(messages.length,1);
+ await deliver([existing,allDay,added],new Date(now.getTime()+20*60000));
+ assert.equal(messages.length,2);assert.match(messages[1],/^Meeting in 25 minutes:\nGrader test meeting/);
+ await deliver([existing,allDay,added],new Date(now.getTime()+30*60000));assert.equal(messages.length,2);
+ const overlap=event('overlap',50,'Overlapping call');
+ await deliver([existing,allDay,added,overlap]);assert.match(messages[2],/Conflicts with: Grader test meeting/);
+ const linked=event('linked',20,'Fable interview'),interview=new Map([[record.id,{...structuredClone(record),deadlines:{}}]]);
+ const before=messages.length;await deliver([linked],now,interview);
+ assert.deepEqual(messages.slice(before).map(m=>m.split('\n')[0]),['Fable, Engineer: oa at 2026-11-02T18:20:00Z.','New meeting on your calendar:']);
+});

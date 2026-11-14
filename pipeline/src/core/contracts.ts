@@ -41,7 +41,7 @@ export const journalSchemas = {
   poll_summary: entry('poll_summary', { counts, pending_backlog: count, gemma_ok: bool, jev_ok: bool, nim_ok: bool, active_flags: list(), skipped_runs: count }),
 };
 export const actionSchemas = {
-  draft_created: entry('draft_created', { action_id: aid, source_email_id: eid, to: text, subject: text, draft_text: text, hash: Type.String({ pattern: '^[a-f0-9]{64}$' }), expires_at: timestamp }),
+  draft_created: entry('draft_created', { action_id: aid, source_email_id: eid, to: text, subject: text, draft_text: text, hash: Type.String({ pattern: '^[a-f0-9]{64}$' }), expires_at: timestamp, gmail_draft_id: Type.Optional(nullable(text)) }),
   calendar_proposed: entry('calendar_proposed', { action_id: aid, record_id: rid, title: text, start: timestamp, end: timestamp, conflicts: list(), expires_at: timestamp }),
   send_result: entry('send_result', { action_id: aid, gmail_message_id: nullable(text), ok: bool }),
   calendar_created: entry('calendar_created', { action_id: aid, calendar_event_id: text }),
