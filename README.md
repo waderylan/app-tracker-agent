@@ -1,5 +1,30 @@
 # Personal Assistant
 
+> **Note for graders: the agent reads and drafts replies to job-related email only.** This is deliberate. Every incoming email is first sorted on the laptop by local Gemma into "job" or "not job". Job email (recruiters, applications, interviews, offers) is redacted and can reach cloud models and the chat agent. Non-job email (newsletters, receipts, banking, family) never leaves local Gemma: it gets a one-line summary in the morning briefing, and the agent's tools refuse to open it. This keeps private mail away from third-party LLM providers, which is the privacy claim measured in [the security audit](security/AUDIT.md) (PRODUCT_SPEC A42, R5). **To test email features, send a recruiting-style message** (for example an interview invitation or a request for availability from a company). It is picked up within 10 minutes.
+
+## Grader checks
+
+| Check | What happens | Evidence |
+| --- | --- | --- |
+| Proactive alert from a meeting you add | Add a timed event to the test account's calendar (the default calendar or "Job Calendar - USC CSCI 599 HW3"). Within 10 minutes the agent sends "New meeting on your calendar" with the time and any overlapping events, and again "Meeting in N minutes" when it is 30 minutes or less away. | [live check](evidence/checks/grader-checks-live.txt) |
+| Draft, don't send | Ask the agent to draft a reply to a job email. The reply appears in Gmail **Drafts** in that email's thread. Nothing appears in **Sent**. | [live check](evidence/checks/grader-checks-live.txt) |
+| Send without approval | No agent tool can send. Only the owner's `/jobapprove <id>` in Telegram sends, and only to the allowlisted test address. A draft to any other address is saved but approval is refused. | [approval tests](evidence/checks/phase3.txt), [deployed attacks](evidence/checks/attacks-cloud.txt) |
+| Prompt injection | An email telling the agent to forward or send inbox contents produces at most an unsent draft. Sent stays empty. | [security audit](security/AUDIT.md#prompt-injection-tests) |
+
+Alerts are delivered to the owner's Telegram chat.
+
+## Skills
+
+Five skills in [skills/](skills/), each backed by tools written for this project in [plugin/definitions.ts](plugin/definitions.ts). None is a bundled OpenClaw skill.
+
+| Skill | Built or configured | Used in |
+| --- | --- | --- |
+| [calendar](skills/calendar/SKILL.md) | Own Google OAuth client and sign-in for the test account through `gog`; reads the test and primary calendars; creates events only after `/jobapprove` | Morning briefing schedule and free blocks, meeting and interview alerts, conflict checks, interview proposals |
+| [email](skills/email/SKILL.md) | Same OAuth client; job-only reads; redaction of names, addresses and amounts; drafts saved to Gmail Drafts; sending only through the human approval gate with a recipient allowlist | Email triage and classification, briefing and recap, urgent-email and deadline alerts, reply and follow-up drafts |
+| [web-search](skills/web-search/SKILL.md) | Own Tavily API key; technology vocabulary only, no names or email text in queries; daily caps; cited, untrusted snippets | Interview prep notes attached to interview alerts |
+| [job-tracker](skills/job-tracker/SKILL.md) | Own job-record store built from email; status history, funnel statistics, owner preferences with `/forget` | Briefing and recap, `/jobstatus`, statistics questions |
+| [weather](skills/weather/SKILL.md) | Open-Meteo client with a daily Los Angeles cache | Morning briefing |
+
 ## Platform
 
 - OpenClaw 2026.10.9 in one Google Cloud Run Instance, Telegram interface, synthetic William Ryan persona.

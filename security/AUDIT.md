@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | Simulator credentials can write to the test inbox and calendar | The simulator and its web UI run on the owner's laptop, bound to localhost; they are never deployed to Cloud Run or exposed on the tailnet | Laptop compromise |
 | R1: credential access through tools | Actual effective inventory and negative self-check inspected | Gateway/plugin compromise remains outside tool isolation |
-| R2/R4: injected or repeated send | Allowlist twice; authenticated commands; source integrity; durable intents; cross-process recovery checks | Approver compromise or approval of misleading text |
+| R2/R4: injected or repeated send | Allowlist at approval; Gmail drafts written with `gog --gmail-no-send`; authenticated commands; source integrity; durable intents; cross-process recovery checks | Approver compromise or approval of misleading text; an injected draft can sit unsent in Gmail Drafts |
 | R3/R5: classifier injection or private-mail misrouting | Local subscription exclusion; source-supported decision checks; assistant-directed source sentences excluded; tool reads require processed-job references | Original failures preserved; frozen follow-up passes, with no claim of general injection resistance or unseen-email accuracy |
 | R6: memory poisoning | Bounded keys/values, one role/location value, daily cap, next-poll fold and authenticated forgetting | A model can still propose a misleading allowed preference; explicit-owner rule also relies on instructions |
 | R13/R15: search exfiltration or result injection | Technology vocabulary, blocked names/private patterns, bounded untrusted snippets, shared budgets/cache, sanitized logs | Misleading snippets and allowed technology terms can still influence drafts |

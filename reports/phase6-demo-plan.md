@@ -3,7 +3,7 @@
 - Requested by Rylan Wade on November 12, 2026; local viewer implemented under the November 13 repair request. Recording and attended rehearsal remain unperformed.
 - Traceability: P6-9; PRODUCT_SPEC 11.5 and 12.2; simulator presentation under SIMULATOR_SPEC 16.
 - Story: one fictional interview email becomes a tracked application, a linked calendar event and an unsolicited Telegram reminder. Show the source, processing receipts and delivered result.
-- Target: 11 minutes, with one minute of reserve. Keep the professor's 16 steps in order.
+- Target: 11 minutes 45 seconds including the grader-check segment, under the 12-minute limit. Keep the professor's 16 steps in order.
 
 ## Sources and precedence
 
@@ -32,12 +32,14 @@
 | 06:45-07:00 | 11 | Laptop terminal: `ollama ps`. | Gemma loaded after request 4. Do this before exploring other screens. |
 | 07:00-08:15 | 12 | Brief pipeline UI walkthrough, Gmail source, Calendar event; then Telegram Desktop: `Hi, what can you do?` | Same interview across source, processed record and linked event; complete live Telegram reply. Only Telegram is claimed. |
 | 08:15-09:00 | 13 | Telegram beside the safe job runner; deliver the morning briefing through the real report path. | New message arriving, matching today's test calendar/email content and delivery receipt. No chat-generated substitute. |
-| 09:00-10:00 | 14 | Keep Telegram visible beside Calendar or the selected pipeline trace. Do not request a reminder. | Scheduled poll independently produces the pre-staged interview reminder; link event time, alert timestamp and Telegram message. |
+| 09:00-10:00 | 14 | Keep Telegram visible beside Calendar or the selected pipeline trace. Do not request a reminder. | Scheduled poll independently produces the pre-staged interview reminder; link event time, alert timestamp and Telegram message. Also show the grader-style meeting added at step 12: its "New meeting on your calendar" and "Meeting in N minutes" messages (L75). |
 | 10:00-10:45 | 15 | Invoke the recap report path if not at its scheduled slot; show delivery in Telegram. | New recap reflecting actual recorded activity. Label an off-schedule run as manual, as permitted. |
-| 10:45-11:00 | 16 | Stop Zoom recording, then end meeting. | One MP4. Avoid a long closing slide. |
+| 10:45-11:30 | extra | Grader check, draft don't send (L75). In Telegram: `Draft a reply to the latest <company> email saying I am available Thursday afternoon.` Then open Gmail Drafts, then Gmail Sent. | Reply sits in Drafts inside the source thread; the Telegram notice shows /jobapprove and /jobreject; Sent has nothing new. Do not approve. |
+| 11:30-11:45 | 16 | Stop Zoom recording, then end meeting. | One MP4. Avoid a long closing slide. |
 
 - Timing is a rehearsal target, not a measured recording result. Keep all four required prompts and completed replies even if the optional UI tour must shrink.
 - Budget the UI/Gmail/Calendar tour at approximately 45 seconds inside step 12: 20 seconds for the pipeline, 10 for Gmail, 15 for Calendar. Allow the rest for Telegram.
+- During the step 12 Calendar view, add a free-standing event titled `Grader test meeting` on the default calendar, starting 25 minutes later. The next ten-minute poll sends both meeting messages, normally before step 14. If they arrive earlier, show them where they are; do not re-add the event.
 - Finish the required routing proof before the application tour. Do not put an introduction before Product ID.
 - If an alert arrives early, retain its actual timestamp; adjust fixture timing in the next rehearsal. Do not disguise an older notification as a new arrival.
 
@@ -103,7 +105,7 @@ Delivered | Processed | Backlog  Cloud / laptop model observations + age
 - Open and test the deployed dashboard in Chrome within the previous day. Pre-authenticate all applications off-camera. Close personal tabs and notifications; keep passwords, tokens, share links and environment files off screen. Use only the dedicated test accounts.
 - Pre-stage terminals with large text and only safe output: runtime startup version, `ollama list`, `tailscale serve status`, loopback availability command, routing-log script and `ollama ps`. Use `curl.exe` in Windows PowerShell and a tested PowerShell exit-code check rather than copying POSIX `||` into Windows PowerShell 5.
 - Rehearse quitting/restarting the actual Ollama launcher after the trial; verify no unattended recovery helper immediately brings it back during steps 6-7. Coordinate an attended test window without disabling security policy or stopping cloud jobs. This behavior has not been rehearsed for this plan.
-- Choose a new synthetic interview for the recording date. Use an invite email plus a matching dedicated-calendar invitation, or a genuinely owner-approved proposal. A free-standing calendar meeting will not trigger this project's interview reminder.
+- Choose a new synthetic interview for the recording date. Use an invite email plus a matching dedicated-calendar invitation, or a genuinely owner-approved proposal. A free-standing calendar meeting triggers only the generic meeting messages (L75), not the interview reminder with company, stage and prep notes.
 - Verify the record is `Interviewing`, the event is linked, future-dated, not canceled, and its alert deduplication key is unused. Do not use an Offer record with an unmatched interview message.
 - Have the invitation ingested and linkage verified before recording. Set the meeting start roughly 35-40 minutes AFTER recording begins; its T-30 threshold then falls about 5-10 minutes into the video. Refine the exact offset against the ten-minute production poll so delivery falls in step 14, around minute nine. Creating an arbitrary event 35-40 minutes before recording is not enough.
 - Do not wait for a newly inserted email to traverse the ten-minute poll during the video. Show its actual earlier trace, then the newly delivered reminder. Label source and processing times honestly.
@@ -111,6 +113,15 @@ Delivered | Processed | Backlog  Cloud / laptop model observations + age
 - Important implementation distinction: `pipeline/run.ts` accepts `briefing` or `recap` without `--scheduled`; that calls the same report/delivery implementation outside scheduled slots. Scheduled cron run-now retains `--scheduled` and may skip outside its slot. Both paths retain the daily `already_sent` guard in `pipeline/src/reports.ts`. Validate the safe operator invocation in rehearsal; do not clear markers, invent a force flag, change clocks or weaken deduplication.
 - Keep lightweight gateway/host execution per DEPLOYMENT; do not launch another full OpenClaw CLI inside the 2 GiB container. Record actual delivery and native exit status; a successful invocation that skipped is not delivery.
 - Warm normal access and rehearse once, measuring the four exact prompts, held-request latency, log visibility, Telegram reply and reports. The suggested time budget is accepted only after the complete sequence fits under 12 minutes. Shorten optional narration/screens if necessary; do not edit away failures to claim a different result.
+
+## Grader-facing checks: last-minute verification (L75)
+
+Graders sign in to the test account and check these themselves; the video should show them too.
+
+1. The day before recording, from the repository root on the deployed commit: `node deploy/local/renew-google.ts age`, then `node deploy/local/grader-checks-live.ts`. It adds a meeting to the primary calendar, expects both meeting messages in Telegram, saves a real reply draft in Gmail Drafts, expects approval to an unlisted recipient to be refused and Sent to stay unchanged, then deletes the meeting and draft. It must print PASS ([last result](../evidence/checks/grader-checks-live.txt)). It tests the checkout's code against the live accounts, not the deployed instance.
+2. Then check the deployed instance the way a grader would: in an Incognito window signed in as the test account, add a timed meeting 25 minutes out to the default calendar and confirm both Telegram messages arrive within ten minutes. Delete the meeting afterwards.
+3. Ask the deployed agent to draft a reply to a job email; confirm the draft appears in Gmail Drafts and nothing in Sent. Reject it with `/jobreject <id>` so the draft is removed.
+4. If any step fails, do not record. Fix and repeat.
 
 ## Optional proof if time remains
 

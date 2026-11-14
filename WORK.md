@@ -39,6 +39,13 @@
 - Interruption recovery: verified the old worker was dead, backed up the local journal/leases, requeued one interrupted claim, and reclaimed its poll and simulator leases. The first backup restart exposed the second stale lease and remains FAIL; the final resume progresses on genuine model calls.
 - Review: seeding PASS. 422 messages, 105 correctly isolated history records, nine uploaded files byte-verified, restored pinned image/memory/configuration and public readiness. Further window-preflight follow-up remains separate. The immediate seeding request is complete; the full admission flag and operating clock remain unset. Actual failure/recovery/model-choice evidence is retained. See reports/phase6-run-v2-preparation.md.
 
+## P6-16 grader-facing checks: owner request November 13, 2026
+
+- Owner request: support the grader announcement's checks (a meeting added straight to the calendar triggers a proactive alert; draft replies appear in Gmail Drafts with nothing in Sent; no send without approval). Alert on every meeting when it is added and 30 minutes before. Keep agent email access job-only and state why in the README. Add the checks to the demo plan. Decision L75; branch `phase/6-grader-checks`.
+- Built: meeting-added and meeting alerts for every timed event (`pipeline/src/alerts.ts`), with a silent baseline on first read; calendar reads cover the test and primary calendars (`pipeline/src/adapters/sources.ts`); `email_draft` saves a Gmail draft in the source thread through `gog --gmail-no-send` and approval, rejection and supersession delete it (`plugin/actions.ts`, `plugin/commands.ts`, `plugin/writes.ts`); allowlist checked at approval only.
+- Owner consent added `gmail.compose` to the local pipeline sign-in on 2026-11-14T06:16Z. The cloud secret still holds the old grant; deployment must export and store the already-consented grant before the new image; do not run the interactive renewal again.
+- Checks: [live run against the test account](evidence/checks/grader-checks-live.txt) PASS (8 of 8); unit suites alerts, sources, phase3, plugin, contracts, poll-fixture PASS. `sim-corpus` fails identically on main and is unrelated.
+- Not done: deployment to the Cloud Run instance; scheduled follow-up drafts are not mirrored to Gmail. Proposed Backlog items: none.
 
 ## Merged-main deployment: owner authorization November 13, 2026
 
