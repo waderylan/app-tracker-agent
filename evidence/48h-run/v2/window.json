@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "SETUP",
+  "status": "READY",
   "admission_verified": false,
   "placement": "2026-11-14T04:00:00.000Z",
   "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
@@ -8,5 +8,13 @@
   "history_emails": 422,
   "live_emails": 24,
   "preparation_source": "44ce62a",
-  "prepared_at": "2026-11-14T01:41:44.603Z"
+  "prepared_at": "2026-11-14T01:41:44.603Z",
+  "technical_ready_at": "2026-11-14T02:48:22.152Z",
+  "owner_authorization": {
+    "mode": "single-window-v2",
+    "recorded_at": "2026-11-14T04:22:57.151Z",
+    "human_checks": "UNVERIFIED",
+    "evidence": "authorization.json"
+  },
+  "ready_at": "2026-11-14T04:24:23.641Z"
 }

@@ -1,5 +1,18 @@
 # Deployed instance
 
+## V2 unattended single-window operation
+
+- Latest owner authorization supersedes the older human-admission and replacement-window restrictions for v2 only. [Authorization](../evidence/48h-run/v2/authorization.json) preserves the limitations; `admission_verified` remains false. Application approval gates are unchanged.
+- Use the existing [window manifest](../evidence/48h-run/v2/window.json) for actual UTC bounds, placement, image and status. Never initialize, reseed, reset, backdate or extend this run. Repairs continue the same window and retain completed deliveries.
+- Fresh technical preflight and the independent Lightning pipeline-model request pass before start. The prior primary-endpoint timeouts remain preserved. Current boot/image checks remain in the run's timestamped receipts.
+- `A3-v2-live` repeats every five minutes with `IgnoreNew`, resuming the existing simulator cursor and receipts after an exit. `A3-v2-restart` retains the existing report-safe three-hour schedule. `A3-v2-supervise` runs every two minutes and at logon, serializes repairs against scheduled restarts, observes source/power/model/progress, and closes the window at its fixed end. These hidden Windows tasks do not depend on an open chat. The Windows account must remain signed in, powered and connected.
+- The supervisor preserves dead simulator lock files before reclaiming them, checks process identity before stopping a stale worker, and retains bounded restart failures and verified recovery stages. Native failed-state restart is attempted only after shutdown/snapshot validation. Consent and application approvals are never automated.
+- The old observe/prepare/readiness-restore tasks are disabled. The keep-awake settings remain in effect through operation and grader hold; original settings remain privately saved. Windows Update pause and physical continuity remain unverified where human participation is unavailable.
+- Inspect task definitions with `powershell -NoProfile -File deploy/local/attempt-unattended.ps1` (readback only). Original task definitions and command output are private under `scratch/run-v2/`. Sanitized observations, incidents, per-attempt recovery, schedules and exports remain under `evidence/48h-run/v2/`.
+- At the fixed end, the supervisor records actual observation completion, exports using the original start and scheduled end, verifies delivery/processing/approval evidence, reports coverage gaps, writes `reports/phase6-run-v2.md`, and commits this run's evidence and report on this branch. Failed collection retries on later ticks with new export directories; the window is never extended. Runtime and grader access remain running.
+
+## Prior preparation and deployment records
+
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
 **V2 seed completed, 2026-11-14T02:45:20.637Z:** 422 history emails are processed into 105 records, matching all 105 history applications. Source reconciliation has no mixed, split, merged or unmatched records; no unresolved provisional classifications remain. All nine uploaded JSONL files match the validated local seed bytes. The pinned application image is unchanged, generation 120, restored boot `ea2a7237-2de8-416c-90cf-e2365a3e1e9f`; public probes and restored memory/configuration checks pass. Further window-preflight follow-up is recorded separately. [Seed completion](../evidence/checks/run-v2-seed-validation.json), [upload bytes](../evidence/checks/run-v2-seed-upload.json), [recovery receipt](../evidence/48h-run/v2/seed.json), [Window state](../evidence/48h-run/v2/window.json).

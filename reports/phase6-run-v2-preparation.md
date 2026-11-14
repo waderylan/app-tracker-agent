@@ -1,6 +1,6 @@
 # V2 preparation review
 
-- Owner request: reseed the simulator and prepare the next 48-hour run autonomously, using the previous handoffs. [Window state](../evidence/48h-run/v2/window.json) owns placement and actual operating bounds. No actual start or full admission is recorded.
+- Preparation checkpoint: reseed the simulator and prepare the next 48-hour run autonomously, using the previous handoffs. At seed completion no actual start or full admission was recorded. Later owner authorization and operating bounds are recorded in [window state](../evidence/48h-run/v2/window.json), [authorization](../evidence/48h-run/v2/authorization.json), and WORK.md's V2 single-window operation brief.
 - Branch: `phase/6-run-v2-prepare`, from merged main `33115e1`. Application image and current operating details belong to [DEPLOYMENT.md](../docs/DEPLOYMENT.md). Local seed/launcher repairs do not require a new application image.
 - Prior context: [completed v1 summary](phase6-run-v1-summary.md), [post-v1 repair review](phase6-run-repairs.md), [merged-main verification](../evidence/checks/main-deploy-verification.json). Preserve their original failures, gaps and grading limits.
 

@@ -8,7 +8,7 @@ pattern.Pattern = "^v[1-9][0-9]*$"
 If Not pattern.Test(runName) Then WScript.Quit 2
 mode = WScript.Arguments(0)
 Select Case mode
-  Case "live", "observe", "restart", "prepare"
+  Case "live", "observe", "restart", "prepare", "supervise"
   Case Else: WScript.Quit 2
 End Select
 Set files = CreateObject("Scripting.FileSystemObject")

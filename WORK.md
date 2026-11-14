@@ -1,5 +1,15 @@
 # WORK
 
+## V2 single-window operation: owner authorization November 14, 2026 UTC
+
+- Request: start and monitor the real graded v2 window unattended through its scheduled end, export, verification and closeout. Use this branch, existing seed, placement and delivery identity. Commit here; never merge or push.
+- Scope: P6-1/P6-2/P6-7, PRODUCT_SPEC 12.2–12.4. Allowed paths: deploy/local/, tests/cloud/, WORK.md, docs/DEPLOYMENT.md, reports/phase6-run-v2*.md, evidence/48h-run/v2/, evidence/checks/run-v2-*. Private originals and drivers remain under scratch/.
+- The latest owner instruction supersedes older admission and replacement-window rules for v2. Missing human checks remain unverified. Application approval gates remain enforced. Interactive consent is skipped and recorded when unavailable.
+- Preserve one actual UTC start and its scheduled start + 48-hour end. Repairs, failures and restarts continue the same run; no reseed, reset, backdating, extension or replacement window. Preserve all original failures, recovery evidence and completed deliveries.
+- V2-D acceptance: fresh unattended preflight, explicit authorization separate from grading admission, durable hidden monitoring/restart/resumption/closeout tasks and executable clock/delivery/recovery checks before live start.
+- V2-E acceptance: actual recorded bounds, autonomous same-window recovery, all observations and incidents preserved; bounded sanitized export, source verification, coverage and accurate closeout committed after the scheduled end. Physical availability remains observed, not guaranteed.
+- Assumptions: retain existing 2026-11-14T04:00:00Z scenario placement even if operation starts later; record that lateness. Retain deployed model policy unless a diagnosed operational failure requires a documented repair.
+
 ## V2 preparation: owner authorization November 13, 2026
 
 - Request: reseed the simulator and autonomously prepare the next 48-hour run using the prior handoffs. Branch phase/6-run-v2-prepare starts from merged/deployed main 33115e1. Preserve all completed v1 and repair/deployment evidence.

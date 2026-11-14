@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-11-14T04:22:57.151Z",
+  "source": "Owner instruction in the current Codex task",
+  "mode": "single-window-v2",
+  "authorized": [
+    "Start and monitor v2 on the existing branch with the existing seed and run state",
+    "Install durable unattended automation before starting",
+    "Deliver simulator messages and fixtures only to the existing project test resources",
+    "Perform documented restarts and necessary repairs, then verify recovery on the same run",
+    "Continue through the scheduled end, bounded export, verification and closeout commits"
+  ],
+  "immutable_clock": "Record actual UTC start once and scheduled end exactly 48 hours later. Never reset, backdate, extend or replace the window.",
+  "preservation": "Retain logs, failed attempts, recovery receipts, delivery identity and completed work.",
+  "human_checks": "UNVERIFIED",
+  "deferred_checks": [
+    "Second Telegram identity refusal check",
+    "Independent shared Tailscale user access check",
+    "Attended assistant approval and test-write checks",
+    "Interactive Windows Update pause and physical availability confirmation"
+  ],
+  "model_identity_limitation": "Backup endpoint reported-name equivalence remains unverified; preserve requested and reported identities.",
+  "application_approval_gates": "Enforced without bypass; no consent or approval is fabricated",
+  "supersedes": "Older instructions blocking v2 on unavailable human participation or requiring replacement windows after repairs",
+  "git": "Commit on phase/6-run-v2-prepare only; no merge or push"
+}

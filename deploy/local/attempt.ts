@@ -14,6 +14,8 @@ import { reconcileScenario,assertScenarioIsolation } from './reconcile-scenario.
 import { windowDates } from './window-dates.ts';
 import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth, currentLearnedHash } from './attempt-health.ts';
+import { operatingAuthorized } from './attempt-policy.ts';
+import { claimSupervisor } from './supervisor-lock.ts';
 
 export function attemptPaths(name:string,base=root) {
  if(!/^v[1-9][0-9]*$/.test(name))throw Error('Run name must be v1, v2, ...');
@@ -43,23 +45,24 @@ function lines(file: string): any[] {
   return text.slice(0, text.lastIndexOf('\n') + 1).split('\n').filter(Boolean).map(line => JSON.parse(line));
 }
 export function canRestart(window: any, now = Date.now()) {
-  return window.admission_verified !== false && window.status === 'RUNNING' && Number.isFinite(Date.parse(window.actual_start)) &&
+  return operatingAuthorized(window) && window.status === 'RUNNING' && Number.isFinite(Date.parse(window.actual_start)) &&
     Number.isFinite(Date.parse(window.planned_end)) && now >= Date.parse(window.actual_start) && now < Date.parse(window.planned_end);
 }
 export function startBounds(window: any, now = Date.now()) {
-  if(window.admission_verified===false)throw Error('Full admission checks remain unverified');
+  if(!operatingAuthorized(window))throw Error('Full admission checks remain unverified');
   if (window.actual_start) throw Error('The actual start is already recorded; resume without resetting it');
   if (window.status !== 'READY' || !Number.isFinite(Date.parse(window.placement)) || now < Date.parse(window.placement)) throw Error('Attempt is not ready or placement is not due');
   return { ...window, status: 'RUNNING', actual_start: new Date(now).toISOString(), planned_end: new Date(now + 48 * 3600000).toISOString() };
 }
-function runPreflight(label: string) {
+export function runPreflight(label: string) {
+  label += '-' + Date.now();
   const output = artifact(`preflight-${label}.txt`);
   const log = openSync(join(scratch, `preflight-${label}.log`), 'a');
   try {
     try {
       const transcript=boundedProcess(process.execPath,['deploy/local/preflight.ts','--out',output],5*60000);
       writeFileSync(log,transcript);event('preflight',{label,result:'PASS',native_exit:0});
-    } catch(error) {event('preflight',{label,result:'FAIL'});throw error;}
+    } catch(error: any) {writeFileSync(log, (error.stdout ?? '') + (error.stderr ?? '') + '\n' + error.message);event('preflight',{label,result:'FAIL'});throw error;}
   } finally { closeSync(log); }
 }
 
@@ -144,12 +147,12 @@ async function observe() {
   save(artifact('latest.json'), latest);
   console.log(JSON.stringify(latest));
   if (!beforeEnd && !window.actual_end) {
-    window.actual_end = iso(); window.status = 'OBSERVATION_COMPLETE';
+    window.actual_end = iso(); window.observation_cutoff = window.planned_end; window.status = 'OBSERVATION_COMPLETE';
     window.result = 'REVIEW_REQUIRED'; save(manifestFile, window); event('observation_complete');
   }
   const previous = existsSync(join(scratch, 'coverage-at.txt')) ? Number(readFileSync(join(scratch, 'coverage-at.txt'), 'utf8')) : 0;
   if (Date.now() - previous >= 3600000 || !beforeEnd) {
-    const end = window.actual_end ?? iso();
+    const end = new Date(Math.min(Date.now(), Date.parse(window.planned_end))).toISOString();
     try {
       const result = coverage(window.actual_start, end,join(directory,'planned-restarts.jsonl'));
       writeFileSync(artifact('coverage.md'), result.markdown + '\n');
@@ -160,6 +163,8 @@ async function observe() {
 }
 
 async function live() {
+  const lease = claimSupervisor(join(scratch, 'live-task.lock'));
+  process.once('exit', () => lease.release());
   let window = load(manifestFile);
   if (window.actual_end || (window.planned_end && Date.now() >= Date.parse(window.planned_end))) return;
   if (!window.actual_start) {
@@ -184,6 +189,10 @@ async function live() {
 }
 
 async function restart() {
+  const lease = claimSupervisor(join(scratch, 'operation.lock'));
+  try { await restartLocked(); } finally { lease.release(); }
+}
+async function restartLocked() {
   const window = load(manifestFile);
   if (!canRestart(window)) { event('restart_skipped', { status: window.status }); return; }
   const ages = signInAges();
@@ -196,12 +205,12 @@ async function restart() {
     {name:'production_poll',run:()=>waitForProductionPoll(recovery.ready_at,false,15*60000)},
     {name:'preflight',run:()=>{runPreflight(label);return {label,boot_id:recovery.new_boot_id};}},
     {name:'restored_state',run:()=>health(label,memory)},
-  ],receipt=>save(join(directory,'recovery-followup-latest.json'),receipt));
+  ],receipt=>{save(join(directory,`recovery-followup-${receipt.attempt_id}.json`),receipt);save(join(directory,'recovery-followup-latest.json'),receipt);});
   event('planned_restart_verified',{boot_id:recovery.new_boot_id});
   await observe();
 }
 
-async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: number) {
+export async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: number) {
   const deadline = Date.now() + timeoutMs;
   const token = gcloud('auth', 'print-access-token', `--project=${project}`).trim();
   while (Date.now() < deadline) {
@@ -247,8 +256,8 @@ async function prepare() {
   runPreflight('setup');
   const memory=currentLearnedHash();
   const expected=readFileSync(join(scratch,'memory-before.txt'),'utf8').trim();if(memory!==expected)throw Error('Seed changed learned memory');
-  health('setup',expected);
-  if(window.admission_verified===false){window.status='TECHNICALLY_READY';window.technical_ready_at=iso();save(manifestFile,window);event('admission_blocked');console.log('TECHNICALLY_READY; full admission proof remains required before live operation');return;}
+  health('setup-'+Date.now(),expected);
+  if(!operatingAuthorized(window)){window.status='TECHNICALLY_READY';window.technical_ready_at=iso();save(manifestFile,window);event('admission_blocked');console.log('TECHNICALLY_READY; full admission proof remains required before live operation');return;}
   window.status = 'READY'; window.ready_at = iso(); save(manifestFile, window); event('setup_verified');
   // A late seed keeps its real start time; it never backdates the operating clock.
   if (Date.now() >= Date.parse(window.placement)) {

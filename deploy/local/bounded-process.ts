@@ -20,7 +20,7 @@ export function boundedProcess(command:string,args:string[],maxMs=60000) {
   const result=JSON.parse(process.stdout);
   if(result.timed_out||result.status!==0) {
     const error:any=new Error(`Command ${result.timed_out?'timed out':'failed'} (exit ${result.status}, ${Date.now()-began}ms)`);
-    error.code=result.timed_out?'COMMAND_TIMEOUT':'COMMAND_FAILED';error.exitCode=result.status;Object.defineProperty(error,'stderr',{value:result.stderr});throw error;
+    error.code=result.timed_out?'COMMAND_TIMEOUT':'COMMAND_FAILED';error.exitCode=result.status;Object.defineProperty(error,'stderr',{value:result.stderr});Object.defineProperty(error,'stdout',{value:result.stdout});throw error;
   }
   return result.stdout as string;
 }
