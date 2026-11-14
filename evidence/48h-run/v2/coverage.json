@@ -1,24 +1,53 @@
 {
-  "generated_at": "2026-11-14T04:26:26.703Z",
+  "generated_at": "2026-11-14T06:30:29.459Z",
   "from": "2026-11-14T04:25:43.943Z",
-  "through": "2026-11-14T04:26:09.625Z",
+  "through": "2026-11-14T06:30:10.247Z",
   "partial": true,
-  "routes": {},
-  "polls": 0,
-  "expectedPolls": 0,
-  "gaps": 0,
-  "boots": 0,
-  "planned": 0,
+  "routes": {
+    "cloud": 1
+  },
+  "polls": 11,
+  "expectedPolls": 13,
+  "gaps": 1,
+  "boots": 1,
+  "planned": 1,
   "incidents": [],
   "hourly": [
     {
       "hour": "2026-11-14T04:00:00.000Z",
-      "polls": 0,
-      "expected": 0,
-      "flags": []
+      "polls": 2,
+      "expected": 3,
+      "flags": [
+        "followup_recipient_blocked"
+      ]
+    },
+    {
+      "hour": "2026-11-14T05:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T06:00:00.000Z",
+      "polls": 3,
+      "expected": 4,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
     }
   ],
-  "boot_causes": [],
+  "boot_causes": [
+    {
+      "boot": "e29c5b78-b5b6-46ab-a269-ec2239daf5f0",
+      "at": "2026-11-14T04:48:54.956642Z",
+      "cause": "scheduled",
+      "healthy": true
+    }
+  ],
   "reports": [
     {
       "kind": "briefing",

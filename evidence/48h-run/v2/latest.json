@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-14T05:18:50.888Z",
+  "ts": "2026-11-14T06:42:13.487Z",
   "status": "DEGRADED",
   "pipeline_status": "HEALTHY",
   "feature_warnings": [
@@ -13,13 +13,13 @@
       "detail": [
         {
           "client": "pipeline",
-          "created_at": "2026-11-13T20:23:54Z",
-          "days": 0.3714073611111111
+          "created_at": "2026-11-14T06:16:30Z",
+          "days": 0.017784097222222222
         },
         {
           "client": "simulator",
           "created_at": "2026-11-13T20:23:44Z",
-          "days": 0.3715291203703704
+          "days": 0.42943434027777777
         }
       ]
     },
@@ -61,18 +61,18 @@
       "result": "FAIL",
       "scope": "feature",
       "detail": {
-        "observed_in_poll": "2026-11-14T05:10:19.943Z",
+        "observed_in_poll": "2026-11-14T06:40:19.840Z",
         "nim_ok": false,
         "failures": [
           {
             "task": "prep_queries",
             "outcome": "invalid_json",
-            "ts": "2026-11-14T05:10:19.024Z"
+            "ts": "2026-11-14T06:40:18.713Z"
           },
           {
             "task": "prep_queries",
             "outcome": "invalid_json",
-            "ts": "2026-11-14T05:10:19.789Z"
+            "ts": "2026-11-14T06:40:19.651Z"
           }
         ],
         "interpretation": "Prep output rejected; this alone is not a pipeline outage"
@@ -83,7 +83,7 @@
       "result": "WARN",
       "scope": "feature",
       "detail": {
-        "observed_in_poll": "2026-11-14T05:10:19.943Z",
+        "observed_in_poll": "2026-11-14T06:40:19.840Z",
         "flags": [
           "prep_pending"
         ]
@@ -93,7 +93,7 @@
       "name": "production_poll",
       "result": "PASS",
       "detail": {
-        "ts": "2026-11-14T05:10:19.943Z",
+        "ts": "2026-11-14T06:40:19.840Z",
         "pending_backlog": 0,
         "gemma_ok": true,
         "nim_ok": false,
@@ -107,10 +107,10 @@
       "name": "simulator_progress",
       "result": "PASS",
       "detail": {
-        "cursor": "2026-11-14T05:18:49.753Z",
-        "delivered_live": 1,
+        "cursor": "2026-11-14T06:42:12.990Z",
+        "delivered_live": 2,
         "expected_live": 24,
-        "processed_live": 1
+        "processed_live": 2
       }
     }
   ]

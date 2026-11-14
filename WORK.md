@@ -1,5 +1,13 @@
 # WORK
 
+## V2 grader-announcement redeployment: owner authorization November 14, 2026 UTC
+
+- Request: deploy the two commits from phase/6-grader-checks (4317a38, afe5248) because graders released new checks after v2 started. The owner explicitly permits this redeployment within the same v2 window. Preserve the actual start, fixed end, simulator identity, delivery receipts, journal, learned memory and completed work; no replacement, reseed, clock extension, merge or push.
+- Existing scope: P6-16 and P6-1/P6-2/P6-7. Allowed paths: the supplied grader-checks commit paths, deploy/local/, tests/cloud/, docs/PRODUCT_SPEC.md, docs/DEPLOYMENT.md, WORK.md, SCOPE.md, reports/phase6-run-v2*.md, evidence/48h-run/v2/, evidence/checks/run-v2-*. Private build, configuration, credentials and original logs remain under scratch/.
+- Integrate on this branch without touching main. Preserve L74 run-health reporting; resolve the supplied branch's independent L74 collision as L75 for grader behavior, updating its references.
+- Acceptance: relevant checks; immutable published image and actual running source; renewed compose-capable grant loaded without another consent; validated shutdown snapshot/new restored boot; resumed production poll; restored state/configuration; deployed meeting alerts and threaded Gmail draft checks with no send or fabricated approval. Remove only created test artifacts.
+- Serialize deployment with recovery controls, keep simulator receipts/cursor, restore automation on the new expected digest, and preserve every failed attempt. Record the grader-announcement reason, source/image transition, UTC interruption and verification in the v2 run report; retain it in automated final closeout.
+
 ## V2 single-window operation: owner authorization November 14, 2026 UTC
 
 - Request: start and monitor the real graded v2 window unattended through its scheduled end, export, verification and closeout. Use this branch, existing seed, placement and delivery identity. Commit here; never merge or push.
