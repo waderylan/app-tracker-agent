@@ -24,6 +24,7 @@ export function attemptPaths(name:string,base=root) {
 }
 const runIndex=process.argv.indexOf('--run'),runName=runIndex<0?'v1':process.argv[runIndex+1];
 const paths=attemptPaths(runName),directory=paths.directory,manifestFile=paths.manifest,scratch=paths.scratch;
+process.env.A3_PROCESS_LOG_DIR ??= join(scratch, 'process-failures');
 const artifact=(name:string)=>join(directory,paths.prefix+name);
 const seedReceipt=runName==='v1'?join(root,'evidence/checks/phase6-run-v1-seed.json'):artifact('seed.json');
 const health=(label:string,memory?:string)=>deployedHealth(label,memory,{privateDir:scratch,evidenceDir:directory,prefix:runName+'-health-'});

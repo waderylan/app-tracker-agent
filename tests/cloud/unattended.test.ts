@@ -4,9 +4,10 @@ import { startBounds, canRestart } from '../../deploy/local/attempt.ts';
 import { fixedBounds, operatingAuthorized, assertRecordedBounds } from '../../deploy/local/attempt-policy.ts';
 import { boundedRows, sanitizeEvidence } from '../../deploy/local/attempt-export.ts';
 import { reclaimDeadSimulatorLock } from '../../deploy/local/attempt-process.ts';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { boundedProcess } from '../../deploy/local/bounded-process.ts';
 
 test('explicit single-window authorization preserves failed human admission and immutable bounds through repairs', () => {
   const now = Date.parse('2026-11-14T04:20:00Z');
@@ -51,4 +52,14 @@ test('dead simulator lock is archived without touching delivery identity or prog
     assert.equal(readFileSync(join(state, 'state.json'), 'utf8'), 'original cursor and identity');
     assert.equal(readFileSync(join(state, 'delivery.jsonl'), 'utf8'), 'completed receipt');
   } finally { rmSync(state, { recursive: true, force: true }); }
+});
+
+test('failed native commands retain private stdout/stderr without exposing them in shared error objects', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'a3-v2-private-error-')), before = process.env.A3_PROCESS_LOG_DIR;
+  process.env.A3_PROCESS_LOG_DIR = directory;
+  try {
+    assert.throws(() => boundedProcess(process.execPath, ['-e', 'console.log("PRIVATE_STDOUT");console.error("PRIVATE_STDERR");process.exit(3)']), error => !JSON.stringify(error).includes('PRIVATE_'));
+    const receipt = JSON.parse(readFileSync(join(directory, readdirSync(directory)[0]), 'utf8'));
+    assert.equal(receipt.status, 3); assert.match(receipt.stdout, /PRIVATE_STDOUT/); assert.match(receipt.stderr, /PRIVATE_STDERR/);
+  } finally { if (before === undefined) delete process.env.A3_PROCESS_LOG_DIR; else process.env.A3_PROCESS_LOG_DIR = before; rmSync(directory, { recursive: true, force: true }); }
 });

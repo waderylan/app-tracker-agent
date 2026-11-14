@@ -9,10 +9,24 @@ if ($Mode -eq 'supervise') {
 $processInfo.WorkingDirectory = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $processInfo.UseShellExecute = $false
 $processInfo.CreateNoWindow = $true
+$processInfo.RedirectStandardOutput = $true
+$processInfo.RedirectStandardError = $true
+$logs=Join-Path $processInfo.WorkingDirectory ("scratch/run-$RunName/task-output")
+[IO.Directory]::CreateDirectory($logs) | Out-Null
+$stamp=(Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssfff')+'-'+[guid]::NewGuid().ToString('N')+'-'+$Mode
+$stdoutFile=[IO.File]::Create((Join-Path $logs ($stamp+'.stdout.log')))
+$stderrFile=[IO.File]::Create((Join-Path $logs ($stamp+'.stderr.log')))
+$processInfo.EnvironmentVariables['A3_PROCESS_LOG_DIR']=Join-Path $processInfo.WorkingDirectory ("scratch/run-$RunName/process-failures")
 $child = [System.Diagnostics.Process]::Start($processInfo)
 try {
+  $stdoutCopy=$child.StandardOutput.BaseStream.CopyToAsync($stdoutFile)
+  $stderrCopy=$child.StandardError.BaseStream.CopyToAsync($stderrFile)
   $child.WaitForExit()
+  $stdoutCopy.Wait()
+  $stderrCopy.Wait()
   exit $child.ExitCode
 } finally {
+  $stdoutFile.Dispose()
+  $stderrFile.Dispose()
   $child.Dispose()
 }

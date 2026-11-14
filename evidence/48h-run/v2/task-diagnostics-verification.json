@@ -1,0 +1,9 @@
+{
+    "status":  "PASS",
+    "scope":  "Real hidden task output retention and native exit; raw content remains private",
+    "last_result":  0,
+    "stdout_files":  2,
+    "checked_at":  "2026-11-14T04:42:21.2832134Z",
+    "stderr_files":  2,
+    "task":  "A3-v2-supervise"
+}
