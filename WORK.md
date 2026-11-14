@@ -7,6 +7,7 @@
 - Integrate on this branch without touching main. Preserve L74 run-health reporting; resolve the supplied branch's independent L74 collision as L75 for grader behavior, updating its references.
 - Acceptance: relevant checks; immutable published image and actual running source; renewed compose-capable grant loaded without another consent; validated shutdown snapshot/new restored boot; resumed production poll; restored state/configuration; deployed meeting alerts and threaded Gmail draft checks with no send or fabricated approval. Remove only created test artifacts.
 - Serialize deployment with recovery controls, keep simulator receipts/cursor, restore automation on the new expected digest, and preserve every failed attempt. Record the grader-announcement reason, source/image transition, UTC interruption and verification in the v2 run report; retain it in automated final closeout.
+- Integration repair: include plugin/definitions.ts in allowed paths. The supplied implementation accepts draft recipients at creation, but its old tool description still says recipients must be allowlisted. Align that description with L75 so the agent is not instructed to refuse the newly supported grader request; approval enforcement remains unchanged.
 
 ## V2 single-window operation: owner authorization November 14, 2026 UTC
 
