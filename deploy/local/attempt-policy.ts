@@ -18,3 +18,17 @@ export function assertRecordedBounds(window: any, baseline: any) {
   if (window.actual_start !== baseline.actual_start || window.planned_end !== baseline.planned_end || window.placement !== baseline.placement)
     throw Error('Recorded run bounds or placement changed; preserve the original baseline');
 }
+
+export function nimObservation(poll: any, routing: any[]) {
+  const failures = routing.filter(row => row.run_id === poll.run_id && row.route === 'nim' && row.outcome !== 'ok');
+  const prepOnly = (poll.active_flags ?? []).includes('prep_pending') && failures.length > 0 &&
+    failures.every(row => ['prep_queries', 'prep_notes'].includes(row.task) && row.outcome === 'invalid_json');
+  return { name: 'last_nim_pipeline_result', result: poll.nim_ok === true ? 'PASS' : 'FAIL', scope: prepOnly ? 'feature' : 'pipeline',
+    detail: { observed_in_poll: poll.ts, nim_ok: poll.nim_ok, failures: failures.map(row => ({ task: row.task, outcome: row.outcome, ts: row.ts })), interpretation: prepOnly ? 'Prep output rejected; this alone is not a pipeline outage' : 'Provider outcome; operational checks remain separate' } };
+}
+
+export function summarizeHealth(checks: any[]) {
+  const pipeline_status = checks.some(row => row.scope !== 'feature' && row.result !== 'PASS') ? 'ATTENTION' : 'HEALTHY';
+  const feature_warnings = checks.filter(row => row.scope === 'feature' && row.result !== 'PASS').map(row => row.name);
+  return { status: pipeline_status !== 'HEALTHY' ? 'ATTENTION' : feature_warnings.length ? 'DEGRADED' : 'HEALTHY', pipeline_status, feature_warnings };
+}

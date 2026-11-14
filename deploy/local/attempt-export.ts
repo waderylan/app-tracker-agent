@@ -122,6 +122,10 @@ export async function exportAttempt(window: any) {
   const liveCompared = compare(live, sourceJournal, actions, window.planned_end);
   const liveAccuracy = { scope: 'Only live deliveries processed by the original scheduled cutoff', expected_emails: liveCompared.expected_emails, processed: liveCompared.processed, triage: liveCompared.triage, fields: liveCompared.fields, mismatches: liveCompared.mismatches };
   write('live-accuracy.json', liveAccuracy);
+  const modelRejections = boundedRows(all['routing-poll'], window.actual_start, window.planned_end)
+    .filter(row => row.outcome === 'invalid_json')
+    .map(row => ({ ts: row.ts, run_id: row.run_id, email_id: row.email_id, task: row.task, route: row.route, model: row.model, outcome: row.outcome }));
+  write('model-output-rejections.json', modelRejections);
   const processed = new Set(sourceJournal.filter(row => row.type === 'email_processed').map(row => row.email_id));
   const target = read(join(root, 'scratch/sim/config.json')).targets;
   const readback: any[] = [];
@@ -160,7 +164,8 @@ export async function exportAttempt(window: any) {
     post_window_memory_configuration_jobs_telegram: finalHealth.status === 'PASS',
     export_hashes_and_secrets: filesVerified };
   const accuracy = { expected_emails: comparison.expected_emails, processed: comparison.processed, triage: comparison.triage, fields: comparison.fields, mismatches: comparison.mismatches.length, invitations: comparison.invitations, final_statuses_correct: comparison.final_statuses.filter(row => row.correct).length, final_statuses_total: comparison.final_statuses.length };
-  const receipt = { exported_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, directory: 'exports/' + stamp, checks, files, missing_optional_objects: missing, status: Object.values(checks).every(Boolean) ? 'EXPORTED_WITH_LIMITATIONS' : 'REVIEW_REQUIRED', human_checks: 'UNVERIFIED', continuity: coverage.summary.gaps ? 'GAPS_RECORDED' : 'NO_GAPS_OVER_15_MINUTES', summary: coverage.summary, accuracy, live_accuracy: liveAccuracy };
+  const modelOutputRejections = Object.fromEntries([...new Set(modelRejections.map(row => row.task))].map(task => [task, modelRejections.filter(row => row.task === task).length]));
+  const receipt = { exported_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, directory: 'exports/' + stamp, checks, files, missing_optional_objects: missing, status: Object.values(checks).every(Boolean) ? 'EXPORTED_WITH_LIMITATIONS' : 'REVIEW_REQUIRED', human_checks: 'UNVERIFIED', continuity: coverage.summary.gaps ? 'GAPS_RECORDED' : 'NO_GAPS_OVER_15_MINUTES', summary: coverage.summary, accuracy, live_accuracy: liveAccuracy, model_output_rejections: modelOutputRejections };
   write('verification.json', receipt);
   writeFileSync(join(directory, 'export-latest.json'), JSON.stringify(receipt, null, 2) + '\n');
   appendFileSync(join(directory, 'exports.jsonl'), JSON.stringify(receipt) + '\n');

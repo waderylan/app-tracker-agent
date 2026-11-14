@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { startBounds, canRestart } from '../../deploy/local/attempt.ts';
-import { fixedBounds, operatingAuthorized, assertRecordedBounds } from '../../deploy/local/attempt-policy.ts';
+import { fixedBounds, operatingAuthorized, assertRecordedBounds, nimObservation, summarizeHealth } from '../../deploy/local/attempt-policy.ts';
 import { boundedRows, sanitizeEvidence } from '../../deploy/local/attempt-export.ts';
 import { reclaimDeadSimulatorLock } from '../../deploy/local/attempt-process.ts';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
@@ -62,4 +62,21 @@ test('failed native commands retain private stdout/stderr without exposing them 
     const receipt = JSON.parse(readFileSync(join(directory, readdirSync(directory)[0]), 'utf8'));
     assert.equal(receipt.status, 3); assert.match(receipt.stdout, /PRIVATE_STDOUT/); assert.match(receipt.stderr, /PRIVATE_STDERR/);
   } finally { if (before === undefined) delete process.env.A3_PROCESS_LOG_DIR; else process.env.A3_PROCESS_LOG_DIR = before; rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('isolated prep rejection retains failed-call evidence while operational pipeline health passes', () => {
+  const poll = { ts: '2026-11-14T05:10:19Z', run_id: 'poll', nim_ok: false, active_flags: ['prep_pending'] };
+  const routes = [{ run_id: 'poll', route: 'nim', task: 'prep_queries', outcome: 'invalid_json', ts: poll.ts }];
+  const model = nimObservation(poll, routes);
+  assert.equal(model.result, 'FAIL'); assert.equal(model.scope, 'feature'); assert.equal(model.detail.failures.length, 1);
+  assert.deepEqual(summarizeHealth([{ name: 'production_poll', result: 'PASS' }, model]), { status: 'DEGRADED', pipeline_status: 'HEALTHY', feature_warnings: ['last_nim_pipeline_result'] });
+  assert.equal(summarizeHealth([{ name: '/readyz', result: 'FAIL' }, model]).pipeline_status, 'ATTENTION');
+});
+
+test('model failures in classification, provider timeouts or missing attribution cannot be hidden as isolated prep rejection', () => {
+  const poll = { run_id: 'poll', nim_ok: false, active_flags: ['prep_pending'] };
+  for (const routes of [[], [{ run_id: 'other-poll', route: 'nim', task: 'prep_queries', outcome: 'invalid_json' }], [{ run_id: 'poll', route: 'nim', task: 'classify', outcome: 'invalid_json' }], [{ run_id: 'poll', route: 'nim', task: 'prep_queries', outcome: 'timeout' }]]) {
+    const model = nimObservation(poll, routes);
+    assert.equal(model.scope, 'pipeline'); assert.equal(summarizeHealth([model]).pipeline_status, 'ATTENTION');
+  }
 });

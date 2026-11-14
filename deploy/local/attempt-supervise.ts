@@ -116,6 +116,7 @@ async function closeout(window: any) {
       ...receipt.summary.reports.map((r: any) => `- ${r.kind}: ${r.delivered} delivered / ${r.expected} due.`),
       `- Source comparison: ${receipt.accuracy.processed}/${receipt.accuracy.expected_emails} delivered sources processed, including seeded context; ${receipt.accuracy.mismatches} triage/label/stage/deadline mismatches.`,
       `- Live-only comparison at the cutoff: ${receipt.live_accuracy.processed}/${receipt.live_accuracy.expected_emails} sources processed; ${receipt.live_accuracy.mismatches.length} triage/label/stage/deadline mismatches.`,
+      `- Rejected model-output attempts by task: ${Object.entries(receipt.model_output_rejections).map(([task, count]) => `${task}=${count}`).join('; ') || 'none'}. Counted separately from pipeline outages under PRODUCT_SPEC L74; original attempts remain in the export.`,
       ...Object.entries(receipt.accuracy.fields).map(([name, counts]: any) => `- ${name}: ${counts.correct}/${counts.total} scored source fields correct.`),
       `- Verification: ${Object.entries(receipt.checks).map(([key, value]) => `${key}=${value}`).join('; ')}.`,
       '- Incident receipts: [incidents](../evidence/48h-run/v2/incidents.jsonl); all observations, failed restart attempts and recovery stages remain in the run directory.',
@@ -155,8 +156,8 @@ async function main() {
     try { command('deploy/local/attempt.ts', ['observe', '--run', 'v2'], 8 * 60000); }
     catch { incident('Observation command failed', 'Preserve transcript; next scheduled tick obtains fresh evidence', 'No passing health claim'); return; }
     const current = load(join(directory, 'latest.json'));
-    const failed = current.checks.filter((row: any) => row.result === 'FAIL').map((row: any) => row.name);
-    appendFileSync(join(directory, 'automation.jsonl'), JSON.stringify({ ts: iso(), failed }) + '\n');
+    const failed = current.checks.filter((row: any) => row.result === 'FAIL' && row.scope !== 'feature').map((row: any) => row.name);
+    appendFileSync(join(directory, 'automation.jsonl'), JSON.stringify({ ts: iso(), pipeline_status: current.pipeline_status, status: current.status, failed, feature_warnings: current.feature_warnings }) + '\n');
     if (failed.includes('simulator_progress') && existsSync(join(scratch, 'live-process.json'))) {
       const state = load(join(windowPaths(window.placement).state, 'state.json'));
       const poll = current.checks.find((row: any) => row.name === 'production_poll' && row.result === 'PASS')?.detail;

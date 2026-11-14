@@ -47,3 +47,7 @@
 {"ts":"2026-11-14T04:25:43.945Z","type":"attempt_started","actual_start":"2026-11-14T04:25:43.943Z","planned_end":"2026-11-16T04:25:43.943Z"}
 {"ts":"2026-11-14T04:25:43.953Z","type":"simulator_launched"}
 {"ts":"2026-11-14T04:37:51.141Z","type":"simulator_launched"}
+{"ts":"2026-11-14T04:45:11.261Z","type":"planned_restart_started"}
+{"ts":"2026-11-14T05:01:04.884Z","type":"post_restore_poll","after":"2026-11-14T04:53:25.075Z","poll_at":"2026-11-14T05:01:00.812Z","pending_backlog":0}
+{"ts":"2026-11-14T05:02:27.404Z","type":"preflight","label":"restart-1794631501605-1794632464892","result":"PASS","native_exit":0}
+{"ts":"2026-11-14T05:02:38.419Z","type":"planned_restart_verified","boot_id":"e29c5b78-b5b6-46ab-a269-ec2239daf5f0"}

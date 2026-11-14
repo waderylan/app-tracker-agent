@@ -14,7 +14,7 @@ import { reconcileScenario,assertScenarioIsolation } from './reconcile-scenario.
 import { windowDates } from './window-dates.ts';
 import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth, currentLearnedHash } from './attempt-health.ts';
-import { operatingAuthorized } from './attempt-policy.ts';
+import { operatingAuthorized, nimObservation, summarizeHealth } from './attempt-policy.ts';
 import { claimSupervisor } from './supervisor-lock.ts';
 
 export function attemptPaths(name:string,base=root) {
@@ -132,7 +132,17 @@ async function observe() {
     verifyLatestPoll(rows);
     const latest = rows.filter(row => row.type === 'poll_summary' && Date.parse(row.ts) <= Date.now()).sort((a, b) => a.ts.localeCompare(b.ts)).at(-1);
     if (latest.gemma_ok !== true || (latest.active_flags ?? []).includes('gemma_unreachable')) throw Error('Local pipeline inference unavailable');
-    checks.push({ name: 'last_nim_pipeline_result', result: latest.nim_ok === true ? 'PASS' : 'FAIL', detail: { observed_in_poll: latest.ts, nim_ok: latest.nim_ok } });
+    let routing: any[] = [];
+    if (latest.nim_ok !== true || (latest.active_flags ?? []).includes('prep_pending')) {
+      try {
+        const object = `routing-poll-${pacific(Date.parse(latest.ts))}.jsonl`;
+        const response = await request(`https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o/${encodeURIComponent(object)}?alt=media`, true);
+        if (response) routing = (await response.text()).split('\n').filter(Boolean).map(line => JSON.parse(line));
+      } catch (error: any) { appendFileSync(join(scratch, 'observation-errors-private.log'), `${iso()} model_attribution ${error.stack}\n`); }
+    }
+    checks.push(nimObservation(latest, routing));
+    const prepFlags = (latest.active_flags ?? []).filter((flag: string) => flag.startsWith('prep_'));
+    if (prepFlags.length) checks.push({ name: 'interview_prep', result: 'WARN', scope: 'feature', detail: { observed_in_poll: latest.ts, flags: prepFlags } });
     return { ts: latest.ts, pending_backlog: latest.pending_backlog, gemma_ok: latest.gemma_ok, nim_ok: latest.nim_ok, active_flags: latest.active_flags };
   });
   const beforeEnd = Date.now() < Date.parse(window.planned_end);
@@ -146,7 +156,7 @@ async function observe() {
     return { cursor: state.cursor, delivered_live: live.length, expected_live: window.live_emails,
       processed_live: live.filter(row => rows.some(item => item.type === 'email_processed' && item.email_id === row.email_id)).length };
   });
-  const latest = { ts: iso(), status: checks.every(row => row.result === 'PASS') ? 'HEALTHY' : 'ATTENTION', checks };
+  const latest = { ts: iso(), ...summarizeHealth(checks), checks };
   appendFileSync(artifact('observations.jsonl'), JSON.stringify(latest) + '\n');
   save(artifact('latest.json'), latest);
   console.log(JSON.stringify(latest));
