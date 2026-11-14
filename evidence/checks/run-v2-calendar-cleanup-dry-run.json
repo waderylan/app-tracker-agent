@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-14T01:47:29.400Z",
+  "current_run": "11baa4f39cf3ae99",
+  "listed_events": 174,
+  "prior_simulator_candidates": 149,
+  "current_run_events": 23,
+  "untagged_or_other_events_preserved": 2,
+  "deleted_prior_event_ids": [],
+  "status": "DRY_RUN"
+}

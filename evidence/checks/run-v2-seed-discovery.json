@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-11-14T02:04:22.485Z",
+  "scope": "Real metadata reads of new-placement deliveries; no model decisions or old scenario records copied",
+  "processed_at_start": 0,
+  "cached": 311,
+  "delivered": 415,
+  "expected": 422,
+  "complete": false
+}

@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-11-14T02:09:38.569Z",
+  "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "scope": "One independent real synthetic primary-endpoint health request; no mailbox/calendar write",
+  "availability": "FAIL",
+  "http_status": null,
+  "reason": "timeout",
+  "attempts": [
+    {
+      "model": null,
+      "outcome": "timeout",
+      "latency_ms": 60008.433,
+      "tokens_in": null,
+      "tokens_out": null,
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    }
+  ],
+  "completed_at": "2026-11-14T02:10:38.583Z"
+}

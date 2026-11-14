@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-11-14T02:45:54.544Z",
+  "manifest_status": "SETUP",
+  "admission_verified": false,
+  "placement": "2026-11-14T04:00:00.000Z",
+  "seed_process_alive": false,
+  "seed_receipt": "PASS",
+  "delivered_history": 422,
+  "expected_history": 422,
+  "processed_new_mail": 422,
+  "retained_and_new_discovery": 1348,
+  "latest_seed_poll": {
+    "simulated_at": "2026-11-14T03:59:59.999Z",
+    "gemma_ok": true,
+    "nim_ok": true,
+    "pending_backlog": 0,
+    "active_flags": []
+  }
+}

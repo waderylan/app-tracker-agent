@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-11-14T02:34:16.568Z",
+  "scope": "Every uploaded seed byte matches the validated local dataset; later append-only runtime entries are allowed",
+  "files": [
+    {
+      "name": "actions-gw-2026-11-10.jsonl",
+      "local_bytes": 803,
+      "cloud_bytes": 803,
+      "local_sha256": "a7bf4ae2dcd734c8dcf450c67e9d02f07f993608e65ce16865b3ba1992ad8c39",
+      "uploaded_prefix_sha256": "a7bf4ae2dcd734c8dcf450c67e9d02f07f993608e65ce16865b3ba1992ad8c39",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "journal-2026-11-10.jsonl",
+      "local_bytes": 1959,
+      "cloud_bytes": 1959,
+      "local_sha256": "d2a36c0cc0768f899b5bed06f7f6f37776e5bd13c461b79d282e5c301dafb531",
+      "uploaded_prefix_sha256": "d2a36c0cc0768f899b5bed06f7f6f37776e5bd13c461b79d282e5c301dafb531",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "journal-2026-11-11.jsonl",
+      "local_bytes": 402017,
+      "cloud_bytes": 402017,
+      "local_sha256": "1e692ee08ed3438a8506ab314b5d8243793f2c5ca45bc947f8be754c0cdaaece",
+      "uploaded_prefix_sha256": "1e692ee08ed3438a8506ab314b5d8243793f2c5ca45bc947f8be754c0cdaaece",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "journal-2026-11-12.jsonl",
+      "local_bytes": 2963,
+      "cloud_bytes": 2963,
+      "local_sha256": "ec31a4756b120376fe1acec9ab4bb8eaf50456e81373082ae3cbc967ea631a5a",
+      "uploaded_prefix_sha256": "ec31a4756b120376fe1acec9ab4bb8eaf50456e81373082ae3cbc967ea631a5a",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "journal-2026-11-13.jsonl",
+      "local_bytes": 524750,
+      "cloud_bytes": 524750,
+      "local_sha256": "fd68cd24161dc1bcd03626f0b623aee907c83c6e5830952ed467b961d28c0f0a",
+      "uploaded_prefix_sha256": "fd68cd24161dc1bcd03626f0b623aee907c83c6e5830952ed467b961d28c0f0a",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "ledger-2026-11-11.jsonl",
+      "local_bytes": 149797,
+      "cloud_bytes": 149797,
+      "local_sha256": "0b375ff349509ed8371c2c30e20cf502c3b30685bb8760ec2d5aa0d59518896f",
+      "uploaded_prefix_sha256": "0b375ff349509ed8371c2c30e20cf502c3b30685bb8760ec2d5aa0d59518896f",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "ledger-2026-11-12.jsonl",
+      "local_bytes": 1141,
+      "cloud_bytes": 1141,
+      "local_sha256": "3f1ee69a73b2ef04f53a31e5ca0376916b635f4c435a81c14508799f7d6e0f2f",
+      "uploaded_prefix_sha256": "3f1ee69a73b2ef04f53a31e5ca0376916b635f4c435a81c14508799f7d6e0f2f",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "ledger-2026-11-13.jsonl",
+      "local_bytes": 151427,
+      "cloud_bytes": 151427,
+      "local_sha256": "2ff77b57e126311087c868739c66bc1dfcf468fd0782004c7a3f8c3fa2f717e9",
+      "uploaded_prefix_sha256": "2ff77b57e126311087c868739c66bc1dfcf468fd0782004c7a3f8c3fa2f717e9",
+      "seed_bytes_match": true
+    },
+    {
+      "name": "routing-poll-2026-11-13.jsonl",
+      "local_bytes": 417794,
+      "cloud_bytes": 417794,
+      "local_sha256": "0cbd0f1f03c99283cf24453d7ea02d260572a2e49e4fe6a1668ae61c0865a3ee",
+      "uploaded_prefix_sha256": "0cbd0f1f03c99283cf24453d7ea02d260572a2e49e4fe6a1668ae61c0865a3ee",
+      "seed_bytes_match": true
+    }
+  ],
+  "status": "PASS"
+}

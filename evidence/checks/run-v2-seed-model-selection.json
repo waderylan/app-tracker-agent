@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-11-14T02:14:14.602Z",
+  "scope": "Local seed only; live cloud image/model bindings remain unchanged",
+  "normal_primary": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "selected_existing_backup": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "reason": "Independent primary request timed out; same-source real backup classification succeeded",
+  "dead_lease_reclaimed": true,
+  "interrupted_claims_requeued": 1,
+  "prior_rows_preserved_privately": true,
+  "provisional_rows_retained_for_real_recheck": true,
+  "status": "PASS",
+  "dead_simulator_lease_reclaimed": true,
+  "simulator_lease_owner_verified_dead": 25776
+}

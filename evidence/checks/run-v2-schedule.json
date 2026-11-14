@@ -1,0 +1,85 @@
+{
+    "checked_at":  "2026-11-14T01:45:13.6892657Z",
+    "timezone":  "Pacific Standard Time",
+    "tasks":  [
+                  {
+                      "last_result":  0,
+                      "actions":  [
+                                      {
+                                          "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                                          "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare\\deploy\\local\\attempt-task.vbs\" live v2",
+                                          "working_directory":  "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare"
+                                      }
+                                  ],
+                      "enabled":  true,
+                      "next_run":  "2026-11-13T20:00:00.0000000-08:00",
+                      "state":  "Ready",
+                      "overlap_policy":  "IgnoreNew",
+                      "task":  "A3-v2-live"
+                  },
+                  {
+                      "last_result":  0,
+                      "actions":  [
+                                      {
+                                          "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                                          "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare\\deploy\\local\\attempt-task.vbs\" observe v2",
+                                          "working_directory":  "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare"
+                                      }
+                                  ],
+                      "enabled":  true,
+                      "next_run":  "2026-11-13T17:48:44.0000000-08:00",
+                      "state":  "Ready",
+                      "overlap_policy":  "IgnoreNew",
+                      "task":  "A3-v2-observe"
+                  },
+                  {
+                      "last_result":  267009,
+                      "actions":  [
+                                      {
+                                          "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                                          "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare\\deploy\\local\\attempt-task.vbs\" prepare v2",
+                                          "working_directory":  "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare"
+                                      }
+                                  ],
+                      "enabled":  true,
+                      "next_run":  null,
+                      "state":  "Running",
+                      "overlap_policy":  "IgnoreNew",
+                      "task":  "A3-v2-prepare"
+                  },
+                  {
+                      "last_result":  0,
+                      "actions":  [
+                                      {
+                                          "execute":  "C:\\WINDOWS\\System32\\wscript.exe",
+                                          "arguments":  "//B //Nologo \"C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare\\deploy\\local\\attempt-task.vbs\" restart v2",
+                                          "working_directory":  "C:\\Users\\Rylan Wade\\Desktop\\CS599-AAI\\hw3-wt\\phase-6-run-v2-prepare"
+                                      }
+                                  ],
+                      "enabled":  true,
+                      "next_run":  "2026-11-13T20:45:00.0000000-08:00",
+                      "state":  "Ready",
+                      "overlap_policy":  "IgnoreNew",
+                      "task":  "A3-v2-restart"
+                  }
+              ],
+    "old_tasks":  [
+                      {
+                          "state":  "Disabled",
+                          "task":  "A3-v1-live"
+                      },
+                      {
+                          "state":  "Disabled",
+                          "task":  "A3-v1-observe"
+                      },
+                      {
+                          "state":  "Disabled",
+                          "task":  "A3-v1-restart"
+                      },
+                      {
+                          "state":  "Disabled",
+                          "task":  "A3-v1-prepare"
+                      }
+                  ],
+    "note":  "V2 live and restart were exercised before admission; their guards must record pending/skipped without starting a simulator or stopping cloud."
+}

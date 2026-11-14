@@ -1,0 +1,16 @@
+{
+  "ts": "2026-11-14T02:43:46.214Z",
+  "status": "SETUP",
+  "imported_history_emails": 422,
+  "expected_history_emails": 422,
+  "processed_emails": 422,
+  "processed_versions": 425,
+  "seed_health": {
+    "replay_ts": "2026-11-14T03:59:59.999Z",
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "active_flags": []
+  },
+  "note": "Setup/placement pending; operating clock has not started"
+}

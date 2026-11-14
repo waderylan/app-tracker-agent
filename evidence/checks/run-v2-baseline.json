@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-14T01:41:44.599Z",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+  "source": "82164d7e41cd6f631c74d439ab7ec909fc907b62",
+  "generation": "117",
+  "memory_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+  "health": "PASS",
+  "google_sign_ins": [
+    {
+      "client": "pipeline",
+      "created_at": "2026-11-13T20:23:54Z"
+    },
+    {
+      "client": "simulator",
+      "created_at": "2026-11-13T20:23:44Z"
+    }
+  ],
+  "mail_seen": 926,
+  "completed_ledger": 926,
+  "unfinished_ledger": 0,
+  "latest_poll": {
+    "v": 1,
+    "ts": "2026-11-14T01:40:18.282Z",
+    "run_id": "149dc88a-fc2a-4cad-813a-66532c9215be",
+    "type": "poll_summary",
+    "counts": {
+      "application_received": 0,
+      "outreach": 0,
+      "invite": 0,
+      "scheduling_update": 0,
+      "deadline_reminder": 0,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [
+      "followup_recipient_blocked",
+      "temporal_review"
+    ],
+    "skipped_runs": 0
+  },
+  "status": "PASS"
+}

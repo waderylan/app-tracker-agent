@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-11-14T02:31:51.124Z",
+  "scope": "Local seeded data and real inbox readback; cloud restoration remains separate",
+  "checks": {
+    "seed_complete": true,
+    "all_history_delivered": true,
+    "no_live_mail_imported": true,
+    "all_history_processed": true,
+    "no_old_scenario_processing": true,
+    "all_source_metadata_matches": true,
+    "no_undiscovered_inbox_ids": true,
+    "scenario_isolated": true,
+    "no_unsuppressed_seed_alerts": true,
+    "no_seed_approvals": true
+  },
+  "delivered_history": 422,
+  "processed_unique": 422,
+  "completed_ledger": 1348,
+  "tracker_records": 105,
+  "matched_applications": 105,
+  "unmatched_records": 0,
+  "mixed_history_records": 0,
+  "split_applications": 0,
+  "merged_applications": 0,
+  "latest_provisional": 0,
+  "latest_poll": {
+    "v": 1,
+    "ts": "2026-11-14T03:59:59.999Z",
+    "run_id": "ad3152b5-a81e-4b93-873c-de1345970063",
+    "type": "poll_summary",
+    "seeded": true,
+    "counts": {
+      "application_received": 1,
+      "outreach": 1,
+      "invite": 2,
+      "scheduling_update": 0,
+      "deadline_reminder": 1,
+      "offer": 0,
+      "rejection": 0,
+      "recruiting_event": 0,
+      "info_request": 0,
+      "other_job": 0
+    },
+    "pending_backlog": 0,
+    "gemma_ok": true,
+    "nim_ok": true,
+    "jev_ok": false,
+    "active_flags": [],
+    "skipped_runs": 0
+  },
+  "files": {
+    "actions-gw-2026-11-10.jsonl": {
+      "sha256": "a7bf4ae2dcd734c8dcf450c67e9d02f07f993608e65ce16865b3ba1992ad8c39",
+      "bytes": 803
+    },
+    "journal-2026-11-10.jsonl": {
+      "sha256": "d2a36c0cc0768f899b5bed06f7f6f37776e5bd13c461b79d282e5c301dafb531",
+      "bytes": 1959
+    },
+    "journal-2026-11-11.jsonl": {
+      "sha256": "1e692ee08ed3438a8506ab314b5d8243793f2c5ca45bc947f8be754c0cdaaece",
+      "bytes": 402017
+    },
+    "journal-2026-11-12.jsonl": {
+      "sha256": "ec31a4756b120376fe1acec9ab4bb8eaf50456e81373082ae3cbc967ea631a5a",
+      "bytes": 2963
+    },
+    "journal-2026-11-13.jsonl": {
+      "sha256": "fd68cd24161dc1bcd03626f0b623aee907c83c6e5830952ed467b961d28c0f0a",
+      "bytes": 524750
+    },
+    "ledger-2026-11-11.jsonl": {
+      "sha256": "0b375ff349509ed8371c2c30e20cf502c3b30685bb8760ec2d5aa0d59518896f",
+      "bytes": 149797
+    },
+    "ledger-2026-11-12.jsonl": {
+      "sha256": "3f1ee69a73b2ef04f53a31e5ca0376916b635f4c435a81c14508799f7d6e0f2f",
+      "bytes": 1141
+    },
+    "ledger-2026-11-13.jsonl": {
+      "sha256": "2ff77b57e126311087c868739c66bc1dfcf468fd0782004c7a3f8c3fa2f717e9",
+      "bytes": 151427
+    },
+    "routing-poll-2026-11-13.jsonl": {
+      "sha256": "0cbd0f1f03c99283cf24453d7ea02d260572a2e49e4fe6a1668ae61c0865a3ee",
+      "bytes": 417794
+    }
+  },
+  "status": "PASS"
+}

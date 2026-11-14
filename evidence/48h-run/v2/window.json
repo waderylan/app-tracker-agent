@@ -3,8 +3,10 @@
   "status": "SETUP",
   "admission_verified": false,
   "placement": "2026-11-14T04:00:00.000Z",
-  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a2bca668c47319fe3a1716732ab8190f5d104d0ad965688f74184ed562d21d45",
-  "expected_source": "8681e07",
+  "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
+  "expected_source": "82164d7e41cd6f631c74d439ab7ec909fc907b62",
   "history_emails": 422,
-  "live_emails": 24
+  "live_emails": 24,
+  "preparation_source": "44ce62a",
+  "prepared_at": "2026-11-14T01:41:44.603Z"
 }

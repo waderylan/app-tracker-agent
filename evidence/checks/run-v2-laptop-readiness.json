@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-11-14T01:54:17.588Z",
+  "checks": {
+    "ac_power": true,
+    "no_pending_reboot": true,
+    "ac_sleep_disabled": true,
+    "keep_awake": true,
+    "ollama_loopback_listener": true,
+    "local_lan_denied": true,
+    "tailscale_forwarder": true,
+    "google_fresh_through_target_end": true,
+    "updates_paused_through_target_end": false
+  },
+  "readiness": {
+    "settings_saved": true,
+    "workers": [],
+    "ac_power": true,
+    "standby_ac_seconds": 0,
+    "requires_owner": "Finish pending Windows updates/reboots before admission; keep lid open and network connected. Check cursor progress separately. No update service is disabled.",
+    "pending_reboot": false,
+    "hibernate_ac_seconds": 0,
+    "checked_at": "2026-11-14T01:54:12.6952242Z"
+  },
+  "hold_pid": 12168,
+  "local_interface_probes": 2,
+  "listener_probe_scope": "Ollama process only; Tailscale Serve owns additional tailnet listeners",
+  "windows_update": {
+    "quality_pause_end": null,
+    "registry_readable": true,
+    "feature_pause_end": null,
+    "pause_expiry": null
+  },
+  "google_sign_ins": [
+    {
+      "client": "pipeline",
+      "created_at": "2026-11-13T20:23:54Z"
+    },
+    {
+      "client": "simulator",
+      "created_at": "2026-11-13T20:23:44Z"
+    }
+  ],
+  "target_end": "2026-11-16T04:00:00.000Z",
+  "status": "ATTENTION"
+}

@@ -2,6 +2,11 @@
 
 This is the authoritative document for the current deployment and how to operate it. [PRODUCT_SPEC.md](PRODUCT_SPEC.md) owns the product design; [SCOPE.md](../SCOPE.md) owns phase status. Evidence files record individual checks.
 
+**V2 seed completed, 2026-11-14T02:45:20.637Z:** 422 history emails are processed into 105 records, matching all 105 history applications. Source reconciliation has no mixed, split, merged or unmatched records; no unresolved provisional classifications remain. All nine uploaded JSONL files match the validated local seed bytes. The pinned application image is unchanged, generation 120, restored boot `ea2a7237-2de8-416c-90cf-e2365a3e1e9f`; public probes and restored memory/configuration checks pass. Further window-preflight follow-up is recorded separately. [Seed completion](../evidence/checks/run-v2-seed-validation.json), [upload bytes](../evidence/checks/run-v2-seed-upload.json), [recovery receipt](../evidence/48h-run/v2/seed.json), [Window state](../evidence/48h-run/v2/window.json).
+
+- The local seed uses the already configured NIM backup after the primary Lightning endpoint times out; actual requested/reported identities remain in routing. No live cloud model binding is changed. Original Gmail rate-limit, interrupted-worker and stale-lock failures remain in the run's restart log.
+- Window state remains separate from seed completion: no actual operating start is recorded, and full admission remains unverified in [v2/window.json](../evidence/48h-run/v2/window.json). See [the preparation review](../reports/phase6-run-v2-preparation.md) for remaining dependencies.
+
 **Merged-main deployment verified, 2026-11-13T20:42:02.069Z:** image built from main commit `82164d7e41cd6f631c74d439ab7ec909fc907b62` is running at the immutable digest below, generation 117, boot `f274f216-374a-4f93-a2cc-a2c5954c864b`. Rollout readiness completed in 493072 ms. Both public probes return 200; the deployed source hashes match all 91 checked build inputs. Instance bindings, learned memory, shutdown snapshot and restored state are verified. The mounted Google pipeline grant matches the renewed grant and the live keyring matches that mount. Fresh production polling, primary/local inference, tools/jobs, Telegram and duplicate checks pass. [Stage verification](../evidence/checks/main-deploy-verification.json), [rollout](../evidence/checks/main-deploy-rollout.json), [source and Google grant](../evidence/checks/main-deploy-source.json), [preflight](../evidence/checks/main-deploy-preflight.txt).
 
 - Both Google clients renewed on November 13; the pipeline renewal is applied by this boot. No new 48-hour run, seed, inbox cleanup or simulator schedule was started. The earlier repair attempts and interrupted v1 evidence remain separate.
@@ -86,7 +91,7 @@ Use [v1 observations](../evidence/48h-run/v1-latest.json) for historical health/
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
 | Implementation checkout | Main; application image built from `82164d7`. Later documentation/evidence commits do not change that image. |
-| Current boot verification | See the post-v1 verification checkpoint above and its linked stage receipt. |
+| Current boot verification | See the latest timestamped checkpoint above and its linked receipt. |
 
 Running application image:
 

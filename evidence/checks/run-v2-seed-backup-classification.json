@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-14T02:12:52.758Z",
+  "scope": "Real local-seed classification using the already configured backup endpoint; live cloud model configuration is not changed",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "result": {
+    "label": "application_received",
+    "stage": null,
+    "deadline": null,
+    "event_start": null,
+    "event_end": null,
+    "provisional": false
+  },
+  "attempts": [
+    {
+      "v": 1,
+      "ts": "2026-11-14T02:12:52.715Z",
+      "run_id": "v2-seed-backup-diagnostic",
+      "type": "routing",
+      "email_id": "4f5be379cbc51998",
+      "task": "classify",
+      "route": "nim",
+      "model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "property": "accuracy_need",
+      "signals": [
+        "provisional_recheck",
+        "requested_model:nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "finish_reason:stop",
+        "reported_model_differs"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 671.5287000000003,
+      "tokens_in": 925,
+      "tokens_out": 32
+    }
+  ],
+  "status": "PASS"
+}

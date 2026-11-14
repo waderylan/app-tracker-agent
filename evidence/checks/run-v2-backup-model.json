@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-14T01:49:02.202Z",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "scope": "One real synthetic backup-endpoint inference; no inbox/calendar write and no primary failure injection",
+  "sources_checked": [
+    "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard",
+    "https://docs.dynamo.nvidia.com/dynamo/dev/recipes/nemotron-3-5-super-vl"
+  ],
+  "alias_mapping": "No authoritative mapping for the historical private returned name was found; equivalence remains unverified",
+  "availability": "PASS",
+  "reported_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "exact_identity": false,
+  "latency_ms": 509.50339999999983,
+  "signals": [
+    "requested_model:nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "finish_reason:stop",
+    "reported_model_differs"
+  ],
+  "usage": {
+    "input": 91,
+    "output": 6
+  }
+}

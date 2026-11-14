@@ -10,7 +10,10 @@
 - V2-C: reversible Windows readiness, existing scheduler/process audit, hidden v2 monitor/restart/start launchers prepared behind admission guards, frozen configuration and explicit remaining attended checks. No live start without actual admission.
 - Acceptance: evidence records real source isolation, seed completion, cloud recovery and state, Windows checks and scheduled-task readback. Mark technical readiness separately from full admission.
 - Import recovery: the initial seed stops at 415/422 imports with documented gog rate-limit exit 7; no classifications or cloud upload occur. Preserve this FAIL, pace real metadata discovery, and add exact Message-ID readback so a resumed unknown import outcome cannot create a second physical message. Calendar cleanup is backed up and scoped to prior simulator markers; unrelated events remain.
-- Review: pending.
+- Focus update: the owner narrowed immediate work to getting seeding working and completed. Stop unrelated preparation investigations; retain existing guards and pending attended checks.
+- Primary NIM diagnosis: repeated real Lightning timeouts and an independent 60-second timeout; the configured backup completes the same-source classification in 672 ms. Local seed only uses the existing backup through an ignored process-specific environment. Cloud bindings and the HTTP-404 backup policy are not changed. Retain actual reported model identity, old provisional rows and failed attempts.
+- Interruption recovery: verified the old worker was dead, backed up the local journal/leases, requeued one interrupted claim, and reclaimed its poll and simulator leases. The first backup restart exposed the second stale lease and remains FAIL; the final resume progresses on genuine model calls.
+- Review: seeding PASS. 422 messages, 105 correctly isolated history records, nine uploaded files byte-verified, restored pinned image/memory/configuration and public readiness. Further window-preflight follow-up remains separate. The immediate seeding request is complete; the full admission flag and operating clock remain unset. Actual failure/recovery/model-choice evidence is retained. See reports/phase6-run-v2-preparation.md.
 
 
 ## Merged-main deployment: owner authorization November 13, 2026
