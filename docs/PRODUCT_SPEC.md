@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-13: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-14: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -154,6 +154,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L71 | Bounded recovery, dated verification and complete window observations | 12.3 |
 | L72 | Scenario chronology and provenance reconciliation before another run | SIMULATOR_SPEC 11 |
 | L73 | Local read-only per-email evidence viewer | SIMULATOR_SPEC 16 |
+| L74 | Record model-output rejection per feature separately from overall pipeline health | 12.3 |
 
 ## 1. Overview
 
@@ -1244,6 +1245,8 @@ L67, owner instruction on 2026-11-11 UTC:
 - SIGTERM exports logs and a checksummed snapshot. Export/snapshot object names include the boot ID. The restart scheduler waits for the receipt; configurable grace duration remains U (F68).
 
 L71: bound each external process and the complete recovery operation. Record each verification stage with its attempt/boot and timestamps; a cloud-ready result does not pass failed follow-up checks. Record sanitized transport/HTTP diagnostics. Observe all Pacific dates intersecting actual window bounds, include empty UTC hours, and classify boots from lifecycle and restart receipts. Keep original v1 evidence immutable.
+
+L74, owner clarification on 2026-11-14 UTC: record isolated model-output validation failures and incomplete feature results. A rejected interview-prep response does not by itself establish a hosting outage or whole-pipeline failure. Report operational pipeline health and affected-feature degradation separately; preserve the rejected-attempt evidence, retries and measured outcome. Do not hardcode responses to the test emails or weaken validation to obtain passing output.
 
 ### 12.4 Evidence capture
 
