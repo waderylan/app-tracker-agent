@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-14T02:01:47.886Z",
+  "status": "PASS",
+  "scope": "Read-only exact Message-ID query matches the existing delivery receipt; no import executed",
+  "matches": 1,
+  "documented_exit_codes": {
+    "auth_required": 4,
+    "cancelled": 130,
+    "config": 10,
+    "empty_results": 3,
+    "error": 1,
+    "not_found": 5,
+    "ok": 0,
+    "orphaned": 11,
+    "permission_denied": 6,
+    "rate_limited": 7,
+    "retryable": 8,
+    "usage": 2
+  }
+}

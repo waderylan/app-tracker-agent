@@ -10,6 +10,22 @@ import { engine } from '../../simulator/src/engine.ts';
 import { readLines } from '../../simulator/src/storage.ts';
 
 const targets = { account: 'william@test.example', recipientAccount: 'recruiter@test.example', calendar: 'dedicated-calendar@test.example' };
+test('Google import resumes a lost reply by exact Message-ID and refuses duplicate identities', async () => {
+  const p=makePlan(),a=await readArtifacts('simulator/data/emails'),event=p.events.find(e=>e.kind==='email')!;
+  const stored=new Map<string,string>();let current='',imports=0,lost=true;
+  const delivery=googleDelivery(targets,{account:targets.account,calendar:targets.calendar},true,async(args,input)=>{
+    assert.ok(args.includes('--gmail-no-send'));assert.equal(args[args.indexOf('--client')+1],'simulator');
+    if(args.includes('gmail.users.messages.list')){current=JSON.parse(args[args.indexOf('--params')+1]).q;return {messages:stored.has(current)?[{id:stored.get(current)}]:[]};}
+    imports++;assert.match(input!,/Message-ID:/);const id='gmail-'+imports;stored.set(current,id);
+    if(lost){lost=false;throw Error('reply lost after server accepted import');}return {messageId:id};
+  });
+  await assert.rejects(delivery.importMail(event,a.get(event.id)!,'first-run'),/reply lost/);
+  assert.equal(await delivery.importMail(event,a.get(event.id)!,'first-run'),'gmail-1');assert.equal(imports,1);
+  assert.equal(await delivery.importMail(event,a.get(event.id)!,'next-run'),'gmail-2');assert.equal(imports,2);
+  assert.match(current,new RegExp(`${event.id}\\.next-run@simulator\\.example`));
+  const duplicate=googleDelivery(targets,{account:targets.account,calendar:targets.calendar},true,async()=>({messages:[{id:'a'},{id:'b'}]}));
+  await assert.rejects(duplicate.importMail(event,a.get(event.id)!,'first-run'),/Duplicate simulator/);
+});
 test('real writes require exact targets; RFC822 preserves source headers and synthetic body', async () => {
   assert.throws(() => googleDelivery(targets, targets, false));
   assert.throws(() => assertTargets(targets, { account: 'personal@example.com', calendar: targets.calendar }));

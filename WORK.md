@@ -4,11 +4,12 @@
 
 - Request: reseed the simulator and autonomously prepare the next 48-hour run using the prior handoffs. Branch phase/6-run-v2-prepare starts from merged/deployed main 33115e1. Preserve all completed v1 and repair/deployment evidence.
 - Existing scope: P6-1/P6-2/P6-3/P6-7, PRODUCT_SPEC 9.5/12.2/12.3 and SIMULATOR_SPEC 11/12/13. Keep November 13 20:00 Pacific placement unless actual readiness requires a later placement. Preparation does not fabricate attended admission or start the operating clock.
-- Allowed paths: deploy/local/, tests/cloud/, docs/DEPLOYMENT.md, WORK.md, evidence/48h-run/v2/, evidence/checks/run-v2-*, reports/phase6-run-v2-preparation.md. Private drivers/configuration/backups/logs stay under scratch/. No PROCESS_LOG edits, permanent mailbox deletion, secret disclosures, unrelated application changes, main changes, push or merge.
+- Allowed paths: deploy/local/, simulator/src/delivery.ts, tests/cloud/, tests/sim-delivery/, docs/DEPLOYMENT.md, WORK.md, evidence/48h-run/v2/, evidence/checks/run-v2-*, reports/phase6-run-v2-preparation.md. Private drivers/configuration/backups/logs stay under scratch/. No PROCESS_LOG edits, permanent mailbox deletion, secret disclosures, unrelated application changes, main changes, push or merge.
 - V2-A: preserve genuine completed mail discovery/ledger receipts while rebuilding the scenario journal; refuse incomplete/claimed work and verify old records cannot reappear from copied receipts. Preserve owner memory and approval boundaries.
 - V2-B: fresh seed at the intended placement, archived cloud journals, isolated source reconciliation, restored runtime/image/memory, natural zero-backlog poll and full preflight. Original failure receipts remain.
 - V2-C: reversible Windows readiness, existing scheduler/process audit, hidden v2 monitor/restart/start launchers prepared behind admission guards, frozen configuration and explicit remaining attended checks. No live start without actual admission.
 - Acceptance: evidence records real source isolation, seed completion, cloud recovery and state, Windows checks and scheduled-task readback. Mark technical readiness separately from full admission.
+- Import recovery: the initial seed stops at 415/422 imports with documented gog rate-limit exit 7; no classifications or cloud upload occur. Preserve this FAIL, pace real metadata discovery, and add exact Message-ID readback so a resumed unknown import outcome cannot create a second physical message. Calendar cleanup is backed up and scoped to prior simulator markers; unrelated events remain.
 - Review: pending.
 
 

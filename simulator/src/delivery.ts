@@ -70,13 +70,20 @@ async function command(args: string[], input?: string): Promise<any> {
     child.stdin.end(input);
   });
 }
-export function googleDelivery(targets: Targets, confirmation: { account?: string; calendar?: string }, execute: boolean): Delivery {
+export function googleDelivery(targets: Targets, confirmation: { account?: string; calendar?: string }, execute: boolean, executeMail = command): Delivery {
   if (!execute) throw new Error('Google writes require --execute and explicit target confirmations');
   assertTargets(targets, confirmation);
   const common = ['--account', targets.account, '--client', 'simulator', '--json', '--no-input', '--gmail-no-send'];
   return {
     async importMail(e, a, run) {
-      const result = await command([...common, 'gmail', 'import', '-', '--label', 'INBOX,UNREAD', '--never-mark-spam', '--internal-date-source', 'dateHeader'], rfc822(e, a, targets, run));
+      const existing = await executeMail([...common,'api','call','gmail','v1','gmail.users.messages.list','--scope','https://www.googleapis.com/auth/gmail.readonly','--params',JSON.stringify({userId:'me',q:`in:anywhere rfc822msgid:${messageId(e.id,run)}`,maxResults:2})]);
+      const messages = existing.messages ?? [];
+      if (!Array.isArray(messages) || existing.nextPageToken || messages.length > 1) throw new Error('Duplicate simulator Message-ID; inspect the mailbox before resuming');
+      if (messages.length) {
+        if (typeof messages[0].id !== 'string' || !messages[0].id) throw new Error('Invalid Gmail import readback');
+        return messages[0].id;
+      }
+      const result = await executeMail([...common, 'gmail', 'import', '-', '--label', 'INBOX,UNREAD', '--never-mark-spam', '--internal-date-source', 'dateHeader'], rfc822(e, a, targets, run));
       if (!result.messageId) throw new Error('Gmail import did not return a message ID');
       return result.messageId;
     },
