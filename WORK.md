@@ -8,6 +8,7 @@
 - Acceptance: relevant checks; immutable published image and actual running source; renewed compose-capable grant loaded without another consent; validated shutdown snapshot/new restored boot; resumed production poll; restored state/configuration; deployed meeting alerts and threaded Gmail draft checks with no send or fabricated approval. Remove only created test artifacts.
 - Serialize deployment with recovery controls, keep simulator receipts/cursor, restore automation on the new expected digest, and preserve every failed attempt. Record the grader-announcement reason, source/image transition, UTC interruption and verification in the v2 run report; retain it in automated final closeout.
 - Integration repair: include plugin/definitions.ts in allowed paths. The supplied implementation accepts draft recipients at creation, but its old tool description still says recipients must be allowlisted. Align that description with L75 so the agent is not instructed to refuse the newly supported grader request; approval enforcement remains unchanged.
+- Review: PASS, 2026-11-14T07:20:35.590Z. New image/source, grant import, validated snapshot/restore, resumed poll, preflight and preserved configuration/memory pass. Real scheduled polls deliver both primary-calendar meeting alerts once, then repeat neither; deployed Gmail review drafts save in-thread, and the unlisted-recipient guard refuses. Sent remains one before/after. Created meeting and drafts are removed. The first test wrongly assumed the allowlisted test account was unlisted; its FAIL and corrected PASS remain separate. No authenticated approval, send, main change, merge, push or clock reset. See evidence/48h-run/v2/grader-redeployment-verification.json and reports/phase6-run-v2.md.
 
 ## V2 single-window operation: owner authorization November 14, 2026 UTC
 
@@ -44,9 +45,9 @@
 
 - Owner request: support the grader announcement's checks (a meeting added straight to the calendar triggers a proactive alert; draft replies appear in Gmail Drafts with nothing in Sent; no send without approval). Alert on every meeting when it is added and 30 minutes before. Keep agent email access job-only and state why in the README. Add the checks to the demo plan. Decision L75; branch `phase/6-grader-checks`.
 - Built: meeting-added and meeting alerts for every timed event (`pipeline/src/alerts.ts`), with a silent baseline on first read; calendar reads cover the test and primary calendars (`pipeline/src/adapters/sources.ts`); `email_draft` saves a Gmail draft in the source thread through `gog --gmail-no-send` and approval, rejection and supersession delete it (`plugin/actions.ts`, `plugin/commands.ts`, `plugin/writes.ts`); allowlist checked at approval only.
-- Owner consent added `gmail.compose` to the local pipeline sign-in on 2026-11-14T06:16Z. The cloud secret still holds the old grant; deployment must export and store the already-consented grant before the new image; do not run the interactive renewal again.
+- Google consent and loaded cloud grant: see docs/DEPLOYMENT.md's v2 deployment checkpoint. The existing compose-capable consent was exported and stored without another interactive sign-in.
 - Checks: [live run against the test account](evidence/checks/grader-checks-live.txt) PASS (8 of 8); unit suites alerts, sources, phase3, plugin, contracts, poll-fixture PASS. `sim-corpus` fails identically on main and is unrelated.
-- Not done: deployment to the Cloud Run instance; scheduled follow-up drafts are not mirrored to Gmail. Proposed Backlog items: none.
+- Deployment and deployed behavioral checks are complete under the v2 redeployment brief above. Scheduled follow-up drafts remain outside the Gmail mirroring behavior. Proposed Backlog items: none.
 
 ## Merged-main deployment: owner authorization November 13, 2026
 

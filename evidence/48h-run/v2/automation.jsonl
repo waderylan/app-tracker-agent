@@ -80,3 +80,6 @@
 {"ts":"2026-11-14T07:10:17.594Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
 {"ts":"2026-11-14T07:12:16.602Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
 {"ts":"2026-11-14T07:14:10.218Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:16:18.920Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:18:25.382Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:20:18.615Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}

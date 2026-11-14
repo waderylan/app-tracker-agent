@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-11-14T07:20:35.590Z",
+  "status": "PASS",
+  "checks": {
+    "deployment": true,
+    "silent_meeting_baseline": true,
+    "meeting_added_delivered": true,
+    "meeting_added_within_ten_minutes": true,
+    "meeting_reminder_delivered": true,
+    "no_duplicate_alerts": true,
+    "created_meeting_removed": true,
+    "deployed_draft_retest": true,
+    "clock_preserved": true,
+    "simulator_identity": true,
+    "completed_history_preserved": true,
+    "simulator_progress": true
+  },
+  "reason": "Graders released new checks during v2; owner authorized the new image without replacing or extending the run",
+  "deployment_receipt": "evidence\\48h-run\\v2\\redeploy-2026-11-14T06-49-27.903Z/verification.json",
+  "meeting_receipt": "evidence\\48h-run\\v2\\grader-checks-2026-11-14T07-03-21.058Z/verification.json",
+  "corrected_draft_receipt": "evidence\\48h-run\\v2\\grader-checks-2026-11-14T07-03-21.058Z/draft-retest-2026-11-14T07-05-24.741Z.json",
+  "preserved_initial_failures": [
+    "evidence\\48h-run\\v2\\grader-checks-2026-11-14T07-03-21.058Z/draft.json",
+    "evidence\\48h-run\\v2\\grader-checks-2026-11-14T07-03-21.058Z/verification.json"
+  ],
+  "fixture_correction": "The first draft check wrongly expected the allowlisted test account to be unlisted. Its Gmail save/thread/Sent checks passed. The corrected test uses a non-allowlisted grader-style address; policy and application code are unchanged.",
+  "authenticated_approval_check": "Not repeated; no approval command, send, or identity fabricated. Deployed recipient guard and local command regressions are separate proof.",
+  "actual_start": "2026-11-14T04:25:43.943Z",
+  "planned_end": "2026-11-16T04:25:43.943Z",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4",
+  "source": "98e2fddbaab28cac546e7bae32ba26dd99a745d9",
+  "calendar_alerts": [
+    {
+      "v": 1,
+      "ts": "2026-11-14T07:10:15.440Z",
+      "run_id": "a5eeaa0a-9fb0-4532-863e-68ca4ff544c8",
+      "type": "alert_sent",
+      "key": "meeting_added:2o7fhmpabhh12snu6dr6sqigck",
+      "kind": "meeting_added",
+      "record_id": null,
+      "threshold": null,
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "206"
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-14T07:10:15.440Z",
+      "run_id": "a5eeaa0a-9fb0-4532-863e-68ca4ff544c8",
+      "type": "alert_sent",
+      "key": "meeting:2o7fhmpabhh12snu6dr6sqigck:2026-11-14T07:31:29.000Z:30",
+      "kind": "meeting",
+      "record_id": null,
+      "threshold": 30,
+      "suppressed": false,
+      "superseded": false,
+      "telegram_message_id": "207"
+    }
+  ],
+  "sent_before": 1,
+  "sent_after": 1
+}

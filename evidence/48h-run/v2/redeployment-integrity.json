@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-11-14T07:13:53.188Z",
+  "checked_at": "2026-11-14T07:21:51.032Z",
   "scope": "Changed and untracked shared files; configured environment-secret values only",
-  "files": 35,
+  "files": 9,
   "secret_findings": [],
   "process_log_unchanged": true,
   "branch": "phase/6-run-v2-prepare",
