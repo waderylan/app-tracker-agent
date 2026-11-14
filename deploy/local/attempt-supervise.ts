@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { root, ollamaListsModel, startOllama, waitForOllama } from './live-agent.ts';
-import { boundedProcess } from './bounded-process.ts';
+import { root, ollamaListsModel, startOllama, stopOllama, waitForOllama } from './live-agent.ts';
+import { boundedProcess, commandDeadline } from './bounded-process.ts';
 import { claimSupervisor } from './supervisor-lock.ts';
-import { fixedBounds, operatingAuthorized } from './attempt-policy.ts';
+import { fixedBounds, operatingAuthorized, assertRecordedBounds } from './attempt-policy.ts';
 import { plannedRestart, inspectCloudShutdown } from './planned-restart.ts';
 import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth } from './attempt-health.ts';
@@ -90,7 +90,14 @@ async function repair(window: any) {
 async function closeout(window: any) {
   const lease = claimSupervisor(join(scratch, 'operation.lock'));
   try {
-    if (existsSync(join(directory, 'closeout.json')) && load(join(directory, 'closeout.json')).committed) return;
+    if (existsSync(join(directory, 'closeout.json')) && load(join(directory, 'closeout.json')).committed) {
+      const dirty = boundedProcess('git', ['status', '--porcelain', '--', 'evidence/48h-run/v2/closeout.json'], 15000).trim();
+      if (dirty) {
+        boundedProcess('git', ['add', '--', 'evidence/48h-run/v2/closeout.json'], 15000);
+        boundedProcess('git', ['commit', '-m', 'Record v2 closeout commit receipt', '-m', '- Confirm bounded export and closeout report were committed on the run branch'], 120000);
+      }
+      return;
+    }
     const { end } = fixedBounds(window);
     if (Date.now() < end) throw Error('Scheduled end has not arrived');
     if (!window.actual_end) {
@@ -100,12 +107,15 @@ async function closeout(window: any) {
     }
     // Leave the observer available to retry failed exports. No later run or account mutation is started.
     const receipt = await exportAttempt(window);
+    window.status = 'CLOSED'; window.result = receipt.status; window.closeout_at = iso(); window.export_directory = receipt.directory; save(manifest, window);
     const report = ['# V2 run closeout', '',
       `- Actual start: ${window.actual_start}. Scheduled end: ${window.planned_end}. Observation completion recorded: ${window.actual_end}.`,
       `- Existing scenario placement: ${window.placement}; no replacement window or clock reset.`,
       `- Export: [verification](../evidence/48h-run/v2/${receipt.directory}/verification.json). Result: ${receipt.status}.`,
       `- Poll summaries: ${receipt.summary.polls}/${receipt.summary.expectedPolls} nominal slots; gaps over 15 minutes: ${receipt.summary.gaps}.`,
       ...receipt.summary.reports.map((r: any) => `- ${r.kind}: ${r.delivered} delivered / ${r.expected} due.`),
+      `- Source comparison: ${receipt.accuracy.processed}/${receipt.accuracy.expected_emails} delivered sources processed, including seeded context; ${receipt.accuracy.mismatches} triage/label/stage/deadline mismatches.`,
+      ...Object.entries(receipt.accuracy.fields).map(([name, counts]: any) => `- ${name}: ${counts.correct}/${counts.total} scored source fields correct.`),
       `- Verification: ${Object.entries(receipt.checks).map(([key, value]) => `${key}=${value}`).join('; ')}.`,
       '- Incident receipts: [incidents](../evidence/48h-run/v2/incidents.jsonl); all observations, failed restart attempts and recovery stages remain in the run directory.',
       '- Second Telegram identity, independent shared-user access and attended approval/write checks remain UNVERIFIED. Backup-model alias equivalence remains UNVERIFIED. No application approval was fabricated.',
@@ -116,6 +126,9 @@ async function closeout(window: any) {
     save(join(directory, 'closeout.json'), close);
     appendFileSync(join(root, 'WORK.md'), `\n- V2-E closeout ${close.completed_at}: ${receipt.status}; bounded export ${receipt.directory}; ${receipt.summary.gaps} observed poll gaps. Human checks remain unverified. See reports/phase6-run-v2.md.\n`);
     // Stage only this run and the owner-authorized local controls; unrelated work is never committed.
+    if (boundedProcess('git', ['branch', '--show-current'], 15000).trim() !== 'phase/6-run-v2-prepare') throw Error('Run branch changed; refuse closeout commit');
+    const staged = boundedProcess('git', ['diff', '--cached', '--name-only'], 15000).trim().split('\n').filter(Boolean);
+    if (staged.some(path => !path.startsWith('evidence/48h-run/v2/') && path !== 'WORK.md' && path !== 'reports/phase6-run-v2.md')) throw Error('Unrelated staged changes; preserve them and refuse mixed commit');
     boundedProcess('git', ['add', '--', 'evidence/48h-run/v2', 'reports/phase6-run-v2.md', 'WORK.md'], 60000);
     boundedProcess('git', ['commit', '-m', 'Record v2 48-hour run closeout', '-m', '- Preserve actual bounds, failures and recovery receipts\n- Export bounded evidence and report measured coverage and unverified checks'], 120000);
     close.committed = true; save(join(directory, 'closeout.json'), close);
@@ -130,6 +143,7 @@ async function main() {
   try {
     const window = load(manifest);
     if (!window.actual_start || !operatingAuthorized(window)) return;
+    assertRecordedBounds(window, load(join(directory, 'run-baseline.json')));
     if (Date.now() >= fixedBounds(window).end) { await closeout(window); return; }
     const reclaimed = reclaimDeadSimulatorLock(windowPaths(window.placement).state, join(scratch, 'stale-locks'));
     if (reclaimed) incident('Interrupted simulator left a dead process lock', 'Archived lock after confirming its process is absent', `prior_pid=${reclaimed.prior_pid}; delivery receipts and cursor unchanged`);
@@ -162,12 +176,31 @@ async function main() {
     const count = cloudFailure ? previous.count + 1 : 0;
     save(failureFile, { count, ts: iso() });
     // Planned restarts own the operation lease; do not repair during their startup/follow-up period.
-    if (count >= 3 && !taskRunning('A3-v2-restart')) { await repair(window); save(failureFile, { count: 0, ts: iso() }); }
+    if (count >= 3 && !taskRunning('A3-v2-restart')) {
+      if (failed.includes('production_poll')) {
+        let localInference = false;
+        try {
+          const response = await fetch('http://127.0.0.1:11434/api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gemma4:e4b', prompt: 'Reply with OK.', stream: false, think: false, options: { num_predict: 8 } }), signal: AbortSignal.timeout(120000) });
+          const result: any = await response.json(); localInference = response.ok && result.done === true && result.model === 'gemma4:e4b';
+        } catch {}
+        if (!localInference) {
+          incident('Source health failure also fails direct local Gemma inference', 'Restart installed Ollama and verify model availability before cloud recovery', 'Private work remains queued; no privacy-policy or model binding change');
+          stopOllama(); startOllama(); await waitForOllama();
+        }
+      }
+      await repair(window); save(failureFile, { count: 0, ts: iso() });
+    }
   } finally { lease.release(); }
 }
 
+const releaseDeadline = commandDeadline(Date.now() + 45 * 60000);
+const watchdog = setTimeout(() => {
+  incident('Unattended control exceeded its total deadline', 'Exit worker before Task Scheduler limit; next tick rechecks saved state', 'Partial receipts retained; original clock unchanged');
+  process.exit(1);
+}, 47 * 60000);
+watchdog.unref();
 main().catch((error: any) => {
   appendFileSync(join(scratch, 'automation-errors-private.log'), `${iso()} ${error.stack}\n`);
   incident('Unattended control failed', 'Preserve private diagnostic; next scheduled tick rechecks current state', `code=${error.code ?? 'CHECK_FAILED'}; HTTP=${error.httpStatus ?? 'unknown'}; no clock reset`);
   process.exitCode = 1;
-});
+}).finally(() => { clearTimeout(watchdog); releaseDeadline(); });

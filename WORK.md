@@ -9,6 +9,8 @@
 - V2-D acceptance: fresh unattended preflight, explicit authorization separate from grading admission, durable hidden monitoring/restart/resumption/closeout tasks and executable clock/delivery/recovery checks before live start.
 - V2-E acceptance: actual recorded bounds, autonomous same-window recovery, all observations and incidents preserved; bounded sanitized export, source verification, coverage and accurate closeout committed after the scheduled end. Physical availability remains observed, not guaranteed.
 - Assumptions: retain existing 2026-11-14T04:00:00Z scenario placement even if operation starts later; record that lateness. Retain deployed model policy unless a diagnosed operational failure requires a documented repair.
+- V2-D review: PASS. Setup/start preflights and restored-state checks pass, primary pipeline inference recovers, hidden scheduler execution returns zero, and live simulator cursor advances. Actual start/end and immutable identity/history baseline are saved. Clock-reset, export-boundary, sanitization, stale-lock and recovery regressions pass. Human admission remains false under the separate owner authorization.
+- V2-E review: RUNNING. Supervisor owns ongoing observations, serialized repair, fixed-end export/verification and closeout commits. Original placement lateness and task-readback diagnostic are recorded; no replacement run is authorized. See reports/phase6-run-v2.md and the live run receipts.
 
 ## V2 preparation: owner authorization November 13, 2026
 

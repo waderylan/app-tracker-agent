@@ -1,4 +1,4 @@
-param([switch]$Install)
+param([switch]$Install,[switch]$ArmEnd)
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $window=Get-Content -LiteralPath (Join-Path $repo 'evidence/48h-run/v2/window.json') -Raw | ConvertFrom-Json
@@ -23,6 +23,18 @@ if ($Install) {
   Disable-ScheduledTask -TaskName 'A3-v2-prepare' | Out-Null
   $restore=Get-ScheduledTask -TaskName 'A3-v2-restore-readiness' -ErrorAction SilentlyContinue
   if ($restore) { Disable-ScheduledTask -TaskName $restore.TaskName | Out-Null }
+}
+if ($ArmEnd) {
+  $baseline=Get-Content -LiteralPath (Join-Path $repo 'evidence/48h-run/v2/run-baseline.json') -Raw | ConvertFrom-Json
+  if (!$window.actual_start -or $window.actual_start -ne $baseline.actual_start -or $window.planned_end -ne $baseline.planned_end) { throw 'Recorded bounds differ from the baseline' }
+  $end=[datetimeoffset]::Parse($window.planned_end)
+  if (($end-[datetimeoffset]::Parse($window.actual_start)).TotalHours -ne 48) { throw 'End must remain exactly 48 hours after actual start' }
+  $principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
+  $action=New-ScheduledTaskAction -Execute (Join-Path $env:WINDIR 'System32/wscript.exe') -Argument ('//B //Nologo "'+(Join-Path $PSScriptRoot 'attempt-task.vbs')+'" supervise v2') -WorkingDirectory $repo
+  $settings=New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 50) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+  # Scheduler truncates fractional seconds. Wake just after the cutoff without changing the recorded end.
+  $wake=$end.AddMilliseconds(1000-$end.Millisecond)
+  Register-ScheduledTask -TaskName 'A3-v2-closeout' -Action $action -Trigger (New-ScheduledTaskTrigger -Once -At $wake.LocalDateTime) -Settings $settings -Principal $principal -Description 'V2 original fixed UTC end; bounded export and closeout, with supervisor retry' -Force | Out-Null
 }
 $rows=@(Get-ScheduledTask -TaskName 'A3-v2-*' | ForEach-Object {
   $info=Get-ScheduledTaskInfo -TaskName $_.TaskName

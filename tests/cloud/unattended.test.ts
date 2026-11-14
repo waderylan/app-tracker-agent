@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { startBounds, canRestart } from '../../deploy/local/attempt.ts';
-import { fixedBounds, operatingAuthorized } from '../../deploy/local/attempt-policy.ts';
+import { fixedBounds, operatingAuthorized, assertRecordedBounds } from '../../deploy/local/attempt-policy.ts';
 import { boundedRows, sanitizeEvidence } from '../../deploy/local/attempt-export.ts';
 import { reclaimDeadSimulatorLock } from '../../deploy/local/attempt-process.ts';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
@@ -19,6 +19,8 @@ test('explicit single-window authorization preserves failed human admission and 
   assert.equal(canRestart(running, now + 172800000), false);
   assert.throws(() => startBounds(running, now + 60000));
   assert.throws(() => fixedBounds({ ...running, planned_end: new Date(now + 172860000).toISOString() }));
+  assert.doesNotThrow(() => assertRecordedBounds(running, running));
+  assert.throws(() => assertRecordedBounds({ ...running, actual_start: new Date(now + 60000).toISOString(), planned_end: new Date(now + 172860000).toISOString() }, running), /bounds/);
   assert.equal(operatingAuthorized({ ...window, owner_authorization: {} }), false);
 });
 

@@ -87,7 +87,10 @@ async function observe() {
   const checks: any[] = [];
   const check = async (name: string, fn: () => any) => {
     try { checks.push({ name, result: 'PASS', detail: await fn() }); }
-    catch { checks.push({ name, result: 'FAIL' }); }
+    catch (error: any) {
+      checks.push({ name, result: 'FAIL', detail: { code: error.code ?? 'CHECK_FAILED', http_status: error.httpStatus ?? null, error_name: error.name } });
+      appendFileSync(join(scratch, 'observation-errors-private.log'), `${iso()} ${name} ${error.stack ?? error}\n`);
+    }
   };
   // Credential ages are checked before any live operation. Monitoring never runs consent.
   const ages = signInAges();
@@ -100,7 +103,7 @@ async function observe() {
     if (!token) throw Error('No cloud credential');
     const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30000) });
     if (optional && response.status === 404) return null;
-    if (!response.ok) throw Error('Cloud read failed');
+    if (!response.ok) throw Object.assign(Error('Cloud read failed'), { httpStatus: response.status });
     return response;
   }
   await check('running_image', async () => {
@@ -158,7 +161,7 @@ async function observe() {
       writeFileSync(artifact('coverage.md'), result.markdown + '\n');
       save(artifact('coverage.json'), { generated_at: iso(), from: window.actual_start, through: end, partial: beforeEnd, ...result.summary });
       writeFileSync(join(scratch, 'coverage-at.txt'), String(Date.now()));
-    } catch { event('coverage_failed'); }
+    } catch (error: any) { appendFileSync(join(scratch, 'coverage-errors-private.log'), `${iso()} ${error.stack ?? error}\n`); event('coverage_failed'); }
   }
 }
 

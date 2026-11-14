@@ -12,3 +12,9 @@ export function fixedBounds(window: any) {
     throw Error('Invalid immutable 48-hour bounds');
   return { start, end };
 }
+
+export function assertRecordedBounds(window: any, baseline: any) {
+  fixedBounds(window);
+  if (window.actual_start !== baseline.actual_start || window.planned_end !== baseline.planned_end || window.placement !== baseline.placement)
+    throw Error('Recorded run bounds or placement changed; preserve the original baseline');
+}

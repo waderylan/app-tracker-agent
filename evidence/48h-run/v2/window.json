@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "READY",
+  "status": "RUNNING",
   "admission_verified": false,
   "placement": "2026-11-14T04:00:00.000Z",
   "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc",
@@ -16,5 +16,7 @@
     "human_checks": "UNVERIFIED",
     "evidence": "authorization.json"
   },
-  "ready_at": "2026-11-14T04:24:23.641Z"
+  "ready_at": "2026-11-14T04:24:23.641Z",
+  "actual_start": "2026-11-14T04:25:43.943Z",
+  "planned_end": "2026-11-16T04:25:43.943Z"
 }
