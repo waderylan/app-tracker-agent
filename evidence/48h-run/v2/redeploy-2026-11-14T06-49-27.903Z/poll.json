@@ -1,0 +1,10 @@
+{
+  "ts": "2026-11-14T07:00:32.415Z",
+  "pending_backlog": 0,
+  "gemma_ok": true,
+  "nim_ok": false,
+  "active_flags": [
+    "followup_recipient_blocked",
+    "prep_pending"
+  ]
+}

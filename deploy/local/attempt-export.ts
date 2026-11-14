@@ -112,7 +112,10 @@ export async function exportAttempt(window: any) {
   const provenance = reconcileScenario(read(join(root, 'simulator/data/plan.json')), sourceDeliveries, sourceJournal);
   write('source-reconciliation.json', provenance);
   const planned = lines(join(directory, 'planned-restarts.jsonl'));
-  const coverage = buildCoverage(window.actual_start, window.planned_end, { journal: all.journal, reports: [...all.briefing, ...all.recap], lifecycle, routes, planned });
+  const deployments = lines(join(directory, 'deployments.jsonl'));
+  write('deployments.jsonl', deployments, true);
+  if(existsSync(join(directory,'grader-redeployment-verification.json')))write('grader-redeployment-verification.json',JSON.parse(readFileSync(join(directory,'grader-redeployment-verification.json'),'utf8')));
+  const coverage = buildCoverage(window.actual_start, window.planned_end, { journal: all.journal, reports: [...all.briefing, ...all.recap], lifecycle, routes, planned, deployments });
   write('coverage.json', coverage.summary);
   writeFileSync(join(destination, 'coverage.md'), coverage.markdown + '\n');
   writeFileSync(join(directory, 'coverage.md'), coverage.markdown + '\n');

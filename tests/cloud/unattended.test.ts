@@ -8,6 +8,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { boundedProcess } from '../../deploy/local/bounded-process.ts';
+import { buildCoverage } from '../../deploy/local/coverage.ts';
 
 test('explicit single-window authorization preserves failed human admission and immutable bounds through repairs', () => {
   const now = Date.parse('2026-11-14T04:20:00Z');
@@ -79,4 +80,11 @@ test('model failures in classification, provider timeouts or missing attribution
     const model = nimObservation(poll, routes);
     assert.equal(model.scope, 'pipeline'); assert.equal(summarizeHealth([model]).pipeline_status, 'ATTENTION');
   }
+});
+
+test('an authorized image change is attributed to its deployment receipt without erasing the poll gap', () => {
+  const at='2026-11-14T06:59:00Z';
+  const coverage=buildCoverage('2026-11-14T06:40:00Z','2026-11-14T07:10:00Z',{journal:[],reports:[],planned:[],routes:[],lifecycle:[{timestamp:at,jsonPayload:{event:'state_restored',boot_id:'new-image-boot'}}],deployments:[{type:'verified',new_boot_id:'new-image-boot',requested_at:'2026-11-14T06:50:00Z',ready_at:at}]});
+  assert.equal(coverage.summary.boot_causes[0].cause,'owner_authorized_deployment');
+  assert.equal(coverage.summary.gaps,1);assert.equal(coverage.summary.polls,0);
 });

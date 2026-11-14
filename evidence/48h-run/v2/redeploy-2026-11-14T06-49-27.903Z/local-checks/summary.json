@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-14T07:02:10.093Z",
+  "suites": [
+    "alerts",
+    "sources",
+    "phase3",
+    "plugin",
+    "contracts",
+    "poll-fixture",
+    "cloud"
+  ],
+  "status": "PASS",
+  "run_controls": "PASS",
+  "scope": "Relevant deployment checks, using synthetic unit fixtures; actual cloud checks are separate",
+  "unrelated_known_failure": "sim-corpus was not rerun; supplied handoff records the same failure on main"
+}

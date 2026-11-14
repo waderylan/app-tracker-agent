@@ -2,6 +2,11 @@
 
 ## V2 unattended single-window operation
 
+**Grader-announcement image verified, 2026-11-14T07:03:15.154Z:** source `98e2fddbaab28cac546e7bae32ba26dd99a745d9` is running at the image digest in the resource table, generation 124, restored boot `6b3f317d-0574-4dc9-ab2e-ee432b3e1c86`. Readiness recovered at 06:59:08.802Z after the 06:50:47.885Z image update. All 91 application source hashes, loaded renewed Google grant, imported keyring grant, production polling, preflight and restored-state checks pass. The instance bindings, owner memory, tools/jobs and send controls remain verified. [Deployment stages](../evidence/48h-run/v2/redeploy-2026-11-14T06-49-27.903Z/verification.json). Actual deployed meeting/draft behavioral verification is recorded separately under the v2 evidence directory.
+
+- This is the owner's explicitly authorized response to new grader checks released during v2. The [run report](../reports/phase6-run-v2.md) records why the exception was needed, and the [deployment ledger](../evidence/48h-run/v2/deployments.jsonl) preserves the old/new image, source, boot and UTC interval. The original v2 clock and simulator state continue unchanged.
+- The cloud now loads the owner's 2026-11-14T06:16:30Z Google consent with `gmail.compose`, stored as secret version 4 without a second interactive sign-in. Future pipeline renewal uses the updated compose scope in `renew-google.ts`. Approval remains required for sending; draft copies use `--gmail-no-send`.
+
 - Latest owner authorization supersedes the older human-admission and replacement-window restrictions for v2 only. [Authorization](../evidence/48h-run/v2/authorization.json) preserves the limitations; `admission_verified` remains false. Application approval gates are unchanged.
 - Use the existing [window manifest](../evidence/48h-run/v2/window.json) for actual UTC bounds, placement, image and status. Never initialize, reseed, reset, backdate or extend this run. Repairs continue the same window and retain completed deliveries.
 - Fresh technical preflight and the independent Lightning pipeline-model request pass before start. The prior primary-endpoint timeouts remain preserved. Current boot/image checks remain in the run's timestamped receipts.
@@ -104,13 +109,13 @@ Use [v1 observations](../evidence/48h-run/v1-latest.json) for historical health/
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | Main; application image built from `82164d7`. Later documentation/evidence commits do not change that image. |
+| Implementation checkout | `phase/6-run-v2-prepare`; application image built from `98e2fdd`, including the supplied grader-checks commits and aligned draft-tool description. Main was not changed. |
 | Current boot verification | See the latest timestamped checkpoint above and its linked receipt. |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:a55adad180b89c4e4dabb7496cc412a2a6afda8dda9a41bae637aa49a1116cbc
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image. Source readback compares exact deployed bytes with the saved build context, then compares that context with the commit allowing only CRLF-to-LF conversion. Windows build files use CRLF; a raw Git-blob hash alone gives a false mismatch. The readback receipt retains both hashes.

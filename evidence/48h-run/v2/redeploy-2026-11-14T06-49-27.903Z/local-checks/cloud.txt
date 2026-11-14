@@ -1,0 +1,302 @@
+Suite: cloud
+Node: v22.23.2
+TAP version 13
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 7.5305
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 2 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 1.6246
+  type: 'test'
+  ...
+# Subtest: a new attempt uses distinct manifests, evidence and private state
+ok 3 - a new attempt uses distinct manifests, evidence and private state
+  ---
+  duration_ms: 2.2084
+  type: 'test'
+  ...
+# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
+ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
+  ---
+  duration_ms: 2.2318
+  type: 'test'
+  ...
+# Subtest: login helper opens only the official OAuth flow with the expected local callback
+ok 5 - login helper opens only the official OAuth flow with the expected local callback
+  ---
+  duration_ms: 26.5848
+  type: 'test'
+  ...
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 6 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 14.6595
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 7 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 9.5719
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 8 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 639.6641
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 9 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 155.8507
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 10 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 133.0422
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 11 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 135.3295
+  type: 'test'
+  ...
+# Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+ok 12 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+  ---
+  duration_ms: 4.8282
+  type: 'test'
+  ...
+# Subtest: gateway check waits beyond acceptance and preserves the completed result
+ok 13 - gateway check waits beyond acceptance and preserves the completed result
+  ---
+  duration_ms: 838.7473
+  type: 'test'
+  ...
+# Subtest: accepted-only and failed turns never become completed evidence
+ok 14 - accepted-only and failed turns never become completed evidence
+  ---
+  duration_ms: 949.6732
+  type: 'test'
+  ...
+# Subtest: gateway request keeps shell text encoded and rejects unsafe session keys
+ok 15 - gateway request keeps shell text encoded and rejects unsafe session keys
+  ---
+  duration_ms: 1.6411
+  type: 'test'
+  ...
+# Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+ok 16 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+  ---
+  duration_ms: 361.2459
+  type: 'test'
+  ...
+# Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+ok 17 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+  ---
+  duration_ms: 68.7592
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 18 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 43.2251
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 19 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 4.1874
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 20 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 1.8534
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 21 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 6.7808
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 22 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 19.1518
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 23 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 5.0564
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 24 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 3.2168
+  type: 'test'
+  ...
+# Subtest: a probe completing beyond its budget cannot pass readiness
+ok 25 - a probe completing beyond its budget cannot pass readiness
+  ---
+  duration_ms: 2.9499
+  type: 'test'
+  ...
+# Subtest: HTTP failures retain status without retaining response text
+ok 26 - HTTP failures retain status without retaining response text
+  ---
+  duration_ms: 3.7407
+  type: 'test'
+  ...
+# Subtest: explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
+ok 27 - explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
+  ---
+  duration_ms: 4.6329
+  type: 'test'
+  ...
+# Subtest: only a completed intended-model reply without failed attempts proves cloud health
+ok 28 - only a completed intended-model reply without failed attempts proves cloud health
+  ---
+  duration_ms: 9.7859
+  type: 'test'
+  ...
+# Subtest: future seed rows cannot hide source failure and stale polls fail
+ok 29 - future seed rows cannot hide source failure and stale polls fail
+  ---
+  duration_ms: 4.4481
+  type: 'test'
+  ...
+# Subtest: a hung helper and its descendant are terminated without printing their output
+ok 30 - a hung helper and its descendant are terminated without printing their output
+  ---
+  duration_ms: 3919.5444
+  type: 'test'
+  ...
+# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
+ok 31 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
+  ---
+  duration_ms: 117.2156
+  type: 'test'
+  ...
+# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
+ok 32 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
+  ---
+  duration_ms: 6.7927
+  type: 'test'
+  ...
+# Subtest: an existing live supervisor prevents a second writer for the same placement
+ok 33 - an existing live supervisor prevents a second writer for the same placement
+  ---
+  duration_ms: 92.1081
+  type: 'test'
+  ...
+# Subtest: helper children do not inherit incompatible Python paths or expose raw stderr in errors
+ok 34 - helper children do not inherit incompatible Python paths or expose raw stderr in errors
+  ---
+  duration_ms: 875.9715
+  type: 'test'
+  ...
+# Subtest: new scenario admission detects older sources sharing an application record
+ok 35 - new scenario admission detects older sources sharing an application record
+  ---
+  duration_ms: 2.9077
+  type: 'test'
+  ...
+# Subtest: reseed retains original teachings, forgets and cap history without reviving write approvals
+ok 36 - reseed retains original teachings, forgets and cap history without reviving write approvals
+  ---
+  duration_ms: 15.2053
+  type: 'test'
+  ...
+# Subtest: reseed keeps completed discovery receipts without recreating prior scenario records
+ok 37 - reseed keeps completed discovery receipts without recreating prior scenario records
+  ---
+  duration_ms: 1131.2283
+  type: 'test'
+  ...
+# Subtest: reseed refuses pending prior work instead of inventing completion
+ok 38 - reseed refuses pending prior work instead of inventing completion
+  ---
+  duration_ms: 2.1106
+  type: 'test'
+  ...
+# Subtest: downloaded artifacts still require the full receipt, manifest, database checksum and log proof
+ok 39 - downloaded artifacts still require the full receipt, manifest, database checksum and log proof
+  ---
+  duration_ms: 272.8361
+  type: 'test'
+  ...
+# Subtest: missing completion and missing exported logs cannot pass
+ok 40 - missing completion and missing exported logs cannot pass
+  ---
+  duration_ms: 119.9565
+  type: 'test'
+  ...
+# Subtest: receipt paths cannot download outside the intended snapshot and boot
+ok 41 - receipt paths cannot download outside the intended snapshot and boot
+  ---
+  duration_ms: 21.0611
+  type: 'test'
+  ...
+# Subtest: explicit single-window authorization preserves failed human admission and immutable bounds through repairs
+ok 42 - explicit single-window authorization preserves failed human admission and immutable bounds through repairs
+  ---
+  duration_ms: 11.1175
+  type: 'test'
+  ...
+# Subtest: bounded export excludes later recovery and seeded rows without moving the clock
+ok 43 - bounded export excludes later recovery and seeded rows without moving the clock
+  ---
+  duration_ms: 4.6403
+  type: 'test'
+  ...
+# Subtest: shared evidence redacts credentials, real accounts and private transport URLs while preserving synthetic provenance
+ok 44 - shared evidence redacts credentials, real accounts and private transport URLs while preserving synthetic provenance
+  ---
+  duration_ms: 7.9409
+  type: 'test'
+  ...
+# Subtest: dead simulator lock is archived without touching delivery identity or progress; live owners retain their lock
+ok 45 - dead simulator lock is archived without touching delivery identity or progress; live owners retain their lock
+  ---
+  duration_ms: 42.3038
+  type: 'test'
+  ...
+# Subtest: failed native commands retain private stdout/stderr without exposing them in shared error objects
+ok 46 - failed native commands retain private stdout/stderr without exposing them in shared error objects
+  ---
+  duration_ms: 972.0838
+  type: 'test'
+  ...
+# Subtest: isolated prep rejection retains failed-call evidence while operational pipeline health passes
+ok 47 - isolated prep rejection retains failed-call evidence while operational pipeline health passes
+  ---
+  duration_ms: 2.5771
+  type: 'test'
+  ...
+# Subtest: model failures in classification, provider timeouts or missing attribution cannot be hidden as isolated prep rejection
+ok 48 - model failures in classification, provider timeouts or missing attribution cannot be hidden as isolated prep rejection
+  ---
+  duration_ms: 1.8611
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7873.2598
+
+PASS

@@ -7,7 +7,7 @@ import { root } from './live-agent.ts';
 import { windowDates } from './window-dates.ts';
 
 const POLL_MS=600000;
-type Inputs={journal:any[];reports:any[];lifecycle:any[];planned:any[];routes:any[]};
+type Inputs={journal:any[];reports:any[];lifecycle:any[];planned:any[];routes:any[];deployments?:any[]};
 export function buildCoverage(startIso:string,endIso:string,data:Inputs) {
  const days=windowDates(startIso,endIso),start=Date.parse(startIso),end=Date.parse(endIso);
  const inside=(ts:string)=>Date.parse(ts)>=start&&Date.parse(ts)<=end;
@@ -29,9 +29,10 @@ export function buildCoverage(startIso:string,endIso:string,data:Inputs) {
  const boots=event('state_restored').map((row,index,all)=>{
   const id=row.jsonPayload.boot_id,prior=all[index-1]?.jsonPayload.boot_id;
   const exact=planned.find(p=>p.new_boot_id===id);
+  const deployment=data.deployments?.find(row=>['image_ready','verified'].includes(row.type)&&row.new_boot_id===id);
   const pending=planned.find(p=>p.old_boot_id===prior&&Date.parse(row.timestamp)>=Date.parse(p.requested_at)&&Date.parse(row.timestamp)<=Date.parse(p.completed_at));
   const network=event('network_repair_failed').some(e=>e.jsonPayload.boot_id===prior&&Date.parse(e.timestamp)<Date.parse(row.timestamp));
-  return {boot:id,at:row.timestamp,cause:exact?'scheduled':pending?'scheduled_unverified':network?'automatic_network_repair':'unclassified',healthy:event('healthy').some(e=>e.jsonPayload.boot_id===id)};
+  return {boot:id,at:row.timestamp,cause:exact?'scheduled':deployment?'owner_authorized_deployment':pending?'scheduled_unverified':network?'automatic_network_repair':'unclassified',healthy:event('healthy').some(e=>e.jsonPayload.boot_id===id)};
  });
  const incidents=['boot_failed','gateway_unhealthy','flush_failed','network_repair_started','network_repair_failed','network_repair_complete','network_repair_verification_failed','local_peer_offline','grader_access_failed'].map(name=>[name,event(name).length]).filter(([,n])=>n);
  const hours=[...hourly].map(([hour,slot])=>({hour,polls:slot.polls,expected:slot.expected,flags:[...slot.flags]}));
@@ -47,7 +48,8 @@ export function coverage(start:string,end:string,plannedFile=join(root,'evidence
   catch(error:any){if(/matched no objects|No URLs matched|404|not found/i.test(error.stderr ?? ''))return [];throw error;}
  });
  const logs=(filter:string)=>{const rows=JSON.parse(gcloud('logging','read',`resource.type="cloud_run_instance" AND resource.labels.instance_name="job-assistant" AND timestamp>="${start}" AND timestamp<="${end}" AND ${filter}`,'--project=csci-599-hw3','--order=asc','--limit=5000','--format=json'));if(rows.length>=5000)throw Error('Logging export may be truncated; paginate before claiming complete coverage');return rows;};
- return buildCoverage(start,end,{journal:journal('journal'),reports:[...journal('briefing'),...journal('recap')],lifecycle:logs('jsonPayload.event:*'),routes:logs('jsonPayload.component="a3-router"'),planned:existsSync(plannedFile)?readFileSync(plannedFile,'utf8').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)):[]});
+ const deploymentFile=join(dirname(plannedFile),'deployments.jsonl');
+ return buildCoverage(start,end,{journal:journal('journal'),reports:[...journal('briefing'),...journal('recap')],lifecycle:logs('jsonPayload.event:*'),routes:logs('jsonPayload.component="a3-router"'),planned:existsSync(plannedFile)?readFileSync(plannedFile,'utf8').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)):[],deployments:existsSync(deploymentFile)?readFileSync(deploymentFile,'utf8').split('\n').filter(Boolean).map(line=>JSON.parse(line)):[]});
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const arg=(name:string)=>process.argv[process.argv.indexOf('--'+name)+1];

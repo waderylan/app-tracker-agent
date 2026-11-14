@@ -108,9 +108,17 @@ async function closeout(window: any) {
     // Leave the observer available to retry failed exports. No later run or account mutation is started.
     const receipt = await exportAttempt(window);
     window.status = 'CLOSED'; window.result = receipt.status; window.closeout_at = iso(); window.export_directory = receipt.directory; save(manifest, window);
+    const deploymentFile = join(directory, 'deployments.jsonl');
+    const deployments = existsSync(deploymentFile) ? readFileSync(deploymentFile, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
+    const deploymentNotes = deployments.filter(row => row.type === 'requested').map(row => `- Owner-authorized same-window redeployment at ${row.requested_at}: ${row.reason} Target source ${row.source}; receipt ledger: [deployments](../evidence/48h-run/v2/deployments.jsonl).`);
+    const graderVerificationFile=join(directory,'grader-redeployment-verification.json');
+    const graderVerification=existsSync(graderVerificationFile)?JSON.parse(readFileSync(graderVerificationFile,'utf8')):null;
     const report = ['# V2 run closeout', '',
       `- Actual start: ${window.actual_start}. Scheduled end: ${window.planned_end}. Observation completion recorded: ${window.actual_end}.`,
       `- Existing scenario placement: ${window.placement}; no replacement window or clock reset.`,
+      ...deploymentNotes,
+      ...deployments.filter(row => row.type === 'verified').map(row => `- Deployment verified: ${row.verified_at}; new boot ${row.new_boot_id}; readiness recovered ${row.ready_at}. Original start and scheduled end retained; interruption remains in coverage.`),
+      ...(graderVerification?[`- Deployed grader behavior verification: ${graderVerification.status}; [combined receipt](../evidence/48h-run/v2/grader-redeployment-verification.json). Original test-assertion failures and the corrected recipient-guard retest remain preserved. Authenticated owner approval was not repeated.`]:[]),
       `- Export: [verification](../evidence/48h-run/v2/${receipt.directory}/verification.json). Result: ${receipt.status}.`,
       `- Poll summaries: ${receipt.summary.polls}/${receipt.summary.expectedPolls} nominal slots; gaps over 15 minutes: ${receipt.summary.gaps}.`,
       ...receipt.summary.reports.map((r: any) => `- ${r.kind}: ${r.delivered} delivered / ${r.expected} due.`),

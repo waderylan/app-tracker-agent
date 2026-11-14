@@ -70,3 +70,13 @@
 {"ts":"2026-11-14T06:38:10.634Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
 {"ts":"2026-11-14T06:40:10.706Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
 {"ts":"2026-11-14T06:42:13.576Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T06:44:15.187Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T06:46:22.218Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T06:48:24.954Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:03:31.819Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:04:15.395Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:06:13.419Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:08:10.480Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:10:17.594Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:12:16.602Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}
+{"ts":"2026-11-14T07:14:10.218Z","pipeline_status":"HEALTHY","status":"DEGRADED","failed":[],"feature_warnings":["last_nim_pipeline_result","interview_prep"]}

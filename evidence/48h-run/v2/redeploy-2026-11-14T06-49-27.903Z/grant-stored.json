@@ -1,0 +1,8 @@
+{
+  "stored_at": "2026-11-14T06:48:38.958Z",
+  "compose_granted": true,
+  "consented_at": "2026-11-14T06:16:30Z",
+  "secret_version": "projects/533271794884/secrets/a3-google-pipeline/versions/4",
+  "refresh_sha256": "b4f44b0de17d71a12a035a8b99f7d6b7fd6ab147240ff65ff6a3392cf7eb4cd8",
+  "scope": "Export and store existing owner consent only; no interactive renewal"
+}

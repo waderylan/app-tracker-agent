@@ -1,0 +1,312 @@
+TAP version 13
+# (node:35060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual operating clock cannot be backdated, started early, or reset on resume
+ok 1 - actual operating clock cannot be backdated, started early, or reset on resume
+  ---
+  duration_ms: 13.52
+  type: 'test'
+  ...
+# Subtest: scheduled restart cannot stop the deployment before admission or after the window
+ok 2 - scheduled restart cannot stop the deployment before admission or after the window
+  ---
+  duration_ms: 1.6526
+  type: 'test'
+  ...
+# Subtest: a new attempt uses distinct manifests, evidence and private state
+ok 3 - a new attempt uses distinct manifests, evidence and private state
+  ---
+  duration_ms: 2.6177
+  type: 'test'
+  ...
+# Subtest: technical readiness cannot bypass missing full-admission checks on a new attempt
+ok 4 - technical readiness cannot bypass missing full-admission checks on a new attempt
+  ---
+  duration_ms: 5.4199
+  type: 'test'
+  ...
+# Subtest: login helper opens only the official OAuth flow with the expected local callback
+ok 5 - login helper opens only the official OAuth flow with the expected local callback
+  ---
+  duration_ms: 7.6881
+  type: 'test'
+  ...
+# Subtest: instance manifest binds secret references and rejects public inference targets and mismatched origins
+ok 6 - instance manifest binds secret references and rejects public inference targets and mismatched origins
+  ---
+  duration_ms: 16.0285
+  type: 'test'
+  ...
+# Subtest: deployment is a print-only manifest plan with scoped resources and required secret provisioning
+ok 7 - deployment is a print-only manifest plan with scoped resources and required secret provisioning
+  ---
+  duration_ms: 11.2478
+  type: 'test'
+  ...
+# Subtest: append probe checks new writer process visibility after each append and removes only its synthetic file
+ok 8 - append probe checks new writer process visibility after each append and removes only its synthetic file
+  ---
+  duration_ms: 972.7113
+  type: 'test'
+  ...
+# Subtest: Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+ok 9 - Gemma probe requires successful inference, records response model, and rejects redirects and other model families
+  ---
+  duration_ms: 162.6896
+  type: 'test'
+  ...
+# Subtest: SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+ok 10 - SIGTERM inspector refuses stale receipts, path traversal, and incomplete snapshots
+  ---
+  duration_ms: 159.2402
+  type: 'test'
+  ...
+# Subtest: gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+ok 11 - gateway probe observes health and WebSocket upgrade without claiming authenticated pairing
+  ---
+  duration_ms: 151.2821
+  type: 'test'
+  ...
+# Subtest: grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+ok 12 - grader origin reaches the instance as a plain environment value and must be a tailnet HTTPS origin
+  ---
+  duration_ms: 4.7308
+  type: 'test'
+  ...
+# Subtest: gateway check waits beyond acceptance and preserves the completed result
+ok 13 - gateway check waits beyond acceptance and preserves the completed result
+  ---
+  duration_ms: 942.7329
+  type: 'test'
+  ...
+# Subtest: accepted-only and failed turns never become completed evidence
+ok 14 - accepted-only and failed turns never become completed evidence
+  ---
+  duration_ms: 1140.6846
+  type: 'test'
+  ...
+# Subtest: gateway request keeps shell text encoded and rejects unsafe session keys
+ok 15 - gateway request keeps shell text encoded and rejects unsafe session keys
+  ---
+  duration_ms: 1.8669
+  type: 'test'
+  ...
+# Subtest: recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+ok 16 - recovery verification establishes a fresh connection instead of reusing a pre-repair HTTP socket
+  ---
+  duration_ms: 382.7053
+  type: 'test'
+  ...
+# Subtest: recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+ok 17 - recovery inference rejects an incomplete answer and another Gemma tag, and honors cancellation
+  ---
+  duration_ms: 69.6973
+  type: 'test'
+  ...
+# Subtest: verified restart requires restored boot and public readiness
+ok 18 - verified restart requires restored boot and public readiness
+  ---
+  duration_ms: 6.8579
+  type: 'test'
+  ...
+# Subtest: failed snapshot verification records FAIL and never requests start
+ok 19 - failed snapshot verification records FAIL and never requests start
+  ---
+  duration_ms: 1.7339
+  type: 'test'
+  ...
+# Subtest: maintenance failure cannot report a successful restart
+ok 20 - maintenance failure cannot report a successful restart
+  ---
+  duration_ms: 0.7643
+  type: 'test'
+  ...
+# Subtest: acknowledged but stopped start is retried promptly
+ok 21 - acknowledged but stopped start is retried promptly
+  ---
+  duration_ms: 2.1072
+  type: 'test'
+  ...
+# Subtest: unavailable readiness cannot pass and total recovery is bounded
+ok 22 - unavailable readiness cannot pass and total recovery is bounded
+  ---
+  duration_ms: 12.3586
+  type: 'test'
+  ...
+# Subtest: start refusal and missing boot are recorded as failures
+ok 23 - start refusal and missing boot are recorded as failures
+  ---
+  duration_ms: 4.0827
+  type: 'test'
+  ...
+# Subtest: already stopped resumption checks the prior receipt against the original boot
+ok 24 - already stopped resumption checks the prior receipt against the original boot
+  ---
+  duration_ms: 2.9758
+  type: 'test'
+  ...
+# Subtest: a probe completing beyond its budget cannot pass readiness
+ok 25 - a probe completing beyond its budget cannot pass readiness
+  ---
+  duration_ms: 2.7922
+  type: 'test'
+  ...
+# Subtest: HTTP failures retain status without retaining response text
+ok 26 - HTTP failures retain status without retaining response text
+  ---
+  duration_ms: 3.9728
+  type: 'test'
+  ...
+# Subtest: explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
+ok 27 - explicit immediate-retry advice on a still-stopped start avoids a blind boot wait
+  ---
+  duration_ms: 4.7478
+  type: 'test'
+  ...
+# Subtest: only a completed intended-model reply without failed attempts proves cloud health
+ok 28 - only a completed intended-model reply without failed attempts proves cloud health
+  ---
+  duration_ms: 10.3264
+  type: 'test'
+  ...
+# Subtest: future seed rows cannot hide source failure and stale polls fail
+ok 29 - future seed rows cannot hide source failure and stale polls fail
+  ---
+  duration_ms: 3.7353
+  type: 'test'
+  ...
+# (node:33744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a hung helper and its descendant are terminated without printing their output
+ok 30 - a hung helper and its descendant are terminated without printing their output
+  ---
+  duration_ms: 4592.3036
+  type: 'test'
+  ...
+# Subtest: coverage includes empty hours and all three Pacific dates; boot causes use receipts
+ok 31 - coverage includes empty hours and all three Pacific dates; boot causes use receipts
+  ---
+  duration_ms: 179.7788
+  type: 'test'
+  ...
+# Subtest: failed follow-up replaces stale acceptance with a fresh failed stage receipt
+ok 32 - failed follow-up replaces stale acceptance with a fresh failed stage receipt
+  ---
+  duration_ms: 8.2649
+  type: 'test'
+  ...
+# Subtest: an existing live supervisor prevents a second writer for the same placement
+ok 33 - an existing live supervisor prevents a second writer for the same placement
+  ---
+  duration_ms: 101.3097
+  type: 'test'
+  ...
+# Subtest: helper children do not inherit incompatible Python paths or expose raw stderr in errors
+ok 34 - helper children do not inherit incompatible Python paths or expose raw stderr in errors
+  ---
+  duration_ms: 1411.9209
+  type: 'test'
+  ...
+# Subtest: new scenario admission detects older sources sharing an application record
+ok 35 - new scenario admission detects older sources sharing an application record
+  ---
+  duration_ms: 5.2242
+  type: 'test'
+  ...
+# (node:14200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reseed retains original teachings, forgets and cap history without reviving write approvals
+ok 36 - reseed retains original teachings, forgets and cap history without reviving write approvals
+  ---
+  duration_ms: 21.9527
+  type: 'test'
+  ...
+# Subtest: reseed keeps completed discovery receipts without recreating prior scenario records
+ok 37 - reseed keeps completed discovery receipts without recreating prior scenario records
+  ---
+  duration_ms: 1827.8956
+  type: 'test'
+  ...
+# Subtest: reseed refuses pending prior work instead of inventing completion
+ok 38 - reseed refuses pending prior work instead of inventing completion
+  ---
+  duration_ms: 2.3631
+  type: 'test'
+  ...
+# Subtest: downloaded artifacts still require the full receipt, manifest, database checksum and log proof
+ok 39 - downloaded artifacts still require the full receipt, manifest, database checksum and log proof
+  ---
+  duration_ms: 368.1888
+  type: 'test'
+  ...
+# Subtest: missing completion and missing exported logs cannot pass
+ok 40 - missing completion and missing exported logs cannot pass
+  ---
+  duration_ms: 107.2677
+  type: 'test'
+  ...
+# Subtest: receipt paths cannot download outside the intended snapshot and boot
+ok 41 - receipt paths cannot download outside the intended snapshot and boot
+  ---
+  duration_ms: 35.6723
+  type: 'test'
+  ...
+# (node:30180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit single-window authorization preserves failed human admission and immutable bounds through repairs
+ok 42 - explicit single-window authorization preserves failed human admission and immutable bounds through repairs
+  ---
+  duration_ms: 4.538
+  type: 'test'
+  ...
+# Subtest: bounded export excludes later recovery and seeded rows without moving the clock
+ok 43 - bounded export excludes later recovery and seeded rows without moving the clock
+  ---
+  duration_ms: 1.6142
+  type: 'test'
+  ...
+# Subtest: shared evidence redacts credentials, real accounts and private transport URLs while preserving synthetic provenance
+ok 44 - shared evidence redacts credentials, real accounts and private transport URLs while preserving synthetic provenance
+  ---
+  duration_ms: 3.7785
+  type: 'test'
+  ...
+# Subtest: dead simulator lock is archived without touching delivery identity or progress; live owners retain their lock
+ok 45 - dead simulator lock is archived without touching delivery identity or progress; live owners retain their lock
+  ---
+  duration_ms: 18.6182
+  type: 'test'
+  ...
+# Subtest: failed native commands retain private stdout/stderr without exposing them in shared error objects
+ok 46 - failed native commands retain private stdout/stderr without exposing them in shared error objects
+  ---
+  duration_ms: 1093.7509
+  type: 'test'
+  ...
+# Subtest: isolated prep rejection retains failed-call evidence while operational pipeline health passes
+ok 47 - isolated prep rejection retains failed-call evidence while operational pipeline health passes
+  ---
+  duration_ms: 3.2314
+  type: 'test'
+  ...
+# Subtest: model failures in classification, provider timeouts or missing attribution cannot be hidden as isolated prep rejection
+ok 48 - model failures in classification, provider timeouts or missing attribution cannot be hidden as isolated prep rejection
+  ---
+  duration_ms: 1.8391
+  type: 'test'
+  ...
+# Subtest: an authorized image change is attributed to its deployment receipt without erasing the poll gap
+ok 49 - an authorized image change is attributed to its deployment receipt without erasing the poll gap
+  ---
+  duration_ms: 75.3673
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10060.7067
