@@ -248,7 +248,7 @@ async function prepare() {
   const memory=currentLearnedHash();
   const expected=readFileSync(join(scratch,'memory-before.txt'),'utf8').trim();if(memory!==expected)throw Error('Seed changed learned memory');
   health('setup',expected);
-  if(window.admission_verified===false){window.status='TECHNICALLY_READY';window.technical_ready_at=iso();save(manifestFile,window);event('admission_blocked');throw Error('Technical checks pass, but full admission proof is still missing');}
+  if(window.admission_verified===false){window.status='TECHNICALLY_READY';window.technical_ready_at=iso();save(manifestFile,window);event('admission_blocked');console.log('TECHNICALLY_READY; full admission proof remains required before live operation');return;}
   window.status = 'READY'; window.ready_at = iso(); save(manifestFile, window); event('setup_verified');
   // A late seed keeps its real start time; it never backdates the operating clock.
   if (Date.now() >= Date.parse(window.placement)) {
