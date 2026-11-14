@@ -51,3 +51,15 @@
 {"ts":"2026-11-14T05:01:04.884Z","type":"post_restore_poll","after":"2026-11-14T04:53:25.075Z","poll_at":"2026-11-14T05:01:00.812Z","pending_backlog":0}
 {"ts":"2026-11-14T05:02:27.404Z","type":"preflight","label":"restart-1794631501605-1794632464892","result":"PASS","native_exit":0}
 {"ts":"2026-11-14T05:02:38.419Z","type":"planned_restart_verified","boot_id":"e29c5b78-b5b6-46ab-a269-ec2239daf5f0"}
+{"ts":"2026-11-14T07:45:12.194Z","type":"planned_restart_started"}
+{"ts":"2026-11-14T08:01:31.224Z","type":"post_restore_poll","after":"2026-11-14T07:53:53.981Z","poll_at":"2026-11-14T08:01:02.821Z","pending_backlog":0}
+{"ts":"2026-11-14T08:03:31.904Z","type":"preflight","label":"restart-1794642302881-1794643291233","result":"PASS","native_exit":0}
+{"ts":"2026-11-14T08:03:41.690Z","type":"planned_restart_verified","boot_id":"df46fa0a-4723-42ec-8025-a09f6d1fcdb8"}
+{"ts":"2026-11-14T10:45:12.032Z","type":"planned_restart_started"}
+{"ts":"2026-11-14T11:02:53.057Z","type":"post_restore_poll","after":"2026-11-14T10:55:17.894Z","poll_at":"2026-11-14T11:02:23.823Z","pending_backlog":0}
+{"ts":"2026-11-14T11:04:12.909Z","type":"preflight","label":"restart-1794653102804-1794654173072","result":"PASS","native_exit":0}
+{"ts":"2026-11-14T11:04:26.585Z","type":"planned_restart_verified","boot_id":"7e3acdfd-9069-4210-83de-5679376da00e"}
+{"ts":"2026-11-14T13:45:12.523Z","type":"planned_restart_started"}
+{"ts":"2026-11-14T14:04:06.653Z","type":"post_restore_poll","after":"2026-11-14T13:56:59.771Z","poll_at":"2026-11-14T14:03:58.329Z","pending_backlog":0}
+{"ts":"2026-11-14T14:05:29.843Z","type":"preflight","label":"restart-1794663903089-1794665046667","result":"PASS","native_exit":0}
+{"ts":"2026-11-14T14:05:41.735Z","type":"planned_restart_verified","boot_id":"4949f6c3-6983-4ef9-af79-56a657182080"}

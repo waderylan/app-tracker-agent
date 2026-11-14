@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-14T06:30:29.459Z",
+  "generated_at": "2026-11-14T13:44:40.436Z",
   "from": "2026-11-14T04:25:43.943Z",
-  "through": "2026-11-14T06:30:10.247Z",
+  "through": "2026-11-14T13:44:09.768Z",
   "partial": true,
   "routes": {
-    "cloud": 1
+    "cloud": 4
   },
-  "polls": 11,
-  "expectedPolls": 13,
-  "gaps": 1,
-  "boots": 1,
-  "planned": 1,
+  "polls": 53,
+  "expectedPolls": 56,
+  "gaps": 3,
+  "boots": 4,
+  "planned": 3,
   "incidents": [],
   "hourly": [
     {
@@ -32,8 +32,71 @@
     },
     {
       "hour": "2026-11-14T06:00:00.000Z",
-      "polls": 3,
-      "expected": 4,
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T07:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T08:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T09:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T10:00:00.000Z",
+      "polls": 5,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T11:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T12:00:00.000Z",
+      "polls": 6,
+      "expected": 6,
+      "flags": [
+        "followup_recipient_blocked",
+        "prep_pending"
+      ]
+    },
+    {
+      "hour": "2026-11-14T13:00:00.000Z",
+      "polls": 5,
+      "expected": 5,
       "flags": [
         "followup_recipient_blocked",
         "prep_pending"
@@ -44,6 +107,24 @@
     {
       "boot": "e29c5b78-b5b6-46ab-a269-ec2239daf5f0",
       "at": "2026-11-14T04:48:54.956642Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "6b3f317d-0574-4dc9-ab2e-ee432b3e1c86",
+      "at": "2026-11-14T06:54:36.475504Z",
+      "cause": "owner_authorized_deployment",
+      "healthy": true
+    },
+    {
+      "boot": "df46fa0a-4723-42ec-8025-a09f6d1fcdb8",
+      "at": "2026-11-14T07:48:29.567348Z",
+      "cause": "scheduled",
+      "healthy": true
+    },
+    {
+      "boot": "7e3acdfd-9069-4210-83de-5679376da00e",
+      "at": "2026-11-14T10:49:40.877500Z",
       "cause": "scheduled",
       "healthy": true
     }
