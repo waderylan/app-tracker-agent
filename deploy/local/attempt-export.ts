@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } fr
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { root } from './live-agent.ts';
-import { gcloud } from './gcloud.ts';
+import { gcloud, refreshUnauthorized } from './gcloud.ts';
 import { ownerSecrets } from './owner-env.ts';
 import { windowDates } from './window-dates.ts';
 import { windowPaths } from './seed-window.ts';
@@ -50,9 +50,12 @@ export async function exportAttempt(window: any) {
     }
     files.push({ path: name, bytes: Buffer.byteLength(clean), sha256: createHash('sha256').update(clean).digest('hex') });
   };
-  const token = gcloud('auth', 'print-access-token', '--project=csci-599-hw3').trim();
+  let token = gcloud('auth', 'print-access-token', '--project=csci-599-hw3').trim();
   async function request(url: string, init: any = {}) {
-    const response = await fetch(url, { ...init, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(30000) });
+    const read = await refreshUnauthorized(token, value => fetch(url, { ...init, headers: { Authorization: `Bearer ${value}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(30000) }), () => gcloud('auth', 'print-access-token', '--project=csci-599-hw3').trim());
+    token = read.token;
+    if (read.refreshed) appendFileSync(join(directory, 'events.jsonl'), JSON.stringify({ ts: new Date().toISOString(), type: 'cloud_token_refresh', action: 'export_read', original_http_status: 401 }) + '\n');
+    const response = read.response;
     if (!response.ok) throw Object.assign(Error('Export cloud read failed'), { httpStatus: response.status });
     return response;
   }

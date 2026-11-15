@@ -3,7 +3,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync, appendFileSync, mkdirSync, existsSync, openSync, closeSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, ollamaListsModel } from './live-agent.ts';
-import { gcloud } from './gcloud.ts';
+import { gcloud, refreshUnauthorized } from './gcloud.ts';
 import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
 import { plannedRestart } from './planned-restart.ts';
 import { windowPaths } from './seed-window.ts';
@@ -102,7 +102,10 @@ async function observe() {
   await check('cloud_credentials', () => { token = gcloud('auth', 'print-access-token', `--project=${project}`).trim(); if (!token) throw Error(); return 'available'; });
   async function request(url: string, optional = false) {
     if (!token) throw Error('No cloud credential');
-    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30000) });
+    const read = await refreshUnauthorized(token, value => fetch(url, { headers: { Authorization: `Bearer ${value}` }, signal: AbortSignal.timeout(30000) }), () => gcloud('auth', 'print-access-token', `--project=${project}`).trim());
+    token = read.token;
+    if (read.refreshed) event('cloud_token_refresh', { action: 'observe', original_http_status: 401 });
+    const response = read.response;
     if (optional && response.status === 404) return null;
     if (!response.ok) throw Object.assign(Error('Cloud read failed'), { httpStatus: response.status });
     return response;
@@ -226,10 +229,13 @@ async function restartLocked() {
 
 export async function waitForProductionPoll(after: string, empty: boolean, timeoutMs: number) {
   const deadline = Date.now() + timeoutMs;
-  const token = gcloud('auth', 'print-access-token', `--project=${project}`).trim();
+  let token = gcloud('auth', 'print-access-token', `--project=${project}`).trim();
   while (Date.now() < deadline) {
     const object = encodeURIComponent(`journal-${pacific(Date.now())}.jsonl`);
-    const response = await fetch(`https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o/${object}?alt=media`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30000) });
+    const read = await refreshUnauthorized(token, value => fetch(`https://storage.googleapis.com/storage/v1/b/csci-599-hw3-agent-state/o/${object}?alt=media`, { headers: { Authorization: `Bearer ${value}` }, signal: AbortSignal.timeout(30000) }), () => gcloud('auth', 'print-access-token', `--project=${project}`).trim());
+    token = read.token;
+    if (read.refreshed) event('cloud_token_refresh', { action: 'post_restore_poll', after, original_http_status: 401 });
+    const response = read.response;
     if (response.ok) {
       const rows = (await response.text()).trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
       const poll = rows.filter(row => row.type === 'poll_summary' && Date.parse(row.ts) >= Date.parse(after) && Date.parse(row.ts) <= Date.now()).at(-1);

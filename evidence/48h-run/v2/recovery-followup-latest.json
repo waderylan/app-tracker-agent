@@ -1,277 +1,249 @@
 {
-  "attempt_id": "2af34fd2-0813-42d2-9ce7-b5a22ff827d4",
-  "started_at": "2026-11-14T13:45:03.090Z",
+  "attempt_id": "add345ab-0413-4c18-83f5-1528c1f6e590",
+  "started_at": "2026-11-15T16:45:02.766Z",
   "status": "PASS",
   "stages": [
     {
       "name": "memory_before",
-      "started_at": "2026-11-14T13:45:03.094Z",
+      "started_at": "2026-11-15T16:45:02.769Z",
       "status": "PASS",
       "detail": {
         "sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157"
       },
-      "completed_at": "2026-11-14T13:45:12.512Z"
+      "completed_at": "2026-11-15T16:45:11.729Z"
     },
     {
       "name": "cloud_recovery",
-      "started_at": "2026-11-14T13:45:12.518Z",
+      "started_at": "2026-11-15T16:45:11.732Z",
       "status": "PASS",
       "detail": {
         "v": 1,
-        "attempt_id": "9a51e5f0-bef2-44b3-a4d8-564b010aa584",
+        "attempt_id": "75d06cfc-8826-4bdb-a5b0-b466b6b927b7",
         "note": "scheduled",
-        "requested_at": "2026-11-14T13:45:12.525Z",
+        "requested_at": "2026-11-15T16:45:11.736Z",
         "start_attempts": 2,
-        "old_boot_id": "7e3acdfd-9069-4210-83de-5679376da00e",
+        "old_boot_id": "8d5f2496-da51-462f-bac3-c81bcd38969c",
         "resumed_stopped": false,
-        "stopped_at": "2026-11-14T13:47:20.139Z",
+        "stopped_at": "2026-11-15T16:47:15.739Z",
         "shutdown_receipt": {
-          "ts": "2026-11-14T13:46:46.984Z",
-          "snapshot_path": "snapshots/2026-11-14T13-46-45-632Z-7e3acdfd-9069-4210-83de-5679376da00e-7dbc6977-05f1-4b07-b40e-6ed0ac1fe475",
+          "ts": "2026-11-15T16:46:38.210Z",
+          "snapshot_path": "snapshots/2026-11-15T16-46-36-827Z-8d5f2496-da51-462f-bac3-c81bcd38969c-063bfbc9-6c55-4ee5-b995-172084e96e1a",
           "snapshot_complete": true
         },
         "maintenance_ms": 0,
-        "start_requested_at": "2026-11-14T13:47:59.971Z",
+        "start_requested_at": "2026-11-15T16:47:54.187Z",
         "start_responses": [
           {
-            "at": "2026-11-14T13:47:27.676Z",
+            "at": "2026-11-15T16:47:22.188Z",
             "http_status": 200,
             "stopped": false,
             "retry_immediately": false
           },
           {
-            "at": "2026-11-14T13:48:02.426Z",
+            "at": "2026-11-15T16:47:56.438Z",
             "http_status": 200,
             "stopped": false,
             "retry_immediately": false
           }
         ],
-        "new_boot_id": "4949f6c3-6983-4ef9-af79-56a657182080",
+        "new_boot_id": "4018eb76-e9f9-428a-929b-4fa2154179f9",
         "state_restored": true,
-        "healthy_at": "2026-11-14T13:56:38.500254Z",
-        "ready_at": "2026-11-14T13:56:59.771Z",
+        "healthy_at": "2026-11-15T16:55:08.347169Z",
+        "ready_at": "2026-11-15T16:55:20.008Z",
         "new_boot_differs": true,
-        "total_elapsed_ms": 707246,
-        "recovery_elapsed_ms": 707246,
-        "final_start_to_ready_ms": 539800,
+        "total_elapsed_ms": 608272,
+        "recovery_elapsed_ms": 608272,
+        "final_start_to_ready_ms": 445821,
         "result": "PASS",
         "probe_timings": [
           {
             "stage": "stop",
-            "elapsed_ms": 2694
+            "elapsed_ms": 2387
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2868
+            "elapsed_ms": 2784
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2912
+            "elapsed_ms": 2883
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2335
+            "elapsed_ms": 2404
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2744
+            "elapsed_ms": 2239
           },
           {
             "stage": "boot",
-            "elapsed_ms": 3201
+            "elapsed_ms": 2435
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2327
+            "elapsed_ms": 2319
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2362
+            "elapsed_ms": 2977
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2753
+            "elapsed_ms": 2810
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2298
+            "elapsed_ms": 2422
           },
           {
             "stage": "boot",
-            "elapsed_ms": 3276
+            "elapsed_ms": 2394
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2797
+            "elapsed_ms": 2316
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2243
+            "elapsed_ms": 2818
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2635
+            "elapsed_ms": 2945
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2801
+            "elapsed_ms": 2254
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2905
+            "elapsed_ms": 2610
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2862
+            "elapsed_ms": 2182
           },
           {
             "stage": "boot",
-            "elapsed_ms": 2649
+            "elapsed_ms": 2983
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2621
+            "elapsed_ms": 3028
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2879
+            "elapsed_ms": 2425
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2635
+            "elapsed_ms": 2287
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 3061
+            "elapsed_ms": 2233
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2383
+            "elapsed_ms": 2289
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2577
+            "elapsed_ms": 2825
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2801
+            "elapsed_ms": 2679
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 3034
+            "elapsed_ms": 3213
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2630
+            "elapsed_ms": 2443
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 3046
+            "elapsed_ms": 3433
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2785
+            "elapsed_ms": 3182
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2929
+            "elapsed_ms": 2442
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 3180
+            "elapsed_ms": 2720
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2664
+            "elapsed_ms": 2315
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2731
+            "elapsed_ms": 2786
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2562
+            "elapsed_ms": 2584
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2827
+            "elapsed_ms": 2494
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 3504
+            "elapsed_ms": 2565
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2418
+            "elapsed_ms": 2292
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2424
+            "elapsed_ms": 3023
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2548
+            "elapsed_ms": 2416
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2904
+            "elapsed_ms": 2315
           },
           {
             "stage": "healthy",
-            "elapsed_ms": 2781
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 2488
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 2415
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 3024
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 2993
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 2755
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 3212
-          },
-          {
-            "stage": "healthy",
-            "elapsed_ms": 4458
+            "elapsed_ms": 4588
           },
           {
             "stage": "public readiness",
-            "elapsed_ms": 186
+            "elapsed_ms": 142
           }
         ],
-        "completed_at": "2026-11-14T13:56:59.771Z"
+        "completed_at": "2026-11-15T16:55:20.008Z"
       },
-      "completed_at": "2026-11-14T13:56:59.775Z"
+      "completed_at": "2026-11-15T16:55:20.012Z"
     },
     {
       "name": "production_poll",
-      "started_at": "2026-11-14T13:56:59.786Z",
+      "started_at": "2026-11-15T16:55:20.029Z",
       "status": "PASS",
       "detail": {
         "v": 1,
-        "ts": "2026-11-14T14:03:58.329Z",
-        "run_id": "a03bfd7a-f44f-4d2e-bab1-327fa1c64250",
+        "ts": "2026-11-15T17:02:40.045Z",
+        "run_id": "a4be4d10-556e-4e70-9435-e47ebafc188c",
         "type": "poll_summary",
         "counts": {
           "application_received": 0,
           "outreach": 0,
           "invite": 0,
           "scheduling_update": 0,
-          "deadline_reminder": 1,
+          "deadline_reminder": 0,
           "offer": 0,
           "rejection": 0,
           "recruiting_event": 0,
@@ -280,32 +252,31 @@
         },
         "pending_backlog": 0,
         "gemma_ok": true,
-        "nim_ok": false,
+        "nim_ok": true,
         "jev_ok": false,
         "active_flags": [
-          "followup_recipient_blocked",
-          "prep_pending"
+          "followup_recipient_blocked"
         ],
         "skipped_runs": 0
       },
-      "completed_at": "2026-11-14T14:04:06.655Z"
+      "completed_at": "2026-11-15T17:02:57.542Z"
     },
     {
       "name": "preflight",
-      "started_at": "2026-11-14T14:04:06.663Z",
+      "started_at": "2026-11-15T17:02:57.546Z",
       "status": "PASS",
       "detail": {
-        "label": "restart-1794663903089",
-        "boot_id": "4949f6c3-6983-4ef9-af79-56a657182080"
+        "label": "restart-1794761102766",
+        "boot_id": "4018eb76-e9f9-428a-929b-4fa2154179f9"
       },
-      "completed_at": "2026-11-14T14:05:29.844Z"
+      "completed_at": "2026-11-15T17:04:18.077Z"
     },
     {
       "name": "restored_state",
-      "started_at": "2026-11-14T14:05:29.856Z",
+      "started_at": "2026-11-15T17:04:18.079Z",
       "status": "PASS",
       "detail": {
-        "ts": "2026-11-14T14:05:41.866Z",
+        "ts": "2026-11-15T17:04:30.126Z",
         "checks": {
           "tools": true,
           "jobs": true,
@@ -321,8 +292,8 @@
         "configuration_sha256": "8ab77ad21efd6b89640f6e1c63b5664ffe0db3a71b92a7561dffd0c716fff1c9",
         "status": "PASS"
       },
-      "completed_at": "2026-11-14T14:05:41.730Z"
+      "completed_at": "2026-11-15T17:04:29.479Z"
     }
   ],
-  "completed_at": "2026-11-14T14:05:41.732Z"
+  "completed_at": "2026-11-15T17:04:29.482Z"
 }

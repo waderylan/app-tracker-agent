@@ -7,3 +7,13 @@ export function gcloud(...args: string[]): string {
   const quoted = args.map(arg => `'${arg.replaceAll("'", "''").replaceAll('"', '\\"')}'`).join(' ');
   return boundedProcess('powershell', ['-NoProfile', '-Command', `gcloud ${quoted}`], 120000);
 }
+
+// Read-only requests can refresh an unauthorized short-lived token once; caller checks the final status.
+export async function refreshUnauthorized(token: string, send: (token: string) => Promise<Response>, renew: () => string) {
+  let response = await send(token);
+  if (response.status !== 401) return { response, token, refreshed: false };
+  await response.body?.cancel();
+  token = renew();
+  response = await send(token);
+  return { response, token, refreshed: true };
+}

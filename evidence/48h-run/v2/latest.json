@@ -1,11 +1,8 @@
 {
-  "ts": "2026-11-14T14:12:10.566Z",
-  "status": "DEGRADED",
+  "ts": "2026-11-15T18:22:09.572Z",
+  "status": "HEALTHY",
   "pipeline_status": "HEALTHY",
-  "feature_warnings": [
-    "last_nim_pipeline_result",
-    "interview_prep"
-  ],
+  "feature_warnings": [],
   "checks": [
     {
       "name": "google_age",
@@ -14,12 +11,12 @@
         {
           "client": "pipeline",
           "created_at": "2026-11-14T06:16:30Z",
-          "days": 0.33027244212962964
+          "days": 1.5038790972222222
         },
         {
           "client": "simulator",
           "created_at": "2026-11-13T20:23:44Z",
-          "days": 0.7419204166666666
+          "days": 1.9155265625
         }
       ]
     },
@@ -33,7 +30,7 @@
       "result": "PASS",
       "detail": {
         "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4",
-        "generation": "133"
+        "generation": "160"
       }
     },
     {
@@ -58,58 +55,25 @@
     },
     {
       "name": "last_nim_pipeline_result",
-      "result": "FAIL",
-      "scope": "feature",
+      "result": "PASS",
+      "scope": "pipeline",
       "detail": {
-        "observed_in_poll": "2026-11-14T14:10:23.714Z",
-        "nim_ok": false,
-        "failures": [
-          {
-            "task": "prep_queries",
-            "outcome": "invalid_json",
-            "ts": "2026-11-14T14:10:21.116Z"
-          },
-          {
-            "task": "prep_queries",
-            "outcome": "invalid_json",
-            "ts": "2026-11-14T14:10:21.847Z"
-          },
-          {
-            "task": "prep_queries",
-            "outcome": "invalid_json",
-            "ts": "2026-11-14T14:10:22.929Z"
-          },
-          {
-            "task": "prep_queries",
-            "outcome": "invalid_json",
-            "ts": "2026-11-14T14:10:23.525Z"
-          }
-        ],
-        "interpretation": "Prep output rejected; this alone is not a pipeline outage"
-      }
-    },
-    {
-      "name": "interview_prep",
-      "result": "WARN",
-      "scope": "feature",
-      "detail": {
-        "observed_in_poll": "2026-11-14T14:10:23.714Z",
-        "flags": [
-          "prep_pending"
-        ]
+        "observed_in_poll": "2026-11-15T18:20:17.906Z",
+        "nim_ok": true,
+        "failures": [],
+        "interpretation": "Provider outcome; operational checks remain separate"
       }
     },
     {
       "name": "production_poll",
       "result": "PASS",
       "detail": {
-        "ts": "2026-11-14T14:10:23.714Z",
+        "ts": "2026-11-15T18:20:17.906Z",
         "pending_backlog": 0,
         "gemma_ok": true,
-        "nim_ok": false,
+        "nim_ok": true,
         "active_flags": [
-          "followup_recipient_blocked",
-          "prep_pending"
+          "followup_recipient_blocked"
         ]
       }
     },
@@ -117,10 +81,10 @@
       "name": "simulator_progress",
       "result": "PASS",
       "detail": {
-        "cursor": "2026-11-14T14:12:10.075Z",
-        "delivered_live": 11,
+        "cursor": "2026-11-15T18:22:08.586Z",
+        "delivered_live": 23,
         "expected_live": 24,
-        "processed_live": 11
+        "processed_live": 23
       }
     }
   ]

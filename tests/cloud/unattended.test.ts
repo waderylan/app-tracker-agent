@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { boundedProcess } from '../../deploy/local/bounded-process.ts';
 import { buildCoverage } from '../../deploy/local/coverage.ts';
+import { refreshUnauthorized } from '../../deploy/local/gcloud.ts';
 
 test('explicit single-window authorization preserves failed human admission and immutable bounds through repairs', () => {
   const now = Date.parse('2026-11-14T04:20:00Z');
@@ -87,4 +88,18 @@ test('an authorized image change is attributed to its deployment receipt without
   const coverage=buildCoverage('2026-11-14T06:40:00Z','2026-11-14T07:10:00Z',{journal:[],reports:[],planned:[],routes:[],lifecycle:[{timestamp:at,jsonPayload:{event:'state_restored',boot_id:'new-image-boot'}}],deployments:[{type:'verified',new_boot_id:'new-image-boot',requested_at:'2026-11-14T06:50:00Z',ready_at:at}]});
   assert.equal(coverage.summary.boot_causes[0].cause,'owner_authorized_deployment');
   assert.equal(coverage.summary.gaps,1);assert.equal(coverage.summary.polls,0);
+});
+
+test('a cloud read reacquires the token after 401 and preserves the fresh token for later polling', async () => {
+  const used:string[]=[];let renewals=0;
+  const read=await refreshUnauthorized('expired',async token=>{used.push(token);return new Response('',{status:token==='expired'?401:200});},()=>{renewals++;return 'fresh';});
+  assert.deepEqual(used,['expired','fresh']);assert.equal(renewals,1);assert.equal(read.response.status,200);assert.equal(read.token,'fresh');assert.equal(read.refreshed,true);
+});
+
+test('403 is not retried and repeated 401 remains a failure after one token renewal', async () => {
+  let renewals=0,calls=0;
+  const forbidden=await refreshUnauthorized('token',async()=>new Response('',{status:403}),()=>{renewals++;return 'fresh';});
+  assert.equal(forbidden.response.status,403);assert.equal(renewals,0);
+  const refused=await refreshUnauthorized('expired',async()=>{calls++;return new Response('',{status:401});},()=>{renewals++;return 'fresh';});
+  assert.equal(refused.response.status,401);assert.equal(calls,2);assert.equal(renewals,1);
 });

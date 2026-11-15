@@ -1,0 +1,28 @@
+{
+  "attempt_id": "6654e558-3e1b-4e73-a7e2-a1f880432644",
+  "started_at": "2026-11-15T04:45:02.722Z",
+  "status": "FAIL",
+  "stages": [
+    {
+      "name": "memory_before",
+      "started_at": "2026-11-15T04:45:02.734Z",
+      "status": "PASS",
+      "detail": {
+        "sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157"
+      },
+      "completed_at": "2026-11-15T04:45:12.010Z"
+    },
+    {
+      "name": "cloud_recovery",
+      "started_at": "2026-11-15T04:45:12.013Z",
+      "status": "FAIL",
+      "error": {
+        "code": "CHECK_FAILED",
+        "http_status": null,
+        "name": "Error"
+      },
+      "completed_at": "2026-11-15T04:57:12.387Z"
+    }
+  ],
+  "completed_at": "2026-11-15T04:57:12.394Z"
+}
