@@ -1,5 +1,6 @@
 # Interview-prep repair results
 
+- Current local code: **b4c09a9**. Full-set results: **3f0ee6d**. The fix is not deployed; [DEPLOYMENT.md](../docs/DEPLOYMENT.md) owns the cloud handoff, and the [run closeout](phase6-run-v2.md) owns the original 48-hour results.
 - **PASS: all 4/4 interview-prep source cases produce notes.** Coverage includes every source that reached prep generation during v2 and the additional future invitation in its frozen context.
 - Search accepts ordinary role, seniority, technology and interview wording without a fixed vocabulary. Prep retains valid candidates from mixed sets when at least two remain.
 - Private-data checks, company/person blocks, JSON schemas, query limits, untrusted-result handling and approval gates remain enforced.

@@ -90,7 +90,7 @@ Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Fahrenh
 
 ## Remaining acceptance
 
-[SCOPE.md](SCOPE.md) owns status. Phase 5 is complete by owner acceptance; [EVALUATION.md](EVALUATION.md) presents its results. Phase 6 attended checks, a rehearsal of the real procedure (seeded history, live simulator drip, restarts), the exact 48-hour window and final packaging remain open. [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines admission, restart and export acceptance. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.
+[SCOPE.md](SCOPE.md) owns status. Phase 5 is complete by owner acceptance; [EVALUATION.md](EVALUATION.md) presents its results. The final v2 48-hour operating window is closed, with passing live delivery/processing and scheduled reports; the [closeout](reports/phase6-run-v2.md) records coverage, incidents, original automated review status and grading limits. The complete [post-run prep rerun](reports/phase6-run-v2-prep-repair.md) passes on the committed fix; that fix is not deployed. Phase 6 attended checks and final packaging remain open. [DEPLOYMENT.md](docs/DEPLOYMENT.md) owns the last verified cloud state, and [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines operating requirements. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.
 
 ## Request routing
 

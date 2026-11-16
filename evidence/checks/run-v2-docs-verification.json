@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-16T17:27:50.764Z",
+  "status": "PASS",
+  "scope": "Local documentation consistency and evidence-integrity audit; no live health check or runtime changes",
+  "original_export_files_verified": 42,
+  "immutable_window_sha256": "421f8f7be3c2044834bd1463d2df6f979c4d62e70b8dd113b5aaf1a8d4b22581",
+  "window_status": "CLOSED",
+  "original_export_result": "REVIEW_REQUIRED",
+  "live_processed": 24,
+  "live_mismatches": 0,
+  "polls": 272,
+  "expected_polls": 288,
+  "poll_gaps": 16,
+  "recovery_verifications": {
+    "pass": 14,
+    "fail": 2
+  },
+  "post_run_prep": {
+    "sources": 4,
+    "searches": 12,
+    "notes": 4,
+    "canary_hits": 0,
+    "deployed": false
+  },
+  "local_links_checked": 71,
+  "missing_links": [],
+  "configured_secret_matches": 0
+}
