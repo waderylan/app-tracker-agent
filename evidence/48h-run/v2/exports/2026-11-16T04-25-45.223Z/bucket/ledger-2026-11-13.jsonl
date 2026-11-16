@@ -1,0 +1,6 @@
+{"v":1,"ts":"2026-11-14T05:00:55.587Z","run_id":"6eb9c867-213d-4af1-a9ee-ce20004998ed","type":"ledger","email_id":"9482e94b74f8a36d","state":"claimed","reason":null}
+{"v":1,"ts":"2026-11-14T05:00:58.058Z","run_id":"6eb9c867-213d-4af1-a9ee-ce20004998ed","type":"ledger","email_id":"9482e94b74f8a36d","state":"done","reason":null}
+{"v":1,"ts":"2026-11-14T06:00:17.580Z","run_id":"1edd7fd9-2c25-4f41-a849-f379a89756d9","type":"ledger","email_id":"279940e28075ff4d","state":"claimed","reason":null}
+{"v":1,"ts":"2026-11-14T06:00:19.827Z","run_id":"1edd7fd9-2c25-4f41-a849-f379a89756d9","type":"ledger","email_id":"279940e28075ff4d","state":"done","reason":null}
+{"v":1,"ts":"2026-11-14T07:00:19.920Z","run_id":"d2268e07-b293-4579-aab1-4f551060b008","type":"ledger","email_id":"3acec10c6299add5","state":"claimed","reason":null}
+{"v":1,"ts":"2026-11-14T07:00:25.607Z","run_id":"d2268e07-b293-4579-aab1-4f551060b008","type":"ledger","email_id":"3acec10c6299add5","state":"done","reason":null}

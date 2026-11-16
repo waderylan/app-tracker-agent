@@ -1,12 +1,12 @@
 # Coverage
 
-Window: 2026-11-14T04:25:43.943Z to 2026-11-15T17:38:08.749Z.
+Window: 2026-11-14T04:25:43.943Z to 2026-11-16T04:25:43.943Z.
 
 Nominal ten-minute slots are coverage expectations, not individually diagnosed failed jobs. Startup success is separate from complete follow-up verification.
 
-Poll summaries: 210; nominal slots: 223; gaps over 15 minutes: 13.
+Poll summaries: 272; nominal slots: 288; gaps over 15 minutes: 16.
 briefing: 2 delivered; 2 due.
-recap: 1 delivered; 1 due.
+recap: 2 delivered; 2 due.
 
 ## Hourly polls
 
@@ -49,7 +49,18 @@ recap: 1 delivered; 1 due.
 | 2026-11-15T14:00:00.000Z | 6 | 6 | followup_recipient_blocked |
 | 2026-11-15T15:00:00.000Z | 6 | 6 | followup_recipient_blocked |
 | 2026-11-15T16:00:00.000Z | 5 | 6 | followup_recipient_blocked |
-| 2026-11-15T17:00:00.000Z | 4 | 4 | followup_recipient_blocked |
+| 2026-11-15T17:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-15T18:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-15T19:00:00.000Z | 5 | 6 | followup_recipient_blocked |
+| 2026-11-15T20:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-15T21:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-15T22:00:00.000Z | 5 | 6 | followup_recipient_blocked |
+| 2026-11-15T23:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-16T00:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-16T01:00:00.000Z | 5 | 6 | followup_recipient_blocked |
+| 2026-11-16T02:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-16T03:00:00.000Z | 6 | 6 | followup_recipient_blocked |
+| 2026-11-16T04:00:00.000Z | 3 | 3 | followup_recipient_blocked |
 
 ## Boots
 
@@ -69,6 +80,9 @@ recap: 1 delivered; 1 due.
 | 8382dfc7-1128-490e-b1ef-6aea0297c168 | 2026-11-15T10:50:27.128909Z | scheduled | true |
 | 8d5f2496-da51-462f-bac3-c81bcd38969c | 2026-11-15T13:50:35.645786Z | scheduled | true |
 | 4018eb76-e9f9-428a-929b-4fa2154179f9 | 2026-11-15T16:50:29.958497Z | scheduled | true |
+| 5229b7b0-ac37-4180-af28-c9ed5b17a402 | 2026-11-15T19:50:42.693408Z | scheduled | true |
+| cf5dbcf4-de51-4777-9c48-f046401db344 | 2026-11-15T22:49:24.121459Z | scheduled | true |
+| 1eb63ec2-bc01-4839-bd9d-1a4959ceb7a2 | 2026-11-16T01:49:20.683574Z | scheduled | true |
 
 ## Poll gaps
 
@@ -87,4 +101,7 @@ recap: 1 delivered; 1 due.
 | 2026-11-15T10:40:19.904Z | 2026-11-15T11:02:19.409Z | 21.99 |
 | 2026-11-15T13:40:18.661Z | 2026-11-15T14:02:26.690Z | 22.13 |
 | 2026-11-15T16:40:18.516Z | 2026-11-15T17:02:40.045Z | 22.36 |
+| 2026-11-15T19:40:17.991Z | 2026-11-15T20:03:17.428Z | 22.99 |
+| 2026-11-15T22:40:17.895Z | 2026-11-15T23:02:39.160Z | 22.35 |
+| 2026-11-16T01:40:20.286Z | 2026-11-16T02:01:07.606Z | 20.79 |
 

@@ -1,0 +1,319 @@
+{
+  "attempt_id": "c0362c23-b9a3-43f2-8b6e-e31828b12228",
+  "started_at": "2026-11-15T22:45:03.305Z",
+  "status": "PASS",
+  "stages": [
+    {
+      "name": "memory_before",
+      "started_at": "2026-11-15T22:45:03.309Z",
+      "status": "PASS",
+      "detail": {
+        "sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157"
+      },
+      "completed_at": "2026-11-15T22:45:13.108Z"
+    },
+    {
+      "name": "cloud_recovery",
+      "started_at": "2026-11-15T22:45:13.113Z",
+      "status": "PASS",
+      "detail": {
+        "v": 1,
+        "attempt_id": "d8fbd1e1-5d8d-4563-92bc-21749328dad3",
+        "note": "scheduled",
+        "requested_at": "2026-11-15T22:45:13.121Z",
+        "start_attempts": 2,
+        "old_boot_id": "5229b7b0-ac37-4180-af28-c9ed5b17a402",
+        "resumed_stopped": false,
+        "stopped_at": "2026-11-15T22:45:53.264Z",
+        "shutdown_receipt": {
+          "ts": "2026-11-15T22:45:39.668Z",
+          "snapshot_path": "snapshots/2026-11-15T22-45-38-292Z-5229b7b0-ac37-4180-af28-c9ed5b17a402-aa87bd4a-5158-452b-87bc-97fc9dc7cea0",
+          "snapshot_complete": true
+        },
+        "maintenance_ms": 0,
+        "start_requested_at": "2026-11-15T22:46:33.173Z",
+        "start_responses": [
+          {
+            "at": "2026-11-15T22:46:00.271Z",
+            "http_status": 200,
+            "stopped": false,
+            "retry_immediately": false
+          },
+          {
+            "at": "2026-11-15T22:46:36.599Z",
+            "http_status": 200,
+            "stopped": false,
+            "retry_immediately": false
+          }
+        ],
+        "new_boot_id": "cf5dbcf4-de51-4777-9c48-f046401db344",
+        "state_restored": true,
+        "healthy_at": "2026-11-15T22:55:26.045745Z",
+        "ready_at": "2026-11-15T22:55:40.359Z",
+        "new_boot_differs": true,
+        "total_elapsed_ms": 627238,
+        "recovery_elapsed_ms": 627238,
+        "final_start_to_ready_ms": 547186,
+        "result": "PASS",
+        "probe_timings": [
+          {
+            "stage": "stop",
+            "elapsed_ms": 3393
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2815
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3460
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2749
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3550
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3113
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2941
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2919
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2839
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3171
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3694
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3335
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2872
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2738
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 4230
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3989
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3828
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 4126
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3642
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3329
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2726
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3456
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2897
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 5170
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3393
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2603
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2994
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2549
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 4353
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2811
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3314
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2952
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 4683
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 4092
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3412
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3285
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3535
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 4153
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3522
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3396
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 4165
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 4445
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3892
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3214
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2905
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 7895
+          },
+          {
+            "stage": "public readiness",
+            "elapsed_ms": 180
+          }
+        ],
+        "completed_at": "2026-11-15T22:55:40.359Z"
+      },
+      "completed_at": "2026-11-15T22:55:40.362Z"
+    },
+    {
+      "name": "production_poll",
+      "started_at": "2026-11-15T22:55:40.374Z",
+      "status": "PASS",
+      "detail": {
+        "v": 1,
+        "ts": "2026-11-15T23:02:39.160Z",
+        "run_id": "429d6aa7-2575-493f-bdf5-9148816f1837",
+        "type": "poll_summary",
+        "counts": {
+          "application_received": 0,
+          "outreach": 0,
+          "invite": 0,
+          "scheduling_update": 0,
+          "deadline_reminder": 0,
+          "offer": 0,
+          "rejection": 0,
+          "recruiting_event": 0,
+          "info_request": 0,
+          "other_job": 0
+        },
+        "pending_backlog": 0,
+        "gemma_ok": true,
+        "nim_ok": true,
+        "jev_ok": false,
+        "active_flags": [
+          "followup_recipient_blocked"
+        ],
+        "skipped_runs": 0
+      },
+      "completed_at": "2026-11-15T23:02:48.271Z"
+    },
+    {
+      "name": "preflight",
+      "started_at": "2026-11-15T23:02:48.274Z",
+      "status": "PASS",
+      "detail": {
+        "label": "restart-1794782703304",
+        "boot_id": "cf5dbcf4-de51-4777-9c48-f046401db344"
+      },
+      "completed_at": "2026-11-15T23:04:25.428Z"
+    },
+    {
+      "name": "restored_state",
+      "started_at": "2026-11-15T23:04:25.431Z",
+      "status": "PASS",
+      "detail": {
+        "ts": "2026-11-15T23:04:36.906Z",
+        "checks": {
+          "tools": true,
+          "jobs": true,
+          "owner_memory": true,
+          "no_fault": true,
+          "no_replay": true,
+          "jev_disabled": true,
+          "telegram": true,
+          "configuration": true,
+          "no_duplicate_alerts": true
+        },
+        "learned_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+        "configuration_sha256": "8ab77ad21efd6b89640f6e1c63b5664ffe0db3a71b92a7561dffd0c716fff1c9",
+        "status": "PASS"
+      },
+      "completed_at": "2026-11-15T23:04:36.219Z"
+    }
+  ],
+  "completed_at": "2026-11-15T23:04:36.223Z"
+}

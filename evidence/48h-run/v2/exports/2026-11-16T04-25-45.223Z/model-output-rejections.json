@@ -1,0 +1,5762 @@
+[
+  {
+    "ts": "2026-11-14T05:00:59.994Z",
+    "run_id": "6eb9c867-213d-4af1-a9ee-ce20004998ed",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:01:00.644Z",
+    "run_id": "6eb9c867-213d-4af1-a9ee-ce20004998ed",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:10:19.024Z",
+    "run_id": "25e79623-791f-4ee4-a816-136d57b5ed79",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:10:19.789Z",
+    "run_id": "25e79623-791f-4ee4-a816-136d57b5ed79",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:20:18.734Z",
+    "run_id": "9a7ad7d8-2bbe-4c18-87f8-ffa3aa3f31e9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:20:19.456Z",
+    "run_id": "9a7ad7d8-2bbe-4c18-87f8-ffa3aa3f31e9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:30:18.465Z",
+    "run_id": "d64832bf-dde1-4546-abd0-c06ee055362a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:30:19.120Z",
+    "run_id": "d64832bf-dde1-4546-abd0-c06ee055362a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:40:18.536Z",
+    "run_id": "ef4c2a7e-3b22-4012-ac60-80139312bcb8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:40:19.251Z",
+    "run_id": "ef4c2a7e-3b22-4012-ac60-80139312bcb8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:50:18.627Z",
+    "run_id": "7814ea56-4cdb-4c37-b13b-2176391ab837",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T05:50:19.321Z",
+    "run_id": "7814ea56-4cdb-4c37-b13b-2176391ab837",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:00:21.488Z",
+    "run_id": "1edd7fd9-2c25-4f41-a849-f379a89756d9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:00:22.060Z",
+    "run_id": "1edd7fd9-2c25-4f41-a849-f379a89756d9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:10:19.104Z",
+    "run_id": "855d1bf1-8ce6-4247-80ac-6051cc5469ba",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:10:19.955Z",
+    "run_id": "855d1bf1-8ce6-4247-80ac-6051cc5469ba",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:20:19.490Z",
+    "run_id": "9f9ba055-6329-4f20-b7b0-764c4febf597",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:20:20.749Z",
+    "run_id": "9f9ba055-6329-4f20-b7b0-764c4febf597",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:30:18.661Z",
+    "run_id": "dcac5256-b269-4df0-941e-85c252f15c9c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:30:19.377Z",
+    "run_id": "dcac5256-b269-4df0-941e-85c252f15c9c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:40:18.713Z",
+    "run_id": "540d9369-3040-4038-90d1-eda87fdf70c4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:40:19.651Z",
+    "run_id": "540d9369-3040-4038-90d1-eda87fdf70c4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:50:18.766Z",
+    "run_id": "889adb22-1324-44a8-8e44-020eedff69b6",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T06:50:19.620Z",
+    "run_id": "889adb22-1324-44a8-8e44-020eedff69b6",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:00:28.730Z",
+    "run_id": "d2268e07-b293-4579-aab1-4f551060b008",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:00:29.324Z",
+    "run_id": "d2268e07-b293-4579-aab1-4f551060b008",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:00:31.387Z",
+    "run_id": "d2268e07-b293-4579-aab1-4f551060b008",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:00:32.264Z",
+    "run_id": "d2268e07-b293-4579-aab1-4f551060b008",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:10:20.450Z",
+    "run_id": "a5eeaa0a-9fb0-4532-863e-68ca4ff544c8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:10:21.129Z",
+    "run_id": "a5eeaa0a-9fb0-4532-863e-68ca4ff544c8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:10:22.141Z",
+    "run_id": "a5eeaa0a-9fb0-4532-863e-68ca4ff544c8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:10:22.888Z",
+    "run_id": "a5eeaa0a-9fb0-4532-863e-68ca4ff544c8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:20:19.364Z",
+    "run_id": "fa24370c-fa15-4709-a095-5e45e13eeaa8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:20:20.107Z",
+    "run_id": "fa24370c-fa15-4709-a095-5e45e13eeaa8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:20:21.313Z",
+    "run_id": "fa24370c-fa15-4709-a095-5e45e13eeaa8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:20:21.893Z",
+    "run_id": "fa24370c-fa15-4709-a095-5e45e13eeaa8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:30:19.710Z",
+    "run_id": "c73d8278-e517-406b-bc01-78000d199079",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:30:20.389Z",
+    "run_id": "c73d8278-e517-406b-bc01-78000d199079",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:30:21.449Z",
+    "run_id": "c73d8278-e517-406b-bc01-78000d199079",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:30:22.211Z",
+    "run_id": "c73d8278-e517-406b-bc01-78000d199079",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:40:19.426Z",
+    "run_id": "9e842248-fa1a-4e5f-9188-13bd29fe0ddb",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:40:20.099Z",
+    "run_id": "9e842248-fa1a-4e5f-9188-13bd29fe0ddb",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:40:21.078Z",
+    "run_id": "9e842248-fa1a-4e5f-9188-13bd29fe0ddb",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T07:40:21.660Z",
+    "run_id": "9e842248-fa1a-4e5f-9188-13bd29fe0ddb",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:00:59.840Z",
+    "run_id": "fefa733d-4819-4a0a-9354-97a2dafb4a5c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:01:00.750Z",
+    "run_id": "fefa733d-4819-4a0a-9354-97a2dafb4a5c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:01:01.710Z",
+    "run_id": "fefa733d-4819-4a0a-9354-97a2dafb4a5c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:01:02.681Z",
+    "run_id": "fefa733d-4819-4a0a-9354-97a2dafb4a5c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:10:19.170Z",
+    "run_id": "9fbe44de-1256-42d3-8e83-03eff583cbc2",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:10:26.799Z",
+    "run_id": "9fbe44de-1256-42d3-8e83-03eff583cbc2",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:10:27.742Z",
+    "run_id": "9fbe44de-1256-42d3-8e83-03eff583cbc2",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:10:28.972Z",
+    "run_id": "9fbe44de-1256-42d3-8e83-03eff583cbc2",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:20:18.934Z",
+    "run_id": "74e39660-e4fc-49c6-a261-40de0f82e6a4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:20:19.599Z",
+    "run_id": "74e39660-e4fc-49c6-a261-40de0f82e6a4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:20:20.503Z",
+    "run_id": "74e39660-e4fc-49c6-a261-40de0f82e6a4",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:20:21.167Z",
+    "run_id": "74e39660-e4fc-49c6-a261-40de0f82e6a4",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:30:18.836Z",
+    "run_id": "199cbdf6-168c-4f46-9c6f-5d87c420476c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:30:19.774Z",
+    "run_id": "199cbdf6-168c-4f46-9c6f-5d87c420476c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:30:20.775Z",
+    "run_id": "199cbdf6-168c-4f46-9c6f-5d87c420476c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:30:21.524Z",
+    "run_id": "199cbdf6-168c-4f46-9c6f-5d87c420476c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:40:19.593Z",
+    "run_id": "adc8d7fa-f45d-4ce0-8f15-d365d69740ef",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:40:20.211Z",
+    "run_id": "adc8d7fa-f45d-4ce0-8f15-d365d69740ef",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:40:21.055Z",
+    "run_id": "adc8d7fa-f45d-4ce0-8f15-d365d69740ef",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:40:21.779Z",
+    "run_id": "adc8d7fa-f45d-4ce0-8f15-d365d69740ef",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:50:18.895Z",
+    "run_id": "73bc95e4-aac1-4e28-8b1b-59d318bfe83e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:50:19.877Z",
+    "run_id": "73bc95e4-aac1-4e28-8b1b-59d318bfe83e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:50:20.709Z",
+    "run_id": "73bc95e4-aac1-4e28-8b1b-59d318bfe83e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T08:50:21.341Z",
+    "run_id": "73bc95e4-aac1-4e28-8b1b-59d318bfe83e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:00:21.063Z",
+    "run_id": "5480de6c-2151-44be-849c-29836e1efa07",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:00:21.738Z",
+    "run_id": "5480de6c-2151-44be-849c-29836e1efa07",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:00:22.646Z",
+    "run_id": "5480de6c-2151-44be-849c-29836e1efa07",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:00:23.297Z",
+    "run_id": "5480de6c-2151-44be-849c-29836e1efa07",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:10:18.927Z",
+    "run_id": "fd035764-fd0d-493b-86e9-e2da8d65aac5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:10:19.491Z",
+    "run_id": "fd035764-fd0d-493b-86e9-e2da8d65aac5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:10:20.424Z",
+    "run_id": "fd035764-fd0d-493b-86e9-e2da8d65aac5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:10:21.075Z",
+    "run_id": "fd035764-fd0d-493b-86e9-e2da8d65aac5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:20:33.706Z",
+    "run_id": "77676771-80dc-4300-8387-49e3d9961b7e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:20:34.271Z",
+    "run_id": "77676771-80dc-4300-8387-49e3d9961b7e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:20:35.073Z",
+    "run_id": "77676771-80dc-4300-8387-49e3d9961b7e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:20:35.542Z",
+    "run_id": "77676771-80dc-4300-8387-49e3d9961b7e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:30:18.814Z",
+    "run_id": "7d6ad576-d262-43b3-8830-2dde713ef5d9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:30:19.501Z",
+    "run_id": "7d6ad576-d262-43b3-8830-2dde713ef5d9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:30:20.393Z",
+    "run_id": "7d6ad576-d262-43b3-8830-2dde713ef5d9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:30:21.200Z",
+    "run_id": "7d6ad576-d262-43b3-8830-2dde713ef5d9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:40:18.950Z",
+    "run_id": "c75edc0a-30e1-4d66-9709-3546c2592fd9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:40:19.620Z",
+    "run_id": "c75edc0a-30e1-4d66-9709-3546c2592fd9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:40:23.997Z",
+    "run_id": "c75edc0a-30e1-4d66-9709-3546c2592fd9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:40:24.706Z",
+    "run_id": "c75edc0a-30e1-4d66-9709-3546c2592fd9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:50:18.654Z",
+    "run_id": "8b911303-1fc7-477b-ace4-2bee3878fd81",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:50:19.378Z",
+    "run_id": "8b911303-1fc7-477b-ace4-2bee3878fd81",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:50:20.474Z",
+    "run_id": "8b911303-1fc7-477b-ace4-2bee3878fd81",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T09:50:21.044Z",
+    "run_id": "8b911303-1fc7-477b-ace4-2bee3878fd81",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:00:24.666Z",
+    "run_id": "0d633be3-d775-407f-b431-aae4cf3c4986",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:00:25.273Z",
+    "run_id": "0d633be3-d775-407f-b431-aae4cf3c4986",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:00:26.209Z",
+    "run_id": "0d633be3-d775-407f-b431-aae4cf3c4986",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:00:26.950Z",
+    "run_id": "0d633be3-d775-407f-b431-aae4cf3c4986",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:10:18.827Z",
+    "run_id": "c3cf93b3-9686-48aa-887c-6d8f0b523432",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:10:19.505Z",
+    "run_id": "c3cf93b3-9686-48aa-887c-6d8f0b523432",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:10:20.468Z",
+    "run_id": "c3cf93b3-9686-48aa-887c-6d8f0b523432",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:10:21.023Z",
+    "run_id": "c3cf93b3-9686-48aa-887c-6d8f0b523432",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:20:18.906Z",
+    "run_id": "b6c2a975-0e26-40ca-a56a-6f279ece5019",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:20:19.612Z",
+    "run_id": "b6c2a975-0e26-40ca-a56a-6f279ece5019",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:20:20.729Z",
+    "run_id": "b6c2a975-0e26-40ca-a56a-6f279ece5019",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:20:21.398Z",
+    "run_id": "b6c2a975-0e26-40ca-a56a-6f279ece5019",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:30:21.082Z",
+    "run_id": "4d7941ac-f121-4ac5-8455-5884a5cb968a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:30:21.611Z",
+    "run_id": "4d7941ac-f121-4ac5-8455-5884a5cb968a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:30:22.485Z",
+    "run_id": "4d7941ac-f121-4ac5-8455-5884a5cb968a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:30:23.139Z",
+    "run_id": "4d7941ac-f121-4ac5-8455-5884a5cb968a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:40:18.800Z",
+    "run_id": "9cacf763-c509-4e69-95a8-e15714353f82",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:40:19.647Z",
+    "run_id": "9cacf763-c509-4e69-95a8-e15714353f82",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:40:20.632Z",
+    "run_id": "9cacf763-c509-4e69-95a8-e15714353f82",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T10:40:21.279Z",
+    "run_id": "9cacf763-c509-4e69-95a8-e15714353f82",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:02:21.103Z",
+    "run_id": "02d4209a-7ef9-4380-91d1-ecf4a2eb5b72",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:02:21.838Z",
+    "run_id": "02d4209a-7ef9-4380-91d1-ecf4a2eb5b72",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:02:22.724Z",
+    "run_id": "02d4209a-7ef9-4380-91d1-ecf4a2eb5b72",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:02:23.672Z",
+    "run_id": "02d4209a-7ef9-4380-91d1-ecf4a2eb5b72",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:10:18.981Z",
+    "run_id": "e622760d-3ba3-4e8e-85c6-28aa72c05ae0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:10:19.501Z",
+    "run_id": "e622760d-3ba3-4e8e-85c6-28aa72c05ae0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:10:20.365Z",
+    "run_id": "e622760d-3ba3-4e8e-85c6-28aa72c05ae0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:10:21.062Z",
+    "run_id": "e622760d-3ba3-4e8e-85c6-28aa72c05ae0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:20:22.547Z",
+    "run_id": "44a815cc-1b21-448b-9fb0-db21aae0e6a3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:20:23.393Z",
+    "run_id": "44a815cc-1b21-448b-9fb0-db21aae0e6a3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:20:24.445Z",
+    "run_id": "44a815cc-1b21-448b-9fb0-db21aae0e6a3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:20:24.939Z",
+    "run_id": "44a815cc-1b21-448b-9fb0-db21aae0e6a3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:30:18.702Z",
+    "run_id": "97b30029-6c50-4302-b055-dce323d8af94",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:30:19.440Z",
+    "run_id": "97b30029-6c50-4302-b055-dce323d8af94",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:30:20.479Z",
+    "run_id": "97b30029-6c50-4302-b055-dce323d8af94",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:30:21.185Z",
+    "run_id": "97b30029-6c50-4302-b055-dce323d8af94",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:40:18.999Z",
+    "run_id": "eadb69a8-aaee-4511-95c3-a8d3c7508682",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:40:19.659Z",
+    "run_id": "eadb69a8-aaee-4511-95c3-a8d3c7508682",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:40:20.678Z",
+    "run_id": "eadb69a8-aaee-4511-95c3-a8d3c7508682",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:40:21.239Z",
+    "run_id": "eadb69a8-aaee-4511-95c3-a8d3c7508682",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:50:18.895Z",
+    "run_id": "b49b27f6-0cce-46e7-bfec-4fdf3930c8bf",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:50:19.493Z",
+    "run_id": "b49b27f6-0cce-46e7-bfec-4fdf3930c8bf",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:50:24.009Z",
+    "run_id": "b49b27f6-0cce-46e7-bfec-4fdf3930c8bf",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T11:50:24.687Z",
+    "run_id": "b49b27f6-0cce-46e7-bfec-4fdf3930c8bf",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:00:37.607Z",
+    "run_id": "9a065ca7-712a-4b40-af93-4e6023c7af68",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:00:38.723Z",
+    "run_id": "9a065ca7-712a-4b40-af93-4e6023c7af68",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:00:39.511Z",
+    "run_id": "9a065ca7-712a-4b40-af93-4e6023c7af68",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:00:40.102Z",
+    "run_id": "9a065ca7-712a-4b40-af93-4e6023c7af68",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:10:19.086Z",
+    "run_id": "23a755be-258a-4fb4-a26f-a3ca37e6fdee",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:10:19.715Z",
+    "run_id": "23a755be-258a-4fb4-a26f-a3ca37e6fdee",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:10:20.804Z",
+    "run_id": "23a755be-258a-4fb4-a26f-a3ca37e6fdee",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:10:21.255Z",
+    "run_id": "23a755be-258a-4fb4-a26f-a3ca37e6fdee",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:20:18.944Z",
+    "run_id": "129e2783-102a-4385-b5a4-6ac8f73fe3ee",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:20:19.497Z",
+    "run_id": "129e2783-102a-4385-b5a4-6ac8f73fe3ee",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:20:20.460Z",
+    "run_id": "129e2783-102a-4385-b5a4-6ac8f73fe3ee",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:20:20.912Z",
+    "run_id": "129e2783-102a-4385-b5a4-6ac8f73fe3ee",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:30:23.866Z",
+    "run_id": "3eb9c513-5eb5-4e60-8b98-0aeab2f3b146",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:30:24.434Z",
+    "run_id": "3eb9c513-5eb5-4e60-8b98-0aeab2f3b146",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:30:25.271Z",
+    "run_id": "3eb9c513-5eb5-4e60-8b98-0aeab2f3b146",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:30:25.866Z",
+    "run_id": "3eb9c513-5eb5-4e60-8b98-0aeab2f3b146",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:40:18.900Z",
+    "run_id": "9ad2997f-1bb2-4b83-8159-e0c2c4e7d4d1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:40:19.405Z",
+    "run_id": "9ad2997f-1bb2-4b83-8159-e0c2c4e7d4d1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:40:20.704Z",
+    "run_id": "9ad2997f-1bb2-4b83-8159-e0c2c4e7d4d1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:40:21.276Z",
+    "run_id": "9ad2997f-1bb2-4b83-8159-e0c2c4e7d4d1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:50:18.675Z",
+    "run_id": "eb4923ec-070b-4460-93d1-ee45eee60df3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:50:19.281Z",
+    "run_id": "eb4923ec-070b-4460-93d1-ee45eee60df3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:50:20.206Z",
+    "run_id": "eb4923ec-070b-4460-93d1-ee45eee60df3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T12:50:20.759Z",
+    "run_id": "eb4923ec-070b-4460-93d1-ee45eee60df3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:00:21.140Z",
+    "run_id": "3fd90427-05bd-4b51-8a25-5acb84e25b4d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:00:21.764Z",
+    "run_id": "3fd90427-05bd-4b51-8a25-5acb84e25b4d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:00:22.950Z",
+    "run_id": "3fd90427-05bd-4b51-8a25-5acb84e25b4d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:00:23.718Z",
+    "run_id": "3fd90427-05bd-4b51-8a25-5acb84e25b4d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:10:18.948Z",
+    "run_id": "e0985029-fec5-4ece-ac5b-559e4b32b3b8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:10:19.542Z",
+    "run_id": "e0985029-fec5-4ece-ac5b-559e4b32b3b8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:10:20.456Z",
+    "run_id": "e0985029-fec5-4ece-ac5b-559e4b32b3b8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:10:20.995Z",
+    "run_id": "e0985029-fec5-4ece-ac5b-559e4b32b3b8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:20:18.911Z",
+    "run_id": "09bce99e-4c30-44ee-af34-f6ba6daaffdf",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:20:19.531Z",
+    "run_id": "09bce99e-4c30-44ee-af34-f6ba6daaffdf",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:20:20.456Z",
+    "run_id": "09bce99e-4c30-44ee-af34-f6ba6daaffdf",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:20:21.161Z",
+    "run_id": "09bce99e-4c30-44ee-af34-f6ba6daaffdf",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:30:19.107Z",
+    "run_id": "738434e7-1757-4f3a-bd89-1974322db50d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:30:19.778Z",
+    "run_id": "738434e7-1757-4f3a-bd89-1974322db50d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:30:21.497Z",
+    "run_id": "738434e7-1757-4f3a-bd89-1974322db50d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:30:22.032Z",
+    "run_id": "738434e7-1757-4f3a-bd89-1974322db50d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:40:19.018Z",
+    "run_id": "36cd4a56-6d13-41fa-90a3-38bf8f0f7d96",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:40:20.021Z",
+    "run_id": "36cd4a56-6d13-41fa-90a3-38bf8f0f7d96",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:40:20.915Z",
+    "run_id": "36cd4a56-6d13-41fa-90a3-38bf8f0f7d96",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T13:40:21.451Z",
+    "run_id": "36cd4a56-6d13-41fa-90a3-38bf8f0f7d96",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:03:55.366Z",
+    "run_id": "a03bfd7a-f44f-4d2e-bab1-327fa1c64250",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:03:56.030Z",
+    "run_id": "a03bfd7a-f44f-4d2e-bab1-327fa1c64250",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:03:57.299Z",
+    "run_id": "a03bfd7a-f44f-4d2e-bab1-327fa1c64250",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:03:58.159Z",
+    "run_id": "a03bfd7a-f44f-4d2e-bab1-327fa1c64250",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:10:21.116Z",
+    "run_id": "7bcb7a19-84a4-4fc6-b5ba-3bc9cd747cdd",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:10:21.847Z",
+    "run_id": "7bcb7a19-84a4-4fc6-b5ba-3bc9cd747cdd",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:10:22.929Z",
+    "run_id": "7bcb7a19-84a4-4fc6-b5ba-3bc9cd747cdd",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:10:23.525Z",
+    "run_id": "7bcb7a19-84a4-4fc6-b5ba-3bc9cd747cdd",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:20:20.233Z",
+    "run_id": "4188ac27-2057-4f06-87d9-d0d09ce5655d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:20:20.987Z",
+    "run_id": "4188ac27-2057-4f06-87d9-d0d09ce5655d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:20:22.173Z",
+    "run_id": "4188ac27-2057-4f06-87d9-d0d09ce5655d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:20:22.989Z",
+    "run_id": "4188ac27-2057-4f06-87d9-d0d09ce5655d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:30:20.047Z",
+    "run_id": "2c64f7f3-111e-4da7-aeb0-d58a0a13ffb0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:30:20.790Z",
+    "run_id": "2c64f7f3-111e-4da7-aeb0-d58a0a13ffb0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:30:22.252Z",
+    "run_id": "2c64f7f3-111e-4da7-aeb0-d58a0a13ffb0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:30:23.027Z",
+    "run_id": "2c64f7f3-111e-4da7-aeb0-d58a0a13ffb0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:40:35.653Z",
+    "run_id": "f9098603-4ffe-42dd-a080-1b9f8bc56e4d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:40:36.221Z",
+    "run_id": "f9098603-4ffe-42dd-a080-1b9f8bc56e4d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:40:37.234Z",
+    "run_id": "f9098603-4ffe-42dd-a080-1b9f8bc56e4d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:40:37.759Z",
+    "run_id": "f9098603-4ffe-42dd-a080-1b9f8bc56e4d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:50:20.086Z",
+    "run_id": "c04d1cf5-4fa0-4245-b04d-c653a1b197c5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:50:20.812Z",
+    "run_id": "c04d1cf5-4fa0-4245-b04d-c653a1b197c5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:50:21.824Z",
+    "run_id": "c04d1cf5-4fa0-4245-b04d-c653a1b197c5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T14:50:22.430Z",
+    "run_id": "c04d1cf5-4fa0-4245-b04d-c653a1b197c5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:00:21.142Z",
+    "run_id": "b91b37d9-3bb1-48e3-b754-515992d24674",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:00:22.295Z",
+    "run_id": "b91b37d9-3bb1-48e3-b754-515992d24674",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:00:23.536Z",
+    "run_id": "b91b37d9-3bb1-48e3-b754-515992d24674",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:00:25.414Z",
+    "run_id": "b91b37d9-3bb1-48e3-b754-515992d24674",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:10:20.575Z",
+    "run_id": "bc7bf0d6-ca30-453e-a862-0769ee5a2744",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:10:21.268Z",
+    "run_id": "bc7bf0d6-ca30-453e-a862-0769ee5a2744",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:10:22.589Z",
+    "run_id": "bc7bf0d6-ca30-453e-a862-0769ee5a2744",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:10:23.172Z",
+    "run_id": "bc7bf0d6-ca30-453e-a862-0769ee5a2744",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:20:20.481Z",
+    "run_id": "df9a04a3-d026-44d7-a11c-9c4fb2fdba20",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:20:21.137Z",
+    "run_id": "df9a04a3-d026-44d7-a11c-9c4fb2fdba20",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:20:22.338Z",
+    "run_id": "df9a04a3-d026-44d7-a11c-9c4fb2fdba20",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:20:22.858Z",
+    "run_id": "df9a04a3-d026-44d7-a11c-9c4fb2fdba20",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:30:20.441Z",
+    "run_id": "4eea4e15-f056-4771-8688-7cbb3e88c56f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:30:21.091Z",
+    "run_id": "4eea4e15-f056-4771-8688-7cbb3e88c56f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:30:22.935Z",
+    "run_id": "4eea4e15-f056-4771-8688-7cbb3e88c56f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:30:23.554Z",
+    "run_id": "4eea4e15-f056-4771-8688-7cbb3e88c56f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:40:20.193Z",
+    "run_id": "97236644-535f-4ac5-b9dc-470ad29f744e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:40:20.837Z",
+    "run_id": "97236644-535f-4ac5-b9dc-470ad29f744e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:40:21.750Z",
+    "run_id": "97236644-535f-4ac5-b9dc-470ad29f744e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:40:22.408Z",
+    "run_id": "97236644-535f-4ac5-b9dc-470ad29f744e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:50:20.374Z",
+    "run_id": "0ac33da9-3c06-432e-aac4-f79fbe0ba625",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:50:21.075Z",
+    "run_id": "0ac33da9-3c06-432e-aac4-f79fbe0ba625",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:50:22.038Z",
+    "run_id": "0ac33da9-3c06-432e-aac4-f79fbe0ba625",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T15:50:22.625Z",
+    "run_id": "0ac33da9-3c06-432e-aac4-f79fbe0ba625",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:00:21.388Z",
+    "run_id": "3255e4fa-0735-4982-83fb-49faf7e1dbad",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:00:22.083Z",
+    "run_id": "3255e4fa-0735-4982-83fb-49faf7e1dbad",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:00:23.313Z",
+    "run_id": "3255e4fa-0735-4982-83fb-49faf7e1dbad",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:00:24.306Z",
+    "run_id": "3255e4fa-0735-4982-83fb-49faf7e1dbad",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:10:20.901Z",
+    "run_id": "9a7e18f2-f831-401e-974b-3ac202f5087f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:10:21.603Z",
+    "run_id": "9a7e18f2-f831-401e-974b-3ac202f5087f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:10:22.799Z",
+    "run_id": "9a7e18f2-f831-401e-974b-3ac202f5087f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:10:23.455Z",
+    "run_id": "9a7e18f2-f831-401e-974b-3ac202f5087f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:20:20.267Z",
+    "run_id": "556b3528-1f5c-4319-b94d-fd234f3f406f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:20:21.009Z",
+    "run_id": "556b3528-1f5c-4319-b94d-fd234f3f406f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:20:22.292Z",
+    "run_id": "556b3528-1f5c-4319-b94d-fd234f3f406f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:20:23.027Z",
+    "run_id": "556b3528-1f5c-4319-b94d-fd234f3f406f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:30:20.764Z",
+    "run_id": "ad7344e3-74d1-42d9-a2fa-8c5808eb47d6",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:30:21.499Z",
+    "run_id": "ad7344e3-74d1-42d9-a2fa-8c5808eb47d6",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:30:22.754Z",
+    "run_id": "ad7344e3-74d1-42d9-a2fa-8c5808eb47d6",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:30:23.708Z",
+    "run_id": "ad7344e3-74d1-42d9-a2fa-8c5808eb47d6",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:40:20.579Z",
+    "run_id": "f16aa598-a4a8-4c65-9b9e-ffb3eca9658e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:40:21.279Z",
+    "run_id": "f16aa598-a4a8-4c65-9b9e-ffb3eca9658e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:40:22.255Z",
+    "run_id": "f16aa598-a4a8-4c65-9b9e-ffb3eca9658e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T16:40:22.895Z",
+    "run_id": "f16aa598-a4a8-4c65-9b9e-ffb3eca9658e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:02:22.646Z",
+    "run_id": "8a349502-fc61-423b-bcce-3952e78d1398",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:02:23.360Z",
+    "run_id": "8a349502-fc61-423b-bcce-3952e78d1398",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:02:25.356Z",
+    "run_id": "8a349502-fc61-423b-bcce-3952e78d1398",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:02:25.963Z",
+    "run_id": "8a349502-fc61-423b-bcce-3952e78d1398",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:10:19.451Z",
+    "run_id": "44bfdc9b-07cd-4c6d-9c97-863521ba18df",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:10:20.071Z",
+    "run_id": "44bfdc9b-07cd-4c6d-9c97-863521ba18df",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:10:23.495Z",
+    "run_id": "44bfdc9b-07cd-4c6d-9c97-863521ba18df",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:10:23.992Z",
+    "run_id": "44bfdc9b-07cd-4c6d-9c97-863521ba18df",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:20:19.243Z",
+    "run_id": "1c1a5842-19e0-459d-9f3e-3edd243b0a16",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:20:19.831Z",
+    "run_id": "1c1a5842-19e0-459d-9f3e-3edd243b0a16",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:20:20.804Z",
+    "run_id": "1c1a5842-19e0-459d-9f3e-3edd243b0a16",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:20:21.317Z",
+    "run_id": "1c1a5842-19e0-459d-9f3e-3edd243b0a16",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:30:19.277Z",
+    "run_id": "98709068-a79f-4743-b9a9-c09c92b6980d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:30:20.086Z",
+    "run_id": "98709068-a79f-4743-b9a9-c09c92b6980d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:30:21.237Z",
+    "run_id": "98709068-a79f-4743-b9a9-c09c92b6980d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:30:22.009Z",
+    "run_id": "98709068-a79f-4743-b9a9-c09c92b6980d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:40:19.368Z",
+    "run_id": "158b18f9-f214-41fa-afe1-a7ea47ff1230",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:40:20.099Z",
+    "run_id": "158b18f9-f214-41fa-afe1-a7ea47ff1230",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:40:21.264Z",
+    "run_id": "158b18f9-f214-41fa-afe1-a7ea47ff1230",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:40:22.002Z",
+    "run_id": "158b18f9-f214-41fa-afe1-a7ea47ff1230",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:50:19.216Z",
+    "run_id": "867e9848-f14a-4205-89aa-b6bd01ac4a6c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:50:19.808Z",
+    "run_id": "867e9848-f14a-4205-89aa-b6bd01ac4a6c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:50:20.794Z",
+    "run_id": "867e9848-f14a-4205-89aa-b6bd01ac4a6c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T17:50:21.367Z",
+    "run_id": "867e9848-f14a-4205-89aa-b6bd01ac4a6c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:00:19.262Z",
+    "run_id": "4dcd9fcf-6402-40eb-988f-91adc49e66e9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:00:19.857Z",
+    "run_id": "4dcd9fcf-6402-40eb-988f-91adc49e66e9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:00:20.823Z",
+    "run_id": "4dcd9fcf-6402-40eb-988f-91adc49e66e9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:00:21.433Z",
+    "run_id": "4dcd9fcf-6402-40eb-988f-91adc49e66e9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:10:19.880Z",
+    "run_id": "29fd1fc8-8125-4472-ab3c-99ca9b7555ac",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:10:23.930Z",
+    "run_id": "29fd1fc8-8125-4472-ab3c-99ca9b7555ac",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:10:24.964Z",
+    "run_id": "29fd1fc8-8125-4472-ab3c-99ca9b7555ac",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:10:25.908Z",
+    "run_id": "29fd1fc8-8125-4472-ab3c-99ca9b7555ac",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:20:19.213Z",
+    "run_id": "9ac09da7-c85c-415b-a143-e23bac58a947",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:20:19.806Z",
+    "run_id": "9ac09da7-c85c-415b-a143-e23bac58a947",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:20:20.887Z",
+    "run_id": "9ac09da7-c85c-415b-a143-e23bac58a947",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:20:21.395Z",
+    "run_id": "9ac09da7-c85c-415b-a143-e23bac58a947",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:30:19.252Z",
+    "run_id": "6ec42f4d-de19-4c0a-bbb0-9d8f83e2a2f5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:30:20.000Z",
+    "run_id": "6ec42f4d-de19-4c0a-bbb0-9d8f83e2a2f5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:30:21.774Z",
+    "run_id": "6ec42f4d-de19-4c0a-bbb0-9d8f83e2a2f5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:30:22.479Z",
+    "run_id": "6ec42f4d-de19-4c0a-bbb0-9d8f83e2a2f5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:40:19.333Z",
+    "run_id": "527766d7-57b1-4b73-833f-8e774efeee52",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:40:19.988Z",
+    "run_id": "527766d7-57b1-4b73-833f-8e774efeee52",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:40:20.880Z",
+    "run_id": "527766d7-57b1-4b73-833f-8e774efeee52",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:40:29.761Z",
+    "run_id": "527766d7-57b1-4b73-833f-8e774efeee52",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:50:19.363Z",
+    "run_id": "0e41d9b2-73d3-46ce-a46c-faee37c6aff8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:50:20.471Z",
+    "run_id": "0e41d9b2-73d3-46ce-a46c-faee37c6aff8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:50:21.818Z",
+    "run_id": "0e41d9b2-73d3-46ce-a46c-faee37c6aff8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T18:50:23.372Z",
+    "run_id": "0e41d9b2-73d3-46ce-a46c-faee37c6aff8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:00:19.177Z",
+    "run_id": "18f41005-9f41-470e-ba8b-045285a30c1d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:00:21.731Z",
+    "run_id": "18f41005-9f41-470e-ba8b-045285a30c1d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:00:22.635Z",
+    "run_id": "18f41005-9f41-470e-ba8b-045285a30c1d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:00:23.221Z",
+    "run_id": "18f41005-9f41-470e-ba8b-045285a30c1d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:10:19.394Z",
+    "run_id": "271e7b90-ed54-4ffa-8832-94245d85a010",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:10:19.987Z",
+    "run_id": "271e7b90-ed54-4ffa-8832-94245d85a010",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:10:21.001Z",
+    "run_id": "271e7b90-ed54-4ffa-8832-94245d85a010",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:10:21.506Z",
+    "run_id": "271e7b90-ed54-4ffa-8832-94245d85a010",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:20:19.171Z",
+    "run_id": "05748cc0-899a-41f3-a435-25b41a0d3e94",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:20:19.859Z",
+    "run_id": "05748cc0-899a-41f3-a435-25b41a0d3e94",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:20:20.742Z",
+    "run_id": "05748cc0-899a-41f3-a435-25b41a0d3e94",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:20:21.343Z",
+    "run_id": "05748cc0-899a-41f3-a435-25b41a0d3e94",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:30:43.582Z",
+    "run_id": "c71448cc-63a8-4e14-8e96-53bc2f18bc17",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:30:44.163Z",
+    "run_id": "c71448cc-63a8-4e14-8e96-53bc2f18bc17",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:30:45.236Z",
+    "run_id": "c71448cc-63a8-4e14-8e96-53bc2f18bc17",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:30:45.707Z",
+    "run_id": "c71448cc-63a8-4e14-8e96-53bc2f18bc17",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:40:19.468Z",
+    "run_id": "c7f01c8c-91c0-4582-ade8-a73cbf84a67f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:40:20.088Z",
+    "run_id": "c7f01c8c-91c0-4582-ade8-a73cbf84a67f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:40:21.102Z",
+    "run_id": "c7f01c8c-91c0-4582-ade8-a73cbf84a67f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T19:40:21.610Z",
+    "run_id": "c7f01c8c-91c0-4582-ade8-a73cbf84a67f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:02:08.159Z",
+    "run_id": "1e424d09-930f-4e9a-af45-1676e6bb35f7",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:02:08.842Z",
+    "run_id": "1e424d09-930f-4e9a-af45-1676e6bb35f7",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:02:09.742Z",
+    "run_id": "1e424d09-930f-4e9a-af45-1676e6bb35f7",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:02:10.426Z",
+    "run_id": "1e424d09-930f-4e9a-af45-1676e6bb35f7",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:10:19.705Z",
+    "run_id": "a67c40c7-aadf-4b61-9d16-60007c2f40ce",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:10:20.276Z",
+    "run_id": "a67c40c7-aadf-4b61-9d16-60007c2f40ce",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:10:21.288Z",
+    "run_id": "a67c40c7-aadf-4b61-9d16-60007c2f40ce",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:10:21.929Z",
+    "run_id": "a67c40c7-aadf-4b61-9d16-60007c2f40ce",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:20:19.143Z",
+    "run_id": "8ade368d-0f67-4234-a8c8-0417f3d94a38",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:20:19.729Z",
+    "run_id": "8ade368d-0f67-4234-a8c8-0417f3d94a38",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:20:20.714Z",
+    "run_id": "8ade368d-0f67-4234-a8c8-0417f3d94a38",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:20:21.247Z",
+    "run_id": "8ade368d-0f67-4234-a8c8-0417f3d94a38",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:30:21.845Z",
+    "run_id": "9de4a747-ad49-4705-ba20-061665c5e3ba",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:30:22.530Z",
+    "run_id": "9de4a747-ad49-4705-ba20-061665c5e3ba",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:30:23.512Z",
+    "run_id": "9de4a747-ad49-4705-ba20-061665c5e3ba",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:30:24.279Z",
+    "run_id": "9de4a747-ad49-4705-ba20-061665c5e3ba",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:40:19.082Z",
+    "run_id": "b0b254d0-b550-457c-9494-8bf1a837511b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:40:19.858Z",
+    "run_id": "b0b254d0-b550-457c-9494-8bf1a837511b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:40:20.792Z",
+    "run_id": "b0b254d0-b550-457c-9494-8bf1a837511b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:40:21.363Z",
+    "run_id": "b0b254d0-b550-457c-9494-8bf1a837511b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:50:19.085Z",
+    "run_id": "2b1f1e7e-f21e-4415-883a-74d4bad8d8f9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:50:19.631Z",
+    "run_id": "2b1f1e7e-f21e-4415-883a-74d4bad8d8f9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:50:20.642Z",
+    "run_id": "2b1f1e7e-f21e-4415-883a-74d4bad8d8f9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T20:50:21.276Z",
+    "run_id": "2b1f1e7e-f21e-4415-883a-74d4bad8d8f9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:00:37.992Z",
+    "run_id": "16d86ffa-c552-4269-9e37-eaa91a52675e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:00:38.901Z",
+    "run_id": "16d86ffa-c552-4269-9e37-eaa91a52675e",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:00:39.920Z",
+    "run_id": "16d86ffa-c552-4269-9e37-eaa91a52675e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:00:40.466Z",
+    "run_id": "16d86ffa-c552-4269-9e37-eaa91a52675e",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:10:19.116Z",
+    "run_id": "8a8fe080-5a8c-408b-9e9f-d049bb38ac97",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:10:19.806Z",
+    "run_id": "8a8fe080-5a8c-408b-9e9f-d049bb38ac97",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:10:20.700Z",
+    "run_id": "8a8fe080-5a8c-408b-9e9f-d049bb38ac97",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:10:21.302Z",
+    "run_id": "8a8fe080-5a8c-408b-9e9f-d049bb38ac97",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:20:19.217Z",
+    "run_id": "526a9a46-5828-483d-8ebe-aa080e23b9d3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:20:19.787Z",
+    "run_id": "526a9a46-5828-483d-8ebe-aa080e23b9d3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:20:20.691Z",
+    "run_id": "526a9a46-5828-483d-8ebe-aa080e23b9d3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:20:21.190Z",
+    "run_id": "526a9a46-5828-483d-8ebe-aa080e23b9d3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:30:19.389Z",
+    "run_id": "252fb287-b40a-400e-b284-41b4172d7a30",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:30:20.162Z",
+    "run_id": "252fb287-b40a-400e-b284-41b4172d7a30",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:30:21.194Z",
+    "run_id": "252fb287-b40a-400e-b284-41b4172d7a30",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:30:21.694Z",
+    "run_id": "252fb287-b40a-400e-b284-41b4172d7a30",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:40:19.336Z",
+    "run_id": "08fe3e71-f8a1-4140-bf82-c948e005ff91",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:40:19.977Z",
+    "run_id": "08fe3e71-f8a1-4140-bf82-c948e005ff91",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:40:20.882Z",
+    "run_id": "08fe3e71-f8a1-4140-bf82-c948e005ff91",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:40:21.480Z",
+    "run_id": "08fe3e71-f8a1-4140-bf82-c948e005ff91",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:50:19.458Z",
+    "run_id": "6823c03f-1c8c-4170-9044-09544bf06a92",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:50:20.081Z",
+    "run_id": "6823c03f-1c8c-4170-9044-09544bf06a92",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:50:21.050Z",
+    "run_id": "6823c03f-1c8c-4170-9044-09544bf06a92",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T21:50:21.578Z",
+    "run_id": "6823c03f-1c8c-4170-9044-09544bf06a92",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:00:19.235Z",
+    "run_id": "ea0d883e-1964-4fcb-852d-7d36e1200b35",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:00:19.923Z",
+    "run_id": "ea0d883e-1964-4fcb-852d-7d36e1200b35",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:00:20.867Z",
+    "run_id": "ea0d883e-1964-4fcb-852d-7d36e1200b35",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:00:21.611Z",
+    "run_id": "ea0d883e-1964-4fcb-852d-7d36e1200b35",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:10:19.495Z",
+    "run_id": "ca4299d5-8f1d-43e3-8ccf-1f7f469da0e5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:10:20.207Z",
+    "run_id": "ca4299d5-8f1d-43e3-8ccf-1f7f469da0e5",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:10:21.199Z",
+    "run_id": "ca4299d5-8f1d-43e3-8ccf-1f7f469da0e5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:10:21.697Z",
+    "run_id": "ca4299d5-8f1d-43e3-8ccf-1f7f469da0e5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:20:38.559Z",
+    "run_id": "6b5350e6-b814-43ca-a6c6-a9c53b7a664a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:20:39.175Z",
+    "run_id": "6b5350e6-b814-43ca-a6c6-a9c53b7a664a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:20:40.124Z",
+    "run_id": "6b5350e6-b814-43ca-a6c6-a9c53b7a664a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:20:40.719Z",
+    "run_id": "6b5350e6-b814-43ca-a6c6-a9c53b7a664a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:30:19.902Z",
+    "run_id": "3282bfa3-8be5-45dd-9c20-270c972fa248",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:30:20.510Z",
+    "run_id": "3282bfa3-8be5-45dd-9c20-270c972fa248",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:30:21.434Z",
+    "run_id": "3282bfa3-8be5-45dd-9c20-270c972fa248",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:30:22.172Z",
+    "run_id": "3282bfa3-8be5-45dd-9c20-270c972fa248",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:40:19.389Z",
+    "run_id": "721374d5-0c31-4a42-8076-aa91f68ec168",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:40:19.899Z",
+    "run_id": "721374d5-0c31-4a42-8076-aa91f68ec168",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:40:21.048Z",
+    "run_id": "721374d5-0c31-4a42-8076-aa91f68ec168",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T22:40:21.817Z",
+    "run_id": "721374d5-0c31-4a42-8076-aa91f68ec168",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:02:40.216Z",
+    "run_id": "634b4368-21f1-4f56-8165-292f33f5f88a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:02:40.820Z",
+    "run_id": "634b4368-21f1-4f56-8165-292f33f5f88a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:02:41.864Z",
+    "run_id": "634b4368-21f1-4f56-8165-292f33f5f88a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:02:42.452Z",
+    "run_id": "634b4368-21f1-4f56-8165-292f33f5f88a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:10:24.775Z",
+    "run_id": "686bca00-7c19-4514-9132-24d9a574af66",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:10:25.315Z",
+    "run_id": "686bca00-7c19-4514-9132-24d9a574af66",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:10:26.166Z",
+    "run_id": "686bca00-7c19-4514-9132-24d9a574af66",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:10:26.734Z",
+    "run_id": "686bca00-7c19-4514-9132-24d9a574af66",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:20:20.467Z",
+    "run_id": "bcb505a9-bf00-41f1-9dec-dcf802bf9759",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:20:21.133Z",
+    "run_id": "bcb505a9-bf00-41f1-9dec-dcf802bf9759",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:20:22.040Z",
+    "run_id": "bcb505a9-bf00-41f1-9dec-dcf802bf9759",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:20:22.516Z",
+    "run_id": "bcb505a9-bf00-41f1-9dec-dcf802bf9759",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:30:20.027Z",
+    "run_id": "dea150ec-dabf-440e-a5cd-0da749f9b4bd",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:30:20.594Z",
+    "run_id": "dea150ec-dabf-440e-a5cd-0da749f9b4bd",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:30:21.587Z",
+    "run_id": "dea150ec-dabf-440e-a5cd-0da749f9b4bd",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:30:22.109Z",
+    "run_id": "dea150ec-dabf-440e-a5cd-0da749f9b4bd",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:40:19.684Z",
+    "run_id": "0db623c0-620a-423c-8818-63d2bb0e4920",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:40:20.201Z",
+    "run_id": "0db623c0-620a-423c-8818-63d2bb0e4920",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:40:21.099Z",
+    "run_id": "0db623c0-620a-423c-8818-63d2bb0e4920",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:40:21.696Z",
+    "run_id": "0db623c0-620a-423c-8818-63d2bb0e4920",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:50:19.658Z",
+    "run_id": "eea12a3c-65e1-4cbb-94c4-5e9d59b91389",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:50:20.297Z",
+    "run_id": "eea12a3c-65e1-4cbb-94c4-5e9d59b91389",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:50:21.231Z",
+    "run_id": "eea12a3c-65e1-4cbb-94c4-5e9d59b91389",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-14T23:50:21.721Z",
+    "run_id": "eea12a3c-65e1-4cbb-94c4-5e9d59b91389",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:00:20.377Z",
+    "run_id": "2c0e0138-8ed2-4468-8a60-072eafd439f1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:00:21.029Z",
+    "run_id": "2c0e0138-8ed2-4468-8a60-072eafd439f1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:00:21.950Z",
+    "run_id": "2c0e0138-8ed2-4468-8a60-072eafd439f1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:00:22.625Z",
+    "run_id": "2c0e0138-8ed2-4468-8a60-072eafd439f1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:10:20.394Z",
+    "run_id": "88715000-c1d6-4e14-b68b-e0cbd0b1e3f3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:10:21.166Z",
+    "run_id": "88715000-c1d6-4e14-b68b-e0cbd0b1e3f3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:10:22.192Z",
+    "run_id": "88715000-c1d6-4e14-b68b-e0cbd0b1e3f3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:10:22.787Z",
+    "run_id": "88715000-c1d6-4e14-b68b-e0cbd0b1e3f3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:20:19.698Z",
+    "run_id": "c6c3e4d6-d1a1-4c55-acb9-9906672605a4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:20:20.200Z",
+    "run_id": "c6c3e4d6-d1a1-4c55-acb9-9906672605a4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:20:21.223Z",
+    "run_id": "c6c3e4d6-d1a1-4c55-acb9-9906672605a4",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:20:21.842Z",
+    "run_id": "c6c3e4d6-d1a1-4c55-acb9-9906672605a4",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:30:20.026Z",
+    "run_id": "3b499381-0ec6-49a8-8970-ef19332e9105",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:30:21.306Z",
+    "run_id": "3b499381-0ec6-49a8-8970-ef19332e9105",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:30:22.427Z",
+    "run_id": "3b499381-0ec6-49a8-8970-ef19332e9105",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:30:22.983Z",
+    "run_id": "3b499381-0ec6-49a8-8970-ef19332e9105",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:40:20.813Z",
+    "run_id": "59c54b73-0449-40cb-9c42-f2d5106c3d42",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:40:21.459Z",
+    "run_id": "59c54b73-0449-40cb-9c42-f2d5106c3d42",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:40:22.400Z",
+    "run_id": "59c54b73-0449-40cb-9c42-f2d5106c3d42",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:40:22.997Z",
+    "run_id": "59c54b73-0449-40cb-9c42-f2d5106c3d42",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:50:20.257Z",
+    "run_id": "fb83234f-5b01-45e4-8ef4-fb72aee3b4ad",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:50:20.836Z",
+    "run_id": "fb83234f-5b01-45e4-8ef4-fb72aee3b4ad",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:50:21.840Z",
+    "run_id": "fb83234f-5b01-45e4-8ef4-fb72aee3b4ad",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T00:50:22.476Z",
+    "run_id": "fb83234f-5b01-45e4-8ef4-fb72aee3b4ad",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:00:20.871Z",
+    "run_id": "4a470c2e-fbf4-4921-b688-9b9d6c680ddb",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:00:21.512Z",
+    "run_id": "4a470c2e-fbf4-4921-b688-9b9d6c680ddb",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:00:22.482Z",
+    "run_id": "4a470c2e-fbf4-4921-b688-9b9d6c680ddb",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:00:23.177Z",
+    "run_id": "4a470c2e-fbf4-4921-b688-9b9d6c680ddb",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:10:23.475Z",
+    "run_id": "a3c5d953-a42b-433e-8b3f-b14b48400f29",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:10:24.111Z",
+    "run_id": "a3c5d953-a42b-433e-8b3f-b14b48400f29",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:10:25.099Z",
+    "run_id": "a3c5d953-a42b-433e-8b3f-b14b48400f29",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:10:25.608Z",
+    "run_id": "a3c5d953-a42b-433e-8b3f-b14b48400f29",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:20:27.096Z",
+    "run_id": "784a3489-cdb9-4e1c-ac10-17849ce80460",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:20:28.206Z",
+    "run_id": "784a3489-cdb9-4e1c-ac10-17849ce80460",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:20:29.231Z",
+    "run_id": "784a3489-cdb9-4e1c-ac10-17849ce80460",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:20:29.814Z",
+    "run_id": "784a3489-cdb9-4e1c-ac10-17849ce80460",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:30:20.476Z",
+    "run_id": "cf95f09e-b97e-4e8c-90d7-5d7b1fd37d5d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:30:21.113Z",
+    "run_id": "cf95f09e-b97e-4e8c-90d7-5d7b1fd37d5d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:30:22.311Z",
+    "run_id": "cf95f09e-b97e-4e8c-90d7-5d7b1fd37d5d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:30:22.912Z",
+    "run_id": "cf95f09e-b97e-4e8c-90d7-5d7b1fd37d5d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:40:20.687Z",
+    "run_id": "497cf851-f98e-4a96-ac5c-e4184c466b52",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:40:21.345Z",
+    "run_id": "497cf851-f98e-4a96-ac5c-e4184c466b52",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:40:22.262Z",
+    "run_id": "497cf851-f98e-4a96-ac5c-e4184c466b52",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T01:40:22.856Z",
+    "run_id": "497cf851-f98e-4a96-ac5c-e4184c466b52",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:02:40.887Z",
+    "run_id": "13c506b4-1416-425d-b8f2-e57f4877738d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:02:41.969Z",
+    "run_id": "13c506b4-1416-425d-b8f2-e57f4877738d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:02:43.045Z",
+    "run_id": "13c506b4-1416-425d-b8f2-e57f4877738d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:02:43.631Z",
+    "run_id": "13c506b4-1416-425d-b8f2-e57f4877738d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:10:21.164Z",
+    "run_id": "79c8254e-a89a-4555-916b-428b629b654d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:10:21.855Z",
+    "run_id": "79c8254e-a89a-4555-916b-428b629b654d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:10:22.872Z",
+    "run_id": "79c8254e-a89a-4555-916b-428b629b654d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:10:23.498Z",
+    "run_id": "79c8254e-a89a-4555-916b-428b629b654d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:20:19.389Z",
+    "run_id": "53811685-e347-4e36-afc1-aecf86f0052b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:20:20.794Z",
+    "run_id": "53811685-e347-4e36-afc1-aecf86f0052b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:20:21.795Z",
+    "run_id": "53811685-e347-4e36-afc1-aecf86f0052b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:20:22.389Z",
+    "run_id": "53811685-e347-4e36-afc1-aecf86f0052b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:30:19.701Z",
+    "run_id": "a6f883b7-d659-4811-a7ef-db79fa12ab25",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:30:20.300Z",
+    "run_id": "a6f883b7-d659-4811-a7ef-db79fa12ab25",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:30:21.441Z",
+    "run_id": "a6f883b7-d659-4811-a7ef-db79fa12ab25",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:30:21.979Z",
+    "run_id": "a6f883b7-d659-4811-a7ef-db79fa12ab25",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:40:19.861Z",
+    "run_id": "2195ed8e-9a98-43b6-b9aa-b1e8e108d4a9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:40:20.452Z",
+    "run_id": "2195ed8e-9a98-43b6-b9aa-b1e8e108d4a9",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:40:21.405Z",
+    "run_id": "2195ed8e-9a98-43b6-b9aa-b1e8e108d4a9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:40:22.020Z",
+    "run_id": "2195ed8e-9a98-43b6-b9aa-b1e8e108d4a9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:50:19.476Z",
+    "run_id": "0cdc90ee-1a71-4760-baf2-eea98eb19ea0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:50:20.061Z",
+    "run_id": "0cdc90ee-1a71-4760-baf2-eea98eb19ea0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:50:21.253Z",
+    "run_id": "0cdc90ee-1a71-4760-baf2-eea98eb19ea0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T02:50:21.860Z",
+    "run_id": "0cdc90ee-1a71-4760-baf2-eea98eb19ea0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:00:20.134Z",
+    "run_id": "491269f8-152f-42ec-bd89-ee047051de11",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:00:20.782Z",
+    "run_id": "491269f8-152f-42ec-bd89-ee047051de11",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:00:21.778Z",
+    "run_id": "491269f8-152f-42ec-bd89-ee047051de11",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:00:22.357Z",
+    "run_id": "491269f8-152f-42ec-bd89-ee047051de11",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:10:20.053Z",
+    "run_id": "8a356de1-68f0-4a33-9c13-33a4acf71afe",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:10:20.655Z",
+    "run_id": "8a356de1-68f0-4a33-9c13-33a4acf71afe",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:10:21.719Z",
+    "run_id": "8a356de1-68f0-4a33-9c13-33a4acf71afe",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:10:27.370Z",
+    "run_id": "8a356de1-68f0-4a33-9c13-33a4acf71afe",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:20:19.771Z",
+    "run_id": "e31b4bde-0533-4023-bab5-2b801fbf7d5d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:20:20.328Z",
+    "run_id": "e31b4bde-0533-4023-bab5-2b801fbf7d5d",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:20:21.272Z",
+    "run_id": "e31b4bde-0533-4023-bab5-2b801fbf7d5d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:20:21.809Z",
+    "run_id": "e31b4bde-0533-4023-bab5-2b801fbf7d5d",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:30:20.333Z",
+    "run_id": "c535444b-0ac8-48ff-8b6c-3edfb3fabaf1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:30:21.020Z",
+    "run_id": "c535444b-0ac8-48ff-8b6c-3edfb3fabaf1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:30:22.229Z",
+    "run_id": "c535444b-0ac8-48ff-8b6c-3edfb3fabaf1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:30:22.770Z",
+    "run_id": "c535444b-0ac8-48ff-8b6c-3edfb3fabaf1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:40:19.556Z",
+    "run_id": "ec0af8d9-ebf1-4f0b-b737-c0e0b29a23da",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:40:20.189Z",
+    "run_id": "ec0af8d9-ebf1-4f0b-b737-c0e0b29a23da",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:40:21.106Z",
+    "run_id": "ec0af8d9-ebf1-4f0b-b737-c0e0b29a23da",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:40:21.594Z",
+    "run_id": "ec0af8d9-ebf1-4f0b-b737-c0e0b29a23da",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:50:19.644Z",
+    "run_id": "bef774ce-e230-47be-a2f4-d5b234583bb8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:50:20.156Z",
+    "run_id": "bef774ce-e230-47be-a2f4-d5b234583bb8",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:50:21.080Z",
+    "run_id": "bef774ce-e230-47be-a2f4-d5b234583bb8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T03:50:21.562Z",
+    "run_id": "bef774ce-e230-47be-a2f4-d5b234583bb8",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:00:20.262Z",
+    "run_id": "b48438dd-5a2c-49e5-8a95-8b70e112e278",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:00:20.846Z",
+    "run_id": "b48438dd-5a2c-49e5-8a95-8b70e112e278",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:00:21.907Z",
+    "run_id": "b48438dd-5a2c-49e5-8a95-8b70e112e278",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:00:22.732Z",
+    "run_id": "b48438dd-5a2c-49e5-8a95-8b70e112e278",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:10:44.250Z",
+    "run_id": "f65a867c-717f-485c-bb91-d5ab747696c0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:10:45.045Z",
+    "run_id": "f65a867c-717f-485c-bb91-d5ab747696c0",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:10:46.012Z",
+    "run_id": "f65a867c-717f-485c-bb91-d5ab747696c0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:10:46.468Z",
+    "run_id": "f65a867c-717f-485c-bb91-d5ab747696c0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:20:20.264Z",
+    "run_id": "1cde8705-6ad1-45ad-a2ad-45544bcbb046",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:20:20.788Z",
+    "run_id": "1cde8705-6ad1-45ad-a2ad-45544bcbb046",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:20:21.756Z",
+    "run_id": "1cde8705-6ad1-45ad-a2ad-45544bcbb046",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:20:22.617Z",
+    "run_id": "1cde8705-6ad1-45ad-a2ad-45544bcbb046",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:30:19.951Z",
+    "run_id": "b7d50d4d-eea4-4ca5-9f0d-b68253084ea1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:30:20.468Z",
+    "run_id": "b7d50d4d-eea4-4ca5-9f0d-b68253084ea1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:30:21.560Z",
+    "run_id": "b7d50d4d-eea4-4ca5-9f0d-b68253084ea1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:30:22.211Z",
+    "run_id": "b7d50d4d-eea4-4ca5-9f0d-b68253084ea1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:40:20.164Z",
+    "run_id": "02805cb5-fb84-44d9-b22d-d7e3270bf041",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:40:20.724Z",
+    "run_id": "02805cb5-fb84-44d9-b22d-d7e3270bf041",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:40:21.650Z",
+    "run_id": "02805cb5-fb84-44d9-b22d-d7e3270bf041",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T04:40:22.233Z",
+    "run_id": "02805cb5-fb84-44d9-b22d-d7e3270bf041",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:04:28.705Z",
+    "run_id": "8e63f281-5d44-4536-84f7-798b7fc8378b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:04:29.230Z",
+    "run_id": "8e63f281-5d44-4536-84f7-798b7fc8378b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:04:30.132Z",
+    "run_id": "8e63f281-5d44-4536-84f7-798b7fc8378b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:04:30.648Z",
+    "run_id": "8e63f281-5d44-4536-84f7-798b7fc8378b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:10:19.628Z",
+    "run_id": "5966216b-3ecc-4033-9041-ad24be84c32f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:10:21.416Z",
+    "run_id": "5966216b-3ecc-4033-9041-ad24be84c32f",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:10:22.327Z",
+    "run_id": "5966216b-3ecc-4033-9041-ad24be84c32f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:10:22.855Z",
+    "run_id": "5966216b-3ecc-4033-9041-ad24be84c32f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:20:20.431Z",
+    "run_id": "f8a0c4de-c524-4b29-8c9a-4d5f67a47489",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:20:21.217Z",
+    "run_id": "f8a0c4de-c524-4b29-8c9a-4d5f67a47489",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:20:22.189Z",
+    "run_id": "f8a0c4de-c524-4b29-8c9a-4d5f67a47489",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:20:22.697Z",
+    "run_id": "f8a0c4de-c524-4b29-8c9a-4d5f67a47489",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:30:35.765Z",
+    "run_id": "b8fd7f82-7068-4034-801c-c78f49286ac7",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:30:36.322Z",
+    "run_id": "b8fd7f82-7068-4034-801c-c78f49286ac7",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:30:37.246Z",
+    "run_id": "b8fd7f82-7068-4034-801c-c78f49286ac7",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:30:37.806Z",
+    "run_id": "b8fd7f82-7068-4034-801c-c78f49286ac7",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:40:19.787Z",
+    "run_id": "a847b7af-365f-4521-af08-116091d046f1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:40:20.373Z",
+    "run_id": "a847b7af-365f-4521-af08-116091d046f1",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:40:21.289Z",
+    "run_id": "a847b7af-365f-4521-af08-116091d046f1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:40:21.959Z",
+    "run_id": "a847b7af-365f-4521-af08-116091d046f1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:50:20.017Z",
+    "run_id": "eaefc6c2-22eb-46a0-ab7a-a6a401330f00",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:50:21.064Z",
+    "run_id": "eaefc6c2-22eb-46a0-ab7a-a6a401330f00",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:50:21.995Z",
+    "run_id": "eaefc6c2-22eb-46a0-ab7a-a6a401330f00",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T05:50:22.501Z",
+    "run_id": "eaefc6c2-22eb-46a0-ab7a-a6a401330f00",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:00:20.087Z",
+    "run_id": "a8106087-0238-44c2-b042-c0d6fae5c6cc",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:00:20.675Z",
+    "run_id": "a8106087-0238-44c2-b042-c0d6fae5c6cc",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:00:21.709Z",
+    "run_id": "a8106087-0238-44c2-b042-c0d6fae5c6cc",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:00:22.186Z",
+    "run_id": "a8106087-0238-44c2-b042-c0d6fae5c6cc",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:10:20.311Z",
+    "run_id": "8811a1f8-736c-4b62-a5a6-158ba7e593d3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:10:20.886Z",
+    "run_id": "8811a1f8-736c-4b62-a5a6-158ba7e593d3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:10:21.857Z",
+    "run_id": "8811a1f8-736c-4b62-a5a6-158ba7e593d3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:10:22.370Z",
+    "run_id": "8811a1f8-736c-4b62-a5a6-158ba7e593d3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:20:35.704Z",
+    "run_id": "c995ea2f-dd2e-4730-8f79-b2ea952fae03",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:20:36.253Z",
+    "run_id": "c995ea2f-dd2e-4730-8f79-b2ea952fae03",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:20:37.228Z",
+    "run_id": "c995ea2f-dd2e-4730-8f79-b2ea952fae03",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:20:37.732Z",
+    "run_id": "c995ea2f-dd2e-4730-8f79-b2ea952fae03",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:30:19.870Z",
+    "run_id": "667beef1-434c-47fa-af60-ed147dc84d9a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:30:20.437Z",
+    "run_id": "667beef1-434c-47fa-af60-ed147dc84d9a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:30:21.578Z",
+    "run_id": "667beef1-434c-47fa-af60-ed147dc84d9a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:30:22.144Z",
+    "run_id": "667beef1-434c-47fa-af60-ed147dc84d9a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:40:20.386Z",
+    "run_id": "5a23c0dc-c7a9-4e8c-8ec8-f467f2d9ee30",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:40:21.014Z",
+    "run_id": "5a23c0dc-c7a9-4e8c-8ec8-f467f2d9ee30",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:40:22.022Z",
+    "run_id": "5a23c0dc-c7a9-4e8c-8ec8-f467f2d9ee30",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:40:22.579Z",
+    "run_id": "5a23c0dc-c7a9-4e8c-8ec8-f467f2d9ee30",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:50:20.018Z",
+    "run_id": "9949fd83-d0e1-4809-859c-f9f6bb49be2b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:50:20.556Z",
+    "run_id": "9949fd83-d0e1-4809-859c-f9f6bb49be2b",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:50:21.510Z",
+    "run_id": "9949fd83-d0e1-4809-859c-f9f6bb49be2b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T06:50:22.070Z",
+    "run_id": "9949fd83-d0e1-4809-859c-f9f6bb49be2b",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:00:19.913Z",
+    "run_id": "c17d5861-7063-441e-bf0b-a7cf8c13f00c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:00:20.468Z",
+    "run_id": "c17d5861-7063-441e-bf0b-a7cf8c13f00c",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:00:21.909Z",
+    "run_id": "c17d5861-7063-441e-bf0b-a7cf8c13f00c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:00:22.517Z",
+    "run_id": "c17d5861-7063-441e-bf0b-a7cf8c13f00c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:10:20.319Z",
+    "run_id": "be3d3f97-fcc5-4aa2-8557-6b857e69c492",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:10:20.813Z",
+    "run_id": "be3d3f97-fcc5-4aa2-8557-6b857e69c492",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:10:21.796Z",
+    "run_id": "be3d3f97-fcc5-4aa2-8557-6b857e69c492",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:10:22.371Z",
+    "run_id": "be3d3f97-fcc5-4aa2-8557-6b857e69c492",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:20:20.640Z",
+    "run_id": "39d5d606-4b3e-4b18-b7f6-8b8d7a56f0f4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:20:21.292Z",
+    "run_id": "39d5d606-4b3e-4b18-b7f6-8b8d7a56f0f4",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:20:22.311Z",
+    "run_id": "39d5d606-4b3e-4b18-b7f6-8b8d7a56f0f4",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:20:25.382Z",
+    "run_id": "39d5d606-4b3e-4b18-b7f6-8b8d7a56f0f4",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:30:20.599Z",
+    "run_id": "57f48baf-5742-4bf5-9c24-1d2415886049",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:30:21.185Z",
+    "run_id": "57f48baf-5742-4bf5-9c24-1d2415886049",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:30:22.387Z",
+    "run_id": "57f48baf-5742-4bf5-9c24-1d2415886049",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:30:22.861Z",
+    "run_id": "57f48baf-5742-4bf5-9c24-1d2415886049",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:40:20.770Z",
+    "run_id": "824479fc-55c7-40e5-ba7e-a777808931b3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:40:21.303Z",
+    "run_id": "824479fc-55c7-40e5-ba7e-a777808931b3",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:40:22.370Z",
+    "run_id": "824479fc-55c7-40e5-ba7e-a777808931b3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T07:40:22.932Z",
+    "run_id": "824479fc-55c7-40e5-ba7e-a777808931b3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:01:01.377Z",
+    "run_id": "25be7cc1-d1d0-4add-8449-692c6c666b6a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:01:01.915Z",
+    "run_id": "25be7cc1-d1d0-4add-8449-692c6c666b6a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:01:02.903Z",
+    "run_id": "25be7cc1-d1d0-4add-8449-692c6c666b6a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:01:03.731Z",
+    "run_id": "25be7cc1-d1d0-4add-8449-692c6c666b6a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:10:19.417Z",
+    "run_id": "3c865c12-7271-4c7c-b93e-b1098b29e88a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:10:19.889Z",
+    "run_id": "3c865c12-7271-4c7c-b93e-b1098b29e88a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:10:20.802Z",
+    "run_id": "3c865c12-7271-4c7c-b93e-b1098b29e88a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:10:21.296Z",
+    "run_id": "3c865c12-7271-4c7c-b93e-b1098b29e88a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:20:19.156Z",
+    "run_id": "79a324b2-b297-42c0-9521-cc3c9ade261a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:20:19.642Z",
+    "run_id": "79a324b2-b297-42c0-9521-cc3c9ade261a",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:20:20.525Z",
+    "run_id": "79a324b2-b297-42c0-9521-cc3c9ade261a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:20:21.000Z",
+    "run_id": "79a324b2-b297-42c0-9521-cc3c9ade261a",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:30:19.029Z",
+    "run_id": "2c85a122-5646-4d9f-aa21-b7247f017acb",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:30:19.479Z",
+    "run_id": "2c85a122-5646-4d9f-aa21-b7247f017acb",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:30:20.470Z",
+    "run_id": "2c85a122-5646-4d9f-aa21-b7247f017acb",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:30:21.123Z",
+    "run_id": "2c85a122-5646-4d9f-aa21-b7247f017acb",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:40:19.016Z",
+    "run_id": "489db137-9348-4bff-8484-7cad580f11df",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:40:19.496Z",
+    "run_id": "489db137-9348-4bff-8484-7cad580f11df",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:40:20.307Z",
+    "run_id": "489db137-9348-4bff-8484-7cad580f11df",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:40:20.736Z",
+    "run_id": "489db137-9348-4bff-8484-7cad580f11df",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:50:19.229Z",
+    "run_id": "6bd86aec-db6a-4a78-b434-53e3142e7497",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:50:19.731Z",
+    "run_id": "6bd86aec-db6a-4a78-b434-53e3142e7497",
+    "email_id": "9482e94b74f8a36d",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:50:20.737Z",
+    "run_id": "6bd86aec-db6a-4a78-b434-53e3142e7497",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T08:50:21.186Z",
+    "run_id": "6bd86aec-db6a-4a78-b434-53e3142e7497",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:00:19.102Z",
+    "run_id": "a240e1b2-72f2-4574-aaae-9459d0d2fa08",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:00:19.624Z",
+    "run_id": "a240e1b2-72f2-4574-aaae-9459d0d2fa08",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:10:19.175Z",
+    "run_id": "80a4094f-1f02-4966-ad6d-48c0d3cc25a9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:10:19.781Z",
+    "run_id": "80a4094f-1f02-4966-ad6d-48c0d3cc25a9",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:20:19.174Z",
+    "run_id": "9fdc6b63-c841-42bd-bc85-f3e601a25b59",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:20:19.797Z",
+    "run_id": "9fdc6b63-c841-42bd-bc85-f3e601a25b59",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:30:19.295Z",
+    "run_id": "c1b2edbd-6277-49c5-8b3a-a3c20ca80da5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:30:19.772Z",
+    "run_id": "c1b2edbd-6277-49c5-8b3a-a3c20ca80da5",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:40:19.505Z",
+    "run_id": "1b8ee7a2-320e-46c3-9f62-6729e2912496",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:40:20.075Z",
+    "run_id": "1b8ee7a2-320e-46c3-9f62-6729e2912496",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:50:20.383Z",
+    "run_id": "5da65864-0978-46b5-8cf3-32ed81b14da7",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T09:50:20.850Z",
+    "run_id": "5da65864-0978-46b5-8cf3-32ed81b14da7",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:00:19.252Z",
+    "run_id": "bf943c73-7a35-4551-bb14-bd5da5b1e8d0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:00:19.709Z",
+    "run_id": "bf943c73-7a35-4551-bb14-bd5da5b1e8d0",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:10:19.412Z",
+    "run_id": "e4b8c74a-6c90-4be8-a9c6-fd5507fb3977",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:10:19.913Z",
+    "run_id": "e4b8c74a-6c90-4be8-a9c6-fd5507fb3977",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:20:19.343Z",
+    "run_id": "fe0c20f2-0677-4329-a812-6948672e08b3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:20:19.877Z",
+    "run_id": "fe0c20f2-0677-4329-a812-6948672e08b3",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:30:19.288Z",
+    "run_id": "214b7171-d441-4ea6-b751-0c8e96ea780f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:30:19.879Z",
+    "run_id": "214b7171-d441-4ea6-b751-0c8e96ea780f",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:40:19.169Z",
+    "run_id": "79b78217-ba52-434c-81a7-fb16aec733b1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T10:40:19.756Z",
+    "run_id": "79b78217-ba52-434c-81a7-fb16aec733b1",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T11:02:18.748Z",
+    "run_id": "c17d331b-fa03-42b2-83b8-37dcd5e35dde",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T11:02:19.244Z",
+    "run_id": "c17d331b-fa03-42b2-83b8-37dcd5e35dde",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T11:10:19.453Z",
+    "run_id": "7073bdd2-bb3e-4f55-bd69-efe5ab9b8418",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T11:10:19.970Z",
+    "run_id": "7073bdd2-bb3e-4f55-bd69-efe5ab9b8418",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T11:20:33.486Z",
+    "run_id": "3231c951-da4e-49d1-8682-7dadc7b7984c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  },
+  {
+    "ts": "2026-11-15T11:20:33.933Z",
+    "run_id": "3231c951-da4e-49d1-8682-7dadc7b7984c",
+    "email_id": "3acec10c6299add5",
+    "task": "prep_queries",
+    "route": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "outcome": "invalid_json"
+  }
+]

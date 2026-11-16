@@ -1,0 +1,283 @@
+{
+  "attempt_id": "128906ea-8632-4ffd-8988-608484c81de6",
+  "started_at": "2026-11-16T01:45:03.349Z",
+  "status": "PASS",
+  "stages": [
+    {
+      "name": "memory_before",
+      "started_at": "2026-11-16T01:45:03.353Z",
+      "status": "PASS",
+      "detail": {
+        "sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157"
+      },
+      "completed_at": "2026-11-16T01:45:16.281Z"
+    },
+    {
+      "name": "cloud_recovery",
+      "started_at": "2026-11-16T01:45:16.285Z",
+      "status": "PASS",
+      "detail": {
+        "v": 1,
+        "attempt_id": "811f46c9-0504-4196-b016-4be870774901",
+        "note": "scheduled",
+        "requested_at": "2026-11-16T01:45:16.298Z",
+        "start_attempts": 2,
+        "old_boot_id": "cf5dbcf4-de51-4777-9c48-f046401db344",
+        "resumed_stopped": false,
+        "stopped_at": "2026-11-16T01:45:58.252Z",
+        "shutdown_receipt": {
+          "ts": "2026-11-16T01:45:46.215Z",
+          "snapshot_path": "snapshots/2026-11-16T01-45-44-212Z-cf5dbcf4-de51-4777-9c48-f046401db344-cf079a7c-2522-4ef4-9265-66fa2be5cc1d",
+          "snapshot_complete": true
+        },
+        "maintenance_ms": 0,
+        "start_requested_at": "2026-11-16T01:46:37.224Z",
+        "start_responses": [
+          {
+            "at": "2026-11-16T01:46:04.585Z",
+            "http_status": 200,
+            "stopped": false,
+            "retry_immediately": false
+          },
+          {
+            "at": "2026-11-16T01:46:40.215Z",
+            "http_status": 200,
+            "stopped": false,
+            "retry_immediately": false
+          }
+        ],
+        "new_boot_id": "1eb63ec2-bc01-4839-bd9d-1a4959ceb7a2",
+        "state_restored": true,
+        "healthy_at": "2026-11-16T01:53:11.061925Z",
+        "ready_at": "2026-11-16T01:53:15.897Z",
+        "new_boot_differs": true,
+        "total_elapsed_ms": 479599,
+        "recovery_elapsed_ms": 479599,
+        "final_start_to_ready_ms": 398673,
+        "result": "PASS",
+        "probe_timings": [
+          {
+            "stage": "stop",
+            "elapsed_ms": 2444
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3016
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2443
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2185
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2864
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2255
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2235
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2306
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2283
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3028
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2508
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2427
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2335
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2631
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3261
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2554
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2304
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 2436
+          },
+          {
+            "stage": "boot",
+            "elapsed_ms": 3397
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2989
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3173
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2680
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2281
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2340
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2833
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2467
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2802
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3932
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2481
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2963
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2369
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2671
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2630
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3295
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3610
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 2873
+          },
+          {
+            "stage": "healthy",
+            "elapsed_ms": 3269
+          },
+          {
+            "stage": "public readiness",
+            "elapsed_ms": 131
+          }
+        ],
+        "completed_at": "2026-11-16T01:53:15.897Z"
+      },
+      "completed_at": "2026-11-16T01:53:15.899Z"
+    },
+    {
+      "name": "production_poll",
+      "started_at": "2026-11-16T01:53:15.908Z",
+      "status": "PASS",
+      "detail": {
+        "v": 1,
+        "ts": "2026-11-16T02:01:07.606Z",
+        "run_id": "ac9d4dc5-a3f5-4d23-9cf2-571274642525",
+        "type": "poll_summary",
+        "counts": {
+          "application_received": 0,
+          "outreach": 0,
+          "invite": 0,
+          "scheduling_update": 0,
+          "deadline_reminder": 0,
+          "offer": 0,
+          "rejection": 0,
+          "recruiting_event": 0,
+          "info_request": 0,
+          "other_job": 0
+        },
+        "pending_backlog": 0,
+        "gemma_ok": true,
+        "nim_ok": true,
+        "jev_ok": false,
+        "active_flags": [
+          "followup_recipient_blocked"
+        ],
+        "skipped_runs": 0
+      },
+      "completed_at": "2026-11-16T02:01:24.165Z"
+    },
+    {
+      "name": "preflight",
+      "started_at": "2026-11-16T02:01:24.170Z",
+      "status": "PASS",
+      "detail": {
+        "label": "restart-1794793503348",
+        "boot_id": "1eb63ec2-bc01-4839-bd9d-1a4959ceb7a2"
+      },
+      "completed_at": "2026-11-16T02:02:48.846Z"
+    },
+    {
+      "name": "restored_state",
+      "started_at": "2026-11-16T02:02:48.851Z",
+      "status": "PASS",
+      "detail": {
+        "ts": "2026-11-16T02:03:00.424Z",
+        "checks": {
+          "tools": true,
+          "jobs": true,
+          "owner_memory": true,
+          "no_fault": true,
+          "no_replay": true,
+          "jev_disabled": true,
+          "telegram": true,
+          "configuration": true,
+          "no_duplicate_alerts": true
+        },
+        "learned_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+        "configuration_sha256": "8ab77ad21efd6b89640f6e1c63b5664ffe0db3a71b92a7561dffd0c716fff1c9",
+        "status": "PASS"
+      },
+      "completed_at": "2026-11-16T02:02:59.603Z"
+    }
+  ],
+  "completed_at": "2026-11-16T02:02:59.607Z"
+}
