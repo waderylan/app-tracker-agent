@@ -167,7 +167,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-3 | Cloud persistence/recovery rehearsal; local seeding and upload | Memory | 4.7, 9.5, 12.2 | `evidence/persistence/restart-test.txt`; `evidence/checks/phase6-run-v1-seed-validation.json` | done | yes |
 | P6-4 | Failover; cold/warm deployed tool turns, context and thinking | Routing | 5.7, 5.9 | `evidence/routing/failover-record.json`, `agent-latency.json` | done | yes |
 | P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | blocked (second Telegram identity) | yes |
-| P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
+| P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | done (`@waderylan/job-tracker` 1.0.3) | yes |
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12; L67 | `reports/phase6-run-v2.md`; `evidence/48h-run/v2/closeout.json`; v2 bounded export | in progress (final v2 operating run/export complete and owner accepted; original automated REVIEW_REQUIRED and grading limits retained) | yes |
 | P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | done | no |
 | P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
@@ -189,7 +189,6 @@ Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-li
 
 | Owner | Item | Notes |
 | --- | --- | --- |
-| **Owner** | Advanced integration (P6-6): ClawHub publish and fresh-install transcript, or accept the loss | ClawHub sign-in was blocked at P0-6 |
 | **Owner** | `PROCESS_LOG.md` (P6-13) | All five sections in the owner's voice |
 | **Owner** | Zoom video (P6-9) | Product ID first, 16 steps, 12 minutes at most; storyboard in `reports/phase6-demo-plan.md` |
 | **Owner** | Grader access (P6-10): independent share-link test; 2-Step Verification off on the test account | Share link in ignored `hw3-wt/phase-6/scratch/grader-share-link.txt` |

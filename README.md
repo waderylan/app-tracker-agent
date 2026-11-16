@@ -23,6 +23,7 @@ CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job see
 | Advanced features | [Proactive features](#proactive-features) |
 | Container isolation | [security/AUDIT.md](security/AUDIT.md#container-isolation), [cloud startup report](evidence/isolation/startup-report-cloud.json) |
 | Deployment operations | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Advanced integration: custom skill published to ClawHub | [ClawHub skill](#advanced-integration-clawhub-skill); [install transcript](evidence/demo/clawhub-install.txt) |
 | Demo video | Submitted separately on Brightspace (Zoom MP4, 12 minutes maximum) |
 
 ## Architecture
@@ -124,6 +125,33 @@ Five skills in [skills/](skills/), each backed by tools written for this project
 | Personal knowledge base: learned owner preferences | Agent proposal folded by `poll`; `/forget` removes | `workspace/USER.md` Learned section |
 
 Scheduled jobs prepare drafts and proposals; none sends email or writes the calendar without the owner's Telegram `/jobapprove`.
+
+## Advanced integration: ClawHub skill
+
+The job-tracker skill is published to ClawHub as a standalone package.
+
+| Item | Value |
+| --- | --- |
+| Public page | https://clawhub.ai/waderylan/skills/job-tracker |
+| Skill reference | `@waderylan/job-tracker` |
+| Pinned version | `1.0.3` (MIT-0) |
+| Source | [clawhub/job-tracker/](clawhub/job-tracker/), commit `9edac9c` |
+| ClawHub checks | Moderation `CLEAN` ("No suspicious patterns detected"); install-time security audit outcome `Safe` |
+| Install and run on a fresh OpenClaw | [evidence/demo/clawhub-install.txt](evidence/demo/clawhub-install.txt) |
+
+Install:
+
+~~~bash
+openclaw skills install @waderylan/job-tracker --version 1.0.3
+~~~
+
+What it does: it tracks job applications from recruiting emails the user shares or that another skill provides. For each email it picks one of ten labels and, for interviews, one of seven stages, then applies a fixed status transition table. It records deadlines and interview times in the workspace file `job-tracker/applications.json`. It reports the funnel, response rate, time in stage, upcoming interviews and deadlines, follow-ups due and ghosted applications. The labels, stages and transition table are the same locked definitions the deployed pipeline uses ([pipeline/src/core/classification.ts](pipeline/src/core/classification.ts), [PRODUCT_SPEC 6.5](docs/PRODUCT_SPEC.md#65-transition-table)).
+
+Differences from the deployed skill: the published package needs no plugin, credentials or network access, and works on any OpenClaw install with file tools. The deployed `skills/job-tracker` uses this project's plugin tools and the Gmail pipeline instead of a workspace file.
+
+Fresh-install test: a new container from the pinned OpenClaw 2026.10.9 image, with empty state and NVIDIA NIM `nemotron-3.5-lightning-30b-a3b` as its only model, installs version 1.0.3 from ClawHub. It then tracks a synthetic interview invitation and reports the funnel and upcoming interview. The transcript shows the ClawHub release details, the install with its security audit, both agent turns and the resulting file.
+
+Release history: 1.0.0 was the first publish. 1.0.1 inlined the label and transition tables and made the file read-then-write steps explicit, because Gemma 4 e4b did not open the reference files. 1.0.2 reworded the description. 1.0.3 made reports read-only after ClawHub's scanner flagged that the ghosted view changed saved records without confirmation. In rehearsals on a fresh install, Gemma 4 e4b completed the track-and-report sequence in about half of its runs; the other runs called a nonexistent `job-tracker` tool. NIM Lightning completed it in both of its runs.
 
 ## Grader checks
 

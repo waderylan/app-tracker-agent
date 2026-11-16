@@ -1,0 +1,127 @@
+ClawHub skill publication and fresh-install run
+Recorded: 2026-11-16T19:25:43Z
+Skill: @waderylan/job-tracker, version 1.0.3
+Public page: https://clawhub.ai/waderylan/skills/job-tracker
+Source: clawhub/job-tracker/ at commit 9edac9c
+Host: fresh container from ghcr.io/openclaw/openclaw:2026.10.9@sha256:1a2a3ce113e435039dbeac5ae261759bb4759908563d91c81059e896b38c5d98, empty OpenClaw state, model nim/nvidia/nemotron-3.5-lightning-30b-a3b (API key passed as an environment variable, not shown)
+
+$ clawhub inspect @waderylan/job-tracker --version 1.0.3
+
+┌─ inspect ───────────────────────────────────────────
+│ job-tracker  job-tracker
+│ @waderylan · v1.0.3 · latest=1.0.3
+│
+│ Summary  Track job applications from recruiting emails the user shares or another skill provides. Labels each email, applies a fixed status transition table, records deadlines and interviews, and reports the funnel, response rate, time in stage, follow-ups due and ghosted applications. Stores everything in one workspace file; no credentials or network access.
+│ Owner    @waderylan
+│ Latest   1.0.3
+│ License  MIT-0 (Free to use, modify, and redistribute. No attribution required.)
+│ Updated  2026-11-16 19:24 UTC
+│ Created  2026-11-16 18:37 UTC
+│ Tags     latest=1.0.3
+│ Moderate CLEAN
+│ Reason   scanner.llm.clean
+│ Mod Time 2026-11-16 19:24 UTC
+│ Engine   v2.4.27
+│ Mod Note No suspicious patterns detected.
+│ Selected 1.0.3
+│ Sel Time 2026-11-16 19:18 UTC
+│ Change   Version 1.0.3 defines a complete workflow for tracking job applications from recruiting emails.
+
+- Stores application...
+│ Security CLEAN
+│ Warnings yes
+│ Checked  2026-11-16 19:24 UTC
+└──────────────────────────────────────────────────────
+
+$ openclaw --version
+OpenClaw 2026.10.9 (8b18b55)
+$ ls ~/.openclaw (fresh state)
+workspace
+[sqlite/transaction] slow SQLite transaction hold async=false database=/home/node/.openclaw/state/openclaw.sqlite operation=state.schema.ensure elapsedMs=1331 phases={"beginMs":1,"sqlMs":1306,"hostAdmissionWaitMs":0,"commitMs":25} isMainThread=true mode=immediate pid=25 threadId=0 thresholdMs=1000
+$ openclaw config get agents.defaults.model.primary
+nim/nvidia/nemotron-3.5-lightning-30b-a3b
+$ openclaw config get tools
+{
+  "profile": "minimal",
+  "alsoAllow": [
+    "group:fs"
+  ],
+  "toolSearch": false
+}
+$ openclaw skills install @waderylan/job-tracker --version 1.0.3
+╭─ ClawHub Security Audit ─────────────────────────────────────────────────────────────╮
+│ @waderylan/job-tracker@1.0.3                                                         │
+│                                                                                      │
+│ Outcome: Safe                                                                        │
+│                                                                                      │
+│ Overview:                                                                            │
+│ ClawScan rates this skill benign with medium confidence: scanners found one          │
+│ low-severity inconsistency about a view that may make confirmed changes, while other │
+│ reported checks found no issue.                                                      │
+│                                                                                      │
+│ Details:                                                                             │
+│ https://clawhub.ai/waderylan/skills/job-tracker/security-audit?version=1.0.3         │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+Downloading job-tracker@1.0.3 from ClawHub…
+Installing to /home/node/.openclaw/workspace/skills/job-tracker…
+Installed job-tracker@1.0.3 -> /home/node/.openclaw/workspace/skills/job-tracker
+$ openclaw skills info job-tracker
+job-tracker ✓ Ready
+
+Track job applications from recruiting emails the user shares or another skill provides. Labels each email, applies a fixed status transition table, records deadlines and interviews, and reports the funnel, response rate, time in stage, follow-ups due and ghosted applications. Stores everything in one workspace file; no credentials or network access.
+
+Details:
+  Source: openclaw-workspace
+  Path: ~/.openclaw/workspace/skills/job-tracker/SKILL.md
+  Visible to model: yes
+  Available as command: yes
+
+Tip: use `openclaw skills search`, `openclaw skills install`, and `openclaw skills update` for ClawHub-backed skills.
+
+$ openclaw agent --local (turn 1: synthetic recruiting email)
+[tools] read failed: File not found: /home/node/.openclaw/workspace/job-tracker/applications.json. raw_params={"path":"/home/node/.openclaw/workspace/job-tracker/applications.json"}
+Northwind, Backend Engineer, invite, → Interviewing, technical interview on 2026-11-20 at 10:00 AM Pacific
+$ files written in the workspace
+/home/node/.openclaw/workspace/job-tracker/applications.json
+/home/node/.openclaw/workspace/USER.md
+/home/node/.openclaw/workspace/AGENTS.md
+/home/node/.openclaw/workspace/SOUL.md
+/home/node/.openclaw/workspace/IDENTITY.md
+
+$ openclaw agent --local (turn 2: report)
+Here's your job application funnel and upcoming interviews:
+
+**Status**: 1 active application (Interviewing)
+
+**Funnel**:
+- technical: 1 record
+- All other stages (applied, sourced, oa, recruiter_screen, take_home, onsite, work_trial, offer): 0 records
+
+**Upcoming interviews**:
+- Northwind – Backend Engineer: technical interview on 2026-11-20 at 10:00 AM Pacific (4 days remaining)
+
+**Follow-ups**: None (last inbound email was 2026-11-10, 6 days ago – not yet 7+ days)
+
+**Ghosted**: None (6 days since last contact, not yet 21+ days)
+
+$ cat ~/.openclaw/workspace/job-tracker/applications.json
+{
+  "applications": [
+    {
+      "id": "a1",
+      "origin": "applied",
+      "company": "Northwind",
+      "role": "Backend Engineer",
+      "applied_date": null,
+      "status": "Interviewing",
+      "stage": "technical",
+      "stage_history": [{"status": "Interviewing", "stage": "technical", "at": "2026-11-10", "source": "invite"}],
+      "deadlines": [],
+      "interviews": [{"stage": "technical", "start": "2026-11-20T10:00", "time_zone": "America/Los_Angeles", "status": "scheduled"}],
+      "last_inbound_at": "2026-11-10",
+      "message_log": [{"date": "2026-11-10", "label": "invite", "stage": "technical", "summary": "Technical interview invitation."}],
+      "needs_review": false
+    }
+  ],
+  "events": []
+}
