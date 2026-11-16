@@ -1,19 +1,19 @@
-Grader-facing checks against the live test account, 2026-11-14T06:20:24.525Z
+Grader-facing checks against the live test account, 2026-11-16T19:48:54.275Z
 
 1. Meeting placed on the primary calendar
-PASS  first poll records existing meetings without messaging  (5 baseline rows)
-      created primary-calendar event rrvk0i8f0hfvgn1c9tu1290rfk starting 2026-11-14T06:48:26.027Z
-PASS  "New meeting" alert delivered to Telegram  (message 200: "New meeting on your calendar:\nGrader test meeting (live check)\nFri, Nov 13, 10:48 PM PST to Fri, Nov 13, 11:18 PM PST\nConflicts with: Study block")
-PASS  "Meeting in N minutes" alert delivered to Telegram  (message 201: "Meeting in 28 minutes:\nGrader test meeting (live check)\nFri, Nov 13, 10:48 PM PST to Fri, Nov 13, 11:18 PM PST\nAsk me for related emails or job records before it starts.")
+PASS  first poll records existing meetings without messaging  (1 baseline rows)
+      created primary-calendar event jv2pqb0rf2taq56f231quk03p8 starting 2026-11-16T20:16:56.123Z
+PASS  "New meeting" alert delivered to Telegram  (message 232: "New meeting on your calendar:\nGrader test meeting (live check)\nMon, Nov 16, 12:16 PM PST to Mon, Nov 16, 12:46 PM PST")
+PASS  "Meeting in N minutes" alert delivered to Telegram  (message 233: "Meeting in 28 minutes:\nGrader test meeting (live check)\nMon, Nov 16, 12:16 PM PST to Mon, Nov 16, 12:46 PM PST\nAsk me for related emails or job records before it starts.")
 PASS  a further poll repeats neither alert
-      deleted event rrvk0i8f0hfvgn1c9tu1290rfk
+      deleted event jv2pqb0rf2taq56f231quk03p8
 
 2. Draft a reply, do not send
-      source: real inbox message 1a1d64e552285dd3 "Briarmere Systems: Developer Relations Engineer - Product"
-PASS  draft tool reports the Gmail copy  (action gysv85, gmail draft r6745529447767794939)
-PASS  draft is in Gmail Drafts in the source thread  (thread 1a1d64e552285dd3)
+      source: real inbox message 1a1dc4f7fa12ec04 "Dapplecombe Systems: Applied AI Engineer - Platform"
+PASS  draft tool reports the Gmail copy  (action gdjqg7, gmail draft r4978148382557956877)
+PASS  draft is in Gmail Drafts in the source thread  (thread 1a1dc4f7fa12ec04)
 PASS  approval to an unlisted recipient is refused  (Recipient not allowed)
 PASS  Sent is unchanged  (1 sent threads before and after)
-      deleted draft r6745529447767794939
+      deleted draft r4978148382557956877
 
 PASS
