@@ -6,6 +6,16 @@ import { fixtureMail,scriptedClient, fixtureBodies} from '../fixtures/phase2/mod
 import { createSearchClient } from '../../pipeline/src/adapters/research.ts';
 import { cloudText,ModelError } from '../../router/clients.ts';
 
+test('prep keeps valid ordinary queries from a mixed set and never searches the rejected company query',async()=>{
+ const f=await pollFixture([{...fixtureMail,body:fixtureBodies.technical}]);try{
+  const base=f.nim.complete.bind(f.nim);let generated=0;const searched:string[][]=[];
+  const nim=scriptedClient(req=>req.task==='prep_queries'?(generated++,{queries:['Fable interview','Senior software engineer interview preparation','Distributed systems design trade-offs']}):req.task==='prep_notes'?{notes:'Practice system design trade-offs.'}:base(req).then(r=>r.value));
+  await f.run({clients:{...f.options.clients,nim},search:{async searchMany(queries){searched.push(queries);return [[]];}}});
+  assert.equal(generated,1);assert.deepEqual(searched,[['Senior software engineer interview preparation','Distributed systems design trade-offs']]);
+  assert.equal((await f.store.readAll(['journal'])).filter(r=>r.type==='prep_cached').length,1);
+ }finally{await f.close();}
+});
+
 test('actual poll prepares future linked interviews, reuses source cache and includes notes in the interview alert',async()=>{
  const invite={...fixtureMail,body:fixtureBodies.technical+" Compensation $120k. Python technical interview."};
  const event={id:'linked',title:'Fable interview',description:'',start:'2026-11-05T18:00:00Z',end:'2026-11-05T19:00:00Z'};

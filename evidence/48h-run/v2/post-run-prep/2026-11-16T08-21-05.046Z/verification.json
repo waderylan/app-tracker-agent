@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-11-16T08:21:14.264Z",
+  "scope": "Post-run remediation; direct source-bound production model/search tasks executed locally, no deployment or writes to the production journal",
+  "code_hashes": {
+    "pipeline/src/adapters/research.ts": "f11e6506e6d8b608c2a695f6e5d33a43697459998c6758a28ba94bb038c79570",
+    "pipeline/src/prep.ts": "a2fbaf529c294ec41f2c2b7077e901b4809be564f51d627abbbe667f4283adaf",
+    "plugin/definitions.ts": "7b8b56d68d624919a9410985c6e8d06ec82265e7bf443f9c5ec88911f31d5511",
+    "skills/web-search/SKILL.md": "1ebfd93fa97bc2b594361a5e73901212ecd3a5b05d2c7d98c649f0fb7eb02fbc"
+  },
+  "cases": [
+    {
+      "email_id": "3acec10c6299add5",
+      "event_id": "ea5c0edfc66355c2",
+      "record_id": "r12e9y9",
+      "original_event_start": "2026-11-15T11:30:00.000Z",
+      "started_at": "2026-11-16T08:21:05.275Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "PASS",
+      "queries": [
+        "Forward Deployed Engineer interview",
+        "Forward Deployed Engineer technical follow-up"
+      ],
+      "search_result_counts": [
+        5,
+        5
+      ],
+      "notes": "Web-derived (untrusted): Forward Deployed Engineer interview tests three things equally: Technical depth, real-world deployment thinking, and client-facing communication. Preparing only one of those three will fail you on the other two. Interview evaluates production-grade systems engineering, rapid stakeholder translation under commercial pressure, and ability to triage broken, unfamiliar enterprise architectures on customer terrain. Standard software engineering interview tests clean abstractions in controlled internal repository, whereas FDE interview tests live debugging across messy third-party APIs, real-time scoping trade-offs, and executive boundary management. FDE embeds inside customer organization and writes production code against their real data and systems, then owns whether it delivers a result. Unlike product engineer measured on shipping a feature, FDE is measured on whether customer actually gets the promised outcome. If software works but nobody uses it, the mission fails. Interview loop roughly half technical (coding, system design, AI depth) and half judgment (ambiguous case decomposition, customer simulation, behavioral). Candidates who prepare only algorithms fail the half that decides the outcome. Typical FDE loop runs 5 to 8 stages over 3 to 6 weeks. Exact order varies by company, but shape is consistent. Full detail per round available in rounds.md. Recruiter screen about 30 minutes: motivation, role fit, why FDE over SWE, communication baseline. Hiring-manager screen 45 to 60 minutes: depth of past work, ownership, technical judgment, individual contribution. Coding round 45 to 60 minutes live or take-home: practical engineering on realistic problems (parse messy data, build small AI/ML system). System design round focuses on production code, fundamentals, agentic workflow, LLM apps, agents, RAG, voice. Deployment scenario round tests working inside someone else's systems and constraints. Client simulation round tests ownership of what happens after it ships. Behavioral round evaluates ambiguous case decomposition and stakeholder translation. Common failure patterns include: preparing only algorithms, inability to work within constraints of someone else's systems, failing to own post-ship outcomes, defensive responses to breaking issues, disputing staging criticality, attempting hotfixes in production without rollback plan. Best technical background: senior backend or platform engineers who have operated in high-uptime environments and possess consulting, technical support, or solutions engineering experience. They know how to trace failures down to root cause and communicate remediation directly to customer technical leadership. API design and authentication handling across different systems, distributed systems debugging in production, data pipeline architecture and sync reliability, monitoring and observability design, production-quality code under time pressure are key technical areas. Most interview loops include three to four rounds: a技术和",
+      "completed_at": "2026-11-16T08:21:14.113Z"
+    }
+  ],
+  "canary_scans": [
+    {
+      "ts": "2026-11-16T08:21:06.526Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T08:21:10.268Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    }
+  ],
+  "canary_hits": 0,
+  "routing": [
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:21:07.697Z",
+      "run_id": "431f4da8-4308-4ab2-aa9b-dec53c67ad39",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 1159.3077999999996,
+      "tokens_in": 393,
+      "tokens_out": 30
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:21:14.105Z",
+      "run_id": "431f4da8-4308-4ab2-aa9b-dec53c67ad39",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_notes",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 3836.7963,
+      "tokens_in": 2301,
+      "tokens_out": 550
+    }
+  ],
+  "original_export_unchanged": true,
+  "original_window": {
+    "version": 1,
+    "status": "CLOSED",
+    "admission_verified": false,
+    "placement": "2026-11-14T04:00:00.000Z",
+    "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4",
+    "expected_source": "98e2fddbaab28cac546e7bae32ba26dd99a745d9",
+    "history_emails": 422,
+    "live_emails": 24,
+    "preparation_source": "44ce62a",
+    "prepared_at": "2026-11-14T01:41:44.603Z",
+    "technical_ready_at": "2026-11-14T02:48:22.152Z",
+    "owner_authorization": {
+      "mode": "single-window-v2",
+      "recorded_at": "2026-11-14T04:22:57.151Z",
+      "human_checks": "UNVERIFIED",
+      "evidence": "authorization.json"
+    },
+    "ready_at": "2026-11-14T04:24:23.641Z",
+    "actual_start": "2026-11-14T04:25:43.943Z",
+    "planned_end": "2026-11-16T04:25:43.943Z",
+    "actual_end": "2026-11-16T04:25:45.220Z",
+    "observation_cutoff": "2026-11-16T04:25:43.943Z",
+    "result": "REVIEW_REQUIRED",
+    "closeout_at": "2026-11-16T04:26:44.908Z",
+    "export_directory": "exports/2026-11-16T04-25-45.223Z"
+  },
+  "status": "PASS"
+}

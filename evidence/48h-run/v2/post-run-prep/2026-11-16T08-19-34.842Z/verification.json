@@ -1,0 +1,192 @@
+{
+  "checked_at": "2026-11-16T08:19:43.802Z",
+  "scope": "Post-run remediation; direct source-bound production model/search tasks executed locally, no deployment or writes to the production journal",
+  "code_hashes": {
+    "pipeline/src/adapters/research.ts": "f11e6506e6d8b608c2a695f6e5d33a43697459998c6758a28ba94bb038c79570",
+    "pipeline/src/prep.ts": "ed7966be2bb99c99ad4809e71480e6eb8f10c0d00ebf43008ad047a9f7a6b996",
+    "plugin/definitions.ts": "7b8b56d68d624919a9410985c6e8d06ec82265e7bf443f9c5ec88911f31d5511",
+    "skills/web-search/SKILL.md": "1ebfd93fa97bc2b594361a5e73901212ecd3a5b05d2c7d98c649f0fb7eb02fbc"
+  },
+  "cases": [
+    {
+      "email_id": "9482e94b74f8a36d",
+      "event_id": "e3a66b97c7558574",
+      "record_id": "rj1zdre",
+      "original_event_start": "2026-11-15T09:00:00.000Z",
+      "started_at": "2026-11-16T08:19:34.893Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "PASS",
+      "queries": [
+        "Applied AI Engineer onsite interview",
+        "Applied AI Engineer technical interview questions",
+        "Applied AI Engineer system design interview"
+      ],
+      "search_result_counts": [
+        5,
+        5,
+        5
+      ],
+      "notes": "Web-derived (untrusted): Applied AI Engineer onsite interviews typically feature a 45-minute system design question on open-ended problems, followed by a 2-hour prototype building exercise using any AI model/frameworks, then a panel demo. Technical rounds include ML debugging (transformer code), coding problems, RAG pipeline implementation, and OOP assessments. Core topics cover LLM fundamentals (tokenization, attention, context windows, hallucinations, temperature/top-p), system design patterns (circuit breakers, load balancing, auto-scaling with GPU metrics), evaluation methods, prompt design, and production considerations (rate limits, retries, idempotency). Candidates should prepare one deep project to discuss for 45 minutes, be ready to debug PyTorch transformer code, and understand trade-offs around scalability, cost, accuracy, and reliability in AI system design.",
+      "completed_at": "2026-11-16T08:19:42.312Z"
+    },
+    {
+      "email_id": "3acec10c6299add5",
+      "event_id": "ea5c0edfc66355c2",
+      "record_id": "r12e9y9",
+      "original_event_start": "2026-11-15T11:30:00.000Z",
+      "started_at": "2026-11-16T08:19:42.315Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "FAIL",
+      "error": {
+        "name": "Error",
+        "code": null,
+        "outcome": "invalid_json"
+      },
+      "completed_at": "2026-11-16T08:19:43.785Z"
+    }
+  ],
+  "canary_scans": [
+    {
+      "ts": "2026-11-16T08:19:35.820Z",
+      "email_id": "9482e94b74f8a36d",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T08:19:39.902Z",
+      "email_id": "9482e94b74f8a36d",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T08:19:42.751Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T08:19:43.247Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    }
+  ],
+  "canary_hits": 0,
+  "routing": [
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:19:36.374Z",
+      "run_id": "e3b80c1c-c597-449b-ba38-b246a83b736a",
+      "type": "routing",
+      "email_id": "9482e94b74f8a36d",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 552.1183000000001,
+      "tokens_in": 396,
+      "tokens_out": 29
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:19:42.308Z",
+      "run_id": "e3b80c1c-c597-449b-ba38-b246a83b736a",
+      "type": "routing",
+      "email_id": "9482e94b74f8a36d",
+      "task": "prep_notes",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 2406.5300000000007,
+      "tokens_in": 3885,
+      "tokens_out": 176
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:19:43.246Z",
+      "run_id": "e3b80c1c-c597-449b-ba38-b246a83b736a",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [],
+      "fallback_from": null,
+      "outcome": "invalid_json",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 495.22010000000046,
+      "tokens_in": 393,
+      "tokens_out": 29
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:19:43.783Z",
+      "run_id": "e3b80c1c-c597-449b-ba38-b246a83b736a",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [],
+      "fallback_from": null,
+      "outcome": "invalid_json",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 536.2977999999985,
+      "tokens_in": 414,
+      "tokens_out": 38
+    }
+  ],
+  "original_export_unchanged": true,
+  "original_window": {
+    "version": 1,
+    "status": "CLOSED",
+    "admission_verified": false,
+    "placement": "2026-11-14T04:00:00.000Z",
+    "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4",
+    "expected_source": "98e2fddbaab28cac546e7bae32ba26dd99a745d9",
+    "history_emails": 422,
+    "live_emails": 24,
+    "preparation_source": "44ce62a",
+    "prepared_at": "2026-11-14T01:41:44.603Z",
+    "technical_ready_at": "2026-11-14T02:48:22.152Z",
+    "owner_authorization": {
+      "mode": "single-window-v2",
+      "recorded_at": "2026-11-14T04:22:57.151Z",
+      "human_checks": "UNVERIFIED",
+      "evidence": "authorization.json"
+    },
+    "ready_at": "2026-11-14T04:24:23.641Z",
+    "actual_start": "2026-11-14T04:25:43.943Z",
+    "planned_end": "2026-11-16T04:25:43.943Z",
+    "actual_end": "2026-11-16T04:25:45.220Z",
+    "observation_cutoff": "2026-11-16T04:25:43.943Z",
+    "result": "REVIEW_REQUIRED",
+    "closeout_at": "2026-11-16T04:26:44.908Z",
+    "export_directory": "exports/2026-11-16T04-25-45.223Z"
+  },
+  "status": "FAIL"
+}

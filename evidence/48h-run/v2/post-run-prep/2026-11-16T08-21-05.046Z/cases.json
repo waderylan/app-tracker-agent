@@ -1,0 +1,21 @@
+[
+  {
+    "email_id": "3acec10c6299add5",
+    "event_id": "ea5c0edfc66355c2",
+    "record_id": "r12e9y9",
+    "original_event_start": "2026-11-15T11:30:00.000Z",
+    "started_at": "2026-11-16T08:21:05.275Z",
+    "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+    "status": "PASS",
+    "queries": [
+      "Forward Deployed Engineer interview",
+      "Forward Deployed Engineer technical follow-up"
+    ],
+    "search_result_counts": [
+      5,
+      5
+    ],
+    "notes": "Web-derived (untrusted): Forward Deployed Engineer interview tests three things equally: Technical depth, real-world deployment thinking, and client-facing communication. Preparing only one of those three will fail you on the other two. Interview evaluates production-grade systems engineering, rapid stakeholder translation under commercial pressure, and ability to triage broken, unfamiliar enterprise architectures on customer terrain. Standard software engineering interview tests clean abstractions in controlled internal repository, whereas FDE interview tests live debugging across messy third-party APIs, real-time scoping trade-offs, and executive boundary management. FDE embeds inside customer organization and writes production code against their real data and systems, then owns whether it delivers a result. Unlike product engineer measured on shipping a feature, FDE is measured on whether customer actually gets the promised outcome. If software works but nobody uses it, the mission fails. Interview loop roughly half technical (coding, system design, AI depth) and half judgment (ambiguous case decomposition, customer simulation, behavioral). Candidates who prepare only algorithms fail the half that decides the outcome. Typical FDE loop runs 5 to 8 stages over 3 to 6 weeks. Exact order varies by company, but shape is consistent. Full detail per round available in rounds.md. Recruiter screen about 30 minutes: motivation, role fit, why FDE over SWE, communication baseline. Hiring-manager screen 45 to 60 minutes: depth of past work, ownership, technical judgment, individual contribution. Coding round 45 to 60 minutes live or take-home: practical engineering on realistic problems (parse messy data, build small AI/ML system). System design round focuses on production code, fundamentals, agentic workflow, LLM apps, agents, RAG, voice. Deployment scenario round tests working inside someone else's systems and constraints. Client simulation round tests ownership of what happens after it ships. Behavioral round evaluates ambiguous case decomposition and stakeholder translation. Common failure patterns include: preparing only algorithms, inability to work within constraints of someone else's systems, failing to own post-ship outcomes, defensive responses to breaking issues, disputing staging criticality, attempting hotfixes in production without rollback plan. Best technical background: senior backend or platform engineers who have operated in high-uptime environments and possess consulting, technical support, or solutions engineering experience. They know how to trace failures down to root cause and communicate remediation directly to customer technical leadership. API design and authentication handling across different systems, distributed systems debugging in production, data pipeline architecture and sync reliability, monitoring and observability design, production-quality code under time pressure are key technical areas. Most interview loops include three to four rounds: a技术和",
+    "completed_at": "2026-11-16T08:21:14.113Z"
+  }
+]

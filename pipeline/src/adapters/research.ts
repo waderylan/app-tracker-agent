@@ -6,12 +6,11 @@ import { acquirePollLock } from '../core/lock.ts';
 import { redact } from '../core/redaction.ts';
 import { boundedJson,cached,saveCache } from './weather.ts';
 
-const vocabulary=new Set(('python go golang typescript javascript java c c++ c# rust ruby swift kotlin scala sql r matlab julia bash powershell html css react vue angular svelte next.js node.js node express fastapi flask django spring rails .net dotnet kafka postgres postgresql mysql sqlite mongodb redis dynamodb elasticsearch pytorch tensorflow keras hugging face transformers transformer rag retrieval augmented generation vector database databases embeddings llm nlp ai ml machine learning deep neural networks distributed systems docker kubernetes aws azure gcp cloud linux git github cicd ci cd grpc rest graphql websocket websockets tcp http https algorithms algorithm data structures system design coding behavioral technical recruiter screen interview interviews preparation prep practice questions fundamentals basics tutorial examples patterns testing concurrency transactions optimization security architecture deployment performance debugging statistics probability linear algebra computer vision sentiment classification reinforcement fine tuning finetuning evaluation agents agent tools integration orchestration openai langchain llamaindex faiss chroma pinecone weaviate qdrant numpy pandas scikit-learn scipy spark airflow dbt snowflake bigquery redshift s3 ec2 lambda terraform ansible prometheus grafana rust async await oauth jwt encryption for with and in on of to the an a assessment onsite take home work trial new grad').split(' '));
 export function validQuery(query:string,maxLength:number,blockedTerms:string[]=[]) {
  if(typeof query!=='string'||!query.trim()||query.length>Math.min(200,maxLength)||/[\r\n\[\]@:$=<>]/.test(query)||redact('0000000000000000',query).text!==query)return false;
  const text=query.toLowerCase().trim();
  if(blockedTerms.some(term=>term.trim()&&text.includes(term.toLowerCase())))return false;
- const words=text.split(/\s+/);return words.every(word=>vocabulary.has(word))&&words.some(word=>!['for','with','and','in','on','of','to','the','an','a'].includes(word));
+ return /[\p{L}\p{N}]/u.test(text);
 }
 export function createSearchClient(options:{config:any;apiKey:string;caller:'plugin'|'poll';clock?:{now():Date};fetch?:typeof fetch;blockedTerms?:()=>Promise<string[]>}) {
  const {config}=options,time=options.clock ?? clock(),store=jsonl(config.paths.bucketDir),dir=join(config.paths.stateDir,'research-cache');

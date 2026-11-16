@@ -1,0 +1,17 @@
+[
+  {
+    "email_id": "3acec10c6299add5",
+    "event_id": "ea5c0edfc66355c2",
+    "record_id": "r12e9y9",
+    "original_event_start": "2026-11-15T11:30:00.000Z",
+    "started_at": "2026-11-16T08:20:08.348Z",
+    "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+    "status": "FAIL",
+    "error": {
+      "name": "Error",
+      "code": null,
+      "outcome": "invalid_json"
+    },
+    "completed_at": "2026-11-16T08:20:10.168Z"
+  }
+]

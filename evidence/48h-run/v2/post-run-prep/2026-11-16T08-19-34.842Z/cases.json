@@ -1,0 +1,38 @@
+[
+  {
+    "email_id": "9482e94b74f8a36d",
+    "event_id": "e3a66b97c7558574",
+    "record_id": "rj1zdre",
+    "original_event_start": "2026-11-15T09:00:00.000Z",
+    "started_at": "2026-11-16T08:19:34.893Z",
+    "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+    "status": "PASS",
+    "queries": [
+      "Applied AI Engineer onsite interview",
+      "Applied AI Engineer technical interview questions",
+      "Applied AI Engineer system design interview"
+    ],
+    "search_result_counts": [
+      5,
+      5,
+      5
+    ],
+    "notes": "Web-derived (untrusted): Applied AI Engineer onsite interviews typically feature a 45-minute system design question on open-ended problems, followed by a 2-hour prototype building exercise using any AI model/frameworks, then a panel demo. Technical rounds include ML debugging (transformer code), coding problems, RAG pipeline implementation, and OOP assessments. Core topics cover LLM fundamentals (tokenization, attention, context windows, hallucinations, temperature/top-p), system design patterns (circuit breakers, load balancing, auto-scaling with GPU metrics), evaluation methods, prompt design, and production considerations (rate limits, retries, idempotency). Candidates should prepare one deep project to discuss for 45 minutes, be ready to debug PyTorch transformer code, and understand trade-offs around scalability, cost, accuracy, and reliability in AI system design.",
+    "completed_at": "2026-11-16T08:19:42.312Z"
+  },
+  {
+    "email_id": "3acec10c6299add5",
+    "event_id": "ea5c0edfc66355c2",
+    "record_id": "r12e9y9",
+    "original_event_start": "2026-11-15T11:30:00.000Z",
+    "started_at": "2026-11-16T08:19:42.315Z",
+    "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+    "status": "FAIL",
+    "error": {
+      "name": "Error",
+      "code": null,
+      "outcome": "invalid_json"
+    },
+    "completed_at": "2026-11-16T08:19:43.785Z"
+  }
+]

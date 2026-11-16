@@ -27,3 +27,5 @@
 - Second Telegram identity, independent shared-user access and attended approval/write checks remain UNVERIFIED. Backup-model alias equivalence remains UNVERIFIED. No application approval was fabricated.
 - Repairs continue the same owner-authorized run. Export success does not establish uninterrupted continuity or complete the Phase 6 grading gate.
 - Runtime and grader access remain running. No merge, push, secret rotation, mailbox reset or PROCESS_LOG edit performed.
+
+- Current interview-prep remediation: both affected sources produce notes in real-provider post-run checks on November 16. [Repair results](phase6-run-v2-prep-repair.md) record the actual execution times and source-bound verification. These results are separate from the original closed-window measurements; the cloud deployment is unchanged.

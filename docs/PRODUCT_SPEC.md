@@ -2,7 +2,7 @@
 
 Job-search tracker assistant on OpenClaw, deployed on Google Cloud Run Instances, delivered over Telegram. Persona: William Ryan, fictional (`PERSONA.md`). Test data and simulator: `SIMULATOR_SPEC.md`. Assignment text: `assignment/Assignment_3_Description.md`.
 
-Status as of 2026-11-14: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
+Status as of 2026-11-16: decisions are locked except section 13 and the rows marked U or P in Appendix A. Section 0.1 lists the decisions made without the owner. This document can still grow; changes follow `AGENTS.md` "Changing scope". The current deployed phase, resources and operating procedures are authoritative in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tags used in this document:
 
@@ -156,6 +156,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L73 | Local read-only per-email evidence viewer | SIMULATOR_SPEC 16 |
 | L74 | Record model-output rejection per feature separately from overall pipeline health | 12.3 |
 | L75 | Grader-facing checks: every timed meeting on the test or primary calendar alerts when added and 30 minutes before; `email_draft` also saves a Gmail draft (`gmail.compose`); the send allowlist is checked at approval only; agent email access stays job-only (A42) | 3.5, 3.6, 3.7, 8.4 |
+| L76 | Remove the fixed search-query vocabulary; allow ordinary role and interview-preparation wording while retaining private-data checks and query caps | 10.5 |
 
 ## 1. Overview
 
@@ -1038,7 +1039,7 @@ Anything outside the keys or bounds is rejected by the tool.
 | calendar | `calendar_list`, `calendar_propose` | Snapshot read; proposals gated (A1) |
 | email | `email_list`, `email_get`, `email_draft` | Redacted reads; draft gated; send only by `/jobapprove` |
 | job-tracker | `jobs_list`, `jobs_get`, `jobs_stats`, `kb_propose` | Records, statuses, stats, preferences |
-| web search | `research_search` (custom plugin tool over Tavily; A31) | Queries limited to technologies and interview types; no page-fetch tool |
+| web search | `research_search` (custom plugin tool over Tavily; A31) | Role, technology and interview preparation under L76; no page-fetch tool |
 | weather | `weather_forecast` (custom plugin tool) | Open-Meteo (A32) |
 
 Five skills satisfy the four-skill floor even if one is rejected. The email skill's integration with Gmail is shown by the demo path: read, draft, `/jobapprove`, send.
@@ -1098,13 +1099,13 @@ Tool list stays short for speed on the local fallback (Deployment Reference note
 - API (V, docs.tavily.com): `POST https://api.tavily.com/search` with `Authorization: Bearer <key>` and body fields `query`, `search_depth`, `max_results`, `include_usage`. The response has `results[]` (`title`, `url`, `content`, `score`), `response_time`, `usage`, and `request_id`. A 429 carries `Retry-After`. 432 is a key or plan limit and 433 a pay-as-you-go limit; neither is retried automatically.
 - Used: `search_depth: "basic"` (1 credit), `max_results: 5`, `include_usage: true`. Not used: Extract (equivalent to the blocked page fetch), `include_raw_content`, `include_answer`, and `auto_parameters` (can upgrade a call to 2 credits).
 - Key in Secret Manager. The free plan gives 1,000 credits per month with no card (V). Tavily's FAQ says students can request free access from support.
-- Queries cover (a) skills and technologies in a posting and (b) the interview type at the current stage. Company names are never searched (fictional). No email text, name, or address appears in a query: the tool bounds query length and rejects strings that match the redaction patterns.
+- L76, owner instruction on 2026-11-16: queries cover skills, technologies, role and interview preparation using ordinary wording; there is no fixed word list. Instructions exclude email text, names and company names. The tool bounds query length, rejects contact/URL/redaction-token patterns and blocks configured person/company terms. Prep discards invalid candidate queries and continues with at least two valid queries; otherwise it retries under the existing writing-task limit. Arbitrary free text is no longer mechanically confined to technology vocabulary; names or private prose outside those checks remain residual risk.
 - Caps (config): at most 4 queries per prep note, 3 per agent tool call, 60 per day. A call past a cap is refused and logged.
 - Results are trimmed to title, URL, and a length-capped snippet before they reach the agent or a NIM prompt. Prep notes stored in the journal are labeled web-derived (R15). `group:web` is denied explicitly (section 8.2).
 - Search log: every call appends one line to a search stream (section 4.6) with `ts`, `run_id`, `caller` (`poll` or `plugin`), `query`, `depth`, `result_count`, `credits`, `latency_ms`, and `outcome`. The log holds no email content.
 - Prep notes (A11): when `poll` processes an `invite` for a future event, NIM proposes 2-4 queries (technologies in the posting, interview type for the stage), the search client runs them, NIM summarizes, and the result is cached in the journal as `prep_cached`. Routing tasks `prep_queries` and `prep_notes` route to NIM. An interview alert at T-30 reads from the cache. The pipeline calls the same client; the agent uses `research_search`. Seeding generates no prep notes for past events. The client keeps a 24-hour local query cache so replays do not respend credits.
 - Credit estimate at basic depth, 1 credit per call: about 8 invites in the 48-hour window x 4 queries is about 32 credits; agent requests during the window, the demo, and checks about 60; phase-0 and cloud probes about 20; unit tests use a mock. The total is about 110-150 credits against 1,000 per month, so even 2-credit advanced calls would fit.
-- Privacy and terms (V, tavily.com/privacy, tavily.com/terms): Tavily may use query data to improve its responses, retain it for an unspecified period, and share it with third-party search index providers. The terms limit use to internal business purposes and bar automated decisions with significant adverse impact in employment areas; this tool makes no decision about any person. The FAQ claims zero data retention, which conflicts with the privacy policy (open question 17). Queries therefore carry technology terms only.
+- Privacy and terms (V, tavily.com/privacy, tavily.com/terms): Tavily may use query data to improve its responses, retain it for an unspecified period, and share it with third-party search index providers. The terms limit use to internal business purposes and bar automated decisions with significant adverse impact in employment areas; this tool makes no decision about any person. The FAQ claims zero data retention, which conflicts with the privacy policy (open question 17). Queries follow the L76 constraints above.
 - Not confirmed: which key type a free account receives and its rate limit (development keys are 100 requests per minute and production keys 1,000, V); the text of the Acceptable Use Policy.
 
 ### 10.6 Weather
@@ -1325,7 +1326,7 @@ Priority order.
 14. Effective-tool inspection is resolved by tools.effective; section 8.2.
 15. Whether Open-Meteo's free non-commercial terms cover this server-side personal use (section 10.6, P). Fallback: cached forecast, or another keyless provider.
 16. Backlog: Gemma span-based redaction; network-capture leak test; agent-turn failover hook if logs suffice.
-17. Tavily: its FAQ claims zero data retention while its privacy policy describes query retention and sharing with third-party index providers. Ask Tavily support, or accept that queries carry technology terms only. Also open: the Acceptable Use Policy text and the free key's rate limit (section 10.5).
+17. Tavily: its FAQ claims zero data retention while its privacy policy describes query retention and sharing with third-party index providers. Query controls and residual risks follow L76 in section 10.5. Also open: the Acceptable Use Policy text and the free key's rate limit (section 10.5).
 18. Jev evaluate shape and observed pricing are resolved (F70); billing/credit-exhaustion behavior remains U (F71).
 19. Whether the Jev gate passes (T2 bars) and whether its probabilities are calibrated (A53). The answer decides the primary classifier and the escalation rule, and is recorded in this spec.
 20. Configurable SIGTERM grace on Instances (F68).

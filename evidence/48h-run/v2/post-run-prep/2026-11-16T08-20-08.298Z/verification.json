@@ -1,0 +1,113 @@
+{
+  "checked_at": "2026-11-16T08:20:10.185Z",
+  "scope": "Post-run remediation; direct source-bound production model/search tasks executed locally, no deployment or writes to the production journal",
+  "code_hashes": {
+    "pipeline/src/adapters/research.ts": "f11e6506e6d8b608c2a695f6e5d33a43697459998c6758a28ba94bb038c79570",
+    "pipeline/src/prep.ts": "ed7966be2bb99c99ad4809e71480e6eb8f10c0d00ebf43008ad047a9f7a6b996",
+    "plugin/definitions.ts": "7b8b56d68d624919a9410985c6e8d06ec82265e7bf443f9c5ec88911f31d5511",
+    "skills/web-search/SKILL.md": "1ebfd93fa97bc2b594361a5e73901212ecd3a5b05d2c7d98c649f0fb7eb02fbc"
+  },
+  "cases": [
+    {
+      "email_id": "3acec10c6299add5",
+      "event_id": "ea5c0edfc66355c2",
+      "record_id": "r12e9y9",
+      "original_event_start": "2026-11-15T11:30:00.000Z",
+      "started_at": "2026-11-16T08:20:08.348Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "FAIL",
+      "error": {
+        "name": "Error",
+        "code": null,
+        "outcome": "invalid_json"
+      },
+      "completed_at": "2026-11-16T08:20:10.168Z"
+    }
+  ],
+  "canary_scans": [
+    {
+      "ts": "2026-11-16T08:20:08.947Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T08:20:09.545Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    }
+  ],
+  "canary_hits": 0,
+  "routing": [
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:20:09.543Z",
+      "run_id": "66bf054b-5d29-429b-a8c4-c4090968ae97",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [],
+      "fallback_from": null,
+      "outcome": "invalid_json",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 585.441,
+      "tokens_in": 393,
+      "tokens_out": 39
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T08:20:10.157Z",
+      "run_id": "66bf054b-5d29-429b-a8c4-c4090968ae97",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [],
+      "fallback_from": null,
+      "outcome": "invalid_json",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 611.3499000000002,
+      "tokens_in": 414,
+      "tokens_out": 37
+    }
+  ],
+  "original_export_unchanged": true,
+  "original_window": {
+    "version": 1,
+    "status": "CLOSED",
+    "admission_verified": false,
+    "placement": "2026-11-14T04:00:00.000Z",
+    "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4",
+    "expected_source": "98e2fddbaab28cac546e7bae32ba26dd99a745d9",
+    "history_emails": 422,
+    "live_emails": 24,
+    "preparation_source": "44ce62a",
+    "prepared_at": "2026-11-14T01:41:44.603Z",
+    "technical_ready_at": "2026-11-14T02:48:22.152Z",
+    "owner_authorization": {
+      "mode": "single-window-v2",
+      "recorded_at": "2026-11-14T04:22:57.151Z",
+      "human_checks": "UNVERIFIED",
+      "evidence": "authorization.json"
+    },
+    "ready_at": "2026-11-14T04:24:23.641Z",
+    "actual_start": "2026-11-14T04:25:43.943Z",
+    "planned_end": "2026-11-16T04:25:43.943Z",
+    "actual_end": "2026-11-16T04:25:45.220Z",
+    "observation_cutoff": "2026-11-16T04:25:43.943Z",
+    "result": "REVIEW_REQUIRED",
+    "closeout_at": "2026-11-16T04:26:44.908Z",
+    "export_directory": "exports/2026-11-16T04-25-45.223Z"
+  },
+  "status": "FAIL"
+}

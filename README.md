@@ -21,7 +21,7 @@ Five skills in [skills/](skills/), each backed by tools written for this project
 | --- | --- | --- |
 | [calendar](skills/calendar/SKILL.md) | Own Google OAuth client and sign-in for the test account through `gog`; reads the test and primary calendars; creates events only after `/jobapprove` | Morning briefing schedule and free blocks, meeting and interview alerts, conflict checks, interview proposals |
 | [email](skills/email/SKILL.md) | Same OAuth client; job-only reads; redaction of names, addresses and amounts; drafts saved to Gmail Drafts; sending only through the human approval gate with a recipient allowlist | Email triage and classification, briefing and recap, urgent-email and deadline alerts, reply and follow-up drafts |
-| [web-search](skills/web-search/SKILL.md) | Own Tavily API key; technology vocabulary only, no names or email text in queries; daily caps; cited, untrusted snippets | Interview prep notes attached to interview alerts |
+| [web-search](skills/web-search/SKILL.md) | Own Tavily API key; ordinary role/technology interview queries, no names or email text; daily caps; cited, untrusted snippets | Interview prep notes attached to interview alerts |
 | [job-tracker](skills/job-tracker/SKILL.md) | Own job-record store built from email; status history, funnel statistics, owner preferences with `/forget` | Briefing and recap, `/jobstatus`, statistics questions |
 | [weather](skills/weather/SKILL.md) | Open-Meteo client with a daily Los Angeles cache | Morning briefing |
 

@@ -1,5 +1,13 @@
 # WORK
 
+## Targeted post-run interview-prep repair: November 16, 2026
+
+- Owner requests removal of the fixed search-word vocabulary, reruns of the two affected prep sources, a report update and a commit; hold other fixes. Existing scope: P6-2, PRODUCT_SPEC 10.5. No new feature or scope item.
+- Allowed paths: pipeline/src/adapters/research.ts, pipeline/src/prep.ts, plugin/definitions.ts, skills/web-search/SKILL.md, tests/phase3/tools-search.test.ts, tests/prep/, docs/PRODUCT_SPEC.md, README.md, security/AUDIT.md, WORK.md, reports/phase6-run-v2*.md, evidence/checks/run-v2-prep-*, and evidence/48h-run/v2/post-run-prep/. Private source mail and drivers remain in scratch/run-v2-prep/.
+- Record L76 in the owning spec first. Remove vocabulary membership checks and role-word exclusions; retain JSON schema, bounded length, contact/URL/redaction-token checks, blocked names/companies, query caps, untrusted-result handling and approval gates.
+- Acceptance: ordinary interview/role vocabulary succeeds while private queries remain blocked; real existing-source query/search/note reruns record actual UTC time and source identity. Reruns are post-run remediation and never injected into the closed window, original journal or frozen export. Preserve original failed attempts, bounds and export hashes. Commit only this repair and its evidence; no unrelated fixes.
+- Live diagnosis: after vocabulary removal, one source completes; the other generates a company-specific query alongside valid generic queries. Discard invalid candidates and continue when two remain, using the existing retry limit otherwise. Add a focused prep regression and rerun only the remaining source; preserve both diagnostic attempts.
+
 ## V2 grader-announcement redeployment: owner authorization November 14, 2026 UTC
 
 - Request: deploy the two commits from phase/6-grader-checks (4317a38, afe5248) because graders released new checks after v2 started. The owner explicitly permits this redeployment within the same v2 window. Preserve the actual start, fixed end, simulator identity, delivery receipts, journal, learned memory and completed work; no replacement, reseed, clock extension, merge or push.
@@ -1877,3 +1885,5 @@ Phase 1 is complete and merged into `main`. Future phase branches use the curren
 - V2-E closeout 2026-11-16T04:26:44.912Z: REVIEW_REQUIRED; bounded export exports/2026-11-16T04-25-45.223Z; 16 observed poll gaps. Human checks remain unverified. See reports/phase6-run-v2.md.
 
 - V2 final owner acceptance 2026-11-16T08:00:56.817Z: live delivery/processing and scheduled reports PASS with executable export evidence. Read-only privacy review distinguishes local journal canaries from retained agent transcript scan (zero hits); original automated REVIEW_REQUIRED, coverage gaps, failures and unverified outgoing scan completeness remain unchanged. See reports/phase6-run-v2.md and evidence/48h-run/v2/closeout-privacy-review.json.
+
+- Targeted prep review: PASS, 2026-11-16T08:21:57.958Z. Both original sources produce notes with five successful real searches and zero outgoing canary hits. Query/privacy and prep regressions pass. All 42 original export hashes and the complete closed-window manifest are unchanged. [Current repair results](reports/phase6-run-v2-prep-repair.md). Source code only; no deployment, production journal/cache write, send, calendar change, new window or unrelated fix.
