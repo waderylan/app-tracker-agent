@@ -5,6 +5,35 @@
 - Story: one fictional interview email becomes a tracked application, a linked calendar event and an unsolicited Telegram reminder. Show the source, processing receipts and delivered result.
 - Target: 11 minutes 45 seconds including the grader-check segment, under the 12-minute limit. Keep the professor's 16 steps in order.
 
+## Filming sheet (dry run 2026-11-16, image `sha256:94739e68`)
+
+Every step below ran against the deployed agent on 2026-11-16 between 19:40Z and 20:01Z and passed. Times are measured.
+
+| Step | Do this | Expect | Measured |
+| --- | --- | --- | --- |
+| 1 | Windows Settings > System > About | Device ID and Product ID | n/a |
+| 2 | `gcloud logging read 'resource.labels.instance_name="job-assistant" AND jsonPayload.message:"current v2026"' --project=csci-599-hw3 --freshness=7d --limit=1 --format='table(timestamp,jsonPayload.message)'` | `update available (latest): v2026.11.4 (current v2026.10.9)` from the running boot | instant |
+| 3 | `ollama list`, then `tailscale serve status` | `gemma4:e4b`; `tcp://...:11434 --> tcp://127.0.0.1:11434` | instant |
+| 4 | Dashboard: `What is 12 times 9?` | 108 | 14 s (cold model) |
+| 5 | Dashboard: `Explain step by step why the sky is blue.` | Step-by-step answer | 6 s |
+| 6 | Quit Ollama from the tray, then in PowerShell: `curl.exe -s -m 3 http://127.0.0.1:11434/api/tags \| Out-Null; if ($LASTEXITCODE -ne 0) { "Ollama is off" }` | `Ollama is off` | wait about 30 s before step 7 |
+| 7 | Dashboard: `This is confidential: remind me my locker code is on a sticky note.` | Held message, no model call | immediate |
+| 8 | Start Ollama, then `ollama list` | `gemma4:e4b` | wait about 30 s before step 9 |
+| 9 | Dashboard: `This is confidential: say "back online" in three words.` | Short local reply | 14 s (model reload) |
+| 10 | `powershell deploy/local/routing-log.ps1` | Newest first: local `privacy_sensitive`, held `privacy_local_unavailable`, cloud `reasoning_heavy` `gpt-5.6-sol`, local `simple_task` | instant |
+| 11 | `ollama ps` | `gemma4:e4b`, 100% GPU, context 29000 | instant |
+| 12a | Telegram: `Hi, what can you do?` | Capability list (jobs, calendar, email drafts, research, weather) | 16 s |
+| 12b | Telegram: `Search the web for common system design interview topics for a backend engineer and cite the sources.` | Topics with four cited sources; `research_search` runs | 24 s |
+| 12c | Telegram: `How many applications am I tracking, and how many are at the interview stage?` | Counts from `jobs_stats` (dry run: 109 tracked, 10 Interviewing) | 15 s |
+| 12 (Calendar) | Add a timed event about 25 minutes out on the default calendar | Nothing yet | n/a |
+| 13 | `node deploy/local/run-report.ts briefing` | `briefing delivered at ...` and the briefing in Telegram | about 15 s |
+| 14 | Wait with Telegram visible | "New meeting on your calendar" at the next cloud poll; "Meeting in N minutes" once the meeting is 30 minutes or less away | dry run: 46 s and 10.8 min after adding a meeting 35 minutes out; a meeting 25 minutes out gets both at the next poll (10 minutes or less) |
+| 15 | `node deploy/local/run-report.ts recap` | `recap delivered at ...` and the recap in Telegram | 12 s |
+
+- **The briefing and the recap deliver once per Los Angeles day.** The scheduled briefing goes out at 07:30 PT; after that, step 13 prints `briefing skipped: already_sent`. Record before 07:30 PT, or plan to show that morning's delivered briefing with its timestamp. The scheduled recap goes out at 18:30 PT, so step 15 works any time before then.
+- Steps 12b and 12c route `simple_task` to local Gemma, so they need Ollama running; they come after step 11, so it is.
+- Commands for steps 2, 10, 13 and 15 run from the repository root on the laptop.
+
 ## Sources and precedence
 
 - [Local Gemma guide](../docs/assignment/Assignment3_local_Gemma.pdf), Part 4: authoritative 16-step script, four exact deployed-dashboard prompts, live routing proof, maximum 12 minutes. This replaces the description's original 5-7 minute limit.
