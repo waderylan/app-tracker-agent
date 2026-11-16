@@ -1,0 +1,362 @@
+{
+  "checked_at": "2026-11-16T17:19:49.233Z",
+  "scope": "Post-run remediation; direct source-bound production model/search tasks executed locally, no deployment or writes to the production journal",
+  "code_hashes": {
+    "pipeline/src/adapters/research.ts": "f11e6506e6d8b608c2a695f6e5d33a43697459998c6758a28ba94bb038c79570",
+    "pipeline/src/prep.ts": "a2fbaf529c294ec41f2c2b7077e901b4809be564f51d627abbbe667f4283adaf",
+    "plugin/definitions.ts": "7b8b56d68d624919a9410985c6e8d06ec82265e7bf443f9c5ec88911f31d5511",
+    "skills/web-search/SKILL.md": "1ebfd93fa97bc2b594361a5e73901212ecd3a5b05d2c7d98c649f0fb7eb02fbc"
+  },
+  "cases": [
+    {
+      "email_id": "52a77dd882fbbae8",
+      "event_id": "e83981fe79e47005",
+      "record_id": "raveh94",
+      "original_event_start": "2026-11-15T12:00:00.000Z",
+      "started_at": "2026-11-16T17:19:10.055Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "PASS",
+      "queries": [
+        "Software Engineer onsite interview",
+        "software engineering technical interview",
+        "systems design interview software engineer",
+        "coding interview software engineer"
+      ],
+      "search_result_counts": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "notes": "Web-derived (untrusted): Onsite stage typically includes multiple rounds (coding, system design, behavioral) lasting a few hours. Common formats involve whiteboard exercises for algorithm or system design problems, or coding on a personal laptop. Recruiter coordination is needed to confirm round types. Research recent onsite questions via Blind or Leetcode discussion channels. Review top-frequency questions using company-specific question banks. System design interviews evaluate scalability, load balancing, database sharding, caching, availability, and fault tolerance. Practice explaining thought process clearly, ask clarifying questions, and structure solutions with plan-implement-review steps. Coding practice should cover algorithms, Big O notation, memory management, and networking fundamentals. Behavioral questions assess problem-solving approach and real-world challenges. Prepare by practicing coding challenges, reviewing system design concepts, and preparing for both technical and scenario-based questions.",
+      "completed_at": "2026-11-16T17:19:21.931Z"
+    },
+    {
+      "email_id": "6f152221397e9deb",
+      "event_id": "e0098e263a895dee",
+      "record_id": "rbb3k94",
+      "original_event_start": "2026-11-14T11:00:00.000Z",
+      "started_at": "2026-11-16T17:19:21.935Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "PASS",
+      "queries": [
+        "Applied AI Engineer technical interview",
+        "Applied AI Engineer LLM deployment",
+        "Applied AI Engineer AI system design"
+      ],
+      "search_result_counts": [
+        5,
+        5,
+        5
+      ],
+      "notes": "Web-derived (untrusted): Applied AI Engineer interviews combine software engineering, LLM application design, evaluation, and production system questions. Core LLM fundamentals include tokenization, transformer attention, context windows, hallucination causes, and temperature/top-p effects. Key technology stacks cover LLM providers (OpenAI, Anthropic, Google Gemini, Llama, Mistral), orchestration frameworks (LangChain, LangGraph, CrewAI, AutoGen), vector databases (Pinecone, Weaviate, Qdrant, Chroma, pgvector), evaluation tools (RAGAS, PromptFoo, LLM-as-judge pipelines), and infrastructure (Docker, Kubernetes, AWS/GCP/Azure CI/CD). System design focuses on latency, cost, and failure modes at production scale, including batch jobs, circuit breakers (three states with fallback), load balancing with GPU-aware metrics and cold-start latency, and auto-scaling. Evaluation rigor is a critical differentiator; candidates should demonstrate experience with evaluation frameworks, error analysis, and monitoring/observability (LangSmith, Arize). Interview formats typically include technical screens (practical Python, API-shaped problems), coding, retrieval/RAG depth, enterprise deployment design, customer scenario rounds, and values alignment. Practical topics include RAG, agents, tool use, structured output, API integration, data pipelines, and judgment about model trust boundaries.",
+      "completed_at": "2026-11-16T17:19:31.190Z"
+    },
+    {
+      "email_id": "9482e94b74f8a36d",
+      "event_id": "e3a66b97c7558574",
+      "record_id": "rj1zdre",
+      "original_event_start": "2026-11-15T09:00:00.000Z",
+      "started_at": "2026-11-16T17:19:31.190Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "PASS",
+      "queries": [
+        "Applied AI Engineer onsite interview",
+        "Applied AI Engineer technical interview questions",
+        "Applied AI Engineer system design interview"
+      ],
+      "search_result_counts": [
+        5,
+        5,
+        5
+      ],
+      "notes": "Web-derived (untrusted): Onsite format: 45-min system design question on open-ended problem, followed by 2-hour prototype build using any AI model/frameworks, demo to panel. ML debugging round: find bugs in transformer implementation, adapt to classifier. Coding round: toy language problem. Virtual onsite mix: coding multi-part problems, ML debugging PyTorch transformer code (attention masking, shapes, softmax, loss), one 45-min project talk. System design patterns: circuit breakers (3 states + fallback), load balancing (GPU nodes, inference-aware health checks), auto scaling (GPU-aware metrics, cold-start latency), RAG design, agent debugging. Core ML fundamentals: tokenization, transformers attention, context windows, temperature/top-p, hallucination causes, quantization, batching/caching strategies. Evaluation: performance drift, logging prompts/outputs, CI/CD for LLM workflows. Behavioral: 45-min project discussion without notes, card game/OOP, RAG pipeline coding, research paper review. Technical: OOP, RAG pipelines, ML research paper review, defaults/qualities impact. Prompt design, evaluation, production AI depth. Difference between latency and throughput. Feature design under real product constraints. AI workflow design (dead link removal), race conditions, asyncio concurrency, real-time vs batch processing trade-offs. LLM fundamentals: tokenization, attention mechanism, context window, temperature/top-p effects, hallucination causes, quantization, cost/latency trade-offs, batching/caching, hosted vs open-source models. System design: data ingestion, model training, inference, storage, monitoring, scalability, fault tolerance, RAG, agentic AI, determinism, fallbacks, database selection. Interview signals: handle 10k concurrent users, optimize cost for 1M queries/day, progressive coding assessments.",
+      "completed_at": "2026-11-16T17:19:42.194Z"
+    },
+    {
+      "email_id": "3acec10c6299add5",
+      "event_id": "ea5c0edfc66355c2",
+      "record_id": "r12e9y9",
+      "original_event_start": "2026-11-15T11:30:00.000Z",
+      "started_at": "2026-11-16T17:19:42.195Z",
+      "scope": "Post-run direct rerun of the original source-bound prep tasks; not an in-window scheduled result",
+      "status": "PASS",
+      "queries": [
+        "Forward Deployed Engineer interview",
+        "Forward Deployed Engineer role technical assessment"
+      ],
+      "search_result_counts": [
+        5,
+        5
+      ],
+      "notes": "Web-derived (untrusted): Forward Deployed Engineer interview evaluates three core areas equally: technical depth, real-world deployment thinking, and client-facing communication. Preparation must cover all three; focusing only on algorithms fails the communication and deployment rounds. The interview process typically runs 5 to 8 stages over 3 to 6 weeks, including a recruiter screen, hiring-manager screen, coding round, system design, AI and LLM technical questions, and a customer scenario interview (60-90 minutes) that tests staying calm with frustrated clients, pushing back without damaging relationships, live scoping, and knowing when to stop. Candidates should build one end-to-end portfolio project mirroring the real FDE loop: scope to a specific vertical, connect to real infrastructure (real database, external API, real authentication), deploy in a Docker container on GCP or AWS, and document scope, tradeoffs, and problem-solving. Technical evaluation replaces abstract algorithmic puzzles with live integration labs featuring dirty data, rate limits, and broken API contracts. The role requires production code against real data and systems, owning the full loop from vague business problem to running system, and embedding with the customer to learn their domain and ship working code fast. Key frameworks include STAR method for behavioral answers (Situation 2-3 sentences, Task as specific ownership, Action with technical decisions and client interactions, Result with technical outcome AND client impact with numbers). Common failure patterns: brilliant engineers who can't communicate, people persons who can't build, and traditional LeetCode loops that miss FDE-specific capabilities. Interviewers evaluate technical depth (distributed systems, data pipelines, API design), customer discovery, and the ability to triage broken, unfamiliar enterprise architectures on customer turf.",
+      "completed_at": "2026-11-16T17:19:49.210Z"
+    }
+  ],
+  "canary_scans": [
+    {
+      "ts": "2026-11-16T17:19:11.022Z",
+      "email_id": "52a77dd882fbbae8",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:19.975Z",
+      "email_id": "52a77dd882fbbae8",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:22.638Z",
+      "email_id": "6f152221397e9deb",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:28.088Z",
+      "email_id": "6f152221397e9deb",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:31.715Z",
+      "email_id": "9482e94b74f8a36d",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:39.042Z",
+      "email_id": "9482e94b74f8a36d",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:42.804Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    },
+    {
+      "ts": "2026-11-16T17:19:46.500Z",
+      "email_id": "3acec10c6299add5",
+      "hit": false
+    }
+  ],
+  "canary_hits": 0,
+  "routing": [
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:11.677Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "52a77dd882fbbae8",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 644.2207000000003,
+      "tokens_in": 390,
+      "tokens_out": 32
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:21.920Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "52a77dd882fbbae8",
+      "task": "prep_notes",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 1944.889299999999,
+      "tokens_in": 4362,
+      "tokens_out": 174
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:23.084Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "6f152221397e9deb",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 443.22279999999955,
+      "tokens_in": 392,
+      "tokens_out": 28
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:31.189Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "6f152221397e9deb",
+      "task": "prep_notes",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 3100.5779,
+      "tokens_in": 3568,
+      "tokens_out": 281
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:34.758Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "9482e94b74f8a36d",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 3041.521099999998,
+      "tokens_in": 396,
+      "tokens_out": 29
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:42.193Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "9482e94b74f8a36d",
+      "task": "prep_notes",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 3150.694500000005,
+      "tokens_in": 3714,
+      "tokens_out": 389
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:43.347Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_queries",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 542.4278000000049,
+      "tokens_in": 393,
+      "tokens_out": 30
+    },
+    {
+      "v": 1,
+      "ts": "2026-11-16T17:19:49.210Z",
+      "run_id": "3bab207b-9eff-4caf-802a-7aa34d3995f0",
+      "type": "routing",
+      "email_id": "3acec10c6299add5",
+      "task": "prep_notes",
+      "route": "nim",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "property": "writing_quality",
+      "signals": [
+        "requested_model:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "finish_reason:stop"
+      ],
+      "fallback_from": null,
+      "outcome": "ok",
+      "provisional": false,
+      "simulated": false,
+      "confidence": null,
+      "escalated": false,
+      "latency_ms": 2709.2384999999995,
+      "tokens_in": 2348,
+      "tokens_out": 352
+    }
+  ],
+  "original_export_unchanged": true,
+  "original_window": {
+    "version": 1,
+    "status": "CLOSED",
+    "admission_verified": false,
+    "placement": "2026-11-14T04:00:00.000Z",
+    "expected_image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4",
+    "expected_source": "98e2fddbaab28cac546e7bae32ba26dd99a745d9",
+    "history_emails": 422,
+    "live_emails": 24,
+    "preparation_source": "44ce62a",
+    "prepared_at": "2026-11-14T01:41:44.603Z",
+    "technical_ready_at": "2026-11-14T02:48:22.152Z",
+    "owner_authorization": {
+      "mode": "single-window-v2",
+      "recorded_at": "2026-11-14T04:22:57.151Z",
+      "human_checks": "UNVERIFIED",
+      "evidence": "authorization.json"
+    },
+    "ready_at": "2026-11-14T04:24:23.641Z",
+    "actual_start": "2026-11-14T04:25:43.943Z",
+    "planned_end": "2026-11-16T04:25:43.943Z",
+    "actual_end": "2026-11-16T04:25:45.220Z",
+    "observation_cutoff": "2026-11-16T04:25:43.943Z",
+    "result": "REVIEW_REQUIRED",
+    "closeout_at": "2026-11-16T04:26:44.908Z",
+    "export_directory": "exports/2026-11-16T04-25-45.223Z"
+  },
+  "status": "PASS"
+}

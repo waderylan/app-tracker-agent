@@ -28,4 +28,4 @@
 - Repairs continue the same owner-authorized run. Export success does not establish uninterrupted continuity or complete the Phase 6 grading gate.
 - Runtime and grader access remain running. No merge, push, secret rotation, mailbox reset or PROCESS_LOG edit performed.
 
-- Current interview-prep remediation: both affected sources produce notes in real-provider post-run checks on November 16. [Repair results](phase6-run-v2-prep-repair.md) record the actual execution times and source-bound verification. These results are separate from the original closed-window measurements; the cloud deployment is unchanged.
+- Current interview-prep remediation: all 4 distinct source cases produce notes in full-set real-provider post-run checks on November 16. [Repair results](phase6-run-v2-prep-repair.md) record actual UTC times, complete inventory coverage and source-bound verification. These results are separate from original closed-window measurements; the cloud deployment is unchanged.
