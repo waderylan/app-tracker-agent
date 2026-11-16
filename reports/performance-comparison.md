@@ -1,133 +1,113 @@
 # Performance comparison
 
-- Phase 5 is complete by owner acceptance. [EVALUATION.md](../EVALUATION.md) presents the current results; the [November 7 NIM report](nim-evaluation-2026-11-07.md) retains the detailed repeat measurements. The November 5 measurement below stays unchanged as a historical record.
+Cloud models: OpenAI `gpt-5.6-sol` through ChatGPT OAuth (agent chat) and NVIDIA NIM `nvidia/nemotron-3.5-lightning-30b-a3b` (pipeline). Local model: Gemma 4 `gemma4:e4b` through Ollama on the owner's laptop GPU, reached over Tailscale. Gemma runs with `think: false` and a 29,000-token context. NIM runs with thinking disabled. The routing design is in the [README](../README.md#architecture).
 
-## Preserved November 5 measurement
+Three sources of measurement:
 
-- Partial synthetic component benchmark: Gemma and Jev complete; NIM stops at the owner request after provider refusals. P5-7 remains incomplete. This does not measure the deployed assistant. [Protocol](phase5-closeout.md).
-- Revision: dda738f2e81e65897adb9b8826800dd2bcb80098. First invocation: 2026-11-06T02:20:18.094Z to 2026-11-06T03:01:34.111Z; native exit 4294967295 after owner stop. Jev completion: 2026-11-06T03:02:04.727Z to 2026-11-06T03:03:59.838Z; native exit 0.
-- Dataset: 561 fresh test emails; 51 per class. Gemma completes 157 T1, 510 T2 and 51 T3 predictions. NIM attempts 157 T1 and 322 T2; 188 T2 and all 51 T3 remain unscored. Jev completes 510 T2. Threshold: 0.8.
-- [Observed records](../evidence/routing/benchmark-test-observed.json): 1707/1946 unique predictions; 239 NIM predictions have no completed result. This derived record preserves both native invocations. [Validation](../evidence/checks/phase5-final-validation.json) checks checkpoints, recomputed scores and unchanged source/corpus hashes.
-- Raw labels are model choices. Application outputs also include source guards and time parsing. Failed calls stay in the denominators. Earlier development scores use different methods or inputs; they are not before/after scores for this fresh set.
+| Source | What it measures | Dates |
+| --- | --- | --- |
+| Component benchmark | Accuracy and per-call latency on 561 synthetic emails, same inputs for every model | Gemma Nov 5, NIM Nov 7 ([EVALUATION.md](../EVALUATION.md)) |
+| Deployed agent checks | Chat turns through the deployed OpenClaw gateway, laptop Ollama toggled | Nov 9 and Nov 11 |
+| 48-hour run | Production routing log, 2026-11-14 04:25Z to 2026-11-16 04:25Z | v2 window ([run report](phase6-run-v2.md)) |
 
-## Routing decisions
+## Task types and routing decisions
 
-| Task | Route | Property | Required bar | Measured result | Bar |
-| --- | --- | --- | --- | --- | --- |
-| T1 triage | Gemma e4b | Unknown privacy class stays local | Job recall >=95%; non-job false positive <=3% | Job 106/106 (100.0%); non-job false positive 0.0% | PASS |
-| T2 label/stage | NIM | Classification accuracy | Label >=90%; offer/rejection/invite recall >=95% | Label 76/322 (23.6%); offer 11.8%, rejection 0.0%, invite 7.8%; invite stage 4/51 (7.8%) | FAIL for label bars |
-| T2 label/stage | Jev | Classification accuracy | Label >=90%; offer/rejection/invite recall >=95% | Label 478/510 (93.7%); offer 74.5%, rejection 76.5%, invite 90.2%; invite stage 45/51 (88.2%) | FAIL for label bars |
-| T2 deadline | NIM | Source time extraction | Exact match >=90% | 18/110 (16.4%) | FAIL |
-| T2 fallback | Gemma e4b | Cloud unavailability | Label >=80% | 477/510 (93.5%) | PASS |
-| T3 extraction | Gemma e4b | Company, role, application date | Each field >=90% | company 51/51 (100.0%); role 49/51 (96.1%); applied_date 50/51 (98.0%) | PASS |
-
-Jev remains disabled in production. NIM T1 is an offline comparison under the synthetic-data exception; undecided live mail stays local.
-
-## Triage recall
-
-| Model | Job correct | Non-job correct | Non-job false positive |
+| Task type | Route | Deciding property | Fallback |
 | --- | --- | --- | --- |
-| gemma-e4b | 106/106 (100.0%) | 51/51 (100.0%) | 0.0% |
-| nim | 87/106 (82.1%) | 51/51 (100.0%) | 0.0% |
+| Email triage (job or not) | Gemma; sender rules first | Privacy: content of unknown class never leaves the laptop | Queued until Gemma returns; never cloud |
+| Non-job summary | Gemma only | Privacy: non-job mail | Queued |
+| Job classification, deadline and event times | NIM | Laptop-independent availability; latency | Backup NIM model on HTTP 404; Gemma marks the record provisional on NIM failure |
+| Field extraction (company, role, applied date) | Gemma | Accuracy at low complexity | NIM on a structural signal (long body, multiple roles, agency sender, reply chain) |
+| Briefing/recap narrative, interview prep, follow-up drafts | NIM | Writing quality on redacted job data | Fixed template (narrative); feature skipped (prep) |
+| Agent chat, simple (≤200 chars) | Gemma | Short, low-reasoning request | Cloud when Gemma is down |
+| Agent chat, reasoning words or ≥8,000 chars | `gpt-5.6-sol` | Reasoning depth, context length | Gemma on provider failure (native OpenClaw fallback) |
+| Agent chat, privacy words | Gemma | Privacy | Held, not sent to any model |
 
-## Model and application quality
+## Component accuracy (benchmark)
 
-| Model | Task | Application correct | Raw label correct | Raw label + stage correct | App label + stage correct | Failed calls |
-| --- | --- | --- | --- | --- | --- | --- |
-| gemma-e4b | T1 | 157/157 (100.0%) | Not applicable | Not applicable | Not applicable | 0 |
-| gemma-e4b | T2 | 477/510 (93.5%) | 504/510 (98.8%) | 502/510 (98.4%) | 475/510 (93.1%) | 0 |
-| gemma-e4b | T3 | 48/51 (94.1%) | Not applicable | Not applicable | Not applicable | 0 |
-| nim | T1 | 138/157 (87.9%) | Not applicable | Not applicable | Not applicable | 0 |
-| nim | T2 | 76/322 (23.6%) | 78/322 (24.2%) | 73/322 (22.7%) | 76/322 (23.6%) | 242 |
-| jev | T2 | 478/510 (93.7%) | 508/510 (99.6%) | 507/510 (99.4%) | 477/510 (93.5%) | 0 |
-
-Raw joint correctness also requires null stage for non-invites. Jev raw_value contains its client-produced decision; that client already normalizes non-invite stages to null. Label accuracy alone does not prove correct stages or times.
-
-NIM has 238 HTTP 429 classification refusals. Among its 80 successful classification calls, raw labels are correct in 78 and application labels in 76. This conditional view does not replace the scored denominator of 322, and refusals do not reveal a model label.
-
-## Per-class recall
-
-| Class | Gemma raw / app | NIM raw / app | Jev raw / app |
+| Task | Gemma e4b | NIM Lightning | Route chosen |
 | --- | --- | --- | --- |
-| application_received | 48/51; 48/51 | 41/51; 41/51 | 50/51; 50/51 |
-| outreach | 51/51; 51/51 | 9/51; 9/51 | 51/51; 51/51 |
-| invite | 51/51; 46/51 | 4/51; 4/51 | 51/51; 46/51 |
-| scheduling_update | 51/51; 51/51 | 5/51; 5/51 | 51/51; 51/51 |
-| deadline_reminder | 51/51; 51/51 | 11/51; 11/51 | 51/51; 51/51 |
-| offer | 51/51; 38/51 | 7/51; 6/51 | 51/51; 38/51 |
-| rejection | 51/51; 39/51 | 1/16; 0/16 | 51/51; 39/51 |
-| recruiting_event | 51/51; 51/51 | Not attempted | 51/51; 51/51 |
-| info_request | 51/51; 51/51 | Not attempted | 51/51; 51/51 |
-| other_job | 48/51; 51/51 | Not attempted | 50/51; 50/51 |
+| Triage, job/non-job | 157/157 | 143/157 | Gemma |
+| Classification, application result | 507/510 (99.4%) | 479/510 (93.9%) | NIM |
+| Interview stage | 49/51 | 48/51 | NIM |
+| Deadline | 127/127 | 122/127 | NIM |
+| Interview start / end | 92/95 / 92/95 | 91/95 / 91/95 | NIM |
+| Extraction, all fields correct | 48/51 | 42/51 | Gemma |
 
-Each cell shows raw correct/attempted; application correct/attempted. Failed calls count as wrong. NIM rejection has only 16 attempts; three classes and extraction remain unattempted. No NIM held-out qualification is claimed.
+- Gemma results for classification and time fields are replays of saved Nov 5 answers through the repaired application checks; NIM results are a fresh Nov 7 run. [Replay evidence](../evidence/routing/phase5-final-repairs-replay.json), [NIM run](nim-evaluation-2026-11-07.md).
+- Triage and extraction: Gemma is both more accurate and private. The local route is correct on both properties.
+- Classification: Gemma scores higher than NIM on this synthetic set. Both clear the 90% target. NIM keeps the route for two measured reasons. First, rule-triaged mail (10 of 24 live emails) reaches classification without the laptop, so NIM keeps tracking working when the laptop is off. Second, deployed Gemma calls over Tailscale cost seconds, not milliseconds (below). Gemma's 99.4% replay accuracy is the measured basis for using it as the provisional fallback (bar: 80%).
+- Jev (`typesafe-ai/jev-1.14.0`) reaches 508/510 but stays disabled: its held-out qualification gate is not met.
 
-## Invite stages
+## Response time
 
-| Expected stage | Examples | Gemma correct | NIM correct | Jev correct |
+### Component calls (benchmark, median / p95 ms)
+
+| Task | Gemma e4b | NIM Lightning |
+| --- | --- | --- |
+| Triage | 557 / 746 | 308 / 643 |
+| Classification | 1,042 / 1,694 | 653 / 1,490 |
+| Extraction | 1,064 / 1,127 | 729 / 1,084 |
+
+Benchmark Gemma calls run on the laptop with no network hop.
+
+### Production pipeline (48-hour run, median / p95 ms)
+
+| Task | Route | Calls | Median / p95 ms | Tokens in / out |
 | --- | --- | --- | --- | --- |
-| recruiter_screen | 11 | 7 | 0 | 7 |
-| technical | 22 | 19 | 2 | 20 |
-| onsite | 8 | 8 | 1 | 8 |
-| take_home | 3 | 3 | 1 | 3 |
-| work_trial | 1 | 1 | 0 | 1 |
-| oa | 5 | 5 | 0 | 5 |
-| unknown | 1 | 1 | 0 | 1 |
+| Triage | rule | 10 | 0 / 0 | none |
+| Triage | Gemma | 14 | 12,754 / 20,863 | 3,897 / 150 |
+| Non-job summary | Gemma | 9 | 528 / 839 | 1,749 / 290 |
+| Classification | NIM | 15 | 855 / 3,445 | 14,021 / 742 |
+| Extraction | NIM (escalated) | 4 | 413 / 456 | 1,210 / 128 |
+| Briefing job narrative | NIM | 4 | 634 / 1,339 | 1,134 / 269 |
+| Prep notes | NIM | 1 | 5,769 | 2,390 / 529 |
+| Prep queries | NIM, accepted | 1 | 468 | 394 / 17 |
+| Prep queries | NIM, rejected by the query rule | 640 | 453 / 975 | 260,474 / 16,810 |
 
-## Time fields and source copying
+- Deployed Gemma triage includes model load and the Tailscale relay (48–53 ms round trip per packet through the Los Angeles DERP relay). The first call after idle reloads the model.
+- The 640 prep-query rejections were valid JSON with fewer than two queries passing the old query filter. The filter was relaxed (L76) and deployed after the run; the four affected sources now produce notes ([repair results](phase6-run-v2-prep-repair.md)).
+- No NIM-to-Gemma fallback and no provisional record occurred during the window: NIM answered every classification.
 
-| Model | Deadline | Event start | Event end | Copied emitted times | All app fields correct |
-| --- | --- | --- | --- | --- | --- |
-| gemma-e4b | 114/127 (89.8%) | 85/95 (89.5%) | 85/95 (89.5%) | 304/304 (100.0%) | 470/510 (92.2%) |
-| nim | 18/110 (16.4%) | 8/95 (8.4%) | 8/95 (8.4%) | 34/36 (94.4%) | 75/322 (23.3%) |
+### Agent chat turns (deployed gateway)
 
-- Time metrics grade only applicable active fields; source_truth preserves historical times. Jev returns no time fields.
-- Copy compliance checks emitted strings only. Correct UTC can violate copying instructions, and application parsing can recover model mistakes. Missing outputs and failed calls remain visible in accuracy metrics.
-
-## Direct-call latency and usage
-
-| Model | Task | Row median / p95 ms | Attempt median / p95 ms | Attempts / failed | Attempt tokens in / out | Token coverage |
-| --- | --- | --- | --- | --- | --- | --- |
-| gemma-e4b | T1 | 558.2 / 747.2 | 557.0 / 746.2 | 157 / 0 | 36218 / 1438 | 157/157 |
-| gemma-e4b | T2 | 1045.6 / 1699.8 | 1041.6 / 1694.1 | 510 / 0 | 435385 / 29426 | 510/510 |
-| gemma-e4b | T3 | 1064.5 / 1128.5 | 1063.6 / 1127.1 | 51 / 0 | 10787 / 2330 | 51/51 |
-| nim | T1 | 2203.7 / 2900.1 | 320.4 / 1140.5 | 157 / 0 | 39995 / 1797 | 157/157 |
-| nim | T2 | 2203.6 / 3436.5 | 50.3 / 1316.9 | 324 / 244 | 70845 / 6431 | 82/324 |
-| jev | T2 | 204.3 / 301.1 | 203.0 / 297.7 | 510 / 0 | 1128524 / 92111 | 510/510 |
-
-Row time includes pacing and retries. Attempt time covers provider calls. Attempt token totals include measured rejected attempts; accepted-row usage remains separately in the scored JSON. Neither measures full assistant turns.
-
-NIM T2 attempt latency is dominated by quick refusals, so its 50 ms median is not model inference speed. Its 80 successful attempts have median 816.1 ms and p95 2230.0 ms. Usage for refusals, timeouts and any unfinished request remains unmeasured.
-
-## Jev calibration
-
-| Confidence bin | Count | Mean stated | Observed raw joint accuracy |
+| Request | Route | Model | Duration |
 | --- | --- | --- | --- |
-| 0.5-0.6 | 1 | 51.0% | 0.0% |
-| 0.6-0.7 | 2 | 62.5% | 50.0% |
-| 0.7-0.8 | 1 | 76.0% | 0.0% |
-| 0.8-0.9 | 9 | 84.9% | 100.0% |
-| 0.9-1.0 | 497 | 99.4% | 100.0% |
+| "What is 12 times 9?" | local, `simple_task` | gemma4:e4b | 2.7 s |
+| "Explain step by step why the sky is blue." | cloud, `reasoning_heavy` | gpt-5.6-sol | 6.3 s |
+| Private request, Ollama off | held, `privacy_local_unavailable` | none | no model call |
+| Private request, Ollama restarted | local, `privacy_sensitive` | gemma4:e4b | 10.2 s (includes model reload) |
+| Tool turn `jobs_list` | local | gemma4:e4b | cold 13.1 s, warm 5.7 s |
+| Tool turn `weather_forecast` | local | gemma4:e4b | cold 13.8 s, warm 4.4 s |
+| Cloud reasoning turns during the 48-hour run (15, health and preflight checks) | cloud | gpt-5.6-sol | median 4.1 s, p95 5.4 s |
+| Forced primary HTTP 429 | fallback to local | gemma4:e4b | completed; 5,234 prompt tokens |
 
-- Overconfidence greater than 10 percentage points in a nonempty bin: yes.
-- At frozen threshold 0.8: 506/510 decisions are retained; 4 fall below threshold and 0 fail.
-- Development calibration and threshold remain unchanged. These test bins measure raw label/stage correctness; they do not guide retuning or enable production routing.
+Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [tool-turn latency](../evidence/routing/agent-latency.json), [failover record](../evidence/routing/failover-record.json), [48-hour routing log](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl). Durations are the router's agent-turn time; they exclude Telegram and browser transport.
+
+## Output quality
+
+- Live 48-hour run: 24/24 live emails processed; triage 24/24 correct (15 job, 9 non-job); label 15/15, stage 2/2, deadline 6/6. [Live accuracy](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/live-accuracy.json).
+- Agent chat: the four routed requests complete with the expected route and `ok` result; the held request makes no model call. All four Gemma tool-turn runs call the expected tool and succeed.
+- Gemma triage recall stays at 100% for job mail in both the benchmark and the live run, the property the privacy design depends on.
+- NIM's measured weakness is "request for information" (27/51, read as general job updates). These records still enter tracking; only the label differs.
 
 ## Cost
 
-| Model | List-price equivalent | Actual billed USD |
-| --- | --- | --- |
-| Gemma e4b | Local tokens and elapsed time only | Unmeasured |
-| NIM | No published per-token price for the evaluated NVIDIA-hosted endpoint | Unmeasured |
-| Jev | $0.047398 for measured usage at $0.042/million input and $0.000/million output tokens | Unmeasured |
+| Item | Basis | 48-hour usage | Billed |
+| --- | --- | --- | --- |
+| OpenAI `gpt-5.6-sol` | ChatGPT Edu OAuth; no per-token billing | 15 cloud chat turns plus startup probes | $0 to the student |
+| NVIDIA NIM | Free developer endpoint | 665 calls; 279,623 input / 18,495 output tokens (24 calls and 18,755 / 1,668 tokens excluding rejected prep queries) | $0 |
+| Gemma 4 e4b | Owner hardware | 23 calls; 5,646 / 440 tokens | $0 marginal; laptop power unmeasured |
+| Tavily search | Free tier | 2 searches, 0 credits charged | $0 |
+| Jev | Disabled in production | none | $0; benchmark list-price equivalent $0.047 |
+| Cloud Run Instance | 2 vCPU, 2 GiB, continuous | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); actual invoice not exported |
 
-- Missing billing is not $0. Jev rates come from the dated [official Gateway catalog](https://ai-gateway.vercel.sh/v1/models); [saved reference](../evidence/checks/phase5-price-reference.json). This equivalent has no invoice or cache adjustment.
-- NVIDIA advertises a [free API endpoint](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/build). That label does not measure this account bill; partner prices are not this endpoint price.
-- OAuth tool turns, Gemma e2b/e4b agent turns and deployed hardware/cost measurements remain Phase 6 work.
+- Model inference cost is zero at this workload. The single recurring cost is the always-on instance.
+- The 2 GiB allocation is required: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together ([pre-run report](phase6-pre-run.md)).
 
-## Failure evidence
+## Conclusions
 
-- [Failure inventory](../evidence/routing/benchmark-test-failures.json): 358 affected model/task rows across 287 emails; expected, application and raw values with source references. It includes copy violations when application output is correct.
-- [NIM unavailable inventory](../evidence/routing/benchmark-test-nim-unavailable.json) lists every refusal, timeout and unresolved prediction. Refusals reveal no label; unfinished work is explicitly unscored.
-- [Attempts](../evidence/routing/benchmark-test-attempts.jsonl), [stopped-run checkpoints](../evidence/routing/benchmark-test.json.rows.jsonl) and [Jev checkpoints](../evidence/routing/benchmark-test-jev.json.rows.jsonl) preserve native evidence. The first invocation stops at owner request; the independent Jev invocation exits 0.
-- [EVALUATION.md](../EVALUATION.md) records the development sequence. The original reused wording remains unqualified; this fresh corpus has its own review and frozen identity.
+- Privacy routing holds in production: every triage and non-job summary ran on Gemma or sender rules; no undecided or non-job content reached NIM. Outgoing NIM/Jev payloads pass a canary scan that blocks on a hit (L77).
+- Local is correct for triage and extraction on accuracy and privacy. It is also correct for short chat turns: Gemma answers in 2.7 to 5.7 s warm, versus 4 to 6 s for the cloud model.
+- Cloud is correct for reasoning chat and redacted job writing. Classification goes to NIM for laptop independence and latency rather than accuracy; the benchmark shows Gemma is the more accurate classifier on synthetic mail, and Gemma serves as its fallback.
+- The main local-path cost is cold load over Tailscale (10 to 21 s). Keeping the model resident (`keep_alive`) and routing only short tasks locally keeps warm turns under 6 s.

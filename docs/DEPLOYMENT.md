@@ -1,9 +1,17 @@
 # Deployed instance
 
-## V2 unattended single-window operation
+## Current deployment
+
+- **Verified 2026-11-16T18:04:07Z:** main commit `317f663` runs at image digest `sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f`, generation 170, boot `ff86715c-a034-4c58-b15f-6e53c8404f6c`. Rollout took 597 s. Snapshot/restore, all deployed source hashes, the mounted Google grant, a fresh production poll and restored state (tools, jobs, memory, Telegram, configuration) pass. Preflight passes 10 of 11 checks; the remaining boot-event check timed out in local `gcloud` and passes on rerun. [Stages](../evidence/checks/post-v2-deploy-verification.json), [preflight](../evidence/checks/post-v2-deploy-preflight.txt), [follow-up](../evidence/checks/post-v2-deploy-followup.json).
+- Deployed changes since v2: interview-prep query relaxation (L76), payload-scan `scan` stream, local-summary canary separation, named rejection reasons, 15-minute recovery limit (L77).
+- Restart timing: request-to-ready measured 7.9 to 12.3 minutes across v2 restarts. Cold scheduling takes about 3 minutes, OpenClaw `gateway_startup` 1.9 to 3.8 minutes on this allocation, and the startup OAuth inference probe 1 to 1.8 minutes.
+- Two earlier baseline attempts stopped before any change because Telegram's `getMe` returned HTTP 502 after 16 s; the instance was unchanged.
+- Grading hold: all `A3-v1-*` and `A3-v2-*` Windows tasks are disabled. Do not redeploy or restart until regrades close. Renew Google sign-in before submission.
+
+## V2 unattended single-window operation (closed)
 
 - V2 closed at its original November 16 04:25:43.943 UTC cutoff. Live delivery/processing and all four scheduled report deliveries pass; owner acceptance, coverage gaps, original failed checks and the journal-versus-agent canary review are recorded in the [closeout report](../reports/phase6-run-v2.md). Original export status remains REVIEW_REQUIRED; deferred grading checks remain unverified. The closed-window controls skip further run restarts and do not stop grader access.
-- **Pending deployment:** interview-prep fix b4c09a9 is committed and verified against real services locally; it is not in the last verified cloud image. Complete post-run results and evidence are committed at 3f0ee6d and recorded in the [repair report](../reports/phase6-run-v2-prep-repair.md). No deployment or other application fix is performed by the documentation closeout.
+- Interview-prep fix b4c09a9 is deployed as part of `317f663` (see Current deployment). Post-run results are in the [repair report](../reports/phase6-run-v2-prep-repair.md).
 - **Verification freshness:** the final in-window observation is 2026-11-16T04:24:09.891Z; post-window memory/configuration/tools/jobs/Telegram verification is 04:26:45.737Z. These are named checkpoints, not a fresh health claim for the documentation edit. [Last observation](../evidence/48h-run/v2/latest.json), [post-window verification](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/post-window-health.json).
 
 **Grader-announcement image verified, 2026-11-14T07:03:15.154Z:** source `98e2fddbaab28cac546e7bae32ba26dd99a745d9` is running at the image digest in the resource table, generation 124, restored boot `6b3f317d-0574-4dc9-ab2e-ee432b3e1c86`. Readiness recovered at 06:59:08.802Z after the 06:50:47.885Z image update. All 91 application source hashes, loaded renewed Google grant, imported keyring grant, production polling, preflight and restored-state checks pass. The instance bindings, owner memory, tools/jobs and send controls remain verified. [Deployment stages](../evidence/48h-run/v2/redeploy-2026-11-14T06-49-27.903Z/verification.json). Actual deployed meeting/draft behavioral verification is recorded separately under the v2 evidence directory.
@@ -116,13 +124,13 @@ Use [v1 observations](../evidence/48h-run/v1-latest.json) for historical health/
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `phase/6-run-v2-prepare`; application image built from `98e2fdd`, including the supplied grader-checks commits and aligned draft-tool description. Main was not changed. |
+| Implementation checkout | `main`; application image built from `317f663` |
 | Current boot verification | See the latest timestamped checkpoint above and its linked receipt. |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:90d787dbe42a1287d9e3345ac7d006d07ca9b2f074246cb0e7b651fbb4bf89f4
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image. Source readback compares exact deployed bytes with the saved build context, then compares that context with the commit allowing only CRLF-to-LF conversion. Windows build files use CRLF; a raw Git-blob hash alone gives a false mismatch. The readback receipt retains both hashes.

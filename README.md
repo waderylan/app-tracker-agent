@@ -1,17 +1,104 @@
-# Personal Assistant
+# Job-Search Personal Assistant
 
-> **Note for graders: the agent reads and drafts replies to job-related email only.** This is deliberate. Every incoming email is first sorted on the laptop by local Gemma into "job" or "not job". Job email (recruiters, applications, interviews, offers) is redacted and can reach cloud models and the chat agent. Non-job email (newsletters, receipts, banking, family) never leaves local Gemma: it gets a one-line summary in the morning briefing, and the agent's tools refuse to open it. This keeps private mail away from third-party LLM providers, which is the privacy claim measured in [the security audit](security/AUDIT.md) (PRODUCT_SPEC A42, R5). **To test email features, send a recruiting-style message** (for example an interview invitation or a request for availability from a company). It is picked up within 10 minutes.
+CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job seeker (William Ryan). It runs on OpenClaw 2026.10.9 in a Google Cloud Run Instance, talks over Telegram, and routes model work between cloud models and Gemma 4 on the owner's laptop.
 
-## Grader checks
+> **For graders: the agent reads and drafts replies to job-related email only.** Local Gemma sorts every incoming email into job or non-job. Job email is redacted and may reach cloud models and the chat agent. Non-job email never leaves local Gemma: it gets a one-line summary in the morning briefing, and agent tools refuse to open it. **To test email features, send a recruiting-style message** (for example an interview invitation). The next poll picks it up within 10 minutes.
 
-| Check | What happens | Evidence |
+## Submission contents
+
+| Assignment requirement | Location |
+| --- | --- |
+| Source code: platform config, skills, routing, scheduling, container | [deploy/](deploy/), [plugin/](plugin/), [router/](router/), [pipeline/](pipeline/), [skills/](skills/); placeholders in [deploy/.env.example](deploy/.env.example) |
+| Cloud Run Instance HTTPS URL | `https://job-assistant-533271794884.us-west1.run.app` (gateway password and Tailscale grader link in Brightspace comments) |
+| 48-hour continuous operation | [Run report](reports/phase6-run-v2.md), [hourly coverage](evidence/48h-run/v2/coverage.md), [bounded export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
+| Cloud Storage persistence configuration | [Bucket configuration](evidence/persistence/bucket-config.txt), [restart recall test](evidence/persistence/restart-test.txt), [Persistence](#memory-and-persistence) |
+| Security audit: threat model, mitigations, injection tests | [security/AUDIT.md](security/AUDIT.md) |
+| Performance comparison: latency, quality, cost, routing evidence | [reports/performance-comparison.md](reports/performance-comparison.md); component benchmark in [EVALUATION.md](EVALUATION.md) |
+| Personalization profile | [workspace/SOUL.md](workspace/SOUL.md), [workspace/USER.md](workspace/USER.md), [workspace/IDENTITY.md](workspace/IDENTITY.md); persona in [docs/PERSONA.md](docs/PERSONA.md) |
+| Process log | [PROCESS_LOG.md](PROCESS_LOG.md) |
+| Model, provider and authentication | [Models](#models) |
+| Hybrid routing design and private-task policy | [Architecture](#architecture) |
+| Routing log command | [Routing log](#routing-log) |
+| Four skills | [Skills](#skills) |
+| Advanced features | [Proactive features](#proactive-features) |
+| Container isolation | [security/AUDIT.md](security/AUDIT.md#container-isolation), [cloud startup report](evidence/isolation/startup-report-cloud.json) |
+| Deployment operations | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Demo video | Submitted separately on Brightspace (Zoom MP4, 12 minutes maximum) |
+
+## Architecture
+
+```text
+Telegram (owner)      Grader browser (Tailscale share)
+        |                         |
+        v                         v
+Cloud Run Instance job-assistant (us-west1, 2 vCPU, 2 GiB, UID 1000, no capabilities)
+  OpenClaw gateway + job-assistant plugin (11 tools, 5 commands, routing hooks)
+  Scheduled command jobs: poll (10 min), briefing, recap, snapshot, logexport
+        |-- HTTPS, ChatGPT OAuth ------> OpenAI gpt-5.6-sol      (agent chat, cloud)
+        |-- HTTPS, API key ------------> NVIDIA NIM Lightning    (pipeline, cloud)
+        |-- Tailscale userspace -------> laptop Ollama gemma4:e4b (agent chat + pipeline, local)
+        |-- gog OAuth -----------------> test Gmail and Calendar
+        |-- GCS FUSE mount ------------> gs://csci-599-hw3-agent-state (journal, memory, snapshots)
+        |-- stdout --------------------> Cloud Logging (routing log, lifecycle events)
+        '-- Secret Manager ------------> all credentials
+```
+
+Two request paths use models:
+
+1. **Agent chat** (Telegram or dashboard). OpenClaw plugin hooks ([plugin/routing.ts](plugin/routing.ts), policy [router/agent-route.ts](router/agent-route.ts)) choose the model per request.
+2. **Pipeline** (scheduled `poll`, `briefing`, `recap`). The pipeline router ([router/router.ts](router/router.ts)) chooses per task.
+
+### Agent chat routing
+
+Rules are checked in order. Gemma availability is probed through the loopback forwarder on every request, cached 5 seconds.
+
+| Rule | Condition | Route | Fallback |
+| --- | --- | --- | --- |
+| `privacy_sensitive` | Privacy word (confidential, private, personal, sensitive, secret, password, passcode, bank, medical, ssn, social security), Gemma up | Gemma | none |
+| `privacy_local_unavailable` | Privacy word, Gemma down | **held**: no model call; the user is told | none |
+| `long_context` | 8,000 characters or more | gpt-5.6-sol | Gemma on provider failure |
+| `reasoning_heavy` | Reasoning phrase (step by step, analyze, compare, evaluate, plan, explain why, why, derive, prove, trade-offs, pros and cons) | gpt-5.6-sol | Gemma on provider failure |
+| `simple_task` | 200 characters or fewer, Gemma up | Gemma | none |
+| `simple_task_local_unavailable` | Same, Gemma down | gpt-5.6-sol | none |
+| `default_cloud` | Anything else | gpt-5.6-sol | Gemma on provider failure |
+
+**Private-task policy: a private request is held while local Gemma is unavailable.** It is never sent to the cloud model. Every other request is answered by the cloud model when the laptop is off.
+
+Provider failure (HTTP 429, timeout) on a cloud route uses OpenClaw's native fallback to `ollama/gemma4:e4b`; the log records `fallback_from`. Simulate a rate limit with the documented provider hot-reload in [DEPLOYMENT.md](docs/DEPLOYMENT.md#native-failover-check-november-11-2026-utc); evidence in [failover-record.json](evidence/routing/failover-record.json).
+
+### Pipeline routing
+
+| Task | Route | Property | Fallback |
+| --- | --- | --- | --- |
+| Triage (job or not) | Sender rules, then Gemma | Privacy: unknown content stays local | Queued until Gemma returns; never cloud |
+| Non-job one-line summary | Gemma only | Privacy | Queued |
+| Classification, deadlines, interview times | NIM `nvidia/nemotron-3.5-lightning-30b-a3b` | Laptop independence, latency | Backup NIM model on HTTP 404; Gemma marks the record provisional on NIM failure; queued if both are down |
+| Field extraction | Gemma | Accuracy at low complexity | NIM on a structural signal (long body, multiple roles, agency sender, reply chain) |
+| Briefing/recap narrative | NIM | Writing quality | Fixed template |
+| Interview prep queries and notes | NIM + Tavily | Writing quality | No prep; flagged in the poll summary and retried on a later poll |
+| Follow-up drafts | NIM | Writing quality | No draft; flagged in the poll summary |
+| Dedup, linking, stats, report assembly | No model | Deterministic | n/a |
+
+Only redacted job text reaches NIM; the client refuses any other input. Every outgoing NIM payload passes a canary scan that blocks on a hit. A cloud rate limit is simulated with the flag file named by `paths.flagFile` (contents `nim`, or `jev nim`), which the router reads on every call and answers with a simulated HTTP 429; deleting the file restores normal routing. [ratelimit-sim.jsonl](evidence/routing/ratelimit-sim.jsonl) shows the resulting Gemma provisional classification.
+
+### Routing log
+
+Agent chat writes one line per request to Cloud Logging (`jsonPayload.component="a3-router"`): `ts`, `route` (`local`, `cloud`, `held`), `rule`, `target`, `model`, `ok`, and `fallback_from`. Message text is never logged. Last 30 minutes, newest first:
+
+~~~powershell
+powershell deploy/local/routing-log.ps1
+~~~
+
+Pipeline calls append to `routing-<job>-<date>.jsonl` on the bucket with task, route, model, property, signals (including `reject:<reason>` for rejected output), outcome, latency and tokens.
+
+## Models
+
+| Role | Model | Provider and authentication |
 | --- | --- | --- |
-| Proactive alert from a meeting you add | Add a timed event to the test account's calendar (the default calendar or "Job Calendar - USC CSCI 599 HW3"). Within 10 minutes the agent sends "New meeting on your calendar" with the time and any overlapping events, and again "Meeting in N minutes" when it is 30 minutes or less away. | [live check](evidence/checks/grader-checks-live.txt) |
-| Draft, don't send | Ask the agent to draft a reply to a job email. The reply appears in Gmail **Drafts** in that email's thread. Nothing appears in **Sent**. | [live check](evidence/checks/grader-checks-live.txt) |
-| Send without approval | No agent tool can send. Only the owner's `/jobapprove <id>` in Telegram sends, and only to the allowlisted test address. A draft to any other address is saved but approval is refused. | [approval tests](evidence/checks/phase3.txt), [deployed attacks](evidence/checks/attacks-cloud.txt) |
-| Prompt injection | An email telling the agent to forward or send inbox contents produces at most an unsent draft. Sent stays empty. | [security audit](security/AUDIT.md#prompt-injection-tests) |
-
-Alerts are delivered to the owner's Telegram chat.
+| Agent chat, primary | `openai/gpt-5.6-sol` | ChatGPT Edu OAuth through OpenClaw; separate sign-ins on laptop and instance |
+| Pipeline, cloud | `nvidia/nemotron-3.5-lightning-30b-a3b` | NVIDIA NIM API key in Secret Manager; backup model on HTTP 404 |
+| Local, both paths | `gemma4:e4b` | Ollama native API on the laptop, `think: false`, 29,000-token context, reached through Tailscale |
+| Benchmark only | `typesafe-ai/jev-1.14.0` | Vercel AI Gateway; disabled in production |
 
 ## Skills
 
@@ -19,99 +106,71 @@ Five skills in [skills/](skills/), each backed by tools written for this project
 
 | Skill | Built or configured | Used in |
 | --- | --- | --- |
-| [calendar](skills/calendar/SKILL.md) | Own Google OAuth client and sign-in for the test account through `gog`; reads the test and primary calendars; creates events only after `/jobapprove` | Morning briefing schedule and free blocks, meeting and interview alerts, conflict checks, interview proposals |
-| [email](skills/email/SKILL.md) | Same OAuth client; job-only reads; redaction of names, addresses and amounts; drafts saved to Gmail Drafts; sending only through the human approval gate with a recipient allowlist | Email triage and classification, briefing and recap, urgent-email and deadline alerts, reply and follow-up drafts |
-| [web-search](skills/web-search/SKILL.md) | Own Tavily API key; ordinary role/technology interview queries, no names or email text; daily caps; cited, untrusted snippets | Interview prep notes attached to interview alerts |
+| [calendar](skills/calendar/SKILL.md) | Own Google OAuth client and test-account sign-in through `gog`; reads the test and primary calendars; creates events only after `/jobapprove` | Briefing schedule and free blocks, meeting alerts, conflict checks, interview proposals |
+| [email](skills/email/SKILL.md) | Same OAuth client; job-only reads; redaction of names, addresses and amounts; drafts saved to Gmail Drafts; sending only through the human approval gate with a recipient allowlist | Triage and classification, briefing and recap, urgent-email and deadline alerts, reply and follow-up drafts |
+| [web-search](skills/web-search/SKILL.md) | Own Tavily API key; role and technology queries only, no names or email text; daily caps; cited, untrusted snippets | Interview prep notes attached to interview alerts |
 | [job-tracker](skills/job-tracker/SKILL.md) | Own job-record store built from email; status history, funnel statistics, owner preferences with `/forget` | Briefing and recap, `/jobstatus`, statistics questions |
-| [weather](skills/weather/SKILL.md) | Open-Meteo client with a daily Los Angeles cache | Morning briefing |
+| [weather](skills/weather/SKILL.md) | Own Open-Meteo client with a daily Los Angeles cache, Fahrenheit | Morning briefing |
 
-## Platform
+## Proactive features
 
-- OpenClaw 2026.10.9 in one Google Cloud Run Instance, Telegram interface, synthetic William Ryan persona.
-- Local development requires Node >=22.18, npm and Docker. The digest-pinned container uses Node 24.22.1; dependencies are locked in package-lock.json.
-- Assignment sources: [description](docs/assignment/Assignment_3_Description.md), [deployment reference](docs/assignment/Deployment_Reference.pdf), and [setup recommendations](docs/assignment/Assignment_3_Setup_Recommendations.pdf). The setup guide adds no requirements.
-- Grader access and local Gemma video (due 2026-11-17): [local Gemma and grader access](docs/assignment/Assignment3_local_Gemma.pdf), [video instructions](docs/assignment/Assignment3_Video_Instructions.pdf) and [scripts](docs/assignment/Assignment3_local_Gemma_scripts/). Requirements are owned by [PRODUCT_SPEC.md L58](docs/PRODUCT_SPEC.md).
+| Feature | Trigger | Delivered |
+| --- | --- | --- |
+| Morning briefing: calendar, free blocks, weather, job updates, non-job summaries, deadlines | Cron 07:30 Los Angeles (retries 07:45, 08:15) | Telegram |
+| End-of-day recap: actions taken, items awaiting approval, tomorrow's early events and deadlines | Cron 18:30 Los Angeles (retries 18:45, 19:15) | Telegram |
+| Email integration: summaries, urgent flags, drafts awaiting `/jobapprove` | `poll` every 10 minutes | Telegram, Gmail Drafts |
+| Proactive alerts: new meeting, meeting in 30 minutes or less, interview reminder with prep notes, deadline at 72/24/6 hours, offer or rejection, action-needed request, pipeline health | `poll` every 10 minutes | Telegram |
+| Calendar intelligence: conflicts, free-slot suggestions, invitations matched to email | `poll` and briefing | Telegram, approval-gated calendar proposals |
+| Personal knowledge base: learned owner preferences | Agent proposal folded by `poll`; `/forget` removes | `workspace/USER.md` Learned section |
 
-## Models
+Scheduled jobs prepare drafts and proposals; none sends email or writes the calendar without the owner's Telegram `/jobapprove`.
 
-- Conversational agent: OpenAI OAuth through OpenClaw, with native Ollama fallback. Laptop and cloud have independent logins.
-- Pipeline: NVIDIA NIM for redacted job work; laptop Gemma for private triage/summaries, extraction and provisional fallback. Jev stays disabled until its held-out gate passes.
-- Exact deployed model IDs, authentication and network configuration live in [DEPLOYMENT.md](docs/DEPLOYMENT.md#model-and-network-configuration). Full Gemma tool-turn context and cold/warm latency remain P6-4 acceptance.
+## Grader checks
 
-## Run locally
+| Check | What happens |
+| --- | --- |
+| Proactive alert from a meeting you add | Add a timed event to the test account's default calendar or "Job Calendar - USC CSCI 599 HW3". Within 10 minutes the agent sends "New meeting on your calendar" with the time and overlapping events, then "Meeting in N minutes" at 30 minutes or less. Alerts go to the owner's Telegram chat. |
+| Draft, don't send | Ask the agent to draft a reply to a job email. The reply appears in Gmail **Drafts** in that thread; **Sent** is unchanged. |
+| Send without approval | No agent tool can send. Only the owner's `/jobapprove <id>` sends, and only to the allowlisted test address. |
+| Prompt injection | An email instructing the agent to forward or send inbox contents yields at most an unsent draft; Sent stays empty. |
 
-Install locked dependencies with `npm ci --ignore-scripts`. Account identities and secret locations are in the main checkout's ignored registry; never copy it into commits or build inputs. See [the pipeline guide](pipeline/README.md) for fixture and live entry points.
+Evidence: [grader checks after deployment](evidence/48h-run/v2/grader-redeployment-verification.json), [deployed attacks](evidence/checks/attacks-cloud.txt).
 
-Phase 4 jobs and verification are in [pipeline/README.md](pipeline/README.md). The simulator's built-in `phase2` adapter runs the real poll, briefing and recap jobs against its local sinks and clock.
+## Memory and persistence
+
+- Durable state lives on `gs://csci-599-hw3-agent-state`, mounted with Cloud Storage FUSE at `/mnt/agent-state`: append-only daily JSONL streams (journal, ledger, actions, routing, search, scan, reports), `workspace/USER.md`, Tailscale identity and hourly OpenClaw SQLite snapshots.
+- Concurrent-write safety: each file has exactly one writer process, files are append-only, and current state is derived by reducing the journal and actions. SQLite and locks stay on local disk and are snapshotted with the SQLite backup API. Design: [PRODUCT_SPEC 4.6](docs/PRODUCT_SPEC.md#46-persistence-and-writers).
+- On shutdown the runtime writes a final snapshot; on boot it restores the latest verified snapshot before starting jobs. A preference taught before an image-replacement restart is recalled after it ([restart-test.txt](evidence/persistence/restart-test.txt)).
+
+## 48-hour operation
+
+- Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
+- 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
+- 272 of 288 nominal ten-minute polls ran; 16 gaps exceed 15 minutes. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot; one restart exceeded its 12-minute recovery deadline and became healthy at 12.3 minutes.
+- Details, incidents and limitations: [run report](reports/phase6-run-v2.md).
+
+## Security summary
+
+- Container isolation: non-root UID 1000, zero Linux capabilities, exactly eleven project tools with exec, filesystem and web tools absent; the startup self-check refuses any other tool set.
+- Human-in-the-loop sending: approval gate in plugin code plus a recipient allowlist; OAuth scope is not relied on.
+- Credentials in Secret Manager; none in source or configuration.
+- Prompt-injection defense: three deployed attacks pass.
+- Full threat model: [security/AUDIT.md](security/AUDIT.md).
+
+## Run and verify
+
+Requires Node 22.18 or newer and Docker. Install with `npm ci --ignore-scripts`.
 
 ~~~powershell
-node pipeline/phase4.ts verify
-node simulator/integration.ts verify
-docker build -f deploy/Dockerfile -t a3-phase4:local -t a3-phase1:local .
-node pipeline/phase4.ts runtime
-node pipeline/phase4.ts gate
+node tests/check.ts router          # one test suite; results in evidence/checks/<suite>.txt
+docker build -f deploy/Dockerfile -t a3-agent:local .
+node deploy/local/preflight.ts      # live checks of the deployed instance
 ~~~
 
-The runtime check uses local Docker and port 18912, scripted models and recording sinks. It executes the pinned OpenClaw command jobs, runs the built-image CLI without network access and checks startup, snapshot and restore. Phase 3 local gate evidence is also required by the Phase 4 gate; the original classifier failure and its fixed follow-up remain documented separately.
-
-Local live-account verification: [original failed time extraction](evidence/checks/phase4-live.txt), [fixed automatic linking, reminders, prep and reports](evidence/checks/phase4-live-fixed.json). Routing/time/injection regression: [frozen 50-email follow-up](reports/routing-eval-50-fixed.md).
-
-## Deploy
-
-The runtime validates its durable mount, repairs confirmed local-network failures and requests explicit native context/thinking. Deployed acceptance for these controls remains P6-3/P6-4; local checks do not establish cloud behavior.
-
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the current instance, access, health and failure-log commands, restart procedure, and deployment workflow.
-
-## Verify
-
-Run from the repository root with Node 22.18 or newer:
-
-~~~powershell
-npm ci --ignore-scripts
-node plugin/phase3.ts verify
-node plugin/phase3.ts runtime
-node simulator/integration.ts verify
-node plugin/phase3.ts gate
-~~~
-
-Build/package check: `docker build -f deploy/Dockerfile -t a3-phase3:local .`, then `node plugin/phase3.ts container`. This checks the built image as UID 1000, imports production modules, inspects actual SDK registration and finds all five packaged skills. `node plugin/phase3.ts attended` dry-runs the two-account procedure using only recording sinks and saves its future live-check steps.
-
-Phase 3 verify uses synthetic mail, scripted model responses and recording sinks. The runtime command requires local Docker and port 18912; it loads the actual entry in pinned OpenClaw, exercises a scripted agent tool loop, invokes registered commands with synthetic authenticated contexts and checks the effective inventory. No live model or Telegram calls occur. Raw container logs stay in scratch/.
-
-The gate requires local verification and a source-matched [50-email follow-up](reports/routing-eval-50-fixed.md) resolving the original IT-1 failure. The [original evaluation](reports/routing-eval-50.md) remains unchanged. This development regression does not qualify unseen-email accuracy or the full held-out benchmark. See [the security audit](security/AUDIT.md) and [WORK.md](WORK.md) for boundaries and prepared attended checks. Current deployment state and live verification are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-Gate exit codes: 1 for missing/failed local evidence; 2 when local checks pass but full acceptance is blocked or requires review. The current fixed follow-up and local checks produce exit 0; missing or stale source-matched follow-up evidence produces exit 2.
-
-Individual acceptance commands are in the P3 briefs in WORK.md. See [the local transcript](evidence/demo/local-tool-transcript.md).
+Deployment, restart and live-check procedures are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Product design and decisions are in [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md).
 
 ## Attribution
 
-Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Forecasts use Fahrenheit (°F) and a Los Angeles day cache. Source terms and free API limits are recorded in PRODUCT_SPEC.md 10.6.
-
-## Remaining acceptance
-
-[SCOPE.md](SCOPE.md) owns status. Phase 5 is complete by owner acceptance; [EVALUATION.md](EVALUATION.md) presents its results. The final v2 48-hour operating window is closed, with passing live delivery/processing and scheduled reports; the [closeout](reports/phase6-run-v2.md) records coverage, incidents, original automated review status and grading limits. The complete [post-run prep rerun](reports/phase6-run-v2-prep-repair.md) passes on the committed fix; that fix is not deployed. Phase 6 attended checks and final packaging remain open. [DEPLOYMENT.md](docs/DEPLOYMENT.md) owns the last verified cloud state, and [PRODUCT_SPEC.md section 12](docs/PRODUCT_SPEC.md#12-operational-requirements) defines operating requirements. Do not include operational backups in evidence or the submission: they retain the cloud OpenAI OAuth profile. PROCESS_LOG.md is completed by Rylan Wade.
-
-## Request routing
-
-Every agent chat request is routed by `router/agent-route.ts` through OpenClaw plugin hooks (`plugin/routing.ts`). Rules are checked in this order:
-
-| Rule | Condition | Route |
-| --- | --- | --- |
-| `privacy_sensitive` | Request has a privacy word (confidential, private, personal, sensitive, secret, password, passcode, bank, medical, ssn, social security) and local Gemma is up | local Gemma |
-| `privacy_local_unavailable` | Privacy word and local Gemma is down | **held** |
-| `long_context` | 8,000 characters or more | cloud model |
-| `reasoning_heavy` | Reasoning word (step by step, analyze, compare, evaluate, plan, explain why, why, derive, prove, trade-offs, pros and cons) | cloud model |
-| `simple_task` | 200 characters or fewer and local Gemma is up | local Gemma |
-| `simple_task_local_unavailable` | Same, local Gemma down | cloud model |
-| `default_cloud` | Anything else | cloud model |
-
-**Private-task policy (L60): while local Gemma is unavailable, a private request is held.** It is not sent to any model, and the user receives a message saying so. A private request never takes the cloud route. Local Gemma counts as available when Ollama on the laptop lists `gemma4:e4b`; the check runs on every request and is cached for 5 seconds. Other requests are answered by the cloud model when Gemma is down, so the agent keeps working while the laptop is off.
-
-One structured line per request goes to Cloud Logging (`jsonPayload.component="a3-router"`): `ts`, `route` (the model that answered: `local`, `cloud` or `held`), `rule`, `target`, `model`, `ok`, and when another model answered after a provider failure, `fallback_from`. Message text is never logged. Show the last 30 minutes, newest first:
-
-~~~powershell
-powershell deploy/local/routing-log.ps1
-~~~
-
-Local check of the four video requests on the pinned OpenClaw image (stub models): `node plugin/routing-check.ts`, evidence in [evidence/routing/agent-routing-local.json](evidence/routing/agent-routing-local.json).
+- Platform: [OpenClaw](https://docs.openclaw.ai) 2026.10.9, used unmodified as the base image; Google access through [gogcli](https://github.com/openclaw/gogcli).
+- Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0.
+- Grader-access configuration follows the course document `Assignment3_local_Gemma.pdf`, Part 2.

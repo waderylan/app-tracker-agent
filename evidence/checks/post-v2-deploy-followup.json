@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-16T18:20:00Z",
+  "source": "317f663",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f",
+  "boot_id": "ff86715c-a034-4c58-b15f-6e53c8404f6c",
+  "preflight_failed_check": "Latest boot healthy; local gcloud logging read exceeded its 120 s command limit",
+  "rerun_boot_events": "state_restored, startup_step x12, healthy, grader_access_ready, cloud_probes_complete; no failure events",
+  "errors_since_rollout": "Only Cloud Run 'request aborted waiting for an available instance' on readiness probes before ready_at 2026-11-16T18:04:07Z",
+  "restored_state": "PASS (evidence/checks/post-v2-deploy-health-after.json)",
+  "earlier_attempts": "Two baseline runs stopped before rollout: Telegram getMe returned HTTP 502 after 16 s from Telegram; a direct retry returned 200",
+  "scan_stream": "No cloud model call since rollout; first rows appear with the next NIM call",
+  "status": "PASS"
+}

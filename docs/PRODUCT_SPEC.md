@@ -157,6 +157,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L74 | Record model-output rejection per feature separately from overall pipeline health | 12.3 |
 | L75 | Grader-facing checks: every timed meeting on the test or primary calendar alerts when added and 30 minutes before; `email_draft` also saves a Gmail draft (`gmail.compose`); the send allowlist is checked at approval only; agent email access stays job-only (A42) | 3.5, 3.6, 3.7, 8.4 |
 | L76 | Remove the fixed search-query vocabulary; allow ordinary role and interview-preparation wording while retaining private-data checks and query caps | 10.5 |
+| L77 | Post-v2 evidence fixes: payload scans persist to the `scan` stream; the journal canary check excludes local-only non-job summaries; every rejected model output logs `reject:<reason>`; restart recovery limit 15 minutes | 7.4, 5.8, 12.3 |
 
 ## 1. Overview
 
@@ -577,7 +578,7 @@ One line per model decision. Bodies are never logged. File: `routing-<job>-YYYY-
 | `route` | `rule`, `gemma`, `jev`, `nim`, `queued` |
 | `model` | exact model ID from the response, not from config |
 | `property` | `rule`, `privacy_class`, `accuracy_need`, `complexity_signal`, `availability`, `writing_quality` |
-| `signals` | structural signals that fired |
+| `signals` | structural signals that fired; `http_<status>`; `reject:<reason>` for every rejected model output (L77) |
 | `fallback_from` | route that failed first, or empty |
 | `outcome` | `ok`, `invalid_json`, `429`, `timeout`, `queued` |
 | `provisional` | true or false |
@@ -812,7 +813,8 @@ Exceptions, all documented:
 
 ### 7.4 Verification
 
-- Canary scan at the NIM client (L30 A): every outgoing NIM payload is checked against the canary list from the delivery log. The log records hit or no-hit with the email ID only.
+- Canary scan at the NIM client (L30 A): every outgoing NIM and Jev payload is checked against the canary list from the delivery log. A hit blocks the request. Each check appends `{provider, email_id, hit}` to the bucket `scan` stream (L77).
+- Journal check (L77): job records and actions must contain no canary. Gemma summaries of non-job email stay local by design; their canary matches are reported separately and are not a provider disclosure.
 - Post-run transcript scan (L30 B): OpenClaw session transcripts and stored prompts are searched for canary values. Transcripts are SQLite (V); location `~/.openclaw/agents/<agentId>/agent/openclaw-agent.sqlite` (V).
 - Canaries are planted in brokerage emails: account numbers and distinctive amounts.
 - Zero hits is the pass condition. A hit is a documented failure with its cause.
@@ -1246,7 +1248,7 @@ L67, owner instruction on 2026-11-11 UTC:
 
 - Record the actual UTC start and end at those times; never reconstruct them during export. Require at least 48 elapsed UTC hours, independently of local clock changes.
 - No manual repair or unplanned image/model/configuration changes. Record every planned restart, automatic repair, platform incident, laptop offline period, outage and missed job with UTC timestamps and the scheduler timezone. Evaluate gaps even when recovery succeeds.
-- Planned clean restarts every 3 hours (A29): snapshot, stop, inspect the completed shutdown receipt, start, restore and verify. The laptop scheduler avoids report slots by at least 20 minutes and excludes overlapping requests. Conditional repair cooldown does not install this schedule.
+- Planned clean restarts every 3 hours (A29): snapshot, stop, inspect the completed shutdown receipt, start, restore and verify within 15 minutes (L77; v2 recoveries measured 7.9 to 12.3 minutes, dominated by gateway startup and the OAuth probe). The laptop scheduler avoids report slots by at least 20 minutes and excludes overlapping requests. Conditional repair cooldown does not install this schedule.
 - After each restart verify restored memory/credentials, messaging, all five jobs, local inference and duplicate prevention. Test recovery before the window; a successful start request alone is insufficient.
 - Network recovery is defined in section 4.7. Poll summaries, lifecycle checks and successful inference establish application health; disabled model heartbeat automation does not remove monitoring.
 - Missed jobs are measured from poll summaries, report sent-markers and lifecycle events; cron history corroborates them. Durable evidence is in place before the window starts.

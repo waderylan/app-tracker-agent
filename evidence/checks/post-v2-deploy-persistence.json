@@ -1,0 +1,8 @@
+{
+  "outcome": "ok",
+  "old_boot_id": "1eb63ec2-bc01-4839-bd9d-1a4959ceb7a2",
+  "new_boot_id": "ff86715c-a034-4c58-b15f-6e53c8404f6c",
+  "snapshot_path": "snapshots/2026-11-16T17-55-30-849Z-1eb63ec2-bc01-4839-bd9d-1a4959ceb7a2-3faaf2ff-a1e0-4212-96cb-34e85cbf5854",
+  "shutdown_completed_at": "2026-11-16T17:55:32.270Z",
+  "state_restored": true
+}

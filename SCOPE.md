@@ -169,7 +169,7 @@ The assignment is due 2026-11-17. The 48-hour window must start by Friday 2026-1
 | P6-5 | Cloud attacks, second-account refusal and approved test writes | Security | 7.4, 8.4, 8.7, 11.3 | `evidence/checks/attacks-cloud.txt` | blocked (second Telegram identity) | yes |
 | P6-6 | Standalone ClawHub package, pinned publish and fresh-install example | Advanced | 10.7 | `evidence/demo/clawhub-install.txt` | not started | yes |
 | P6-7 | Frozen 48-hour live run and sanitized bounded export | Memory, Proactive | 12; L67 | `reports/phase6-run-v2.md`; `evidence/48h-run/v2/closeout.json`; v2 bounded export | in progress (final v2 operating run/export complete and owner accepted; original automated REVIEW_REQUIRED and grading limits retained) | yes |
-| P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | in progress | no |
+| P6-8 | README, AUDIT, report from evidence | Docs, Security, Routing | 2, 8.6, 11.4 | `README.md`, `security/AUDIT.md`, `reports/performance-comparison.md` | done | no |
 | P6-9 | Local Gemma video: rehearsal, then one Zoom recording of at most 12 minutes following the 16 steps | Docs | 11.5, 12.2; L58 | `evidence/demo/demo.mp4` | not started | yes |
 | P6-10 | Grader access by Tailscale share: HTTPS certs, ACL `tcp:443` grant, non-ephemeral key as `tailscale-authkey:latest`, Serve to the gateway, `allowTailscale`, `allowedOrigins`, restart test, reusable invite link | Security | 4.7, 8.9; L58; F78, F79 | `evidence/checks/grader-access.txt` | in progress (configuration verified; independent shared-user test missing) | yes |
 | P6-11 | Per-request routing (simple local, reasoning cloud, private local, held or cloud when Gemma is down) with Cloud Logging record, `gcloud logging read` command and README policy | Routing | 5.8; L58 | `evidence/routing/agent-routing-live.json`, `agent-routing-local.json` | done | yes |
@@ -187,26 +187,15 @@ Selected pre-run checks are recorded in the [live walkthrough](reports/phase6-li
 
 ### Left to do
 
-Current Phase 6 item status is recorded in the table above. Named rehearsal results are in [reports/phase6-rehearsal.md](reports/phase6-rehearsal.md); post-v1 repair results and unresolved admission dependencies are in [reports/phase6-run-repairs.md](reports/phase6-run-repairs.md).
-
-| Owner | Item | When | Notes |
-| --- | --- | --- | --- |
-| Agents | Seed the test inbox, upload journal and ledger, start the live drip (P6-3) | Tue 11-10, instance stopped | Owner authorized the about 450 inserts, which cannot be deleted. `seed-window.ts`, then `run-window.ts` |
-| Agents | Judge the rehearsal; continue it as the window or fix, seed again and rerun (P6-1, P6-7) | Wed 11-11 | The window must start by Fri 11-13 (L63) |
-| Agents | Planned restarts during the window (P6-2) | Every 3 hours | Windows task needs the owner's approval; otherwise scheduled agent prompts |
-| Agents | Cloud attack runs and approval-gate checks (P6-5); failover record (P6-4, optional) | After seeding | Approved writes need the owner's `/jobapprove` |
-| Agents | Coverage report and bounded export (P6-2, P6-7) | After the window | `deploy/local/coverage.ts` |
-| Agents | README, AUDIT, performance report from evidence (P6-8) | After the window | |
-| Agents | ZIP and its checks (P6-12) | Mon 11-16 | `deploy/local/package-submission.ts` |
-| **Owner** | Keep the laptop on, plugged in, awake, no VPN | Wed afternoon to Fri evening | Ollama running |
-| **Owner** | Google sign-in consent for the pipeline and simulator | By 11-13, again 11-17 | `node deploy/local/renew-google.ts pipeline` and `simulator`; both renewed 11-09 |
-| **Owner** | Decide whether to install the 3-hour restart task | Before the window | `restart-schedule.ps1 -Install`; yes or no |
-| **Owner** | Approve Telegram `/jobapprove` for the test sends (P6-5) | After seeding | The second Telegram account stays deferred |
-| **Owner** | ClawHub login and publish (P6-6) | By 11-15 | If it fails, the fallback is three messaging platforms (decide by 11-15) |
-| **Owner** | Write `PROCESS_LOG.md` (P6-13) | Before 11-16 | Fact sheet in the owner's `scratch/process-log-facts.md` of the `phase/6` worktree |
-| **Owner** | Record the Zoom video (P6-9): device ID first, 16 steps, 12 minutes at most | Sun or Mon after the window | Rehearse once; renew Google sign-in first |
-| **Owner** | Turn off 2-Step Verification on the test account; have the test account password ready | Before 11-17 | Goes only into the Brightspace comments |
-| **Owner** | Upload the video, the Comments block (share link, agent URL, test logins) and the ZIP to Brightspace (P6-12) | Tue 11-17 | Share link is in the ignored `scratch/grader-share-link.txt` |
+| Owner | Item | Notes |
+| --- | --- | --- |
+| **Owner** | Advanced integration (P6-6): ClawHub publish and fresh-install transcript, or accept the loss | ClawHub sign-in was blocked at P0-6 |
+| **Owner** | `PROCESS_LOG.md` (P6-13) | All five sections in the owner's voice |
+| **Owner** | Zoom video (P6-9) | Product ID first, 16 steps, 12 minutes at most; storyboard in `reports/phase6-demo-plan.md` |
+| **Owner** | Grader access (P6-10): independent share-link test; 2-Step Verification off on the test account | Share link in ignored `hw3-wt/phase-6/scratch/grader-share-link.txt` |
+| **Owner** | Renew Google sign-in on 11-17 before submitting | `node deploy/local/renew-google.ts pipeline` and `simulator` |
+| Agents with owner | Package and submit (P6-12) | `node deploy/local/package-submission.ts`; Brightspace comment block |
+| Owner | Hold: no redeploys or restarts until regrades close | Rotate credentials after grading |
 
 ## Human gates
 
