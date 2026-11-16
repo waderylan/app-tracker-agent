@@ -1,5 +1,12 @@
 # V2 run closeout
 
+- **PASS — live delivery and processing across the completed 48-hour window.** All 24 live emails were delivered once, read back uniquely in Gmail and processed by the scheduled cutoff; live triage, label, stage and deadline comparisons contain zero mismatches.
+- **PASS — scheduled report delivery.** Both briefings and both recaps were delivered. No unapproved sends were found; run identity, original bounds, completed history, export integrity and post-window restored state verified.
+- Owner accepts this as the final run. The original automated export remains REVIEW_REQUIRED; acceptance does not relabel failed checks or unverified grading items.
+- Privacy review: the broad journal scan finds 43 canaries in seeded summaries and 2 in in-window local non-job summaries. The separate read-only scan of retained agent databases and transcript files finds zero hits across 48 configured canaries; configuration coverage of all 45 delivered canaries is true. The lifecycle export has no outgoing-payload scan events, so completeness of that evidence remains unverified. [Review receipt](../evidence/48h-run/v2/closeout-privacy-review.json).
+- Coverage and model-quality observations below remain measured results: 272/288 nominal poll slots, 16 gaps over 15 minutes, original failed recovery checks and prep-output rejections. The live-processing PASS does not assert uninterrupted uptime or completion of attended grading gates.
+
+
 - Actual start: 2026-11-14T04:25:43.943Z. Scheduled end: 2026-11-16T04:25:43.943Z. Observation completion recorded: 2026-11-16T04:25:45.220Z.
 - Existing scenario placement: 2026-11-14T04:00:00.000Z; no replacement window or clock reset.
 - Owner-authorized same-window redeployment at 2026-11-14T06:50:47.885Z: Graders released new calendar-alert and Gmail Drafts checks after v2 started; owner explicitly authorized deployment while continuing the original window. Target source 98e2fddbaab28cac546e7bae32ba26dd99a745d9; receipt ledger: [deployments](../evidence/48h-run/v2/deployments.jsonl).
