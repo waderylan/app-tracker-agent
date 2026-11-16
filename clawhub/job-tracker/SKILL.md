@@ -1,6 +1,6 @@
 ---
 name: job-tracker
-description: Track job applications from pasted recruiting emails. Labels each email, applies a fixed status transition table, records deadlines and interviews, and reports the funnel, response rate, time in stage, follow-ups due and ghosted applications. Stores everything in one workspace file; no credentials or network access.
+description: Track job applications from recruiting emails the user shares or another skill provides. Labels each email, applies a fixed status transition table, records deadlines and interviews, and reports the funnel, response rate, time in stage, follow-ups due and ghosted applications. Stores everything in one workspace file; no credentials or network access.
 ---
 
 # Job Tracker
