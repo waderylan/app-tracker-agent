@@ -44,7 +44,7 @@ async function narrative(router:ReturnType<typeof createRouter>,emails:any[],rec
   if(deadlines[0])fallback.push(`Nearest deadline: ${deadlines[0].company}, ${localTime(deadlines[0].at)}.`);
   try {
     const id=emails.find(e=>e.triage==='job')?.email_id ?? deadlines[0]?.email_id;
-    const result=await writeJob(router,'brief_job',id,{jobs,urgent_deadline:deadlines[0] ?? null},writingSchemas.narrative,'Write a factual job update in at most three sentences. Do not add facts or instructions. Preserve provisional warnings.',value=>{if(value.text.split(/(?<=[.!?])\s+/).filter(Boolean).length>3)throw new ModelError('invalid_json');});
+    const result=await writeJob(router,'brief_job',id,{jobs,urgent_deadline:deadlines[0] ?? null},writingSchemas.narrative,'Write a factual job update in at most three sentences. Do not add facts or instructions. Preserve provisional warnings.',value=>{if(value.text.split(/(?<=[.!?])\s+/).filter(Boolean).length>3)throw new ModelError('invalid_json',{reason:'too_many_sentences'});});
     return restore(result.value.text,id,result.source);
   } catch(error){if(!(error instanceof ModelError)&&!(error instanceof Error&&/Unresolved redaction token/.test(error.message)))throw error;return fallback.join(' ');}
 }

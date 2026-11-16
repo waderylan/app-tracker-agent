@@ -7,5 +7,5 @@ export const ledgerStates = ['claimed', 'done', 'pending', 'failed'] as const;
 export const routes = ['rule', 'gemma', 'jev', 'nim', 'queued'] as const;
 export const routingTasks = ['triage', 'summary', 'classify', 'extract', 'brief_job', 'prep_queries', 'prep_notes', 'followup_draft'] as const;
 export const routingProperties = ['rule', 'privacy_class', 'accuracy_need', 'complexity_signal', 'availability', 'writing_quality'] as const;
-export const streams = ['journal', 'ledger', 'routing-poll', 'routing-briefing', 'routing-recap', 'actions-gw', 'actions-poll', 'search-gw', 'search-poll', 'briefing', 'recap'] as const;
+export const streams = ['journal', 'ledger', 'routing-poll', 'routing-briefing', 'routing-recap', 'actions-gw', 'actions-poll', 'search-gw', 'search-poll', 'scan', 'briefing', 'recap'] as const;
 export type Stream = typeof streams[number];

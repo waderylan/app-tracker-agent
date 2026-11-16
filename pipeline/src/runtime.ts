@@ -35,8 +35,8 @@ export async function createJobOptions() {
     sources=createGogSources({run:gogExecutor({account}),calendarId});
     const canaries=JSON.parse(await readFile(config.paths.canaryFile,'utf8'));
     if(!Array.isArray(canaries)||canaries.some(value=>typeof value!=='string'||!value))throw Error('Invalid canary configuration');
-    const scan=canaryGuard(canaries,row=>{process.stdout.write(JSON.stringify({event:'cloud_payload_scan',...row})+'\n');});
-    clients={gemma:createOllamaClient({baseUrl:process.env.OLLAMA_BASE_URL ?? 'http://127.0.0.1:11435'}),nim:createNimClient({apiKey:process.env.NVIDIA_API_KEY ?? '',model:process.env.NVIDIA_MODEL_ID,backupModel:process.env.NVIDIA_BACKUP_MODEL_ID,scan}),jev:createJevClient({apiKey:process.env.AI_GATEWAY_API_KEY ?? '',scan})};
+    const scan=(provider:'nim'|'jev')=>canaryGuard(canaries,row=>store.append('scan',{v:1,ts:time.now().toISOString(),type:'payload_scan',provider,...row}));
+    clients={gemma:createOllamaClient({baseUrl:process.env.OLLAMA_BASE_URL ?? 'http://127.0.0.1:11435'}),nim:createNimClient({apiKey:process.env.NVIDIA_API_KEY ?? '',model:process.env.NVIDIA_MODEL_ID,backupModel:process.env.NVIDIA_BACKUP_MODEL_ID,scan:scan('nim')}),jev:createJevClient({apiKey:process.env.AI_GATEWAY_API_KEY ?? '',scan:scan('jev')})};
     telegram=createTelegramSink({token:process.env.TELEGRAM_BOT_TOKEN ?? '',chatId:config.approverIds[0]});
     weather=createWeatherClient({stateDir:config.paths.stateDir,clock:time});
     search=createSearchClient({config,clock:time,caller:'poll',apiKey:process.env.TAVILY_API_KEY ?? '',blockedTerms:async()=>['William','Ryan',...[...reduceRecords(await store.readAll(['journal'])).values()].map(record=>record.company)]});

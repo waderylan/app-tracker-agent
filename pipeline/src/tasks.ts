@@ -61,9 +61,9 @@ export function checkTaskDates(value: any): void {
     if(key!=='applied_date'&&!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(value[key]))continue;
     const parsed=new Date(value[key]);
     const date=new Date(value[key].slice(0,10)+'T00:00:00Z');
-    if (!Number.isFinite(parsed.getTime()) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0,10)!==value[key].slice(0,10)) throw new ModelError('invalid_json');
+    if (!Number.isFinite(parsed.getTime()) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0,10)!==value[key].slice(0,10)) throw new ModelError('invalid_json',{reason:'invalid_date'});
   }
-  if (value.event_start && value.event_end && /^\d{4}-\d\d-\d\dT/.test(value.event_start)&&/^\d{4}-\d\d-\d\dT/.test(value.event_end)&&Date.parse(value.event_end)<=Date.parse(value.event_start)) throw new ModelError('invalid_json');
+  if (value.event_start && value.event_end && /^\d{4}-\d\d-\d\dT/.test(value.event_start)&&/^\d{4}-\d\d-\d\dT/.test(value.event_end)&&Date.parse(value.event_end)<=Date.parse(value.event_start)) throw new ModelError('invalid_json',{reason:'event_end_before_start'});
 }
 
 export function createTasks(options: { router: Router; domains: Domains; tokenCap?: number; jev?:{gatePassed:boolean;threshold:number;qualification?:unknown} }) {

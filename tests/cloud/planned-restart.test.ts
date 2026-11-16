@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { plannedRestart } from '../../deploy/local/planned-restart.ts';
+import { plannedRestart, MAX_RECOVERY_MS } from '../../deploy/local/planned-restart.ts';
 
 function rig() {
   let now = Date.parse('2026-11-10T12:00:00Z'), starts = 0, isStopped = false;
@@ -43,7 +43,7 @@ test('acknowledged but stopped start is retried promptly', async () => {
 test('unavailable readiness cannot pass and total recovery is bounded', async () => {
   const f = rig(); f.io.ready = async () => false;
   await assert.rejects(plannedRestart('test', undefined, f.io), /public_readiness/);
-  assert.equal(f.records[0].result, 'FAIL'); assert.equal(f.records[0].total_elapsed_ms, 720000);
+  assert.equal(f.records[0].result, 'FAIL'); assert.equal(f.records[0].total_elapsed_ms, MAX_RECOVERY_MS);
 });
 test('start refusal and missing boot are recorded as failures', async () => {
   const f = rig(); f.io.start = async () => 403;
@@ -60,7 +60,7 @@ test('already stopped resumption checks the prior receipt against the original b
 
 test('a probe completing beyond its budget cannot pass readiness',async()=>{
  const f=rig();const sleep=f.io.sleep;
- f.io.ready=async()=>{await sleep(721000);return true;};
+ f.io.ready=async()=>{await sleep(MAX_RECOVERY_MS+1000);return true;};
  await assert.rejects(plannedRestart('test',undefined,f.io),/public_readiness/);
  assert.equal(f.records[0].result,'FAIL');assert.ok(f.records[0].attempt_id);
 });

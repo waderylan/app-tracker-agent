@@ -10,7 +10,7 @@ import { inspectShutdown } from '../cloud-probes.ts';
 
 const PROJECT = 'csci-599-hw3', REGION = 'us-west1', INSTANCE = 'job-assistant';
 const INSTANCE_URL = `https://run.googleapis.com/v2/projects/${PROJECT}/locations/${REGION}/instances/${INSTANCE}`;
-const MAX_RECOVERY_MS = 12 * 60000;
+export const MAX_RECOVERY_MS = 15 * 60000;
 const stopped = (state: any) => state.terminalCondition?.reason === 'INSTANCE_STOPPED' || JSON.stringify(state.terminalCondition ?? {}).includes('INSTANCE_STOPPED');
 
 type RestartIO = {

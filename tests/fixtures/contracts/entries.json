@@ -687,5 +687,24 @@
       "date": "2026-11-01",
       "telegram_message_ids": []
     }
+  },
+  {
+    "kind": "scan",
+    "valid": {
+      "v": 1,
+      "ts": "2026-11-16T18:00:00.000Z",
+      "type": "payload_scan",
+      "provider": "nim",
+      "email_id": "0123456789abcdef",
+      "hit": false
+    },
+    "invalid": {
+      "v": 1,
+      "ts": "2026-11-16T18:00:00.000Z",
+      "type": "payload_scan",
+      "provider": "openai",
+      "email_id": null,
+      "hit": false
+    }
   }
 ]

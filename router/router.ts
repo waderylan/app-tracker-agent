@@ -32,7 +32,11 @@ export function createRouter(options: { clients: { gemma: ModelClient; nim: Mode
         if (!client) throw new ModelError('timeout');
         const reply = await client.complete(request);
         try { reply.value=decoded(reply.value,request.schema); request.validateValue?.(reply.value); }
-        catch { throw new ModelError('invalid_json',{attempts:[...(reply.attempts ?? []),{model:reply.model,outcome:'invalid_json',latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out}]}); }
+        catch (error) {
+          const cause = error instanceof ModelError ? error.reason : undefined;
+          const reason = `reject:${cause ?? 'unspecified'}`;
+          throw new ModelError('invalid_json',{reason:cause,attempts:[...(reply.attempts ?? []),{model:reply.model,outcome:'invalid_json',latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out,signals:[reason]}]});
+        }
         health[`${route}_ok`] = true;
         for (const attempt of reply.attempts ?? []) await log(request,route,decision.property,{...fields,...attempt});
         await log(request,route,decision.property,{...fields,signals:[...(fields.signals ?? []),...(reply.signals ?? [])],model:reply.model,latency_ms:reply.latency_ms,tokens_in:reply.tokens_in,tokens_out:reply.tokens_out,confidence:reply.confidence ?? null,escalated:decision.escalated || (reply.confidence !== undefined && threshold !== undefined && reply.confidence < threshold)});
@@ -42,7 +46,7 @@ export function createRouter(options: { clients: { gemma: ModelClient; nim: Mode
         if (!(error instanceof ModelError)) throw error;
         health[`${route}_ok`] = false;
         const failure = error;
-        const attempts = failure.attempts.length ? failure.attempts : [{model:null,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in:null,tokens_out:null,signals:failure.status ? [`http_${failure.status}`] : []}];
+        const attempts = failure.attempts.length ? failure.attempts : [{model:null,outcome:failure.outcome,latency_ms:performance.now()-start,tokens_in:null,tokens_out:null,signals:failure.status ? [`http_${failure.status}`] : failure.reason ? [`reject:${failure.reason}`] : []}];
         for (const attempt of attempts) await log(request,route,decision.property,{...fields,...attempt,signals:[...(decision.signals ?? []),...(attempt.signals ?? [])],simulated:failure.simulated});
         throw failure;
       }

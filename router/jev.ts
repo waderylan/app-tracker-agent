@@ -4,11 +4,11 @@ import { cloudText,decoded,endpoint,postJson,modelIdentity,tokenCount,ModelError
 import { labelCriteria,stageCriteria,decisionInstruction } from '../pipeline/src/core/classification.ts';
 
 function answer(value:any,choices:string[]):{choice:string;probability:number} {
-  if(!value || !choices.includes(value.choice)||!value.probabilities||Object.keys(value.probabilities).length!==choices.length)throw new ModelError('invalid_json');
+  if(!value || !choices.includes(value.choice)||!value.probabilities||Object.keys(value.probabilities).length!==choices.length)throw new ModelError('invalid_json',{reason:'output_schema_mismatch'});
   const probabilities=choices.map(key=>value.probabilities[key]);
-  if(probabilities.some(p=>typeof p!=='number'||!Number.isFinite(p)||p<0||p>1)||Math.abs(probabilities.reduce((sum,p)=>sum+p,0)-1)>0.02)throw new ModelError('invalid_json');
+  if(probabilities.some(p=>typeof p!=='number'||!Number.isFinite(p)||p<0||p>1)||Math.abs(probabilities.reduce((sum,p)=>sum+p,0)-1)>0.02)throw new ModelError('invalid_json',{reason:'invalid_probabilities'});
   const probability=value.probabilities[value.choice];
-  if(probability+1e-8<Math.max(...probabilities))throw new ModelError('invalid_json');
+  if(probability+1e-8<Math.max(...probabilities))throw new ModelError('invalid_json',{reason:'invalid_probabilities'});
   return {choice:value.choice,probability};
 }
 export function createJevClient(options:{apiKey:string;model?:string;baseUrl?:string;timeoutMs?:number;fetcher?:typeof fetch;scan:(payload:unknown,emailId:string|null)=>Promise<void>}):ModelClient {
@@ -25,7 +25,7 @@ export function createJevClient(options:{apiKey:string;model?:string;baseUrl?:st
       const body=await postJson(endpoint(options.baseUrl ?? 'https://ai-gateway.vercel.sh/v1','/evaluate'),payload,{Authorization:`Bearer ${options.apiKey}`},options.timeoutMs ?? 30000,options.fetcher);
       model=modelIdentity(body);
       const label=answer(body.answers?.label,[...labels]),stage=answer(body.answers?.stage,[...classifierStages,'none']);
-      if(label.choice==='invite'&&stage.choice==='none')throw new ModelError('invalid_json');
+      if(label.choice==='invite'&&stage.choice==='none')throw new ModelError('invalid_json',{reason:'label_stage_conflict'});
       const value={label:label.choice,stage:label.choice==='invite'?stage.choice:null};
       return {value:decoded(value,request.schema),model,confidence:label.choice==='invite'?Math.min(label.probability,stage.probability):label.probability,latency_ms:performance.now()-start,tokens_in:tokenCount(body.usage?.inputTokens),tokens_out:tokenCount(body.usage?.outputTokens)};
     } catch(error) {

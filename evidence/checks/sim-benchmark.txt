@@ -4,90 +4,96 @@ TAP version 13
 # Subtest: benchmark application outputs match production source validation and UTC conversion
 ok 1 - benchmark application outputs match production source validation and UTC conversion
   ---
-  duration_ms: 294.4763
+  duration_ms: 766.0726
   type: 'test'
   ...
 # Subtest: label-only adapters have no temporal denominator; raw and application labels remain distinct
 ok 2 - label-only adapters have no temporal denominator; raw and application labels remain distinct
   ---
-  duration_ms: 0.9077
+  duration_ms: 2.4902
   type: 'test'
   ...
 # Subtest: scoring asks for active output fields rather than historical source timestamps
 ok 3 - scoring asks for active output fields rather than historical source timestamps
   ---
-  duration_ms: 4.8695
+  duration_ms: 11.4044
   type: 'test'
   ...
 # Subtest: copy compliance distinguishes correct UTC arithmetic from copied source text
 ok 4 - copy compliance distinguishes correct UTC arithmetic from copied source text
   ---
-  duration_ms: 0.7271
+  duration_ms: 1.9362
   type: 'test'
   ...
 # Subtest: confidence calibration uses the raw label/stage decision and does not blame source guards
 ok 5 - confidence calibration uses the raw label/stage decision and does not blame source guards
   ---
-  duration_ms: 1.7878
+  duration_ms: 4.4949
   type: 'test'
   ...
 # Subtest: greeting/footer changes and an extra paragraph cannot hide a shared wording family
 ok 6 - greeting/footer changes and an extra paragraph cannot hide a shared wording family
   ---
-  duration_ms: 4.2805
+  duration_ms: 12.9158
   type: 'test'
   ...
 # Subtest: a contaminated real test split is refused before any adapter inference
 ok 7 - a contaminated real test split is refused before any adapter inference
   ---
-  duration_ms: 9.9898
+  duration_ms: 17.4254
   type: 'test'
   ...
 # Subtest: scoring counts model failures, checks class recall, extraction fields and confidence calibration
 ok 8 - scoring counts model failures, checks class recall, extraction fields and confidence calibration
   ---
-  duration_ms: 4.9799
+  duration_ms: 6.0369
   type: 'test'
   ...
 # BENCHMARK_RUNNER=fixture verified; this check makes no real provider calls
 # Subtest: benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
 ok 9 - benchmark never gives truth to adapters or overwrites a scored reservation; fixture output is explicit
   ---
-  duration_ms: 1153.899
+  duration_ms: 2420.0474
   type: 'test'
   ...
 # Subtest: comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
 ok 10 - comparison distinguishes missed processing, wrong labels, leaks and unapproved sends
   ---
-  duration_ms: 1.8362
+  duration_ms: 4.1718
   type: 'test'
   ...
 # Subtest: failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
 ok 11 - failed provider calls remain in accuracy denominators and checkpoints without raw diagnostics
   ---
-  duration_ms: 945.9863
+  duration_ms: 2106.888
+  type: 'test'
+  ...
+# Subtest: canary scan excludes local-only non-job summaries and reports them separately
+ok 12 - canary scan excludes local-only non-job summaries and reports them separately
+  ---
+  duration_ms: 0.5038
   type: 'test'
   ...
 # Subtest: coverage rejects missing, duplicate and unexpected model/task predictions
-ok 12 - coverage rejects missing, duplicate and unexpected model/task predictions
+ok 13 - coverage rejects missing, duplicate and unexpected model/task predictions
   ---
-  duration_ms: 1.1605
+  duration_ms: 2.8025
   type: 'test'
   ...
 # Subtest: phase gate verifies selected corpus, complete bindings and frozen integrity while retaining failed calls
-ok 13 - phase gate verifies selected corpus, complete bindings and frozen integrity while retaining failed calls
+ok 14 - phase gate verifies selected corpus, complete bindings and frozen integrity while retaining failed calls
   ---
-  duration_ms: 2016.4993
+  duration_ms: 4365.94
   type: 'test'
   ...
-1..13
-# tests 13
+1..14
+# tests 14
 # suites 0
-# pass 13
+# pass 14
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2360.4135
+# duration_ms 4913.8437
 
 PASS

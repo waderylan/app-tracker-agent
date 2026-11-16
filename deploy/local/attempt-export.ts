@@ -65,7 +65,7 @@ export async function exportAttempt(window: any) {
   write('bucket-target.json', metadata);
   const all: Record<string, any[]> = {};
   const days = windowDates(window.actual_start, window.planned_end);
-  for (const prefix of ['journal', 'ledger', 'actions-gw', 'briefing', 'recap', 'routing-poll', 'routing-briefing', 'routing-recap', 'search-poll']) {
+  for (const prefix of ['journal', 'ledger', 'actions-gw', 'briefing', 'recap', 'routing-poll', 'routing-briefing', 'routing-recap', 'search-poll', 'scan']) {
     all[prefix] = [];
     for (const day of days) {
       const name = `${prefix}-${day}.jsonl`;
@@ -82,7 +82,7 @@ export async function exportAttempt(window: any) {
   async function logging(name: string, filter: string, privateOnly = false) {
     const rows: any[] = []; let pageToken: string | undefined;
     do {
-      const result: any = await (await request('https://logging.googleapis.com/v2/entries:list', { method: 'POST', body: JSON.stringify({ resourceNames: ['projects/csci-599-hw3'], filter: `resource.type="cloud_run_instance" AND resource.labels.instance_name="job-assistant" AND timestamp>="${window.actual_start}" AND timestamp<="${window.planned_end}" AND (${filter})`, orderBy: 'timestamp asc', pageSize: 1000, ...(pageToken ? { pageToken } : {}) }) })).json();
+      const result: any = await (await request('https://logging.googleapis.com/v2/entries:list', { method: 'POST', body: JSON.stringify({ resourceNames: ['projects/csci-599-hw3'], filter: `resource.type="cloud_run_instance" AND resource.labels.instance_name="job-assistant" AND timestamp>="${window.actual_start}" AND timestamp<="${window.planned_end}"${filter ? ` AND (${filter})` : ''}`, orderBy: 'timestamp asc', pageSize: 1000, ...(pageToken ? { pageToken } : {}) }) })).json();
       rows.push(...(result.entries ?? [])); pageToken = result.nextPageToken;
     } while (pageToken);
     if (privateOnly) {
@@ -96,7 +96,7 @@ export async function exportAttempt(window: any) {
   const lifecycle = await logging('lifecycle', 'jsonPayload.event:*');
   const routes = await logging('routing', 'jsonPayload.component="a3-router"');
   await logging('platform-warnings', 'severity>=WARNING');
-  await logging('all-instance', 'timestamp:*', true);
+  await logging('all-instance', '', true);
   const state: any = await (await request('https://run.googleapis.com/v2/projects/csci-599-hw3/locations/us-west1/instances/job-assistant')).json();
   write('deployed-instance.json', { observed_at: new Date().toISOString(), generation: state.generation, image: state.containerStatuses?.[0]?.imageDigest, resources: state.containers?.[0]?.resources, terminalCondition: state.terminalCondition });
   const paths = windowPaths(window.placement), read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
@@ -130,8 +130,11 @@ export async function exportAttempt(window: any) {
   write('live-accuracy.json', liveAccuracy);
   const modelRejections = boundedRows(all['routing-poll'], window.actual_start, window.planned_end)
     .filter(row => row.outcome === 'invalid_json')
-    .map(row => ({ ts: row.ts, run_id: row.run_id, email_id: row.email_id, task: row.task, route: row.route, model: row.model, outcome: row.outcome }));
+    .map(row => ({ ts: row.ts, run_id: row.run_id, email_id: row.email_id, task: row.task, route: row.route, model: row.model, outcome: row.outcome, reason: row.signals?.find((signal: string) => signal.startsWith('reject:'))?.slice(7) ?? 'unrecorded' }));
   write('model-output-rejections.json', modelRejections);
+  const scans = boundedRows(all.scan, window.actual_start, window.planned_end);
+  const payloadScan = { scope: 'Every outgoing NIM/Jev payload; a hit blocks the request', events: scans.length, blocked: scans.filter(row => row.hit).length, by_provider: Object.fromEntries(['nim', 'jev'].map(provider => [provider, scans.filter(row => row.provider === provider).length])) };
+  write('payload-scan.json', payloadScan);
   const processed = new Set(sourceJournal.filter(row => row.type === 'email_processed').map(row => row.email_id));
   const target = read(join(root, 'scratch/sim/config.json')).targets;
   const readback: any[] = [];
@@ -162,6 +165,7 @@ export async function exportAttempt(window: any) {
     reports_delivered: coverage.summary.reports.every(row => row.delivered === row.expected),
     no_unapproved_sends: comparison.unapproved_sends.length === 0,
     canary_scan: comparison.canary_scan.hits === 0,
+    payload_scan_recorded: payloadScan.events > 0,
     source_isolation: provenance.isolation_ok,
     run_identity: simulator.identity === baseline.identity && simulator.run === baseline.run,
     immutable_bounds: window.actual_start === baseline.actual_start && window.planned_end === baseline.planned_end && window.placement === baseline.placement,
@@ -170,8 +174,8 @@ export async function exportAttempt(window: any) {
     post_window_memory_configuration_jobs_telegram: finalHealth.status === 'PASS',
     export_hashes_and_secrets: filesVerified };
   const accuracy = { expected_emails: comparison.expected_emails, processed: comparison.processed, triage: comparison.triage, fields: comparison.fields, mismatches: comparison.mismatches.length, invitations: comparison.invitations, final_statuses_correct: comparison.final_statuses.filter(row => row.correct).length, final_statuses_total: comparison.final_statuses.length };
-  const modelOutputRejections = Object.fromEntries([...new Set(modelRejections.map(row => row.task))].map(task => [task, modelRejections.filter(row => row.task === task).length]));
-  const receipt = { exported_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, directory: 'exports/' + stamp, checks, files, missing_optional_objects: missing, status: Object.values(checks).every(Boolean) ? 'EXPORTED_WITH_LIMITATIONS' : 'REVIEW_REQUIRED', human_checks: 'UNVERIFIED', continuity: coverage.summary.gaps ? 'GAPS_RECORDED' : 'NO_GAPS_OVER_15_MINUTES', summary: coverage.summary, accuracy, live_accuracy: liveAccuracy, model_output_rejections: modelOutputRejections };
+  const modelOutputRejections = Object.fromEntries([...new Set(modelRejections.map(row => row.task))].map(task => [task, Object.fromEntries([...new Set(modelRejections.filter(row => row.task === task).map(row => row.reason))].map(reason => [reason, modelRejections.filter(row => row.task === task && row.reason === reason).length]))]));
+  const receipt = { exported_at: new Date().toISOString(), from: window.actual_start, through: window.planned_end, directory: 'exports/' + stamp, checks, files, missing_optional_objects: missing, status: Object.values(checks).every(Boolean) ? 'EXPORTED_WITH_LIMITATIONS' : 'REVIEW_REQUIRED', human_checks: 'UNVERIFIED', continuity: coverage.summary.gaps ? 'GAPS_RECORDED' : 'NO_GAPS_OVER_15_MINUTES', summary: coverage.summary, accuracy, live_accuracy: liveAccuracy, model_output_rejections: modelOutputRejections, payload_scan: payloadScan, local_summary_canaries: comparison.local_summary_canaries };
   write('verification.json', receipt);
   writeFileSync(join(directory, 'export-latest.json'), JSON.stringify(receipt, null, 2) + '\n');
   appendFileSync(join(directory, 'exports.jsonl'), JSON.stringify(receipt) + '\n');

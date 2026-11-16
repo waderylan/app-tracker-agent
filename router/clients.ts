@@ -7,7 +7,7 @@ export type Attempt = { model: string | null; outcome: 'ok' | 'invalid_json' | '
 export type ModelReply = { value: any; model: string; latency_ms: number; tokens_in: number | null; tokens_out: number | null; confidence?: number; attempts?: Attempt[]; signals?:string[] };
 export interface ModelClient { complete(request: ModelRequest): Promise<ModelReply>; probe?(): Promise<boolean> }
 export class ModelError extends Error {
-  outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[]; reason?: 'invalid_response_json'|'invalid_json_text'|'output_schema_mismatch'|'invalid_date'|'missing_model_identity'|'json_whitespace_loop';
+  outcome: Attempt['outcome']; status?: number; simulated: boolean; attempts: Attempt[]; reason?: 'invalid_response_json'|'invalid_json_text'|'output_schema_mismatch'|'invalid_date'|'missing_model_identity'|'json_whitespace_loop'|'too_few_valid_queries'|'unsafe_tokens'|'redaction_changed'|'too_many_sentences'|'event_end_before_start'|'invalid_probabilities'|'label_stage_conflict';
   constructor(outcome: Attempt['outcome'], options: { status?: number; simulated?: boolean; attempts?: Attempt[]; reason?: ModelError['reason'] } = {}) {
     super(`Model request failed: ${outcome}`); this.outcome = outcome; this.status = options.status; this.simulated = options.simulated ?? false; this.attempts = options.attempts ?? []; this.reason = options.reason;
   }

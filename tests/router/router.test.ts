@@ -64,3 +64,13 @@ test('flag short-circuits both cloud providers, reverses on removal, and emits i
   await mkdir('evidence/routing',{recursive:true}); await writeFile('evidence/routing/ratelimit-sim.jsonl',logs.map(e=>JSON.stringify(e)).join('\n')+'\n');
  } finally {await server.close();await rm(dir,{recursive:true,force:true});}
 });
+test('content-rule and schema rejections log a named reason without returned content',async()=>{
+ const reply={value:{label:'invite'},model:'scripted',latency_ms:1,tokens_in:1,tokens_out:1};
+ const logs:any[]=[];
+ const router=createRouter({clients:{gemma:{async complete(){return structuredClone(reply);}},nim:{async complete(){return {...structuredClone(reply),value:{label:'other'}};}}},clock:time,runId:'fixture',append:async e=>{logs.push(e);}});
+ const rule=()=>{throw new ModelError('invalid_json',{reason:'too_few_valid_queries'});};
+ await assert.rejects(router.call('gemma',{...request,privacy:'unknown',input:'synthetic',validateValue:rule},{property:'privacy_class'}),ModelError);
+ await assert.rejects(router.call('gemma',{...request,privacy:'unknown',input:'synthetic',validateValue:()=>{throw Error('unexpected');}},{property:'privacy_class'}),ModelError);
+ await assert.rejects(router.call('nim',request,{property:'accuracy_need'}),ModelError);
+ assert.deepEqual(logs.map(row=>[row.outcome,row.signals]),[['invalid_json',['reject:too_few_valid_queries']],['invalid_json',['reject:unspecified']],['invalid_json',['reject:output_schema_mismatch']]]);
+});

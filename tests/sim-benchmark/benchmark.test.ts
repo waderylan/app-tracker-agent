@@ -73,3 +73,9 @@ test('failed provider calls remain in accuracy denominators and checkpoints with
   assert.equal((await readFile(output, 'utf8')).includes('private-provider-diagnostic'), false);
   assert.deepEqual(JSON.parse((await readFile(`${output}.rows.jsonl`, 'utf8')).trim()), JSON.parse(JSON.stringify(report.results[0])));
 });
+test('canary scan excludes local-only non-job summaries and reports them separately', () => {
+  const delivered = [{ type: 'delivery', email_id: 'b', true_triage: 'not_job', true_label: null, canaries: ['ACCT-LOCAL'] }];
+  const result = compare(delivered, [{ type: 'email_processed', email_id: 'b', triage: 'not_job', summary: 'ACCT-LOCAL' }], []);
+  assert.equal(result.canary_scan.hits, 0);
+  assert.equal(result.local_summary_canaries.hits, 1);
+});

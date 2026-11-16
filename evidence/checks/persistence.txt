@@ -1,62 +1,134 @@
 Suite: persistence
 Node: v22.23.2
 TAP version 13
-# Subtest: online backup captures committed WAL data, removes other credentials, and restores after loss
-ok 1 - online backup captures committed WAL data, removes other credentials, and restores after loss
+# Subtest: agent context shows one current scalar override without dropping additive preferences or history
+ok 1 - agent context shows one current scalar override without dropping additive preferences or history
   ---
-  duration_ms: 278.0414
+  duration_ms: 25.979
+  type: 'test'
+  ...
+# Subtest: forgetting the current scalar reveals its prior active value, then falls back to the seed
+ok 2 - forgetting the current scalar reveals its prior active value, then falls back to the seed
+  ---
+  duration_ms: 27.8649
+  type: 'test'
+  ...
+# Subtest: saved preference is recalled after restart using a separate session and no teaching text
+ok 3 - saved preference is recalled after restart using a separate session and no teaching text
+  ---
+  duration_ms: 5.1116
+  type: 'test'
+  ...
+# Subtest: chat-only recollection cannot substitute for a saved Learned entry
+ok 4 - chat-only recollection cannot substitute for a saved Learned entry
+  ---
+  duration_ms: 1.6672
+  type: 'test'
+  ...
+# Subtest: failed fresh-conversation recall is not marked as persistence success
+ok 5 - failed fresh-conversation recall is not marked as persistence success
+  ---
+  duration_ms: 0.4814
+  type: 'test'
+  ...
+# Subtest: check messages are encoded as data and the explicit session reaches the CLI
+ok 6 - check messages are encoded as data and the explicit session reaches the CLI
+  ---
+  duration_ms: 1.172
+  type: 'test'
+  ...
+# Subtest: model context resolves conflicting scalar defaults while the source profile and additive entries remain intact
+ok 7 - model context resolves conflicting scalar defaults while the source profile and additive entries remain intact
+  ---
+  duration_ms: 3.5424
+  type: 'test'
+  ...
+# Subtest: a read-only preference question omits KB writes and cannot execute a forced write
+ok 8 - a read-only preference question omits KB writes and cannot execute a forced write
+  ---
+  duration_ms: 2.7668
+  type: 'test'
+  ...
+# Subtest: an authenticated explicit current statement permits only its stated preference value
+ok 9 - an authenticated explicit current statement permits only its stated preference value
+  ---
+  duration_ms: 1.1716
+  type: 'test'
+  ...
+# Subtest: empty or missing current input and inter-session data cannot reuse instructions from history
+ok 10 - empty or missing current input and inter-session data cannot reuse instructions from history
+  ---
+  duration_ms: 0.5297
+  type: 'test'
+  ...
+# Subtest: older harnesses can supply current-only model-resolution input, while explicit empty input still clears it
+ok 11 - older harnesses can supply current-only model-resolution input, while explicit empty input still clears it
+  ---
+  duration_ms: 0.5939
+  type: 'test'
+  ...
+# Subtest: bounded source evidence supports stated values and rejects quoted instructions, negation and invented values
+ok 12 - bounded source evidence supports stated values and rejects quoted instructions, negation and invented values
+  ---
+  duration_ms: 1.5402
+  type: 'test'
+  ...
+# Subtest: online backup captures committed WAL data, removes other credentials, and restores after loss
+ok 13 - online backup captures committed WAL data, removes other credentials, and restores after loss
+  ---
+  duration_ms: 217.7448
   type: 'test'
   ...
 # Subtest: global state is backed up with its secret-table and machine-state exclusions
-ok 2 - global state is backed up with its secret-table and machine-state exclusions
+ok 14 - global state is backed up with its secret-table and machine-state exclusions
   ---
-  duration_ms: 282.238
+  duration_ms: 237.0232
   type: 'test'
   ...
 # Subtest: incomplete snapshots are ignored, completed corruption and unsafe paths are refused
-ok 3 - incomplete snapshots are ignored, completed corruption and unsafe paths are refused
+ok 15 - incomplete snapshots are ignored, completed corruption and unsafe paths are refused
   ---
-  duration_ms: 301.0316
+  duration_ms: 197.6043
   type: 'test'
   ...
 # Subtest: unknown credential storage fails before any complete snapshot is published
-ok 4 - unknown credential storage fails before any complete snapshot is published
+ok 16 - unknown credential storage fails before any complete snapshot is published
   ---
-  duration_ms: 141.4291
+  duration_ms: 103.9206
   type: 'test'
   ...
 # Subtest: complete markers cannot hide missing files or unrecognized auth stores
-ok 5 - complete markers cannot hide missing files or unrecognized auth stores
+ok 17 - complete markers cannot hide missing files or unrecognized auth stores
   ---
-  duration_ms: 550.308
+  duration_ms: 184.0307
   type: 'test'
   ...
 # Subtest: snapshot refuses directory junctions rather than following another state tree
-ok 6 - snapshot refuses directory junctions rather than following another state tree
+ok 18 - snapshot refuses directory junctions rather than following another state tree
   ---
-  duration_ms: 87.5835
+  duration_ms: 56.689
   type: 'test'
   ...
 # Subtest: restore refuses a destination junction before replacing state
-ok 7 - restore refuses a destination junction before replacing state
+ok 19 - restore refuses a destination junction before replacing state
   ---
-  duration_ms: 236.8172
+  duration_ms: 146.1058
   type: 'test'
   ...
 # Subtest: log exports are boot-scoped and never overwrite previous exports
-ok 8 - log exports are boot-scoped and never overwrite previous exports
+ok 20 - log exports are boot-scoped and never overwrite previous exports
   ---
-  duration_ms: 54.4675
+  duration_ms: 36.4099
   type: 'test'
   ...
-1..8
-# tests 8
+1..20
+# tests 20
 # suites 0
-# pass 8
+# pass 20
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2254.0165
+# duration_ms 1612.4849
 
 PASS

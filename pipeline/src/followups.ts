@@ -54,8 +54,8 @@ export async function followupDrafts(options:{config:any;journal:any[];actions:a
       const source=redactMail(mail);
       const result=(await writeJob(options.router,'followup_draft',sourceRow.email_id,{company:record.company,role:record.role,applied_date:record.applied_date,last_inbound_at:record.last_inbound_at,tone:prefs.tone},writingSchemas.followup,'Write a short factual application follow-up subject and body in the requested tone. Ask for a status update. Do not invent interactions or outcomes. Do not include signatures, contact details, URLs, amounts or redaction tokens; code adds the owner sign-off.')).value;
       const body=result.body.trimEnd()+(result.body.trimEnd().endsWith(prefs.signoff)?'':'\n\n'+prefs.signoff);
-      try{assertNoTokens(result.subject);assertNoTokens(body);}catch{throw new ModelError('invalid_json');}
-      if(redact(sourceRow.email_id,result.subject).text!==result.subject||redact(sourceRow.email_id,body).text!==body)throw new ModelError('invalid_json');
+      try{assertNoTokens(result.subject);assertNoTokens(body);}catch{throw new ModelError('invalid_json',{reason:'unsafe_tokens'});}
+      if(redact(sourceRow.email_id,result.subject).text!==result.subject||redact(sourceRow.email_id,body).text!==body)throw new ModelError('invalid_json',{reason:'redaction_changed'});
       const address=[...source.tokens].find(([,value])=>value.toLowerCase()===to.toLowerCase())?.[0] ?? to;
       const a=marker('draft_created',{action_id:actionId('p'),source_email_id:sourceRow.email_id,to:address,subject:result.subject,draft_text:body,expires_at:new Date(now.getTime()+Math.min(24,config.thresholds.expiryHours)*3600000).toISOString()});
       a.hash=draftHash(a,source);await options.append('actions-poll',a);await notify(a);

@@ -2,7 +2,7 @@ Simulator day; actual pipeline/HTTP model clients; synthetic model responses and
 Morning briefing — 2026-09-17
 
 1. Weather
-- Los Angeles: 16–25 °C; 0% precipitation; clear. Source: Open-Meteo.
+- Los Angeles: High: 25 °F; low: 16 °F; 0% precipitation; clear. Source: Open-Meteo.
 
 2. Today's schedule
 - Sep 17, 13:30 PDT recruiter screen interview: Alderwake Systems (Applied AI Engineer) [interview/assessment]

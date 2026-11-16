@@ -52,6 +52,7 @@ export const actionSchemas = {
 };
 const routing = entry('routing', { email_id: nullable(eid), task: choice(routingTasks), route: choice(routes), model: nullable(text), property: choice(routingProperties), signals: list(), fallback_from: nullable(choice(routes)), outcome: choice(['ok', 'invalid_json', '429', 'timeout', 'queued']), provisional: bool, simulated: bool, confidence: nullable(Type.Number({ minimum: 0, maximum: 1 })), escalated: bool, latency_ms: Type.Number({ minimum: 0 }), tokens_in: nullable(count), tokens_out: nullable(count) });
 const search = entry('search', { caller: choice(['poll', 'plugin']), record_id: nullable(rid), query: text, depth: Type.Literal('basic'), result_count: count, credits: Type.Number({ minimum: 0 }), latency_ms: Type.Number({ minimum: 0 }), outcome: choice(['ok', 'error', 'blocked', 'rate_limited', 'capped']) });
+const scan = entry('payload_scan', { provider: choice(['nim', 'jev']), email_id: nullable(eid), hit: bool });
 const sent = (type: string) => entry(type, { date: day, telegram_message_ids: list() });
 const ledger = entry('ledger', { email_id: eid, state: choice(ledgerStates), reason: nullable(text), run_id: text });
 export const schemas: Record<string, any> = {
@@ -60,7 +61,7 @@ export const schemas: Record<string, any> = {
   'actions-gw': Type.Union(Object.values(actionSchemas)),
   'actions-poll': Type.Union([actionSchemas.draft_created, actionSchemas.calendar_proposed]),
   'routing-poll': routing, 'routing-briefing': routing, 'routing-recap': routing,
-  'search-gw': search, 'search-poll': search, briefing: sent('briefing_sent'), recap: sent('recap_sent'),
+  'search-gw': search, 'search-poll': search, scan, briefing: sent('briefing_sent'), recap: sent('recap_sent'),
 };
 
 const forbidden = new Set(['raw', 'html', 'email_body', 'content']);

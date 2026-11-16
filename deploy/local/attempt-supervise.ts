@@ -5,7 +5,7 @@ import { root, ollamaListsModel, startOllama, stopOllama, waitForOllama } from '
 import { boundedProcess, commandDeadline } from './bounded-process.ts';
 import { claimSupervisor } from './supervisor-lock.ts';
 import { fixedBounds, operatingAuthorized, assertRecordedBounds } from './attempt-policy.ts';
-import { plannedRestart, inspectCloudShutdown } from './planned-restart.ts';
+import { plannedRestart, inspectCloudShutdown, MAX_RECOVERY_MS } from './planned-restart.ts';
 import { verifyRecovery } from './recovery-verification.ts';
 import { deployedHealth } from './attempt-health.ts';
 import { signInAges, MAX_AGE_DAYS } from './renew-google.ts';
@@ -45,7 +45,7 @@ async function nativeRecovery(window: any) {
     receipt.snapshot = await inspectCloudShutdown(receipt.old_boot_id, old.timestamp);
     save(file, receipt);
     gcloud('beta', 'run', 'instances', 'restart', 'job-assistant', '--project=csci-599-hw3', '--region=us-west1', '--async', '--quiet');
-    const deadline = Date.now() + 12 * 60000;
+    const deadline = Date.now() + MAX_RECOVERY_MS;
     while (Date.now() < deadline) {
       const boot = logs(`timestamp>="${at}" AND jsonPayload.event="healthy"`).filter((r: any) => r.jsonPayload.boot_id !== receipt.old_boot_id).at(-1);
       if (boot && (await fetch('https://job-assistant-533271794884.us-west1.run.app/readyz', { signal: AbortSignal.timeout(15000) })).status === 200) {
@@ -124,7 +124,7 @@ async function closeout(window: any) {
       ...receipt.summary.reports.map((r: any) => `- ${r.kind}: ${r.delivered} delivered / ${r.expected} due.`),
       `- Source comparison: ${receipt.accuracy.processed}/${receipt.accuracy.expected_emails} delivered sources processed, including seeded context; ${receipt.accuracy.mismatches} triage/label/stage/deadline mismatches.`,
       `- Live-only comparison at the cutoff: ${receipt.live_accuracy.processed}/${receipt.live_accuracy.expected_emails} sources processed; ${receipt.live_accuracy.mismatches.length} triage/label/stage/deadline mismatches.`,
-      `- Rejected model-output attempts by task: ${Object.entries(receipt.model_output_rejections).map(([task, count]) => `${task}=${count}`).join('; ') || 'none'}. Counted separately from pipeline outages under PRODUCT_SPEC L74; original attempts remain in the export.`,
+      `- Rejected model-output attempts by task: ${Object.entries(receipt.model_output_rejections).map(([task, reasons]: [string, any]) => `${task} (${Object.entries(reasons).map(([reason, count]) => `${reason}=${count}`).join(', ')})`).join('; ') || 'none'}. Counted separately from pipeline outages under PRODUCT_SPEC L74; original attempts remain in the export.`,
       ...Object.entries(receipt.accuracy.fields).map(([name, counts]: any) => `- ${name}: ${counts.correct}/${counts.total} scored source fields correct.`),
       `- Verification: ${Object.entries(receipt.checks).map(([key, value]) => `${key}=${value}`).join('; ')}.`,
       '- Incident receipts: [incidents](../evidence/48h-run/v2/incidents.jsonl); all observations, failed restart attempts and recovery stages remain in the run directory.',

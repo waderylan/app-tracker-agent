@@ -23,7 +23,7 @@ export async function prepareInterviews(options:{journal:any[];records:Map<strin
       if(!mail){flags.push('prep_source_unavailable');continue;}
       const queries=(await writeJob(options.router,'prep_queries',row.email_id,{role:record.role,stage:record.stage,email:redactMail(mail).text},writingSchemas.queries,'Return two to four concise search queries for the role, technologies and interview type. Use ordinary interview-preparation wording; job titles and seniority are allowed. Examples: "Python software engineer interview", "distributed systems design trade-offs". Exclude names, companies, copied email text, contact details, URLs and redaction tokens.',value=>{
         value.queries=value.queries.filter((query:string)=>validQuery(query,200,[record.company]));
-        if(value.queries.length<2)throw new ModelError('invalid_json');
+        if(value.queries.length<2)throw new ModelError('invalid_json',{reason:'too_few_valid_queries'});
       })).value.queries;
       const results=await options.search.searchMany(queries,recordId).catch(()=>null);
       if(!results){flags.push('prep_search_unavailable');continue;}

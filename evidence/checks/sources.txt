@@ -4,49 +4,49 @@ TAP version 13
 # Subtest: fixtures filter by source time and return isolated memory copies
 ok 1 - fixtures filter by source time and return isolated memory copies
   ---
-  duration_ms: 2.8062
+  duration_ms: 3.4758
   type: 'test'
   ...
 # Subtest: gog normalizes RFC headers and MIME without writing or logging bodies
 ok 2 - gog normalizes RFC headers and MIME without writing or logging bodies
   ---
-  duration_ms: 21.5338
+  duration_ms: 27.649
   type: 'test'
   ...
 # Subtest: message and calendar pagination preserve all results and detect repeated tokens
 ok 3 - message and calendar pagination preserve all results and detect repeated tokens
   ---
-  duration_ms: 2.3509
+  duration_ms: 2.8802
   type: 'test'
   ...
 # Subtest: the process executor rejects mutation commands before spawning gog
 ok 4 - the process executor rejects mutation commands before spawning gog
   ---
-  duration_ms: 0.6026
+  duration_ms: 0.6798
   type: 'test'
   ...
 # Subtest: a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound
 ok 5 - a complete inbox scan omits Gmail after:0 while incremental scans retain their lower bound
   ---
-  duration_ms: 0.338
+  duration_ms: 0.4809
   type: 'test'
   ...
 # Subtest: read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
 ok 6 - read-only linked-event lookup normalizes reschedules, missing/cancelled events and source failures
   ---
-  duration_ms: 1.8703
+  duration_ms: 2.2879
   type: 'test'
   ...
 # Subtest: generic API calls cannot broaden the read-only executor to writes or other methods
 ok 7 - generic API calls cannot broaden the read-only executor to writes or other methods
   ---
-  duration_ms: 0.5409
+  duration_ms: 0.6796
   type: 'test'
   ...
 # Subtest: calendar reads merge the test and primary calendars and linked lookups fall back to primary
 ok 8 - calendar reads merge the test and primary calendars and linked lookups fall back to primary
   ---
-  duration_ms: 0.5713
+  duration_ms: 0.8005
   type: 'test'
   ...
 1..8
@@ -57,6 +57,6 @@ ok 8 - calendar reads merge the test and primary calendars and linked lookups fa
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 194.1135
+# duration_ms 245.7645
 
 PASS
