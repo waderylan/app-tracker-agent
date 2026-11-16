@@ -1,6 +1,6 @@
 # Computed views
 
-All views use the file contents and today's date. State the date used.
+All views are read-only: they use the file contents and today's date and never write the file. State the date used.
 
 | View | Definition |
 | --- | --- |
@@ -9,7 +9,7 @@ All views use the file contents and today's date. State the date used.
 | Response rate | Records with any inbound email after `application_received` (any later `message_log` entry) divided by records with origin `applied` |
 | Time in stage | For each consecutive pair in `stage_history`, days between entries; report the median per stage and the count of visits |
 | Follow-up due | `Applied` records with origin `applied` and 7 or more days since `last_inbound_at` |
-| Ghosted | `Applied` or `Interviewing` with 21 or more days since `last_inbound_at`; set `status_before_ghosted`, change status to `Ghosted`, append history |
+| Ghosted | `Applied` or `Interviewing` with 21 or more days since `last_inbound_at`. List only. After the user confirms, set `status_before_ghosted`, change status to `Ghosted` and append history. |
 | Deadlines | Open deadlines sorted by `due`, with days remaining; past-due items marked overdue |
 | Outcomes | Counts of `Offer`, `Rejected`, `Ghosted`, `Withdrawn` |
 

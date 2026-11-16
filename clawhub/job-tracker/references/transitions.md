@@ -24,7 +24,7 @@ If an `invite`, `scheduling_update`, `deadline_reminder`, `offer`, `rejection` o
 
 ## Time rules
 
-- `Applied` or `Interviewing` with no inbound email for 21 days becomes `Ghosted` (reason `ghost_timer`). Compute this only when the user asks for a report; write the change to the file.
+- `Applied` or `Interviewing` with no inbound email for 21 days is a `Ghosted` candidate. List candidates in reports; write `Ghosted` (reason `ghost_timer`) only after the user confirms.
 - A later email on a `Ghosted` record is processed from the status it had before `Ghosted`.
 - `Withdrawn` is set only by the user. `Offer`, `Rejected` and `Withdrawn` change only through the table or the user.
 - Every status or stage change appends `{status, stage, at, source}` to `stage_history`, where `source` is the email date and label or `user`.

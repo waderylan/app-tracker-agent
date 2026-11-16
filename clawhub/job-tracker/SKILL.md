@@ -61,14 +61,14 @@ The user may set any status directly ("I withdrew from Acme"). Apply it with sou
 
 ## Reports
 
-`read` the file first and compute from it with today's date ([references/views.md](references/views.md)):
+Reports are read-only. `read` the file first and compute from it with today's date ([references/views.md](references/views.md)):
 
 - **Status**: active records (not `Rejected` or `Withdrawn`), newest activity first.
 - **Funnel**: for each stage value (`applied`, `sourced`, `oa`, `recruiter_screen`, `technical`, `take_home`, `onsite`, `work_trial`, `offer`), how many records have it in `stage_history`. Labels are not stages. Stages overlap.
 - **Response rate**: records with any email after the application receipt ÷ records with origin `applied`.
 - **Upcoming**: scheduled interviews and open deadlines, soonest first, with days remaining.
 - **Follow-ups**: `Applied` records with no email for 7 or more days.
-- **Ghosted**: `Applied` or `Interviewing` with no email for 21 or more days; set their status to `Ghosted` and write the file.
+- **Ghosted**: list `Applied` or `Interviewing` records with no email for 21 or more days. Reports never change the file: set those records to `Ghosted` only after the user confirms.
 
 ## Interview preparation
 
