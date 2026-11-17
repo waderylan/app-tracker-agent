@@ -140,6 +140,8 @@ Pipeline calls append to `routing-<job>-<date>.jsonl` on the bucket with task, r
 | Local, both paths | `gemma4:e4b` | Ollama native API on the laptop, `think: false`, 29,000-token context, reached through Tailscale |
 | Benchmark only | `typesafe-ai/jev-1.14.0` | Vercel AI Gateway; disabled in production |
 
+Two cloud models, one per path: agent chat uses OpenAI OAuth (the assignment's recommended platform, signed in through OpenClaw); the pipeline's scheduled jobs call NIM directly with an API key, which keeps classification running with the laptop off. Full rationale: [performance comparison](reports/performance-comparison.md#why-two-cloud-models).
+
 ## Skills
 
 Five skills in [skills/](skills/), each backed by tools written for this project in [plugin/definitions.ts](plugin/definitions.ts). None is a bundled OpenClaw skill.

@@ -4,6 +4,16 @@ Cloud models: OpenAI `gpt-5.6-sol` through ChatGPT OAuth (agent chat) and NVIDIA
 
 Three sources of measurement:
 
+## Why two cloud models
+
+The assignment names NVIDIA NIM or OpenAI OAuth as the cloud provider and requires the choice to be documented (Assignment Section 3.1). Each path uses the provider that fits how it calls models:
+
+| Path | Cloud model | Reason |
+| --- | --- | --- |
+| Agent chat (Telegram, web chat) | OpenAI `gpt-5.6-sol`, ChatGPT Edu OAuth | The assignment's recommended platform. The OAuth sign-in lives inside OpenClaw, so it serves the agent's conversational turns and tool calls. Native fallback: Gemma. |
+| Pipeline (poll, briefing, recap) | NVIDIA NIM `nemotron-3.5-lightning-30b-a3b`, API key | Pipeline jobs are separate processes that call models directly over HTTP; NIM's OpenAI-compatible API works with an API key from Secret Manager. Classification runs on NIM so job tracking continues with the laptop off (10 of 24 live emails were triaged by rule without Gemma) and avoids the seconds-long Tailscale round trip to Gemma. |
+
+
 | Source | What it measures | Dates |
 | --- | --- | --- |
 | Component benchmark | Accuracy and per-call latency on 561 synthetic emails, same inputs for every model | Gemma Nov 5, NIM Nov 7 ([EVALUATION.md](../EVALUATION.md)) |
