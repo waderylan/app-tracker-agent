@@ -136,7 +136,7 @@ The job-tracker skill is published to ClawHub as a standalone package.
 | Skill reference | `@waderylan/job-tracker` |
 | Pinned version | `1.0.3` (MIT-0) |
 | Source | [clawhub/job-tracker/](clawhub/job-tracker/), commit `9edac9c` |
-| ClawHub checks | Moderation `CLEAN` ("No suspicious patterns detected"); install-time security audit outcome `Safe` |
+| ClawHub checks | Moderation `CLEAN` ("No suspicious patterns detected"); security scan `CLEAN` with one low-severity warning (a report view that may change saved records after confirmation); install-time ClawScan audit outcome `Safe`, rated benign |
 | Install and run on a fresh OpenClaw | [evidence/demo/clawhub-install.txt](evidence/demo/clawhub-install.txt) |
 
 Install:
@@ -174,10 +174,11 @@ Evidence: [grader checks after deployment](evidence/48h-run/v2/grader-redeployme
 
 - Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
 - 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
-- 272 of 288 nominal ten-minute polls ran; 16 gaps exceed 15 minutes. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot; one restart exceeded its 12-minute recovery deadline and became healthy at 12.3 minutes.
+- 272 of 288 nominal ten-minute polls ran; 16 gaps exceed 15 minutes. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot.
+- 14 of 16 restart verifications passed. The two failures were found and fixed: one restart became ready at 12.3 minutes against the then 12-minute limit (limit now 15 minutes, L77), and one post-restore journal read returned HTTP 401 (read helpers now reacquire the token and retry once).
 - The three-hour restarts follow the assignment's recommended reliability setup and ran only during the 48-hour window; none are scheduled during grading.
 - Details, incidents and limitations: [run report](reports/phase6-run-v2.md).
-- Memory: the run used 2 GiB. On 2026-11-17 the allocation was raised to 4 GiB after the gateway measured 1.44 GB (container about 1.8 GB) at 2 GiB, following the instructor's Piazza guidance that restarts during grading are penalized; the instance now runs without scheduled restarts ([deployment record](docs/DEPLOYMENT.md#current-deployment)).
+- Memory: the run used 2 GiB. On 2026-11-17 the allocation was raised to 4 GiB after the gateway measured 1.44 GB (container about 1.8 GB) at 2 GiB after 9.7 hours; 9 minutes after the 4 GiB boot the gateway held 1.62 GB. The change follows the instructor's Piazza guidance that restarts during grading are penalized; the instance now runs without scheduled restarts ([deployment record](docs/DEPLOYMENT.md#current-deployment)).
 
 ## Security summary
 

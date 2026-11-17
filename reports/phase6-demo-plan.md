@@ -1,6 +1,6 @@
 # Phase 6 Zoom demo plan
 
-- Requested by Rylan Wade on November 12, 2026; local viewer implemented under the November 13 repair request. Recording and attended rehearsal remain unperformed.
+- Requested by Rylan Wade on November 12, 2026; local viewer implemented under the November 13 repair request. Dry run done 2026-11-16 (filming sheet below); recording pending.
 - Traceability: P6-9; PRODUCT_SPEC 11.5 and 12.2; simulator presentation under SIMULATOR_SPEC 16.
 - Story: one fictional interview email becomes a tracked application, a linked calendar event and an unsolicited Telegram reminder. Show the source, processing receipts and delivered result.
 - Target: 11 minutes 45 seconds including the grader-check segment, under the 12-minute limit. Keep the professor's 16 steps in order.
@@ -27,7 +27,7 @@ Every step below ran against the deployed agent on 2026-11-16 between 19:40Z and
 | 12c | Telegram: `How many applications am I tracking, and how many are at the interview stage?` | Counts from `jobs_stats` (dry run: 109 tracked, 10 Interviewing) | 15 s |
 | 12 (Calendar) | Add a timed event about 25 minutes out on the default calendar | Nothing yet | n/a |
 | 13 | `node deploy/local/run-report.ts briefing` | `briefing delivered at ...` and the briefing in Telegram | about 15 s |
-| 14 | Wait with Telegram visible | "New meeting on your calendar" at the next cloud poll; "Meeting in N minutes" once the meeting is 30 minutes or less away | dry run: 46 s and 10.8 min after adding a meeting 35 minutes out; a meeting 25 minutes out gets both at the next poll (10 minutes or less) |
+| 14 | Wait with Telegram and the Control UI **Alerts** session visible | "New meeting on your calendar" at the next cloud poll; "Meeting in N minutes" once the meeting is 30 minutes or less away; the same text appears in the Alerts session once L78 is deployed | dry run: 46 s and 10.8 min after adding a meeting 35 minutes out; a meeting 25 minutes out gets both at the next poll (10 minutes or less) |
 | 15 | `node deploy/local/run-report.ts recap` | `recap delivered at ...` and the recap in Telegram | 12 s |
 
 - **The briefing and the recap deliver once per Los Angeles day.** The scheduled briefing goes out at 07:30 PT; after that, step 13 prints `briefing skipped: already_sent`. Record before 07:30 PT, or plan to show that morning's delivered briefing with its timestamp. The scheduled recap goes out at 18:30 PT, so step 15 works any time before then.
@@ -61,7 +61,7 @@ Every step below ran against the deployed agent on 2026-11-16 between 19:40Z and
 | 06:45-07:00 | 11 | Laptop terminal: `ollama ps`. | Gemma loaded after request 4. Do this before exploring other screens. |
 | 07:00-08:45 | 12 | Telegram Desktop, three messages in order: (a) `Hi, what can you do?` (b) skill check, web search: `Search the web for common system design interview topics for a backend engineer and cite the sources.` (c) skill check, job tracker: `How many applications am I tracking, and how many are at the interview stage?` Then 15 seconds in Calendar: add `Grader test meeting` 25 minutes out. | Three complete replies. (b) shows the `research_search` tool with cited sources (web-search skill). (c) shows counts from `jobs_stats` (job-tracker skill). Only Telegram is claimed. |
 | 08:45-09:25 | 13 | Telegram beside the safe job runner; deliver the morning briefing through the real report path. | New message arriving, matching today's test calendar/email content and delivery receipt. No chat-generated substitute. |
-| 09:25-10:15 | 14 | Keep Telegram visible beside Calendar or the selected pipeline trace. Do not request a reminder. | Scheduled poll independently produces the pre-staged interview reminder; link event time, alert timestamp and Telegram message. Also show the grader-style meeting added at step 12: its "New meeting on your calendar" and "Meeting in N minutes" messages (L75). |
+| 09:25-10:15 | 14 | Keep Telegram visible beside Calendar or the selected pipeline trace. Do not request a reminder. | Scheduled poll independently produces the pre-staged interview reminder; link event time, alert timestamp and Telegram message, and show the same note in the Control UI **Alerts** session (L78). Also show the grader-style meeting added at step 12: its "New meeting on your calendar" and "Meeting in N minutes" messages (L75). |
 | 10:15-10:50 | 15 | Invoke the recap report path if not at its scheduled slot; show delivery in Telegram. | New recap reflecting actual recorded activity. Label an off-schedule run as manual, as permitted. |
 | 10:50-11:35 | extra | Grader check, draft don't send (L75). In Telegram: `Draft a reply to the latest <company> email saying I am available Thursday afternoon.` Then open Gmail Drafts, then Gmail Sent. | Reply sits in Drafts inside the source thread; the Telegram notice shows /jobapprove and /jobreject; Sent has nothing new. Do not approve. |
 | 11:35-11:45 | 16 | Stop Zoom recording, then end meeting. | One MP4. Avoid a long closing slide. |
@@ -150,7 +150,7 @@ Delivered | Processed | Backlog  Cloud / laptop model observations + age
 Graders sign in to the test account and check these themselves; the video should show them too.
 
 1. The day before recording, from the repository root on the deployed commit: `node deploy/local/renew-google.ts age`, then `node deploy/local/grader-checks-live.ts`. It adds a meeting to the primary calendar, expects both meeting messages in Telegram, saves a real reply draft in Gmail Drafts, expects approval to an unlisted recipient to be refused and Sent to stay unchanged, then deletes the meeting and draft. It must print PASS ([last result](../evidence/checks/grader-checks-live.txt)). It tests the checkout's code against the live accounts, not the deployed instance.
-2. Then check the deployed instance the way a grader would: in an Incognito window signed in as the test account, add a timed meeting 25 minutes out to the default calendar and confirm both Telegram messages arrive within ten minutes. Delete the meeting afterwards.
+2. Then check the deployed instance the way a grader would: in an Incognito window signed in as the test account, add a timed meeting 25 minutes out to the default calendar and confirm both messages arrive in Telegram and in the Control UI **Alerts** session within ten minutes. Delete the meeting afterwards.
 3. Ask the deployed agent to draft a reply to a job email; confirm the draft appears in Gmail Drafts and nothing in Sent. Reject it with `/jobreject <id>` so the draft is removed.
 4. If any step fails, do not record. Fix and repeat.
 

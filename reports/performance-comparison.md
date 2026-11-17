@@ -73,16 +73,16 @@ Benchmark Gemma calls run on the laptop with no network hop.
 
 | Request | Route | Model | Duration |
 | --- | --- | --- | --- |
-| "What is 12 times 9?" | local, `simple_task` | gemma4:e4b | 2.7 s |
-| "Explain step by step why the sky is blue." | cloud, `reasoning_heavy` | gpt-5.6-sol | 6.3 s |
+| "What is 12 times 9?" | local, `simple_task` | gemma4:e4b | 14.1 s |
+| "Explain step by step why the sky is blue." | cloud, `reasoning_heavy` | gpt-5.6-sol | 6.4 s |
 | Private request, Ollama off | held, `privacy_local_unavailable` | none | no model call |
-| Private request, Ollama restarted | local, `privacy_sensitive` | gemma4:e4b | 10.2 s (includes model reload) |
-| Tool turn `jobs_list` | local | gemma4:e4b | cold 13.1 s, warm 5.7 s |
-| Tool turn `weather_forecast` | local | gemma4:e4b | cold 13.8 s, warm 4.4 s |
+| Private request, Ollama restarted | local, `privacy_sensitive` | gemma4:e4b | 14.4 s (includes model reload) |
+| Tool turn `jobs_list` (2026-11-09) | local | gemma4:e4b | cold 13.1 s, warm 5.7 s |
+| Tool turn `weather_forecast` (2026-11-09) | local | gemma4:e4b | cold 13.8 s, warm 4.4 s |
 | Cloud reasoning turns during the 48-hour run (15, health and preflight checks) | cloud | gpt-5.6-sol | median 4.1 s, p95 5.4 s |
 | Forced primary HTTP 429 | fallback to local | gemma4:e4b | completed; 5,234 prompt tokens |
 
-Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [tool-turn latency](../evidence/routing/agent-latency.json), [failover record](../evidence/routing/failover-record.json), [48-hour routing log](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl). Durations are the router's agent-turn time; they exclude Telegram and browser transport.
+Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [tool-turn latency](../evidence/routing/agent-latency.json), [failover record](../evidence/routing/failover-record.json), [48-hour routing log](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl). Durations are the router's agent-turn time; they exclude Telegram and browser transport. The first four rows are the 2026-11-16T19:41Z run in [agent-routing-live.json](../evidence/routing/agent-routing-live.json). The same four requests on 2026-11-11T04:27Z measured 2.7 s (`simple_task`), 6.3 s (`reasoning_heavy`) and 10.2 s (`privacy_sensitive` after reload); that run is the earlier version of the same file at commit `1ab3a77`.
 
 ## Output quality
 
@@ -103,11 +103,11 @@ Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [t
 | Cloud Run Instance | 2 vCPU, 2 GiB, continuous (4 GiB from 2026-11-17) | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); actual invoice not exported |
 
 - Model inference cost is zero at this workload. The single recurring cost is the always-on instance.
-- 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together ([pre-run report](phase6-pre-run.md)). After the run the allocation was raised to 4 GiB because the gateway alone holds 1.4 to 1.6 GB and the instance must run through grading without restarts ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
+- 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together ([pre-run report](phase6-pre-run.md)). After the run the allocation was raised to 4 GiB so the instance runs through grading without restarts: at 2 GiB the gateway held 1.44 GB after 9.7 hours, and 9 minutes after the 4 GiB boot it held 1.62 GB ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
 
 ## Conclusions
 
 - Privacy routing holds in production: every triage and non-job summary ran on Gemma or sender rules; no undecided or non-job content reached NIM. Outgoing NIM/Jev payloads pass a canary scan that blocks on a hit (L77).
-- Local is correct for triage and extraction on accuracy and privacy. It is also correct for short chat turns: Gemma answers in 2.7 to 5.7 s warm, versus 4 to 6 s for the cloud model.
+- Local is correct for triage and extraction on accuracy and privacy. Short and private chat turns also run locally: warm Gemma turns measured 2.7 s (2026-11-11) and 4.4 to 5.7 s with a tool call (2026-11-09), against a 4.1 s median for the cloud model; the 2026-11-16 refresh measured 14.1 s and 14.4 s.
 - Cloud is correct for reasoning chat and redacted job writing. Classification goes to NIM for laptop independence and latency rather than accuracy; the benchmark shows Gemma is the more accurate classifier on synthetic mail, and Gemma serves as its fallback.
 - The main local-path cost is cold load over Tailscale (10 to 21 s). Keeping the model resident (`keep_alive`) and routing only short tasks locally keeps warm turns under 6 s.
