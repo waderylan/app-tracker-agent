@@ -158,6 +158,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L75 | Grader-facing checks: every timed meeting on the test or primary calendar alerts when added and 30 minutes before; `email_draft` also saves a Gmail draft (`gmail.compose`); the send allowlist is checked at approval only; agent email access stays job-only (A42) | 3.5, 3.6, 3.7, 8.4 |
 | L76 | Remove the fixed search-query vocabulary; allow ordinary role and interview-preparation wording while retaining private-data checks and query caps | 10.5 |
 | L77 | Post-v2 evidence fixes: payload scans persist to the `scan` stream; the journal canary check excludes local-only non-job summaries; every rejected model output logs `reject:<reason>`; restart recovery limit 15 minutes | 7.4, 5.8, 12.3 |
+| L78 | Every pipeline Telegram message (alerts, follow-up draft notices, briefing, recap) is also appended to the web-chat session `agent:main:alerts` ("Alerts") with `chat.inject`; Telegram stays primary and a failed web note is logged and skipped | 4.4, 8.9 |
 
 ## 1. Overview
 
@@ -388,6 +389,8 @@ Owner's laptop (never deployed): simulator core (+ localhost web UI)
 ### 4.4 Scheduler
 
 All jobs are OpenClaw cron jobs created with `--command` (no model, V), delivery `none`, recreated idempotently at boot. Scheduled messages reach Telegram through the Bot API called from pipeline code, not through OpenClaw's `announce` delivery, whose empty-output and multi-message behavior is U (A21). `sendMessage` does not conflict with OpenClaw's polling on the same bot.
+
+After each successful Bot API send, the pipeline appends the same text as an assistant note to the web-chat session `agent:main:alerts`, display name "Alerts" (L78). The job connects to the gateway over loopback with the gateway password it inherits from the boot environment, creates or adopts the session (`sessions.create`, visibility `shared`), and calls `chat.inject`, which writes the transcript and updates open Control UI pages without an agent run or channel delivery (F80, V). The note never goes to `agent:main:main`, so it stays out of the chat model's context. A failed note logs `webchat_mirror_failed` with a fixed reason and is not retried; journal rows and Telegram retries are unchanged. Boot-failure notices stay Telegram only.
 
 | Job | Schedule | Writes |
 | --- | --- | --- |
@@ -972,6 +975,7 @@ Decisions:
   - Share only the agent machine, never the laptop, with a reusable invite link created close to the deadline (unused links expire after 30 days, F79, P).
   - The share link and agent URL go to Brightspace comments only (never repo, README or video), with the test email and calendar logins from `docs/assignment/Assignment3_local_Gemma_scripts/CloudRunSettings.txt`. Test accounts have 2-Step Verification off so a grader can sign in from a new device.
 - L61: Tailscale Serve points at the gateway (port 18789) directly and starts after the readiness checks, because the application gate removes Tailscale identity headers. The gate and the Cloud Run password and pairing path stay for the owner; graders receive only the tailnet link. [DEPLOYMENT.md](DEPLOYMENT.md#browser-and-cli-pairing) holds the owner pairing procedure.
+- L78: graders see proactive alerts, briefings and recaps in the Control UI's **Alerts** session (section 4.4); the owner also receives them on Telegram.
 - Telegram: real grader IDs are added to `allowFrom` at submission; the approver list does not change.
 - Credentials are tested from outside the network before submission and rotated after grading.
 
@@ -1421,3 +1425,4 @@ Priority order.
 | F77 | The configured primary can stall after a partial JSON answer and spend its output allowance on structural whitespace. A compact-JSON instruction completes the reproduced development case under the same allowance. Provider-specific whitespace parameters are not verified to enforce a bound on this hosted endpoint. | evidence/routing/phase5-final-repairs-nim-diagnostic-structure.json; phase5-final-repairs-whitespace-compact.json | P (one exposed development case diagnosed; broad model-quality improvement and deployment unmeasured) |
 | F78 | OpenClaw 2026.10.9 admits a Tailscale Serve visitor with no token or pairing only through its own managed Serve (`gateway.tailscale.mode: "serve"`, `gateway.auth.allowTailscale: true`, exact `controlUi.allowedOrigins`, `tailscale whois` on the default socket path). A natively started `tailscale serve` pointing at the ordinary listener does not qualify: the browser shows the password prompt. `models.pricing` is not a valid key; use `models.catalogRefresh.enabled` | pinned image `/app/docs/gateway/tailscale.md` and `ingress-attribution` code (`transport.kind === "managed-tailscale"`); `docs/assignment/Assignment3_local_Gemma.pdf` Parts 0, 2; native Serve observed on 2026-11-09 | V (code and docs of the pinned image; native-Serve result observed) |
 | F79 | Unused Tailscale machine-share invite links expire after 30 days; an accepted grader keeps access; a reusable link serves several graders; an ephemeral auth key renames the machine after each restart | `docs/assignment/Assignment3_local_Gemma.pdf` Part 2 | P |
+| F80 | `chat.inject` appends an assistant note to an existing session transcript and broadcasts it to the Control UI with no agent run or channel delivery; the session must exist (`sessions.create` creates or adopts it); a password-authenticated loopback operator connection may call both; a command job inherits the gateway environment | Pinned image `/app/docs/web/webchat.md`, `/app/dist/chat-*.mjs`; evidence/checks/alerts-webchat-local.txt | V (local Docker); Control UI sidebar for a Tailscale grader U |

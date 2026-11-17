@@ -5,6 +5,7 @@ import { clock } from './core/clock.ts';
 import { jsonl } from './core/jsonl.ts';
 import { createGogSources,gogExecutor,createFixtureSources } from './adapters/sources.ts';
 import { createTelegramSink,createFileTelegramSink } from './adapters/telegram.ts';
+import { createAlertsInjector,mirrorToWebChat } from './adapters/webchat.ts';
 import { createWeatherClient } from './adapters/weather.ts';
 import { createSearchClient } from './adapters/research.ts';
 import { createOllamaClient,createNimClient,ModelError,type ModelClient } from '../../router/clients.ts';
@@ -41,5 +42,6 @@ export async function createJobOptions() {
     weather=createWeatherClient({stateDir:config.paths.stateDir,clock:time});
     search=createSearchClient({config,clock:time,caller:'poll',apiKey:process.env.TAVILY_API_KEY ?? '',blockedTerms:async()=>['William','Ryan',...[...reduceRecords(await store.readAll(['journal'])).values()].map(record=>record.company)]});
   }
+  if(process.env.GATEWAY_PASSWORD)telegram=mirrorToWebChat(telegram,createAlertsInjector(process.env.GATEWAY_PASSWORD));
   return {config,...sources,clients,telegram,weather,search,clock:time,store};
 }

@@ -1,0 +1,18 @@
+Check: pipeline Telegram messages mirrored to the web-chat Alerts session (PRODUCT_SPEC L78)
+Run: 2026-11-17T05:12Z UTC, scratch/alerts-proto.ts (local Docker)
+Image: a3-alerts:local (deploy/Dockerfile on fix/audit-fixes), base ghcr.io/openclaw/openclaw:2026.10.9 pinned digest
+Boot: production deploy/boot.ts, A3_LOCAL_TEST=1, synthetic gateway password, stub model, no real credentials or channels
+Before: sessions.list keys = ["agent:main:main"]
+Gateway cron job "poll" run: Telegram-sink messages written = 1; keys = ["meeting:evt-proactive:2026-11-17T05:31:46.514Z:30"]
+Briefing job: job_completed; mirror warnings: 0
+chat.history agent:main:alerts: 2 messages, assistant notes = 2
+Every Telegram-sink message has an identical Alerts note: 2/2 PASS
+  note: Meeting in 20 minutes:
+  note: Morning briefing — 2026-11-16
+After: sessions.list keys = ["agent:main:alerts","agent:main:main"]
+Alerts row: {"key":"agent:main:alerts","displayName":"Alerts","visibility":"shared","kind":"direct"}
+agent:main:main contains no alert text: PASS
+Model requests during injection: 0 (chat.inject starts no agent run)
+Gateway auth in the job: GATEWAY_PASSWORD inherited from boot through the gateway's command-job environment (the poll above ran as the gateway's own scheduled job)
+Not covered: Cloud Run deployment, Tailscale grader identity viewing the session in the Control UI sidebar
+PASS
