@@ -85,10 +85,14 @@ evidence/checks/phase6-sent-after-restart.json
 # Evidence: proactive features, skills and grader checks
 evidence/checks/grader-checks-live.txt
 evidence/checks/alerts-webchat-local.txt
+evidence/checks/alerts-webchat-live.json
 evidence/checks/phase4-live-deployed.json
 evidence/demo/clawhub-install.txt
 
 # Evidence: current deployment
+evidence/checks/alerts-deploy-verification.json
+evidence/checks/alerts-deploy-preflight.txt
+evidence/checks/alerts-deploy-rollout.json
 evidence/checks/memory-4gi-deploy-rollout.json
 evidence/checks/memory-4gi-deploy-verification-followup.json
 evidence/checks/memory-4gi-deploy-preflight.txt

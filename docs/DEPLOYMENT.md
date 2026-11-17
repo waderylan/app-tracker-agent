@@ -2,6 +2,7 @@
 
 ## Current deployment
 
+- **Verified 2026-11-17T06:10:52Z:** main commit `1c5831c` runs at image digest `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f`, generation 172, boot `815b8e9d-8bea-4cbd-a484-d8dee9ef241d`, 2 vCPU / 4 GiB. Change: pipeline Telegram messages are mirrored to the web-chat **Alerts** session (L78). Rollout took 715 s. Snapshot/restore, all deployed source hashes, the renewed Google grant, a fresh production poll, preflight and restored state pass ([stages](../evidence/checks/alerts-deploy-verification.json), [preflight](../evidence/checks/alerts-deploy-preflight.txt)). Live check: a meeting added to the test calendar produced "New meeting on your calendar" 135 s later and "Meeting in 23 minutes" 735 s later, each on Telegram and as a note in the shared Alerts session ([live check](../evidence/checks/alerts-webchat-live.json)). This is the final planned restart before grading.
 - **Verified 2026-11-17T03:58Z:** memory raised from 2 GiB to 4 GiB (commit `caf8b17`; configuration only, same image and source `317f663`), generation 171, boot `02c3fad4-18c8-4da5-a812-9968f86e3f2d`. Reason: at 2 GiB the gateway held 1.44 GB and the container about 1.8 GB after 9.7 h; 9 minutes after the 4 GiB boot the gateway held 1.62 GB; the instructor stated on Piazza that restarts during grading are penalized, so the instance needs headroom to run without restarts. The same restart loaded the pipeline Google sign-in renewed at 2026-11-17T03:40:26Z. Rollout took 461 s. Snapshot/restore, source hashes (line endings normalized), the renewed grant, a fresh production poll, preflight and restored state pass; the container reports a 4294967296-byte limit. [Rollout](../evidence/checks/memory-4gi-deploy-rollout.json), [checks](../evidence/checks/memory-4gi-deploy-verification-followup.json), [preflight](../evidence/checks/memory-4gi-deploy-preflight.txt).
 - **Verified 2026-11-16T18:04:07Z:** main commit `317f663` runs at image digest `sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f`, generation 170, boot `ff86715c-a034-4c58-b15f-6e53c8404f6c`. Rollout took 597 s. Snapshot/restore, all deployed source hashes, the mounted Google grant, a fresh production poll and restored state (tools, jobs, memory, Telegram, configuration) pass. Preflight passes 10 of 11 checks; the remaining boot-event check timed out in local `gcloud` and passes on rerun. [Stages](../evidence/checks/post-v2-deploy-verification.json), [preflight](../evidence/checks/post-v2-deploy-preflight.txt), [follow-up](../evidence/checks/post-v2-deploy-followup.json).
 - Deployed changes since v2: interview-prep query relaxation (L76), payload-scan `scan` stream, local-summary canary separation, named rejection reasons, 15-minute recovery limit (L77).
@@ -125,13 +126,13 @@ Use v1 observations for historical health/image and planned-restart receipts for
 | Image repository | `us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant` |
 | OpenClaw base | `2026.10.9`, pinned by digest in [Dockerfile](../deploy/Dockerfile) |
 | Tailscale | `v1.102.4`, userspace networking |
-| Implementation checkout | `main`; application image built from `317f663` |
+| Implementation checkout | `main`; application image built from `1c5831c` |
 | Current boot verification | See the latest timestamped checkpoint above and its linked receipt. |
 
 Running application image:
 
 ```text
-us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f
+us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f
 ```
 
 The image digest identifies deployed code. A local Git commit, image tag or successful update request does not identify the running container. Documentation-only commits do not require a new image. Source readback compares exact deployed bytes with the saved build context, then compares that context with the commit allowing only CRLF-to-LF conversion. Windows build files use CRLF; a raw Git-blob hash alone gives a false mismatch. The readback receipt retains both hashes.

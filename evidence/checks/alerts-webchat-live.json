@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-17T06:10:52.454Z",
+  "meeting_added_at": "2026-11-17T05:58:00.126Z",
+  "telegram_alerts": [
+    {
+      "ts": "2026-11-17T06:00:15.344Z",
+      "kind": "meeting_added",
+      "telegram_message_id": true,
+      "seconds_after_adding": 135
+    },
+    {
+      "ts": "2026-11-17T06:10:15.432Z",
+      "kind": "meeting",
+      "telegram_message_id": true,
+      "seconds_after_adding": 735
+    }
+  ],
+  "alerts_session_listed": true,
+  "alerts_session_visibility": "shared",
+  "alerts_session_label": "Alerts",
+  "webchat_notes": [
+    "New meeting on your calendar:\nGrader alert check\nMon, Nov 16, 10:33 PM PST to Mon, Nov 16, 11:03 PM PST",
+    "Meeting in 23 minutes:\nGrader alert check\nMon, Nov 16, 10:33 PM PST to Mon, Nov 16, 11:03 PM PST\nAsk me for related emails or job records before it starts."
+  ],
+  "status": "PASS"
+}

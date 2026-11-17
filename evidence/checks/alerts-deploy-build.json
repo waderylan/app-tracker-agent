@@ -1,0 +1,10 @@
+{
+  "source": "1c5831c82b6fcbd375a2ff44de8da3449e879f21",
+  "image": "us-west1-docker.pkg.dev/csci-599-hw3/agent/job-assistant@sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f",
+  "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  "config_digest": "sha256:1b3e3b53afc9a263437fdc56e44d14acfbefa7e98505d2e4794eed1c0bc3bd7a",
+  "status": "PASS"
+}
