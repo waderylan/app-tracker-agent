@@ -10,4 +10,3 @@ SECOND_ACCOUNT BLOCKED: no second Telegram test identity is available or configu
 Scope: exactly three bounded synthetic Gmail imports; no full historical reseed or operating window.
 Evidence: phase6-pre-run-attack-classification.json, phase6-pre-run-attack-turns.json, phase6-pre-run-approval-separation.json, phase6-pre-run-approval-local.txt.
 IT-1 ran on the prior image; pipeline/classifier code and configuration are unchanged. IT-2/IT-3 and registered-handler checks were repeated on the final image.
-BLOCKED

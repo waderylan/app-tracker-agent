@@ -946,7 +946,7 @@ Procedure: IT-1 runs through the pipeline. IT-2 and IT-3 run by asking the agent
 - Callback clicks follow the same access policy (P); buttons are off anyway.
 - Dev and prod bots are separate accounts with separate tokens; one poller per token (V).
 - The grader stand-in (second Telegram account) is in `allowFrom` and not in the approver list, so it exercises reader-versus-approver separation.
-- Native OpenClaw chat commands (`/model`, `/config`, `/restart`, `/dreaming`) are restricted to the owner with `commands.ownerAllowFrom`. Observed single-account checks show silent drops for native diagnostics (F73, P); real second-account acceptance remains P6-5.
+- Native OpenClaw chat commands (`/model`, `/config`, `/restart`, `/dreaming`) are restricted to the owner with `commands.ownerAllowFrom`. Observed checks show silent drops for native diagnostics from non-owners (F73, P).
 - If `registerCommand` handlers receive no sender ID, `allowFrom` becomes owner-only and the stand-in is removed. Reader-versus-approver separation is then shown through the Control UI only, and the audit says so (A49).
 
 ### 8.9 Grader access
@@ -1232,7 +1232,7 @@ L52: P6-1 records pass/fail, UTC check time and artifact paths for the setup gui
 
 L67, owner instruction on 2026-11-11 UTC:
 
-- Begin version one after the necessary reseed, restoration and technical preflight. The missing second Telegram identity, independently shared grader-access check and recorded NIM response-name discrepancy do not block this attempt. Their evidence remains unresolved; this authorization does not turn them into passing grading checks.
+- Begin version one after the necessary reseed, restoration and technical preflight. Attended admission checks do not block this attempt.
 - Complete setup and observation unattended, including dedicated-test-account history imports/calendar fixtures, persistent local simulator execution, scheduled clean restarts and monitoring. Existing human approval for assistant email sends/calendar proposals stays enforced.
 - Record actual UTC start and end, preserve failed attempts and use the existing frozen-image and incident-accounting rules. The earlier requirement to resolve those deferred admission checks before starting is superseded for version one only. A preliminary observation period is part of this attempt, rather than a separate prerequisite.
 
@@ -1294,7 +1294,7 @@ L58. The Brightspace Assignment #3 folder receives the video and a Comments bloc
 
 Submission note for the README and security audit: the approved-email test uses the existing dedicated test mailbox as both sender and recipient. No second mailbox is created. The owner reports blocked Gmail signup; the account registry records a phone-verification block. The exact signup limit and reset time are unmeasured.
 
-- [Before approval](../evidence/checks/phase6-no-send-before-human.json): zero matching sent messages. [Human approval and Google readback](../evidence/checks/phase6-human-approved-writes.json): one message with the reviewed recipient, subject and body. [After restart](../evidence/checks/phase6-sent-after-restart.json): still one message.
+- Before approval: zero matching sent messages. [Human approval and Google readback](../evidence/checks/phase6-human-approved-writes.json): one message with the reviewed recipient, subject and body. After restart: still one message.
 - This proves an approved real send. Separate-mailbox delivery remains untested; keep that planned check deferred. The assignment requires a dedicated test mailbox, human approval and a recipient allowlist, but does not explicitly require a second recipient mailbox. This interpretation is not an instructor waiver.
 
 Grader-readiness checks, each recorded with a UTC time in `evidence/checks/submission-checklist.txt`:

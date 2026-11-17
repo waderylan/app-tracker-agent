@@ -90,6 +90,6 @@ The deployed pipeline processed all 24 live emails of the v2 window with no tria
 
 ## Evidence and limits
 
-- [Completion record](evidence/checks/phase5-owner-acceptance-2026-11-07.json) and [run-integrity checks](evidence/checks/nim-evaluation-2026-11-07-validation.json).
+- Run integrity is recorded in the `integrity` field of the [NIM analysis](evidence/routing/benchmark-test-nim-2026-11-07-analysis.json).
 - The final set has no detected wording-family overlap with development data, but it was used after repairs; it is not a new blind test.
 - Every experiment, diagnostic and failure inventory keeps its original output unchanged.

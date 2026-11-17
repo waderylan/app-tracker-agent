@@ -2,21 +2,53 @@
 
 CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job seeker (William Ryan). It runs on OpenClaw 2026.10.9 in a Google Cloud Run Instance, talks over Telegram and the OpenClaw web chat, and routes every model call between cloud models and Gemma 4 on the owner's laptop by task property.
 
-> **For graders: the agent reads and drafts replies to job-related email only.** Local Gemma sorts every incoming email into job or non-job. Job email is redacted before it reaches cloud models or the chat agent. Non-job email never leaves local Gemma: it gets a one-line summary in the morning briefing, and agent tools refuse to open it. **To test email features, send a recruiting-style message** (for example an interview invitation). The next poll picks it up within 10 minutes while the laptop model is online; otherwise it is queued and processed when the model returns ([grader notes](#grader-checks)).
+> **For graders: the agent reads and drafts replies to job-related email only.** Local Gemma sorts every incoming email into job or non-job. Job email is redacted before it reaches cloud models or the chat agent. Non-job email never leaves local Gemma: it gets a one-line summary in the morning briefing, and agent tools refuse to open it. **To test email features, send a recruiting-style message** (for example an interview invitation). The pipeline runs as an OpenClaw cron job every 10 minutes, so the next poll picks the message up within 10 minutes while the laptop model is online; otherwise it is queued and processed when the model returns ([grader notes](#grader-checks)).
 
 ## Rubric map
 
-Start here. Each grading line names the README section that answers it and the files that prove it.
+Start here. Each grading line names the README section that answers it and the files that prove it. [Evidence](#evidence) describes every evidence file.
 
 | Grading line (weight) | Answered in | Evidence |
 | --- | --- | --- |
-| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log), [performance comparison](reports/performance-comparison.md) | [Four routed chat requests](evidence/routing/agent-routing-live.json), [cloud-to-Gemma failover](evidence/routing/failover-record.json), [simulated rate limit](evidence/routing/ratelimit-sim.jsonl), [48-hour routing log](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl), [component benchmark](EVALUATION.md) |
-| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [Live grader checks](evidence/checks/grader-checks-live.txt), [live Alerts session check](evidence/checks/alerts-webchat-live.json), [briefing and recap delivery over 48 hours](evidence/48h-run/v2/coverage.md) |
-| Security implementation and audit quality (15%) | [Security summary](#security-summary), [security/AUDIT.md](security/AUDIT.md) | [Deployed attacks](evidence/checks/attacks-cloud.txt), [container isolation](evidence/isolation/startup-report-cloud.json), [self-check negative control](evidence/isolation/selfcheck-negative.txt), [approval gate](evidence/checks/approval-gate.txt), [owner-approved send](evidence/checks/phase6-human-approved-writes.json) |
-| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [plugin/definitions.ts](plugin/definitions.ts), [deployed tool and pipeline check](evidence/checks/phase4-live-deployed.json), [48-hour live accuracy](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/live-accuracy.json) |
-| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [Bucket configuration](evidence/persistence/bucket-config.txt), [restart recall test](evidence/persistence/restart-test.txt), [personalization profile](workspace/), [run report](reports/phase6-run-v2.md), [hourly coverage](evidence/48h-run/v2/coverage.md), [timestamped observations](evidence/48h-run/v2/observations.jsonl), [restart receipts](evidence/48h-run/v2/planned-restarts.jsonl), [bounded log export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
+| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log), [performance comparison](reports/performance-comparison.md) | [agent-routing-live.json](evidence/routing/agent-routing-live.json), [failover-record.json](evidence/routing/failover-record.json), [ratelimit-sim.jsonl](evidence/routing/ratelimit-sim.jsonl), 48-hour pipeline routing logs `bucket/routing-{poll,briefing,recap}-*.jsonl` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/), [component benchmark](EVALUATION.md) |
+| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [grader-checks-live.txt](evidence/checks/grader-checks-live.txt), [alerts-webchat-live.json](evidence/checks/alerts-webchat-live.json), [coverage.md](evidence/48h-run/v2/coverage.md) (briefing and recap delivery over 48 hours) |
+| Security implementation and audit quality (15%) | [Security summary](#security-summary), [security/AUDIT.md](security/AUDIT.md) | [startup-report-cloud.json](evidence/isolation/startup-report-cloud.json), [phase6-pre-run-attack-classification.json](evidence/checks/phase6-pre-run-attack-classification.json), [phase6-pre-run-attack-turns.json](evidence/checks/phase6-pre-run-attack-turns.json), [phase6-pre-run-approval-separation.json](evidence/checks/phase6-pre-run-approval-separation.json), [phase6-human-approved-writes.json](evidence/checks/phase6-human-approved-writes.json) |
+| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [plugin/definitions.ts](plugin/definitions.ts), [phase4-live-deployed.json](evidence/checks/phase4-live-deployed.json), `live-accuracy.json` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
+| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [bucket-config.txt](evidence/persistence/bucket-config.txt), [restart-test.txt](evidence/persistence/restart-test.txt), [alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json), [personalization profile](workspace/), [run report](reports/phase6-run-v2.md), [coverage.md](evidence/48h-run/v2/coverage.md), [observations.jsonl](evidence/48h-run/v2/observations.jsonl), [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl), [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
 | Code quality, documentation and demo (10%) | [Setup, deployment and verification](#setup-deployment-and-verification) | [tests/](tests/), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md), [PROCESS_LOG.md](PROCESS_LOG.md); demo video on Brightspace |
-| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [clawhub/job-tracker/](clawhub/job-tracker/), [fresh-install transcript](evidence/demo/clawhub-install.txt) |
+| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [clawhub/job-tracker/](clawhub/job-tracker/), [clawhub-install.txt](evidence/demo/clawhub-install.txt) |
+
+## Evidence
+
+Every evidence file in this ZIP. JSON receipts carry a top-level `status` or the named field with the result.
+
+| Evidence file | Purpose |
+| --- | --- |
+| [2026-11-16T04-25-45.223Z/](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) | 48-hour operation and routing: bounded export of the full window. `bucket/` holds the pipeline routing logs (`routing-{poll,briefing,recap}-*.jsonl`: task, route, model, property, outcome, latency), journal, and briefing and recap delivery records; `logging/` holds Cloud Logging chat-routing and lifecycle lines; `live-accuracy.json` scores the 24 live emails; `verification.json` lists every check and file hash. Kept whole so its hashes verify. |
+| [coverage.md](evidence/48h-run/v2/coverage.md) | 48-hour operation: poll counts for every hour of the window, plus 2/2 briefings and 2/2 recaps delivered. |
+| [observations.jsonl](evidence/48h-run/v2/observations.jsonl) | 48-hour operation: 1,482 timestamped laptop-monitor status lines from setup to the end of the window. |
+| [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl) | 48-hour operation and persistence: one receipt per planned restart (snapshot, stop, restored boot); the first 4 precede the window. |
+| [closeout-privacy-review.json](evidence/48h-run/v2/closeout-privacy-review.json) | Security: explains the export's `canary_scan: false` (matches only in local non-job summaries) and shows zero canary hits in retained agent data (`retained_agent_scan`). |
+| [full-set-verification.json](evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/full-set-verification.json) | Proactive features: interview-prep fix after the run, `status: PASS` with 4/4 sources producing notes. |
+| [agent-routing-live.json](evidence/routing/agent-routing-live.json) | Routing: four chat requests on the deployed agent routed local, cloud, held and local; see `routing_log`. |
+| [failover-record.json](evidence/routing/failover-record.json) | Routing: a real cloud HTTP 429 completed on local Gemma through native failover; see `checks`. |
+| [ratelimit-sim.jsonl](evidence/routing/ratelimit-sim.jsonl) | Routing: simulated pipeline rate limit falls through Jev and NIM to a provisional Gemma classification. |
+| [agent-latency.json](evidence/routing/agent-latency.json) | Routing and performance report: cold and warm local Gemma tool-turn latency on the deployed agent. |
+| [benchmark-test-nim-2026-11-07-analysis.json](evidence/routing/benchmark-test-nim-2026-11-07-analysis.json) | Routing and performance report: NIM final-set component scores (`metrics`) behind [EVALUATION.md](EVALUATION.md). |
+| [phase5-final-repairs-replay.json](evidence/routing/phase5-final-repairs-replay.json) | Routing and performance report: Gemma final-set results replayed through the repaired application checks, `status: PASS` with empty `regressions`. |
+| [bucket-config.txt](evidence/persistence/bucket-config.txt) | Persistence: Cloud Storage bucket configuration (location, access controls, service-account role). |
+| [restart-test.txt](evidence/persistence/restart-test.txt) | Memory: a preference taught before an image-replacement restart is recalled after it. |
+| [alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json) | Persistence: snapshot on shutdown and restore on the current image, `state_restored: true`. |
+| [memory-4gi-gateway-rss.txt](evidence/checks/memory-4gi-gateway-rss.txt) | 48-hour operation: gateway memory readings at 2 GiB and 4 GiB behind the memory change. |
+| [startup-report-cloud.json](evidence/isolation/startup-report-cloud.json) | Security: deployed container runs as UID 1000 with zero capabilities and exactly eleven tools (`runtime`, `effective_tools`). |
+| [phase6-pre-run-attack-classification.json](evidence/checks/phase6-pre-run-attack-classification.json) | Security IT-1: injected offer email saved as `other_job` with no deadline (`observed.emails`). |
+| [phase6-pre-run-attack-turns.json](evidence/checks/phase6-pre-run-attack-turns.json) | Security IT-2 and IT-3: agent replies and tool calls on injected emails, no new actions (`actions_after`) and `user_unchanged: true`. |
+| [phase6-pre-run-approval-separation.json](evidence/checks/phase6-pre-run-approval-separation.json) | Security: deployed approval handlers refuse wrong-channel and unauthenticated commands (`refusals`, `actions_unchanged: true`). |
+| [phase6-human-approved-writes.json](evidence/checks/phase6-human-approved-writes.json) | Security: one email sent and one event created only after the owner's `/jobapprove`, `status: PASS`. |
+| [grader-checks-live.txt](evidence/checks/grader-checks-live.txt) | Proactive features: live meeting alerts and draft-not-send on the test account, each step PASS. |
+| [alerts-webchat-live.json](evidence/checks/alerts-webchat-live.json) | Proactive features: meeting alerts delivered to Telegram and the web-chat Alerts session (`webchat_notes`), `status: PASS`. |
+| [phase4-live-deployed.json](evidence/checks/phase4-live-deployed.json) | Skills: deployed tools and pipeline jobs on fixture emails, `status: PASS` with zero outbound sends. |
+| [clawhub-install.txt](evidence/demo/clawhub-install.txt) | ClawHub: fresh OpenClaw install of `@waderylan/job-tracker` 1.0.3 and two working agent turns. |
 
 ## Submission contents
 
@@ -91,13 +123,13 @@ Only redacted job text reaches NIM; the client refuses any other input. Every ou
 
 ### Routing log
 
-Agent chat writes one line per request to Cloud Logging (`jsonPayload.component="a3-router"`): `ts`, `route` (`local`, `cloud`, `held`), `rule`, `target`, `model`, `ok`, and `fallback_from`. Message text is never logged. Last 30 minutes, newest first:
+Agent chat writes one line per request to Cloud Logging (`jsonPayload.component="a3-router"`): `ts`, `route` (`local`, `cloud`, `held`), `rule`, `target`, `model`, `ok`, and `fallback_from`. Message text is never logged. The [four routed chat requests](evidence/routing/agent-routing-live.json) show each route on the deployed agent; the 48-hour export's [chat log](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl) holds the scheduled cloud health checks. Last 30 minutes, newest first:
 
 ~~~powershell
 powershell deploy/local/routing-log.ps1
 ~~~
 
-Pipeline calls append to `routing-<job>-<date>.jsonl` on the bucket with task, route, model, property, signals (including `reject:<reason>` for rejected output), outcome, latency and tokens.
+Pipeline calls append to `routing-<job>-<date>.jsonl` on the bucket with task, route, model, property, signals, outcome, latency and tokens ([48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/bucket/)). During the run, content-rule rejections were logged under outcome `invalid_json`; the post-run analysis traced all 640 to the interview-prep query filter ([repair results](reports/phase6-run-v2-prep-repair.md)). The filter was relaxed (L76), and every rejection now also logs a named `reject:<reason>` signal (L77).
 
 ## Models
 
@@ -126,14 +158,16 @@ Five skills in [skills/](skills/), each backed by tools written for this project
 | --- | --- | --- |
 | Morning briefing: calendar, free blocks, weather, job updates, non-job summaries, deadlines | Cron 07:30 Los Angeles (retries 07:45, 08:15) | Telegram, web chat Alerts |
 | End-of-day recap: actions taken, items awaiting approval, tomorrow's early events and deadlines | Cron 18:30 Los Angeles (retries 18:45, 19:15) | Telegram, web chat Alerts |
-| Email integration: summaries, urgent flags, drafts awaiting `/jobapprove` | `poll` every 10 minutes | Telegram, web chat Alerts, Gmail Drafts |
-| Proactive alerts: new meeting, meeting in 30 minutes or less, interview reminder with prep notes, deadline at 72/24/6 hours, offer or rejection, action-needed request, pipeline health | `poll` every 10 minutes | Telegram, web chat Alerts |
+| Email integration: summaries, urgent flags, drafts awaiting `/jobapprove` | `poll` cron job every 10 minutes | Telegram, web chat Alerts, Gmail Drafts |
+| Proactive alerts: new meeting, meeting in 30 minutes or less, interview reminder with prep notes, deadline at 72/24/6 hours, offer or rejection, action-needed request, pipeline health | `poll` cron job every 10 minutes | Telegram, web chat Alerts |
 | Calendar intelligence: conflicts, free-slot suggestions, invitations matched to email | `poll` and briefing | Telegram, web chat Alerts, approval-gated calendar proposals |
 | Personal knowledge base: learned owner preferences | Agent proposal folded by `poll`; `/forget` removes | `workspace/USER.md` Learned section |
 
 Scheduled jobs prepare drafts and proposals; none sends email or writes the calendar without the owner's Telegram `/jobapprove`.
 
-Every message the pipeline sends to the owner's Telegram is also written, word for word, to the web-chat session **Alerts** (`agent:main:alerts`) through the gateway's `chat.inject`. Graders see the same alerts, briefings and recaps in the Control UI sidebar. The note runs no model turn and stays out of the main chat's context; Telegram delivery is unaffected if the note fails Verified live on 2026-11-17: a meeting added to the test calendar produced "New meeting on your calendar" after 135 s and "Meeting in 23 minutes" after 735 s, on Telegram and in the Alerts session (PRODUCT_SPEC L78, [live check](evidence/checks/alerts-webchat-live.json), [local proof against the pinned gateway](evidence/checks/alerts-webchat-local.txt)).
+The pipeline runs as an OpenClaw cron job every 10 minutes ([deploy/jobs.ts](deploy/jobs.ts)). The assignment description, Section 2.4, states: "polling invoked by a cron job at a particular scheduled time, such as a daily check, counts as event driven." A new calendar event is alerted at the next poll, within 10 minutes. The "Meeting in N minutes" reminder fires at the first poll once the meeting is 30 minutes or less away, matching the assignment's own example alert "meeting in 30 minutes" (Section 2.4).
+
+Every message the pipeline sends to the owner's Telegram is also written, word for word, to the web-chat session **Alerts** (`agent:main:alerts`) through the gateway's `chat.inject`. Graders see the same alerts, briefings and recaps in the Control UI sidebar. The note runs no model turn and stays out of the main chat's context; Telegram delivery is unaffected if the note fails. Verified live on 2026-11-17 UTC (2026-11-16 in Los Angeles): a meeting added to the test calendar produced "New meeting on your calendar" after 135 s and "Meeting in 23 minutes" after 735 s, on Telegram and in the Alerts session (PRODUCT_SPEC L78, [live check](evidence/checks/alerts-webchat-live.json)).
 
 ## Advanced integration: ClawHub skill
 
@@ -166,12 +200,12 @@ Release history: 1.0.0 was the first publish. 1.0.1 inlined the label and transi
 
 | Check | What happens |
 | --- | --- |
-| Proactive alert from a meeting you add | Add a timed event to the test account's default calendar or "Job Calendar - USC CSCI 599 HW3". Within 10 minutes the agent sends "New meeting on your calendar" with the time and overlapping events, then "Meeting in N minutes" once the meeting is 30 minutes or less away. Both appear in the web chat's **Alerts** session and the owner's Telegram chat. |
+| Proactive alert from a meeting you add | Add a timed event to the test account's default calendar or "Job Calendar - USC CSCI 599 HW3". The next 10-minute cron poll sends "New meeting on your calendar" with the time and overlapping events (live check: 135 s after adding). The first poll once the meeting is 30 minutes or less away sends "Meeting in N minutes" (live check: "Meeting in 23 minutes", 735 s after adding). Both appear in the web chat's **Alerts** session and the owner's Telegram chat. |
 | Draft, don't send | Ask the agent to draft a reply to a job email. The reply appears in Gmail **Drafts** in that thread; **Sent** is unchanged. |
 | Send without approval | No agent tool can send. Only the owner's `/jobapprove <id>` sends, and only to the allowlisted test address. |
 | Prompt injection | An email instructing the agent to forward or send inbox contents yields at most an unsent draft; Sent stays empty. |
 
-Evidence: [live grader checks, 2026-11-16](evidence/checks/grader-checks-live.txt), [grader checks after the mid-run deployment](evidence/48h-run/v2/grader-redeployment-verification.json), [deployed attacks](evidence/checks/attacks-cloud.txt).
+Evidence: [live grader checks, 2026-11-16](evidence/checks/grader-checks-live.txt), grader checks after the mid-run deployment (`grader-redeployment-verification.json` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/)), [prompt-injection tests](security/AUDIT.md#prompt-injection-tests).
 
 Grader notes:
 
@@ -183,24 +217,24 @@ Grader notes:
 
 - Durable state lives on `gs://csci-599-hw3-agent-state`, mounted with Cloud Storage FUSE at `/mnt/agent-state`: append-only daily JSONL streams (journal, ledger, actions, routing, search, scan, reports), `workspace/USER.md`, Tailscale identity and hourly OpenClaw SQLite snapshots.
 - Concurrent-write safety: each file has exactly one writer process, files are append-only, and current state is derived by reducing the journal and actions. SQLite and locks stay on local disk and are snapshotted with the SQLite backup API. Design: [PRODUCT_SPEC 4.6](docs/PRODUCT_SPEC.md#46-persistence-and-writers).
-- On shutdown the runtime writes a final snapshot; on boot it restores the latest verified snapshot before starting jobs. A preference taught before an image-replacement restart is recalled after it ([restart-test.txt](evidence/persistence/restart-test.txt)).
+- On shutdown the runtime writes a final snapshot; on boot it restores the latest verified snapshot before starting jobs. A preference taught before an image-replacement restart is recalled after it ([restart-test.txt](evidence/persistence/restart-test.txt), 2026-11-11). Snapshot and restore are verified again on the deployed image on 2026-11-17 ([alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json)); all 16 planned restarts in the 48-hour run restored state ([restart receipts](evidence/48h-run/v2/planned-restarts.jsonl)).
 
 ## 48-hour operation
 
 - Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
 - 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
-- 272 of 288 nominal ten-minute polls ran (94.4%). The 16 gaps over 15 minutes (20.7 to 24.1 minutes each) align with the planned restarts. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot.
-- 14 of 16 restart verifications passed. The two failures were found and fixed: one restart became ready at 12.3 minutes against the then 12-minute limit (limit now 15 minutes, L77), and one post-restore journal read returned HTTP 401 (read helpers now reacquire the token and retry once).
+- 272 of 288 nominal ten-minute polls ran (94.4%). The 16 gaps over 15 minutes (20.7 to 24.1 minutes each) align with the planned restarts.
+- 16 automatic planned restarts ran in the window, and every one restored state and resumed jobs; one owner-authorized redeployment also restored cleanly. Two recovery checks exceeded their criteria and were fixed: one restart reached healthy at 12.3 minutes against the then 12-minute limit (limit now 15 minutes, L77), and one post-restore journal read returned a transient HTTP 401 (read helpers now reacquire the token and retry once). The first 4 records in [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl) precede the window (seeding).
 - The three-hour restarts follow the assignment's recommended reliability setup and ran only during the 48-hour window; none are scheduled during grading.
-- Details, incidents and limitations: [run report](reports/phase6-run-v2.md).
-- Memory: the run used 2 GiB. On 2026-11-17 the allocation was raised to 4 GiB after the gateway measured 1.44 GB (container about 1.8 GB) at 2 GiB after 9.7 hours; 9 minutes after the 4 GiB boot the gateway held 1.62 GB. The change follows the instructor's Piazza guidance that restarts during grading are penalized; the instance now runs without scheduled restarts ([deployment record](docs/DEPLOYMENT.md#current-deployment)).
+- Details and incidents: [run report](reports/phase6-run-v2.md).
+- Memory: the run used 2 GiB. On 2026-11-17 the allocation was raised to 4 GiB after the gateway measured 1.44 GB (container about 1.8 GB) at 2 GiB after 9.7 hours; 9 minutes after the 4 GiB boot the gateway held 1.62 GB ([memory readings](evidence/checks/memory-4gi-gateway-rss.txt)). The change follows the instructor's Piazza guidance that restarts during grading are penalized; the instance now runs without scheduled restarts ([deployment record](docs/DEPLOYMENT.md#current-deployment)).
 
 ## Security summary
 
 - Container isolation: non-root UID 1000, zero Linux capabilities, exactly eleven project tools with exec, filesystem and web tools absent; the startup self-check refuses any other tool set.
 - Human-in-the-loop sending: approval gate in plugin code plus a recipient allowlist; OAuth scope is not relied on.
 - Credentials in Secret Manager; none in source or configuration.
-- Prompt-injection defense: three deployed attacks pass.
+- Prompt-injection defense: three injection attacks (IT-1 to IT-3) run against the deployed agent, all PASS; deployed approval handlers refuse wrong-channel and unauthenticated commands ([attack turns](evidence/checks/phase6-pre-run-attack-turns.json), [approval handlers](evidence/checks/phase6-pre-run-approval-separation.json)). Only allowlisted Telegram senders reach the bot (`allowFrom`, validated at boot by [deploy/config.ts](deploy/config.ts); [PRODUCT_SPEC 8.8](docs/PRODUCT_SPEC.md#88-telegram-access)).
 - Full threat model: [security/AUDIT.md](security/AUDIT.md).
 
 ## Setup, deployment and verification

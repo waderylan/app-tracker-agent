@@ -104,7 +104,7 @@ Tune only on development data. Freeze prompts, structural signals and Jev thresh
 
 ## Checks and phase gate
 
-Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). The automated gate below retains its original measurement criteria and historical output; the [completion record](../evidence/checks/phase5-owner-acceptance-2026-11-07.json) records the accepted phase status. No model score or qualification artifact is rewritten.
+Phase 5 is complete by owner acceptance under [PRODUCT_SPEC L57](../docs/PRODUCT_SPEC.md#111-offline-benchmark). The automated gate below retains its original measurement criteria and historical output; the owner accepted the phase on 2026-11-07. No model score or qualification artifact is rewritten.
 
 ```powershell
 node tests/check.ts simulator
@@ -125,7 +125,7 @@ The gate distinguishes local fixture evidence from actual account delivery and c
 
 ## Read-only run evidence viewer
 
-- `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/v1-export --port 4315`
+- `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z --port 4315`
 - Opens only on `127.0.0.1`. Select a delivered email to inspect exact source, processing-run, model, record, calendar and Telegram receipts.
 - Viewer mode constructs no delivery adapter and refuses every POST. It reads an export copy; refresh the copy through the authorized exporter for newer observations.
 - Observation time and age are visible. Authored previews are templates, not Gmail readbacks. A missing receipt is displayed explicitly. Rule-based triage need not have a model receipt.

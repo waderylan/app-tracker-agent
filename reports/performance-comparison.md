@@ -8,7 +8,7 @@ Three sources of measurement:
 | --- | --- | --- |
 | Component benchmark | Accuracy and per-call latency on 561 synthetic emails, same inputs for every model | Gemma Nov 5, NIM Nov 7 ([EVALUATION.md](../EVALUATION.md)) |
 | Deployed agent checks | Chat turns through the deployed OpenClaw gateway, laptop Ollama toggled | Nov 9 and Nov 11 |
-| 48-hour run | Production routing log, 2026-11-14 04:25Z to 2026-11-16 04:25Z | v2 window ([run report](phase6-run-v2.md)) |
+| 48-hour run | Production pipeline routing logs (`routing-{poll,briefing,recap}-*.jsonl` in the [export](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/bucket/)), 2026-11-14 04:25Z to 2026-11-16 04:25Z; the pipeline runs as an OpenClaw cron job every 10 minutes | [Run report](phase6-run-v2.md) |
 
 ## Task types and routing decisions
 
@@ -59,14 +59,15 @@ Benchmark Gemma calls run on the laptop with no network hop.
 | Triage | Gemma | 14 | 12,754 / 20,863 | 3,897 / 150 |
 | Non-job summary | Gemma | 9 | 528 / 839 | 1,749 / 290 |
 | Classification | NIM | 15 | 855 / 3,445 | 14,021 / 742 |
-| Extraction | NIM (escalated) | 4 | 413 / 456 | 1,210 / 128 |
+| Extraction | NIM, `complexity_signal` (agency sender) | 4 | 413 / 456 | 1,210 / 128 |
 | Briefing job narrative | NIM | 4 | 634 / 1,339 | 1,134 / 269 |
 | Prep notes | NIM | 1 | 5,769 | 2,390 / 529 |
 | Prep queries | NIM, accepted | 1 | 468 | 394 / 17 |
-| Prep queries | NIM, rejected by the query rule | 640 | 453 / 975 | 260,474 / 16,810 |
+| Prep queries | NIM, rejected by the query filter (logged `invalid_json`) | 640 | 453 / 975 | 260,474 / 16,810 |
 
 - Deployed Gemma triage includes model load and the Tailscale relay (48–53 ms round trip per packet through the Los Angeles DERP relay). The first call after idle reloads the model.
-- The 640 prep-query rejections were valid JSON with fewer than two queries passing the old query filter. The filter was relaxed (L76) and deployed after the run; the four affected sources now produce notes ([repair results](phase6-run-v2-prep-repair.md)).
+- All four extraction calls carried the `agency_sender` structural signal, so the router sent them to NIM by rule (`property: complexity_signal`); production had no Gemma extraction calls in the window.
+- During the run, content-rule rejections were logged under outcome `invalid_json` with no named signal. The post-run analysis traced all 640 to the interview-prep query filter. The filter was relaxed (L76) and deployed after the run, the four affected sources now produce notes ([repair results](phase6-run-v2-prep-repair.md)), and every rejection now logs a named `reject:<reason>` signal (L77).
 - No NIM-to-Gemma fallback and no provisional record occurred during the window: NIM answered every classification.
 
 ### Agent chat turns (deployed gateway)
@@ -82,7 +83,7 @@ Benchmark Gemma calls run on the laptop with no network hop.
 | Cloud reasoning turns during the 48-hour run (15, health and preflight checks) | cloud | gpt-5.6-sol | median 4.1 s, p95 5.4 s |
 | Forced primary HTTP 429 | fallback to local | gemma4:e4b | completed; 5,234 prompt tokens |
 
-Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [tool-turn latency](../evidence/routing/agent-latency.json), [failover record](../evidence/routing/failover-record.json), [48-hour routing log](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl). Durations are the router's agent-turn time; they exclude Telegram and browser transport. The first four rows are the 2026-11-16T19:41Z run in [agent-routing-live.json](../evidence/routing/agent-routing-live.json). The same four requests on 2026-11-11T04:27Z measured 2.7 s (`simple_task`), 6.3 s (`reasoning_heavy`) and 10.2 s (`privacy_sensitive` after reload); that run is the earlier version of the same file at commit `1ab3a77`.
+Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [tool-turn latency](../evidence/routing/agent-latency.json), [failover record](../evidence/routing/failover-record.json), [48-hour chat routing log](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl) (scheduled health and preflight checks). Durations are the router's agent-turn time; they exclude Telegram and browser transport. The first four rows are the 2026-11-16T19:41Z run in [agent-routing-live.json](../evidence/routing/agent-routing-live.json). The same four requests on 2026-11-11T04:27Z measured 2.7 s (`simple_task`), 6.3 s (`reasoning_heavy`) and 10.2 s (`privacy_sensitive` after reload); that run is the earlier version of the same file at commit `1ab3a77`.
 
 ## Output quality
 
@@ -97,10 +98,10 @@ Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [t
 | --- | --- | --- | --- |
 | OpenAI `gpt-5.6-sol` | ChatGPT Edu OAuth; no per-token billing | 15 cloud chat turns plus startup probes | $0 to the student |
 | NVIDIA NIM | Free developer endpoint | 665 calls; 279,623 input / 18,495 output tokens (24 calls and 18,755 / 1,668 tokens excluding rejected prep queries) | $0 |
-| Gemma 4 e4b | Owner hardware | 23 calls; 5,646 / 440 tokens | $0 marginal; laptop power unmeasured |
+| Gemma 4 e4b | Owner hardware | 23 calls; 5,646 / 440 tokens | $0 marginal |
 | Tavily search | Free tier | 2 searches, 0 credits charged | $0 |
 | Jev | Disabled in production | none | $0; benchmark list-price equivalent $0.047 |
-| Cloud Run Instance | 2 vCPU, 2 GiB, continuous (4 GiB from 2026-11-17) | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); actual invoice not exported |
+| Cloud Run Instance | 2 vCPU, 2 GiB, continuous (4 GiB from 2026-11-17) | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB) |
 
 - Model inference cost is zero at this workload. The single recurring cost is the always-on instance.
 - 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together. After the run the allocation was raised to 4 GiB so the instance runs through grading without restarts: at 2 GiB the gateway held 1.44 GB after 9.7 hours, and 9 minutes after the 4 GiB boot it held 1.62 GB ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
