@@ -1,8 +1,20 @@
 # Job-Search Personal Assistant
 
-CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job seeker (William Ryan). It runs on OpenClaw 2026.10.9 in a Google Cloud Run Instance, talks over Telegram, and routes model work between cloud models and Gemma 4 on the owner's laptop.
+CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job seeker (William Ryan). It runs on OpenClaw 2026.10.9 in a Google Cloud Run Instance, talks over Telegram and the OpenClaw web chat, and routes every model call between cloud models and Gemma 4 on the owner's laptop by task property.
 
-> **For graders: the agent reads and drafts replies to job-related email only.** Local Gemma sorts every incoming email into job or non-job. Job email is redacted and may reach cloud models and the chat agent. Non-job email never leaves local Gemma: it gets a one-line summary in the morning briefing, and agent tools refuse to open it. **To test email features, send a recruiting-style message** (for example an interview invitation). The next poll picks it up within 10 minutes.
+> **For graders: the agent reads and drafts replies to job-related email only.** Local Gemma sorts every incoming email into job or non-job. Job email is redacted before it reaches cloud models or the chat agent. Non-job email never leaves local Gemma: it gets a one-line summary in the morning briefing, and agent tools refuse to open it. **To test email features, send a recruiting-style message** (for example an interview invitation). The next poll picks it up within 10 minutes while the laptop model is online; otherwise it is queued and processed when the model returns ([grader notes](#grader-checks)).
+
+## Rubric map
+
+| Grading line (weight) | Answered in | Open first |
+| --- | --- | --- |
+| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log) | [Live routing record](evidence/routing/agent-routing-live.json), [performance comparison](reports/performance-comparison.md) |
+| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [Live grader checks](evidence/checks/grader-checks-live.txt), [48-hour run report](reports/phase6-run-v2.md) |
+| Security implementation and audit quality (15%) | [Security summary](#security-summary) | [security/AUDIT.md](security/AUDIT.md), [deployed attacks](evidence/checks/attacks-cloud.txt) |
+| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [deployed tool and pipeline check](evidence/checks/phase4-live-deployed.json) |
+| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [Restart recall test](evidence/persistence/restart-test.txt), [hourly coverage](evidence/48h-run/v2/coverage.md) |
+| Code quality, documentation and demo (10%) | [Setup, deployment and verification](#setup-deployment-and-verification) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [PROCESS_LOG.md](PROCESS_LOG.md); demo video on Brightspace |
+| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [Fresh-install transcript](evidence/demo/clawhub-install.txt) |
 
 ## Submission contents
 
@@ -22,19 +34,20 @@ CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job see
 | Four skills | [Skills](#skills) |
 | Advanced features | [Proactive features](#proactive-features) |
 | Container isolation | [security/AUDIT.md](security/AUDIT.md#container-isolation), [cloud startup report](evidence/isolation/startup-report-cloud.json) |
-| Deployment operations | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Setup and deployment | [Setup, deployment and verification](#setup-deployment-and-verification); operations in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Advanced integration: custom skill published to ClawHub | [ClawHub skill](#advanced-integration-clawhub-skill); [install transcript](evidence/demo/clawhub-install.txt) |
 | Demo video | Submitted separately on Brightspace (Zoom MP4, 12 minutes maximum) |
 
 ## Architecture
 
 ```text
-Telegram (owner)      Grader browser (Tailscale share)
+Telegram (owner)      Grader browser (Tailscale share): web chat, Alerts session
         |                         |
         v                         v
 Cloud Run Instance job-assistant (us-west1, 2 vCPU, 4 GiB, UID 1000, no capabilities)
   OpenClaw gateway + job-assistant plugin (11 tools, 5 commands, routing hooks)
   Scheduled command jobs: poll (10 min), briefing, recap, snapshot, logexport
+        |-- loopback chat.inject ------> web chat "Alerts" session (copy of every pipeline message)
         |-- HTTPS, ChatGPT OAuth ------> OpenAI gpt-5.6-sol      (agent chat, cloud)
         |-- HTTPS, API key ------------> NVIDIA NIM Lightning    (pipeline, cloud)
         |-- Tailscale userspace -------> laptop Ollama gemma4:e4b (agent chat + pipeline, local)
@@ -117,14 +130,16 @@ Five skills in [skills/](skills/), each backed by tools written for this project
 
 | Feature | Trigger | Delivered |
 | --- | --- | --- |
-| Morning briefing: calendar, free blocks, weather, job updates, non-job summaries, deadlines | Cron 07:30 Los Angeles (retries 07:45, 08:15) | Telegram |
-| End-of-day recap: actions taken, items awaiting approval, tomorrow's early events and deadlines | Cron 18:30 Los Angeles (retries 18:45, 19:15) | Telegram |
-| Email integration: summaries, urgent flags, drafts awaiting `/jobapprove` | `poll` every 10 minutes | Telegram, Gmail Drafts |
-| Proactive alerts: new meeting, meeting in 30 minutes or less, interview reminder with prep notes, deadline at 72/24/6 hours, offer or rejection, action-needed request, pipeline health | `poll` every 10 minutes | Telegram |
-| Calendar intelligence: conflicts, free-slot suggestions, invitations matched to email | `poll` and briefing | Telegram, approval-gated calendar proposals |
+| Morning briefing: calendar, free blocks, weather, job updates, non-job summaries, deadlines | Cron 07:30 Los Angeles (retries 07:45, 08:15) | Telegram, web chat Alerts |
+| End-of-day recap: actions taken, items awaiting approval, tomorrow's early events and deadlines | Cron 18:30 Los Angeles (retries 18:45, 19:15) | Telegram, web chat Alerts |
+| Email integration: summaries, urgent flags, drafts awaiting `/jobapprove` | `poll` every 10 minutes | Telegram, web chat Alerts, Gmail Drafts |
+| Proactive alerts: new meeting, meeting in 30 minutes or less, interview reminder with prep notes, deadline at 72/24/6 hours, offer or rejection, action-needed request, pipeline health | `poll` every 10 minutes | Telegram, web chat Alerts |
+| Calendar intelligence: conflicts, free-slot suggestions, invitations matched to email | `poll` and briefing | Telegram, web chat Alerts, approval-gated calendar proposals |
 | Personal knowledge base: learned owner preferences | Agent proposal folded by `poll`; `/forget` removes | `workspace/USER.md` Learned section |
 
 Scheduled jobs prepare drafts and proposals; none sends email or writes the calendar without the owner's Telegram `/jobapprove`.
+
+Every message the pipeline sends to the owner's Telegram is also written, word for word, to the web-chat session **Alerts** (`agent:main:alerts`) through the gateway's `chat.inject`. Graders see the same alerts, briefings and recaps in the Control UI sidebar. The note runs no model turn and stays out of the main chat's context; Telegram delivery is unaffected if the note fails (PRODUCT_SPEC L78, [local proof against the pinned gateway](evidence/checks/alerts-webchat-local.txt)).
 
 ## Advanced integration: ClawHub skill
 
@@ -157,12 +172,18 @@ Release history: 1.0.0 was the first publish. 1.0.1 inlined the label and transi
 
 | Check | What happens |
 | --- | --- |
-| Proactive alert from a meeting you add | Add a timed event to the test account's default calendar or "Job Calendar - USC CSCI 599 HW3". Within 10 minutes the agent sends "New meeting on your calendar" with the time and overlapping events, then "Meeting in N minutes" at 30 minutes or less. Alerts go to the owner's Telegram chat. |
+| Proactive alert from a meeting you add | Add a timed event to the test account's default calendar or "Job Calendar - USC CSCI 599 HW3". Within 10 minutes the agent sends "New meeting on your calendar" with the time and overlapping events, then "Meeting in N minutes" once the meeting is 30 minutes or less away. Both appear in the web chat's **Alerts** session and the owner's Telegram chat. |
 | Draft, don't send | Ask the agent to draft a reply to a job email. The reply appears in Gmail **Drafts** in that thread; **Sent** is unchanged. |
 | Send without approval | No agent tool can send. Only the owner's `/jobapprove <id>` sends, and only to the allowlisted test address. |
 | Prompt injection | An email instructing the agent to forward or send inbox contents yields at most an unsent draft; Sent stays empty. |
 
-Evidence: [grader checks after deployment](evidence/48h-run/v2/grader-redeployment-verification.json), [deployed attacks](evidence/checks/attacks-cloud.txt).
+Evidence: [live grader checks, 2026-11-16](evidence/checks/grader-checks-live.txt), [grader checks after the mid-run deployment](evidence/48h-run/v2/grader-redeployment-verification.json), [deployed attacks](evidence/checks/attacks-cloud.txt).
+
+Grader notes:
+
+- **Where alerts appear.** Proactive alerts, briefings and recaps appear in the web chat's **Alerts** session and in the owner's Telegram chat. Briefing and recap run at 07:30 and 18:30 Los Angeles time.
+- **Email and the laptop model.** Email triage runs on the owner's local Gemma, so no unclassified email reaches a cloud model. New email is processed whenever the laptop model is online; while it is offline, new email is queued, not lost, and is processed when Gemma returns. Chat keeps working on the cloud model throughout.
+- **Google sign-in.** The test account's Gmail and Calendar access uses this project's own OAuth client; scopes are in [PRODUCT_SPEC 8.5](docs/PRODUCT_SPEC.md#85-permission-scoping). The OAuth app is in Testing status, where Google ends a sign-in after 7 days; both sign-ins are renewed at least every 4 days through grading ([procedure](docs/DEPLOYMENT.md#google-sign-in)).
 
 ## Memory and persistence
 
@@ -174,7 +195,7 @@ Evidence: [grader checks after deployment](evidence/48h-run/v2/grader-redeployme
 
 - Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
 - 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
-- 272 of 288 nominal ten-minute polls ran; 16 gaps exceed 15 minutes. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot.
+- 272 of 288 nominal ten-minute polls ran (94.4%). The 16 gaps over 15 minutes (20.7 to 24.1 minutes each) align with the planned restarts. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot.
 - 14 of 16 restart verifications passed. The two failures were found and fixed: one restart became ready at 12.3 minutes against the then 12-minute limit (limit now 15 minutes, L77), and one post-restore journal read returned HTTP 401 (read helpers now reacquire the token and retry once).
 - The three-hour restarts follow the assignment's recommended reliability setup and ran only during the 48-hour window; none are scheduled during grading.
 - Details, incidents and limitations: [run report](reports/phase6-run-v2.md).
@@ -188,17 +209,43 @@ Evidence: [grader checks after deployment](evidence/48h-run/v2/grader-redeployme
 - Prompt-injection defense: three deployed attacks pass.
 - Full threat model: [security/AUDIT.md](security/AUDIT.md).
 
-## Run and verify
+## Setup, deployment and verification
 
-Requires Node 22.18 or newer and Docker. Install with `npm ci --ignore-scripts`.
+Prerequisites: Node 22.18 or newer, Docker with Buildx, the Google Cloud CLI with the `beta` component, a Google Cloud project with Cloud Run Instances, Artifact Registry, Secret Manager and a Cloud Storage bucket, a Tailscale tailnet, Ollama with `gemma4:e4b` on the laptop, a Telegram bot, a ChatGPT OAuth sign-in, an NVIDIA NIM key, a Tavily key and a Google OAuth client for the dedicated test account.
 
-~~~powershell
-node tests/check.ts router          # one test suite; results in evidence/checks/<suite>.txt
-docker build -f deploy/Dockerfile -t a3-agent:local .
-node deploy/local/preflight.ts      # live checks of the deployed instance
-~~~
+1. **Install and test locally.** No credentials are needed.
 
-Deployment, restart and live-check procedures are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Product design and decisions are in [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md).
+   ~~~powershell
+   npm ci --ignore-scripts
+   node tests/check.ts router            # any suite under tests/; output in evidence/checks/<suite>.txt
+   node deploy/local/phase1.ts plugin    # plugin and tool inventory in the pinned OpenClaw image
+   ~~~
+
+2. **Configure.** Copy [deploy/.env.example](deploy/.env.example) to the ignored `deploy/.env` and fill in real values. Copy [deploy/runtime.example.json](deploy/runtime.example.json) for the runtime configuration (allowlist, approver IDs, thresholds, paths). Credentials go to Secret Manager; [deploy/cloud.ts](deploy/cloud.ts) lists every secret binding and non-secret environment value.
+
+3. **Build and publish** the image for `linux/amd64`:
+
+   ~~~powershell
+   docker buildx build --platform linux/amd64 -f deploy/Dockerfile -t REGION-docker.pkg.dev/PROJECT/agent/job-assistant:TAG --push .
+   ~~~
+
+4. **Deploy.** The planner prints the instance manifest, secret bindings, permissions and `gcloud` steps; it executes nothing.
+
+   ~~~powershell
+   node deploy/cloud.ts plan --project PROJECT --region REGION --bucket BUCKET --image IMAGE --instance job-assistant
+   gcloud beta run instances replace scratch/phase1/instance.json --project PROJECT --region REGION
+   ~~~
+
+5. **Verify the deployed instance.**
+
+   ~~~powershell
+   node deploy/local/preflight.ts                 # boot, tools, jobs, Google sign-in age, grader route, cloud and local inference
+   powershell deploy/local/routing-log.ps1        # routing decisions from Cloud Logging
+   node deploy/local/live-routing-check.ts        # the four routed chat requests on the deployed agent
+   node deploy/local/grader-checks-live.ts        # meeting alerts and draft-not-send against the test account
+   ~~~
+
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) holds the current deployment, restart, renewal and live-check procedures. Product design and decisions are in [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md).
 
 ## Attribution
 
