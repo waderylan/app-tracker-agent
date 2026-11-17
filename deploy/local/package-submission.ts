@@ -54,7 +54,7 @@ export function packageSubmission() {
   const checks: [string, boolean][] = [
     ['README.md at the ZIP root', files.includes('README.md')],
     ['README states the private-task policy', /private-task policy:?\**\s*a private request is held/i.test(read('README.md'))],
-    ['PROCESS_LOG.md has its five sections filled in by the owner', ['AI tools used', 'Development narrative', 'AI-generated code attribution', 'Verification narrative', 'What (you|I) learned'].every(heading => new RegExp(heading, 'i').test(read('PROCESS_LOG.md'))) && !/TODO|TEMPLATE|\[fill/i.test(read('PROCESS_LOG.md'))],
+    ['PROCESS_LOG.md has its five sections filled in by the owner', ['AI tools used', 'Development narrative', 'AI-generated code attribution', 'Verification narrative', 'What (you|I) learned'].every(heading => new RegExp(`^## ${heading}\s*\n+(?!#)\S`, 'im').test(read('PROCESS_LOG.md'))) && !/TODO|TEMPLATE|\[fill/i.test(read('PROCESS_LOG.md'))],
     ['security/AUDIT.md present', files.includes('security/AUDIT.md')],
     ['reports/performance-comparison.md present', files.includes('reports/performance-comparison.md')],
     ['Personalization files SOUL.md, USER.md, IDENTITY.md', ['SOUL', 'USER', 'IDENTITY'].every(name => files.includes(`workspace/${name}.md`))],
