@@ -1,0 +1,67 @@
+{
+  "attempt_id": "c36e17ff-49e7-4d9c-a426-d007b918d6da",
+  "started_at": "2026-11-17T03:55:26.051Z",
+  "status": "PASS",
+  "stages": [
+    {
+      "name": "source_and_google_grant",
+      "started_at": "2026-11-17T03:55:26.052Z",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "files": 91,
+        "mounted_matches_renewed": true,
+        "imported_matches_mounted": true
+      },
+      "completed_at": "2026-11-17T03:55:36.692Z"
+    },
+    {
+      "name": "production_poll",
+      "started_at": "2026-11-17T03:55:36.692Z",
+      "status": "PASS",
+      "detail": {
+        "ts": "2026-11-17T03:50:20.768Z",
+        "pending_backlog": 0,
+        "gemma_ok": true,
+        "nim_ok": true,
+        "active_flags": [
+          "followup_recipient_blocked"
+        ]
+      },
+      "completed_at": "2026-11-17T03:55:36.964Z"
+    },
+    {
+      "name": "preflight",
+      "started_at": "2026-11-17T03:55:36.965Z",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS"
+      },
+      "completed_at": "2026-11-17T03:57:50.300Z"
+    },
+    {
+      "name": "restored_state",
+      "started_at": "2026-11-17T03:57:50.301Z",
+      "status": "PASS",
+      "detail": {
+        "ts": "2026-11-17T03:58:01.669Z",
+        "checks": {
+          "tools": true,
+          "jobs": true,
+          "owner_memory": true,
+          "no_fault": true,
+          "no_replay": true,
+          "jev_disabled": true,
+          "telegram": true,
+          "configuration": true,
+          "no_duplicate_alerts": true
+        },
+        "learned_sha256": "1fa65552bac7386f89b63d2e585ca5bdc01fd7a07591b33231a31f3e4f9f6157",
+        "configuration_sha256": "8ab77ad21efd6b89640f6e1c63b5664ffe0db3a71b92a7561dffd0c716fff1c9",
+        "status": "PASS"
+      },
+      "completed_at": "2026-11-17T03:58:01.700Z"
+    }
+  ],
+  "completed_at": "2026-11-17T03:58:01.700Z"
+}

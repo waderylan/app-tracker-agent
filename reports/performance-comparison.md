@@ -100,10 +100,10 @@ Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [t
 | Gemma 4 e4b | Owner hardware | 23 calls; 5,646 / 440 tokens | $0 marginal; laptop power unmeasured |
 | Tavily search | Free tier | 2 searches, 0 credits charged | $0 |
 | Jev | Disabled in production | none | $0; benchmark list-price equivalent $0.047 |
-| Cloud Run Instance | 2 vCPU, 2 GiB, continuous | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); actual invoice not exported |
+| Cloud Run Instance | 2 vCPU, 2 GiB, continuous (4 GiB from 2026-11-17) | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); actual invoice not exported |
 
 - Model inference cost is zero at this workload. The single recurring cost is the always-on instance.
-- The 2 GiB allocation is required: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together ([pre-run report](phase6-pre-run.md)).
+- 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together ([pre-run report](phase6-pre-run.md)). After the run the allocation was raised to 4 GiB because the gateway alone holds 1.4 to 1.6 GB and the instance must run through grading without restarts ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
 
 ## Conclusions
 

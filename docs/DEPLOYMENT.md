@@ -2,11 +2,12 @@
 
 ## Current deployment
 
+- **Verified 2026-11-17T03:58Z:** memory raised from 2 GiB to 4 GiB (commit `caf8b17`; configuration only, same image and source `317f663`), generation 171, boot `02c3fad4-18c8-4da5-a812-9968f86e3f2d`. Reason: at 2 GiB the gateway held 1.44 GB and the container about 1.8 GB after 9.7 h; the instructor stated on Piazza that restarts during grading are penalized, so the instance needs headroom to run without restarts. The same restart loaded the pipeline Google sign-in renewed at 2026-11-17T03:40:26Z. Rollout took 461 s. Snapshot/restore, source hashes (line endings normalized), the renewed grant, a fresh production poll, preflight and restored state pass; the container reports a 4294967296-byte limit. [Rollout](../evidence/checks/memory-4gi-deploy-rollout.json), [checks](../evidence/checks/memory-4gi-deploy-verification-followup.json), [preflight](../evidence/checks/memory-4gi-deploy-preflight.txt).
 - **Verified 2026-11-16T18:04:07Z:** main commit `317f663` runs at image digest `sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f`, generation 170, boot `ff86715c-a034-4c58-b15f-6e53c8404f6c`. Rollout took 597 s. Snapshot/restore, all deployed source hashes, the mounted Google grant, a fresh production poll and restored state (tools, jobs, memory, Telegram, configuration) pass. Preflight passes 10 of 11 checks; the remaining boot-event check timed out in local `gcloud` and passes on rerun. [Stages](../evidence/checks/post-v2-deploy-verification.json), [preflight](../evidence/checks/post-v2-deploy-preflight.txt), [follow-up](../evidence/checks/post-v2-deploy-followup.json).
 - Deployed changes since v2: interview-prep query relaxation (L76), payload-scan `scan` stream, local-summary canary separation, named rejection reasons, 15-minute recovery limit (L77).
 - Restart timing: request-to-ready measured 7.9 to 12.3 minutes across v2 restarts. Cold scheduling takes about 3 minutes, OpenClaw `gateway_startup` 1.9 to 3.8 minutes on this allocation, and the startup OAuth inference probe 1 to 1.8 minutes.
 - Two earlier baseline attempts stopped before any change because Telegram's `getMe` returned HTTP 502 after 16 s; the instance was unchanged.
-- Grading hold: all `A3-v1-*` and `A3-v2-*` Windows tasks are disabled. Do not redeploy or restart until regrades close. Renew Google sign-in before submission.
+- Grading hold: all `A3-v1-*` and `A3-v2-*` Windows tasks are disabled. Do not redeploy or restart until regrades close. Both Google sign-ins were renewed 2026-11-17 (03:40Z and 03:41Z) and lapse 7 days later; a pipeline renewal takes effect only after a restart.
 
 ## V2 unattended single-window operation (closed)
 
@@ -116,7 +117,7 @@ Use [v1 observations](../evidence/48h-run/v1-latest.json) for historical health/
 | Resource type and name | Cloud Run **Instance**, `job-assistant` |
 | Container | `assistant` |
 | Public gateway | https://job-assistant-533271794884.us-west1.run.app |
-| Allocation | 2 configured vCPUs, 2 GiB RAM |
+| Allocation | 2 configured vCPUs, 4 GiB RAM (2 GiB through 2026-11-17) |
 | Restart policy | `OnFailure` |
 | Runtime identity | `agent-runtime@csci-599-hw3.iam.gserviceaccount.com` |
 | Process user | `node`, UID/GID 1000; effective Linux capabilities zero |

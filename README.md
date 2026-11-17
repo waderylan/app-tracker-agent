@@ -32,7 +32,7 @@ CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job see
 Telegram (owner)      Grader browser (Tailscale share)
         |                         |
         v                         v
-Cloud Run Instance job-assistant (us-west1, 2 vCPU, 2 GiB, UID 1000, no capabilities)
+Cloud Run Instance job-assistant (us-west1, 2 vCPU, 4 GiB, UID 1000, no capabilities)
   OpenClaw gateway + job-assistant plugin (11 tools, 5 commands, routing hooks)
   Scheduled command jobs: poll (10 min), briefing, recap, snapshot, logexport
         |-- HTTPS, ChatGPT OAuth ------> OpenAI gpt-5.6-sol      (agent chat, cloud)
@@ -175,7 +175,9 @@ Evidence: [grader checks after deployment](evidence/48h-run/v2/grader-redeployme
 - Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
 - 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
 - 272 of 288 nominal ten-minute polls ran; 16 gaps exceed 15 minutes. The instance went through 16 planned three-hour clean restarts and one owner-authorized redeployment, each followed by a restored healthy boot; one restart exceeded its 12-minute recovery deadline and became healthy at 12.3 minutes.
+- The three-hour restarts follow the assignment's recommended reliability setup and ran only during the 48-hour window; none are scheduled during grading.
 - Details, incidents and limitations: [run report](reports/phase6-run-v2.md).
+- Memory: the run used 2 GiB. On 2026-11-17 the allocation was raised to 4 GiB after the gateway measured 1.44 GB (container about 1.8 GB) at 2 GiB, following the instructor's Piazza guidance that restarts during grading are penalized; the instance now runs without scheduled restarts ([deployment record](docs/DEPLOYMENT.md#current-deployment)).
 
 ## Security summary
 
