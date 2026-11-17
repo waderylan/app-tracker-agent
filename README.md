@@ -6,37 +6,31 @@ CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job see
 
 ## Rubric map
 
-| Grading line (weight) | Answered in | Open first |
+Start here. Each grading line names the README section that answers it and the files that prove it.
+
+| Grading line (weight) | Answered in | Evidence |
 | --- | --- | --- |
-| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log) | [Live routing record](evidence/routing/agent-routing-live.json), [performance comparison](reports/performance-comparison.md) |
-| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [Live grader checks](evidence/checks/grader-checks-live.txt), [48-hour run report](reports/phase6-run-v2.md) |
-| Security implementation and audit quality (15%) | [Security summary](#security-summary) | [security/AUDIT.md](security/AUDIT.md), [deployed attacks](evidence/checks/attacks-cloud.txt) |
-| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [deployed tool and pipeline check](evidence/checks/phase4-live-deployed.json) |
-| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [Restart recall test](evidence/persistence/restart-test.txt), [hourly coverage](evidence/48h-run/v2/coverage.md) |
-| Code quality, documentation and demo (10%) | [Setup, deployment and verification](#setup-deployment-and-verification) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [PROCESS_LOG.md](PROCESS_LOG.md); demo video on Brightspace |
-| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [Fresh-install transcript](evidence/demo/clawhub-install.txt) |
+| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log), [performance comparison](reports/performance-comparison.md) | [Four routed chat requests](evidence/routing/agent-routing-live.json), [cloud-to-Gemma failover](evidence/routing/failover-record.json), [simulated rate limit](evidence/routing/ratelimit-sim.jsonl), [48-hour routing log](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/logging/routing.jsonl), [component benchmark](EVALUATION.md) |
+| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [Live grader checks](evidence/checks/grader-checks-live.txt), [Alerts session mirror](evidence/checks/alerts-webchat-local.txt), [briefing and recap delivery over 48 hours](evidence/48h-run/v2/coverage.md) |
+| Security implementation and audit quality (15%) | [Security summary](#security-summary), [security/AUDIT.md](security/AUDIT.md) | [Deployed attacks](evidence/checks/attacks-cloud.txt), [container isolation](evidence/isolation/startup-report-cloud.json), [self-check negative control](evidence/isolation/selfcheck-negative.txt), [approval gate](evidence/checks/approval-gate.txt), [owner-approved send](evidence/checks/phase6-human-approved-writes.json) |
+| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [plugin/definitions.ts](plugin/definitions.ts), [deployed tool and pipeline check](evidence/checks/phase4-live-deployed.json), [48-hour live accuracy](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/live-accuracy.json) |
+| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [Bucket configuration](evidence/persistence/bucket-config.txt), [restart recall test](evidence/persistence/restart-test.txt), [personalization profile](workspace/), [run report](reports/phase6-run-v2.md), [hourly coverage](evidence/48h-run/v2/coverage.md), [timestamped observations](evidence/48h-run/v2/observations.jsonl), [restart receipts](evidence/48h-run/v2/planned-restarts.jsonl), [bounded log export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
+| Code quality, documentation and demo (10%) | [Setup, deployment and verification](#setup-deployment-and-verification) | [tests/](tests/), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md), [PROCESS_LOG.md](PROCESS_LOG.md); demo video on Brightspace |
+| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [clawhub/job-tracker/](clawhub/job-tracker/), [fresh-install transcript](evidence/demo/clawhub-install.txt) |
 
 ## Submission contents
 
+Deliverables not listed in the rubric map:
+
 | Assignment requirement | Location |
 | --- | --- |
-| Source code: platform config, skills, routing, scheduling, container | [deploy/](deploy/), [plugin/](plugin/), [router/](router/), [pipeline/](pipeline/), [skills/](skills/); placeholders in [deploy/.env.example](deploy/.env.example) |
-| Cloud Run Instance HTTPS URL | `https://job-assistant-533271794884.us-west1.run.app` (gateway password and Tailscale grader link in Brightspace comments) |
-| 48-hour continuous operation | [Run report](reports/phase6-run-v2.md), [hourly coverage](evidence/48h-run/v2/coverage.md), [bounded export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
-| Cloud Storage persistence configuration | [Bucket configuration](evidence/persistence/bucket-config.txt), [restart recall test](evidence/persistence/restart-test.txt), [Persistence](#memory-and-persistence) |
-| Security audit: threat model, mitigations, injection tests | [security/AUDIT.md](security/AUDIT.md) |
-| Performance comparison: latency, quality, cost, routing evidence | [reports/performance-comparison.md](reports/performance-comparison.md); component benchmark in [EVALUATION.md](EVALUATION.md) |
+| Source code | [deploy/](deploy/) (container, boot, Cloud Run, Tailscale, operator scripts), [plugin/](plugin/), [router/](router/), [pipeline/](pipeline/), [skills/](skills/), [clawhub/job-tracker/](clawhub/job-tracker/), [simulator/](simulator/) (synthetic test-data generator, [spec](docs/SIMULATOR_SPEC.md)), [tests/](tests/); placeholders in [deploy/.env.example](deploy/.env.example) |
+| Cloud Run Instance HTTPS URL | `https://job-assistant-533271794884.us-west1.run.app` |
+| Grader access | Brightspace submission comments: Tailscale share link, agent URL, and the test email and calendar login. After accepting the share link, the agent URL opens the web chat with no gateway password, token or pairing ([grader access](docs/DEPLOYMENT.md#grader-access)). |
 | Personalization profile | [workspace/SOUL.md](workspace/SOUL.md), [workspace/USER.md](workspace/USER.md), [workspace/IDENTITY.md](workspace/IDENTITY.md); persona in [docs/PERSONA.md](docs/PERSONA.md) |
 | Process log | [PROCESS_LOG.md](PROCESS_LOG.md) |
-| Model, provider and authentication | [Models](#models) |
-| Hybrid routing design and private-task policy | [Architecture](#architecture) |
-| Routing log command | [Routing log](#routing-log) |
-| Four skills | [Skills](#skills) |
-| Advanced features | [Proactive features](#proactive-features) |
-| Container isolation | [security/AUDIT.md](security/AUDIT.md#container-isolation), [cloud startup report](evidence/isolation/startup-report-cloud.json) |
-| Setup and deployment | [Setup, deployment and verification](#setup-deployment-and-verification); operations in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Advanced integration: custom skill published to ClawHub | [ClawHub skill](#advanced-integration-clawhub-skill); [install transcript](evidence/demo/clawhub-install.txt) |
-| Demo video | Submitted separately on Brightspace (Zoom MP4, 12 minutes maximum) |
+| Demo video | Submitted separately on Brightspace (MP4) |
+| Contents of this ZIP | [submission-manifest.txt](submission-manifest.txt) |
 
 ## Architecture
 
