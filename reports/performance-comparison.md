@@ -34,7 +34,7 @@ Three sources of measurement:
 | Interview start / end | 92/95 / 92/95 | 91/95 / 91/95 | NIM |
 | Extraction, all fields correct | 48/51 | 42/51 | Gemma |
 
-- Gemma results for classification and time fields are replays of saved Nov 5 answers through the repaired application checks; NIM results are a fresh Nov 7 run. [Replay evidence](../evidence/routing/phase5-final-repairs-replay.json), [NIM run](nim-evaluation-2026-11-07.md).
+- Gemma results for classification and time fields are replays of saved Nov 5 answers through the repaired application checks; NIM results are a fresh Nov 7 run. [Replay evidence](../evidence/routing/phase5-final-repairs-replay.json), [NIM run](../evidence/routing/benchmark-test-nim-2026-11-07-analysis.json).
 - Triage and extraction: Gemma is both more accurate and private. The local route is correct on both properties.
 - Classification: Gemma scores higher than NIM on this synthetic set. Both clear the 90% target. NIM keeps the route for two measured reasons. First, rule-triaged mail (10 of 24 live emails) reaches classification without the laptop, so NIM keeps tracking working when the laptop is off. Second, deployed Gemma calls over Tailscale cost seconds, not milliseconds (below). Gemma's 99.4% replay accuracy is the measured basis for using it as the provisional fallback (bar: 80%).
 - Jev (`typesafe-ai/jev-1.14.0`) reaches 508/510 but stays disabled: its held-out qualification gate is not met.
@@ -103,7 +103,7 @@ Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [t
 | Cloud Run Instance | 2 vCPU, 2 GiB, continuous (4 GiB from 2026-11-17) | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); actual invoice not exported |
 
 - Model inference cost is zero at this workload. The single recurring cost is the always-on instance.
-- 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together ([pre-run report](phase6-pre-run.md)). After the run the allocation was raised to 4 GiB so the instance runs through grading without restarts: at 2 GiB the gateway held 1.44 GB after 9.7 hours, and 9 minutes after the 4 GiB boot it held 1.62 GB ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
+- 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together. After the run the allocation was raised to 4 GiB so the instance runs through grading without restarts: at 2 GiB the gateway held 1.44 GB after 9.7 hours, and 9 minutes after the 4 GiB boot it held 1.62 GB ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
 
 ## Conclusions
 

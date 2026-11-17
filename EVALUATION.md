@@ -14,7 +14,7 @@ The assistant reads fictional job-search emails, identifies the hiring step, and
 
 - Development uses 231 emails. The final set uses 561: 51 examples per job category and 51 non-job emails. Screening covers the 157 emails that sender rules cannot classify; classification covers 510 and extraction 51.
 - Models: local Gemma 4 e4b (`gemma4:e4b`), NVIDIA Nemotron 3.5 Lightning (`nvidia/nemotron-3.5-lightning-30b-a3b`), and TypeSafe Jev (`typesafe-ai/jev-1.14.0`) through Vercel AI Gateway. Gemma/NIM thinking is off. Jev confidence threshold is 0.8.
-- Free-tier NIM refusals spread NIM testing across November 5–7. Each run keeps its own results, failures and settings. The account's exact limit and reset time remain unknown. [Run history](reports/evaluation/README.md).
+- Free-tier NIM refusals spread NIM testing across November 5–7. Each run keeps its own results, failures and settings. The account's exact limit and reset time remain unknown.
 
 ## Current results
 
@@ -57,14 +57,14 @@ Recall counts how many emails of each true category receive the right category. 
 | Application date correct | 50/51 | 44/51 | Not supported |
 | All extraction fields correct | 48/51 | 42/51 | Not supported |
 
-The application converts source times to UTC. Correct application times do not prove the model follows copying instructions. Copying counts emitted fields only; missing fields remain failures in the applicable accuracy checks. [Replay evidence](evidence/routing/phase5-final-repairs-replay.json), [fresh NIM results](reports/nim-evaluation-2026-11-07.md).
+The application converts source times to UTC. Correct application times do not prove the model follows copying instructions. Copying counts emitted fields only; missing fields remain failures in the applicable accuracy checks. [Replay evidence](evidence/routing/phase5-final-repairs-replay.json), [fresh NIM results](evidence/routing/benchmark-test-nim-2026-11-07-analysis.json).
 
 ## What the results mean
 
 - Gemma meets the screening and company/role/date accuracy targets. It finds all 106 job emails and rejects all 51 non-job emails in the final screening sample. Live screening stays local; NIM screening here is a synthetic-data comparison.
 - NIM classification reaches 93.9% after application checks, above the 90% target. Offers and rejections are 51/51. Invitations are 48/51 (94.1%). It mistakes 24 requests for information for general job updates.
 - NIM has no failed classification call. One answer fills with blank space and succeeds on the existing retry. NVIDIA refuses seven final extraction calls (HTTP 429); one development extraction call gets a server error (HTTP 502). Failed calls stay in the scores.
-- Shared checks now retain valid offers, rejections and invitations, and parse ending/finishing interview times. Replayed application results preserve every correct model category. All audited development acknowledgements, five offers, two start/finish interviews and the work trial have correct application fields. [Repair checks](reports/phase5-final-repairs.md).
+- Shared checks now retain valid offers, rejections and invitations, and parse ending/finishing interview times. Replayed application results preserve every correct model category. All audited development acknowledgements, five offers, two start/finish interviews and the work trial have correct application fields. [Replay evidence](evidence/routing/phase5-final-repairs-replay.json).
 - Jev has the strongest raw category result and the shortest classification calls. At threshold 0.8, 506/510 saved decisions are retained and all have the correct category/stage. Its confidence is too high in small lower-confidence groups. Jev remains disabled.
 
 ## Speed, usage and cost
@@ -90,6 +90,6 @@ The deployed pipeline processed all 24 live emails of the v2 window with no tria
 
 ## Evidence and limits
 
-- [Completion record](evidence/checks/phase5-owner-acceptance-2026-11-07.json) and [run-integrity checks](evidence/checks/nim-evaluation-2026-11-07-validation.json). The [saved automated gate](evidence/checks/nim-evaluation-2026-11-07-phase5-gate.txt) keeps its original blocked result.
+- [Completion record](evidence/checks/phase5-owner-acceptance-2026-11-07.json) and [run-integrity checks](evidence/checks/nim-evaluation-2026-11-07-validation.json).
 - The final set has no detected wording-family overlap with development data, but it was used after repairs; it is not a new blind test.
-- [Dated run index](reports/evaluation/README.md) lists every experiment, diagnostic and failure inventory. Original outputs stay unchanged.
+- Every experiment, diagnostic and failure inventory keeps its original output unchanged.

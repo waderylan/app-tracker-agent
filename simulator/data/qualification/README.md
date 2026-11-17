@@ -6,4 +6,4 @@
 - The original corpus remains unchanged at `simulator/data/corpus/`. Its reused development/test wording remains unsuitable for independent held-out qualification.
 - The family audit detects repeated normalized bodies and long sentences. It does not detect every semantic similarity. These emails reuse scenario facts and remain a synthetic component benchmark.
 - Some inherited calendar titles name a different employer from the event. Authored prose uses the event's employer and role. Calendar titles are not model inputs in this component benchmark; this corpus is never delivered to an inbox or calendar.
-- Final source, model settings, threshold, corpus hashes and results are recorded in [the closeout report](../../../reports/phase5-closeout.md). No final result guides changes to this frozen configuration.
+- Final source, model settings, threshold, corpus hashes and results are recorded in the Phase 5 closeout report. No final result guides changes to this frozen configuration.
