@@ -8,7 +8,7 @@
   - Planned end: November 13 10:09:45.329Z.
   - Actual end: **November 13 10:14:17.388Z / 02:14:17.388 PST**.
   - Elapsed duration: **48.075572 hours**; status `OBSERVATION_COMPLETE`, result `REVIEW_REQUIRED`.
-  - Collection: November 13 **11:00:01–11:00:10Z**. `v1-final-manifest.json` reports `collection_complete: true`, no collection errors and no listed redactions. Independent SHA-256 checks matched all **30** listed files. This verifies the supplied bytes against the manifest, not independently against cloud originals.
+  - Collection: November 13 **11:00:01–11:00:10Z**. `v1-final-manifest.json` reports `collection_complete: true`, no collection errors and no collection-time redactions. Independent SHA-256 checks matched all **30** listed files. On 2026-11-17 four export files had the owner email and tailnet hostname replaced for privacy; the manifest lists them under `redactions` with the redacted files' hashes. This verifies the supplied bytes against the manifest, not independently against cloud originals.
   - Day files include baseline and post-window rows. Exact-window conclusions use timestamp filtering across **November 11–13 Pacific**, rather than treating entire files as in-window activity.
 
 - **Runtime versus operator checkout.** Cloud runtime remained application source **`91ebfc5`**, image:

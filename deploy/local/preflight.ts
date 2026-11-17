@@ -61,7 +61,7 @@ const checks: Check[] = [
   { name: 'Grader access: Serve route live and tailnet URL answers', run: async () => {
     const out = onInstance('tailscale --socket=/home/node/.openclaw/tailscale/tailscaled.sock serve status --json');
     if (!out.includes('"Proxy": "http://127.0.0.1:')) throw new Error('no managed Serve route on the instance');
-    const status = (await fetch('https://a3-agent.tail2e3666.ts.net/',{signal:AbortSignal.timeout(15000)})).status;
+    const status = (await fetch(`${ownerEnv('GRADER_ORIGIN')}/`,{signal:AbortSignal.timeout(15000)})).status;
     if (status !== 200) throw new Error(`tailnet URL status ${status}`);
     return 'route present, URL 200';
   } },
@@ -69,7 +69,8 @@ const checks: Check[] = [
     const healthy = events(`timestamp>="${new Date(Date.now() - 48 * 3600000).toISOString()}" AND jsonPayload.event="healthy"`).at(-1);
     const ready = events(`jsonPayload.boot_id="${healthy.jsonPayload.boot_id}" AND jsonPayload.event="grader_access_ready"`)[0];
     if (!ready) throw new Error('no grader_access_ready event (Serve not running)');
-    return ready.jsonPayload.origin;
+    if (ready.jsonPayload.origin !== ownerEnv('GRADER_ORIGIN')) throw new Error('announced origin differs from GRADER_ORIGIN');
+    return 'origin matches GRADER_ORIGIN';
   } },
   { name: 'Cloud to laptop Gemma inference over the tunnel', run: () => {
     const out = onInstance(`node --input-type=module <<'A3_PROBE'\nimport {probeGemma} from '/opt/a3/deploy/cloud-probes.ts'; console.log('A3_GEMMA='+JSON.stringify(await probeGemma({baseUrl:'http://127.0.0.1:11435',model:'${MODEL}'})));\nA3_PROBE`);

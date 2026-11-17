@@ -411,7 +411,7 @@ A password authenticates the connection; approved device identity supplies the r
 
 ## Grader access
 
-Graders open `https://a3-agent.tail2e3666.ts.net/` from a tailnet device and land in the chat with no token, password or pairing (PRODUCT_SPEC 8.9, L61). The path is OpenClaw's own Tailscale Serve: `gateway.tailscale.mode: "serve"` and `gateway.auth.allowTailscale: true`, rendered from the non-secret environment value `GRADER_ORIGIN`. The boot links the daemon socket to `/var/run/tailscale/tailscaled.sock` so OpenClaw can run `tailscale whois`, and reports `grader_access_ready` once the route exists. A `tailscale serve` started by hand does not work: the browser shows the password prompt (F78).
+Graders open `https://a3-agent.<tailnet>.ts.net/` from a tailnet device and land in the chat with no token, password or pairing (PRODUCT_SPEC 8.9, L61). The path is OpenClaw's own Tailscale Serve: `gateway.tailscale.mode: "serve"` and `gateway.auth.allowTailscale: true`, rendered from the non-secret environment value `GRADER_ORIGIN`. The boot links the daemon socket to `/var/run/tailscale/tailscaled.sock` so OpenClaw can run `tailscale whois`, and reports `grader_access_ready` once the route exists. A `tailscale serve` started by hand does not work: the browser shows the password prompt (F78).
 
 | Item | Where |
 | --- | --- |
@@ -419,7 +419,7 @@ Graders open `https://a3-agent.tail2e3666.ts.net/` from a tailnet device and lan
 | Auth key | reusable, non-ephemeral, tagged, 90 days (expires 2027-02-07); Secret Manager `a3-tailscale-auth`, read as `latest` |
 | Machine | `a3-agent`; its identity is `tailscaled.state` on the bucket mount, so restarts keep the name |
 | Share link | reusable invite for the agent machine only, in the ignored file `scratch/grader-share-link.txt` of the `phase/6` worktree. Invites that nobody accepts expire after 30 days (F79); create a new one from the Tailscale admin Machines page (**Share…**) or the device-invites API. It goes only into the Brightspace comments |
-| Check | [preflight](../deploy/local/preflight.ts) tests the route and the URL; [evidence](../evidence/checks/grader-access.txt) |
+| Check | [preflight](../deploy/local/preflight.ts) tests the route and the URL from `GRADER_ORIGIN` in the owner's ignored `deploy/.env`; [evidence](../evidence/checks/grader-access.txt) |
 
 Changing the node identity: remove the saved state while the instance is stopped, put the new key into `a3-tailscale-auth`, delete the old device from the Machines page, then start. [planned-restart.ts](../deploy/local/planned-restart.ts) accepts a function that runs while the instance is stopped.
 

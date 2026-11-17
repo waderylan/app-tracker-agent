@@ -51,13 +51,13 @@
     },
     {
       "file": "evidence/48h-run/v1-export/deployed-instance.json",
-      "sha256": "94c2773ec4bf8e69bb0d9e995a3057e5bedb5abc212a80ec914ca1b7804ae9bd",
-      "bytes": 7235,
+      "sha256": "4a1a4ee6609574be091aa9b798e8f324c189f17bc0f82e9cb88ac0a53efbb74b",
+      "bytes": 7228,
       "source": {
         "collected_at": "2026-11-13T11:00:06.064Z",
         "api": "run.googleapis.com/v2"
       },
-      "redacted": false
+      "redacted": true
     },
     {
       "file": "evidence/48h-run/v1-export/health-readyz.json",
@@ -323,8 +323,8 @@
     },
     {
       "file": "evidence/48h-run/v1-export/logging/platform-warnings.jsonl",
-      "sha256": "2b1c124a0ccb3d545fdd17eb1a9d6626ebfc361b36473ce0cf8c88b3278f1cf2",
-      "bytes": 52079,
+      "sha256": "fbfca7c1f712b00cdf7d47f64625ce97018ed81068ca8372931232491e6e9867",
+      "bytes": 52053,
       "source": {
         "paginated": true,
         "pages": 1,
@@ -333,7 +333,7 @@
         "start": "2026-11-11T10:09:45.329Z",
         "end": "2026-11-13T10:14:17.388Z"
       },
-      "redacted": false
+      "redacted": true
     },
     {
       "file": "evidence/48h-run/v1-export/logging/routing.jsonl",
@@ -351,8 +351,8 @@
     },
     {
       "file": "evidence/48h-run/v1-export/logging/instance-audit.jsonl",
-      "sha256": "6eac29508a4ed86f868ad90b108901d755427564cd9d5b4618f662ebc8dadf3c",
-      "bytes": 307876,
+      "sha256": "c5e9b997972c49d0697584957e2c74238abbefd86080645350d06e7ec2bd7369",
+      "bytes": 307317,
       "source": {
         "paginated": true,
         "pages": 1,
@@ -361,12 +361,12 @@
         "start": "2026-11-11T10:09:45.329Z",
         "end": "2026-11-13T10:14:17.388Z"
       },
-      "redacted": false
+      "redacted": true
     },
     {
       "file": "evidence/48h-run/v1-export/logging/lifecycle.jsonl",
-      "sha256": "7874f84e2cc1d8dd83de3984af3081466e414216bbd1829f5f4fac6a3433da60",
-      "bytes": 1327620,
+      "sha256": "acc074122e24ee762385f4bf4d649a269a0ad3797afd91093cbeb8bcf9a100e3",
+      "bytes": 1327605,
       "source": {
         "paginated": true,
         "pages": 2,
@@ -375,7 +375,7 @@
         "start": "2026-11-11T10:09:45.329Z",
         "end": "2026-11-13T10:14:17.388Z"
       },
-      "redacted": false
+      "redacted": true
     },
     {
       "file": "evidence/48h-run/v1-export/simulator-delivery.jsonl",
@@ -408,7 +408,36 @@
       "redacted": false
     }
   ],
-  "redactions": [],
+  "redactions": [
+    {
+      "file": "evidence/48h-run/v1-export/deployed-instance.json",
+      "replaced": "owner email and tailnet hostname",
+      "with": "owner@example.com and a3-agent.<tailnet>.ts.net",
+      "at": "2026-11-17",
+      "reason": "privacy; sha256 and bytes are of the redacted file"
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/instance-audit.jsonl",
+      "replaced": "owner email and tailnet hostname",
+      "with": "owner@example.com and a3-agent.<tailnet>.ts.net",
+      "at": "2026-11-17",
+      "reason": "privacy; sha256 and bytes are of the redacted file"
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/lifecycle.jsonl",
+      "replaced": "tailnet hostname",
+      "with": "a3-agent.<tailnet>.ts.net",
+      "at": "2026-11-17",
+      "reason": "privacy; sha256 and bytes are of the redacted file"
+    },
+    {
+      "file": "evidence/48h-run/v1-export/logging/platform-warnings.jsonl",
+      "replaced": "owner email and tailnet hostname",
+      "with": "owner@example.com and a3-agent.<tailnet>.ts.net",
+      "at": "2026-11-17",
+      "reason": "privacy; sha256 and bytes are of the redacted file"
+    }
+  ],
   "errors": [],
   "scope": "All touched Pacific dates plus baseline state journals. JSONL date files can include rows outside the exact window; reconciliation filters timestamps. Snapshot databases/credentials are excluded.",
   "collection_complete": true

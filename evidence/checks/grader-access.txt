@@ -6,15 +6,15 @@ Tailnet
   the cloud-tag -> laptop tcp:11434 grant is unchanged
   HTTPS certificates: enabled (settings read back: httpsEnabled true)
   auth key: reusable, non-ephemeral, preauthorized, tag:hw3-agent, 90 days; stored as a new version of secret a3-tailscale-auth (value not printed)
-  device a3-agent.tail2e3666.ts.net: created 2026-11-09T23:02:46Z, key expiry disabled; same device and address 100.72.159.10 after two later image updates
+  device a3-agent.<tailnet>.ts.net: created 2026-11-09T23:02:46Z, key expiry disabled; same device and address 100.72.159.10 after two later image updates
 
 Instance (image sha256:9fbc9743..., boot 775a45bc; rechecked on boot b137961a after the final status check was fixed)
-  gateway.tailscale.mode "serve", gateway.auth.allowTailscale true, controlUi.allowedOrigins holds https://a3-agent.tail2e3666.ts.net
+  gateway.tailscale.mode "serve", gateway.auth.allowTailscale true, controlUi.allowedOrigins holds https://a3-agent.<tailnet>.ts.net
   /var/run/tailscale/tailscaled.sock links to the daemon socket
-  tailscale serve status: foreground route https://a3-agent.tail2e3666.ts.net:443 / -> http://127.0.0.1:43677 (OpenClaw's managed listener)
+  tailscale serve status: foreground route https://a3-agent.<tailnet>.ts.net:443 / -> http://127.0.0.1:43677 (OpenClaw's managed listener)
 
 Browser check from the owner's tailnet device, 2026-11-09 23:36Z
-  https://a3-agent.tail2e3666.ts.net/ opens the OpenClaw chat (session "main") directly: no token, no password, no pairing prompt
+  https://a3-agent.<tailnet>.ts.net/ opens the OpenClaw chat (session "main") directly: no token, no password, no pairing prompt
   a native `tailscale serve` to the gateway port showed the password prompt (F78)
 
 Share link

@@ -4,8 +4,8 @@
   "generation": "109",
   "createTime": "2026-11-02T08:54:04.911682Z",
   "updateTime": "2026-11-13T07:46:34.546948Z",
-  "creator": "rylanwwade@gmail.com",
-  "lastModifier": "rylanwwade@gmail.com",
+  "creator": "owner@example.com",
+  "lastModifier": "owner@example.com",
   "client": "gcloud",
   "clientVersion": "587.0.0",
   "launchStage": "GA",
@@ -116,7 +116,7 @@
         },
         {
           "name": "GRADER_ORIGIN",
-          "value": "https://a3-agent.tail2e3666.ts.net"
+          "value": "https://a3-agent.<tailnet>.ts.net"
         }
       ],
       "resources": {

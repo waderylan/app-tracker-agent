@@ -3,7 +3,7 @@ Preflight 2026-11-15T23:02:48.658Z
 2026-11-15T23:02:52.348Z  PASS  Public readiness (/startupz, /readyz): both 200
 2026-11-15T23:03:14.797Z  PASS  Latest boot healthy; no failure events since it started: boot cf5dbcf4, healthy 2026-11-15T22:55:26.045745Z
 2026-11-15T23:03:25.914Z  PASS  Grader access: Serve route live and tailnet URL answers: route present, URL 200
-2026-11-15T23:03:38.164Z  PASS  Grader access announced by the latest boot: https://a3-agent.tail2e3666.ts.net
+2026-11-15T23:03:38.164Z  PASS  Grader access announced by the latest boot: https://a3-agent.<tailnet>.ts.net
 2026-11-15T23:03:50.925Z  PASS  Cloud to laptop Gemma inference over the tunnel: gemma4:e4b, completed inference, 560 ms
 2026-11-15T23:03:52.545Z  PASS  Laptop: Ollama lists the model and power is connected: on AC power
 2026-11-15T23:03:54.459Z  PASS  Tailscale: agent machine online, HTTPS enabled, tcp:443 grant present: machine a3-agent

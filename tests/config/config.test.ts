@@ -40,7 +40,7 @@ test('grader access admits the tailnet origin with Tailscale identity only when 
   assert.notEqual(plain.gateway.auth.allowTailscale, true);
   assert.equal(plain.gateway.tailscale, undefined);
   assert.doesNotThrow(() => validateOpenClaw(plain, fresh()));
-  const graderOrigin = 'https://a3-agent.tail2e3666.ts.net';
+  const graderOrigin = 'https://a3-agent.tail000000.ts.net';
   const grader = renderConfig(fresh(), { ...env, GRADER_ORIGIN: graderOrigin });
   assert.equal(grader.gateway.auth.allowTailscale, true);
   assert.deepEqual(grader.gateway.tailscale, { mode: 'serve' });
