@@ -5,7 +5,8 @@
 // The ZIP holds exactly the Git-tracked files of the current checkout, with README.md at its
 // root, so ignored files (account registry, .env, scratch) cannot enter it. Before it is
 // accepted, every text file is searched for the literal secret values in the owner's ignored
-// deploy/.env, for secret-shaped strings and for Tailscale share links.
+// deploy/.env, for secret-shaped strings, for Tailscale share links and for email addresses
+// other than the test account and placeholder, vendor or service-account addresses.
 //
 // Output: scratch/submission/rylan_wade_a3.zip and evidence/checks/submission-checklist.txt.
 import { execFileSync } from 'node:child_process';
@@ -24,6 +25,11 @@ const SHAPES: [string, RegExp][] = [
   ['Telegram bot token', /\b\d{8,10}:[A-Za-z0-9_-]{35}\b/],
   ['private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
 ];
+// Gmail and Google Message-ID hosts, vendor senders and the project's service account are not personal addresses.
+const ALLOWED_EMAIL_DOMAINS = /(^|\.)(example|test|invalid|localhost)$|^example\.(com|net|org)$|^(mail\.gmail|google)\.com$|\.iam\.gserviceaccount\.com$/i;
+const ALLOWED_EMAILS = new Set(['williamryan22usc@gmail.com', 'team@company.com']);
+const personalEmails = (text: string) => [...text.matchAll(/[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g)]
+  .filter(([address, domain]) => !ALLOWED_EMAIL_DOMAINS.test(domain) && !ALLOWED_EMAILS.has(address.toLowerCase()));
 
 const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
@@ -39,19 +45,21 @@ export function packageSubmission() {
     texts.set(file, text);
     if (secrets.some(value => text.includes(value))) findings.push(`${file}: contains a literal value from deploy/.env`);
     // The instructor's documents and scripts carry example keys and links; only literal values are checked there.
-    if (!file.startsWith('docs/assignment/')) for (const [label, pattern] of SHAPES) if (pattern.test(text)) findings.push(`${file}: ${label}`);
+    if (file.startsWith('docs/assignment/')) continue;
+    for (const [label, pattern] of SHAPES) if (pattern.test(text)) findings.push(`${file}: ${label}`);
+    if (personalEmails(text).length) findings.push(`${file}: email address outside the allowed test and placeholder set`);
   }
 
   const read = (file: string) => texts.get(file) ?? '';
   const checks: [string, boolean][] = [
     ['README.md at the ZIP root', files.includes('README.md')],
-    ['README states the private-task policy', /private-task policy \(L60\)/i.test(read('README.md'))],
-    ['PROCESS_LOG.md has its five sections filled in by the owner', ['AI tools used', 'Development narrative', 'AI-generated code attribution', 'Verification narrative', 'What you learned'].every(heading => new RegExp(heading, 'i').test(read('PROCESS_LOG.md'))) && !/TODO|TEMPLATE|\[fill/i.test(read('PROCESS_LOG.md'))],
+    ['README states the private-task policy', /private-task policy:?\**\s*a private request is held/i.test(read('README.md'))],
+    ['PROCESS_LOG.md has its five sections filled in by the owner', ['AI tools used', 'Development narrative', 'AI-generated code attribution', 'Verification narrative', 'What (you|I) learned'].every(heading => new RegExp(heading, 'i').test(read('PROCESS_LOG.md'))) && !/TODO|TEMPLATE|\[fill/i.test(read('PROCESS_LOG.md'))],
     ['security/AUDIT.md present', files.includes('security/AUDIT.md')],
     ['reports/performance-comparison.md present', files.includes('reports/performance-comparison.md')],
     ['Personalization files SOUL.md, USER.md, IDENTITY.md', ['SOUL', 'USER', 'IDENTITY'].every(name => files.includes(`workspace/${name}.md`))],
     ['deploy/.env.example holds placeholders only', files.includes('deploy/.env.example') && !secrets.some(value => read('deploy/.env.example').includes(value))],
-    ['48-hour evidence present (coverage.md)', files.includes('evidence/48h-run/coverage.md')],
+    ['48-hour evidence present (coverage.md)', files.includes('evidence/48h-run/v2/coverage.md')],
     ['No secret values, secret-shaped strings or share links in any tracked text file', findings.length === 0],
     ['Working tree has no uncommitted changes to tracked files', git('status', '--porcelain', '--untracked-files=no').trim() === ''],
   ];
