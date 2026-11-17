@@ -47,6 +47,7 @@ evidence/routing/phase5-final-repairs-replay.json
 evidence/persistence/bucket-config.txt
 evidence/persistence/restart-test.txt
 evidence/checks/alerts-deploy-persistence.json
+evidence/checks/alerts-deploy-verification.json
 evidence/checks/memory-4gi-gateway-rss.txt
 evidence/isolation/startup-report-cloud.json
 evidence/checks/phase6-pre-run-attack-classification.json

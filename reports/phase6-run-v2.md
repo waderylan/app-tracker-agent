@@ -39,7 +39,7 @@
 ## Privacy and export
 
 - The export's broad journal check counted 45 canary values in local non-job summaries (43 in seed history, 2 in the window). These summaries are produced and stored locally by Gemma and never sent to a cloud model.
-- The post-run privacy review scanned every retained agent database and transcript file and found **zero hits across all 48 configured canaries**, with no scan errors, clearing the finding. [Privacy review](../evidence/48h-run/v2/closeout-privacy-review.json).
+- The post-run privacy review scanned every retained agent database and transcript file and found **zero hits across all 48 configured canaries**, with no scan errors. The bounded lifecycle export contained no payload-scan events, so historical outgoing-payload coverage remains unverified. [Privacy review](../evidence/48h-run/v2/closeout-privacy-review.json).
 - Every outgoing NIM payload passed through the blocking canary guard ([router/canary.ts](../router/canary.ts)); since L77 each scan result also persists to the bucket `scan` stream.
 - Export integrity: the 42 manifest file hashes are unchanged after the post-run work. [Export verification](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/verification.json), [full-set verification](../evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/full-set-verification.json).
 - After the window: owner memory and configuration, eleven tools, five jobs, Telegram and duplicate-alert checks pass. [Post-window state](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/post-window-health.json).

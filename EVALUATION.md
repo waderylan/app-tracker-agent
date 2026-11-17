@@ -82,7 +82,7 @@ Times show a typical successful model call (median) and the time within which 95
 | Jev / classification | 203 / 298 | 1,128,524 / 92,111 | 510/510 |
 
 - NIM benchmark rows take about 2.2 seconds each because requests are spaced. Complete assistant response time is a separate measurement.
-- Actual billing is **unmeasured**, not $0. Gemma uses local hardware; NIM has no verified per-token price for this endpoint. Jev's saved November 5 rate gives a $0.047398 list-price equivalent, not a measured charge. [Cost reference](reports/performance-comparison.md#cost).
+- NIM student cost: **$0 (free developer endpoint; no invoice)**. Invoice-based billing was not measured. Gemma uses local hardware. Jev's saved November 5 rate gives a $0.047398 list-price equivalent, not a measured charge. [Cost reference](reports/performance-comparison.md#cost).
 
 ## Live 48-hour results
 

@@ -104,16 +104,16 @@ Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [t
 
 ## Cost
 
-| Item | Basis | 48-hour usage | Billed |
+| Item | Basis | 48-hour usage | Cost to student |
 | --- | --- | --- | --- |
 | OpenAI `gpt-5.6-sol` | ChatGPT Edu OAuth; no per-token billing | 15 cloud chat turns plus startup probes | $0 to the student |
-| NVIDIA NIM | Free developer endpoint | 665 calls; 279,623 input / 18,495 output tokens (24 calls and 18,755 / 1,668 tokens excluding rejected prep queries) | $0 |
+| NVIDIA NIM | Free developer endpoint | 665 calls; 279,623 input / 18,495 output tokens (24 calls and 18,755 / 1,668 tokens excluding rejected prep queries) | $0 (free developer endpoint; no invoice) |
 | Gemma 4 e4b | Owner hardware | 23 calls; 5,646 / 440 tokens | $0 marginal |
 | Tavily search | Free tier | 2 searches, 0 credits charged | $0 |
 | Jev | Disabled in production | none | $0; benchmark list-price equivalent $0.047 |
 | Cloud Run Instance | 2 vCPU, 2 GiB, continuous (4 GiB from 2026-11-17) | 48 hours | Estimate about $0.76 (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB) |
 
-- Model inference cost is zero at this workload. The single recurring cost is the always-on instance.
+- NIM invoice-based billing was not measured. Cloud Run cost is an estimate.
 - 2 GiB was the minimum: an earlier fault test recorded an out-of-memory termination while a full agent CLI and a poll ran together. After the run the allocation was raised to 4 GiB so the instance runs through grading without restarts: at 2 GiB the gateway held 1.44 GB after 9.7 hours, and 9 minutes after the 4 GiB boot it held 1.62 GB ([deployment record](../docs/DEPLOYMENT.md#current-deployment)).
 
 ## Conclusions

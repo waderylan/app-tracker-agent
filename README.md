@@ -39,6 +39,7 @@ Every evidence file in this ZIP. JSON receipts carry a top-level `status` or the
 | [bucket-config.txt](evidence/persistence/bucket-config.txt) | Persistence: Cloud Storage bucket configuration (location, access controls, service-account role). |
 | [restart-test.txt](evidence/persistence/restart-test.txt) | Memory: a preference taught before an image-replacement restart is recalled after it. |
 | [alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json) | Persistence: snapshot on shutdown and restore on the current image, `state_restored: true`. |
+| [alerts-deploy-verification.json](evidence/checks/alerts-deploy-verification.json) | Deployment: current image rollout, snapshot/restore, 92 source hashes and Google grant, production poll, preflight and restored state; every stage `PASS`. |
 | [memory-4gi-gateway-rss.txt](evidence/checks/memory-4gi-gateway-rss.txt) | 48-hour operation: gateway memory readings at 2 GiB and 4 GiB behind the memory change. |
 | [startup-report-cloud.json](evidence/isolation/startup-report-cloud.json) | Security: deployed container runs as UID 1000 with zero capabilities and exactly eleven tools (`runtime`, `effective_tools`). |
 | [phase6-pre-run-attack-classification.json](evidence/checks/phase6-pre-run-attack-classification.json) | Security IT-1: injected offer email saved as `other_job` with no deadline (`observed.emails`). |
@@ -259,12 +260,29 @@ Prerequisites: Node 22.18 or newer, Docker with Buildx, the Google Cloud CLI wit
    docker buildx build --platform linux/amd64 -f deploy/Dockerfile -t REGION-docker.pkg.dev/PROJECT/agent/job-assistant:TAG --push .
    ~~~
 
-4. **Deploy.** The planner prints the instance manifest, secret bindings, permissions and `gcloud` steps; it executes nothing.
+4. **Deploy.** The planner prints the deployment plan, secret bindings, permissions and `gcloud` steps. Replace the placeholders below with your project, region, bucket, image, instance HTTPS origin, laptop tailnet address and grader HTTPS origin. Provision the named secrets and runtime permissions from the plan before applying the manifest.
 
    ~~~powershell
    node deploy/cloud.ts plan --project PROJECT --region REGION --bucket BUCKET --image IMAGE --instance job-assistant
+
+   @'
+   import { mkdirSync, writeFileSync } from 'node:fs';
+   import { instanceManifest } from './deploy/cloud.ts';
+
+   const options = { project: 'PROJECT', region: 'REGION', bucket: 'BUCKET', image: 'IMAGE', instance: 'job-assistant' };
+   const connection = {
+     publicOrigin: 'https://job-assistant-PROJECT_NUMBER.REGION.run.app',
+     ollamaHost: 'LAPTOP_TAILNET_HOST',
+     graderOrigin: 'https://a3-agent.TAILNET.ts.net',
+   };
+   mkdirSync('scratch/phase1', { recursive: true });
+   writeFileSync('scratch/phase1/instance.json', JSON.stringify(instanceManifest(options, connection), null, 2) + '\n');
+   '@ | node --input-type=module
+
    gcloud beta run instances replace scratch/phase1/instance.json --project PROJECT --region REGION
    ~~~
+
+   The planner prints only; the Node snippet writes the local manifest. The final `gcloud` command creates or replaces the cloud instance.
 
 5. **Verify the deployed instance.**
 
