@@ -1,0 +1,98 @@
+# Files packed into rylan_wade_a3.zip by deploy/local/package-submission.ts.
+# One tracked path per line. A path ending in / includes every tracked file under it.
+
+# Documents
+README.md
+PROCESS_LOG.md
+EVALUATION.md
+AGENTS.md
+CLAUDE.md
+submission-manifest.txt
+docs/PRODUCT_SPEC.md
+docs/DEPLOYMENT.md
+docs/PERSONA.md
+docs/SIMULATOR_SPEC.md
+security/AUDIT.md
+reports/performance-comparison.md
+reports/phase6-run-v2.md
+reports/phase6-run-v2-prep-repair.md
+
+# Source, configuration and tests
+package.json
+package-lock.json
+.gitignore
+deploy/
+plugin/
+router/
+pipeline/
+skills/
+workspace/
+clawhub/job-tracker/
+simulator/
+tests/
+
+# Evidence: hybrid routing
+evidence/routing/agent-routing-live.json
+evidence/routing/agent-latency.json
+evidence/routing/failover-record.json
+evidence/routing/ratelimit-sim.jsonl
+evidence/routing/phase5-final-repairs-replay.json
+evidence/routing/benchmark-test-nim-2026-11-07-analysis.json
+evidence/checks/nim-evaluation-2026-11-07-validation.json
+evidence/checks/phase5-owner-acceptance-2026-11-07.json
+
+# Evidence: 48-hour operation
+evidence/48h-run/v2/coverage.md
+evidence/48h-run/v2/window.json
+evidence/48h-run/v2/run-baseline.json
+evidence/48h-run/v2/authorization.json
+evidence/48h-run/v2/observations.jsonl
+evidence/48h-run/v2/incidents.jsonl
+evidence/48h-run/v2/automation.jsonl
+evidence/48h-run/v2/planned-restarts.jsonl
+evidence/48h-run/v2/deployments.jsonl
+evidence/48h-run/v2/latest.json
+evidence/48h-run/v2/closeout.json
+evidence/48h-run/v2/closeout-privacy-review.json
+evidence/48h-run/v2/local-logging-reload.json
+evidence/48h-run/v2/status-2026-11-15-monitor-repair.json
+evidence/48h-run/v2/recovery-followup-6654e558-3e1b-4e73-a7e2-a1f880432644.json
+evidence/48h-run/v2/recovery-followup-149b6f89-2d1f-4774-8fa1-4cad4f1565db.json
+evidence/48h-run/v2/redeploy-2026-11-14T06-49-27.903Z/verification.json
+evidence/48h-run/v2/grader-redeployment-verification.json
+evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/
+evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/inventory.json
+evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/cases.json
+evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/search-receipts.json
+evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/full-set-verification.json
+
+# Evidence: persistence and memory
+evidence/persistence/bucket-config.txt
+evidence/persistence/restart-test.txt
+evidence/persistence/snapshot-restore-cloud.json
+evidence/persistence/sigterm-cloud.json
+
+# Evidence: security and isolation
+evidence/isolation/startup-report-cloud.json
+evidence/isolation/selfcheck-negative.txt
+evidence/checks/attacks-cloud.txt
+evidence/checks/approval-gate.txt
+evidence/checks/security.txt
+evidence/checks/phase6-human-approved-writes.json
+evidence/checks/phase6-no-send-before-human.json
+evidence/checks/phase6-sent-after-restart.json
+
+# Evidence: proactive features, skills and grader checks
+evidence/checks/grader-checks-live.txt
+evidence/checks/alerts-webchat-local.txt
+evidence/checks/phase4-live-deployed.json
+evidence/demo/clawhub-install.txt
+
+# Evidence: current deployment
+evidence/checks/memory-4gi-deploy-rollout.json
+evidence/checks/memory-4gi-deploy-verification-followup.json
+evidence/checks/memory-4gi-deploy-preflight.txt
+evidence/checks/post-v2-deploy-verification.json
+evidence/checks/post-v2-deploy-preflight.txt
+evidence/checks/post-v2-deploy-followup.json
+evidence/checks/grader-access.txt
