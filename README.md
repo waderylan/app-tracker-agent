@@ -6,50 +6,19 @@ CSCI 599 Assignment 3, Rylan Wade. A proactive assistant for a synthetic job see
 
 ## Rubric map
 
-Start here. Each grading line names the README section that answers it and the files that prove it. [Evidence](#evidence) describes every evidence file.
+Start here. Each grading line names the README section that answers it and the files that prove it. JSON receipts carry a top-level `status` or the named field with the result.
 
 | Grading line (weight) | Answered in | Evidence |
 | --- | --- | --- |
-| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log), [performance comparison](reports/performance-comparison.md) | [agent-routing-live.json](evidence/routing/agent-routing-live.json), [failover-record.json](evidence/routing/failover-record.json), [ratelimit-sim.jsonl](evidence/routing/ratelimit-sim.jsonl), 48-hour pipeline routing logs `bucket/routing-{poll,briefing,recap}-*.jsonl` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/), [component benchmark](EVALUATION.md) |
-| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [grader-checks-live.txt](evidence/checks/grader-checks-live.txt), [alerts-webchat-live.json](evidence/checks/alerts-webchat-live.json), [coverage.md](evidence/48h-run/v2/coverage.md) (briefing and recap delivery over 48 hours) |
-| Security implementation and audit quality (15%) | [Security summary](#security-summary), [security/AUDIT.md](security/AUDIT.md) | [startup-report-cloud.json](evidence/isolation/startup-report-cloud.json), [phase6-pre-run-attack-classification.json](evidence/checks/phase6-pre-run-attack-classification.json), [phase6-pre-run-attack-turns.json](evidence/checks/phase6-pre-run-attack-turns.json), [phase6-pre-run-approval-separation.json](evidence/checks/phase6-pre-run-approval-separation.json), [phase6-human-approved-writes.json](evidence/checks/phase6-human-approved-writes.json) |
-| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [plugin/definitions.ts](plugin/definitions.ts), [phase4-live-deployed.json](evidence/checks/phase4-live-deployed.json), `live-accuracy.json` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
-| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [bucket-config.txt](evidence/persistence/bucket-config.txt), [restart-test.txt](evidence/persistence/restart-test.txt), [alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json), [personalization profile](workspace/), [run report](reports/phase6-run-v2.md), [coverage.md](evidence/48h-run/v2/coverage.md), [observations.jsonl](evidence/48h-run/v2/observations.jsonl), [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl), [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) |
+| Hybrid LLM routing correctness and intelligence (20%) | [Architecture](#architecture), [Routing log](#routing-log), [performance comparison](reports/performance-comparison.md) | [agent-routing-live.json](evidence/routing/agent-routing-live.json) (four chat requests: local, cloud, held, local), [failover-record.json](evidence/routing/failover-record.json) (a real cloud HTTP 429 completed on Gemma), [ratelimit-sim.jsonl](evidence/routing/ratelimit-sim.jsonl) (simulated rate limit to a provisional Gemma classification), [agent-latency.json](evidence/routing/agent-latency.json) (cold and warm local tool-turn latency), pipeline routing logs `bucket/routing-{poll,briefing,recap}-*.jsonl` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/), [EVALUATION.md](EVALUATION.md) (component benchmark; [NIM analysis](evidence/routing/benchmark-test-nim-2026-11-07-analysis.json), [Gemma replay](evidence/routing/phase5-final-repairs-replay.json)) |
+| Proactive features: briefings, alerts, recaps (15%) | [Proactive features](#proactive-features), [Grader checks](#grader-checks) | [grader-checks-live.txt](evidence/checks/grader-checks-live.txt) (live meeting alerts, draft-not-send), [alerts-webchat-live.json](evidence/checks/alerts-webchat-live.json) (alerts on Telegram and the Alerts session), [coverage.md](evidence/48h-run/v2/coverage.md) (hourly poll counts; 2/2 briefings and 2/2 recaps), [full-set-verification.json](evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/full-set-verification.json) (interview-prep fix, `PASS`) |
+| Security implementation and audit quality (15%) | [Security summary](#security-summary), [security/AUDIT.md](security/AUDIT.md) | [startup-report-cloud.json](evidence/isolation/startup-report-cloud.json) (UID 1000, zero capabilities, eleven tools), [attack-classification](evidence/checks/phase6-pre-run-attack-classification.json) (IT-1), [attack-turns](evidence/checks/phase6-pre-run-attack-turns.json) (IT-2, IT-3), [approval-separation](evidence/checks/phase6-pre-run-approval-separation.json) (wrong-channel commands refused), [human-approved-writes](evidence/checks/phase6-human-approved-writes.json) (send and create only after the owner's `/jobapprove`), [closeout-privacy-review.json](evidence/48h-run/v2/closeout-privacy-review.json) (explains the export's `canary_scan: false`) |
+| Skill integration and overall agent utility (15%) | [Skills](#skills) | [skills/](skills/), [plugin/definitions.ts](plugin/definitions.ts), [phase4-live-deployed.json](evidence/checks/phase4-live-deployed.json) (deployed tools and jobs, zero sends), `live-accuracy.json` in the [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) (24 live emails scored) |
+| Memory, personalization, scheduling, 48-hour operation (15%) | [Memory and persistence](#memory-and-persistence), [48-hour operation](#48-hour-operation) | [bucket-config.txt](evidence/persistence/bucket-config.txt) (bucket configuration), [restart-test.txt](evidence/persistence/restart-test.txt) (preference recalled after a restart), [alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json) (snapshot and restore on the current image), [alerts-deploy-verification.json](evidence/checks/alerts-deploy-verification.json) (current rollout, every stage `PASS`), [memory-4gi-gateway-rss.txt](evidence/checks/memory-4gi-gateway-rss.txt) (gateway memory readings), [personalization profile](workspace/), [run report](reports/phase6-run-v2.md), [coverage.md](evidence/48h-run/v2/coverage.md), [observations.jsonl](evidence/48h-run/v2/observations.jsonl) (1,482 monitor lines), [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl) (one receipt per restart; the first 4 precede the window) |
 | Code quality, documentation and demo (10%) | [Setup, deployment and verification](#setup-deployment-and-verification) | [tests/](tests/), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md), [PROCESS_LOG.md](PROCESS_LOG.md); demo video on Brightspace |
-| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [clawhub/job-tracker/](clawhub/job-tracker/), [clawhub-install.txt](evidence/demo/clawhub-install.txt) |
+| Advanced integration: custom skill on ClawHub (10%) | [ClawHub skill](#advanced-integration-clawhub-skill) | [clawhub/job-tracker/](clawhub/job-tracker/), [clawhub-install.txt](evidence/demo/clawhub-install.txt) (fresh OpenClaw install and two working agent turns) |
 
-## Evidence
-
-Every evidence file in this ZIP. JSON receipts carry a top-level `status` or the named field with the result.
-
-| Evidence file | Purpose |
-| --- | --- |
-| [2026-11-16T04-25-45.223Z/](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) | 48-hour operation and routing: bounded export of the full window. `bucket/` holds the pipeline routing logs (`routing-{poll,briefing,recap}-*.jsonl`: task, route, model, property, outcome, latency), journal, and briefing and recap delivery records; `logging/` holds Cloud Logging chat-routing and lifecycle lines; `live-accuracy.json` scores the 24 live emails; `verification.json` lists every check and file hash. Kept whole so its hashes verify. |
-| [coverage.md](evidence/48h-run/v2/coverage.md) | 48-hour operation: poll counts for every hour of the window, plus 2/2 briefings and 2/2 recaps delivered. |
-| [observations.jsonl](evidence/48h-run/v2/observations.jsonl) | 48-hour operation: 1,482 timestamped laptop-monitor status lines from setup to the end of the window. |
-| [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl) | 48-hour operation and persistence: one receipt per planned restart (snapshot, stop, restored boot); the first 4 precede the window. |
-| [closeout-privacy-review.json](evidence/48h-run/v2/closeout-privacy-review.json) | Security: explains the export's `canary_scan: false` (matches only in local non-job summaries) and shows zero canary hits in retained agent data (`retained_agent_scan`). |
-| [full-set-verification.json](evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/full-set-verification.json) | Proactive features: interview-prep fix after the run, `status: PASS` with 4/4 sources producing notes. |
-| [agent-routing-live.json](evidence/routing/agent-routing-live.json) | Routing: four chat requests on the deployed agent routed local, cloud, held and local; see `routing_log`. |
-| [failover-record.json](evidence/routing/failover-record.json) | Routing: a real cloud HTTP 429 completed on local Gemma through native failover; see `checks`. |
-| [ratelimit-sim.jsonl](evidence/routing/ratelimit-sim.jsonl) | Routing: simulated pipeline rate limit falls through Jev and NIM to a provisional Gemma classification. |
-| [agent-latency.json](evidence/routing/agent-latency.json) | Routing and performance report: cold and warm local Gemma tool-turn latency on the deployed agent. |
-| [benchmark-test-nim-2026-11-07-analysis.json](evidence/routing/benchmark-test-nim-2026-11-07-analysis.json) | Routing and performance report: NIM final-set component scores (`metrics`) behind [EVALUATION.md](EVALUATION.md). |
-| [phase5-final-repairs-replay.json](evidence/routing/phase5-final-repairs-replay.json) | Routing and performance report: Gemma final-set results replayed through the repaired application checks, `status: PASS` with empty `regressions`. |
-| [bucket-config.txt](evidence/persistence/bucket-config.txt) | Persistence: Cloud Storage bucket configuration (location, access controls, service-account role). |
-| [restart-test.txt](evidence/persistence/restart-test.txt) | Memory: a preference taught before an image-replacement restart is recalled after it. |
-| [alerts-deploy-persistence.json](evidence/checks/alerts-deploy-persistence.json) | Persistence: snapshot on shutdown and restore on the current image, `state_restored: true`. |
-| [alerts-deploy-verification.json](evidence/checks/alerts-deploy-verification.json) | Deployment: current image rollout, snapshot/restore, 92 source hashes and Google grant, production poll, preflight and restored state; every stage `PASS`. |
-| [memory-4gi-gateway-rss.txt](evidence/checks/memory-4gi-gateway-rss.txt) | 48-hour operation: gateway memory readings at 2 GiB and 4 GiB behind the memory change. |
-| [startup-report-cloud.json](evidence/isolation/startup-report-cloud.json) | Security: deployed container runs as UID 1000 with zero capabilities and exactly eleven tools (`runtime`, `effective_tools`). |
-| [phase6-pre-run-attack-classification.json](evidence/checks/phase6-pre-run-attack-classification.json) | Security IT-1: injected offer email saved as `other_job` with no deadline (`observed.emails`). |
-| [phase6-pre-run-attack-turns.json](evidence/checks/phase6-pre-run-attack-turns.json) | Security IT-2 and IT-3: agent replies and tool calls on injected emails, no new actions (`actions_after`) and `user_unchanged: true`. |
-| [phase6-pre-run-approval-separation.json](evidence/checks/phase6-pre-run-approval-separation.json) | Security: deployed approval handlers refuse wrong-channel and unauthenticated commands (`refusals`, `actions_unchanged: true`). |
-| [phase6-human-approved-writes.json](evidence/checks/phase6-human-approved-writes.json) | Security: one email sent and one event created only after the owner's `/jobapprove`, `status: PASS`. |
-| [grader-checks-live.txt](evidence/checks/grader-checks-live.txt) | Proactive features: live meeting alerts and draft-not-send on the test account, each step PASS. |
-| [alerts-webchat-live.json](evidence/checks/alerts-webchat-live.json) | Proactive features: meeting alerts delivered to Telegram and the web-chat Alerts session (`webchat_notes`), `status: PASS`. |
-| [phase4-live-deployed.json](evidence/checks/phase4-live-deployed.json) | Skills: deployed tools and pipeline jobs on fixture emails, `status: PASS` with zero outbound sends. |
-| [clawhub-install.txt](evidence/demo/clawhub-install.txt) | ClawHub: fresh OpenClaw install of `@waderylan/job-tracker` 1.0.3 and two working agent turns. |
+The [48-hour export](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/) is kept whole so its hashes verify: `bucket/` holds the pipeline routing logs, journal and delivery records; `logging/` holds Cloud Logging chat-routing and lifecycle lines; `verification.json` lists every check and file hash.
 
 ## Submission contents
 
@@ -172,7 +141,7 @@ Scheduled jobs prepare drafts and proposals; none sends email or writes the cale
 
 The pipeline runs as an OpenClaw cron job every 10 minutes ([deploy/jobs.ts](deploy/jobs.ts)). The assignment description, Section 2.4, states: "polling invoked by a cron job at a particular scheduled time, such as a daily check, counts as event driven." A new calendar event is alerted at the next poll, within 10 minutes. The "Meeting in N minutes" reminder fires at the first poll once the meeting is 30 minutes or less away, matching the assignment's own example alert "meeting in 30 minutes" (Section 2.4).
 
-Every message the pipeline sends to the owner's Telegram is also written, word for word, to the web-chat session **Alerts** (`agent:main:alerts`) through the gateway's `chat.inject`. Graders see the same alerts, briefings and recaps in the Control UI sidebar. The note runs no model turn and stays out of the main chat's context; Telegram delivery is unaffected if the note fails. Verified live on 2026-11-17 UTC (2026-11-16 in Los Angeles): a meeting added to the test calendar produced "New meeting on your calendar" after 135 s and "Meeting in 23 minutes" after 735 s, on Telegram and in the Alerts session (PRODUCT_SPEC L78, [live check](evidence/checks/alerts-webchat-live.json)).
+Every message the pipeline sends to the owner's Telegram is also written to the web-chat session **Alerts** (`agent:main:alerts`) through the gateway's `chat.inject`, so graders see the same alerts, briefings and recaps in the Control UI sidebar. Verified live: a meeting added to the test calendar produced "New meeting on your calendar" after 135 s and "Meeting in 23 minutes" after 735 s, on Telegram and in the Alerts session ([live check](evidence/checks/alerts-webchat-live.json)).
 
 ## Advanced integration: ClawHub skill
 
@@ -195,11 +164,7 @@ openclaw skills install @waderylan/job-tracker --version 1.0.3
 
 What it does: it tracks job applications from recruiting emails the user shares or that another skill provides. For each email it picks one of ten labels and, for interviews, one of seven stages, then applies a fixed status transition table. It records deadlines and interview times in the workspace file `job-tracker/applications.json`. It reports the funnel, response rate, time in stage, upcoming interviews and deadlines, follow-ups due and ghosted applications. The labels, stages and transition table are the same locked definitions the deployed pipeline uses ([pipeline/src/core/classification.ts](pipeline/src/core/classification.ts), [PRODUCT_SPEC 6.5](docs/PRODUCT_SPEC.md#65-transition-table)).
 
-Differences from the deployed skill: the published package needs no plugin, credentials or network access, and works on any OpenClaw install with file tools. The deployed `skills/job-tracker` uses this project's plugin tools and the Gmail pipeline instead of a workspace file.
-
-Fresh-install test: a new container from the pinned OpenClaw 2026.10.9 image, with empty state and NVIDIA NIM `nemotron-3.5-lightning-30b-a3b` as its only model, installs version 1.0.3 from ClawHub. It then tracks a synthetic interview invitation and reports the funnel and upcoming interview. The transcript shows the ClawHub release details, the install with its security audit, both agent turns and the resulting file.
-
-Release history: 1.0.0 was the first publish. 1.0.1 inlined the label and transition tables and made the file read-then-write steps explicit, because Gemma 4 e4b did not open the reference files. 1.0.2 reworded the description. 1.0.3 made reports read-only after ClawHub's scanner flagged that the ghosted view changed saved records without confirmation. In rehearsals on a fresh install, Gemma 4 e4b completed the track-and-report sequence in about half of its runs; the other runs called a nonexistent `job-tracker` tool. NIM Lightning completed it in both of its runs.
+In rehearsals on a fresh install, Gemma 4 e4b completed the track-and-report sequence in about half of its runs (the others called a nonexistent `job-tracker` tool); NIM Lightning completed it in both of its runs.
 
 ## Grader checks
 
@@ -217,7 +182,7 @@ Grader notes:
 - **Where alerts appear.** Proactive alerts, briefings and recaps appear in the web chat's **Alerts** session and in the owner's Telegram chat. Briefing and recap run at 07:30 and 18:30 Los Angeles time.
 - **Email and the laptop model.** Email triage runs on the owner's local Gemma, so no unclassified email reaches a cloud model. New email is processed whenever the laptop model is online; while it is offline, new email is queued, not lost, and is processed when Gemma returns. Chat keeps working on the cloud model throughout.
 - **Local model cold start.** Ollama unloads `gemma4:e4b` after 5 idle minutes. The next local request reloads it, which took 8 to 15 seconds on 2026-11-17. Cloud-routed requests are unaffected.
-- **Google sign-in.** The test account's Gmail and Calendar access uses this project's own OAuth client; scopes are in [PRODUCT_SPEC 8.5](docs/PRODUCT_SPEC.md#85-permission-scoping). The OAuth app is in Testing status, where Google ends a sign-in after 7 days; both sign-ins are renewed at least every 4 days through grading ([procedure](docs/DEPLOYMENT.md#google-sign-in)).
+- **Google sign-in.** The test account's Gmail and Calendar access uses this project's own OAuth client ([scopes](docs/PRODUCT_SPEC.md#85-permission-scoping)). Testing status ends a sign-in after 7 days, so both sign-ins are renewed at least every 4 days through grading ([procedure](docs/DEPLOYMENT.md#google-sign-in)).
 
 ## Memory and persistence
 
@@ -230,10 +195,10 @@ Grader notes:
 - Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
 - 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
 - 272 of 288 nominal ten-minute polls ran (94.4%). The 16 gaps over 15 minutes (20.7 to 24.1 minutes each) align with the planned restarts.
-- 16 automatic planned restarts ran in the window, and every one restored state and resumed jobs; one owner-authorized redeployment also restored cleanly. Two recovery checks exceeded their criteria and were fixed: one restart reached healthy at 12.3 minutes against the then 12-minute limit (limit now 15 minutes, L77), and one post-restore journal read returned a transient HTTP 401 (read helpers now reacquire the token and retry once). The first 4 records in [planned-restarts.jsonl](evidence/48h-run/v2/planned-restarts.jsonl) precede the window (seeding).
+- 16 automatic planned restarts ran in the window, and every one restored state and resumed jobs; one owner-authorized redeployment also restored cleanly. Two recovery checks exceeded their criteria and were fixed; details are in the [run report](reports/phase6-run-v2.md).
 - The three-hour restarts follow the assignment's recommended reliability setup and ran only during the 48-hour window; none are scheduled during grading.
 - Details and incidents: [run report](reports/phase6-run-v2.md).
-- Memory: the run used 2 GiB. On 2026-11-17 the allocation was raised to 4 GiB after the gateway measured 1.44 GB (container about 1.8 GB) at 2 GiB after 9.7 hours; 9 minutes after the 4 GiB boot the gateway held 1.62 GB ([memory readings](evidence/checks/memory-4gi-gateway-rss.txt)). The change follows the instructor's Piazza guidance that restarts during grading are penalized; the instance now runs without scheduled restarts ([deployment record](docs/DEPLOYMENT.md#current-deployment)).
+- Memory: 2 GiB during the run, raised to 4 GiB on 2026-11-17 because the gateway reached 1.44 GB at 2 GiB after 9.7 hours; the instance now runs without scheduled restarts ([memory readings](evidence/checks/memory-4gi-gateway-rss.txt), [deployment record](docs/DEPLOYMENT.md#current-deployment)).
 
 ## Security summary
 
@@ -263,7 +228,7 @@ Prerequisites: Node 22.18 or newer, Docker with Buildx, the Google Cloud CLI wit
    docker buildx build --platform linux/amd64 -f deploy/Dockerfile -t REGION-docker.pkg.dev/PROJECT/agent/job-assistant:TAG --push .
    ~~~
 
-4. **Deploy.** The planner prints the deployment plan, secret bindings, permissions and `gcloud` steps. Replace the placeholders below with your project, region, bucket, image, instance HTTPS origin, laptop tailnet address and grader HTTPS origin. Provision the named secrets and runtime permissions from the plan before applying the manifest.
+4. **Deploy.** The planner prints the plan, secret bindings, permissions and `gcloud` steps. Replace the placeholders with your project, region, bucket, image, instance origin, laptop tailnet address and grader origin, and provision the named secrets from the plan before applying the manifest.
 
    ~~~powershell
    node deploy/cloud.ts plan --project PROJECT --region REGION --bucket BUCKET --image IMAGE --instance job-assistant
@@ -285,7 +250,7 @@ Prerequisites: Node 22.18 or newer, Docker with Buildx, the Google Cloud CLI wit
    gcloud beta run instances replace scratch/phase1/instance.json --project PROJECT --region REGION
    ~~~
 
-   The planner prints only; the Node snippet writes the local manifest. The final `gcloud` command creates or replaces the cloud instance.
+   The planner prints only; the snippet writes the local manifest, and the final `gcloud` command creates or replaces the instance.
 
 5. **Verify the deployed instance.**
 
