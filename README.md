@@ -105,6 +105,8 @@ Rules are checked in order. Gemma availability is probed through the loopback fo
 
 **Private-task policy: a private request is held while local Gemma is unavailable.** It is never sent to the cloud model. Every other request is answered by the cloud model when the laptop is off.
 
+The web chat's model picker does not choose the model. The routing hook overrides it on every request: choosing `gpt-5.6-sol` still answers locally when the `simple_task` rule applies (200 characters or fewer, no reasoning phrase, no privacy word, Gemma up). A reasoning phrase, a longer message or a long context routes to the cloud model. Each decision is in the routing log.
+
 Provider failure (HTTP 429, timeout) on a cloud route uses OpenClaw's native fallback to `ollama/gemma4:e4b`; the log records `fallback_from`. Simulate a rate limit with the documented provider hot-reload in [DEPLOYMENT.md](docs/DEPLOYMENT.md#native-failover-check-november-11-2026-utc); evidence in [failover-record.json](evidence/routing/failover-record.json).
 
 ### Pipeline routing
@@ -214,6 +216,7 @@ Grader notes:
 
 - **Where alerts appear.** Proactive alerts, briefings and recaps appear in the web chat's **Alerts** session and in the owner's Telegram chat. Briefing and recap run at 07:30 and 18:30 Los Angeles time.
 - **Email and the laptop model.** Email triage runs on the owner's local Gemma, so no unclassified email reaches a cloud model. New email is processed whenever the laptop model is online; while it is offline, new email is queued, not lost, and is processed when Gemma returns. Chat keeps working on the cloud model throughout.
+- **Local model cold start.** Ollama unloads `gemma4:e4b` after 5 idle minutes. The next local request reloads it, which took 8 to 15 seconds on 2026-11-17. Cloud-routed requests are unaffected.
 - **Google sign-in.** The test account's Gmail and Calendar access uses this project's own OAuth client; scopes are in [PRODUCT_SPEC 8.5](docs/PRODUCT_SPEC.md#85-permission-scoping). The OAuth app is in Testing status, where Google ends a sign-in after 7 days; both sign-ins are renewed at least every 4 days through grading ([procedure](docs/DEPLOYMENT.md#google-sign-in)).
 
 ## Memory and persistence
