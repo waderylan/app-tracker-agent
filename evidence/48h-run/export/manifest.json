@@ -1,0 +1,132 @@
+{
+  "created_at": "2026-11-20T06:19:38.186Z",
+  "window_start": "2026-11-18T06:08:28.848Z",
+  "window_end": "2026-11-20T06:08:28.848Z",
+  "files": [
+    {
+      "file": "audit.json",
+      "sha256": "0688e7df6c5f6298c12313d75834a0b05df7168982bb56ef82a7aedc77e29174",
+      "bytes": 674
+    },
+    {
+      "file": "briefing-2026-11-17.jsonl",
+      "sha256": "013ba48299c5a43c7a9c07a363a113ea92288a722926ed4ed7ecba05dda199b0",
+      "bytes": 162
+    },
+    {
+      "file": "briefing-2026-11-18.jsonl",
+      "sha256": "9d69d303ea405ad1d073ebc374516d0322fa7dcb722bdeb8939641a179059b0a",
+      "bytes": 162
+    },
+    {
+      "file": "briefing-2026-11-19.jsonl",
+      "sha256": "b4858c0f2a4d074398286bc7aa21d999845d965a1a0a41b87a4ae4e1aac024c9",
+      "bytes": 162
+    },
+    {
+      "file": "chat-routing.json",
+      "sha256": "4f9a896d5ef6f588076db775d64a451a8c8cc5d6d3ec315fb1b35c05097b06db",
+      "bytes": 21374
+    },
+    {
+      "file": "commands.txt",
+      "sha256": "04114f5e26e2131766f5363374f1e6d7895a1a97041211b6d70322308ac49d80",
+      "bytes": 815
+    },
+    {
+      "file": "instance-readback-v2.json",
+      "sha256": "35bc095221ddc5f824c70af02688ced825de0213451f0b23b600b5e50bd60fee",
+      "bytes": 7221
+    },
+    {
+      "file": "journal-2026-11-17.jsonl",
+      "sha256": "1d8c41034b127c0c8de584770d1cb0c19e150bf5f18dcb6e26b8a4e64a381a76",
+      "bytes": 66117
+    },
+    {
+      "file": "journal-2026-11-18.jsonl",
+      "sha256": "56225afbdeb8056e8ea507284bd4daacef9db4140c2df6c28e27f393f4d152e5",
+      "bytes": 63291
+    },
+    {
+      "file": "journal-2026-11-19.jsonl",
+      "sha256": "ca2e5e005594a11e7f04c88d1b236c90af8b7530c74fc60af0cf8873803c1c9c",
+      "bytes": 60725
+    },
+    {
+      "file": "ledger-2026-11-17.jsonl",
+      "sha256": "28f3b1c97eea3778da117af38e98aa5cfd45b1ca0d8c29d1273ed478741299a2",
+      "bytes": 3033
+    },
+    {
+      "file": "lifecycle.json",
+      "sha256": "aa48b49032f720da8edb99e630d0fe88d3879cbb8e177d47e8e7cf50ec18d601",
+      "bytes": 481982
+    },
+    {
+      "file": "recap-2026-11-17.jsonl",
+      "sha256": "74f9d2cb5fb10c2cb39a7807f9df72b0e8ebbad1b504930e6651ea6b0cc36d8f",
+      "bytes": 159
+    },
+    {
+      "file": "recap-2026-11-18.jsonl",
+      "sha256": "d7fbe1382055609c9d66bd71d29b62350500257904e9a6f0662434310042e817",
+      "bytes": 159
+    },
+    {
+      "file": "recap-2026-11-19.jsonl",
+      "sha256": "67613690933200a45ca00d977d4a48de278af6686e2dbc59d92129ed46ac46c2",
+      "bytes": 159
+    },
+    {
+      "file": "routing-briefing-2026-11-17.jsonl",
+      "sha256": "3c5001290269ddec9f10b1c0897fb283189bed92031bfeae19c316c1ab84579f",
+      "bytes": 507
+    },
+    {
+      "file": "routing-briefing-2026-11-18.jsonl",
+      "sha256": "97f7c41a03882b2bda27f303967eed814d8990e02cb7698b601046f4424baf45",
+      "bytes": 507
+    },
+    {
+      "file": "routing-briefing-2026-11-19.jsonl",
+      "sha256": "ddd76727b5dff9331037e00dac0ed42f9663b0394aaddb19a8e6df91d0ccf1c4",
+      "bytes": 507
+    },
+    {
+      "file": "routing-poll-2026-11-17.jsonl",
+      "sha256": "0822beb62e36a65a4ad1815f07ee9250ef75b8bdb1e05e523ebd0051eb6c9d01",
+      "bytes": 7884
+    },
+    {
+      "file": "routing-recap-2026-11-17.jsonl",
+      "sha256": "c808a2fde877ce98c60849562ed142cf85bd52463f74d00e9cae949440b09789",
+      "bytes": 507
+    },
+    {
+      "file": "routing-recap-2026-11-18.jsonl",
+      "sha256": "4ca07cf91b5d9bac7bd0ca2ffeec545569e4bb726763c69523a41df53890956e",
+      "bytes": 500
+    },
+    {
+      "file": "routing-recap-2026-11-19.jsonl",
+      "sha256": "e5058a5506ac1a2bbc5bdf5196b889f90e512d25ff6f834c1bbd164c2fda67bc",
+      "bytes": 500
+    },
+    {
+      "file": "scan-2026-11-17.jsonl",
+      "sha256": "233e478fd352d6f976debfa38d800ce70c4dcd67a8401a85a38e35f1ad14c85b",
+      "bytes": 484
+    },
+    {
+      "file": "scan-2026-11-18.jsonl",
+      "sha256": "d589eaa4d5dbf5f8e6c1fb2b15fde05c4d1c5eab877f135f29581134b01e7720",
+      "bytes": 242
+    },
+    {
+      "file": "scan-2026-11-19.jsonl",
+      "sha256": "c4cadd17d4a1f05bcfc8c397082c581f268e6e15ae9449e24f7405442c2b9208",
+      "bytes": 242
+    }
+  ]
+}

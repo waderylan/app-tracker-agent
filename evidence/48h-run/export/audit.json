@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-11-18T06:00:43.870721Z",
+    "method": "google.cloud.run.v2.Instances.StartInstance",
+    "has_principal": true,
+    "message": null
+  },
+  {
+    "timestamp": "2026-11-18T06:08:23.870621Z",
+    "method": "/Instances.StartInstance",
+    "has_principal": false,
+    "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 5.84s."
+  },
+  {
+    "timestamp": "2026-11-19T19:46:54.260057Z",
+    "method": "/Instances.StartInstance",
+    "has_principal": false,
+    "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 6.05s."
+  }
+]

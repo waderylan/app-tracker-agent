@@ -1,0 +1,38 @@
+{
+  "start_utc": "2026-11-18T06:08:28.848Z",
+  "end_utc": "2026-11-20T06:08:28.848Z",
+  "start_los_angeles": "Tue 2026-11-17 10:08:28 PM",
+  "end_los_angeles": "Thu 2026-11-19 10:08:28 PM",
+  "basis": "start is the ready time of boot bc999cb3; end is start plus 48 hours",
+  "anchor_boot": {
+    "boot_id": "bc999cb3-884d-43c4-87dd-c4abb6c67bd5",
+    "state_restored": "2026-11-18T06:04:07.727Z",
+    "healthy": "2026-11-18T06:08:10.567Z",
+    "ready": "2026-11-18T06:08:28.848Z",
+    "first_poll": "2026-11-18T06:16:22.597Z"
+  },
+  "deployment": {
+    "image_digest": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f",
+    "source_commit": "1c5831c",
+    "generation": 177,
+    "memory": "4 GiB",
+    "cpu": 2,
+    "restart_policy": "ON_FAILURE",
+    "scheduled_restarts": "none"
+  },
+  "google_sign_in": {
+    "pipeline": "2026-11-18T04:28:07Z",
+    "simulator": "2026-11-18T04:28:22Z"
+  },
+  "due": {
+    "briefings_utc": [
+      "2026-11-18T15:30Z",
+      "2026-11-19T15:30Z"
+    ],
+    "recaps_utc": [
+      "2026-11-19T02:30Z",
+      "2026-11-20T02:30Z"
+    ]
+  },
+  "nominal_polls": 288
+}

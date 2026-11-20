@@ -1,0 +1,178 @@
+{
+  "checked_at": "2026-11-20T06:19:38.186Z",
+  "window": {
+    "start_utc": "2026-11-18T06:08:28.848Z",
+    "end_utc": "2026-11-20T06:08:28.848Z",
+    "start_los_angeles": "Tue 2026-11-17 10:08:28 PM",
+    "end_los_angeles": "Thu 2026-11-19 10:08:28 PM"
+  },
+  "conditions": {
+    "boots_restarts_deployments": {
+      "observed": {
+        "deployments": 0,
+        "scheduled_restarts": 0,
+        "restarts": {
+          "count": 1,
+          "kind": "platform-initiated",
+          "previous_boot": "bc999cb3-884d-43c4-87dd-c4abb6c67bd5",
+          "last_poll_before": "2026-11-19T19:30:24.299Z",
+          "shutdown_complete": {
+            "utc": "2026-11-19T19:38:30.335Z",
+            "los_angeles": "Thu 2026-11-19 11:38:30 AM"
+          },
+          "new_boot": "db2663c9-9857-4ed2-b437-cc37ebb94d6d",
+          "state_restored": "2026-11-19T19:42:33.840Z",
+          "healthy": "2026-11-19T19:46:26.232Z",
+          "cloud_probes_complete": "2026-11-19T19:46:35.867Z",
+          "first_readyz_200": {
+            "utc": "2026-11-19T19:46:40Z",
+            "los_angeles": "Thu 2026-11-19 11:46:40 AM"
+          },
+          "first_poll_after": {
+            "utc": "2026-11-19T19:54:03.003Z",
+            "los_angeles": "Thu 2026-11-19 11:54:03 AM"
+          },
+          "minutes_shutdown_to_ready": 8.2,
+          "minutes_shutdown_to_first_poll": 15.5,
+          "poll_gap_minutes": 23.6,
+          "cloud_run_audit_log": "Cloud Run audit log (export/audit.json): the only call by a principal is the 2026-11-18T06:00:43Z start that began the anchor boot, before the window; the window holds two system records, 2026-11-18T06:08:23Z and 2026-11-19T19:46:54Z (Running condition True, no principal)",
+          "log_line_before_shutdown": "2026-11-19T19:38:16Z: The request timed out while connecting to the instance",
+          "cause": "not found",
+          "image_digest_after": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f (unchanged)"
+        },
+        "image_digest_at_readback": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f",
+        "generation_at_readback": 177,
+        "memory": "4Gi",
+        "restart_policy": "ON_FAILURE",
+        "code_diff_since_image_source": "git diff --stat 1c5831c HEAD -- deploy pipeline router plugin workspace skills shows pipeline/README.md only"
+      },
+      "source": "export/lifecycle.json; export/instance-readback-v2.json"
+    },
+    "polls": {
+      "observed": {
+        "poll_summaries": 287,
+        "nominal_slots": 288,
+        "share": 0.9965,
+        "first": "2026-11-18T06:16:22.597Z",
+        "last": "2026-11-20T06:00:19.649Z",
+        "window_hours_with_polls": 48,
+        "window_hours": 48,
+        "longest_on_time_run_hours": 37.23,
+        "gaps_over_15_minutes": [
+          {
+            "from": "2026-11-19T19:30:24.299Z",
+            "to": "2026-11-19T19:54:03.003Z",
+            "from_la": "11/19/2026, 11:30:24 AM",
+            "to_la": "11/19/2026, 11:54:03 AM",
+            "minutes": 23.6
+          }
+        ]
+      },
+      "source": "export/journal-*.jsonl; coverage.md"
+    },
+    "reports": {
+      "observed": {
+        "briefings_due": 2,
+        "briefings_delivered": [
+          {
+            "ts": "2026-11-18T15:30:15.437Z",
+            "ts_la": "11/18/2026, 7:30:15 AM",
+            "date": "2026-11-18",
+            "run_id": "ece20931-b5eb-480b-859a-783e16263756",
+            "telegram": [
+              "263"
+            ]
+          },
+          {
+            "ts": "2026-11-19T15:30:05.773Z",
+            "ts_la": "11/19/2026, 7:30:05 AM",
+            "date": "2026-11-19",
+            "run_id": "12e205dc-0c5d-4ce1-b768-7d7627e2e6cf",
+            "telegram": [
+              "267"
+            ]
+          }
+        ],
+        "recaps_due": 2,
+        "recaps_delivered": [
+          {
+            "ts": "2026-11-19T02:30:05.721Z",
+            "ts_la": "11/18/2026, 6:30:05 PM",
+            "date": "2026-11-18",
+            "run_id": "39f484f8-ce32-4444-b9a9-cb1373226b47",
+            "telegram": [
+              "265"
+            ]
+          },
+          {
+            "ts": "2026-11-19T19:54:29.212Z",
+            "ts_la": "11/19/2026, 11:54:29 AM",
+            "date": "2026-11-19",
+            "run_id": "314ffd69-56f4-4913-9b53-ceb0a374ad09",
+            "telegram": [
+              "274"
+            ]
+          }
+        ],
+        "note": "the 2026-11-19 recap was delivered at 11:54:29 AM Los Angeles; no recap record exists at the 6:30 PM Los Angeles slot"
+      },
+      "source": "export/briefing-*.jsonl; export/recap-*.jsonl"
+    },
+    "alerts": {
+      "observed": {
+        "delivered": 5,
+        "keys": [
+          "deadline:r17adh6:offer_decision:2026-11-19T16:00:00.000Z:24",
+          "deadline:r17adh6:offer_decision:2026-11-19T16:00:00.000Z:6",
+          "deadline:rj1zdre:offer_decision:2026-11-20T16:00:00.000Z:24",
+          "deadline:r12e9y9:offer_decision:2026-11-20T16:00:00.000Z:24",
+          "health:gemma_unreachable:b4ec333b-8189-4205-8efa-dab67e670405:0"
+        ],
+        "duplicate_keys": []
+      },
+      "source": "export/journal-*.jsonl"
+    },
+    "failure_flags": {
+      "observed": {
+        "polls_with_mail_auth_failure_calendar_source_failure_or_poll_failed": 0
+      },
+      "source": "export/journal-*.jsonl"
+    },
+    "laptop_offline": {
+      "observed": {
+        "polls_flagged_gemma_unreachable": 25,
+        "share_of_polls": 0.0871,
+        "flagged_range_los_angeles": "Thu 2026-11-19 12:30 PM to 4:30 PM",
+        "local_peer_offline_events": 496,
+        "pipeline_routing_calls_in_that_range": 0
+      },
+      "source": "export/journal-2026-11-19.jsonl; export/lifecycle.json; export/routing-*.jsonl"
+    },
+    "email_and_routing": {
+      "observed": {
+        "job_email_counts_all_polls": {
+          "application_received": 0,
+          "outreach": 0,
+          "invite": 0,
+          "scheduling_update": 0,
+          "deadline_reminder": 0,
+          "offer": 0,
+          "rejection": 0,
+          "recruiting_event": 0,
+          "info_request": 0,
+          "other_job": 0
+        },
+        "pipeline_routing_records": {
+          "gemma|gemma4:e4b|ok": 6,
+          "nim|nvidia/nemotron-3.5-lightning-30b-a3b|ok": 4
+        },
+        "chat_routing_lines": {
+          "local": 13,
+          "cloud": 5,
+          "held": 3
+        }
+      },
+      "source": "export/routing-*.jsonl; export/chat-routing.json"
+    }
+  }
+}

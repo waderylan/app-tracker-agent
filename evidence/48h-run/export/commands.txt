@@ -1,0 +1,28 @@
+cp briefing-2026-11-17 exit 0
+cp journal-2026-11-17 exit 0
+cp recap-2026-11-17 exit 0
+cp routing-poll-2026-11-17 exit 0
+cp routing-briefing-2026-11-17 exit 0
+cp routing-recap-2026-11-17 exit 0
+cp scan-2026-11-17 exit 0
+cp ledger-2026-11-17 exit 0
+cp journal-2026-11-18 exit 0
+cp briefing-2026-11-18 exit 0
+cp recap-2026-11-18 exit 0
+cp routing-poll-2026-11-18 absent
+cp routing-briefing-2026-11-18 exit 0
+cp routing-recap-2026-11-18 exit 0
+cp scan-2026-11-18 exit 0
+cp ledger-2026-11-18 absent
+cp journal-2026-11-19 exit 0
+cp briefing-2026-11-19 exit 0
+cp recap-2026-11-19 exit 0
+cp routing-poll-2026-11-19 absent
+cp routing-briefing-2026-11-19 exit 0
+cp routing-recap-2026-11-19 exit 0
+cp scan-2026-11-19 exit 0
+cp ledger-2026-11-19 absent
+logging lifecycle exit 0
+logging chat-routing exit 0
+describe exit 0
+DONE

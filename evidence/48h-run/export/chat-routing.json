@@ -1,0 +1,605 @@
+[
+  {
+    "insertId": "6afd4cdb000ac85dd74a76fc",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 16403,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "6611c843-bf06-4d9e-81e5-fae69485c36b",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-18T06:59:39.706Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T06:59:39.712801092Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T06:59:39.706653Z"
+  },
+  {
+    "insertId": "6afd4e340001445c377f75f1",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 12637,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "d7a2bee8-d23b-42cf-8339-06e597d9de3e",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-18T07:05:24.083Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:05:24.092897548Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:05:24.083036Z"
+  },
+  {
+    "insertId": "6afd4e3f0009da222723b89f",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 4667,
+      "model": "gpt-5.6-sol",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "481cf5d7-4029-4593-bbea-d2466eee9b14",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "target": "openai",
+      "ts": "2026-11-18T07:05:35.645Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:05:35.745525037Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:05:35.645666Z"
+  },
+  {
+    "insertId": "6afd4e6a000644336c1acda2",
+    "jsonPayload": {
+      "component": "a3-router",
+      "model": null,
+      "ok": false,
+      "request_id": "d6aaddf7-67fe-4b3d-aee2-57e049f6779f",
+      "route": "held",
+      "rule": "privacy_local_unavailable",
+      "target": "none",
+      "ts": "2026-11-18T07:06:18.410Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:06:18.425424376Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:06:18.410675Z"
+  },
+  {
+    "insertId": "6afd4e9d00036a28a307b60a",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 9967,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "104817ee-6538-45fc-a22b-867fa6ee5b01",
+      "route": "local",
+      "rule": "privacy_sensitive",
+      "target": "ollama",
+      "ts": "2026-11-18T07:07:09.223Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:07:09.297512398Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:07:09.223784Z"
+  },
+  {
+    "insertId": "6afd4ef6000431df24b74192",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 9316,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "12eddf61-e222-4c21-989f-be9afaeb227b",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-18T07:08:38.274Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:08:38.322156710Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:08:38.274911Z"
+  },
+  {
+    "insertId": "6afd4fd40003140fa5759736",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 26707,
+      "model": "gemma4:e4b",
+      "model_calls": 2,
+      "ok": true,
+      "request_id": "8c973c8f-a9e6-45bf-a29a-5c8c3fa13b0c",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-18T07:12:20.201Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:12:20.208012551Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:12:20.201743Z"
+  },
+  {
+    "insertId": "6afd50cd0000fcc202604c69",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 15425,
+      "model": "gemma4:e4b",
+      "model_calls": 2,
+      "ok": true,
+      "request_id": "b1e7ff8b-6d8d-43c4-a986-48f6d4e71874",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-18T07:16:29.064Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:16:29.069922992Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:16:29.064706Z"
+  },
+  {
+    "insertId": "6afd53c3000de10c31dc7177",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 2886,
+      "model": "gpt-5.6-sol",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "6ff29d39-5c13-48c1-aa86-49d94397d01c",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "target": "openai",
+      "ts": "2026-11-18T07:29:07.909Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-18T07:29:07.979329024Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-18T07:29:07.909580Z"
+  },
+  {
+    "insertId": "6aff4f68000a9baf04abea10",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 11003,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "217d3864-3ac2-44dc-8728-cf917c9bd28b",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-19T19:35:04.694Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:35:04.778333793Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:35:04.695215Z"
+  },
+  {
+    "insertId": "6aff4f7a00038bcac25a1b29",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 5831,
+      "model": "gpt-5.6-sol",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "a1333e87-60da-49bb-87c7-590744bf0b0f",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "target": "openai",
+      "ts": "2026-11-19T19:35:22.232Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:35:22.426779072Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:35:22.232394Z"
+  },
+  {
+    "insertId": "6aff4f970001a13384d04ce6",
+    "jsonPayload": {
+      "component": "a3-router",
+      "model": null,
+      "ok": false,
+      "request_id": "e659d84e-4253-4051-bd7d-f65efdc972f2",
+      "route": "held",
+      "rule": "privacy_local_unavailable",
+      "target": "none",
+      "ts": "2026-11-19T19:35:51.106Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:35:51.190508880Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:35:51.106803Z"
+  },
+  {
+    "insertId": "6aff4fc3000646a1658dab9f",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 11104,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "ff32951b-1986-4b8b-b5a4-712a49c843a8",
+      "route": "local",
+      "rule": "privacy_sensitive",
+      "target": "ollama",
+      "ts": "2026-11-19T19:36:35.411Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:36:35.740020105Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:36:35.411297Z"
+  },
+  {
+    "insertId": "6aff5009000505433cd6ee27",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 13615,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "25f63cf7-b362-4202-8e6b-a35b528121d0",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-19T19:37:45.328Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd94b294d122fd867002eb26d0839a0ad86503406e0a46c4102a91a4cfa6ab6510cec0bcda76f8acac9e8ffac2854ae8ae00460441056b31bc07dc11672ca6ff49fb459b6841ee0152e648d71de145652d7268850a27ba"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:37:45.334282626Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:37:45.329027Z"
+  },
+  {
+    "insertId": "6aff531b000b720575f9b012",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 11821,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "62154f08-5199-4ddb-8e19-af31c1f68726",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-19T19:50:51.750Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:50:52.072350278Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:50:51.750085Z"
+  },
+  {
+    "insertId": "6aff532c000b61982c288361",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 4012,
+      "model": "gpt-5.6-sol",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "dfbf5b07-ced9-46c9-a157-47991e3c295c",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "target": "openai",
+      "ts": "2026-11-19T19:51:08.745Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:51:09.051723894Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:51:08.745880Z"
+  },
+  {
+    "insertId": "6aff5347000a00afcf3017aa",
+    "jsonPayload": {
+      "component": "a3-router",
+      "model": null,
+      "ok": false,
+      "request_id": "b10a95f3-bad9-4809-a244-f57d0f0ae7a0",
+      "route": "held",
+      "rule": "privacy_local_unavailable",
+      "target": "none",
+      "ts": "2026-11-19T19:51:35.655Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:51:35.698247369Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:51:35.655535Z"
+  },
+  {
+    "insertId": "6aff5367000b210aa1efbb10",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 10336,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "56178ae8-8a7d-48e7-a387-a6fc4109c69f",
+      "route": "local",
+      "rule": "privacy_sensitive",
+      "target": "ollama",
+      "ts": "2026-11-19T19:52:07.729Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:52:07.739578066Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:52:07.729354Z"
+  },
+  {
+    "insertId": "6aff53a2000d05ab259f0be0",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 15779,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "2096886a-f8dd-4029-a198-960f2bc91b1d",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-19T19:53:06.853Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-19T19:53:06.859397227Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-19T19:53:06.853419Z"
+  },
+  {
+    "insertId": "6aff96c200028461f857ef8d",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 10865,
+      "model": "gemma4:e4b",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "64781f44-76f8-4914-9e70-162767a34853",
+      "route": "local",
+      "rule": "simple_task",
+      "target": "ollama",
+      "ts": "2026-11-20T00:39:30.164Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-20T00:39:30.231335877Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-20T00:39:30.164961Z"
+  },
+  {
+    "insertId": "6affc328000343db064fe3d3",
+    "jsonPayload": {
+      "component": "a3-router",
+      "duration_ms": 5868,
+      "model": "gpt-5.6-sol",
+      "model_calls": 1,
+      "ok": true,
+      "request_id": "4d782b51-9ef0-4b76-88e4-08433e20323f",
+      "route": "cloud",
+      "rule": "reasoning_heavy",
+      "target": "openai",
+      "ts": "2026-11-20T03:48:56.213Z"
+    },
+    "labels": {
+      "instanceId": "00e8a408bd76782bd5db39f7134c411d7cd343491f28a784dce23f1bc85a4b9636abcd2ebfea54aa5ead72da77cb54291b6cc87f25c4150c6f8cd9e4097759c928a77bc094f8c3b12c79d54d4eb20a7267c64e82039179130d4c19"
+    },
+    "logName": "projects/csci-599-hw3/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-11-20T03:48:56.498993758Z",
+    "resource": {
+      "labels": {
+        "instance_name": "job-assistant",
+        "location": "us-west1",
+        "project_id": "csci-599-hw3"
+      },
+      "type": "cloud_run_instance"
+    },
+    "timestamp": "2026-11-20T03:48:56.213979Z"
+  }
+]
