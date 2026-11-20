@@ -1,0 +1,149 @@
+{
+  "note": "Cloud Run audit entries for job-assistant from 2026-11-16T00:00Z to the end of the window. ReplaceInstance entries change the image or configuration; StartInstance and StopInstance entries do not. The last ReplaceInstance request is 2026-11-17T05:37:53Z (complete 05:49:30Z), before the window start 2026-11-18T06:08:28.848Z.",
+  "entries": [
+    {
+      "timestamp": "2026-11-16T01:45:39.352684Z",
+      "method": "v1.Instances.StopInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-16T01:45:50.774081Z",
+      "method": "/Instances.StopInstance",
+      "by": "system",
+      "message": "Running condition status changed to False for Instance job-assistant with message: Instance stopped."
+    },
+    {
+      "timestamp": "2026-11-16T01:46:05.389473Z",
+      "method": "v2.Instances.StartInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-16T01:46:05.709122Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to False for Instance job-assistant with message: Instance stopped."
+    },
+    {
+      "timestamp": "2026-11-16T01:46:41.071727Z",
+      "method": "v2.Instances.StartInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-16T01:53:21.668701Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 10.64s."
+    },
+    {
+      "timestamp": "2026-11-16T17:54:20.719569Z",
+      "method": "v1.Instances.ReplaceInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-16T18:03:53.798217Z",
+      "method": "/Instances.ReplaceInstance",
+      "by": "system",
+      "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 4.32s."
+    },
+    {
+      "timestamp": "2026-11-17T03:41:40.946962Z",
+      "method": "v1.Instances.ReplaceInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-17T03:49:06.815776Z",
+      "method": "/Instances.ReplaceInstance",
+      "by": "system",
+      "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 10.99s."
+    },
+    {
+      "timestamp": "2026-11-17T05:37:53.211259Z",
+      "method": "v1.Instances.ReplaceInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-17T05:49:30.589779Z",
+      "method": "/Instances.ReplaceInstance",
+      "by": "system",
+      "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 3.76s."
+    },
+    {
+      "timestamp": "2026-11-18T04:29:56.289424Z",
+      "method": "v1.Instances.StopInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-18T04:30:06.385666Z",
+      "method": "/Instances.StopInstance",
+      "by": "system",
+      "message": "Running condition status changed to False for Instance job-assistant with message: Instance stopped."
+    },
+    {
+      "timestamp": "2026-11-18T04:30:13.750373Z",
+      "method": "v2.Instances.StartInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-18T04:30:14.034668Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to False for Instance job-assistant with message: Instance stopped."
+    },
+    {
+      "timestamp": "2026-11-18T04:30:47.256210Z",
+      "method": "v2.Instances.StartInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-18T04:40:58.749865Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to False for Instance job-assistant with message: Deadline exceeded. Instance failed to start within expected timeframe, system will retry."
+    },
+    {
+      "timestamp": "2026-11-18T05:43:59.843177Z",
+      "method": "v1.Instances.StopInstance",
+      "by": "owner principal",
+      "message": "Instance 'job-assistant' cannot be stopped because it is not running."
+    },
+    {
+      "timestamp": "2026-11-18T05:44:07.460784Z",
+      "method": "v2.Instances.StartInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-18T05:44:07.740074Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to False for Instance job-assistant with message: Deadline exceeded. Instance failed to start within expected timeframe, system will retry."
+    },
+    {
+      "timestamp": "2026-11-18T06:00:43.870721Z",
+      "method": "v2.Instances.StartInstance",
+      "by": "owner principal",
+      "message": null
+    },
+    {
+      "timestamp": "2026-11-18T06:08:23.870621Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 5.84s."
+    },
+    {
+      "timestamp": "2026-11-19T19:46:54.260057Z",
+      "method": "/Instances.StartInstance",
+      "by": "system",
+      "message": "Running condition status changed to True for Instance job-assistant with message: Started instance in 6.05s."
+    }
+  ]
+}

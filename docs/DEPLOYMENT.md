@@ -11,6 +11,7 @@ This document holds the current deployment and the procedures to operate it. [PR
 
 ## 48-hour run
 
+- The code in this repository and the instance that ran the window are the same build: image `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f` from commit `1c5831c`, deployed 2026-11-17T05:49:30Z and unchanged through the window, at 4 GiB. Evidence: `evidence/48h-run/export/deployment-audit.json`, `instance-readback-v2.json`, `lifecycle.json`.
 - Window 2026-11-18T06:08:28.848Z to 2026-11-20T06:08:28.848Z (Tue 2026-11-17 10:08:28 PM to Thu 2026-11-19 10:08:28 PM Los Angeles). Results are in the [run report](../reports/48-hour-run.md); bounds, checks and file hashes are in the [export](../evidence/48h-run/export/manifest.json) and [verification.json](../evidence/48h-run/verification.json).
 - The cloud loads the owner's Google consent with `gmail.compose`. Pipeline renewal uses the compose scope in `renew-google.ts`. Sending still requires approval; draft copies use `--gmail-no-send`.
 - Local monitor, post-restore journal and export reads reacquire the gcloud access token once after HTTP 401 and retry once; a 403 or repeated 401 fails. No token is logged.

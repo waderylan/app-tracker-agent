@@ -191,6 +191,17 @@
         "deploy_update_start_stop_calls_by_principal": 0
       },
       "source": "export/operator-access.json; export/audit.json"
+    },
+    "deployed_build_matches_submitted_code": {
+      "observed": {
+        "image_digest": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f",
+        "source_commit": "1c5831c",
+        "last_replace_instance_complete": "2026-11-17T05:49:30Z",
+        "replace_calls_in_window": 0,
+        "memory_through_window": "4Gi",
+        "code_changes_since_source_commit": "pipeline/README.md only"
+      },
+      "source": "export/deployment-audit.json; export/instance-readback-v2.json; evidence/checks/alerts-deploy-verification.json"
     }
   }
 }
