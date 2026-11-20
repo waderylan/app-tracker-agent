@@ -8,11 +8,12 @@ Deployment: Cloud Run Instance `job-assistant`, image `sha256:ce9cf53a4667b79044
 
 - Hours with at least one poll: 48 of 48.
 - Polls: 287 of 288 nominal ten-minute slots (99.7%). The longest run of on-time polls is 37.2 hours (Tue 11-17 10:16 PM to Thu 11-19 11:30 AM).
-- Gaps over 15 minutes: 1, of 23.6 minutes (Thu 11-19 11:30:24 AM to 11:54:03 AM). It contains the restart below. Cause not found.
-- Restarts: 1, platform-initiated, Thu 11-19 11:38 AM, polling resumed 11:54 AM.
+- Gaps over 15 minutes: 1, of 23.6 minutes (Thu 11-19 11:30:24 AM to 11:54:03 AM). It contains the restart below.
+- Restarts: 1, Thu 11-19 11:38 AM, immediately after an operator SSH session (11:38:16 AM); the cause of the stop signal is not established. Polling resumed 11:54 AM.
 - Briefings: 2 of 2 delivered, at 7:30 AM on 11-18 (Telegram 263) and 11-19 (267).
-- Recaps: 2 delivered, 11-18 6:30 PM (Telegram 265) and 11-19 11:54 AM (274). No further recap record exists at the 6:30 PM slot on 11-19.
+- Recaps: 2 delivered, 1 scheduled (11-18 6:30 PM, Telegram 265) and 1 manual (11-19 11:54 AM, Telegram 274, run by hand during a demo recording). The scheduled 11-19 6:30 PM run delivered nothing: a recap for that date already existed (`already_sent`).
 - Alerts: 5 delivered, no duplicate keys: four deadline alerts and one health alert (`gemma_unreachable`).
+- Operator access: 8 SSH sessions to the instance (11-18 07:09 to 07:29Z, 11-19 19:38Z and 19:49Z, 11-20 00:39Z and 03:48Z). The Cloud Run audit log holds no deploy, update, start or stop call by a principal in the window. Times are in [operator-access.json](../evidence/48h-run/export/operator-access.json).
 - Polls reporting `mail_auth_failure`, `calendar_source_failure` or `poll_failed`: 0.
 - Laptop offline: 25 of 287 polls (8.7%) carry `gemma_unreachable`, from Thu 11-19 12:30 PM to 4:30 PM, with 496 `local_peer_offline` checks at 30-second spacing. Polling continued on the cloud models during that time, and the pipeline made no routing calls in that range.
 - Pipeline routing: 10 records, all `ok`: 6 Gemma (triage and summary at the first poll) and 4 NIM (`nvidia/nemotron-3.5-lightning-30b-a3b`, the four briefing and recap narratives).
@@ -31,4 +32,5 @@ Deployment: Cloud Run Instance `job-assistant`, image `sha256:ce9cf53a4667b79044
 - The export holds the bucket files for Pacific dates 2026-11-17 to 2026-11-19, cut to rows inside the window. `routing-poll` for 11-18 and 11-19 and `ledger` for 11-18 and 11-19 do not exist on the bucket.
 - Nominal slots are expectations, not individually diagnosed failed jobs.
 - Laptop-side monitor output was not kept for this window.
+- The restart log lines are in [restart-log.txt](../evidence/48h-run/export/restart-log.txt). Seven other SSH sessions were not followed by a restart; the cause of this stop signal is not established.
 - The window had no simulated mail, so it does not measure triage or extraction accuracy.

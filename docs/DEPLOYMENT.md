@@ -5,7 +5,8 @@ This document holds the current deployment and the procedures to operate it. [PR
 ## Current deployment
 
 - **Verified 2026-11-17T06:10:52Z:** main commit `1c5831c` runs at image digest `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f`, generation 172, boot `815b8e9d-8bea-4cbd-a484-d8dee9ef241d`, 2 vCPU / 4 GiB. Later commits change documentation and evidence only; the image source is unchanged. Change: pipeline Telegram messages are mirrored to the web-chat **Alerts** session (L78). Rollout took 715 s. Snapshot/restore, all deployed source hashes, the renewed Google grant, a fresh production poll, preflight and restored state pass ([deployment verification](../evidence/checks/alerts-deploy-verification.json), [snapshot/restore](../evidence/checks/alerts-deploy-persistence.json)). Live check: a meeting added to the test calendar produced "New meeting on your calendar" 135 s later and "Meeting in 23 minutes" 735 s later, each on Telegram and as a note in the shared Alerts session ([live check](../evidence/checks/alerts-webchat-live.json)).
-- Memory: 4 GiB (set 2026-11-17T03:58Z, commit `caf8b17`), so the instance runs without restarts through grading; the container reports a 4294967296-byte limit. [Memory readings](../evidence/checks/memory-4gi-gateway-rss.txt).
+- Read-only check 2026-11-20T06:45Z: image digest `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f` and generation 177 unchanged since 2026-11-18T06:00:43Z; boot `48ace098-0fe4-4514-9e76-963594fc8f13` healthy at 06:45:13Z after a restart at 06:26Z (a boot killed by the startup-probe deadline at 06:36:28Z preceded it); boots in the 48-hour window: `bc999cb3` (started by an owner start at 2026-11-18T06:00:43Z) and `db2663c9` (2026-11-19T19:42Z).
+- Memory: 4 GiB (set 2026-11-17T03:58Z, commit `caf8b17`) for headroom through grading; the container reports a 4294967296-byte limit. [Memory readings](../evidence/checks/memory-4gi-gateway-rss.txt).
 - Grading hold: the laptop run-control tasks are disabled and the instance runs without scheduled restarts. Do not redeploy or restart until regrades close. The pipeline Google sign-in was renewed 2026-11-18T04:28:07Z and the simulator sign-in at 04:28:22Z; both lapse 7 days later, and a pipeline renewal takes effect only after a restart.
 
 ## 48-hour run
@@ -130,7 +131,7 @@ Live checks that drive the deployed agent from the laptop (they quit and start t
 | --- | --- | --- |
 | `node deploy/local/live-routing-check.ts` | The four video requests route local, cloud, held, local | [agent-routing-live.json](../evidence/routing/agent-routing-live.json) |
 | `node deploy/local/agent-latency-check.ts` | Cold and warm local Gemma tool turns | [agent-latency.json](../evidence/routing/agent-latency.json) |
-| `node deploy/local/planned-restart.ts` | One clean restart: snapshot, stop, v2 start, restored healthy boot | receipt in `evidence/48h-run/planned-restarts.jsonl` |
+| `node deploy/local/planned-restart.ts` | One clean restart: snapshot, stop, v2 start, restored healthy boot | receipt appended to `evidence/48h-run/planned-restarts.jsonl` when run |
 
 ### Native failover check: November 11, 2026 UTC
 

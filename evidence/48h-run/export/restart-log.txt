@@ -1,0 +1,20 @@
+2026-11-19T19:38:16.680108Z	The request timed out while connecting to the instance.		
+2026-11-19T19:38:16.827763Z	Cloud Run ssh session initiated - ssh server listening on port 2200.		
+2026-11-19T19:38:26.930897Z			
+2026-11-19T19:38:27.932Z			admission closed: restart-signal fence
+2026-11-19T19:38:27.944Z			admission closed: stop (SIGTERM)
+2026-11-19T19:38:27.944Z			received SIGTERM; shutting down
+2026-11-19T19:38:27.947Z			shutdown budget at shutdown: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=Gateway stop policy=330000ms
+2026-11-19T19:38:27.966Z			active-work drain settled; beginning server close
+2026-11-19T19:38:27.972Z			agent database clean-close receipt: written
+2026-11-19T19:38:27.974Z			agent database clean-close receipt: active-leases
+2026-11-19T19:38:28.131Z			webchat disconnected code=1012 reason=service restart conn=58052b6e-e984-44e8-a06a-6ce51d48da1d
+2026-11-19T19:38:28.131Z			authenticated user disconnected code=1012 reason=service restart conn=58052b6e-e984-44e8-a06a-6ce51d48da1d user=<owner account>
+2026-11-19T19:38:28.175Z			gmail watcher stopped
+2026-11-19T19:38:28.329Z			shutdown completed cleanly in 340ms
+2026-11-19T19:38:28.382341Z	2026/11/19 19:38:28 serve: closing idle connections to http://127.0.0.1:35997		
+2026-11-19T19:38:30.335125Z		shutdown_complete	
+2026-11-19T19:38:30.513655Z	2026/11/19 19:38:30 tailscaled got signal terminated; shutting down		
+2026-11-19T19:38:30.513967Z	2026/11/19 19:38:30 ipnext: work queue shutdown failed: execqueue shut down		
+2026-11-19T19:38:30.514416Z	2026/11/19 19:38:30 flushing log.		
+2026-11-19T19:38:30.514420Z	2026/11/19 19:38:30 logger closing down		

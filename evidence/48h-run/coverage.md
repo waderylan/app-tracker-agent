@@ -6,7 +6,7 @@ Nominal ten-minute slots are coverage expectations, not individually diagnosed f
 
 Poll summaries: 287; nominal slots: 288; gaps over 15 minutes: 1.
 briefing: 2 delivered; 2 due.
-recap: 2 delivered; 2 due.
+recap: 2 delivered (1 scheduled, 1 manual); 2 due.
 
 ## Hourly polls
 
@@ -66,7 +66,7 @@ recap: 2 delivered; 2 due.
 
 | Boot | UTC | Cause | Healthy |
 | --- | --- | --- | --- |
-| db2663c9-9857-4ed2-b437-cc37ebb94d6d | 2026-11-19T19:42:33.840111Z | not found | true |
+| db2663c9-9857-4ed2-b437-cc37ebb94d6d | 2026-11-19T19:42:33.840111Z | not established; followed an operator SSH session | true |
 
 ### Restart detail
 
@@ -79,16 +79,18 @@ recap: 2 delivered; 2 due.
 | First /readyz 200 | 2026-11-19T19:46:40Z | Thu 11:46:40 AM |
 | First poll after | 2026-11-19T19:54:03.003Z | Thu 11:54:03 AM |
 
-Platform-initiated; the Cloud Run audit log ([audit.json](export/audit.json)) holds no start, stop, update or deploy call by a principal in the window, only the system record at 2026-11-19T19:46:54Z (Running condition True). Shutdown to ready: 8.2 minutes. Shutdown to first poll: 15.5 minutes. Cause: not found.
+The restart followed an operator SSH session: `iam.serviceAccounts.actAs` at 2026-11-19T19:38:15Z, "Cloud Run ssh session initiated" at 19:38:16Z (after "The request timed out while connecting to the instance"), then "admission closed: restart-signal fence" and SIGTERM at 19:38:27Z, and `shutdown_complete` at 19:38:30Z ([restart-log.txt](export/restart-log.txt)). The cause of the stop signal is not established; 7 other SSH sessions in the window ([operator-access.json](export/operator-access.json)) were not followed by a restart. The Cloud Run audit log ([audit.json](export/audit.json)) holds no deploy, update, start or stop call by a principal in the window. Shutdown to ready: 8.2 minutes. Shutdown to first poll: 15.5 minutes.
 
 ## Reports
+
+The 2026-11-19 recap was run by hand during a demo recording. The scheduled 6:30 PM run on 2026-11-19 delivered nothing: a recap for that date already existed (`already_sent`).
 
 | Report | Delivered (UTC) | Delivered (Los Angeles) | Telegram |
 | --- | --- | --- | --- |
 | briefing 2026-11-18 | 2026-11-18T15:30:15.437Z | 11/18/2026, 7:30:15 AM | 263 |
 | briefing 2026-11-19 | 2026-11-19T15:30:05.773Z | 11/19/2026, 7:30:05 AM | 267 |
-| recap 2026-11-18 | 2026-11-19T02:30:05.721Z | 11/18/2026, 6:30:05 PM | 265 |
-| recap 2026-11-19 | 2026-11-19T19:54:29.212Z | 11/19/2026, 11:54:29 AM | 274 |
+| recap 2026-11-18 (scheduled) | 2026-11-19T02:30:05.721Z | 11/18/2026, 6:30:05 PM | 265 |
+| recap 2026-11-19 (manual) | 2026-11-19T19:54:29.212Z | 11/19/2026, 11:54:29 AM | 274 |
 
 ## Poll gaps
 

@@ -59,6 +59,11 @@
       "bytes": 481982
     },
     {
+      "file": "operator-access.json",
+      "sha256": "85b46d28008df713b0ce99198656a5a22f8fe582a44875b2f28d2f89a0c71770",
+      "bytes": 1264
+    },
+    {
       "file": "recap-2026-11-18.jsonl",
       "sha256": "d7fbe1382055609c9d66bd71d29b62350500257904e9a6f0662434310042e817",
       "bytes": 159
@@ -67,6 +72,11 @@
       "file": "recap-2026-11-19.jsonl",
       "sha256": "67613690933200a45ca00d977d4a48de278af6686e2dbc59d92129ed46ac46c2",
       "bytes": 159
+    },
+    {
+      "file": "restart-log.txt",
+      "sha256": "f28c76ae621109d68a55fc2eb734d3d33f195a1c2d2340ca889cc583fee7c547",
+      "bytes": 1670
     },
     {
       "file": "routing-briefing-2026-11-18.jsonl",
@@ -107,6 +117,7 @@
   "notes": [
     "Bucket .jsonl files hold only rows with a timestamp inside the window; rows before the start or after the end are removed, and files with no row inside the window are omitted.",
     "instance-readback-v2.json has the owner account email replaced by <owner account>.",
-    "routing-poll, ledger (2026-11-18, 2026-11-19), briefing, recap, routing-briefing, routing-recap and scan files absent from this folder have no row inside the window or do not exist on the bucket."
+    "routing-poll, ledger (2026-11-18, 2026-11-19), briefing, recap, routing-briefing, routing-recap and scan files absent from this folder have no row inside the window or do not exist on the bucket.",
+    "restart-log.txt holds the instance log lines from 2026-11-19T19:38:10Z to 19:38:31Z with the owner account email replaced by <owner account>; operator-access.json lists SSH session and actAs times."
   ]
 }

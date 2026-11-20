@@ -45,7 +45,7 @@ The assignment names NVIDIA NIM or OpenAI OAuth as the cloud provider and requir
 
 - Gemma results for classification and time fields are replays of saved Nov 5 answers through the repaired application checks; NIM results are a fresh Nov 7 run. [Replay evidence](../evidence/routing/phase5-final-repairs-replay.json), [NIM run](../evidence/routing/benchmark-test-nim-2026-11-07-analysis.json).
 - Triage and extraction: Gemma is both more accurate and private. The local route is correct on both properties.
-- Classification: Gemma scores higher than NIM on this synthetic set. Both clear the 90% target. NIM keeps the route for two measured reasons. First, rule-triaged mail (10 of 24 live emails) reaches classification without the laptop, so NIM keeps tracking working when the laptop is off. Second, deployed Gemma calls over Tailscale cost seconds, not milliseconds (below). Gemma's 99.4% replay accuracy is the measured basis for using it as the provisional fallback (bar: 80%).
+- Classification: Gemma scores higher than NIM on this synthetic set. Both clear the 90% target. NIM keeps the route for two measured reasons. First, rule-triaged mail reaches classification without the laptop, so NIM keeps tracking working when the laptop is off. Second, deployed Gemma calls over Tailscale cost seconds, not milliseconds (below). Gemma's 99.4% replay accuracy is the measured basis for using it as the provisional fallback (bar: 80%).
 - Jev (`typesafe-ai/jev-1.14.0`) reaches 508/510 but stays disabled: its held-out qualification gate is not met.
 
 ## Response time
@@ -82,7 +82,7 @@ Benchmark Gemma calls run on the laptop with no network hop.
 | Private request, Ollama restarted | local, `privacy_sensitive` | gemma4:e4b | 14.4 s (includes model reload) |
 | Tool turn `jobs_list` (2026-11-09) | local | gemma4:e4b | cold 13.1 s, warm 5.7 s |
 | Tool turn `weather_forecast` (2026-11-09) | local | gemma4:e4b | cold 13.8 s, warm 4.4 s |
-| Cloud reasoning turns during the 48-hour run (15, health and preflight checks) | cloud | gpt-5.6-sol | median 4.1 s, p95 5.4 s |
+| Cloud reasoning turns during the 48-hour window (5, demo and check requests) | cloud | gpt-5.6-sol | median 4.7 s, range 2.9 to 5.9 s |
 | Forced primary HTTP 429 | fallback to local | gemma4:e4b | completed; 5,234 prompt tokens |
 
 Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [tool-turn latency](../evidence/routing/agent-latency.json), [failover record](../evidence/routing/failover-record.json), [48-hour chat routing log](../evidence/48h-run/export/chat-routing.json). Durations are the router's agent-turn time; they exclude Telegram and browser transport. The first four rows are the 2026-11-16T19:41Z run in [agent-routing-live.json](../evidence/routing/agent-routing-live.json). The same four requests on 2026-11-11T04:27Z measured 2.7 s (`simple_task`), 6.3 s (`reasoning_heavy`) and 10.2 s (`privacy_sensitive` after reload); that run is the earlier version of the same file at commit `1ab3a77`.
@@ -104,7 +104,7 @@ Sources: [four-request routing](../evidence/routing/agent-routing-live.json), [t
 | Cloud Run Instance | 2 vCPU, 4 GiB, continuous | 48 hours | Estimate about $0.76 for 2 vCPU (scaled from the assignment's $5.70 per 30 days at 1 vCPU / 1 GiB); the 4 GiB memory is not priced separately in this estimate |
 
 - NIM invoice-based billing was not measured. Cloud Run cost is an estimate.
-- The instance has 4 GiB so it runs through grading without restarts; 9 minutes after the 4 GiB boot the gateway held 1.62 GB ([memory readings](../evidence/checks/memory-4gi-gateway-rss.txt)).
+- The instance has 4 GiB for headroom through grading; 9 minutes after the 4 GiB boot the gateway held 1.62 GB ([memory readings](../evidence/checks/memory-4gi-gateway-rss.txt)).
 
 ## Conclusions
 

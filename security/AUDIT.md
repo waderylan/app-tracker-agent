@@ -29,7 +29,7 @@ Implemented measures: container isolation, permission scoping (human approval ga
 - Local Gemma triages every email. Non-job content is summarized locally and never sent to a cloud model; agent tools refuse non-job references.
 - Job text is redacted (names, addresses, amounts) before any cloud call. The NIM client refuses input that is not source-bound redacted job text.
 - Every outgoing NIM payload is checked against planted canary values; a hit blocks the request. Each check is recorded in the bucket `scan` stream.
-- Model outputs are schema-validated with source-supported checks, and every rejection is logged in the routing stream. During the 48-hour run, content-rule rejections were logged under outcome `invalid_json`; every rejection now also carries a named `reject:<reason>` signal (L77).
+- Model outputs are schema-validated with source-supported checks, and every rejection is logged in the routing stream. Every rejection carries a named `reject:<reason>` signal (L77).
 
 ## Threat model
 

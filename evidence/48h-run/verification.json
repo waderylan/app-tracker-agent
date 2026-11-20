@@ -13,7 +13,7 @@
         "scheduled_restarts": 0,
         "restarts": {
           "count": 1,
-          "kind": "platform-initiated",
+          "kind": "followed an operator SSH session",
           "previous_boot": "bc999cb3-884d-43c4-87dd-c4abb6c67bd5",
           "last_poll_before": "2026-11-19T19:30:24.299Z",
           "shutdown_complete": {
@@ -35,10 +35,17 @@
           "minutes_shutdown_to_ready": 8.2,
           "minutes_shutdown_to_first_poll": 15.5,
           "poll_gap_minutes": 23.6,
-          "cloud_run_audit_log": "Cloud Run audit log (export/audit.json): the only call by a principal is the 2026-11-18T06:00:43Z start that began the anchor boot, before the window; the window holds two system records, 2026-11-18T06:08:23Z and 2026-11-19T19:46:54Z (Running condition True, no principal)",
+          "cloud_run_audit_log": "export/audit.json holds no Cloud Run deploy, update, start or stop call by a principal in the window; two system records at 2026-11-18T06:08:23Z and 2026-11-19T19:46:54Z (Running condition True)",
           "log_line_before_shutdown": "2026-11-19T19:38:16Z: The request timed out while connecting to the instance",
-          "cause": "not found",
-          "image_digest_after": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f (unchanged)"
+          "cause": "not established",
+          "image_digest_after": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f (unchanged)",
+          "operator_ssh_session": {
+            "actAs": "2026-11-19T19:38:15Z",
+            "ssh_session_initiated": "2026-11-19T19:38:16Z",
+            "restart_signal_fence_and_sigterm": "2026-11-19T19:38:27Z",
+            "other_ssh_sessions_in_window_without_restart": 7,
+            "source": "export/restart-log.txt; export/operator-access.json"
+          }
         },
         "image_digest_at_readback": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f",
         "generation_at_readback": 177,
@@ -114,7 +121,9 @@
             ]
           }
         ],
-        "note": "the 2026-11-19 recap was delivered at 11:54:29 AM Los Angeles; no recap record exists at the 6:30 PM Los Angeles slot"
+        "note": "the 2026-11-18 recap was scheduled; the 2026-11-19 recap (11:54:29 AM Los Angeles) was run by hand during a demo recording; the scheduled 6:30 PM Los Angeles run on 2026-11-19 delivered nothing because a recap for that date already existed (already_sent)",
+        "recaps_delivered_scheduled": 1,
+        "recaps_delivered_manual": 1
       },
       "source": "export/briefing-*.jsonl; export/recap-*.jsonl"
     },
@@ -173,6 +182,14 @@
         }
       },
       "source": "export/routing-*.jsonl; export/chat-routing.json"
+    },
+    "operator_access": {
+      "observed": {
+        "ssh_sessions_initiated": 8,
+        "actAs_calls": 18,
+        "deploy_update_start_stop_calls_by_principal": 0
+      },
+      "source": "export/operator-access.json; export/audit.json"
     }
   }
 }
