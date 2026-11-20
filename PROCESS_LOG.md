@@ -14,7 +14,7 @@ I wrote the specs before any code: a product spec, a simulator spec and a scope 
 
 I built in phases, each with its own agent, git branch and saved evidence, and tested against a simulator that writes a fictional job seeker's inbox. The fixture tests passed and the real accounts still broke things: time zones, private routing and an unsupported hiring decision. A benchmark of 561 synthetic emails showed Gemma classifies more accurately than NIM (99.4% against 93.9%), but I kept classification on NIM because it works with the laptop off.
 
-The 48-hour run took two tries. A Windows update and a Wi-Fi outage interrupted the first, and a review agent ruled it not clean. The second ran unattended.
+The 48-hour run took two tries. A Windows update and a Wi-Fi outage interrupted the first, and a review agent ruled it not clean. The second ran unattended. During the late-day period I ran the 48-hour window again to improve on it, and the 48-hour results in this submission come from that run.
 
 **Loop: bugs from the second run**
 
