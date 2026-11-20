@@ -28,7 +28,7 @@ Deployment: Cloud Run Instance `job-assistant`, image `sha256:ce9cf53a4667b79044
 
 ## Limits of the evidence
 
-- The export holds the files named for Pacific dates 2026-11-17 to 2026-11-19. `routing-poll` for 11-18 and 11-19 and `ledger` for 11-18 and 11-19 do not exist on the bucket.
+- The export holds the bucket files for Pacific dates 2026-11-17 to 2026-11-19, cut to rows inside the window. `routing-poll` for 11-18 and 11-19 and `ledger` for 11-18 and 11-19 do not exist on the bucket.
 - Nominal slots are expectations, not individually diagnosed failed jobs.
 - Laptop-side monitor output was not kept for this window.
 - The window had no simulated mail, so it does not measure triage or extraction accuracy.

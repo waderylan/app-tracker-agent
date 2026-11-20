@@ -9,11 +9,6 @@
       "bytes": 674
     },
     {
-      "file": "briefing-2026-11-17.jsonl",
-      "sha256": "013ba48299c5a43c7a9c07a363a113ea92288a722926ed4ed7ecba05dda199b0",
-      "bytes": 162
-    },
-    {
       "file": "briefing-2026-11-18.jsonl",
       "sha256": "9d69d303ea405ad1d073ebc374516d0322fa7dcb722bdeb8939641a179059b0a",
       "bytes": 162
@@ -35,13 +30,13 @@
     },
     {
       "file": "instance-readback-v2.json",
-      "sha256": "35bc095221ddc5f824c70af02688ced825de0213451f0b23b600b5e50bd60fee",
-      "bytes": 7221
+      "sha256": "d3c4051159f27c62c19cbbd36b437beb6930c7e7868b6dbdd2f84e22fde7f551",
+      "bytes": 7211
     },
     {
       "file": "journal-2026-11-17.jsonl",
-      "sha256": "1d8c41034b127c0c8de584770d1cb0c19e150bf5f18dcb6e26b8a4e64a381a76",
-      "bytes": 66117
+      "sha256": "8df95f3d0da24856194c4d9dea00de791a7d570b72b448b31d741713d450c96f",
+      "bytes": 7126
     },
     {
       "file": "journal-2026-11-18.jsonl",
@@ -50,23 +45,18 @@
     },
     {
       "file": "journal-2026-11-19.jsonl",
-      "sha256": "ca2e5e005594a11e7f04c88d1b236c90af8b7530c74fc60af0cf8873803c1c9c",
-      "bytes": 60725
+      "sha256": "832c816158dfc72e2620a690f94b8489fb88e76f4bbf04c23910f6da7fd374c3",
+      "bytes": 60289
     },
     {
       "file": "ledger-2026-11-17.jsonl",
-      "sha256": "28f3b1c97eea3778da117af38e98aa5cfd45b1ca0d8c29d1273ed478741299a2",
-      "bytes": 3033
+      "sha256": "05422c48fecb39a9578b820986c9ab113a352f61fe46bcc206fce6e8d2cc9b12",
+      "bytes": 987
     },
     {
       "file": "lifecycle.json",
       "sha256": "aa48b49032f720da8edb99e630d0fe88d3879cbb8e177d47e8e7cf50ec18d601",
       "bytes": 481982
-    },
-    {
-      "file": "recap-2026-11-17.jsonl",
-      "sha256": "74f9d2cb5fb10c2cb39a7807f9df72b0e8ebbad1b504930e6651ea6b0cc36d8f",
-      "bytes": 159
     },
     {
       "file": "recap-2026-11-18.jsonl",
@@ -77,11 +67,6 @@
       "file": "recap-2026-11-19.jsonl",
       "sha256": "67613690933200a45ca00d977d4a48de278af6686e2dbc59d92129ed46ac46c2",
       "bytes": 159
-    },
-    {
-      "file": "routing-briefing-2026-11-17.jsonl",
-      "sha256": "3c5001290269ddec9f10b1c0897fb283189bed92031bfeae19c316c1ab84579f",
-      "bytes": 507
     },
     {
       "file": "routing-briefing-2026-11-18.jsonl",
@@ -95,13 +80,8 @@
     },
     {
       "file": "routing-poll-2026-11-17.jsonl",
-      "sha256": "0822beb62e36a65a4ad1815f07ee9250ef75b8bdb1e05e523ebd0051eb6c9d01",
-      "bytes": 7884
-    },
-    {
-      "file": "routing-recap-2026-11-17.jsonl",
-      "sha256": "c808a2fde877ce98c60849562ed142cf85bd52463f74d00e9cae949440b09789",
-      "bytes": 507
+      "sha256": "630965fef7e0bb70aff81311a924667963281ddbe8b2c32dea4c10c91bb5bb4e",
+      "bytes": 2404
     },
     {
       "file": "routing-recap-2026-11-18.jsonl",
@@ -114,11 +94,6 @@
       "bytes": 500
     },
     {
-      "file": "scan-2026-11-17.jsonl",
-      "sha256": "233e478fd352d6f976debfa38d800ce70c4dcd67a8401a85a38e35f1ad14c85b",
-      "bytes": 484
-    },
-    {
       "file": "scan-2026-11-18.jsonl",
       "sha256": "d589eaa4d5dbf5f8e6c1fb2b15fde05c4d1c5eab877f135f29581134b01e7720",
       "bytes": 242
@@ -128,5 +103,10 @@
       "sha256": "c4cadd17d4a1f05bcfc8c397082c581f268e6e15ae9449e24f7405442c2b9208",
       "bytes": 242
     }
+  ],
+  "notes": [
+    "Bucket .jsonl files hold only rows with a timestamp inside the window; rows before the start or after the end are removed, and files with no row inside the window are omitted.",
+    "instance-readback-v2.json has the owner account email replaced by <owner account>.",
+    "routing-poll, ledger (2026-11-18, 2026-11-19), briefing, recap, routing-briefing, routing-recap and scan files absent from this folder have no row inside the window or do not exist on the bucket."
   ]
 }

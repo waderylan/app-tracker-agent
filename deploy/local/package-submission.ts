@@ -87,7 +87,7 @@ export function packageSubmission(dryRun: boolean) {
     ['reports/performance-comparison.md present', files.includes('reports/performance-comparison.md')],
     ['Personalization files SOUL.md, USER.md, IDENTITY.md', ['SOUL', 'USER', 'IDENTITY'].every(name => files.includes(`workspace/${name}.md`))],
     ['deploy/.env.example holds placeholders only', files.includes('deploy/.env.example') && !secrets.some(value => read('deploy/.env.example').includes(value))],
-    ['48-hour evidence present (coverage.md)', files.includes('evidence/48h-run/v2/coverage.md')],
+    ['48-hour evidence present (coverage.md)', files.includes('evidence/48h-run/coverage.md')],
     ['No secret values, secret-shaped strings or share links in any included text file', findings.length === 0],
     ['Every relative Markdown link resolves inside the ZIP', broken.length === 0],
     ['Working tree has no uncommitted changes to tracked files', git('status', '--porcelain', '--untracked-files=no').trim() === ''],
