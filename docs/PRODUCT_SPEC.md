@@ -50,7 +50,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | A26 | Injection tests IT-1 to IT-3 | assumed | 8.7 |
 | A27 | New repository paths | assumed | 4.10, `AGENTS.md` |
 | A28 | Cost reporting | assumed | 11.4 |
-| A29 | Planned clean restarts | assumed | 12.3 |
+| A29 | No scheduled restarts; platform restarts are recorded | assumed | 12.3 |
 | A30 | Disabled memory writers | assumed | 9.2 |
 | A31 | Web search as `research_search` over Tavily | assumed (owner changed provider) | 10.5 |
 | A32 | Weather as a custom tool | assumed | 10.6 |
@@ -143,12 +143,12 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L60 | Agent chat: a private request while Gemma is down is held, not sent to any model | 5.8, 12.5 |
 | L61 | Grader access: Tailscale Serve to the gateway after readiness; the Cloud Run password and pairing path stays for the owner | 8.9 |
 | L62 | Brightspace submission: the video, the Comments block and the single ZIP | 12.6 |
-| L63 | The preliminary soak is a rehearsal of the real procedure: seeded history, live simulator drip, restarts every 3 hours, scheduled reports. A passing rehearsal continues as the official window | 12.2, 12.3 |
+| L63 | The preliminary soak is a rehearsal of the real procedure: seeded history, live simulator drip, scheduled reports. A passing rehearsal continues as the official window | 12.2, 12.3 |
 | L64 | Date-limited Gmail discovery with cached metadata; vetoed by L65 on 2026-11-10 after older-message omission was reproduced | 4.3 |
 | L65 | Discover every current inbox message regardless of receipt date; retain cached metadata and bound new-message reads per poll | 4.3 |
 | L66 | Disable automatic utility-model routing so background title/progress inference cannot bypass the chat routing policy | 9.2 |
 | L67 | Owner-authorized version-one 48-hour attempt with deferred account/access checks; unattended setup and observation | 12.2, 12.3 |
-| L68 | Post-v1 daily activity excludes seed imports | 3.4 |
+| L68 | Daily activity excludes seed imports | 3.4 |
 | L69 | Statistics default to all time and state cohort/timezone semantics | 10.3 |
 | L70 | Content-verified cross-message deduplication | 6.6 |
 | L71 | Bounded recovery, dated verification and complete window observations | 12.3 |
@@ -157,7 +157,7 @@ Guiding principle for choices the owner did not make (L38): prefer documented, s
 | L74 | Record model-output rejection per feature separately from overall pipeline health | 12.3 |
 | L75 | Grader-facing checks: every timed meeting on the test or primary calendar alerts when added and 30 minutes before; `email_draft` also saves a Gmail draft (`gmail.compose`); the send allowlist is checked at approval only; agent email access stays job-only (A42) | 3.5, 3.6, 3.7, 8.4 |
 | L76 | Remove the fixed search-query vocabulary; allow ordinary role and interview-preparation wording while retaining private-data checks and query caps | 10.5 |
-| L77 | Post-v2 evidence fixes: payload scans persist to the `scan` stream; the journal canary check excludes local-only non-job summaries; every rejected model output logs `reject:<reason>`; restart recovery limit 15 minutes | 7.4, 5.8, 12.3 |
+| L77 | Evidence fixes: payload scans persist to the `scan` stream; the journal canary check excludes local-only non-job summaries; every rejected model output logs `reject:<reason>`; restart recovery limit 15 minutes | 7.4, 5.8, 12.3 |
 | L78 | Every pipeline Telegram message (alerts, follow-up draft notices, briefing, recap) is also appended to the web-chat session `agent:main:alerts` ("Alerts") with `chat.inject`; Telegram stays primary and a failed web note is logged and skipped | 4.4, 8.9 |
 
 ## 1. Overview
@@ -1233,7 +1233,7 @@ L52: P6-1 records pass/fail, UTC check time and artifact paths for the setup gui
 L67, owner instruction on 2026-11-11 UTC:
 
 - Begin version one after the necessary reseed, restoration and technical preflight. Attended admission checks do not block this attempt.
-- Complete setup and observation unattended, including dedicated-test-account history imports/calendar fixtures, persistent local simulator execution, scheduled clean restarts and monitoring. Existing human approval for assistant email sends/calendar proposals stays enforced.
+- Complete setup and observation unattended, including dedicated-test-account history imports/calendar fixtures, persistent local simulator execution and monitoring. Existing human approval for assistant email sends/calendar proposals stays enforced.
 - Record actual UTC start and end, preserve failed attempts and use the existing frozen-image and incident-accounting rules. The earlier requirement to resolve those deferred admission checks before starting is superseded for version one only. A preliminary observation period is part of this attempt, rather than a separate prerequisite.
 
 - Record platform/runtime/dependency versions, deployed digest, allocation and effective configuration. Run relevant local checks; identify skipped checks.
@@ -1243,7 +1243,7 @@ L67, owner instruction on 2026-11-11 UTC:
 - Confirm one bot poller per token, correct allowed users, synthetic-only mailbox/calendar, current event dates and scheduler timezone. Inspect effective plugins, disabled memory writers and job inventory.
 - Run a report through the actual scheduler and confirm completion/delivery. Deliver a new synthetic time-sensitive email after scheduling starts and confirm the independent event-alert path.
 - Complete persistence, controlled outage/recovery, privacy-preserving queue, rate-limit fallback and attended two-account approval/write checks. Remove failure flags and test overrides afterward.
-- L63, rehearsal: finish a preliminary soak with no unresolved setup failures. It runs the real procedure: seed the history, start the live simulator drip at a fixed showcase placement, restart every 3 hours, and let the briefing, recap and alerts run on the delivered mail. Mail seeded into the test inbox cannot be removed, so a passing rehearsal continues as the official window on the same placement. A change to the image, models or configuration ends the rehearsal; the rerun seeds again at a new placement. Freeze the image, models and configuration before recording the official window.
+- L63, rehearsal: finish a preliminary soak with no unresolved setup failures. It runs the real procedure: seed the history, start the live simulator drip at a fixed showcase placement, and let the briefing, recap and alerts run on the delivered mail. Mail seeded into the test inbox cannot be removed, so a passing rehearsal continues as the official window on the same placement. A change to the image, models or configuration ends the rehearsal; the rerun seeds again at a new placement. Freeze the image, models and configuration before recording the official window.
 - Seed locally with notifications suppressed. Upload journal, ledger and routing logs together. Live mode has no replay clock. The simulator's fixed showcase placement must match the window.
 - Configure the grader stand-in in allowFrom, outside approverIds. Test external access after restore; snapshots clear device pairing, so approve required devices before the window.
 - L58, Google sign-in: Testing status ends a sign-in 7 days after consent, so both clients are renewed at least every 4 days (DEPLOYMENT.md "Google sign-in"; preflight checks the age). Also before recording: have the agent opened in Chrome within the last day, rehearse the 16 recording steps once, and keep the laptop on, plugged in and awake. Before submission: restart once and confirm the Tailscale machine name is unchanged (8.9); turn off 2-Step Verification on the test accounts.
@@ -1251,12 +1251,12 @@ L67, owner instruction on 2026-11-11 UTC:
 ### 12.3 During the window
 
 - Record the actual UTC start and end at those times; never reconstruct them during export. Require at least 48 elapsed UTC hours, independently of local clock changes.
-- No manual repair or unplanned image/model/configuration changes. Record every planned restart, automatic repair, platform incident, laptop offline period, outage and missed job with UTC timestamps and the scheduler timezone. Evaluate gaps even when recovery succeeds.
-- Planned clean restarts every 3 hours (A29): snapshot, stop, inspect the completed shutdown receipt, start, restore and verify within 15 minutes (L77). The laptop scheduler avoids report slots by at least 20 minutes and excludes overlapping requests. Conditional repair cooldown does not install this schedule.
+- No manual repair or unplanned image/model/configuration changes. Record every restart, automatic repair, platform incident, laptop offline period, outage and missed job with UTC timestamps and the scheduler timezone. Evaluate gaps even when recovery succeeds.
+- No scheduled restarts (A29). A restart by the platform is recorded with its shutdown, state-restored, healthy, ready and first-poll times. The laptop scheduler excludes overlapping requests. Conditional repair cooldown does not install a restart schedule.
 - After each restart verify restored memory/credentials, messaging, all five jobs, local inference and duplicate prevention. Test recovery before the window; a successful start request alone is insufficient.
 - Network recovery is defined in section 4.7. Poll summaries, lifecycle checks and successful inference establish application health; disabled model heartbeat automation does not remove monitoring.
 - Missed jobs are measured from poll summaries, report sent-markers and lifecycle events; cron history corroborates them. Durable evidence is in place before the window starts.
-- SIGTERM exports logs and a checksummed snapshot. Export/snapshot object names include the boot ID. The restart scheduler waits for the receipt; configurable grace duration remains U (F68).
+- SIGTERM exports logs and a checksummed snapshot. Export/snapshot object names include the boot ID. A restart waits for the receipt; configurable grace duration remains U (F68).
 
 L71: bound each external process and the complete recovery operation. Record each verification stage with its attempt/boot and timestamps; a cloud-ready result does not pass failed follow-up checks. Record sanitized transport/HTTP diagnostics. Observe all Pacific dates intersecting actual window bounds, include empty UTC hours, and classify boots from lifecycle and restart receipts.
 

@@ -14,8 +14,7 @@ docs/PERSONA.md
 docs/SIMULATOR_SPEC.md
 security/AUDIT.md
 reports/performance-comparison.md
-reports/phase6-run-v2.md
-reports/phase6-run-v2-prep-repair.md
+reports/48-hour-run.md
 
 # Source, configuration and tests
 package.json
@@ -32,12 +31,10 @@ simulator/
 tests/
 
 # Evidence (one row each in the README Evidence table)
-evidence/48h-run/v2/coverage.md
-evidence/48h-run/v2/observations.jsonl
-evidence/48h-run/v2/planned-restarts.jsonl
-evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/
-evidence/48h-run/v2/closeout-privacy-review.json
-evidence/48h-run/v2/post-run-prep/2026-11-16T17-19-09.974Z/full-set-verification.json
+evidence/48h-run/coverage.md
+evidence/48h-run/verification.json
+evidence/48h-run/window.json
+evidence/48h-run/export/
 evidence/routing/agent-routing-live.json
 evidence/routing/failover-record.json
 evidence/routing/ratelimit-sim.jsonl

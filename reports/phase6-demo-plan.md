@@ -177,6 +177,6 @@ Zoom **Stop recording**, then **End Meeting**. Wait for the conversion.
 
 - [ ] The MP4 (in `Documents/Zoom`) is under 12:00 and shows every step.
 - [ ] Rename it `Assignment3-CSCI599-<USCusername>.mp4` and upload to Brightspace, Assignment #3.
-- [ ] Copy it to `evidence/demo/demo.mp4`.
+- [ ] Copy it, keeping its name, to `evidence/demo/`.
 - [ ] In the Brightspace **Comments** box: Tailscale share link, agent URL, test email account and password, test calendar account and password. Never put these in the repo or the video.
 - [ ] Delete the test calendar event.
