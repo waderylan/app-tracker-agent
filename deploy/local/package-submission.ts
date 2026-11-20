@@ -29,7 +29,7 @@ const SHAPES: [string, RegExp][] = [
   ['private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
 ];
 // Gmail and Google Message-ID hosts, vendor senders and the project's service account are not personal addresses.
-const ALLOWED_EMAIL_DOMAINS = /(^|\.)(example|test|invalid|localhost)$|^example\.(com|net|org)$|^(mail\.gmail|notifications\.google|google)\.com$|\.iam\.gserviceaccount\.com$/i;
+const ALLOWED_EMAIL_DOMAINS = /(^|\.)(example|test|invalid|localhost)$|^example\.(com|net|org)$|^mail\.gmail\.com$|(^|\.)google\.com$|\.iam\.gserviceaccount\.com$/i;
 const ALLOWED_EMAILS = new Set(['williamryan22usc@gmail.com', 'team@company.com']);
 const personalEmails = (text: string) => [...text.matchAll(/[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g)]
   .filter(([address, domain]) => !ALLOWED_EMAIL_DOMAINS.test(domain) && !ALLOWED_EMAILS.has(address.toLowerCase()));
