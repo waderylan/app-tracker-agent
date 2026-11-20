@@ -4,23 +4,17 @@ This document holds the current deployment and the procedures to operate it. [PR
 
 ## Current deployment
 
-- **Verified 2026-11-17T06:10:52Z:** main commit `1c5831c` runs at image digest `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f`, generation 172, boot `815b8e9d-8bea-4cbd-a484-d8dee9ef241d`, 2 vCPU / 4 GiB. Later commits change documentation and evidence only; the image source is unchanged. Change: pipeline Telegram messages are mirrored to the web-chat **Alerts** session (L78). Rollout took 715 s. Snapshot/restore, all deployed source hashes, the renewed Google grant, a fresh production poll, preflight and restored state pass ([deployment verification](../evidence/checks/alerts-deploy-verification.json), [snapshot/restore](../evidence/checks/alerts-deploy-persistence.json)). Live check: a meeting added to the test calendar produced "New meeting on your calendar" 135 s later and "Meeting in 23 minutes" 735 s later, each on Telegram and as a note in the shared Alerts session ([live check](../evidence/checks/alerts-webchat-live.json)). This is the final planned restart before grading.
-- **Verified 2026-11-17T03:58Z:** memory raised from 2 GiB to 4 GiB (commit `caf8b17`; configuration only, same image and source `317f663`), generation 171, boot `02c3fad4-18c8-4da5-a812-9968f86e3f2d`. Reason: at 2 GiB the gateway held 1.44 GB and the container about 1.8 GB after 9.7 h; 9 minutes after the 4 GiB boot the gateway held 1.62 GB; the instructor stated on Piazza that restarts during grading are penalized, so the instance has headroom to run without restarts. The same restart loaded the pipeline Google sign-in renewed at 2026-11-17T03:40:26Z. Rollout took 461 s. Snapshot/restore, source hashes (line endings normalized), the renewed grant, a fresh production poll, preflight and restored state pass; the container reports a 4294967296-byte limit. [Memory readings](../evidence/checks/memory-4gi-gateway-rss.txt).
-- **Verified 2026-11-16T18:04:07Z:** main commit `317f663` runs at image digest `sha256:94739e68e3575c9cc2d5e1ed705b892b14d4090177e8bf99bd2150cb37a4663f`, generation 170, boot `ff86715c-a034-4c58-b15f-6e53c8404f6c`. Rollout took 597 s. Snapshot/restore, all deployed source hashes, the mounted Google grant, a fresh production poll and restored state (tools, jobs, memory, Telegram, configuration) pass. Preflight passes; its boot-event check passes on rerun after a local `gcloud` command timeout.
-- Deployed changes since the 48-hour run: interview-prep query relaxation (L76), payload-scan `scan` stream, local-summary canary separation, named `reject:<reason>` routing signals, 15-minute recovery limit (L77).
-- Restart timing: request-to-ready measured 7.9 to 12.3 minutes across the 48-hour run's restarts. Cold scheduling takes about 3 minutes, OpenClaw `gateway_startup` 1.9 to 3.8 minutes on this allocation, and the startup OAuth inference probe 1 to 1.8 minutes.
-- Grading hold: the laptop run-control tasks are disabled and the instance runs without scheduled restarts. Do not redeploy or restart until regrades close. Both Google sign-ins were renewed 2026-11-17 (03:40Z and 03:41Z) and lapse 7 days later; a pipeline renewal takes effect only after a restart.
+- **Verified 2026-11-17T06:10:52Z:** main commit `1c5831c` runs at image digest `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f`, generation 172, boot `815b8e9d-8bea-4cbd-a484-d8dee9ef241d`, 2 vCPU / 4 GiB. Later commits change documentation and evidence only; the image source is unchanged. Change: pipeline Telegram messages are mirrored to the web-chat **Alerts** session (L78). Rollout took 715 s. Snapshot/restore, all deployed source hashes, the renewed Google grant, a fresh production poll, preflight and restored state pass ([deployment verification](../evidence/checks/alerts-deploy-verification.json), [snapshot/restore](../evidence/checks/alerts-deploy-persistence.json)). Live check: a meeting added to the test calendar produced "New meeting on your calendar" 135 s later and "Meeting in 23 minutes" 735 s later, each on Telegram and as a note in the shared Alerts session ([live check](../evidence/checks/alerts-webchat-live.json)).
+- Memory: 4 GiB (set 2026-11-17T03:58Z, commit `caf8b17`), so the instance runs without restarts through grading; the container reports a 4294967296-byte limit. [Memory readings](../evidence/checks/memory-4gi-gateway-rss.txt).
+- Grading hold: the laptop run-control tasks are disabled and the instance runs without scheduled restarts. Do not redeploy or restart until regrades close. The pipeline Google sign-in was renewed 2026-11-18T04:28:07Z and the simulator sign-in at 04:28:22Z; both lapse 7 days later, and a pipeline renewal takes effect only after a restart.
 
 ## 48-hour run
 
-- Window 2026-11-14T04:25:43.943Z to 2026-11-16T04:25:43.943Z, closed at its scheduled cutoff. Results are in the [run report](../reports/phase6-run-v2.md); bounds, image and checks are in the bounded [export](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/verification.json). The [privacy review](../evidence/48h-run/v2/closeout-privacy-review.json) found zero retained-agent canary hits; historical outgoing-payload coverage remains unverified.
-- **Mid-run deployment for grader checks, verified 2026-11-14T07:03:15.154Z:** the owner-authorized image update for grader checks released during the run (primary-calendar alerts, Gmail Drafts) was requested at 06:50:47.885Z and ready at 06:59:08.802Z, source `98e2fdd`, generation 124, restored boot `6b3f317d-0574-4dc9-ab2e-ee432b3e1c86`. All 91 application source hashes, the renewed Google grant, the imported keyring grant, production polling, preflight and restored state pass (`deployments.jsonl` in the [export](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/)). At 07:20:35.590Z natural polls delivered both meeting alerts once each, Gmail drafts saved inside the source thread and the unlisted-recipient guard refused; test drafts and the meeting were removed and Sent was unchanged (`grader-redeployment-verification.json` in the [export](../evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/)). The run clock and simulator state were unchanged.
-- The cloud loads the owner's 2026-11-14T06:16:30Z Google consent with `gmail.compose`, stored as secret version 4. Pipeline renewal uses the compose scope in `renew-google.ts`. Sending still requires approval; draft copies use `--gmail-no-send`.
-- Run controls: `A3-v2-live` ran every five minutes with `IgnoreNew`, `A3-v2-restart` ran the report-safe three-hour restart schedule, and `A3-v2-supervise` observed every two minutes and at logon. After the window closed, run controls skip further restarts and deliveries without affecting grader access. Inspect task definitions with `powershell -NoProfile -File deploy/local/attempt-unattended.ps1` (readback only).
-- The supervisor preserves dead simulator lock files before reclaiming them and checks process identity before stopping a stale worker. Consent and application approvals are never automated.
+- Window 2026-11-18T06:08:28.848Z to 2026-11-20T06:08:28.848Z (Tue 2026-11-17 10:08:28 PM to Thu 2026-11-19 10:08:28 PM Los Angeles). Results are in the [run report](../reports/48-hour-run.md); bounds, checks and file hashes are in the [export](../evidence/48h-run/export/manifest.json) and [verification.json](../evidence/48h-run/verification.json).
+- The cloud loads the owner's Google consent with `gmail.compose`. Pipeline renewal uses the compose scope in `renew-google.ts`. Sending still requires approval; draft copies use `--gmail-no-send`.
 - Local monitor, post-restore journal and export reads reacquire the gcloud access token once after HTTP 401 and retry once; a 403 or repeated 401 fails. No token is logged.
-- In-window health reporting follows PRODUCT_SPEC L74: routing-confirmed prep-output rejections appear as feature degradation with a separate `pipeline_status`. The L76 prep query changes are deployed in `317f663`; post-run results are in the [repair report](../reports/phase6-run-v2-prep-repair.md).
-- Sanitized observations, incidents, per-attempt recovery receipts and the export are under `evidence/48h-run/v2/`.
+- Health reporting follows PRODUCT_SPEC L74: routing-confirmed prep-output rejections appear as feature degradation with a separate `pipeline_status`.
+- The export under `evidence/48h-run/export/` holds the window's journal, report, routing and lifecycle files.
 
 ## Current resources
 
@@ -31,7 +25,7 @@ This document holds the current deployment and the procedures to operate it. [PR
 | Resource type and name | Cloud Run **Instance**, `job-assistant` |
 | Container | `assistant` |
 | Public gateway | https://job-assistant-533271794884.us-west1.run.app |
-| Allocation | 2 configured vCPUs, 4 GiB RAM (2 GiB through 2026-11-17) |
+| Allocation | 2 configured vCPUs, 4 GiB RAM |
 | Restart policy | `OnFailure` |
 | Runtime identity | `agent-runtime@csci-599-hw3.iam.gserviceaccount.com` |
 | Process user | `node`, UID/GID 1000; effective Linux capabilities zero |
@@ -136,7 +130,7 @@ Live checks that drive the deployed agent from the laptop (they quit and start t
 | --- | --- | --- |
 | `node deploy/local/live-routing-check.ts` | The four video requests route local, cloud, held, local | [agent-routing-live.json](../evidence/routing/agent-routing-live.json) |
 | `node deploy/local/agent-latency-check.ts` | Cold and warm local Gemma tool turns | [agent-latency.json](../evidence/routing/agent-latency.json) |
-| `node deploy/local/planned-restart.ts` | One clean restart: snapshot, stop, v2 start, restored healthy boot | [planned-restarts.jsonl](../evidence/48h-run/v2/planned-restarts.jsonl) |
+| `node deploy/local/planned-restart.ts` | One clean restart: snapshot, stop, v2 start, restored healthy boot | receipt in `evidence/48h-run/planned-restarts.jsonl` |
 
 ### Native failover check: November 11, 2026 UTC
 
@@ -354,7 +348,7 @@ Each renewal opens Google's consent page and keeps its local callback listener a
 - Preparation: `node deploy/local/attempt.ts init --run <name> --placement <future-UTC> --image <verified-immutable-image> --source <runtime-source>` records SETUP and the learned-memory baseline. After authorization for test-account inserts, `node deploy/local/seed-window.ts --showcase-start <same-UTC> --out evidence/48h-run/<name>/seed.json` seeds and uploads; `node deploy/local/attempt.ts prepare --run <name>` reconciles seed provenance, refuses mixed, split or merged scenario identities, then requires a new production poll, preflight and the preserved memory hash.
 - `attempt-schedule.ps1 -RunName <name> -FirstRun <local-time> -FirstRestart <report-safe-local-time>` installs hidden launch, overlap exclusion and three-hour restart intervals. The signed-in laptop stays powered and connected.
 - Recovery follow-up uses attempt-bound stage receipts: cloud recovery, resumed polling, preflight and restored-state verification are recorded separately.
-- Saved-data presentation: `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z --port 4315` reads an export copy, binds to loopback and rejects writes.
+- Saved-data presentation: `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/export --port 4315` reads an export copy, binds to loopback and rejects writes.
 - Renew Google with the [Google sign-in](#google-sign-in) procedure. A pipeline renewal without `--apply` is loaded at the next restart.
 
 ### Retained mailbox history during a reseed
@@ -446,6 +440,6 @@ If a fresh Instance is needed, first obtain a verified snapshot and save its con
 - Isolation: [startup report](../evidence/isolation/startup-report-cloud.json).
 - Persistence: [bucket configuration](../evidence/persistence/bucket-config.txt), [preference recall across restart](../evidence/persistence/restart-test.txt).
 - Production jobs and tools: [Phase 4 deployed check](../evidence/checks/phase4-live-deployed.json).
-- 48-hour run: [run report](../reports/phase6-run-v2.md) and `evidence/48h-run/v2/`.
+- 48-hour run: [run report](../reports/48-hour-run.md) and `evidence/48h-run/`.
 
 Credentials, account identities and private connection details stay in the ignored account registry.

@@ -86,7 +86,7 @@ Times show a typical successful model call (median) and the time within which 95
 
 ## Live 48-hour results
 
-The deployed pipeline processed all 24 live emails of the v2 window with no triage, label, stage or deadline mismatch: triage 24/24, label 15/15, stage 2/2, deadline 6/6. [Live accuracy](evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z/live-accuracy.json).
+The deployed pipeline's results for the 48-hour window are in the [run report](reports/48-hour-run.md).
 
 ## Evidence and limits
 

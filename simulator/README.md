@@ -125,7 +125,7 @@ The gate distinguishes local fixture evidence from actual account delivery and c
 
 ## Read-only run evidence viewer
 
-- `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/v2/exports/2026-11-16T04-25-45.223Z --port 4315`
+- `node simulator/src/cli.ts ui --viewer-export evidence/48h-run/export --port 4315`
 - Opens only on `127.0.0.1`. Select a delivered email to inspect exact source, processing-run, model, record, calendar and Telegram receipts.
 - Viewer mode constructs no delivery adapter and refuses every POST. It reads an export copy; refresh the copy through the authorized exporter for newer observations.
 - Observation time and age are visible. Authored previews are templates, not Gmail readbacks. A missing receipt is displayed explicitly. Rule-based triage need not have a model receipt.
