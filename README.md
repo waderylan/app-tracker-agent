@@ -194,7 +194,7 @@ Grader notes:
 
 - Window: Tue 2026-11-17 10:08:28 PM to Thu 2026-11-19 10:08:28 PM Los Angeles time (2026-11-18T06:08:28Z to 2026-11-20T06:08:28Z) on the deployed image, 4 GiB, no scheduled restarts.
 - Hours with at least one poll: 48 of 48. Polls: 287 of 288 nominal ten-minute slots (99.7%); one gap over 15 minutes, 23.6 minutes (Thu 11-19 11:30:24 AM to 11:54:03 AM).
-- Restarts: 1, Thu 11-19 11:38 AM, right after an operator SSH session; polling resumed 11:54 AM.
+- Restarts: 1, Thu 11-19 11:38 AM, right after an operator-run report command (demo rehearsal); polling resumed 11:54 AM.
 - Briefings: 2 of 2 delivered. Recaps: 2 delivered (1 scheduled, 1 manual; the 11-19 6:30 PM run found a recap already sent). Alerts: 5 delivered, no duplicates.
 - Polls reporting a mail, calendar or poll failure: 0. Polls flagged `gemma_unreachable` (laptop offline): 25 of 287 (8.7%), with the cloud models continuing.
 - Email: no simulator fed this window; job-email counts are 0 on every poll.

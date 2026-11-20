@@ -45,7 +45,8 @@
             "restart_signal_fence_and_sigterm": "2026-11-19T19:38:27Z",
             "other_ssh_sessions_in_window_without_restart": 7,
             "source": "export/restart-log.txt; export/operator-access.json"
-          }
+          },
+          "operator_report": "the operator reports running `deploy/local/run-report.ts briefing` at that time during demo rehearsal; the 2026-11-19 briefing had already been sent at 15:30Z and no second briefing row exists; the repository script contains no restart call; causation not established"
         },
         "image_digest_at_readback": "sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f",
         "generation_at_readback": 177,

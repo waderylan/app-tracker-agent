@@ -9,7 +9,7 @@ Deployment: Cloud Run Instance `job-assistant`, image `sha256:ce9cf53a4667b79044
 - Hours with at least one poll: 48 of 48.
 - Polls: 287 of 288 nominal ten-minute slots (99.7%). The longest run of on-time polls is 37.2 hours (Tue 11-17 10:16 PM to Thu 11-19 11:30 AM).
 - Gaps over 15 minutes: 1, of 23.6 minutes (Thu 11-19 11:30:24 AM to 11:54:03 AM). It contains the restart below.
-- Restarts: 1, Thu 11-19 11:38 AM, immediately after an operator SSH session (11:38:16 AM); the cause of the stop signal is not established. Polling resumed 11:54 AM.
+- Restarts: 1, Thu 11-19 11:38 AM, immediately after an operator SSH session (11:38:16 AM) in which the operator reports running the morning-briefing command (`deploy/local/run-report.ts briefing`) during demo rehearsal; the briefing for that date had already been sent, and the cause of the stop signal is not established. Polling resumed 11:54 AM.
 - Briefings: 2 of 2 delivered, at 7:30 AM on 11-18 (Telegram 263) and 11-19 (267).
 - Recaps: 2 delivered, 1 scheduled (11-18 6:30 PM, Telegram 265) and 1 manual (11-19 11:54 AM, Telegram 274, run by hand during a demo recording). The scheduled 11-19 6:30 PM run delivered nothing: a recap for that date already existed (`already_sent`).
 - Alerts: 5 delivered, no duplicate keys: four deadline alerts and one health alert (`gemma_unreachable`).
