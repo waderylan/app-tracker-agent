@@ -1,0 +1,34 @@
+# 48-hour run
+
+Window: Tue 2026-11-17 10:08:28 PM to Thu 2026-11-19 10:08:28 PM Los Angeles time (2026-11-18T06:08:28Z to 2026-11-20T06:08:28Z). The start is the ready time of boot `bc999cb3` and the end is 48 hours later. The evidence was collected at 2026-11-20T06:10Z, read-only.
+
+Deployment: Cloud Run Instance `job-assistant`, image `sha256:ce9cf53a4667b7904439c7ecd37caadc67526f4b44c3388a5cb9f21e3eace30f` built from commit `1c5831c`, generation 177, 2 vCPU and 4 GiB, restart policy `ON_FAILURE`, no scheduled restarts. The image and generation are the same at readback as at the window start. Since `1c5831c`, the only changed file under `deploy`, `pipeline`, `router`, `plugin`, `workspace` and `skills` is `pipeline/README.md`.
+
+## Operating numbers
+
+- Hours with at least one poll: 48 of 48.
+- Polls: 287 of 288 nominal ten-minute slots (99.7%). The longest run of on-time polls is 37.2 hours (Tue 11-17 10:16 PM to Thu 11-19 11:30 AM).
+- Gaps over 15 minutes: 1, of 23.6 minutes (Thu 11-19 11:30:24 AM to 11:54:03 AM). It contains the restart below. Cause not found.
+- Restarts: 1, platform-initiated, Thu 11-19 11:38 AM, polling resumed 11:54 AM.
+- Briefings: 2 of 2 delivered, at 7:30 AM on 11-18 (Telegram 263) and 11-19 (267).
+- Recaps: 2 delivered, 11-18 6:30 PM (Telegram 265) and 11-19 11:54 AM (274). No further recap record exists at the 6:30 PM slot on 11-19.
+- Alerts: 5 delivered, no duplicate keys: four deadline alerts and one health alert (`gemma_unreachable`).
+- Polls reporting `mail_auth_failure`, `calendar_source_failure` or `poll_failed`: 0.
+- Laptop offline: 25 of 287 polls (8.7%) carry `gemma_unreachable`, from Thu 11-19 12:30 PM to 4:30 PM, with 496 `local_peer_offline` checks at 30-second spacing. Polling continued on the cloud models during that time, and the pipeline made no routing calls in that range.
+- Pipeline routing: 10 records, all `ok`: 6 Gemma (triage and summary at the first poll) and 4 NIM (`nvidia/nemotron-3.5-lightning-30b-a3b`, the four briefing and recap narratives).
+- Agent chat routing: 21 router lines. 13 local (`gemma4:e4b`), 5 cloud (`gpt-5.6-sol`, `reasoning_heavy`) and 3 held (`privacy_local_unavailable`, no model call).
+- Email: no simulator fed this window. The job-email counts are 0 on every poll.
+
+## Evidence
+
+- [coverage.md](../evidence/48h-run/coverage.md): hourly poll counts, boots, restart times, reports and the gap.
+- [verification.json](../evidence/48h-run/verification.json): each value above with its source file.
+- [window.json](../evidence/48h-run/window.json): bounds, anchor boot and deployment.
+- [export](../evidence/48h-run/export/): journals, briefing and recap receipts, routing logs, Cloud Logging lifecycle, chat-routing and audit lines, and the instance readback. `manifest.json` lists each file's SHA-256.
+
+## Limits of the evidence
+
+- The export holds the files named for Pacific dates 2026-11-17 to 2026-11-19. `routing-poll` for 11-18 and 11-19 and `ledger` for 11-18 and 11-19 do not exist on the bucket.
+- Nominal slots are expectations, not individually diagnosed failed jobs.
+- Laptop-side monitor output was not kept for this window.
+- The window had no simulated mail, so it does not measure triage or extraction accuracy.

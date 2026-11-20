@@ -192,13 +192,14 @@ Grader notes:
 
 ## 48-hour operation
 
-- Window: 2026-11-14 04:25:43Z to 2026-11-16 04:25:43Z on the deployed image.
-- 24/24 live emails delivered and processed with zero triage, label, stage or deadline mismatches; 2/2 briefings and 2/2 recaps delivered; no unapproved sends.
-- 272 of 288 nominal ten-minute polls ran (94.4%). The 16 gaps over 15 minutes (20.7 to 24.1 minutes each) align with the planned restarts.
-- 16 automatic planned restarts ran in the window, and every one restored state and resumed jobs; one owner-authorized redeployment also restored cleanly. Two recovery checks exceeded their criteria and were fixed; details are in the [run report](reports/phase6-run-v2.md).
-- The three-hour restarts follow the assignment's recommended reliability setup and ran only during the 48-hour window; none are scheduled during grading.
-- Details and incidents: [run report](reports/phase6-run-v2.md).
-- Memory: 2 GiB during the run, raised to 4 GiB on 2026-11-17 because the gateway reached 1.44 GB at 2 GiB after 9.7 hours; the instance now runs without scheduled restarts ([memory readings](evidence/checks/memory-4gi-gateway-rss.txt), [deployment record](docs/DEPLOYMENT.md#current-deployment)).
+- Window: Tue 2026-11-17 10:08:28 PM to Thu 2026-11-19 10:08:28 PM Los Angeles time (2026-11-18T06:08:28Z to 2026-11-20T06:08:28Z) on the deployed image, 4 GiB, no scheduled restarts.
+- Hours with at least one poll: 48 of 48. Polls: 287 of 288 nominal ten-minute slots (99.7%); one gap over 15 minutes, 23.6 minutes (Thu 11-19 11:30:24 AM to 11:54:03 AM).
+- Restarts: 1, platform-initiated, Thu 11-19 11:38 AM, polling resumed 11:54 AM.
+- Briefings: 2 of 2 delivered. Recaps: 2 delivered. Alerts: 5 delivered, no duplicates.
+- Polls reporting a mail, calendar or poll failure: 0. Polls flagged `gemma_unreachable` (laptop offline): 25 of 287 (8.7%), with the cloud models continuing.
+- Email: no simulator fed this window; job-email counts are 0 on every poll.
+- Memory: the instance runs at 4 GiB with no scheduled restarts, so it has headroom during grading ([memory readings](evidence/checks/memory-4gi-gateway-rss.txt), [deployment record](docs/DEPLOYMENT.md#current-deployment)).
+- Details: [run report](reports/48-hour-run.md), [coverage.md](evidence/48h-run/coverage.md), [verification.json](evidence/48h-run/verification.json).
 
 ## Security summary
 
