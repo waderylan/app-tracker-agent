@@ -2,8 +2,9 @@
 
 ## Portfolio documentation
 
-- Grading is complete. `README.md` owns the public project overview, selected results, and local quick start.
-- `COURSEWORK.md` preserves the previous course README, grading maps, and detailed course setup/deployment recipes. Original assignment documents remain in their existing paths.
+- Grading is complete. `README.md` describes the product: its purpose, audience, capabilities, examples, and demo. Keep architecture diagrams, stack lists, benchmarks, implementation details, setup commands, and course requirements in supporting documentation.
+- `AGENTS.md` owns development setup, environment configuration, run commands, and verification procedures. Keep executable setup and test instructions out of the portfolio README.
+- `COURSEWORK.md` preserves the previous course README, grading maps, and historical setup/deployment recipes. Original assignment documents remain in their existing paths.
 - Keep the archived README content and recorded evidence intact. Link to it when moving grading-oriented material out of the portfolio README.
 - The portfolio documentation rules here supersede older instructions below that require grading maps or full deployment recipes in `README.md`.
 
@@ -14,7 +15,7 @@ CSCI 599 Assignment 3: personal assistant with hybrid LLM routing. Read `docs/as
 ```
 SCOPE.md            rubric line -> deliverable -> evidence -> status
 WORK.md             briefs and review packets for the current phase
-README.md           setup, deployment, verification
+README.md           product description, examples, and demo
 PROCESS_LOG.md      Rylan Wade's own reflection; leave as template
 docs/               DEPLOYMENT.md, PRODUCT_SPEC.md, SIMULATOR_SPEC.md, PERSONA.md, PHASE0_FINDINGS.md, ACCOUNTS.md
 docs/assignment/    assignment text, local Gemma and video documents with scripts, deployment reference
@@ -88,3 +89,39 @@ scratch/            gitignored; one-off scripts and output
 - Design changes go to the spec first, with a decision register ID, then to code.
 - Fill the review packet in `WORK.md` as each item finishes.
 - The phase ends when every item is done, blocked, or attended. Then run the phase gate checks and report which gate files exist and print PASS.
+
+## Development setup
+
+### Local checks and deployment
+
+Requires Node.js 22.18+ for local checks. No service credentials are needed for the router tests.
+
+```powershell
+git clone https://github.com/waderylan/app-tracker-agent.git
+cd app-tracker-agent
+npm ci --ignore-scripts
+node tests/check.ts router
+```
+
+Running the full assistant requires a dedicated Google test account and OAuth client, Telegram bot, cloud model access, a laptop running Gemma through Ollama, Tailscale, and Google Cloud resources. Copy [deploy/.env.example](deploy/.env.example) into the ignored `deploy/.env` and follow the [deployment guide](docs/DEPLOYMENT.md). Exact platform and model versions belong to the recorded build; fresh deployments need compatible provider access.
+
+### Install the standalone job-tracker skill
+
+```bash
+openclaw skills install @waderylan/job-tracker --version 1.0.3
+```
+
+### Recorded deployment status
+
+the grading deployment was shut down and its Google Cloud project marked for deletion. The local Ollama and Tailscale installation was also removed. The repository preserves the code and evidence; there is no live hosted demo.
+
+### Technical documentation
+
+- [Product behavior and routing contracts](docs/PRODUCT_SPEC.md)
+- [Setup, deployment, and operating procedures](docs/DEPLOYMENT.md)
+- [Security audit and approval boundaries](security/AUDIT.md)
+- [Synthetic email simulator](simulator/README.md)
+- [Original course README, rubric map, and grading evidence](COURSEWORK.md)
+- [Assignment requirements](docs/assignment/Assignment_3_Description.md)
+
+Platform: [OpenClaw](https://docs.openclaw.ai); Google access: [gogcli](https://github.com/openclaw/gogcli); weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).

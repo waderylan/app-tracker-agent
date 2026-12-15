@@ -1,6 +1,6 @@
 # Performance comparison
 
-Cloud models: OpenAI `gpt-5.6-sol` through ChatGPT OAuth (agent chat) and NVIDIA NIM `nvidia/nemotron-3.5-lightning-30b-a3b` (pipeline). Local model: Gemma 4 `gemma4:e4b` through Ollama on the owner's laptop GPU, reached over Tailscale. Gemma runs with `think: false` and a 29,000-token context. NIM runs with thinking disabled. The routing design is in the [README](../README.md#architecture).
+Cloud models: OpenAI `gpt-5.6-sol` through ChatGPT OAuth (agent chat) and NVIDIA NIM `nvidia/nemotron-3.5-lightning-30b-a3b` (pipeline). Local model: Gemma 4 `gemma4:e4b` through Ollama on the owner's laptop GPU, reached over Tailscale. Gemma runs with `think: false` and a 29,000-token context. NIM runs with thinking disabled. The routing design is in the [README](../COURSEWORK.md#architecture).
 
 Three sources of measurement:
 
